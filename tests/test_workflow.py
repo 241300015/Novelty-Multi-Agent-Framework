@@ -173,7 +173,9 @@ def build_workflow(
 def test_complete_chain_uses_composite_task_identity_and_persists_queries() -> None:
     search = RecordingSearchTool(enough_immediately=True)
     workflow, planner, researcher = build_workflow(
-        search_tool=search, candidate_limit_per_task=2
+        search_tool=search,
+        candidate_limit_per_task=2,
+        max_concurrency=1,  # 该测试校验调用顺序，串行保持确定性
     )
 
     result = workflow.run(make_paper(claims=2))
@@ -216,7 +218,9 @@ def test_strict_query_stops_medium_and_broad() -> None:
 def test_insufficient_strict_query_relaxes_in_strategy_order_and_deduplicates() -> None:
     search = ProgressiveSearchTool()
     workflow, _, researcher = build_workflow(
-        search_tool=search, candidate_limit_per_task=3
+        search_tool=search,
+        candidate_limit_per_task=3,
+        retrieval_concurrency=1,  # 该测试校验全局查询顺序，串行保持确定性
     )
     workflow.run(make_paper())
 
@@ -237,6 +241,7 @@ def test_supplement_reenters_entire_retrieval_chain() -> None:
         researcher=researcher,
         max_rounds=2,
         candidate_limit_per_task=1,
+        max_concurrency=1,  # 该测试校验调用顺序，串行保持确定性
     )
 
     result = workflow.run(make_paper())

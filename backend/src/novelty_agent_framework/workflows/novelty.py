@@ -6,6 +6,7 @@ import asyncio
 import inspect
 from collections.abc import Awaitable, Sequence
 from dataclasses import asdict
+from datetime import UTC, datetime, timedelta
 from typing import Any, TypeVar, cast
 
 from langgraph.graph import END, START, StateGraph
@@ -30,6 +31,7 @@ from ..agents import (
     DemoSearchTool,
     build_paper_digest,
 )
+from ..ports import SearchHit
 from ..schemas import (
     EvidenceCard,
     IssueSeverity,
@@ -43,7 +45,8 @@ from ..schemas import (
     SearchPlan,
     WorkflowIssue,
 )
-from ..tools import ArxivQueryAdapter, CompiledQuery
+from ..tools import ArxivQueryAdapter, CompiledQuery, XmolAuthError
+from ..tools.retrieval import build_expansion_queries
 from .state import NoveltyState, NoveltyWorkflowConfig, NoveltyWorkflowServices
 
 T = TypeVar("T")
@@ -55,6 +58,18 @@ async def _resolve(value: T | Awaitable[T]) -> T:
     if inspect.isawaitable(value):
         return await cast(Awaitable[T], value)
     return value
+
+
+async def _invoke(func: Any, *args: Any, **kwargs: Any) -> Any:
+    """调度 Agent/工具调用：异步实现直接 await，同步实现丢线程池。
+
+    让 ``asyncio.gather`` 对同步阻塞调用（如真实模型客户端）也能真正并发，
+    Demo 等异步实现则保持事件循环内直接执行。
+    """
+
+    if inspect.iscoroutinefunction(func):
+        return await func(*args, **kwargs)
+    return await asyncio.to_thread(func, *args, **kwargs)
 
 
 class NoveltyWorkflow:
@@ -206,7 +221,7 @@ class NoveltyWorkflow:
                 )
             async with semaphore:
                 try:
-                    value = self.services.search_planner.plan(point, task)
+                    value = await _invoke(self.services.search_planner.plan, point, task)
                     return SearchPlan.model_validate(await _resolve(value)), None
                 except Exception as exc:
                     return None, WorkflowIssue(
@@ -233,68 +248,56 @@ class NoveltyWorkflow:
 
     async def _retrieve_candidates(self, state: NoveltyState) -> dict[str, Any]:
         tasks = state.get("research_tasks", [])
+        plans = state.get("search_plans", [])
         candidates_by_task = {_task_key(task): [] for task in tasks}
         issues: list[WorkflowIssue] = []
         executed: list[CompiledQuery] = []
 
-        if self.services.search_tool is None:
-            issues.append(
-                WorkflowIssue(
-                    node="retrieve_candidates",
-                    code="search_tool_unavailable",
-                    message="当前未配置可用的 SearchTool，无法召回候选文献",
-                )
-            )
-        else:
-            for plan in state.get("search_plans", []):
-                key = _plan_key(plan)
-                try:
-                    compiled = self.services.query_adapter.compile(plan)
-                except Exception as exc:
-                    issues.append(
-                        WorkflowIssue(
-                            node="retrieve_candidates",
-                            code="query_compile_failed",
-                            message=(
-                                f"查询编译 {plan.novelty_point_id} / {plan.task_id} "
-                                f"失败：{exc}"
-                            ),
-                            task_id=plan.task_id,
-                        )
-                    )
-                    continue
+        task_by_id = {task.task_id: task for task in tasks}
+        point_by_id = {
+            point.point_id: point for point in state.get("novelty_points", [])
+        }
+        semaphore = asyncio.Semaphore(self.config.retrieval_concurrency)
 
-                unique_hits: dict[str, Any] = {}
-                for query in compiled:
-                    try:
-                        hits = self.services.search_tool.search(
-                            query.query,
-                            limit=self.config.candidate_limit_per_task,
-                        )
-                        resolved_hits = list(await _resolve(hits))
-                        executed.append(query)
-                    except Exception as exc:
-                        issues.append(
-                            WorkflowIssue(
-                                node="retrieve_candidates",
-                                code="search_query_failed",
-                                message=(
-                                    f"数据库查询 {plan.novelty_point_id} / {plan.task_id} / "
-                                    f"{query.strategy_id} 失败：{exc}"
-                                ),
-                                task_id=plan.task_id,
-                            )
-                        )
-                        continue
-                    for hit in resolved_hits:
-                        candidate_key = _candidate_key(hit)
-                        if candidate_key not in unique_hits:
-                            unique_hits[candidate_key] = hit
-                    if len(unique_hits) >= self.config.candidate_limit_per_task:
-                        break
-                candidates_by_task[key] = list(unique_hits.values())[
-                    : self.config.candidate_limit_per_task
-                ]
+        def database_for(plan: SearchPlan) -> str:
+            """zh 任务在 X-MOL 已配置时走 X-MOL；否则沿用 arXiv 单工具路径。"""
+
+            task = task_by_id.get(plan.task_id)
+            if (
+                task is not None
+                and task.language == "zh"
+                and self.services.xmol_search_tool is not None
+                and self.services.xmol_query_adapter is not None
+            ):
+                return "xmol"
+            return "arxiv"
+
+        async def retrieve_one(
+            plan: SearchPlan,
+        ) -> tuple[
+            tuple[str, str],
+            list[CompiledQuery],
+            list[WorkflowIssue],
+            list[SearchHit],
+        ]:
+            """并发执行单个计划：zh 走 X-MOL、en 走 arXiv，计划内保持策略顺序。"""
+
+            async with semaphore:
+                key = _plan_key(plan)
+                if database_for(plan) == "xmol":
+                    return await self._retrieve_xmol_plan(
+                        plan, point_by_id.get(plan.novelty_point_id), key
+                    )
+                return await self._retrieve_arxiv_plan(plan, key)
+
+        results = await asyncio.gather(*(retrieve_one(plan) for plan in plans))
+        # 按 search_plans 原始顺序归并，保证 executed_queries 落盘顺序确定。
+        for _, (key, plan_executed, plan_issues, candidates) in zip(
+            plans, results
+        ):
+            candidates_by_task[key] = candidates
+            executed.extend(plan_executed)
+            issues.extend(plan_issues)
 
         for task in tasks:
             if not candidates_by_task[_task_key(task)]:
@@ -326,6 +329,265 @@ class NoveltyWorkflow:
             "issues": issues,
         }
 
+    async def _retrieve_arxiv_plan(
+        self,
+        plan: SearchPlan,
+        key: tuple[str, str],
+    ) -> tuple[
+        tuple[str, str],
+        list[CompiledQuery],
+        list[WorkflowIssue],
+        list[SearchHit],
+    ]:
+        """arXiv 单工具路径（含 zh 未配置 X-MOL 时的原有行为）。"""
+
+        if self.services.search_tool is None:
+            return (
+                key,
+                [],
+                [
+                    WorkflowIssue(
+                        node="retrieve_candidates",
+                        code="search_tool_unavailable",
+                        message="当前未配置可用的 SearchTool，无法召回候选文献",
+                        task_id=plan.task_id,
+                    )
+                ],
+                [],
+            )
+        try:
+            compiled = self.services.query_adapter.compile(plan)
+        except Exception as exc:
+            return key, [], [self._compile_issue(plan, exc)], []
+
+        plan_executed: list[CompiledQuery] = []
+        plan_issues: list[WorkflowIssue] = []
+        unique_hits: dict[str, SearchHit] = {}
+        for query in compiled:
+            try:
+                hits = await _invoke(
+                    self.services.search_tool.search,
+                    query.query,
+                    limit=self.config.candidate_limit_per_task,
+                )
+                resolved_hits = list(await _resolve(hits))
+                plan_executed.append(query)
+            except Exception as exc:
+                plan_issues.append(self._query_issue(plan, query, exc))
+                continue
+            for hit in resolved_hits:
+                candidate_key = _candidate_key(hit)
+                if candidate_key not in unique_hits:
+                    unique_hits[candidate_key] = hit
+            if len(unique_hits) >= self.config.candidate_limit_per_task:
+                break
+        candidates = list(unique_hits.values())[
+            : self.config.candidate_limit_per_task
+        ]
+        return key, plan_executed, plan_issues, candidates
+
+    async def _retrieve_xmol_plan(
+        self,
+        plan: SearchPlan,
+        point: NoveltyPoint | None,
+        key: tuple[str, str],
+    ) -> tuple[
+        tuple[str, str],
+        list[CompiledQuery],
+        list[WorkflowIssue],
+        list[SearchHit],
+    ]:
+        """X-MOL 中文检索：预检 token 过期，401/过期时按兜底策略降级。"""
+
+        plan_executed: list[CompiledQuery] = []
+        plan_issues: list[WorkflowIssue] = []
+        auth_failed = False
+
+        expiry = self.services.xmol_search_tool.token_expiry()
+        if expiry is not None:
+            remaining = expiry - datetime.now(UTC)
+            if remaining <= timedelta(0):
+                auth_failed = True
+            elif remaining < timedelta(days=self.config.xmol_expiry_warning_days):
+                plan_issues.append(
+                    WorkflowIssue(
+                        node="retrieve_candidates",
+                        code="xmol_token_expiring",
+                        message=(
+                            f"X-MOL token 将在 {max(remaining.days, 0)} 天后过期，"
+                            "请更新 XMOL_COOKIES"
+                        ),
+                        severity=IssueSeverity.WARNING,
+                        task_id=plan.task_id,
+                    )
+                )
+
+        candidates: list[SearchHit] = []
+        if not auth_failed:
+            try:
+                compiled = self.services.xmol_query_adapter.compile(plan)
+            except Exception as exc:
+                return key, [], [self._compile_issue(plan, exc)], []
+            unique_hits: dict[str, SearchHit] = {}
+            for query in compiled:
+                try:
+                    hits = await _invoke(
+                        self.services.xmol_search_tool.search,
+                        query.query,
+                        limit=self.config.candidate_limit_per_task,
+                    )
+                    resolved_hits = list(await _resolve(hits))
+                    plan_executed.append(query)
+                except XmolAuthError:
+                    auth_failed = True
+                    break
+                except Exception as exc:
+                    plan_issues.append(self._query_issue(plan, query, exc))
+                    continue
+                for hit in resolved_hits:
+                    candidate_key = _candidate_key(hit)
+                    if candidate_key not in unique_hits:
+                        unique_hits[candidate_key] = hit
+                if len(unique_hits) >= self.config.candidate_limit_per_task:
+                    break
+            candidates = list(unique_hits.values())[
+                : self.config.candidate_limit_per_task
+            ]
+
+        if auth_failed:
+            fallback_executed, fallback_issues, fallback_candidates = (
+                await self._xmol_auth_fallback(plan, point)
+            )
+            plan_executed.extend(fallback_executed)
+            plan_issues.extend(fallback_issues)
+            candidates = fallback_candidates
+
+        if candidates and self.services.xmol_metadata_tool is not None:
+            self.services.xmol_metadata_tool.register_hits(candidates)
+        return key, plan_executed, plan_issues, candidates
+
+    async def _xmol_auth_fallback(
+        self,
+        plan: SearchPlan,
+        point: NoveltyPoint | None,
+    ) -> tuple[list[CompiledQuery], list[WorkflowIssue], list[SearchHit]]:
+        """X-MOL 鉴权失效时用查新点英文表述在 arXiv 补一轮检索（默认开启）。"""
+
+        arxiv_tool = self.services.search_tool
+        if not self.config.xmol_fallback_to_arxiv or arxiv_tool is None:
+            return (
+                [],
+                [
+                    WorkflowIssue(
+                        node="retrieve_candidates",
+                        code="xmol_auth_failed",
+                        message=(
+                            "X-MOL 会话失效（token 过期或 401），中文文献未覆盖；"
+                            "未启用英文 arXiv 兜底或 arXiv 工具缺失"
+                        ),
+                        severity=IssueSeverity.WARNING,
+                        task_id=plan.task_id,
+                    )
+                ],
+                [],
+            )
+
+        queries = build_expansion_queries(point) if point is not None else []
+        if not queries:
+            return (
+                [],
+                [
+                    WorkflowIssue(
+                        node="retrieve_candidates",
+                        code="xmol_auth_failed",
+                        message=(
+                            "X-MOL 会话失效，中文文献未覆盖；查新点缺少英文表述，"
+                            "无法执行 arXiv 兜底"
+                        ),
+                        severity=IssueSeverity.WARNING,
+                        task_id=plan.task_id,
+                    )
+                ],
+                [],
+            )
+
+        plan_executed: list[CompiledQuery] = []
+        plan_issues: list[WorkflowIssue] = []
+        unique_hits: dict[str, SearchHit] = {}
+        for index, query in enumerate(queries, start=1):
+            try:
+                hits = await _invoke(
+                    arxiv_tool.search,
+                    query,
+                    limit=self.config.candidate_limit_per_task,
+                )
+                resolved_hits = list(await _resolve(hits))
+            except Exception as exc:
+                plan_issues.append(
+                    WorkflowIssue(
+                        node="retrieve_candidates",
+                        code="search_query_failed",
+                        message=f"arXiv 兜底查询 {plan.task_id} 失败：{exc}",
+                        task_id=plan.task_id,
+                    )
+                )
+                continue
+            plan_executed.append(
+                CompiledQuery(
+                    database="arxiv",
+                    task_id=plan.task_id,
+                    novelty_point_id=plan.novelty_point_id,
+                    strategy_id=f"xmol-fallback-{index}",
+                    level="fallback",
+                    query=query,
+                )
+            )
+            for hit in resolved_hits:
+                candidate_key = _candidate_key(hit)
+                if candidate_key not in unique_hits:
+                    unique_hits[candidate_key] = hit
+            if len(unique_hits) >= self.config.candidate_limit_per_task:
+                break
+        candidates = list(unique_hits.values())[
+            : self.config.candidate_limit_per_task
+        ]
+        plan_issues.append(
+            WorkflowIssue(
+                node="retrieve_candidates",
+                code="xmol_auth_failed",
+                message=(
+                    "X-MOL 会话失效（token 过期或 401），中文文献未覆盖；"
+                    "已用英文 arXiv 兜底检索"
+                ),
+                severity=IssueSeverity.WARNING,
+                task_id=plan.task_id,
+            )
+        )
+        return plan_executed, plan_issues, candidates
+
+    @staticmethod
+    def _compile_issue(plan: SearchPlan, exc: Exception) -> WorkflowIssue:
+        return WorkflowIssue(
+            node="retrieve_candidates",
+            code="query_compile_failed",
+            message=f"查询编译 {plan.novelty_point_id} / {plan.task_id} 失败：{exc}",
+            task_id=plan.task_id,
+        )
+
+    @staticmethod
+    def _query_issue(
+        plan: SearchPlan, query: CompiledQuery, exc: Exception
+    ) -> WorkflowIssue:
+        return WorkflowIssue(
+            node="retrieve_candidates",
+            code="search_query_failed",
+            message=(
+                f"数据库查询 {plan.novelty_point_id} / {plan.task_id} / "
+                f"{query.strategy_id} 失败：{exc}"
+            ),
+            task_id=plan.task_id,
+        )
+
     async def _parallel_research(self, state: NoveltyState) -> dict[str, Any]:
         tasks = state.get("research_tasks", [])
         if not tasks:
@@ -352,7 +614,8 @@ class NoveltyWorkflow:
                     candidates = state.get("candidates_by_task", {}).get(
                         _task_key(task), []
                     )
-                    result_value = self.services.research_agent.research(
+                    result_value = await _invoke(
+                        self.services.research_agent.research,
                         task,
                         point,
                         candidates,

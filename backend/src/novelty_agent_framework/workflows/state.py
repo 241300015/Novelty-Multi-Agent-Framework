@@ -62,6 +62,9 @@ class NoveltyWorkflowConfig:
     max_concurrency: int = 4
     minimum_evidence_per_point: int = 1
     candidate_limit_per_task: int = 8
+    retrieval_concurrency: int = 2
+    xmol_fallback_to_arxiv: bool = True
+    xmol_expiry_warning_days: int = 7
 
     def __post_init__(self) -> None:
         if self.max_rounds < 1:
@@ -72,6 +75,8 @@ class NoveltyWorkflowConfig:
             raise ValueError("minimum_evidence_per_point 必须至少为 1")
         if self.candidate_limit_per_task < 1:
             raise ValueError("candidate_limit_per_task 必须至少为 1")
+        if self.retrieval_concurrency < 1:
+            raise ValueError("retrieval_concurrency 必须至少为 1")
 
 
 @dataclass(frozen=True)
@@ -87,3 +92,6 @@ class NoveltyWorkflowServices:
     search_tool: SearchTool | None = None
     full_text_tool: FullTextTool | None = None
     metadata_tool: MetadataTool | None = None
+    xmol_search_tool: SearchTool | None = None
+    xmol_metadata_tool: MetadataTool | None = None
+    xmol_query_adapter: QueryAdapter | None = None

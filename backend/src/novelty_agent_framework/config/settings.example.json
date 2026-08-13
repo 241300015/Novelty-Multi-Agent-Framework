@@ -12,6 +12,7 @@
   "workflow": {
     "max_rounds": 2,
     "max_concurrency": 4,
+    "retrieval_concurrency": 2,
     "minimum_evidence_per_point": 1
   },
   "tools": {
@@ -26,6 +27,19 @@
       "title_similarity_threshold": 0.6,
       "max_reference_searches": 15,
       "keyword_limit": 5
+    },
+    "xmol": {
+      "enabled": false,
+      "cookie_env": "XMOL_COOKIES",
+      "base_url": "https://www.x-mol.net",
+      "min_interval": 1.0,
+      "timeout": 20.0,
+      "max_retries": 2,
+      "page_size": 30,
+      "search_field": 0,
+      "candidate_limit": 8,
+      "fallback_to_arxiv": true,
+      "expiry_warning_days": 7
     }
   },
   "models": {
@@ -81,7 +95,7 @@
   },
   "agents": {
     "coordinator": {
-      "model": "glm4.7",
+      "model": "deepseek-flash",
       "temperature": 0.2,
       "prompts": [
         "coordinator/plan",

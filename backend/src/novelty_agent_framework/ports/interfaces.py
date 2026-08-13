@@ -35,6 +35,7 @@ class SearchHit:
     year: int | None = None
     doi: str | None = None
     url: str | None = None
+    language: str | None = None
 
 
 @dataclass(frozen=True)

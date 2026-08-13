@@ -28,6 +28,8 @@ from ..tools import (
     ArxivFullTextTool,
     ArxivMetadataTool,
     ArxivSearchTool,
+    XmolMetadataTool,
+    XmolSearchTool,
 )
 from ..workflows import NoveltyWorkflow, NoveltyWorkflowConfig, NoveltyWorkflowServices
 
@@ -139,6 +141,27 @@ def build_tools(
     return search, ArxivFullTextTool(client=client), ArxivMetadataTool(client=client)
 
 
+def build_xmol_tools(
+    config: Mapping[str, Any],
+) -> tuple[XmolSearchTool | None, XmolMetadataTool | None]:
+    """按配置构建 X-MOL 检索/元数据工具；未启用时返回 (None, None)。"""
+
+    xmol_cfg = config.get("tools", {}).get("xmol", {})
+    if not xmol_cfg.get("enabled", False):
+        return None, None
+    search = XmolSearchTool(
+        cookie_string=os.getenv(xmol_cfg.get("cookie_env", "XMOL_COOKIES")) or None,
+        access_token=os.getenv("XMOL_ACCESS_TOKEN") or None,
+        base_url=xmol_cfg.get("base_url", "https://www.x-mol.net"),
+        min_interval=float(xmol_cfg.get("min_interval", 1.0)),
+        timeout=float(xmol_cfg.get("timeout", 20.0)),
+        max_retries=int(xmol_cfg.get("max_retries", 2)),
+        page_size=int(xmol_cfg.get("page_size", 30)),
+        search_field=int(xmol_cfg.get("search_field", 0)),
+    )
+    return search, XmolMetadataTool()
+
+
 def build_workflow(
     config: Mapping[str, Any] | None = None,
     *,
@@ -156,6 +179,8 @@ def build_workflow(
         raw, registry, prompts, arxiv_cfg=arxiv_cfg
     )
     search_tool, full_text_tool, metadata_tool = build_tools(raw)
+    xmol_search_tool, xmol_metadata_tool = build_xmol_tools(raw)
+    xmol_cfg = raw.get("tools", {}).get("xmol", {})
 
     workflow_cfg = raw.get("workflow", {})
     return NoveltyWorkflow(
@@ -168,6 +193,11 @@ def build_workflow(
             search_tool=search_tool,
             full_text_tool=full_text_tool,
             metadata_tool=metadata_tool,
+            xmol_search_tool=xmol_search_tool,
+            xmol_metadata_tool=xmol_metadata_tool,
+            xmol_query_adapter=(
+                AdapterFactory.create("xmol") if xmol_search_tool is not None else None
+            ),
         ),
         config=NoveltyWorkflowConfig(
             max_rounds=int(workflow_cfg.get("max_rounds", 2)),
@@ -176,6 +206,13 @@ def build_workflow(
                 workflow_cfg.get("minimum_evidence_per_point", 1)
             ),
             candidate_limit_per_task=int(arxiv_cfg.get("candidate_limit", 8)),
+            retrieval_concurrency=int(workflow_cfg.get("retrieval_concurrency", 2)),
+            xmol_fallback_to_arxiv=bool(
+                xmol_cfg.get("fallback_to_arxiv", True)
+            ),
+            xmol_expiry_warning_days=int(
+                xmol_cfg.get("expiry_warning_days", 7)
+            ),
         ),
     )
 

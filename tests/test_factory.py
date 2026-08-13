@@ -42,7 +42,7 @@ def test_load_config_default_contains_models_and_agents():
     config = load_config()
     assert "models" in config
     assert "agents" in config
-    assert config["agents"]["coordinator"]["model"] == "glm4.7"
+    assert config["agents"]["coordinator"]["model"] == "deepseek-flash"
 
 
 def test_build_workflow_wires_role_models(monkeypatch):
@@ -125,3 +125,37 @@ def test_build_workflow_injects_arxiv_tools_when_enabled():
     assert workflow.services.full_text_tool is not None
     assert workflow.services.metadata_tool is not None
     assert workflow.config.candidate_limit_per_task == 5
+
+
+def test_xmol_tools_disabled_by_default():
+    workflow = build_workflow(BASE_CONFIG)
+
+    assert workflow.services.xmol_search_tool is None
+    assert workflow.services.xmol_metadata_tool is None
+    assert workflow.services.xmol_query_adapter is None
+    assert workflow.config.xmol_fallback_to_arxiv is True
+    assert workflow.config.xmol_expiry_warning_days == 7
+
+
+def test_build_workflow_injects_xmol_tools_when_enabled(monkeypatch):
+    monkeypatch.setenv(
+        "XMOL_COOKIES",
+        "ACCESS_TOKEN_NAME_FOR_EN=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE4MTI1NjQxMjJ9.sig; a=b",
+    )
+    config = json.loads(json.dumps(BASE_CONFIG))
+    config["tools"] = {
+        "arxiv": {"enabled": False},
+        "xmol": {
+            "enabled": True,
+            "min_interval": 0.0,
+            "fallback_to_arxiv": False,
+        },
+    }
+
+    workflow = build_workflow(config)
+
+    assert workflow.services.xmol_search_tool is not None
+    assert workflow.services.xmol_metadata_tool is not None
+    assert workflow.services.xmol_query_adapter is not None
+    assert workflow.config.xmol_fallback_to_arxiv is False
+    assert workflow.config.xmol_expiry_warning_days == 7

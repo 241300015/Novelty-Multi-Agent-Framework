@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 from typing import Any, Protocol
 
@@ -17,12 +18,14 @@ from ..schemas import (
     BrowserToolArguments,
     WebSearchRequest,
     WebSearchToolArguments,
+    ResearchExecutionContext,
 )
 from .browser import BrowserTool
 from .reference_reader import ReferenceArtifactReaderTool
 from .structured_retrieval import StructuredSourceRetrievalTool
 from .web_search import WebSearchTool
 from .web_security import redact_web_error
+from .chinese_open_routes import ChineseOpenRoute
 
 
 class ResearcherTool(Protocol):
@@ -74,13 +77,24 @@ class ResearcherToolRegistry:
         tool_name: str,
         arguments: dict[str, Any],
         *,
-        scope: TaskResearchRequest,
+        scope: TaskResearchRequest | None = None,
+        context: ResearchExecutionContext | None = None,
     ) -> ResearcherToolObservation:
         started = time.monotonic()
         try:
+            if context is None:
+                if scope is None:
+                    raise ValueError("research execution context is required")
+                request = scope
+            else:
+                request = context.request
+                if tool_name not in context.sandbox_policy.allowed_tools:
+                    raise PermissionError(f"tool {tool_name!r} is not allowed by sandbox policy")
             tool = self.get(tool_name)
             validated = tool.args_schema.model_validate(arguments)
-            return await tool.ainvoke(validated, scope=scope)
+            if context is not None:
+                _enforce_sandbox_arguments(tool_name, validated, context)
+            return await tool.ainvoke(validated, scope=request)
         except Exception as exc:
             return ResearcherToolObservation(
                 tool_name=tool_name,
@@ -98,6 +112,16 @@ class StructuredRetrievalResearcherTool:
 
     def __init__(self, tools_by_source: dict[str, StructuredSourceRetrievalTool]) -> None:
         self.tools_by_source = dict(tools_by_source)
+        descriptors = [
+            tool.source.descriptor.model_dump(mode="json")
+            for tool in self.tools_by_source.values()
+            if tool.source.descriptor is not None
+        ]
+        if descriptors:
+            self.description = (
+                "按 source_id 调用已启用的结构化学术来源。安全来源能力："
+                + json.dumps(descriptors, ensure_ascii=False, sort_keys=True)
+            )
 
     async def ainvoke(
         self,
@@ -173,11 +197,18 @@ class WebSearchResearcherTool:
     description = "发现通用网页来源并保存可审计正文；搜索摘要不能直接引用。"
     args_schema = WebSearchToolArguments
 
-    def __init__(self, tool: WebSearchTool) -> None:
+    def __init__(self, tool: WebSearchTool, routes: dict[str, ChineseOpenRoute] | None = None) -> None:
         self.tool = tool
+        self.routes = dict(routes or {})
 
     async def ainvoke(self, arguments: WebSearchToolArguments, *, scope: TaskResearchRequest) -> ResearcherToolObservation:
         started = time.monotonic()
+        if arguments.route_id:
+            try:
+                route = self.routes[arguments.route_id]
+            except KeyError as exc:
+                raise ValueError(f"web route {arguments.route_id!r} is unavailable") from exc
+            arguments = arguments.model_copy(update={"include_domains": route.domains})
         bundle = await self.tool.ainvoke(
             WebSearchRequest(
                 subject_paper_id=scope.subject_paper_id,
@@ -245,3 +276,26 @@ def _json_arguments(arguments: Any) -> dict[str, Any]:
         for key, value in arguments.items()
         if value is None or isinstance(value, (str, int, float, bool, list, dict))
     }
+
+
+def _enforce_sandbox_arguments(
+    tool_name: str, arguments: StrictModel, context: ResearchExecutionContext
+) -> None:
+    payload = arguments.model_dump(mode="python")
+    forbidden = {
+        "paper_id", "subject_paper_id", "run_id", "task_id", "novelty_point_id",
+        "api_key", "authorization", "cookie", "path", "url",
+    }
+    if forbidden & {key.casefold() for key in payload}:
+        raise PermissionError("tool arguments contain sandbox-controlled identity, credential, URL, or path fields")
+    policy = context.sandbox_policy
+    if tool_name == "structured_source_retrieval":
+        source_id = str(payload.get("source_id", "")).lower()
+        if not source_id or (
+            policy.allowed_source_ids and source_id not in policy.allowed_source_ids
+        ):
+            raise PermissionError(f"source {source_id!r} is not allowed by sandbox policy")
+    if tool_name == "web_search" and payload.get("route_id"):
+        route_id = str(payload["route_id"])
+        if route_id not in policy.allowed_web_routes:
+            raise PermissionError(f"web route {route_id!r} is not allowed by sandbox policy")

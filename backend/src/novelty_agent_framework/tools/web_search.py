@@ -25,7 +25,9 @@ from ..schemas import (
     WebSearchRequest,
     Work,
     WorkType,
+    PublicationStage,
 )
+from .chinese_open_routes import ChineseOpenRoute
 from .reference_identity import merge_manifest, normalize_doi, stable_id, work_identity
 from .web_security import redact_web_error, validate_public_url
 
@@ -41,23 +43,30 @@ class WebSearchTool:
         max_results: int = 5,
         max_raw_content_chars: int = 50_000,
         url_validator: Callable[[str], Awaitable[str]] = validate_public_url,
+        route_catalog: dict[str, ChineseOpenRoute] | None = None,
     ) -> None:
         self.provider = provider
         self.reference_store = reference_store
         self.max_results = max_results
         self.max_raw_content_chars = max_raw_content_chars
         self.url_validator = url_validator
+        self.route_catalog = dict(route_catalog or {})
 
     async def ainvoke(self, request: WebSearchRequest) -> ResearchBundle:
         request = WebSearchRequest.model_validate(request)
         args = request.arguments
+        route = self.route_catalog.get(args.route_id or "")
+        if args.route_id and route is None:
+            raise ValueError(f"unknown web route {args.route_id!r}")
+        if route is not None and set(args.include_domains) - set(route.domains):
+            raise ValueError("web route domains cannot be expanded by tool arguments")
         started = datetime.now(timezone.utc)
         execution_id = stable_id(
             "exec", request.run_id, self.provider.provider_id, args.query,
             str(started.timestamp()),
         )
         try:
-            provider_args = args.model_dump(mode="python")
+            provider_args = args.model_dump(mode="python", exclude={"route_id"})
             provider_args["max_results"] = min(args.max_results, self.max_results)
             response = await self.provider.search(WebSearchProviderRequest(**provider_args))
         except Exception as exc:
@@ -108,11 +117,14 @@ class WebSearchTool:
             )
             work_id = stable_id("wrk", identity)
             record_id = stable_id("src", source_id, url)
+            stage = route.publication_stage if route else PublicationStage.UNKNOWN
             work = Work(
                 work_id=work_id,
                 work_type=WorkType.WEBPAGE,
                 title=hit.title,
                 identifiers=identifiers,
+                publication_stage=stage,
+                publication_stage_provenance=(f"configured web route {route.route_id}" if route else None),
             )
             record = SourceRecord(
                 source_record_id=record_id,
@@ -128,7 +140,19 @@ class WebSearchTool:
                 observed_at=now,
                 raw_metadata=hit.metadata,
                 provenance={"provider": self.provider.provider_id, "original_url": hit.url},
+                publication_stage=stage,
+                publication_stage_provenance=(f"configured web route {route.route_id}" if route else None),
             )
+            if route:
+                record = record.model_copy(
+                    update={
+                        "provenance": {
+                            **record.provenance,
+                            "web_route_id": route.route_id,
+                            "route_automation": route.automation,
+                        }
+                    }
+                )
             works.append(work)
             records.append(record)
             result_refs.append(

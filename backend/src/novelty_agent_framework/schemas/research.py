@@ -9,6 +9,7 @@ from pydantic import Field, StringConstraints, model_validator
 
 from .domain import EvidenceCard, NoveltyPoint, ResearchTask, StrictModel
 from .references import ArtifactRole, Evidence, ResearchBundle
+from .search_audit import QueryRevisionAudit, SearchScopeAudit
 
 NonEmptyStr = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
@@ -113,6 +114,8 @@ class TaskResearchResult(StrictModel):
     evidence_cards: list[EvidenceCard] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     steps_used: int = Field(ge=0)
+    search_scope_audit: SearchScopeAudit | None = None
+    query_revisions: list[QueryRevisionAudit] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_bindings(self) -> TaskResearchResult:

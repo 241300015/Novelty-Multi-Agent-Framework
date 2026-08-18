@@ -15,15 +15,21 @@
     "minimum_evidence_per_point": 1
   },
   "task_researcher": {
-    "max_steps": 18,
-    "max_tool_calls": 14,
+    "max_steps": 22,
+    "max_tool_calls": 18,
     "max_chars_per_read": 8000,
     "max_total_read_chars": 48000,
     "per_tool_limits": {
-      "structured_source_retrieval": 1,
-      "web_search": 3,
+      "structured_source_retrieval": 3,
+      "web_search": 4,
       "browser": 4,
       "reference_artifact_reader": 8
+    },
+    "per_source_limits": {
+      "structured_source_retrieval": {
+        "arxiv": 1,
+        "openalex": 2
+      }
     }
   },
   "web_search": {
@@ -53,7 +59,19 @@
     "block_resource_types": ["image", "media", "font"]
   },
   "retrieval": {
-    "active_source": "arxiv",
+    "enabled_sources": ["arxiv", "openalex"],
+    "source_routes": {
+      "zh": {
+        "preferred": ["openalex"],
+        "fallback": ["arxiv"],
+        "max_sources_per_task": 2
+      },
+      "en": {
+        "preferred": ["arxiv", "openalex"],
+        "fallback": [],
+        "max_sources_per_task": 2
+      }
+    },
     "candidate_limit_per_task": 8,
     "candidate_excerpt_chars": 2000,
     "sources": {
@@ -63,11 +81,82 @@
         "timeout": 20.0,
         "max_retries": 2
       },
+      "openalex": {
+        "enabled": true,
+        "base_url": "https://api.openalex.org",
+        "api_key_env": "OPENALEX_API_KEY",
+        "require_api_key": true,
+        "timeout": 20.0,
+        "max_retries": 2,
+        "per_page": 50,
+        "max_results": 50,
+        "use_semantic_search": false
+      },
       "null_catalog": {
         "enabled": true,
         "testing_only": true
       }
     }
+  },
+  "crossref": {
+    "enabled": true,
+    "base_url": "https://api.crossref.org",
+    "contact_email_env": "CROSSREF_CONTACT_EMAIL",
+    "timeout": 15.0,
+    "max_retries": 2,
+    "min_interval": 0.2
+  },
+  "researcher_sandbox": {
+    "enabled": true,
+    "identity_id": "agent_researcher_v1",
+    "display_name": "Novelty Research Sandbox Assistant",
+    "identity_type": "automated_research_assistant",
+    "public_contact_uri": null,
+    "locale": "zh-CN",
+    "timezone": "Asia/Shanghai",
+    "allow_login": false,
+    "allow_registration": false,
+    "allow_payment": false,
+    "allow_file_upload": false,
+    "allow_download": false,
+    "allow_arbitrary_code": false
+  },
+  "chinese_open_literature": {
+    "enabled": true,
+    "routes": [
+      {
+        "route_id": "chinaxiv",
+        "domains": ["chinaxiv.org"],
+        "disciplines": ["science", "engineering", "medicine", "interdisciplinary"],
+        "publication_stage": "preprint",
+        "access_model": "open",
+        "automation": "web_search_browser"
+      },
+      {
+        "route_id": "paper_edu",
+        "domains": ["paper.edu.cn"],
+        "disciplines": ["science", "engineering", "education", "management"],
+        "publication_stage": "unknown",
+        "access_model": "open_or_limited",
+        "automation": "web_search_browser"
+      },
+      {
+        "route_id": "ncpssd",
+        "domains": ["ncpssd.cn"],
+        "disciplines": ["humanities", "social_science"],
+        "publication_stage": "unknown",
+        "access_model": "registration_for_some_content",
+        "automation": "public_metadata_only"
+      },
+      {
+        "route_id": "nstl",
+        "domains": ["nstl.gov.cn"],
+        "disciplines": ["science", "engineering", "agriculture", "medicine"],
+        "publication_stage": "unknown",
+        "access_model": "registration_or_request",
+        "automation": "public_metadata_only"
+      }
+    ]
   },
   "models": {
     "glm4.7": {

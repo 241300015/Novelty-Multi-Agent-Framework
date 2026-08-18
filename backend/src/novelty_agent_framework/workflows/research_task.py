@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import datetime
 from dataclasses import dataclass, field
 from typing import Any, TypedDict
 
@@ -26,8 +27,12 @@ from ..schemas import (
     TaskResearchResult,
     TaskResearchStatus,
     ArtifactRole,
+    ResearchExecutionContext,
+    SearchScopeAudit,
+    QueryRevisionAudit,
 )
 from ..tools import ResearcherToolRegistry
+from ..sandbox import ResearcherSandbox
 
 
 @dataclass(frozen=True)
@@ -44,6 +49,8 @@ class TaskResearcherConfig:
             "reference_artifact_reader": 8,
         }
     )
+    per_source_limits: dict[str, dict[str, int]] = field(default_factory=dict)
+    default_lookback_years: int | None = 15
 
     def __post_init__(self) -> None:
         if min(
@@ -53,6 +60,8 @@ class TaskResearcherConfig:
             self.max_total_read_chars,
         ) < 1:
             raise ValueError("researcher budgets must be positive")
+        if self.default_lookback_years is not None and self.default_lookback_years < 1:
+            raise ValueError("default_lookback_years must be positive or null")
 
 
 class TaskResearchState(TypedDict, total=False):
@@ -66,10 +75,12 @@ class TaskResearchState(TypedDict, total=False):
     steps_used: int
     tool_calls: int
     per_tool_calls: dict[str, int]
+    per_source_calls: dict[str, int]
     call_history: list[str]
     total_read_chars: int
     force_partial: bool
     result: TaskResearchResult
+    execution_context: ResearchExecutionContext
 
 
 class TaskResearcherWorkflow:
@@ -80,11 +91,19 @@ class TaskResearcherWorkflow:
         *,
         reference_store: ReferenceStore | None = None,
         config: TaskResearcherConfig | None = None,
+        sandbox: ResearcherSandbox | None = None,
+        source_routes: dict[str, dict[str, Any]] | None = None,
+        web_route_ids: set[str] | None = None,
+        credential_aliases: set[str] | None = None,
     ) -> None:
         self.agent = agent
         self.tools = tools
         self.reference_store = reference_store or ReferenceStore()
         self.config = config or TaskResearcherConfig()
+        self.sandbox = sandbox or ResearcherSandbox()
+        self.source_routes = dict(source_routes or {})
+        self.web_route_ids = set(web_route_ids or set())
+        self.credential_aliases = set(credential_aliases or set())
         self.graph = self._build_graph()
 
     def _build_graph(self):
@@ -110,6 +129,17 @@ class TaskResearcherWorkflow:
 
     async def ainvoke(self, request: TaskResearchRequest) -> TaskResearchResult:
         request = TaskResearchRequest.model_validate(request)
+        allowed_sources = self._allowed_sources(request)
+        allowed_routes = (
+            self.web_route_ids if request.research_task.language.lower().startswith("zh") else set()
+        )
+        execution_context = self.sandbox.create_context(
+            request,
+            allowed_tools=set(self.tools.names),
+            allowed_source_ids=allowed_sources,
+            allowed_web_routes=allowed_routes,
+            credential_aliases=self.credential_aliases,
+        )
         final = await self.graph.ainvoke(
             {
                 "request": request,
@@ -121,12 +151,29 @@ class TaskResearcherWorkflow:
                 "steps_used": 0,
                 "tool_calls": 0,
                 "per_tool_calls": {},
+                "per_source_calls": {},
                 "call_history": [],
                 "total_read_chars": 0,
                 "force_partial": False,
+                "execution_context": execution_context,
             }
         )
         return final["result"]
+
+    def _allowed_sources(self, request: TaskResearchRequest) -> set[str]:
+        all_sources = set(
+            self.config.per_source_limits.get("structured_source_retrieval", {})
+        )
+        if "structured_source_retrieval" in self.tools.names:
+            tool = self.tools.get("structured_source_retrieval")
+            all_sources.update(getattr(tool, "tools_by_source", {}))
+        route = self.source_routes.get(request.research_task.language) or self.source_routes.get("default")
+        if not route:
+            return all_sources
+        ordered = list(dict.fromkeys([*route.get("preferred", []), *route.get("fallback", [])]))
+        limit = int(route.get("max_sources_per_task", len(ordered) or len(all_sources)))
+        selected = set(ordered[:limit])
+        return selected or all_sources
 
     async def _decide_action(self, state: TaskResearchState) -> dict[str, Any]:
         steps = state.get("steps_used", 0)
@@ -181,9 +228,13 @@ class TaskResearcherWorkflow:
         )
         warnings = list(state.get("warnings", []))
         per_tool = dict(state.get("per_tool_calls", {}))
+        per_source = dict(state.get("per_source_calls", {}))
         limit = self.config.per_tool_limits.get(
             action.tool_name, self.config.max_tool_calls
         )
+        source_id = str(arguments.get("source_id", "")).lower()
+        source_budget_key = f"{action.tool_name}:{source_id}" if source_id else ""
+        source_limit = self.config.per_source_limits.get(action.tool_name, {}).get(source_id)
         if normalized in state.get("call_history", []):
             observation = _failed_observation(
                 action.tool_name, arguments, "duplicate tool call rejected"
@@ -192,13 +243,19 @@ class TaskResearcherWorkflow:
             observation = _failed_observation(
                 action.tool_name, arguments, "per-tool call budget exhausted"
             )
+        elif source_limit is not None and per_source.get(source_budget_key, 0) >= source_limit:
+            observation = _failed_observation(
+                action.tool_name, arguments, "per-source call budget exhausted"
+            )
         else:
             observation = await self.tools.execute(
                 action.tool_name,
                 arguments,
-                scope=state["request"],
+                context=state["execution_context"],
             )
             per_tool[action.tool_name] = per_tool.get(action.tool_name, 0) + 1
+            if source_budget_key:
+                per_source[source_budget_key] = per_source.get(source_budget_key, 0) + 1
         bundles = list(state.get("research_bundles", []))
         reads = list(state.get("read_results", []))
         total_read = state.get("total_read_chars", 0)
@@ -228,6 +285,7 @@ class TaskResearcherWorkflow:
             "warnings": warnings,
             "tool_calls": state.get("tool_calls", 0) + 1,
             "per_tool_calls": per_tool,
+            "per_source_calls": per_source,
             "call_history": [*state.get("call_history", []), normalized],
             "total_read_chars": total_read,
         }
@@ -253,6 +311,8 @@ class TaskResearcherWorkflow:
                 evidence_cards=cards,
                 warnings=[*state.get("warnings", []), *warnings],
                 steps_used=state.get("steps_used", 0),
+                search_scope_audit=self._scope_audit(state),
+                query_revisions=_query_revisions(state.get("research_bundles", [])),
             )
         }
 
@@ -266,8 +326,38 @@ class TaskResearcherWorkflow:
                 read_results=state.get("read_results", []),
                 warnings=state.get("warnings", []),
                 steps_used=state.get("steps_used", 0),
+                search_scope_audit=self._scope_audit(state),
+                query_revisions=_query_revisions(state.get("research_bundles", [])),
             )
         }
+
+    def _scope_audit(self, state: TaskResearchState) -> SearchScopeAudit:
+        request = state["request"]
+        context = state["execution_context"]
+        used = sorted(
+            {
+                execution.source_id
+                for bundle in state.get("research_bundles", [])
+                for execution in bundle.search_executions
+            }
+        )
+        year = datetime.now().year
+        return SearchScopeAudit(
+            task_id=request.research_task.task_id,
+            language=request.research_task.language,
+            disciplines=[],
+            geographic_scope=[],
+            start_year=(year - self.config.default_lookback_years if self.config.default_lookback_years else None),
+            end_year=year,
+            document_types=[],
+            sources_planned=sorted(context.sandbox_policy.allowed_source_ids),
+            sources_actually_used=used,
+            rationale=(
+                f"configured default lookback of {self.config.default_lookback_years} years"
+                if self.config.default_lookback_years
+                else "all years available from each executed source"
+            ),
+        )
 
 
 def compile_evidence_drafts(
@@ -371,6 +461,7 @@ def compile_evidence_drafts(
                 relevance=draft.relevance,
                 confidence=draft.confidence,
                 evidence_ids=[item.evidence_id for item in card_evidence],
+                publication_stage=works[draft.work_id].publication_stage.value,
             )
         )
         evidence.extend(card_evidence)
@@ -396,6 +487,27 @@ def _failed_observation(
         succeeded=False,
         error=error,
     )
+
+
+def _query_revisions(bundles: list[ResearchBundle]) -> list[QueryRevisionAudit]:
+    revisions: list[QueryRevisionAudit] = []
+    for bundle in bundles:
+        previous = None
+        for execution in bundle.search_executions:
+            if previous is not None and not previous.results:
+                revisions.append(
+                    QueryRevisionAudit(
+                        revision_id=_stable_id(
+                            "qrev", previous.execution_id, execution.execution_id
+                        ),
+                        source_id=execution.source_id,
+                        previous_execution_id=previous.execution_id,
+                        reason="zero_results",
+                        changed_filters={"next_query": execution.query},
+                    )
+                )
+            previous = execution
+    return revisions
 
 
 def _safe_error(exc: Exception) -> str:

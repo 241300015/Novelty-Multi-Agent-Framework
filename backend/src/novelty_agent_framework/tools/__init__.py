@@ -34,6 +34,15 @@ from .web_search_providers import (
     default_web_search_provider_registry,
 )
 from .web_security import WebSecurityError, redact_web_error, validate_public_url
+from .openalex import OpenAlexSearchTool, build_openalex_source
+from .openalex_adapter import OpenAlexQueryAdapter, map_openalex_work, reconstruct_abstract
+from .crossref import CrossrefMetadataResolver, build_crossref_resolver
+from .chinese_open_routes import (
+    ChineseOpenRoute,
+    ScholarlyPageMetadata,
+    ScholarlyPageMetadataExtractor,
+    build_route_catalog,
+)
 from .structured_retrieval import (
     StructuredRetrievalAdapter,
     StructuredSourceRetrievalTool,
@@ -88,6 +97,17 @@ __all__ = [
     "normalize_url",
     "stable_id",
     "work_identity",
+    "OpenAlexSearchTool",
+    "OpenAlexQueryAdapter",
+    "build_openalex_source",
+    "map_openalex_work",
+    "reconstruct_abstract",
+    "CrossrefMetadataResolver",
+    "build_crossref_resolver",
+    "ChineseOpenRoute",
+    "ScholarlyPageMetadata",
+    "ScholarlyPageMetadataExtractor",
+    "build_route_catalog",
     "RendererFactory",
     "ReportRenderer",
     "ReportRenderError",

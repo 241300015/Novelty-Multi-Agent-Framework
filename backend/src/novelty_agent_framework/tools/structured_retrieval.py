@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from typing import Any, TypeVar, cast
 
 from ..persistence import ReferenceStore
-from ..ports import FullText, SearchHit, SearchPlanner
+from ..ports import FullText, SearchHit, SearchPlanner, ScholarlyMetadataResolver
 from ..schemas import (
     AccessStatus,
     Artifact,
@@ -20,6 +20,7 @@ from ..schemas import (
     ContentExtent,
     ExternalIdentifier,
     ReferenceManifest,
+    PublicationStage,
     ResearchBundle,
     SearchExecution,
     SearchExecutionStatus,
@@ -31,6 +32,7 @@ from ..schemas import (
     Work,
     WorkType,
 )
+from ..schemas.scholarly import BibliographicCandidate
 from .adapter import CompiledQuery
 from .retrieval_sources import RetrievalSource
 from .reference_identity import (
@@ -40,6 +42,7 @@ from .reference_identity import (
     normalize_url,
     stable_id,
 )
+from .scholarly_metadata import enrich_search_hit
 
 T = TypeVar("T")
 
@@ -113,6 +116,20 @@ class StructuredRetrievalAdapter:
             authors=list(hit.authors),
             publication_year=hit.year,
             identifiers=identifiers,
+            publication_stage=(
+                PublicationStage.RETRACTED
+                if hit.raw_metadata.get("is_retracted")
+                else PublicationStage.PREPRINT
+                if source_id == "arxiv"
+                else PublicationStage.UNKNOWN
+            ),
+            publication_stage_provenance=(
+                "OpenAlex is_retracted"
+                if hit.raw_metadata.get("is_retracted")
+                else "arXiv source"
+                if source_id == "arxiv"
+                else None
+            ),
         )
         record = SourceRecord(
             source_record_id=record_id,
@@ -128,7 +145,9 @@ class StructuredRetrievalAdapter:
             landing_url=hit.url,
             full_text_url=hit.full_text_url,
             access_status=(
-                AccessStatus.METADATA_ONLY
+                AccessStatus.FULL_TEXT_AVAILABLE
+                if hit.full_text_url
+                else AccessStatus.METADATA_ONLY
                 if hit.abstract
                 else AccessStatus.DISCOVERED
             ),
@@ -138,6 +157,20 @@ class StructuredRetrievalAdapter:
                 "adapter": "structured_retrieval",
                 "identity_basis": work_key.split(":", 1)[0],
             },
+            publication_stage=(
+                PublicationStage.RETRACTED
+                if hit.raw_metadata.get("is_retracted")
+                else PublicationStage.PREPRINT
+                if source_id == "arxiv"
+                else PublicationStage.UNKNOWN
+            ),
+            publication_stage_provenance=(
+                "OpenAlex is_retracted"
+                if hit.raw_metadata.get("is_retracted")
+                else "arXiv source"
+                if source_id == "arxiv"
+                else None
+            ),
         )
         return work, record, warnings
 
@@ -156,6 +189,7 @@ class StructuredSourceRetrievalTool:
         candidate_limit: int = 8,
         full_text_limit: int = 8,
         max_concurrency: int = 4,
+        scholarly_metadata_resolver: ScholarlyMetadataResolver | None = None,
     ) -> None:
         if source.query_adapter is None:
             raise ValueError("RetrievalSource.query_adapter is required")
@@ -169,6 +203,7 @@ class StructuredSourceRetrievalTool:
         self.candidate_limit = candidate_limit
         self.full_text_limit = full_text_limit
         self.max_concurrency = max_concurrency
+        self.scholarly_metadata_resolver = scholarly_metadata_resolver
         self.source_id = source.source_id
         self.adapter = StructuredRetrievalAdapter()
 
@@ -192,7 +227,9 @@ class StructuredSourceRetrievalTool:
         compiled, warnings = self._compile_strategies(plan)
         pending, failed, unique_hits = await self._search(compiled, request)
         enriched_hits, acquisition_warnings = await self._enrich_metadata(unique_hits)
+        enriched_hits, resolver_warnings = await self._enrich_scholarly_metadata(enriched_hits)
         warnings.extend(acquisition_warnings)
+        warnings.extend(resolver_warnings)
 
         observed_at = datetime.now(timezone.utc)
         mapped: dict[str, tuple[Work, SourceRecord]] = {}
@@ -257,6 +294,11 @@ class StructuredSourceRetrievalTool:
             if pair is None or not hit.abstract.strip():
                 continue
             work, record = pair
+            if work.publication_stage == PublicationStage.RETRACTED:
+                warnings.append(
+                    f"work {work.work_id} is retracted; abstract evidence artifact was not created"
+                )
+                continue
             artifact = self._try_save_artifact(
                 request.subject_paper_id,
                 work=work,
@@ -491,6 +533,41 @@ class StructuredSourceRetrievalTool:
                 for (key, hit), (result_key, value, warning) in zip(hits, results)
                 if key == result_key and value is None and warning is None
             ],
+        )
+
+    async def _enrich_scholarly_metadata(
+        self, hits: dict[str, SearchHit]
+    ) -> tuple[dict[str, SearchHit], list[str]]:
+        if self.scholarly_metadata_resolver is None:
+            return hits, []
+
+        async def enrich(key: str, hit: SearchHit):
+            try:
+                if hit.doi:
+                    resolved = await self.scholarly_metadata_resolver.resolve_doi(hit.doi)
+                elif hit.title and hit.year and hit.authors:
+                    matches = await self.scholarly_metadata_resolver.match_bibliographic(
+                        BibliographicCandidate(
+                            title=hit.title,
+                            authors=list(hit.authors),
+                            publication_year=hit.year,
+                        )
+                    )
+                    # 文本匹配只接受唯一高置信候选，避免静默误合并。
+                    resolved = matches[0] if len(matches) == 1 else None
+                else:
+                    return key, hit, []
+            except Exception as exc:
+                return key, hit, [f"scholarly metadata {hit.document_id}: {_safe_error(exc)}"]
+            if resolved is None:
+                return key, hit, []
+            enriched, warnings = enrich_search_hit(hit, resolved)
+            return key, enriched, warnings
+
+        values = await asyncio.gather(*(enrich(key, hit) for key, hit in hits.items()))
+        return (
+            {key: hit for key, hit, _ in values},
+            [warning for _, _, warnings in values for warning in warnings],
         )
 
     def _try_save_artifact(

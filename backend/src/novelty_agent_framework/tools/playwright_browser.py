@@ -27,6 +27,9 @@ class PlaywrightBrowserConfig:
     action_timeout_ms: int = 5_000
     block_resource_types: tuple[str, ...] = ("image", "media", "font")
     same_origin_navigation: bool = True
+    user_agent: str = "NoveltyResearchBot/0.1"
+    locale: str = "zh-CN"
+    timezone_id: str = "Asia/Shanghai"
 
 
 class PlaywrightBrowserClient:
@@ -59,6 +62,9 @@ class PlaywrightBrowserClient:
             context = await browser.new_context(
                 accept_downloads=False,
                 service_workers="block",
+                user_agent=self.config.user_agent,
+                locale=self.config.locale,
+                timezone_id=self.config.timezone_id,
             )
             page = await context.new_page()
             initial_origin = _origin(request.url)

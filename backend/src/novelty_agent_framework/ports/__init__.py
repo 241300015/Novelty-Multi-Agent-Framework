@@ -15,6 +15,7 @@ from .interfaces import (
 )
 from .browser import BrowserClient
 from .web import WebSearchProvider
+from .scholarly import ScholarlyMetadataResolver
 
 __all__ = [
     "EvidenceValidator",
@@ -32,4 +33,5 @@ __all__ = [
     "ValidationResult",
     "BrowserClient",
     "WebSearchProvider",
+    "ScholarlyMetadataResolver",
 ]

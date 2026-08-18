@@ -38,7 +38,10 @@ from ..tools import (
     WebSearchProviderRegistry,
     default_web_search_provider_registry,
     build_null_catalog_source,
+    build_crossref_resolver,
+    build_route_catalog,
 )
+from ..sandbox import ResearcherSandbox
 from ..persistence import ReferenceStore
 from ..workflows import (
     NoveltyWorkflow,
@@ -118,11 +121,15 @@ def build_web_search_tool(
     if provider is None:
         return None
     web_cfg = config.get("web_search", {})
+    route_catalog = build_route_catalog(
+        copy.deepcopy(dict(config.get("chinese_open_literature", {})))
+    )
     return WebSearchTool(
         provider,
         reference_store or ReferenceStore(),
         max_results=int(web_cfg.get("max_results", 5)),
         max_raw_content_chars=int(web_cfg.get("max_raw_content_chars", 50_000)),
+        route_catalog=route_catalog,
     )
 
 
@@ -233,6 +240,7 @@ def build_source_registry() -> RetrievalSourceRegistry:
     registry = RetrievalSourceRegistry()
     registry.register("arxiv", _build_arxiv_source_lazily)
     registry.register("null_catalog", build_null_catalog_source)
+    registry.register("openalex", _build_openalex_source_lazily)
     return registry
 
 
@@ -244,25 +252,63 @@ def _build_arxiv_source_lazily(config: Mapping[str, Any]) -> RetrievalSource:
     return build_arxiv_source(config)
 
 
+def _build_openalex_source_lazily(config: Mapping[str, Any]) -> RetrievalSource:
+    from ..tools.openalex import build_openalex_source
+
+    return build_openalex_source(config)
+
+
+def build_retrieval_sources(
+    config: Mapping[str, Any],
+    *,
+    source_registry: RetrievalSourceRegistry | None = None,
+) -> dict[str, RetrievalSource]:
+    retrieval = _normalized_retrieval_config(config)
+    if "active_source" in retrieval and "enabled_sources" in retrieval:
+        raise ValueError("retrieval.active_source and enabled_sources cannot both be set")
+    enabled = retrieval.get("enabled_sources")
+    if enabled is None:
+        enabled = [str(retrieval.get("active_source", "arxiv"))]
+    if not isinstance(enabled, list) or not enabled or not all(isinstance(item, str) for item in enabled):
+        raise ValueError("retrieval.enabled_sources must be a non-empty string list")
+    if len(set(enabled)) != len(enabled):
+        raise ValueError("retrieval.enabled_sources contains duplicates")
+    sources = retrieval.get("sources", {})
+    if not isinstance(sources, Mapping):
+        raise ValueError("retrieval.sources 必须是对象映射")
+    registry = source_registry or build_source_registry()
+    built: dict[str, RetrievalSource] = {}
+    for source_id in enabled:
+        if source_id not in sources:
+            raise ValueError(f"启用检索来源 {source_id!r} 未在 retrieval.sources 中配置")
+        source_config = sources[source_id]
+        if not isinstance(source_config, Mapping):
+            raise ValueError(f"retrieval.sources.{source_id} 必须是对象映射")
+        if not source_config.get("enabled", False):
+            raise ValueError(f"启用检索来源 {source_id!r} 已被禁用")
+        built[source_id] = registry.build(source_id, source_config)
+    for language, route in retrieval.get("source_routes", {}).items():
+        if not isinstance(route, Mapping):
+            raise ValueError(f"retrieval.source_routes.{language} must be an object")
+        routed = [*route.get("preferred", []), *route.get("fallback", [])]
+        unknown = set(routed) - set(built)
+        if unknown:
+            raise ValueError(f"source route {language!r} references disabled or unknown sources {sorted(unknown)}")
+        limit = int(route.get("max_sources_per_task", len(routed) or len(built)))
+        if limit < 1:
+            raise ValueError("max_sources_per_task must be positive")
+    return built
+
+
 def build_retrieval_source(
     config: Mapping[str, Any],
     *,
     source_registry: RetrievalSourceRegistry | None = None,
 ) -> RetrievalSource:
-    retrieval = _normalized_retrieval_config(config)
-    source_id = str(retrieval.get("active_source", "arxiv"))
-    sources = retrieval.get("sources", {})
-    if not isinstance(sources, Mapping):
-        raise ValueError("retrieval.sources 必须是对象映射")
-    if source_id not in sources:
-        raise ValueError(f"活动检索来源 {source_id!r} 未在 retrieval.sources 中配置")
-    source_config = sources[source_id]
-    if not isinstance(source_config, Mapping):
-        raise ValueError(f"retrieval.sources.{source_id} 必须是对象映射")
-    if not source_config.get("enabled", False):
-        raise ValueError(f"活动检索来源 {source_id!r} 已被禁用")
-    registry = source_registry or build_source_registry()
-    return registry.build(source_id, source_config)
+    sources = build_retrieval_sources(config, source_registry=source_registry)
+    if len(sources) != 1:
+        raise ValueError("build_retrieval_source requires exactly one enabled source")
+    return next(iter(sources.values()))
 
 
 def build_tools(config: Mapping[str, Any]):
@@ -315,35 +361,46 @@ def build_workflow(
     coordinator, research, point_extractor, search_planner = build_agents(
         raw, registry, prompts, retrieval_cfg=retrieval_cfg
     )
-    source = build_retrieval_source(raw, source_registry=source_registry)
+    sources = build_retrieval_sources(raw, source_registry=source_registry)
 
     workflow_cfg = raw.get("workflow", {})
     store = ReferenceStore()
     reader = ReferenceArtifactReaderTool(store)
     researcher_tools = [ReferenceReaderResearcherTool(reader)]
-    if source.search_tool is not None:
-        retrieval_tool = StructuredSourceRetrievalTool(
+    scholarly_resolver = build_crossref_resolver(raw.get("crossref", {}))
+    retrieval_tools = {
+        source_id: StructuredSourceRetrievalTool(
             search_planner=search_planner,
             source=source,
             reference_store=store,
             candidate_limit=int(retrieval_cfg.get("candidate_limit_per_task", 8)),
             full_text_limit=int(retrieval_cfg.get("full_text_limit_per_task", 8)),
             max_concurrency=int(workflow_cfg.get("max_concurrency", 4)),
+            scholarly_metadata_resolver=scholarly_resolver,
         )
+        for source_id, source in sources.items()
+        if source.search_tool is not None
+    }
+    if retrieval_tools:
         researcher_tools.insert(
             0,
-            StructuredRetrievalResearcherTool(
-                {source.source_id: retrieval_tool}
-            ),
+            StructuredRetrievalResearcherTool(retrieval_tools),
         )
     web_search_tool = build_web_search_tool(raw, reference_store=store)
     if web_search_tool is not None:
-        researcher_tools.insert(-1, WebSearchResearcherTool(web_search_tool))
+        researcher_tools.insert(
+            -1,
+            WebSearchResearcherTool(
+                web_search_tool, getattr(web_search_tool, "route_catalog", {})
+            ),
+        )
     browser_tool = build_browser_tool(raw, reference_store=store)
     if browser_tool is not None:
         researcher_tools.insert(-1, BrowserResearcherTool(browser_tool))
     tool_registry = ResearcherToolRegistry(researcher_tools)
     budget_cfg = raw.get("task_researcher", {})
+    sandbox_cfg = raw.get("researcher_sandbox", {})
+    route_catalog = build_route_catalog(raw.get("chinese_open_literature", {}))
     task_researcher = TaskResearcherWorkflow(
         research,
         tool_registry,
@@ -366,7 +423,27 @@ def build_workflow(
                     },
                 )
             ),
+            per_source_limits={
+                key: dict(value)
+                for key, value in budget_cfg.get("per_source_limits", {}).items()
+            },
         ),
+        sandbox=ResearcherSandbox(
+            identity_id=str(sandbox_cfg.get("identity_id", "agent_researcher_v1")),
+            locale=str(sandbox_cfg.get("locale", "zh-CN")),
+            timezone=str(sandbox_cfg.get("timezone", "Asia/Shanghai")),
+            public_contact_uri=sandbox_cfg.get("public_contact_uri"),
+        ),
+        source_routes=dict(retrieval_cfg.get("source_routes", {})),
+        web_route_ids=set(route_catalog),
+        credential_aliases={
+            value
+            for value, enabled in {
+                "openalex": "openalex" in sources,
+                "tavily": web_search_tool is not None,
+            }.items()
+            if enabled
+        },
     )
     return NoveltyWorkflow(
         NoveltyWorkflowServices(

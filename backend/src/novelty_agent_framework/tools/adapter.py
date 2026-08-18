@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 from ..schemas import SearchConcept, SearchPlan
 
-_TOKEN = re.compile(r"C\d+(?![A-Za-z0-9_])|AND(?![A-Za-z0-9_])|OR(?![A-Za-z0-9_])|[()]")
+_TOKEN = re.compile(r"C\d+(?![A-Za-z0-9_])|AND(?![A-Za-z0-9_])|OR(?![A-Za-z0-9_])|NOT(?![A-Za-z0-9_])|[()]")
 _CONCEPT_ID = re.compile(r"C\d+")
 
 
@@ -75,7 +75,9 @@ class QueryAdapter(ABC):
 
         for token in tokens:
             if expects_operand:
-                if token == "(":
+                if token == "NOT":
+                    output.append(token)
+                elif token == "(":
                     depth += 1
                     output.append(token)
                 elif _CONCEPT_ID.fullmatch(token):

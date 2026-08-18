@@ -42,6 +42,8 @@ from .references import (
     SourceRecord,
     Work,
     WorkType,
+    PublicationStage,
+    RetrievalSourceDescriptor,
 )
 from .research import (
     CallToolAction,
@@ -76,6 +78,9 @@ from .web_tools import (
     WebSearchRequest,
     WebSearchToolArguments,
 )
+from .sandbox import ResearchExecutionContext, ResearcherSandboxPolicy, ResearcherVirtualIdentity
+from .search_audit import QueryRevisionAudit, SearchScopeAudit
+from .scholarly import BibliographicCandidate, ResolvedScholarlyMetadata
 
 __all__ = [
     "ConclusionLevel",
@@ -118,6 +123,8 @@ __all__ = [
     "SourceRecord",
     "Work",
     "WorkType",
+    "PublicationStage",
+    "RetrievalSourceDescriptor",
     "WorkflowIssue",
     "CallToolAction",
     "EvidenceCardDraft",
@@ -148,4 +155,11 @@ __all__ = [
     "WebSearchProviderResponse",
     "WebSearchRequest",
     "WebSearchToolArguments",
+    "ResearchExecutionContext",
+    "ResearcherSandboxPolicy",
+    "ResearcherVirtualIdentity",
+    "QueryRevisionAudit",
+    "SearchScopeAudit",
+    "BibliographicCandidate",
+    "ResolvedScholarlyMetadata",
 ]

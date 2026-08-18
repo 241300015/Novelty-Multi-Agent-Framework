@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import StrEnum
 from math import isfinite
 from pathlib import PurePosixPath
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from pydantic import Field, StringConstraints, field_validator, model_validator
 
@@ -29,6 +29,27 @@ class WorkType(StrEnum):
     DATASET = "dataset"
     SOFTWARE = "software"
     OTHER = "other"
+
+
+class PublicationStage(StrEnum):
+    PREPRINT = "preprint"
+    ACCEPTED_MANUSCRIPT = "accepted_manuscript"
+    PUBLISHED = "published"
+    RETRACTED = "retracted"
+    UNKNOWN = "unknown"
+
+
+class RetrievalSourceDescriptor(StrictModel):
+    source_id: NonEmptyStr
+    display_name: NonEmptyStr
+    languages: list[NonEmptyStr] = Field(default_factory=list)
+    document_types: list[NonEmptyStr] = Field(default_factory=list)
+    access_model: Literal["open", "free_quota", "registration", "licensed", "unknown"]
+    has_structured_api: bool
+    has_metadata: bool
+    has_abstract: bool
+    has_full_text: bool
+    notes: list[NonEmptyStr] = Field(default_factory=list)
 
 
 class SourceKind(StrEnum):
@@ -125,6 +146,8 @@ class Work(StrictModel):
     language: NonEmptyStr | None = None
     identifiers: list[ExternalIdentifier] = Field(default_factory=list)
     canonical_source_record_id: NonEmptyStr | None = None
+    publication_stage: PublicationStage = PublicationStage.UNKNOWN
+    publication_stage_provenance: NonEmptyStr | None = None
 
     @field_validator("publication_year")
     @classmethod
@@ -156,6 +179,8 @@ class SourceRecord(StrictModel):
     raw_metadata: JsonObject = Field(default_factory=dict)
     observed_at: datetime
     provenance: JsonObject = Field(default_factory=dict)
+    publication_stage: PublicationStage = PublicationStage.UNKNOWN
+    publication_stage_provenance: NonEmptyStr | None = None
 
     @field_validator("publication_year")
     @classmethod

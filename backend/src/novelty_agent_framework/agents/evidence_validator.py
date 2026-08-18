@@ -62,6 +62,15 @@ class DefaultEvidenceValidator:
 
             key = (card.novelty_point_id, self._normalize_title(card.document_title))
             candidates.setdefault(key, []).append(card)
+            if card.publication_stage == "preprint":
+                issues.append(
+                    (
+                        "preprint_evidence",
+                        f"Evidence Card {card.card_id} 仅标识为预印本，关键判断应补充已发表来源",
+                        "warning",
+                        card.task_id,
+                    )
+                )
 
         accepted: list[EvidenceCard] = []
         for duplicates in candidates.values():
@@ -95,6 +104,8 @@ class DefaultEvidenceValidator:
         task = task_by_key.get((card.novelty_point_id, card.task_id))
         if task is None:
             return "task_id 不属于当前工作流"
+        if card.publication_stage == "retracted":
+            return "撤稿记录不得作为支持性证据"
         if task.novelty_point_id != card.novelty_point_id:
             return "查新点与调研任务不一致"
         if card.confidence < self.config.minimum_confidence:

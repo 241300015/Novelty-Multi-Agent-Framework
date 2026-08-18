@@ -10,7 +10,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from ..ports import SearchHit, SearchTool
-from ..schemas import SearchConcept
+from ..schemas import SearchConcept, RetrievalSourceDescriptor
 from .adapter import QueryAdapter, QueryAdapterError
 from .retrieval_sources import RetrievalSource
 
@@ -55,4 +55,16 @@ def build_null_catalog_source(config: Mapping[str, Any]) -> RetrievalSource:
         search_tool=NullSearchTool(),
         full_text_tool=None,
         metadata_tool=None,
+        descriptor=RetrievalSourceDescriptor(
+            source_id="null_catalog",
+            display_name="Null Catalog",
+            languages=["testing"],
+            document_types=["none"],
+            access_model="unknown",
+            has_structured_api=False,
+            has_metadata=False,
+            has_abstract=False,
+            has_full_text=False,
+            notes=["offline testing source; always empty"],
+        ),
     )

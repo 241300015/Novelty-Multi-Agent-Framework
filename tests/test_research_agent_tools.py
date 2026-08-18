@@ -17,6 +17,7 @@ from novelty_agent_framework.schemas import (
     ResearchTask,
     TaskResearchRequest,
 )
+from novelty_agent_framework.sandbox import ResearcherSandbox
 
 QUOTE = "Dynamic neighbor sampling reduces communication overhead."
 
@@ -325,6 +326,28 @@ def test_decide_returns_strict_discriminated_action() -> None:
     )
     assert isinstance(action, CallToolAction)
     assert action.tool_name == "reference_artifact_reader"
+
+
+def test_decide_uses_one_system_message_with_whitelisted_runtime_identity() -> None:
+    client = AsyncSequenceModelClient(json.dumps({"action": "finish", "cards": []}))
+    request = TaskResearchRequest(
+        subject_paper_id="paper-1", run_id="run-1",
+        novelty_point=make_point(), research_task=make_task(),
+    )
+    context = ResearcherSandbox().create_context(
+        request, allowed_tools={"reference_artifact_reader"}, allowed_source_ids={"openalex"}
+    )
+    asyncio.run(NoveltyResearchAgent(model_client=client).decide({
+        "request": request, "execution_context": context,
+    }))
+    messages = client.calls[0]
+    system_messages = [item for item in messages if item.role == "system"]
+    assert len(system_messages) == 1
+    system = system_messages[0].content
+    assert "<runtime_identity>" in system
+    assert "is_human: false" in system
+    assert "has_novelty_search_qualification: false" in system
+    assert make_point().claim not in system
 
 
 def test_decide_repairs_invalid_json_once_then_fails() -> None:

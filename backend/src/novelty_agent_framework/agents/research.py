@@ -30,6 +30,7 @@ from ..schemas import (
     ResearchTask,
     ResearcherAction,
 )
+from ..sandbox import ResearcherSystemContextRenderer
 
 _ACTION_ADAPTER = TypeAdapter(ResearcherAction)
 
@@ -83,6 +84,7 @@ class NoveltyResearchAgent(LiteratureResearchAgent):
         """为单个 ResearchTask 产生一个严格 JSON 动作，不执行工具。"""
 
         request = state["request"]
+        execution_context = state.get("execution_context")
         payload = {
             "novelty_point": request.novelty_point.model_dump(mode="json"),
             "research_task": request.research_task.model_dump(mode="json"),
@@ -90,6 +92,11 @@ class NoveltyResearchAgent(LiteratureResearchAgent):
             "observations": state.get("observations", []),
             "steps_used": state.get("steps_used", 0),
             "remaining_budget": state.get("remaining_budget", {}),
+            "sandbox_summary": (
+                ResearcherSystemContextRenderer.public_summary(execution_context)
+                if execution_context is not None
+                else {}
+            ),
         }
         if self._prompts is not None:
             rendered = self._prompts.render(
@@ -106,6 +113,12 @@ class NoveltyResearchAgent(LiteratureResearchAgent):
                 "可调用已注册工具或提交 finish，不得编造引用。"
             )
             user = json.dumps(payload, ensure_ascii=False)
+        if execution_context is not None:
+            system = (
+                system.rstrip()
+                + "\n\n"
+                + ResearcherSystemContextRenderer.render(execution_context)
+            )
         messages = [
             ChatMessage(role="system", content=system),
             ChatMessage(role="user", content=user),

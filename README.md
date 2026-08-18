@@ -242,6 +242,22 @@ path = render_report(output_format="markdown", paper_name="paper-id")
 python -m novelty_agent_framework.main
 ```
 
+## 第五阶段：中文开放文献与 Researcher 沙箱
+
+结构化检索现在支持同时启用 arXiv 与 OpenAlex，并可按任务语言设置 preferred/fallback
+来源。中文路径以 OpenAlex 为结构化主入口，以 Crossref 做 DOI/题录校验；ChinaXiv、
+中国科技论文在线等只通过受审查域名的 WebSearch/Browser 公共页面访问。NCPSSD、NSTL
+等需要登录或申请的步骤返回人工接管，不注册账号、不绕过访问控制，也不调用 OpenAlex
+付费 PDF 接口。
+
+每个 `ResearchTask` 都会创建独立的 Researcher capability sandbox。运行身份明确为非人类、
+非持证、无机构隶属的自动化文献检索助理；工具、结构化来源、中文 route 和预算均在调用
+provider/browser 前强制校验。API Key 只由组合根注入，不写入模型上下文。
+
+生产环境启用 OpenAlex 时设置 `OPENALEX_API_KEY`；Crossref 的 `CROSSREF_CONTACT_EMAIL`
+必须是维护者控制的真实邮箱，未配置时省略 `mailto`。具体配置见
+`backend/src/novelty_agent_framework/config/settings.example.json`。
+
 ## 测试状态
 
 已确认 242 个非 live 测试通过（排除已知会在 TestClient 生命周期处挂起的
@@ -272,7 +288,7 @@ pytest -m live tests/test_live_arxiv_tools.py -s
 
 ## 当前限制
 
-- 只有 arXiv，中文文献覆盖不足；
+- OpenAlex 中文覆盖和语言检测并不等同于国内商业数据库，仍可能漏检；
 - SearchPlanner 偶尔输出非法 Strategy ID，重试一次仍可能失败；
 - Agent 内部使用同步模型 HTTP 调用，异步节点实际接近串行；
 - Coordinator 补检和汇总上下文过大，是主要输入 Token 来源；

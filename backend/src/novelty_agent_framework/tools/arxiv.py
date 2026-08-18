@@ -18,7 +18,7 @@ import httpx
 import pymupdf
 
 from ..ports import FullText, FullTextTool, MetadataTool, SearchHit, SearchTool
-from ..schemas import EvidenceSource, SearchConcept
+from ..schemas import EvidenceSource, SearchConcept, RetrievalSourceDescriptor
 from .adapter import QueryAdapter, QueryAdapterError
 from .retrieval_sources import RetrievalSource
 
@@ -305,8 +305,20 @@ def build_arxiv_source(config: Mapping[str, Any]) -> RetrievalSource:
     """从来源专用配置构建自洽的 arXiv 能力包。"""
 
     enabled = bool(config.get("enabled", False))
+    descriptor = RetrievalSourceDescriptor(
+        source_id="arxiv",
+        display_name="arXiv",
+        languages=["en", "multilingual"],
+        document_types=["preprint"],
+        access_model="open",
+        has_structured_api=True,
+        has_metadata=True,
+        has_abstract=True,
+        has_full_text=True,
+        notes=["preprint source; publication status must not be inferred"],
+    )
     if not enabled or config.get("adapter_only", False):
-        return RetrievalSource(source_id="arxiv", query_adapter=ArxivQueryAdapter())
+        return RetrievalSource(source_id="arxiv", query_adapter=ArxivQueryAdapter(), descriptor=descriptor)
     client = httpx.Client(
         timeout=float(config.get("timeout", 20.0)), follow_redirects=True
     )
@@ -320,4 +332,5 @@ def build_arxiv_source(config: Mapping[str, Any]) -> RetrievalSource:
         ),
         full_text_tool=ArxivFullTextTool(client=client),
         metadata_tool=ArxivMetadataTool(client=client),
+        descriptor=descriptor,
     )

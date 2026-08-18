@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from ..ports import FullTextTool, MetadataTool, SearchTool
+from ..schemas import RetrievalSourceDescriptor
 from .adapter import QueryAdapter
 
 
@@ -19,6 +20,7 @@ class RetrievalSource:
     search_tool: SearchTool | None = None
     full_text_tool: FullTextTool | None = None
     metadata_tool: MetadataTool | None = None
+    descriptor: RetrievalSourceDescriptor | None = None
 
     def __post_init__(self) -> None:
         source_id = self.source_id.strip().lower()

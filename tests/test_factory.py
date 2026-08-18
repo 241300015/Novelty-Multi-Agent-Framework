@@ -13,6 +13,7 @@ from novelty_agent_framework.workflows import NoveltyWorkflowServices, TaskResea
 from novelty_agent_framework.config import (
     build_web_search_provider,
     build_model_registry,
+    build_retrieval_sources,
     build_structured_source_retrieval_tool,
     build_workflow,
     load_config,
@@ -180,6 +181,42 @@ def test_build_structured_retrieval_tool_does_not_modify_workflow():
     assert tool.name == "structured_source_retrieval"
     assert tool.source_id == "null_catalog"
     assert tool.candidate_limit == 3
+
+
+def test_multi_source_build_and_legacy_single_source_compatibility():
+    config = {"retrieval": {
+        "enabled_sources": ["arxiv", "openalex"],
+        "sources": {
+            "arxiv": {"enabled": True, "adapter_only": True},
+            "openalex": {"enabled": True, "require_api_key": False},
+        },
+        "source_routes": {
+            "zh": {"preferred": ["openalex"], "fallback": ["arxiv"], "max_sources_per_task": 2}
+        },
+    }}
+    original = json.dumps(config, sort_keys=True)
+    assert tuple(build_retrieval_sources(config)) == ("arxiv", "openalex")
+    assert json.dumps(config, sort_keys=True) == original
+
+    legacy = {"retrieval": {"active_source": "null_catalog", "sources": {"null_catalog": {"enabled": True}}}}
+    assert tuple(build_retrieval_sources(legacy)) == ("null_catalog",)
+
+
+def test_multi_source_configuration_rejects_ambiguity_and_bad_routes():
+    both = {"retrieval": {
+        "active_source": "arxiv", "enabled_sources": ["arxiv"],
+        "sources": {"arxiv": {"enabled": True, "adapter_only": True}},
+    }}
+    with pytest.raises(ValueError, match="cannot both"):
+        build_retrieval_sources(both)
+
+    bad_route = {"retrieval": {
+        "enabled_sources": ["arxiv"],
+        "sources": {"arxiv": {"enabled": True, "adapter_only": True}},
+        "source_routes": {"zh": {"preferred": ["openalex"]}},
+    }}
+    with pytest.raises(ValueError, match="disabled or unknown"):
+        build_retrieval_sources(bad_route)
 
 
 def test_web_tools_are_disabled_by_default_and_key_is_dedicated(monkeypatch):

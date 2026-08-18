@@ -20,7 +20,10 @@ from ..schemas import (
     ContentExtent,
     ResearchBundle,
     SourceRecord,
+    ExternalIdentifier,
 )
+from .chinese_open_routes import ScholarlyPageMetadataExtractor
+from .reference_identity import normalize_doi
 from .reference_identity import merge_manifest, stable_id
 from .web_security import redact_web_error, validate_public_url
 
@@ -59,6 +62,22 @@ class BrowserTool:
         target = record.full_text_url or record.landing_url
         if not target:
             raise ValueError(f"source record {record.source_record_id!r} has no browseable URL")
+        if record.provenance.get("route_automation") == "public_metadata_only":
+            warning = "this source route permits public metadata only; login or application requires human handling"
+            result = BrowserAcquisitionResult(
+                source_record_id=record.source_record_id,
+                initial_url=target,
+                final_url=target,
+                status=BrowserStatus.REQUIRES_HUMAN,
+                warnings=[warning],
+            )
+            return ResearchBundle(
+                bundle_id=stable_id("bnd", request.run_id, record.source_record_id, "requires-human"),
+                producer=self.name,
+                works=[item for item in manifest.works if item.work_id == record.work_id],
+                source_records=[record],
+                warnings=[warning],
+            ), result
         initial_url = await self.url_validator(target)
         response = await self.client.acquire(
             BrowserClientRequest(url=initial_url, actions=request.arguments.actions)
@@ -66,6 +85,25 @@ class BrowserTool:
         final_url = await self.url_validator(response.final_url)
         now = datetime.now(timezone.utc)
         warnings = list(response.warnings)
+        scholarly = ScholarlyPageMetadataExtractor.extract(response.html)
+        warnings.extend(scholarly.warnings)
+        canonical_url = final_url
+        if scholarly.canonical_url:
+            try:
+                canonical_url = await self.url_validator(scholarly.canonical_url)
+            except Exception:
+                warnings.append("scholarly canonical URL failed safety validation")
+        pdf_url = record.full_text_url
+        if scholarly.pdf_url:
+            try:
+                pdf_url = await self.url_validator(scholarly.pdf_url)
+            except Exception:
+                warnings.append("scholarly PDF URL failed safety validation")
+        identifiers = list(record.identifiers)
+        if scholarly.doi:
+            doi = ExternalIdentifier(namespace="doi", value=normalize_doi(scholarly.doi))
+            if (doi.namespace, doi.value) not in {(item.namespace, item.value) for item in identifiers}:
+                identifiers.append(doi)
         artifacts: list[Artifact] = []
         if response.status in {BrowserStatus.SUCCEEDED, BrowserStatus.PARTIAL}:
             html = response.html.encode()[: self.max_html_bytes].decode("utf-8", errors="ignore")
@@ -91,8 +129,10 @@ class BrowserTool:
                 warnings.append("browser extracted no visible text")
         updated_record = record.model_copy(
             update={
-                "title": response.title.strip() or record.title,
-                "landing_url": final_url,
+                "title": scholarly.title or response.title.strip() or record.title,
+                "landing_url": canonical_url,
+                "full_text_url": pdf_url,
+                "identifiers": identifiers,
                 "access_status": (
                     AccessStatus.FULL_TEXT_ACQUIRED
                     if any(item.role == ArtifactRole.EXTRACTED_TEXT for item in artifacts)
@@ -103,7 +143,11 @@ class BrowserTool:
                     else record.access_status
                 ),
                 "observed_at": now,
-                "provenance": {**record.provenance, "browser_final_url": final_url},
+                "provenance": {
+                    **record.provenance,
+                    "browser_final_url": final_url,
+                    "scholarly_metadata": scholarly.model_dump(mode="json"),
+                },
             }
         )
         if artifacts or updated_record != record:

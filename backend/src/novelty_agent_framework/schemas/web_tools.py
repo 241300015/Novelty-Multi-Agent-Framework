@@ -24,6 +24,7 @@ class WebSearchToolArguments(StrictModel):
     end_date: date | None = None
     include_domains: list[NonEmptyStr] = Field(default_factory=list, max_length=10)
     exclude_domains: list[NonEmptyStr] = Field(default_factory=list, max_length=10)
+    route_id: NonEmptyStr | None = None
 
     @field_validator("include_domains", "exclude_domains")
     @classmethod

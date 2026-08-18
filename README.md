@@ -85,6 +85,23 @@ arXiv 是当前能力完整的结构化来源，但 Tool 不假设所有来源�
 
 ChinaXiv 接入状态：暂停，未注册为可用数据源。截至 2026-08-14，官网关键词检索仅验证到 HTML 表单，未发现可稳定直接调用的公开关键词 API；OAI-PMH 候选端点从当前网络返回“无权访问”而非 OAI XML，因而无法验证元数据收割、详情元数据和公开 PDF 契约。项目不会以网页爬虫或未经验证的协议假设冒充正式 ChinaXiv 支持。待取得官方接口文档或可稳定访问的 OAI-PMH 响应后再继续实现。
 
+### 可选 WebSearch 与 Browser
+
+网页工具默认关闭，核心安装不导入 Playwright，也不要求 Chromium 或 Tavily Key。
+启用时安装独立依赖并显式安装浏览器：
+
+```bash
+pip install -e ".[dev,web,webtools]"
+python -m playwright install chromium
+export TAVILY_API_KEY="..."
+```
+
+随后在配置中分别开启 `web_search.enabled` 和 `browser.enabled`。WebSearch 只负责
+发现并持久化网页来源；Browser 只能打开 Manifest 中已有的 `source_record_id`，
+不接受任意 URL、登录凭证、表单、脚本或文件传输。搜索摘要和 HTML 快照不能形成
+Evidence；正文必须保存为 `EXTRACTED_TEXT`，再经 Reader 精确引用。应用层 SSRF
+校验不能替代生产环境的容器与出口网络隔离。
+
 ## 项目结构
 
 ```text

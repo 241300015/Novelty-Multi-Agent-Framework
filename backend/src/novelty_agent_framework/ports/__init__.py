@@ -13,6 +13,8 @@ from .interfaces import (
     TaskResearcher,
     ValidationResult,
 )
+from .browser import BrowserClient
+from .web import WebSearchProvider
 
 __all__ = [
     "EvidenceValidator",
@@ -28,4 +30,6 @@ __all__ = [
     "SearchTool",
     "TaskResearcher",
     "ValidationResult",
+    "BrowserClient",
+    "WebSearchProvider",
 ]

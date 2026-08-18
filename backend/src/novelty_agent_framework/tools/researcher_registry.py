@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 import time
 from typing import Any, Protocol
 
@@ -14,9 +13,16 @@ from ..schemas import (
     StructuredRetrievalToolArguments,
     StructuredSourceRetrievalRequest,
     TaskResearchRequest,
+    BrowserAcquisitionRequest,
+    BrowserToolArguments,
+    WebSearchRequest,
+    WebSearchToolArguments,
 )
+from .browser import BrowserTool
 from .reference_reader import ReferenceArtifactReaderTool
 from .structured_retrieval import StructuredSourceRetrievalTool
+from .web_search import WebSearchTool
+from .web_security import redact_web_error
 
 
 class ResearcherTool(Protocol):
@@ -162,13 +168,73 @@ class ReferenceReaderResearcherTool:
         )
 
 
+class WebSearchResearcherTool:
+    name = "web_search"
+    description = "发现通用网页来源并保存可审计正文；搜索摘要不能直接引用。"
+    args_schema = WebSearchToolArguments
+
+    def __init__(self, tool: WebSearchTool) -> None:
+        self.tool = tool
+
+    async def ainvoke(self, arguments: WebSearchToolArguments, *, scope: TaskResearchRequest) -> ResearcherToolObservation:
+        started = time.monotonic()
+        bundle = await self.tool.ainvoke(
+            WebSearchRequest(
+                subject_paper_id=scope.subject_paper_id,
+                run_id=scope.run_id,
+                novelty_point=scope.novelty_point,
+                research_task=scope.research_task,
+                arguments=arguments,
+            )
+        )
+        succeeded = any(item.status.value in {"succeeded", "partial"} for item in bundle.search_executions)
+        return ResearcherToolObservation(
+            tool_name=self.name,
+            arguments=arguments.model_dump(mode="json"),
+            succeeded=succeeded,
+            summary=(f"发现 {len(bundle.works)} 个网页，保存 {len(bundle.artifacts)} 个制品，{len(bundle.warnings)} 条警告"),
+            payload={"bundle": bundle.model_dump(mode="json")},
+            error=(None if succeeded else (bundle.warnings[0] if bundle.warnings else "web search failed")),
+            elapsed_ms=int((time.monotonic() - started) * 1000),
+        )
+
+
+class BrowserResearcherTool:
+    name = "browser"
+    description = "按已有 SourceRecord ID 受限获取网页，不接受任意 URL。"
+    args_schema = BrowserToolArguments
+
+    def __init__(self, tool: BrowserTool) -> None:
+        self.tool = tool
+
+    async def ainvoke(self, arguments: BrowserToolArguments, *, scope: TaskResearchRequest) -> ResearcherToolObservation:
+        started = time.monotonic()
+        bundle, result = await self.tool.ainvoke(
+            BrowserAcquisitionRequest(
+                subject_paper_id=scope.subject_paper_id,
+                run_id=scope.run_id,
+                novelty_point=scope.novelty_point,
+                research_task=scope.research_task,
+                arguments=arguments,
+            )
+        )
+        succeeded = result.status.value in {"succeeded", "partial", "requires_human"}
+        return ResearcherToolObservation(
+            tool_name=self.name,
+            arguments=arguments.model_dump(mode="json"),
+            succeeded=succeeded,
+            summary=f"浏览状态 {result.status.value}，保存 {len(result.artifact_ids)} 个制品",
+            payload={
+                "bundle": bundle.model_dump(mode="json"),
+                "browser_result": result.model_dump(mode="json"),
+            },
+            error=(None if succeeded else "browser acquisition failed"),
+            elapsed_ms=int((time.monotonic() - started) * 1000),
+        )
+
+
 def _safe_error(exc: Exception) -> str:
-    message = re.sub(
-        r"(?i)(api[_-]?key|authorization|cookie)\s*[:=]\s*\S+",
-        r"\1=<redacted>",
-        str(exc),
-    )
-    return f"{type(exc).__name__}: {message}"[:1000]
+    return f"{type(exc).__name__}: {redact_web_error(exc)}"[:1000]
 
 
 def _json_arguments(arguments: Any) -> dict[str, Any]:

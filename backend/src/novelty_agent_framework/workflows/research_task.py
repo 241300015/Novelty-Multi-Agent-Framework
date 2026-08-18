@@ -25,19 +25,22 @@ from ..schemas import (
     TaskResearchRequest,
     TaskResearchResult,
     TaskResearchStatus,
+    ArtifactRole,
 )
 from ..tools import ResearcherToolRegistry
 
 
 @dataclass(frozen=True)
 class TaskResearcherConfig:
-    max_steps: int = 12
-    max_tool_calls: int = 10
+    max_steps: int = 18
+    max_tool_calls: int = 14
     max_chars_per_read: int = 8_000
     max_total_read_chars: int = 48_000
     per_tool_limits: dict[str, int] = field(
         default_factory=lambda: {
             "structured_source_retrieval": 1,
+            "web_search": 3,
+            "browser": 4,
             "reference_artifact_reader": 8,
         }
     )
@@ -199,8 +202,11 @@ class TaskResearcherWorkflow:
         bundles = list(state.get("research_bundles", []))
         reads = list(state.get("read_results", []))
         total_read = state.get("total_read_chars", 0)
-        if observation.succeeded and "bundle" in observation.payload:
-            bundles.append(ResearchBundle.model_validate(observation.payload["bundle"]))
+        if "bundle" in observation.payload:
+            try:
+                bundles.append(ResearchBundle.model_validate(observation.payload["bundle"]))
+            except Exception as exc:
+                warnings.append(f"invalid tool bundle ignored: {_safe_error(exc)}")
         if observation.succeeded and "read_result" in observation.payload:
             read = ReferenceReadResult.model_validate(
                 observation.payload["read_result"]
@@ -297,6 +303,15 @@ def compile_evidence_drafts(
             artifact = artifacts.get(read.artifact_id)
             if artifact is None or artifact.work_id != draft.work_id:
                 warnings.append(f"read {quote.read_id} artifact binding is invalid")
+                continue
+            if artifact.role not in {
+                ArtifactRole.ABSTRACT,
+                ArtifactRole.FULL_TEXT,
+                ArtifactRole.EXTRACTED_TEXT,
+            }:
+                warnings.append(
+                    f"artifact {artifact.artifact_id} role {artifact.role.value} cannot form evidence"
+                )
                 continue
             start = read.char_start + local_start
             end = start + len(quote.quote)

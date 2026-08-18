@@ -22,6 +22,10 @@ from ..agents import (
     SearchPlannerAgent,
 )
 from ..tools import (
+    BrowserResearcherTool,
+    BrowserTool,
+    PlaywrightBrowserClient,
+    PlaywrightBrowserConfig,
     ReferenceArtifactReaderTool,
     ReferenceReaderResearcherTool,
     ResearcherToolRegistry,
@@ -29,6 +33,10 @@ from ..tools import (
     RetrievalSourceRegistry,
     StructuredSourceRetrievalTool,
     StructuredRetrievalResearcherTool,
+    WebSearchResearcherTool,
+    WebSearchTool,
+    WebSearchProviderRegistry,
+    default_web_search_provider_registry,
     build_null_catalog_source,
 )
 from ..persistence import ReferenceStore
@@ -78,6 +86,80 @@ def _resolve_api_key(raw: Mapping[str, Any]) -> str | None:
 
 def build_prompt_library(root: str | Path | None = None) -> PromptLibrary:
     return PromptLibrary(root or PROMPTS_ROOT)
+
+
+def build_web_search_provider_registry() -> WebSearchProviderRegistry:
+    return default_web_search_provider_registry()
+
+
+def build_web_search_provider(
+    config: Mapping[str, Any],
+    *,
+    provider_registry: WebSearchProviderRegistry | None = None,
+):
+    web_cfg = copy.deepcopy(dict(config.get("web_search", {})))
+    if not web_cfg.get("enabled", False):
+        return None
+    provider_id = str(web_cfg.get("provider", "tavily"))
+    return (provider_registry or build_web_search_provider_registry()).build(
+        provider_id, web_cfg
+    )
+
+
+def build_web_search_tool(
+    config: Mapping[str, Any],
+    *,
+    reference_store: ReferenceStore | None = None,
+    provider_registry: WebSearchProviderRegistry | None = None,
+):
+    provider = build_web_search_provider(
+        config, provider_registry=provider_registry
+    )
+    if provider is None:
+        return None
+    web_cfg = config.get("web_search", {})
+    return WebSearchTool(
+        provider,
+        reference_store or ReferenceStore(),
+        max_results=int(web_cfg.get("max_results", 5)),
+        max_raw_content_chars=int(web_cfg.get("max_raw_content_chars", 50_000)),
+    )
+
+
+def build_browser_client(config: Mapping[str, Any]):
+    browser_cfg = config.get("browser", {})
+    if not browser_cfg.get("enabled", False):
+        return None
+    engine = str(browser_cfg.get("engine", "chromium"))
+    if engine != "chromium":
+        raise ValueError("only the chromium browser engine is supported")
+    return PlaywrightBrowserClient(
+        PlaywrightBrowserConfig(
+            headless=bool(browser_cfg.get("headless", True)),
+            navigation_timeout_ms=int(browser_cfg.get("navigation_timeout_ms", 20_000)),
+            action_timeout_ms=int(browser_cfg.get("action_timeout_ms", 5_000)),
+            block_resource_types=tuple(browser_cfg.get("block_resource_types", ["image", "media", "font"])),
+            same_origin_navigation=bool(browser_cfg.get("same_origin_navigation", True)),
+        )
+    )
+
+
+def build_browser_tool(
+    config: Mapping[str, Any],
+    *,
+    reference_store: ReferenceStore | None = None,
+):
+    client = build_browser_client(config)
+    if client is None:
+        return None
+    browser_cfg = config.get("browser", {})
+    return BrowserTool(
+        client,
+        reference_store or ReferenceStore(),
+        max_html_bytes=int(browser_cfg.get("max_html_bytes", 2_000_000)),
+        max_text_chars=int(browser_cfg.get("max_text_chars", 100_000)),
+        max_actions=int(browser_cfg.get("max_actions", 5)),
+    )
 
 
 def build_agents(
@@ -254,6 +336,12 @@ def build_workflow(
                 {source.source_id: retrieval_tool}
             ),
         )
+    web_search_tool = build_web_search_tool(raw, reference_store=store)
+    if web_search_tool is not None:
+        researcher_tools.insert(-1, WebSearchResearcherTool(web_search_tool))
+    browser_tool = build_browser_tool(raw, reference_store=store)
+    if browser_tool is not None:
+        researcher_tools.insert(-1, BrowserResearcherTool(browser_tool))
     tool_registry = ResearcherToolRegistry(researcher_tools)
     budget_cfg = raw.get("task_researcher", {})
     task_researcher = TaskResearcherWorkflow(
@@ -261,8 +349,8 @@ def build_workflow(
         tool_registry,
         reference_store=store,
         config=TaskResearcherConfig(
-            max_steps=int(budget_cfg.get("max_steps", 12)),
-            max_tool_calls=int(budget_cfg.get("max_tool_calls", 10)),
+            max_steps=int(budget_cfg.get("max_steps", 18)),
+            max_tool_calls=int(budget_cfg.get("max_tool_calls", 14)),
             max_chars_per_read=int(budget_cfg.get("max_chars_per_read", 8_000)),
             max_total_read_chars=int(
                 budget_cfg.get("max_total_read_chars", 48_000)
@@ -272,6 +360,8 @@ def build_workflow(
                     "per_tool_limits",
                     {
                         "structured_source_retrieval": 1,
+                        "web_search": 3,
+                        "browser": 4,
                         "reference_artifact_reader": 8,
                     },
                 )

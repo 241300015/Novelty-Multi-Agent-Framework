@@ -88,7 +88,7 @@ def hit(doc_id="2305.12345", *, abstract=ABSTRACT, external_id="2305.12345v2"):
         abstract=abstract,
         authors=("Alice",),
         year=2023,
-        doi="10.1/example",
+        doi=f"10.1/{doc_id}",
         url=f"https://example.test/{doc_id}",
         full_text_url=f"https://example.test/{doc_id}.pdf",
     )
@@ -130,7 +130,7 @@ class Metadata:
             raise RuntimeError("metadata unavailable")
         return EvidenceSource(
             title=f"Paper {document_id}",
-            doi="10.1/example",
+            doi=f"10.1/{document_id}",
             url=f"https://example.test/{document_id}",
         )
 

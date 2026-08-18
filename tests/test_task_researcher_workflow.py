@@ -2,6 +2,8 @@ import asyncio
 import hashlib
 from datetime import datetime, timezone
 
+import pytest
+
 from novelty_agent_framework.persistence import ReferenceStore
 from novelty_agent_framework.schemas import (
     AccessStatus,
@@ -258,3 +260,137 @@ def test_registry_rejects_unknown_or_invalid_arguments_and_is_extensible(tmp_pat
     registry.register(PingTool())
     pong = asyncio.run(registry.execute("ping", {"value": "ok"}, scope=scope()))
     assert pong.succeeded and pong.payload == {"pong": "ok"}
+
+
+def test_failed_observation_keeps_valid_bundle_for_audit(tmp_path):
+    class FailArgs(StrictModel):
+        query: str
+
+    class FailedAuditedTool:
+        name = "web_search"
+        description = "failed but audited"
+        args_schema = FailArgs
+
+        async def ainvoke(self, arguments, *, scope):
+            return ResearcherToolObservation(
+                tool_name=self.name,
+                arguments=arguments.model_dump(),
+                succeeded=False,
+                error="rate limited",
+                payload={
+                    "bundle": {
+                        "bundle_id": "bnd_failed",
+                        "producer": "web_search",
+                        "search_executions": [],
+                        "works": [],
+                        "source_records": [],
+                        "artifacts": [],
+                        "evidence": [],
+                        "warnings": ["rate limited"],
+                    }
+                },
+            )
+
+    agent = FakeAgent(
+        [
+            CallToolAction(action="call_tool", tool_name="web_search", arguments={"query": "x"}),
+            FinishResearchAction(action="finish", cards=[]),
+        ]
+    )
+    result = asyncio.run(
+        TaskResearcherWorkflow(
+            agent,
+            ResearcherToolRegistry([FailedAuditedTool()]),
+            reference_store=prepare_store(tmp_path),
+        ).ainvoke(scope())
+    )
+    assert [item.bundle_id for item in result.research_bundles] == ["bnd_failed"]
+    assert "rate limited" in result.warnings
+
+
+@pytest.mark.parametrize("role", [ArtifactRole.SEARCH_SNIPPET, ArtifactRole.RAW_HTML, ArtifactRole.METADATA])
+def test_non_evidence_artifact_roles_are_rejected(role, tmp_path):
+    store = prepare_store(tmp_path)
+    manifest = store.load_manifest("paper-1")
+    artifact = manifest.artifacts[0].model_copy(update={"role": role})
+    store.persist_manifest("paper-1", manifest.model_copy(update={"artifacts": [artifact]}))
+    read = store.read_document_slice("paper-1", artifact_id="art_1", char_start=0, max_chars=100)
+    finish = finish_action()
+    finish.cards[0].quotes[0].read_id = read.read_id
+    module = __import__(
+        "novelty_agent_framework.workflows.research_task",
+        fromlist=["compile_evidence_drafts"],
+    )
+    evidence, cards, warnings = module.compile_evidence_drafts(
+        scope(), finish.cards, [read], [], store
+    )
+    assert evidence == cards == []
+    assert any("cannot form evidence" in item for item in warnings)
+
+
+def test_web_search_browser_reader_finish_uses_unchanged_generic_loop(tmp_path):
+    store = prepare_store(tmp_path)
+    manifest = store.load_manifest("paper-1")
+
+    class WebArgs(StrictModel):
+        query: str
+
+    class BrowserArgs(StrictModel):
+        source_record_id: str
+
+    class BundleTool:
+        def __init__(self, name, args_schema, bundle):
+            self.name = name
+            self.description = name
+            self.args_schema = args_schema
+            self.bundle = bundle
+            self.scopes = []
+
+        async def ainvoke(self, arguments, *, scope):
+            self.scopes.append(scope)
+            return ResearcherToolObservation(
+                tool_name=self.name,
+                arguments=arguments.model_dump(),
+                succeeded=True,
+                payload={"bundle": self.bundle},
+            )
+
+    empty_bundle = {
+        "bundle_id": "bnd_web", "producer": "web_search",
+        "search_executions": [], "works": [], "source_records": [],
+        "artifacts": [], "evidence": [], "warnings": [],
+    }
+    browser_bundle = {
+        "bundle_id": "bnd_browser", "producer": "browser",
+        "search_executions": [],
+        "works": [item.model_dump(mode="json") for item in manifest.works],
+        "source_records": [item.model_dump(mode="json") for item in manifest.source_records],
+        "artifacts": [item.model_dump(mode="json") for item in manifest.artifacts],
+        "evidence": [], "warnings": [],
+    }
+    web = BundleTool("web_search", WebArgs, empty_bundle)
+    browser = BundleTool("browser", BrowserArgs, browser_bundle)
+    read = store.read_document_slice("paper-1", artifact_id="art_1", char_start=0, max_chars=100)
+    finish = finish_action()
+    finish.cards[0].quotes[0].read_id = read.read_id
+    agent = FakeAgent(
+        [
+            CallToolAction(action="call_tool", tool_name="web_search", arguments={"query": "report"}),
+            CallToolAction(action="call_tool", tool_name="browser", arguments={"source_record_id": "src_1"}),
+            CallToolAction(action="call_tool", tool_name="reference_artifact_reader", arguments={"artifact_id": "art_1", "max_chars": 100}),
+            finish,
+        ]
+    )
+    result = asyncio.run(
+        TaskResearcherWorkflow(
+            agent,
+            ResearcherToolRegistry(
+                [web, browser, ReferenceReaderResearcherTool(ReferenceArtifactReaderTool(store))]
+            ),
+            reference_store=store,
+        ).ainvoke(scope())
+    )
+    assert result.status.value == "completed"
+    assert [item.producer for item in result.research_bundles] == ["web_search", "browser"]
+    assert len(result.evidence) == 1
+    assert web.scopes == browser.scopes == [scope()]

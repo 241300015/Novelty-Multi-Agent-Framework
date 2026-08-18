@@ -15,14 +15,42 @@
     "minimum_evidence_per_point": 1
   },
   "task_researcher": {
-    "max_steps": 12,
-    "max_tool_calls": 10,
+    "max_steps": 18,
+    "max_tool_calls": 14,
     "max_chars_per_read": 8000,
     "max_total_read_chars": 48000,
     "per_tool_limits": {
       "structured_source_retrieval": 1,
+      "web_search": 3,
+      "browser": 4,
       "reference_artifact_reader": 8
     }
+  },
+  "web_search": {
+    "enabled": false,
+    "provider": "tavily",
+    "api_key_env": "TAVILY_API_KEY",
+    "base_url": "https://api.tavily.com",
+    "timeout_seconds": 20,
+    "max_retries": 2,
+    "max_results": 5,
+    "search_depth": "basic",
+    "include_raw_content": "markdown",
+    "max_raw_content_chars": 50000
+  },
+  "browser": {
+    "enabled": false,
+    "engine": "chromium",
+    "headless": true,
+    "navigation_timeout_ms": 20000,
+    "action_timeout_ms": 5000,
+    "max_actions": 5,
+    "max_html_bytes": 2000000,
+    "max_text_chars": 100000,
+    "same_origin_navigation": true,
+    "block_service_workers": true,
+    "block_downloads": true,
+    "block_resource_types": ["image", "media", "font"]
   },
   "retrieval": {
     "active_source": "arxiv",
@@ -106,7 +134,7 @@
       "model": "deepseek-flash",
       "temperature": 0.3,
       "prompts": [
-        "research/literature_review"
+        "research/decide"
       ]
     },
     "search_planner": {

@@ -54,6 +54,8 @@ class ArtifactRole(StrEnum):
     EXTRACTED_TEXT = "extracted_text"
     METADATA = "metadata"
     SUPPLEMENT = "supplement"
+    SEARCH_SNIPPET = "search_snippet"
+    RAW_HTML = "raw_html"
 
 
 class ContentExtent(StrEnum):

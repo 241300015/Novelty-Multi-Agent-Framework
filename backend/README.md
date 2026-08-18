@@ -15,3 +15,13 @@ python -m novelty_agent_framework.main
 - 查询任务：`GET /api/novelty/runs/{task_id}`
 
 该接口只用于框架联调。可通过 `.env.example` 修改监听地址、端口和 CORS；任务状态暂时保存在进程内。
+
+网页工具是可选能力，默认关闭：
+
+```bash
+pip install -e ".[web,webtools]"
+python -m playwright install chromium
+```
+
+Tavily 只读取独立的 `TAVILY_API_KEY`。Browser 使用隔离的无状态 Chromium context，
+只浏览当前论文 Manifest 已登记的公开 URL；部署时仍需通过网络策略阻断私网和云元数据出口。

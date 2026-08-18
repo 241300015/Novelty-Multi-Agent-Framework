@@ -13,11 +13,27 @@ from .null_catalog import NullQueryAdapter, NullSearchTool, build_null_catalog_s
 from .retrieval_sources import RetrievalSource, RetrievalSourceRegistry
 from .reference_reader import ReferenceArtifactReaderTool
 from .researcher_registry import (
+    BrowserResearcherTool,
     ReferenceReaderResearcherTool,
     ResearcherTool,
     ResearcherToolRegistry,
     StructuredRetrievalResearcherTool,
+    WebSearchResearcherTool,
 )
+from .browser import BrowserTool
+from .playwright_browser import PlaywrightBrowserClient, PlaywrightBrowserConfig
+from .reference_identity import merge_manifest, normalize_doi, normalize_url, stable_id, work_identity
+from .tavily_search import TavilySearchProvider
+from .web_search import WebSearchTool
+from .web_search_providers import (
+    WebSearchAuthenticationError,
+    WebSearchProviderError,
+    WebSearchProviderRegistry,
+    WebSearchRateLimitError,
+    WebSearchTimeoutError,
+    default_web_search_provider_registry,
+)
+from .web_security import WebSecurityError, redact_web_error, validate_public_url
 from .structured_retrieval import (
     StructuredRetrievalAdapter,
     StructuredSourceRetrievalTool,
@@ -32,6 +48,8 @@ from .renderer import (
 
 __all__ = [
     "AdapterFactory",
+    "BrowserResearcherTool",
+    "BrowserTool",
     "ArxivFullTextTool",
     "ArxivMetadataTool",
     "ArxivQueryAdapter",
@@ -51,6 +69,25 @@ __all__ = [
     "StructuredRetrievalResearcherTool",
     "StructuredSourceRetrievalTool",
     "StructuredRetrievalAdapter",
+    "WebSearchResearcherTool",
+    "WebSearchTool",
+    "WebSearchProviderRegistry",
+    "WebSearchAuthenticationError",
+    "WebSearchProviderError",
+    "WebSearchRateLimitError",
+    "WebSearchTimeoutError",
+    "TavilySearchProvider",
+    "PlaywrightBrowserClient",
+    "PlaywrightBrowserConfig",
+    "WebSecurityError",
+    "validate_public_url",
+    "redact_web_error",
+    "default_web_search_provider_registry",
+    "merge_manifest",
+    "normalize_doi",
+    "normalize_url",
+    "stable_id",
+    "work_identity",
     "RendererFactory",
     "ReportRenderer",
     "ReportRenderError",

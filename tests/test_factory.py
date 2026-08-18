@@ -11,6 +11,7 @@ from novelty_agent_framework.agents import (
 from novelty_agent_framework.tools import RetrievalSourceRegistry
 from novelty_agent_framework.workflows import NoveltyWorkflowServices, TaskResearcherWorkflow
 from novelty_agent_framework.config import (
+    build_web_search_provider,
     build_model_registry,
     build_structured_source_retrieval_tool,
     build_workflow,
@@ -48,6 +49,9 @@ def test_load_config_default_contains_models_and_agents():
     assert "models" in config
     assert "agents" in config
     assert config["agents"]["coordinator"]["model"] == "glm4.7"
+    assert config["agents"]["research"]["prompts"] == ["research/decide"]
+    assert config["web_search"]["enabled"] is False
+    assert config["browser"]["enabled"] is False
 
 
 def test_build_workflow_wires_role_models(monkeypatch):
@@ -176,3 +180,39 @@ def test_build_structured_retrieval_tool_does_not_modify_workflow():
     assert tool.name == "structured_source_retrieval"
     assert tool.source_id == "null_catalog"
     assert tool.candidate_limit == 3
+
+
+def test_web_tools_are_disabled_by_default_and_key_is_dedicated(monkeypatch):
+    workflow = build_workflow(BASE_CONFIG)
+    assert "web_search" not in workflow.services.task_researcher.tools.names
+    assert "browser" not in workflow.services.task_researcher.tools.names
+
+    config = json.loads(json.dumps(BASE_CONFIG))
+    config["web_search"] = {"enabled": True, "provider": "tavily"}
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    monkeypatch.setenv("NOVELTY_API_KEY", "must-not-be-reused")
+    with pytest.raises(ValueError, match="TAVILY_API_KEY"):
+        build_web_search_provider(config)
+
+
+def test_workflow_registers_enabled_web_tools_without_changing_main_services(monkeypatch):
+    import novelty_agent_framework.config.factory as factory
+
+    class DummyTool:
+        async def ainvoke(self, request):
+            raise AssertionError("not invoked during construction")
+
+    config = json.loads(json.dumps(BASE_CONFIG))
+    config["web_search"] = {"enabled": True}
+    config["browser"] = {"enabled": True}
+    monkeypatch.setattr(factory, "build_web_search_tool", lambda *args, **kwargs: DummyTool())
+    monkeypatch.setattr(factory, "build_browser_tool", lambda *args, **kwargs: DummyTool())
+    workflow = build_workflow(config)
+    assert workflow.services.task_researcher.tools.names == (
+        "web_search",
+        "browser",
+        "reference_artifact_reader",
+    )
+    assert {item.name for item in fields(NoveltyWorkflowServices)} == {
+        "coordinator", "task_researcher", "point_extractor", "validator"
+    }

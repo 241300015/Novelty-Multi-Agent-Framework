@@ -239,6 +239,23 @@ class ReferenceStore:
             sha256=artifact.sha256,
         )
 
+    def discard_document(self, paper_id: str, artifact) -> None:
+        """仅用于事务回滚：哈希匹配时删除指定 Artifact 文件。"""
+
+        references_dir = reference_workspace(
+            paper_id, output_root=self.output_root
+        ).resolve()
+        path = (references_dir / artifact.relative_path).resolve()
+        if not path.is_relative_to(references_dir) or not path.is_file():
+            return
+        if hashlib.sha256(path.read_bytes()).hexdigest() != artifact.sha256:
+            return
+        path.unlink()
+        try:
+            path.parent.rmdir()
+        except OSError:
+            pass
+
 
 def persist_paper_input(
     document: PaperDocument,

@@ -33,6 +33,13 @@ from ..schemas import (
 )
 from .adapter import CompiledQuery
 from .retrieval_sources import RetrievalSource
+from .reference_identity import (
+    merge_manifest as merge_reference_manifest,
+    normalize_doi,
+    normalize_text,
+    normalize_url,
+    stable_id,
+)
 
 T = TypeVar("T")
 
@@ -57,8 +64,7 @@ class StructuredRetrievalAdapter:
 
     @staticmethod
     def stable_id(prefix: str, *parts: str) -> str:
-        payload = "\x1f".join(parts).encode("utf-8")
-        return f"{prefix}_{hashlib.sha256(payload).hexdigest()[:24]}"
+        return stable_id(prefix, *parts)
 
     def adapt_hit(
         self, hit: SearchHit, source_id: str, observed_at: datetime
@@ -82,6 +88,8 @@ class StructuredRetrievalAdapter:
                 ExternalIdentifier(namespace="arxiv", value=hit.document_id)
             )
             work_key = f"arxiv:{hit.document_id}"
+        elif hit.url:
+            work_key = f"url:{normalize_url(hit.url)}"
         elif external_id:
             work_key = f"{source_id}:{external_id}"
         else:
@@ -537,29 +545,11 @@ def _merge_manifest(
     records: Sequence[SourceRecord],
     artifacts: Sequence[Artifact],
 ) -> ReferenceManifest:
-    work_map = {item.work_id: item for item in manifest.works}
-    record_map = {item.source_record_id: item for item in manifest.source_records}
-    artifact_map = {item.artifact_id: item for item in manifest.artifacts}
-    for work in works:
-        _merge_work(work_map, work)
-    for record in records:
-        _merge_record(record_map, record)
-    for artifact in artifacts:
-        existing = artifact_map.get(artifact.artifact_id)
-        if existing is not None and (
-            existing.work_id != artifact.work_id
-            or existing.sha256 != artifact.sha256
-            or existing.relative_path != artifact.relative_path
-        ):
-            raise ValueError(f"artifact {artifact.artifact_id} conflicts with manifest")
-        artifact_map.setdefault(artifact.artifact_id, artifact)
-    return ReferenceManifest(
-        schema_version=manifest.schema_version,
-        subject_paper_id=manifest.subject_paper_id,
-        updated_at=datetime.now(timezone.utc),
-        works=list(work_map.values()),
-        source_records=list(record_map.values()),
-        artifacts=list(artifact_map.values()),
+    return merge_reference_manifest(
+        manifest,
+        works=list(works),
+        source_records=list(records),
+        artifacts=list(artifacts),
     )
 
 
@@ -584,12 +574,14 @@ def _merge_record(target: dict[str, SourceRecord], value: SourceRecord) -> None:
 
 def _candidate_key(hit: SearchHit) -> str:
     external_id = (hit.external_id or hit.document_id).strip()
-    if external_id:
-        return f"source:{hit.source_id or ''}:{external_id}"
     if hit.doi:
         return f"doi:{_normalize_doi(hit.doi)}"
+    if (hit.source_id or "") == "arxiv" and external_id:
+        return f"arxiv:{external_id}"
     if hit.url:
-        return f"url:{hit.url.casefold().rstrip('/')}"
+        return f"url:{normalize_url(hit.url)}"
+    if external_id:
+        return f"source:{hit.source_id or ''}:{external_id}"
     return f"title:{_normalize_text(hit.title)}"
 
 
@@ -604,15 +596,11 @@ def _query_parameters(query: CompiledQuery, limit: int) -> dict[str, Any]:
 
 
 def _normalize_text(value: str) -> str:
-    return re.sub(r"\s+", " ", value).strip().casefold()
+    return normalize_text(value)
 
 
 def _normalize_doi(value: str) -> str:
-    normalized = value.strip().casefold()
-    for prefix in ("https://doi.org/", "http://doi.org/", "doi:"):
-        if normalized.startswith(prefix):
-            return normalized[len(prefix) :].strip()
-    return normalized
+    return normalize_doi(value)
 
 
 def _safe_error(exc: Exception) -> str:

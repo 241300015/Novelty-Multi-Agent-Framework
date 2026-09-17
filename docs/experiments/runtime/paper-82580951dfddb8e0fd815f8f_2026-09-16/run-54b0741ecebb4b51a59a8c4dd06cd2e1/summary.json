@@ -1,0 +1,848 @@
+{
+  "diagnostics": [
+    {
+      "artifact": "diagnostics/reader.json",
+      "classification_counts": {
+        "INCOMPLETE_RECORD": 12
+      },
+      "counts": {
+        "failed": 0,
+        "incomplete": 12,
+        "reader_calls": 23,
+        "succeeded": 11
+      },
+      "diagnostic_name": "reader",
+      "primary_code": "INCOMPLETE_RECORD",
+      "schema_version": "1.0",
+      "status": "WARNING"
+    },
+    {
+      "artifact": "diagnostics/reference_namespace.json",
+      "classification_counts": {},
+      "counts": {
+        "errors": 31,
+        "evidence_bindings": 8,
+        "namespace_integrity_failures": 0,
+        "reader_calls": 23,
+        "warnings": 0
+      },
+      "diagnostic_name": "reference_namespace",
+      "primary_code": null,
+      "schema_version": "1.0",
+      "status": "ERROR"
+    },
+    {
+      "artifact": "diagnostics/reviewer.json",
+      "classification_counts": {},
+      "counts": {
+        "evidence": 8,
+        "novelty_points": 3,
+        "reviewer_reader_calls": 6,
+        "reviews": 3,
+        "runtime_review_stages": 1,
+        "validator_accepted_cards": 4
+      },
+      "diagnostic_name": "reviewer",
+      "primary_code": null,
+      "schema_version": "1.0",
+      "status": "WARNING"
+    }
+  ],
+  "environment": {
+    "git_branch": "frontend",
+    "git_commit": "0d9841f97c90147a43c917f3bf6d830353038b99",
+    "model_name": "deepseek-ai/DeepSeek-V4-Flash",
+    "model_provider": "openai_compatible",
+    "python_version": "3.11.15"
+  },
+  "errors": [
+    {
+      "error_id": "error_0001",
+      "message": "reader required after database_search returned artifact_ids",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:26:49.243686+00:00",
+      "tool_call_id": "tool_0007",
+      "traceback": "",
+      "type": "HarnessPolicyError"
+    },
+    {
+      "error_id": "error_0002",
+      "message": "reader required after database_search returned artifact_ids",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:26:52.753652+00:00",
+      "tool_call_id": "tool_0009",
+      "traceback": "",
+      "type": "HarnessPolicyError"
+    },
+    {
+      "error_id": "error_0003",
+      "message": "reader required after database_search returned artifact_ids",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:26:59.579671+00:00",
+      "tool_call_id": "tool_0016",
+      "traceback": "",
+      "type": "HarnessPolicyError"
+    },
+    {
+      "error_id": "error_0004",
+      "message": "1 validation error for ConfiguredReaderCall8000_16000\n  Value error, batch offsets and limits belong inside each reads item [type=value_error, input_value={'max_chars': 8000, 'read...f', 'max_chars': 8000}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:27:00.582790+00:00",
+      "tool_call_id": "tool_0017",
+      "traceback": "  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1002, in _bootstrap\n    self._bootstrap_inner()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1045, in _bootstrap_inner\n    self.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 982, in run\n    self._target(*self._args, **self._kwargs)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 83, in _worker\n    work_item.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/store.py\", line 86, in _execute\n    report = self.executor(directory, lambda **kw: self.update(run_id, **kw), lambda kind, path: self.publish(run_id, kind, path))\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 85, in execute\n    workflow.run(paper, run_identity={'entrypoint': 'web_pdf', 'web_run_id': directory.name})\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1104, in run\n    return asyncio.run(self.arun(paper, run_identity=run_identity))\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 641, in run_until_complete\n    self.run_forever()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 608, in run_forever\n    self._run_once()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 1936, in _run_once\n    handle._run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/events.py\", line 84, in _run\n    self._context.run(self._callback, *self._args)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 501, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 69, in wrapped\n    result = await recorded(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 291, in recorded\n    output = await function(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 502, in _run_research_task\n    await self.services.task_researcher.ainvoke(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 104, in ainvoke\n    result, trace = await self._research(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 114, in _research\n    harness_result = await self.harness.run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 117, in run\n    return await self._run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 432, in _run\n    runtime.finish_tool_call(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 457, in finish_tool_call\n    error_payload = self._coerce_error(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 788, in _coerce_error\n    \"traceback\": \"\".join(traceback_module.format_stack()),\n",
+      "type": "ValidationError"
+    },
+    {
+      "error_id": "error_0005",
+      "message": "reader required after database_search returned artifact_ids",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:27:01.625808+00:00",
+      "tool_call_id": "tool_0019",
+      "traceback": "",
+      "type": "HarnessPolicyError"
+    },
+    {
+      "error_id": "error_0006",
+      "message": "1 validation error for ConfiguredReaderCall8000_16000\n  Value error, batch offsets and limits belong inside each reads item [type=value_error, input_value={'max_chars': 8000, 'read...f', 'max_chars': 8000}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:27:02.532465+00:00",
+      "tool_call_id": "tool_0020",
+      "traceback": "  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1002, in _bootstrap\n    self._bootstrap_inner()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1045, in _bootstrap_inner\n    self.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 982, in run\n    self._target(*self._args, **self._kwargs)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 83, in _worker\n    work_item.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/store.py\", line 86, in _execute\n    report = self.executor(directory, lambda **kw: self.update(run_id, **kw), lambda kind, path: self.publish(run_id, kind, path))\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 85, in execute\n    workflow.run(paper, run_identity={'entrypoint': 'web_pdf', 'web_run_id': directory.name})\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1104, in run\n    return asyncio.run(self.arun(paper, run_identity=run_identity))\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 641, in run_until_complete\n    self.run_forever()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 608, in run_forever\n    self._run_once()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 1936, in _run_once\n    handle._run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/events.py\", line 84, in _run\n    self._context.run(self._callback, *self._args)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 501, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 69, in wrapped\n    result = await recorded(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 291, in recorded\n    output = await function(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 502, in _run_research_task\n    await self.services.task_researcher.ainvoke(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 104, in ainvoke\n    result, trace = await self._research(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 114, in _research\n    harness_result = await self.harness.run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 117, in run\n    return await self._run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 432, in _run\n    runtime.finish_tool_call(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 457, in finish_tool_call\n    error_payload = self._coerce_error(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 788, in _coerce_error\n    \"traceback\": \"\".join(traceback_module.format_stack()),\n",
+      "type": "ValidationError"
+    },
+    {
+      "error_id": "error_0007",
+      "message": "1 validation error for ConfiguredReaderCall8000_16000\n  Value error, batch offsets and limits belong inside each reads item [type=value_error, input_value={'max_chars': 8000, 'read...f', 'max_chars': 8000}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:27:04.723539+00:00",
+      "tool_call_id": "tool_0022",
+      "traceback": "  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1002, in _bootstrap\n    self._bootstrap_inner()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1045, in _bootstrap_inner\n    self.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 982, in run\n    self._target(*self._args, **self._kwargs)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 83, in _worker\n    work_item.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/store.py\", line 86, in _execute\n    report = self.executor(directory, lambda **kw: self.update(run_id, **kw), lambda kind, path: self.publish(run_id, kind, path))\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 85, in execute\n    workflow.run(paper, run_identity={'entrypoint': 'web_pdf', 'web_run_id': directory.name})\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1104, in run\n    return asyncio.run(self.arun(paper, run_identity=run_identity))\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 641, in run_until_complete\n    self.run_forever()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 608, in run_forever\n    self._run_once()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 1936, in _run_once\n    handle._run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/events.py\", line 84, in _run\n    self._context.run(self._callback, *self._args)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 501, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 69, in wrapped\n    result = await recorded(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 291, in recorded\n    output = await function(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 502, in _run_research_task\n    await self.services.task_researcher.ainvoke(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 104, in ainvoke\n    result, trace = await self._research(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 114, in _research\n    harness_result = await self.harness.run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 117, in run\n    return await self._run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 432, in _run\n    runtime.finish_tool_call(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 457, in finish_tool_call\n    error_payload = self._coerce_error(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 788, in _coerce_error\n    \"traceback\": \"\".join(traceback_module.format_stack()),\n",
+      "type": "ValidationError"
+    },
+    {
+      "error_id": "error_0008",
+      "message": "all 1 search executions failed",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:27:08.006142+00:00",
+      "tool_call_id": "tool_0025",
+      "traceback": "  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1002, in _bootstrap\n    self._bootstrap_inner()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1045, in _bootstrap_inner\n    self.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 982, in run\n    self._target(*self._args, **self._kwargs)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 83, in _worker\n    work_item.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/store.py\", line 86, in _execute\n    report = self.executor(directory, lambda **kw: self.update(run_id, **kw), lambda kind, path: self.publish(run_id, kind, path))\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 85, in execute\n    workflow.run(paper, run_identity={'entrypoint': 'web_pdf', 'web_run_id': directory.name})\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1104, in run\n    return asyncio.run(self.arun(paper, run_identity=run_identity))\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 641, in run_until_complete\n    self.run_forever()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 608, in run_forever\n    self._run_once()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 1936, in _run_once\n    handle._run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/events.py\", line 84, in _run\n    self._context.run(self._callback, *self._args)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 501, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 69, in wrapped\n    result = await recorded(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 291, in recorded\n    output = await function(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 502, in _run_research_task\n    await self.services.task_researcher.ainvoke(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 104, in ainvoke\n    result, trace = await self._research(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 114, in _research\n    harness_result = await self.harness.run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 117, in run\n    return await self._run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 432, in _run\n    runtime.finish_tool_call(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 457, in finish_tool_call\n    error_payload = self._coerce_error(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 788, in _coerce_error\n    \"traceback\": \"\".join(traceback_module.format_stack()),\n",
+      "type": "ToolExecutionError"
+    },
+    {
+      "error_id": "error_0009",
+      "message": "all 1 search executions failed",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:27:12.921160+00:00",
+      "tool_call_id": "tool_0027",
+      "traceback": "  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1002, in _bootstrap\n    self._bootstrap_inner()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1045, in _bootstrap_inner\n    self.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 982, in run\n    self._target(*self._args, **self._kwargs)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 83, in _worker\n    work_item.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/store.py\", line 86, in _execute\n    report = self.executor(directory, lambda **kw: self.update(run_id, **kw), lambda kind, path: self.publish(run_id, kind, path))\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 85, in execute\n    workflow.run(paper, run_identity={'entrypoint': 'web_pdf', 'web_run_id': directory.name})\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1104, in run\n    return asyncio.run(self.arun(paper, run_identity=run_identity))\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 641, in run_until_complete\n    self.run_forever()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 608, in run_forever\n    self._run_once()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 1936, in _run_once\n    handle._run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/events.py\", line 84, in _run\n    self._context.run(self._callback, *self._args)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 501, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 69, in wrapped\n    result = await recorded(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 291, in recorded\n    output = await function(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 502, in _run_research_task\n    await self.services.task_researcher.ainvoke(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 104, in ainvoke\n    result, trace = await self._research(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 114, in _research\n    harness_result = await self.harness.run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 117, in run\n    return await self._run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 432, in _run\n    runtime.finish_tool_call(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 457, in finish_tool_call\n    error_payload = self._coerce_error(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 788, in _coerce_error\n    \"traceback\": \"\".join(traceback_module.format_stack()),\n",
+      "type": "ToolExecutionError"
+    },
+    {
+      "error_id": "error_0010",
+      "message": "all 1 search executions failed",
+      "stage": "run_research_task",
+      "timestamp": "2026-09-16T18:27:26.096318+00:00",
+      "tool_call_id": "tool_0033",
+      "traceback": "  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1002, in _bootstrap\n    self._bootstrap_inner()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 1045, in _bootstrap_inner\n    self.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/threading.py\", line 982, in run\n    self._target(*self._args, **self._kwargs)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 83, in _worker\n    work_item.run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/store.py\", line 86, in _execute\n    report = self.executor(directory, lambda **kw: self.update(run_id, **kw), lambda kind, path: self.publish(run_id, kind, path))\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 85, in execute\n    workflow.run(paper, run_identity={'entrypoint': 'web_pdf', 'web_run_id': directory.name})\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1104, in run\n    return asyncio.run(self.arun(paper, run_identity=run_identity))\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 641, in run_until_complete\n    self.run_forever()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 608, in run_forever\n    self._run_once()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/base_events.py\", line 1936, in _run_once\n    handle._run()\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/events.py\", line 84, in _run\n    self._context.run(self._callback, *self._args)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 501, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/web/runner.py\", line 69, in wrapped\n    result = await recorded(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 291, in recorded\n    output = await function(state)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/novelty.py\", line 502, in _run_research_task\n    await self.services.task_researcher.ainvoke(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 104, in ainvoke\n    result, trace = await self._research(request)\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/workflows/research_task.py\", line 114, in _research\n    harness_result = await self.harness.run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 117, in run\n    return await self._run(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/tool_call_harness.py\", line 432, in _run\n    runtime.finish_tool_call(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 457, in finish_tool_call\n    error_payload = self._coerce_error(\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/runtime_artifacts.py\", line 788, in _coerce_error\n    \"traceback\": \"\".join(traceback_module.format_stack()),\n",
+      "type": "ToolExecutionError"
+    }
+  ],
+  "final_evidence_sufficiency_checks": [
+    {
+      "actual_next_stage": "synthesize_report",
+      "calculated_insufficient_final_evidence_points": [],
+      "calculated_insufficient_point_ids": [],
+      "calculated_status": "PASS",
+      "check_status": "PASS",
+      "configured_cut": 1,
+      "counted_final_valid_card_count": 4,
+      "ignored_card_count": 0,
+      "input_final_valid_card_count": 4,
+      "max_rounds": 2,
+      "output_matches_calculation": true,
+      "point_results": [
+        {
+          "novelty_point_id": "NP-1",
+          "required_card_count": 1,
+          "status": "PASS",
+          "valid_card_count": 1
+        },
+        {
+          "novelty_point_id": "NP-2",
+          "required_card_count": 1,
+          "status": "PASS",
+          "valid_card_count": 2
+        },
+        {
+          "novelty_point_id": "NP-3",
+          "required_card_count": 1,
+          "status": "PASS",
+          "valid_card_count": 1
+        }
+      ],
+      "reported_insufficient_final_evidence_points": [],
+      "round": 1,
+      "round_limit_allows_supplement": false,
+      "stage_id": "stage_0014",
+      "stage_status": "SUCCESS"
+    }
+  ],
+  "integrity_gates": [
+    {
+      "accepted_card_count": 4,
+      "accepted_card_ids": [
+        "card_1dca1cf95792316e9634a1cd",
+        "card_16b459b2941c03bd2a8005fd",
+        "card_6a0c357c948599767bd8c06f",
+        "card_c0055c55397a26ee6e561e0b"
+      ],
+      "checked_card_count": 4,
+      "rejected_card_count": 0,
+      "rejected_card_ids": [],
+      "rejected_cards": [],
+      "stage_name": "validate_synthesis_input",
+      "validation_passed": true
+    },
+    {
+      "checked_conclusion_count": 3,
+      "conclusion_count": 3,
+      "issues": [],
+      "matched_count": 3,
+      "mismatch_count": 0,
+      "mismatched_point_ids": [],
+      "reference_occurrence_count": 4,
+      "referenced_card_count": 4,
+      "review_count": 3,
+      "stage_name": "validate_report_integrity",
+      "validation_passed": true
+    }
+  ],
+  "last_completed_stage": "render_report",
+  "llm_usage": {
+    "by_model": [
+      {
+        "amount_rmb": 1.0044696,
+        "cached_input_tokens": 90624,
+        "calls": 62,
+        "failed_calls": 0,
+        "free_calls": 0,
+        "input_tokens": 683750,
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "output_tokens": 22486,
+        "priced_calls": 62,
+        "reasoning_tokens": 385,
+        "successful_calls": 62,
+        "total_tokens": 706236,
+        "unpriced_calls": 0,
+        "usage_unavailable_calls": 0
+      }
+    ],
+    "totals": {
+      "amount_rmb": 1.0044696,
+      "cached_input_tokens": 90624,
+      "calls": 62,
+      "cost_completeness": "COMPLETE",
+      "currency": "RMB",
+      "failed_calls": 0,
+      "free_calls": 0,
+      "input_tokens": 683750,
+      "output_tokens": 22486,
+      "priced_calls": 62,
+      "reasoning_tokens": 385,
+      "successful_calls": 62,
+      "total_tokens": 706236,
+      "unpriced_calls": 0,
+      "usage_unavailable_calls": 0
+    }
+  },
+  "outcome": null,
+  "provider_requests": {
+    "api_elapsed_ms": 22188.537000000004,
+    "average_batch_size": 4.8,
+    "batch_count": 5,
+    "by_transport": {
+      "api": {
+        "api_elapsed_ms": 22188.537000000004,
+        "average_batch_size": 4.8,
+        "batch_count": 5,
+        "circuit_open_count": 0,
+        "dedup_count": 0,
+        "http_200_count": 16,
+        "http_429_count": 0,
+        "interval_violation_count": 0,
+        "logical_api_requests": 35,
+        "logical_web_requests": 0,
+        "max_batch_size": 8,
+        "metadata_batch_ratio": 4.8,
+        "metadata_logical_requests": 24,
+        "metadata_physical_requests": 5,
+        "physical_api_requests": 16,
+        "physical_web_requests": 0,
+        "queue_wait_ms": 174143.76799999995,
+        "read_timeout_count": 0,
+        "request_compression_ratio": 2.1875,
+        "retry_count": 0,
+        "status_counts": {
+          "200": 16
+        },
+        "timeout_count": 0,
+        "total_arxiv_elapsed_ms": 72353.41200000001,
+        "transports": [
+          "api"
+        ],
+        "unique_metadata_ids": 24
+      }
+    },
+    "circuit_open_count": 0,
+    "dedup_count": 0,
+    "http_200_count": 16,
+    "http_429_count": 0,
+    "interval_violation_count": 0,
+    "logical_api_requests": 35,
+    "logical_web_requests": 0,
+    "max_batch_size": 8,
+    "metadata_batch_ratio": 4.8,
+    "metadata_logical_requests": 24,
+    "metadata_physical_requests": 5,
+    "physical_api_requests": 16,
+    "physical_web_requests": 0,
+    "queue_wait_ms": 174143.76799999995,
+    "read_timeout_count": 0,
+    "request_compression_ratio": 2.1875,
+    "retry_count": 0,
+    "status_counts": {
+      "200": 16
+    },
+    "timeout_count": 0,
+    "total_arxiv_elapsed_ms": 72353.41200000001,
+    "transports": [
+      "api"
+    ],
+    "unique_metadata_ids": 24
+  },
+  "reviewer_information_adjudication_checks": [
+    {
+      "actual_next_stage": "validate_synthesis_input",
+      "cards_preserved": true,
+      "duplicate_review_point_ids": [],
+      "expected_point_ids": [
+        "NP-1",
+        "NP-2",
+        "NP-3"
+      ],
+      "input_card_ids": [
+        "card_1dca1cf95792316e9634a1cd",
+        "card_16b459b2941c03bd2a8005fd",
+        "card_6a0c357c948599767bd8c06f",
+        "card_c0055c55397a26ee6e561e0b"
+      ],
+      "missing_review_point_ids": [],
+      "output_card_ids": [
+        "card_1dca1cf95792316e9634a1cd",
+        "card_16b459b2941c03bd2a8005fd",
+        "card_6a0c357c948599767bd8c06f",
+        "card_c0055c55397a26ee6e561e0b"
+      ],
+      "point_scopes": [
+        {
+          "allowed_artifact_ids": [
+            "art_1a8c528bc80025cb8f47a55f"
+          ],
+          "card_ids": [
+            "card_1dca1cf95792316e9634a1cd"
+          ],
+          "novelty_point_id": "NP-1",
+          "referenced_evidence_ids": [
+            "ev_3346fb47475193b65250bbce",
+            "ev_4fc2080d03dbb785677205b5",
+            "ev_779c5b2ad30b47301dd48547",
+            "ev_b5370f73d4615fd95af33b2f",
+            "ev_de58da2c37d4e5daabdcc8f2"
+          ],
+          "unresolved_evidence_ids": []
+        },
+        {
+          "allowed_artifact_ids": [
+            "art_1876d660ac46ab8e10416bb9",
+            "art_30c621ef4b19acf1d7a1b323"
+          ],
+          "card_ids": [
+            "card_16b459b2941c03bd2a8005fd",
+            "card_6a0c357c948599767bd8c06f"
+          ],
+          "novelty_point_id": "NP-2",
+          "referenced_evidence_ids": [
+            "ev_b650eec389f54ecb18a2b983",
+            "ev_c4e0b214afc0b372937a768a"
+          ],
+          "unresolved_evidence_ids": []
+        },
+        {
+          "allowed_artifact_ids": [
+            "art_fc75b158e8c351f70c1bc50d"
+          ],
+          "card_ids": [
+            "card_c0055c55397a26ee6e561e0b"
+          ],
+          "novelty_point_id": "NP-3",
+          "referenced_evidence_ids": [
+            "ev_bb11f03bac1fae57d19130ae"
+          ],
+          "unresolved_evidence_ids": []
+        }
+      ],
+      "review_results": [
+        {
+          "confidence": null,
+          "has_supplement_request": true,
+          "highly_relevant_work_count": 0,
+          "novelty_point_id": "NP-1",
+          "status": "insufficient_evidence",
+          "supplement_reason": "单卡核验未完成，无法基于现有证据进行新颖性判定。card_1dca1cf95792316e9634a1cd 的审查状态为 insufficient_evidence，且未提供任何已核验的关键引文或证据。因此，无法确认该文献是否公开了细粒度与粗粒度注意力结合的具体机制、复杂度降低及序列长度提升等关键特征。需要补充该文献的完整核验结果，包括关键引文和证据，以支持后续裁定。",
+          "verdict": null
+        },
+        {
+          "confidence": null,
+          "has_supplement_request": true,
+          "highly_relevant_work_count": 2,
+          "novelty_point_id": "NP-2",
+          "status": "insufficient_evidence",
+          "supplement_reason": "裁定依赖文献未采用特征的断言，但输入引文没有直接支持该否定；需核验原文。",
+          "verdict": null
+        },
+        {
+          "confidence": null,
+          "has_supplement_request": true,
+          "highly_relevant_work_count": 1,
+          "novelty_point_id": "NP-3",
+          "status": "insufficient_evidence",
+          "supplement_reason": "裁定依赖文献未采用特征的断言，但输入引文没有直接支持该否定；需核验原文。",
+          "verdict": null
+        }
+      ],
+      "reviewed_point_ids": [
+        "NP-1",
+        "NP-2",
+        "NP-3"
+      ],
+      "stage_id": "stage_0012",
+      "stage_status": "SUCCESS",
+      "supplement_requests_control_route": false,
+      "unexpected_review_point_ids": [],
+      "unresolved_evidence_ids": []
+    }
+  ],
+  "run": {
+    "duration_ms": 202629,
+    "end_time": "2026-09-16T18:28:42.360024+00:00",
+    "entrypoint": "web_pdf",
+    "input_identity": {},
+    "paper_id": "paper-82580951dfddb8e0fd815f8f",
+    "run_id": "run-54b0741ecebb4b51a59a8c4dd06cd2e1",
+    "start_time": "2026-09-16T18:25:19.797816+00:00",
+    "status": "SUCCESS"
+  },
+  "stages": [
+    {
+      "duration": 7.18624,
+      "duration_ms": 7186,
+      "error": null,
+      "finished_at": "2026-09-16T18:25:27.009552+00:00",
+      "stage_id": "stage_0001",
+      "stage_name": "extract_points",
+      "started_at": "2026-09-16T18:25:19.812143+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.000109,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-09-16T18:25:27.024873+00:00",
+      "stage_id": "stage_0002",
+      "stage_name": "plan",
+      "started_at": "2026-09-16T18:25:27.013828+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 4.1e-05,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-09-16T18:25:27.039589+00:00",
+      "stage_id": "stage_0003",
+      "stage_name": "dispatch_planning_tasks",
+      "started_at": "2026-09-16T18:25:27.028639+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 3.495319,
+      "duration_ms": 3495,
+      "error": null,
+      "finished_at": "2026-09-16T18:25:30.541692+00:00",
+      "stage_id": "stage_0004",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-09-16T18:25:27.043391+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 2.63228,
+      "duration_ms": 2632,
+      "error": null,
+      "finished_at": "2026-09-16T18:25:33.181625+00:00",
+      "stage_id": "stage_0005",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-09-16T18:25:30.545061+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 7.006676,
+      "duration_ms": 7006,
+      "error": null,
+      "finished_at": "2026-09-16T18:25:40.196049+00:00",
+      "stage_id": "stage_0006",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-09-16T18:25:33.185362+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 3e-05,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-09-16T18:25:40.214119+00:00",
+      "stage_id": "stage_0007",
+      "stage_name": "dispatch_research_tasks",
+      "started_at": "2026-09-16T18:25:40.200616+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 90.733358,
+      "duration_ms": 90733,
+      "error": null,
+      "finished_at": "2026-09-16T18:27:10.955505+00:00",
+      "stage_id": "stage_0008",
+      "stage_name": "run_research_task",
+      "started_at": "2026-09-16T18:25:40.218475+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 109.722136,
+      "duration_ms": 109722,
+      "error": null,
+      "finished_at": "2026-09-16T18:27:29.952517+00:00",
+      "stage_id": "stage_0009",
+      "stage_name": "run_research_task",
+      "started_at": "2026-09-16T18:25:40.226565+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 142.493084,
+      "duration_ms": 142493,
+      "error": null,
+      "finished_at": "2026-09-16T18:28:02.731741+00:00",
+      "stage_id": "stage_0010",
+      "stage_name": "run_research_task",
+      "started_at": "2026-09-16T18:25:40.234474+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.002639,
+      "duration_ms": 2,
+      "error": null,
+      "finished_at": "2026-09-16T18:28:02.778247+00:00",
+      "stage_id": "stage_0011",
+      "stage_name": "validate_evidence",
+      "started_at": "2026-09-16T18:28:02.742349+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "debug_details": {
+        "reviewer_information_adjudication": {
+          "cards_preserved": true,
+          "duplicate_review_point_ids": [],
+          "expected_point_ids": [
+            "NP-1",
+            "NP-2",
+            "NP-3"
+          ],
+          "input_card_ids": [
+            "card_1dca1cf95792316e9634a1cd",
+            "card_16b459b2941c03bd2a8005fd",
+            "card_6a0c357c948599767bd8c06f",
+            "card_c0055c55397a26ee6e561e0b"
+          ],
+          "missing_review_point_ids": [],
+          "output_card_ids": [
+            "card_1dca1cf95792316e9634a1cd",
+            "card_16b459b2941c03bd2a8005fd",
+            "card_6a0c357c948599767bd8c06f",
+            "card_c0055c55397a26ee6e561e0b"
+          ],
+          "point_scopes": [
+            {
+              "allowed_artifact_ids": [
+                "art_1a8c528bc80025cb8f47a55f"
+              ],
+              "card_ids": [
+                "card_1dca1cf95792316e9634a1cd"
+              ],
+              "novelty_point_id": "NP-1",
+              "referenced_evidence_ids": [
+                "ev_3346fb47475193b65250bbce",
+                "ev_4fc2080d03dbb785677205b5",
+                "ev_779c5b2ad30b47301dd48547",
+                "ev_b5370f73d4615fd95af33b2f",
+                "ev_de58da2c37d4e5daabdcc8f2"
+              ],
+              "unresolved_evidence_ids": []
+            },
+            {
+              "allowed_artifact_ids": [
+                "art_1876d660ac46ab8e10416bb9",
+                "art_30c621ef4b19acf1d7a1b323"
+              ],
+              "card_ids": [
+                "card_16b459b2941c03bd2a8005fd",
+                "card_6a0c357c948599767bd8c06f"
+              ],
+              "novelty_point_id": "NP-2",
+              "referenced_evidence_ids": [
+                "ev_b650eec389f54ecb18a2b983",
+                "ev_c4e0b214afc0b372937a768a"
+              ],
+              "unresolved_evidence_ids": []
+            },
+            {
+              "allowed_artifact_ids": [
+                "art_fc75b158e8c351f70c1bc50d"
+              ],
+              "card_ids": [
+                "card_c0055c55397a26ee6e561e0b"
+              ],
+              "novelty_point_id": "NP-3",
+              "referenced_evidence_ids": [
+                "ev_bb11f03bac1fae57d19130ae"
+              ],
+              "unresolved_evidence_ids": []
+            }
+          ],
+          "review_results": [
+            {
+              "confidence": null,
+              "has_supplement_request": true,
+              "highly_relevant_work_count": 0,
+              "novelty_point_id": "NP-1",
+              "status": "insufficient_evidence",
+              "supplement_reason": "单卡核验未完成，无法基于现有证据进行新颖性判定。card_1dca1cf95792316e9634a1cd 的审查状态为 insufficient_evidence，且未提供任何已核验的关键引文或证据。因此，无法确认该文献是否公开了细粒度与粗粒度注意力结合的具体机制、复杂度降低及序列长度提升等关键特征。需要补充该文献的完整核验结果，包括关键引文和证据，以支持后续裁定。",
+              "verdict": null
+            },
+            {
+              "confidence": null,
+              "has_supplement_request": true,
+              "highly_relevant_work_count": 2,
+              "novelty_point_id": "NP-2",
+              "status": "insufficient_evidence",
+              "supplement_reason": "裁定依赖文献未采用特征的断言，但输入引文没有直接支持该否定；需核验原文。",
+              "verdict": null
+            },
+            {
+              "confidence": null,
+              "has_supplement_request": true,
+              "highly_relevant_work_count": 1,
+              "novelty_point_id": "NP-3",
+              "status": "insufficient_evidence",
+              "supplement_reason": "裁定依赖文献未采用特征的断言，但输入引文没有直接支持该否定；需核验原文。",
+              "verdict": null
+            }
+          ],
+          "reviewed_point_ids": [
+            "NP-1",
+            "NP-2",
+            "NP-3"
+          ],
+          "supplement_requests_control_route": false,
+          "unexpected_review_point_ids": [],
+          "unresolved_evidence_ids": []
+        }
+      },
+      "duration": 25.606174,
+      "duration_ms": 25606,
+      "error": null,
+      "finished_at": "2026-09-16T18:28:28.423863+00:00",
+      "stage_id": "stage_0012",
+      "stage_name": "review_evidence",
+      "started_at": "2026-09-16T18:28:02.782617+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.012229,
+      "duration_ms": 12,
+      "error": null,
+      "finished_at": "2026-09-16T18:28:28.480011+00:00",
+      "stage_id": "stage_0013",
+      "stage_name": "validate_synthesis_input",
+      "started_at": "2026-09-16T18:28:28.431483+00:00",
+      "status": "SUCCESS",
+      "validation_result": {
+        "accepted_card_count": 4,
+        "accepted_card_ids": [
+          "card_1dca1cf95792316e9634a1cd",
+          "card_16b459b2941c03bd2a8005fd",
+          "card_6a0c357c948599767bd8c06f",
+          "card_c0055c55397a26ee6e561e0b"
+        ],
+        "checked_card_count": 4,
+        "rejected_card_count": 0,
+        "rejected_card_ids": [],
+        "rejected_cards": [],
+        "validation_passed": true
+      }
+    },
+    {
+      "debug_details": {
+        "final_evidence_sufficiency": {
+          "calculated_insufficient_final_evidence_points": [],
+          "calculated_insufficient_point_ids": [],
+          "calculated_status": "PASS",
+          "check_status": "PASS",
+          "configured_cut": 1,
+          "counted_final_valid_card_count": 4,
+          "ignored_card_count": 0,
+          "input_final_valid_card_count": 4,
+          "max_rounds": 2,
+          "output_matches_calculation": true,
+          "point_results": [
+            {
+              "novelty_point_id": "NP-1",
+              "required_card_count": 1,
+              "status": "PASS",
+              "valid_card_count": 1
+            },
+            {
+              "novelty_point_id": "NP-2",
+              "required_card_count": 1,
+              "status": "PASS",
+              "valid_card_count": 2
+            },
+            {
+              "novelty_point_id": "NP-3",
+              "required_card_count": 1,
+              "status": "PASS",
+              "valid_card_count": 1
+            }
+          ],
+          "reported_insufficient_final_evidence_points": [],
+          "round": 1,
+          "round_limit_allows_supplement": false
+        }
+      },
+      "duration": 0.000209,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-09-16T18:28:28.520272+00:00",
+      "stage_id": "stage_0014",
+      "stage_name": "check_final_evidence_sufficiency",
+      "started_at": "2026-09-16T18:28:28.484532+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 13.675028,
+      "duration_ms": 13675,
+      "error": null,
+      "finished_at": "2026-09-16T18:28:42.236409+00:00",
+      "stage_id": "stage_0015",
+      "stage_name": "synthesize_report",
+      "started_at": "2026-09-16T18:28:28.525475+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.000149,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-09-16T18:28:42.275463+00:00",
+      "stage_id": "stage_0016",
+      "stage_name": "validate_report_integrity",
+      "started_at": "2026-09-16T18:28:42.240235+00:00",
+      "status": "SUCCESS",
+      "validation_result": {
+        "checked_conclusion_count": 3,
+        "conclusion_count": 3,
+        "issues": [],
+        "matched_count": 3,
+        "mismatch_count": 0,
+        "mismatched_point_ids": [],
+        "reference_occurrence_count": 4,
+        "referenced_card_count": 4,
+        "review_count": 3,
+        "validation_passed": true
+      }
+    },
+    {
+      "duration": 0.000671,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-09-16T18:28:42.313375+00:00",
+      "stage_id": "stage_0017",
+      "stage_name": "persist_report",
+      "started_at": "2026-09-16T18:28:42.279008+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.005774,
+      "duration_ms": 5,
+      "error": null,
+      "finished_at": "2026-09-16T18:28:42.356789+00:00",
+      "stage_id": "stage_0018",
+      "stage_name": "render_report",
+      "started_at": "2026-09-16T18:28:42.317156+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "plan_supplement",
+      "started_at": null,
+      "status": "NOT_RUN"
+    }
+  ],
+  "tool_calls": [
+    {
+      "calls": 9,
+      "empty": 0,
+      "failed": 1,
+      "success": 8,
+      "tool_name": "reference_search"
+    },
+    {
+      "calls": 11,
+      "empty": 0,
+      "failed": 6,
+      "success": 5,
+      "tool_name": "database_search"
+    },
+    {
+      "calls": 23,
+      "empty": 0,
+      "failed": 3,
+      "success": 20,
+      "tool_name": "reader"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "attempt": 1,
+  "parent_llm_call_id": "llm_0001",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "concepts": [
+      {
+        "alias": [],
+        "concept_id": "C1",
+        "exclude": [],
+        "importance": 3,
+        "name": "细粒度注意力机制",
+        "role": "method",
+        "terms": [
+          "细粒度注意力机制"
+        ]
+      },
+      {
+        "alias": [],
+        "concept_id": "C2",
+        "exclude": [],
+        "importance": 3,
+        "name": "粗粒度注意力机制",
+        "role": "method",
+        "terms": [
+          "粗粒度注意力机制"
+        ]
+      },
+      {
+        "alias": [
+          "细粗粒度注意力"
+        ],
+        "concept_id": "C3",
+        "exclude": [],
+        "importance": 3,
+        "name": "细粒度和粗粒度注意力",
+        "role": "method",
+        "terms": [
+          "细粒度和粗粒度注意力"
+        ]
+      },
+      {
+        "alias": [
+          "音乐创作"
+        ],
+        "concept_id": "C4",
+        "exclude": [],
+        "importance": 2,
+        "name": "音乐生成",
+        "role": "feature",
+        "terms": [
+          "音乐生成"
+        ]
+      },
+      {
+        "alias": [],
+        "concept_id": "C5",
+        "exclude": [],
+        "importance": 2,
+        "name": "长序列建模",
+        "role": "feature",
+        "terms": [
+          "长序列建模"
+        ]
+      },
+      {
+        "alias": [],
+        "concept_id": "C6",
+        "exclude": [],
+        "importance": 2,
+        "name": "音乐结构建模",
+        "role": "feature",
+        "terms": [
+          "音乐结构建模"
+        ]
+      }
+    ],
+    "novelty_point_id": "NP-1",
+    "protected_concept_ids": [
+      "C1"
+    ],
+    "strategies": [
+      {
+        "description": "细粒度注意力机制 AND 粗粒度注意力机制",
+        "expression": "C1 AND C2",
+        "level": "strict",
+        "strategy_id": "S1",
+        "use_alias": false,
+        "use_exclude": true
+      },
+      {
+        "description": "细粒度注意力机制 AND 粗粒度注意力机制",
+        "expression": "C1 AND C2",
+        "level": "medium",
+        "strategy_id": "S2",
+        "use_alias": true,
+        "use_exclude": true
+      },
+      {
+        "description": "细粒度注意力机制",
+        "expression": "C1",
+        "level": "broad",
+        "strategy_id": "S3",
+        "use_alias": true,
+        "use_exclude": true
+      }
+    ],
+    "task_id": "T-live-natural_zh"
+  },
+  "planner_event_id": "planner_0003",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:36:02.942740+00:00",
+  "run_id": "run-20261018T153556115730Z-a55b73903e",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-natural_zh"
+  },
+  "step": "compiled_plan",
+  "task_id": "T-live-natural_zh"
+}

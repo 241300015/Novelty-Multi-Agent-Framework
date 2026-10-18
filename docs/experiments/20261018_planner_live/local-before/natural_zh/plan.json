@@ -1,0 +1,105 @@
+{
+  "task_id": "T-live-natural_zh",
+  "novelty_point_id": "NP-1",
+  "concepts": [
+    {
+      "concept_id": "C1",
+      "name": "细粒度注意力机制",
+      "terms": [
+        "细粒度注意力机制"
+      ],
+      "role": "method",
+      "alias": [],
+      "exclude": [],
+      "importance": 3
+    },
+    {
+      "concept_id": "C2",
+      "name": "粗粒度注意力机制",
+      "terms": [
+        "粗粒度注意力机制"
+      ],
+      "role": "method",
+      "alias": [],
+      "exclude": [],
+      "importance": 3
+    },
+    {
+      "concept_id": "C3",
+      "name": "细粒度和粗粒度注意力",
+      "terms": [
+        "细粒度和粗粒度注意力"
+      ],
+      "role": "method",
+      "alias": [
+        "细粗粒度注意力"
+      ],
+      "exclude": [],
+      "importance": 3
+    },
+    {
+      "concept_id": "C4",
+      "name": "Transformer变体",
+      "terms": [
+        "Transformer变体"
+      ],
+      "role": "method",
+      "alias": [
+        "变体Transformer"
+      ],
+      "exclude": [],
+      "importance": 3
+    },
+    {
+      "concept_id": "C5",
+      "name": "降低计算成本",
+      "terms": [
+        "降低计算成本"
+      ],
+      "role": "feature",
+      "alias": [],
+      "exclude": [],
+      "importance": 2
+    },
+    {
+      "concept_id": "C6",
+      "name": "建模超过3倍长的音乐序列",
+      "terms": [
+        "建模超过3倍长的音乐序列"
+      ],
+      "role": "feature",
+      "alias": [],
+      "exclude": [],
+      "importance": 2
+    }
+  ],
+  "strategies": [
+    {
+      "strategy_id": "S1",
+      "level": "strict",
+      "expression": "C1 AND C2",
+      "description": "细粒度注意力机制 AND 粗粒度注意力机制",
+      "use_alias": false,
+      "use_exclude": true
+    },
+    {
+      "strategy_id": "S2",
+      "level": "medium",
+      "expression": "C1 AND C2",
+      "description": "细粒度注意力机制 AND 粗粒度注意力机制",
+      "use_alias": true,
+      "use_exclude": true
+    },
+    {
+      "strategy_id": "S3",
+      "level": "broad",
+      "expression": "C1",
+      "description": "细粒度注意力机制",
+      "use_alias": true,
+      "use_exclude": true
+    }
+  ],
+  "protected_concept_ids": [
+    "C1"
+  ]
+}

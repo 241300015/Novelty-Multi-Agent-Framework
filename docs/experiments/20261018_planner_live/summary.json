@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-18",
+  "production_commit": "86b3a5104ba5dbe57e0a1fee82d556c2df221a71",
+  "model": "qwen2.5-7b-instruct",
+  "execution": "live local model inference, not scripted responses",
+  "external_model_requests": 0,
+  "local_model_requests": 22,
+  "unique_response_ids": 22,
+  "scenario_checks_passed": 13,
+  "scenario_checks_total": 13,
+  "local_endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+  "prompt_tokens": 34302,
+  "completion_tokens": 6911,
+  "repair_checks": {
+    "completed": 5,
+    "total": 5,
+    "note": "Four deliberately injected draft error classes; schema repeated once. Seeds and repairs were real model responses."
+  },
+  "fail_closed_checks": {
+    "passed": 2,
+    "total": 2,
+    "code": "planner.repair.scope_violation",
+    "note": "Deliberate out-of-scope mutations of real repair responses; not natural model violations."
+  },
+  "batch_gate": {
+    "success_dispatch_count": 2,
+    "failure_dispatch_count": 0,
+    "peak_planning_concurrency": 2
+  },
+  "scope_limits": [
+    "Two fixed paper points and one local model only.",
+    "No claim about natural error incidence, general repair success rate or comparative cost savings.",
+    "No live extraction, research, retrieval, evidence validation, review or report generation.",
+    "One experiment-script preflight failed before any model request; recorded separately, then corrected."
+  ],
+  "runs": {
+    "local-before": "docs/experiments/20261018_planner_live/local-before/summary.json",
+    "local-matrix": "docs/experiments/20261018_planner_live/local-matrix/summary.json",
+    "batch-success-v2": "docs/experiments/20261018_planner_live/batch-success-v2/summary.json",
+    "batch-failure": "docs/experiments/20261018_planner_live/batch-failure/summary.json"
+  },
+  "script_sha256": {
+    "run.py": "56daf9d29a5f29e4768bc61e183f1185a9f56460142f3a66fbd1b26125173264",
+    "run_batch.py": "768b6156070957dc416adfaff9833f70aa63f5ffde54a47b0e7fb5b1155ee014"
+  },
+  "input_sha256": "cd362f51709dbd575669d4c0bee95c155dafef563e0bad8f72a4e236da76c7e9",
+  "artifacts_policy": "Raw paper inputs, model responses and intermediate traces are retained on the local experiment branch. Only aggregate findings go to main."
+}

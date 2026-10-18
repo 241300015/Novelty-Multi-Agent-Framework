@@ -1,0 +1,102 @@
+{
+  "case": "terminal_scope",
+  "topic": "graph",
+  "fault_injection": "terminal_scope",
+  "passed": true,
+  "status": "FAILED",
+  "code": "planner.repair.scope_violation",
+  "error": "SearchPlanner failed: {\"attempts\": 2, \"code\": \"planner.repair.scope_violation\", \"failure_category\": \"repair_protocol_error\", \"history\": [{\"action\": \"repair_output\", \"attempt\": 1, \"code\": \"model.output.schema_invalid\", \"issues\": [{\"code\": \"model.output.schema_invalid\", \"detail\": \"Input should be less than or equal to 3\", \"path\": [\"concepts\", 0, \"importance\"], \"validation_type\": \"less_than_equal\"}], \"node\": \"draft_validation\", \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"stop\", \"attempt\": 2, \"code\": \"planner.repair.scope_violation\", \"issues\": [{\"code\": \"planner.repair.scope_violation\", \"detail\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\"}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"repair_schema_fields\"], \"allowed_paths\": [[\"concepts\", 0, \"importance\"]], \"changed_paths\": [[\"concepts\", 0, \"importance\"], [\"concepts\", 0, \"terms\", 0]], \"option_id\": \"repair_a7daaedf1a5deeb7\", \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0, \"terminal_reason\": \"non_retryable\"}], \"last_error\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-live-terminal_scope\", \"terminal_reason\": \"non_retryable\"}",
+  "audit": {
+    "novelty_point_id": "NP-1",
+    "task_id": "T-live-terminal_scope",
+    "attempts": 2,
+    "last_error": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]",
+    "failure_category": "repair_protocol_error",
+    "code": "planner.repair.scope_violation",
+    "terminal_reason": "non_retryable",
+    "history": [
+      {
+        "attempt": 1,
+        "node": "draft_validation",
+        "code": "model.output.schema_invalid",
+        "issues": [
+          {
+            "code": "model.output.schema_invalid",
+            "path": [
+              "concepts",
+              0,
+              "importance"
+            ],
+            "validation_type": "less_than_equal",
+            "detail": "Input should be less than or equal to 3"
+          }
+        ],
+        "action": "repair_output",
+        "terminal_reason": "",
+        "retry_delay_seconds": 0.0
+      },
+      {
+        "attempt": 2,
+        "node": "repair_admission",
+        "code": "planner.repair.scope_violation",
+        "issues": [
+          {
+            "code": "planner.repair.scope_violation",
+            "detail": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]"
+          }
+        ],
+        "action": "stop",
+        "terminal_reason": "non_retryable",
+        "retry_delay_seconds": 0,
+        "repair": {
+          "stage": "failed",
+          "option_id": "repair_a7daaedf1a5deeb7",
+          "actions": [
+            "repair_schema_fields"
+          ],
+          "allowed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ]
+          ],
+          "changed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ],
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "revalidation": "not_run"
+        }
+      }
+    ]
+  },
+  "seconds": 14.617,
+  "model_requests": 2,
+  "actual_provider_responses": 2,
+  "mutation_count": 2,
+  "runtime_dir": "terminal_scope/terminal_scope/runtime/run-20261018T153633337843Z-190ab8a6a7",
+  "response_ids": [
+    "chatcmpl-e63ed616ef2845f998131b0d2c007d86",
+    "chatcmpl-45cbbee2ba7b4a1caea4b3cd2bd2e566"
+  ],
+  "prompt_tokens": 3400,
+  "completion_tokens": 610,
+  "planner_steps": [
+    "parsed_model_json",
+    "draft_validation_failed",
+    "repair_prepared",
+    "parsed_model_json",
+    "repair_terminated",
+    "repair_rejected",
+    "planning_terminated"
+  ]
+}

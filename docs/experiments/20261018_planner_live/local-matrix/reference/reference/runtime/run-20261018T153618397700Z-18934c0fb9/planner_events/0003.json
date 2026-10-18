@@ -1,0 +1,117 @@
+{
+  "attempt": 1,
+  "parent_llm_call_id": "llm_0001",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "action": "repair_output",
+    "attempt": 1,
+    "code": "planner.draft.undefined_concept",
+    "error": "SearchPlanDraft 语义校验失败：[undefined_concept] 策略 1 的 focus_concepts 引用了未定义概念 C999 —— 修复：只引用已定义编号 C1..C6，或留空交给模板",
+    "issues": [
+      {
+        "code": "planner.draft.undefined_concept",
+        "detail": "策略 1 的 focus_concepts 引用了未定义概念 C999",
+        "fix": "只引用已定义编号 C1..C6，或留空交给模板",
+        "paths": [
+          [
+            "strategies",
+            0,
+            "focus_concepts"
+          ]
+        ]
+      }
+    ],
+    "node": "compilation",
+    "previous_output": {
+      "concepts": [
+        {
+          "alias": [],
+          "exclude": [],
+          "importance": 3,
+          "role": "method",
+          "terms": [
+            "graph summarization"
+          ]
+        },
+        {
+          "alias": [],
+          "exclude": [],
+          "importance": 3,
+          "role": "method",
+          "terms": [
+            "graph autoencoder"
+          ]
+        },
+        {
+          "alias": [],
+          "exclude": [],
+          "importance": 3,
+          "role": "method",
+          "terms": [
+            "recurrent neural network"
+          ]
+        },
+        {
+          "alias": [
+            "dynamic graph sequence"
+          ],
+          "exclude": [],
+          "importance": 2,
+          "role": "feature",
+          "terms": [
+            "dynamic sequential graph"
+          ]
+        },
+        {
+          "alias": [
+            "node embedding"
+          ],
+          "exclude": [],
+          "importance": 2,
+          "role": "feature",
+          "terms": [
+            "node representation"
+          ]
+        },
+        {
+          "alias": [
+            "time series feature"
+          ],
+          "exclude": [],
+          "importance": 2,
+          "role": "feature",
+          "terms": [
+            "temporal feature"
+          ]
+        }
+      ],
+      "strategies": [
+        {
+          "focus_concepts": [
+            "C999"
+          ],
+          "level": "strict"
+        },
+        {
+          "level": "medium"
+        },
+        {
+          "level": "broad"
+        }
+      ]
+    },
+    "retry_delay_seconds": 0.0,
+    "terminal_reason": ""
+  },
+  "planner_event_id": "planner_0003",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:36:25.216589+00:00",
+  "run_id": "run-20261018T153618397700Z-18934c0fb9",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-reference"
+  },
+  "step": "compilation_failed",
+  "task_id": "T-live-reference"
+}

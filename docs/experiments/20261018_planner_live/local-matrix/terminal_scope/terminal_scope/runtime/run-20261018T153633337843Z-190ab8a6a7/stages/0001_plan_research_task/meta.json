@@ -1,0 +1,98 @@
+{
+  "duration": 14.580435,
+  "duration_ms": 14580,
+  "error": {
+    "audit": {
+      "attempts": 2,
+      "code": "planner.repair.scope_violation",
+      "failure_category": "repair_protocol_error",
+      "history": [
+        {
+          "action": "repair_output",
+          "attempt": 1,
+          "code": "model.output.schema_invalid",
+          "issues": [
+            {
+              "code": "model.output.schema_invalid",
+              "detail": "Input should be less than or equal to 3",
+              "path": [
+                "concepts",
+                0,
+                "importance"
+              ],
+              "validation_type": "less_than_equal"
+            }
+          ],
+          "node": "draft_validation",
+          "retry_delay_seconds": 0.0,
+          "terminal_reason": ""
+        },
+        {
+          "action": "stop",
+          "attempt": 2,
+          "code": "planner.repair.scope_violation",
+          "issues": [
+            {
+              "code": "planner.repair.scope_violation",
+              "detail": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]"
+            }
+          ],
+          "node": "repair_admission",
+          "repair": {
+            "actions": [
+              "repair_schema_fields"
+            ],
+            "allowed_paths": [
+              [
+                "concepts",
+                0,
+                "importance"
+              ]
+            ],
+            "changed_paths": [
+              [
+                "concepts",
+                0,
+                "importance"
+              ],
+              [
+                "concepts",
+                0,
+                "terms",
+                0
+              ]
+            ],
+            "option_id": "repair_a7daaedf1a5deeb7",
+            "revalidation": "not_run",
+            "stage": "failed"
+          },
+          "retry_delay_seconds": 0,
+          "terminal_reason": "non_retryable"
+        }
+      ],
+      "last_error": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]",
+      "novelty_point_id": "NP-1",
+      "task_id": "T-live-terminal_scope",
+      "terminal_reason": "non_retryable"
+    },
+    "code": "planner.repair.scope_violation",
+    "message": "SearchPlanner failed: {\"attempts\": 2, \"code\": \"planner.repair.scope_violation\", \"failure_category\": \"repair_protocol_error\", \"history\": [{\"action\": \"repair_output\", \"attempt\": 1, \"code\": \"model.output.schema_invalid\", \"issues\": [{\"code\": \"model.output.schema_invalid\", \"detail\": \"Input should be less than or equal to 3\", \"path\": [\"concepts\", 0, \"importance\"], \"validation_type\": \"less_than_equal\"}], \"node\": \"draft_validation\", \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"stop\", \"attempt\": 2, \"code\": \"planner.repair.scope_violation\", \"issues\": [{\"code\": \"planner.repair.scope_violation\", \"detail\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\"}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"repair_schema_fields\"], \"allowed_paths\": [[\"concepts\", 0, \"importance\"]], \"changed_paths\": [[\"concepts\", 0, \"importance\"], [\"concepts\", 0, \"terms\", 0]], \"option_id\": \"repair_a7daaedf1a5deeb7\", \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0, \"terminal_reason\": \"non_retryable\"}], \"last_error\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-live-terminal_scope\", \"terminal_reason\": \"non_retryable\"}",
+    "stage": "plan_research_task",
+    "timestamp": "2026-10-18T15:36:47.929470+00:00",
+    "tool_call_id": null,
+    "traceback": "Traceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/agents/search_planner.py\", line 176, in _plan\n    data = repair.accept(data)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/core/planner_repair.py\", line 172, in accept\n    raise CodedFailure(C.PLANNER_REPAIR_SCOPE, \"Repair changed unauthorized fields: \" + json.dumps(rejected))\nnovelty_agent_framework.schemas.failures.CodedFailure: Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/docs/experiments/20261018_planner_live/run.py\", line 114, in one\n    plan = await asyncio.wait_for(planner.aplan(point, task), timeout=400)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/miniconda3/envs/Novelty/lib/python3.11/asyncio/tasks.py\", line 489, in wait_for\n    return fut.result()\n           ^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/agents/search_planner.py\", line 136, in aplan\n    return await self._plan(point, task, use_async_client=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/agents/search_planner.py\", line 268, in _plan\n    raise error from exc\nnovelty_agent_framework.agents.search_planner.SearchPlannerExhaustedError: SearchPlanner failed: {\"attempts\": 2, \"code\": \"planner.repair.scope_violation\", \"failure_category\": \"repair_protocol_error\", \"history\": [{\"action\": \"repair_output\", \"attempt\": 1, \"code\": \"model.output.schema_invalid\", \"issues\": [{\"code\": \"model.output.schema_invalid\", \"detail\": \"Input should be less than or equal to 3\", \"path\": [\"concepts\", 0, \"importance\"], \"validation_type\": \"less_than_equal\"}], \"node\": \"draft_validation\", \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"stop\", \"attempt\": 2, \"code\": \"planner.repair.scope_violation\", \"issues\": [{\"code\": \"planner.repair.scope_violation\", \"detail\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\"}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"repair_schema_fields\"], \"allowed_paths\": [[\"concepts\", 0, \"importance\"]], \"changed_paths\": [[\"concepts\", 0, \"importance\"], [\"concepts\", 0, \"terms\", 0]], \"option_id\": \"repair_a7daaedf1a5deeb7\", \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0, \"terminal_reason\": \"non_retryable\"}], \"last_error\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-live-terminal_scope\", \"terminal_reason\": \"non_retryable\"}\n",
+    "type": "SearchPlannerExhaustedError"
+  },
+  "finished_at": "2026-10-18T15:36:47.928081+00:00",
+  "parent_stage_id": null,
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-terminal_scope"
+  },
+  "stage_id": "stage_0001",
+  "stage_name": "plan_research_task",
+  "started_at": "2026-10-18T15:36:33.346168+00:00",
+  "status": "FAILED",
+  "validation_result": null
+}

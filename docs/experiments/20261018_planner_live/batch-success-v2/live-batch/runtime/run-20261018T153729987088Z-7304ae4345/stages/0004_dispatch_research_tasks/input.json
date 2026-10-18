@@ -1,0 +1,390 @@
+{
+  "all_research_tasks": [
+    {
+      "attempt": 1,
+      "description": "针对该查新点执行英文文献检索。",
+      "language": "en",
+      "novelty_point_id": "NP-1",
+      "task_id": "T-1",
+      "task_type": "literature_search"
+    },
+    {
+      "attempt": 1,
+      "description": "针对该查新点执行英文文献检索。",
+      "language": "en",
+      "novelty_point_id": "NP-2",
+      "task_id": "T-1",
+      "task_type": "literature_search"
+    }
+  ],
+  "brief": {
+    "keywords_en": [],
+    "keywords_zh": [
+      "Two archived novelty points for Planner boundary validation"
+    ],
+    "novelty_points": [
+      {
+        "claim": "提出一种基于图摘要的大规模时序图表示学习方法GSAERU，通过图摘要技术将动态时序图压缩为固定规模的新图，解决GNN输出无法直接输入RNN的问题，并利用图自编码器与循环神经网络学习时序特征。",
+        "claim_en": "Propose a large-scale sequential graph representation learning method GSAERU based on graph summarization, which compresses dynamic sequential graphs into fixed-size new graphs via graph summarization to solve the problem that GNN outputs cannot be directly fed into RNN, and uses graph autoencoder and recurrent neural network to learn temporal features.",
+        "point_id": "NP-1",
+        "source_locations": [
+          "摘要：GSAERU 模型由“图表征学习模块”和“时序学习模块”两部分构成。首先将动态时序图建模为各时刻上原图快照的序列，接着在单时间步上将图快照输入图表征学习模块。该模块通过图摘要技术对原图进行压缩，并将压缩后的新图输入图自编码器，利用和原图的重构误差训练原图节点的表征。在获得单时间步上的图表征后将其输入时序学习模块，并通过一个循环神经网络学习原图在时间维度上的特征信息与依赖关系",
+          "作者贡献段1：GSAERU 模型通过引入图摘要技术将原图映射到固定规模的新图中，解决了GNN 模型输出无法直接输入到RNN 模型中进行训练的问题"
+        ],
+        "technical_features": [
+          "将动态时序图建模为各时刻原图快照的序列",
+          "在单时间步上利用图摘要技术压缩原图，将压缩后的新图输入图自编码器，通过重构误差训练原图节点表征",
+          "将单时间步图表征输入循环神经网络，学习时间维度上的特征信息与依赖关系"
+        ],
+        "technical_features_en": [
+          "Model dynamic sequential graphs as a sequence of snapshots of the original graph at each time step",
+          "Compress the original graph via graph summarization at a single time step, input the compressed new graph into a graph autoencoder, and train node representations using reconstruction error with the original graph",
+          "Feed the single-time-step graph representations into a recurrent neural network to learn temporal features and dependencies"
+        ]
+      },
+      {
+        "claim": "提出Museformer模型，一种结合细粒度和粗粒度注意力的Transformer变体，用于音乐生成中的长序列建模和音乐结构建模。",
+        "claim_en": "Proposes Museformer, a Transformer model with a novel fine- and coarse-grained attention for long sequence and music structure modeling in music generation.",
+        "point_id": "NP-2",
+        "source_locations": [
+          "abstract",
+          "english_abstract",
+          "第三章 Museformer：结合细和粗粒度注意力的 Transformer 模型"
+        ],
+        "technical_features": [
+          "细粒度注意力机制：每个token直接关注与音乐结构最相关的小节的所有token。",
+          "粗粒度注意力机制：每个token只关注其他小节的总结信息，而非每个具体token，以降低计算成本。",
+          "结合细粒度和粗粒度注意力，同时捕获音乐结构相关信息和上下文信息。",
+          "相比原始Transformer，具有更低的存储和计算复杂度，能建模超过3倍长的音乐序列。"
+        ],
+        "technical_features_en": [
+          "Fine-grained attention: a token of a specific bar directly attends to all tokens of the bars most relevant to music structures.",
+          "Coarse-grained attention: a token only attends to the summarization of other bars rather than each token, reducing computational cost.",
+          "Combines fine- and coarse-grained attention to capture both music structure-related correlations and contextual information.",
+          "Compared to vanilla Transformer, it has lower storage and computation complexity and can model over 3 times longer music sequences."
+        ]
+      }
+    ],
+    "paper_summary": "Planner-only experiment; original paper points retained in inputs.json.",
+    "research_problem": "Two archived novelty points for Planner boundary validation",
+    "research_tasks": [
+      {
+        "attempt": 1,
+        "description": "针对该查新点执行英文文献检索。",
+        "language": "en",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "task_type": "literature_search"
+      },
+      {
+        "attempt": 1,
+        "description": "针对该查新点执行英文文献检索。",
+        "language": "en",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "task_type": "literature_search"
+      }
+    ]
+  },
+  "integrity_rejected_card_ids": [],
+  "issues": [],
+  "novelty_points": [
+    {
+      "claim": "提出一种基于图摘要的大规模时序图表示学习方法GSAERU，通过图摘要技术将动态时序图压缩为固定规模的新图，解决GNN输出无法直接输入RNN的问题，并利用图自编码器与循环神经网络学习时序特征。",
+      "claim_en": "Propose a large-scale sequential graph representation learning method GSAERU based on graph summarization, which compresses dynamic sequential graphs into fixed-size new graphs via graph summarization to solve the problem that GNN outputs cannot be directly fed into RNN, and uses graph autoencoder and recurrent neural network to learn temporal features.",
+      "point_id": "NP-1",
+      "source_locations": [
+        "摘要：GSAERU 模型由“图表征学习模块”和“时序学习模块”两部分构成。首先将动态时序图建模为各时刻上原图快照的序列，接着在单时间步上将图快照输入图表征学习模块。该模块通过图摘要技术对原图进行压缩，并将压缩后的新图输入图自编码器，利用和原图的重构误差训练原图节点的表征。在获得单时间步上的图表征后将其输入时序学习模块，并通过一个循环神经网络学习原图在时间维度上的特征信息与依赖关系",
+        "作者贡献段1：GSAERU 模型通过引入图摘要技术将原图映射到固定规模的新图中，解决了GNN 模型输出无法直接输入到RNN 模型中进行训练的问题"
+      ],
+      "technical_features": [
+        "将动态时序图建模为各时刻原图快照的序列",
+        "在单时间步上利用图摘要技术压缩原图，将压缩后的新图输入图自编码器，通过重构误差训练原图节点表征",
+        "将单时间步图表征输入循环神经网络，学习时间维度上的特征信息与依赖关系"
+      ],
+      "technical_features_en": [
+        "Model dynamic sequential graphs as a sequence of snapshots of the original graph at each time step",
+        "Compress the original graph via graph summarization at a single time step, input the compressed new graph into a graph autoencoder, and train node representations using reconstruction error with the original graph",
+        "Feed the single-time-step graph representations into a recurrent neural network to learn temporal features and dependencies"
+      ]
+    },
+    {
+      "claim": "提出Museformer模型，一种结合细粒度和粗粒度注意力的Transformer变体，用于音乐生成中的长序列建模和音乐结构建模。",
+      "claim_en": "Proposes Museformer, a Transformer model with a novel fine- and coarse-grained attention for long sequence and music structure modeling in music generation.",
+      "point_id": "NP-2",
+      "source_locations": [
+        "abstract",
+        "english_abstract",
+        "第三章 Museformer：结合细和粗粒度注意力的 Transformer 模型"
+      ],
+      "technical_features": [
+        "细粒度注意力机制：每个token直接关注与音乐结构最相关的小节的所有token。",
+        "粗粒度注意力机制：每个token只关注其他小节的总结信息，而非每个具体token，以降低计算成本。",
+        "结合细粒度和粗粒度注意力，同时捕获音乐结构相关信息和上下文信息。",
+        "相比原始Transformer，具有更低的存储和计算复杂度，能建模超过3倍长的音乐序列。"
+      ],
+      "technical_features_en": [
+        "Fine-grained attention: a token of a specific bar directly attends to all tokens of the bars most relevant to music structures.",
+        "Coarse-grained attention: a token only attends to the summarization of other bars rather than each token, reducing computational cost.",
+        "Combines fine- and coarse-grained attention to capture both music structure-related correlations and contextual information.",
+        "Compared to vanilla Transformer, it has lower storage and computation complexity and can model over 3 times longer music sequences."
+      ]
+    }
+  ],
+  "paper": {
+    "abstract": "Planner-only experiment; original paper points retained in inputs.json.",
+    "claimed_contributions": [],
+    "english_abstract": "",
+    "equations": [],
+    "full_text": "提出一种基于图摘要的大规模时序图表示学习方法GSAERU，通过图摘要技术将动态时序图压缩为固定规模的新图，解决GNN输出无法直接输入RNN的问题，并利用图自编码器与循环神经网络学习时序特征。\n提出Museformer模型，一种结合细粒度和粗粒度注意力的Transformer变体，用于音乐生成中的长序列建模和音乐结构建模。",
+    "images": [],
+    "keywords_en": [],
+    "keywords_zh": [],
+    "metadata": {},
+    "paper_id": "live-planner-batch",
+    "references": [],
+    "tables": [],
+    "title": "Two archived novelty points for Planner boundary validation"
+  },
+  "raw_evidence": [],
+  "raw_evidence_cards": [],
+  "research_tasks": [
+    {
+      "attempt": 1,
+      "description": "针对该查新点执行英文文献检索。",
+      "language": "en",
+      "novelty_point_id": "NP-1",
+      "task_id": "T-1",
+      "task_type": "literature_search"
+    },
+    {
+      "attempt": 1,
+      "description": "针对该查新点执行英文文献检索。",
+      "language": "en",
+      "novelty_point_id": "NP-2",
+      "task_id": "T-1",
+      "task_type": "literature_search"
+    }
+  ],
+  "rounds": 1,
+  "run_id": "run-20261018T153729987088Z-7304ae4345",
+  "search_plans": [
+    {
+      "concepts": [
+        {
+          "alias": [],
+          "concept_id": "C1",
+          "exclude": [],
+          "importance": 3,
+          "name": "graph summarization",
+          "role": "method",
+          "terms": [
+            "graph summarization"
+          ]
+        },
+        {
+          "alias": [],
+          "concept_id": "C2",
+          "exclude": [],
+          "importance": 3,
+          "name": "graph autoencoder",
+          "role": "method",
+          "terms": [
+            "graph autoencoder"
+          ]
+        },
+        {
+          "alias": [],
+          "concept_id": "C3",
+          "exclude": [],
+          "importance": 3,
+          "name": "recurrent neural network",
+          "role": "method",
+          "terms": [
+            "recurrent neural network"
+          ]
+        },
+        {
+          "alias": [
+            "dynamic graph sequence"
+          ],
+          "concept_id": "C4",
+          "exclude": [],
+          "importance": 2,
+          "name": "dynamic sequential graph",
+          "role": "feature",
+          "terms": [
+            "dynamic sequential graph"
+          ]
+        },
+        {
+          "alias": [],
+          "concept_id": "C5",
+          "exclude": [],
+          "importance": 2,
+          "name": "reconstruction error",
+          "role": "feature",
+          "terms": [
+            "reconstruction error"
+          ]
+        },
+        {
+          "alias": [
+            "time feature"
+          ],
+          "concept_id": "C6",
+          "exclude": [],
+          "importance": 2,
+          "name": "temporal feature",
+          "role": "feature",
+          "terms": [
+            "temporal feature"
+          ]
+        }
+      ],
+      "novelty_point_id": "NP-1",
+      "protected_concept_ids": [
+        "C1"
+      ],
+      "strategies": [
+        {
+          "description": "graph summarization AND graph autoencoder",
+          "expression": "C1 AND C2",
+          "level": "strict",
+          "strategy_id": "S1",
+          "use_alias": false,
+          "use_exclude": true
+        },
+        {
+          "description": "graph summarization AND graph autoencoder",
+          "expression": "C1 AND C2",
+          "level": "medium",
+          "strategy_id": "S2",
+          "use_alias": true,
+          "use_exclude": true
+        },
+        {
+          "description": "graph summarization",
+          "expression": "C1",
+          "level": "broad",
+          "strategy_id": "S3",
+          "use_alias": true,
+          "use_exclude": true
+        }
+      ],
+      "task_id": "T-1"
+    },
+    {
+      "concepts": [
+        {
+          "alias": [],
+          "concept_id": "C1",
+          "exclude": [],
+          "importance": 3,
+          "name": "Museformer模型",
+          "role": "method",
+          "terms": [
+            "Museformer模型"
+          ]
+        },
+        {
+          "alias": [
+            "细粒度关注机制"
+          ],
+          "concept_id": "C2",
+          "exclude": [],
+          "importance": 2,
+          "name": "细粒度注意力机制",
+          "role": "feature",
+          "terms": [
+            "细粒度注意力机制"
+          ]
+        },
+        {
+          "alias": [
+            "粗粒度关注机制"
+          ],
+          "concept_id": "C3",
+          "exclude": [],
+          "importance": 2,
+          "name": "粗粒度注意力机制",
+          "role": "feature",
+          "terms": [
+            "粗粒度注意力机制"
+          ]
+        },
+        {
+          "alias": [
+            "综合细粒度与粗粒度注意"
+          ],
+          "concept_id": "C4",
+          "exclude": [],
+          "importance": 2,
+          "name": "结合细粒度和粗粒度注意力",
+          "role": "feature",
+          "terms": [
+            "结合细粒度和粗粒度注意力"
+          ]
+        },
+        {
+          "alias": [
+            "长时间序列建模"
+          ],
+          "concept_id": "C5",
+          "exclude": [],
+          "importance": 2,
+          "name": "长序列建模",
+          "role": "feature",
+          "terms": [
+            "长序列建模"
+          ]
+        },
+        {
+          "alias": [
+            "音乐结构化建模"
+          ],
+          "concept_id": "C6",
+          "exclude": [],
+          "importance": 2,
+          "name": "音乐结构建模",
+          "role": "feature",
+          "terms": [
+            "音乐结构建模"
+          ]
+        }
+      ],
+      "novelty_point_id": "NP-2",
+      "protected_concept_ids": [
+        "C1"
+      ],
+      "strategies": [
+        {
+          "description": "Museformer模型",
+          "expression": "C1",
+          "level": "strict",
+          "strategy_id": "S1",
+          "use_alias": false,
+          "use_exclude": true
+        },
+        {
+          "description": "Museformer模型",
+          "expression": "C1",
+          "level": "medium",
+          "strategy_id": "S2",
+          "use_alias": true,
+          "use_exclude": true
+        },
+        {
+          "description": "Museformer模型",
+          "expression": "C1",
+          "level": "broad",
+          "strategy_id": "S3",
+          "use_alias": true,
+          "use_exclude": true
+        }
+      ],
+      "task_id": "T-1"
+    }
+  ],
+  "task_research_results": []
+}

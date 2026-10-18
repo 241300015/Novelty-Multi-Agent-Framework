@@ -1,0 +1,89 @@
+{
+  "attempt": 2,
+  "parent_llm_call_id": "llm_0002",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "attempts": 2,
+    "code": "planner.repair.scope_violation",
+    "failure_category": "repair_protocol_error",
+    "history": [
+      {
+        "action": "repair_output",
+        "attempt": 1,
+        "code": "model.output.schema_invalid",
+        "issues": [
+          {
+            "code": "model.output.schema_invalid",
+            "detail": "Input should be less than or equal to 3",
+            "path": [
+              "concepts",
+              0,
+              "importance"
+            ],
+            "validation_type": "less_than_equal"
+          }
+        ],
+        "node": "draft_validation",
+        "retry_delay_seconds": 0.0,
+        "terminal_reason": ""
+      },
+      {
+        "action": "stop",
+        "attempt": 2,
+        "code": "planner.repair.scope_violation",
+        "issues": [
+          {
+            "code": "planner.repair.scope_violation",
+            "detail": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]"
+          }
+        ],
+        "node": "repair_admission",
+        "repair": {
+          "actions": [
+            "repair_schema_fields"
+          ],
+          "allowed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ]
+          ],
+          "changed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ],
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "option_id": "repair_a7daaedf1a5deeb7",
+          "revalidation": "not_run",
+          "stage": "failed"
+        },
+        "retry_delay_seconds": 0,
+        "terminal_reason": "non_retryable"
+      }
+    ],
+    "last_error": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]",
+    "novelty_point_id": "NP-1",
+    "task_id": "T-live-terminal_scope",
+    "terminal_reason": "non_retryable"
+  },
+  "planner_event_id": "planner_0007",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:36:47.926079+00:00",
+  "run_id": "run-20261018T153633337843Z-190ab8a6a7",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-terminal_scope"
+  },
+  "step": "planning_terminated",
+  "task_id": "T-live-terminal_scope"
+}

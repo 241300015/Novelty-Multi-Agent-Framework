@@ -1,0 +1,42 @@
+{
+  "attempt": 2,
+  "parent_llm_call_id": "llm_0002",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "history": [
+      {
+        "action": "repair_output",
+        "attempt": 1,
+        "code": "planner.draft.exclude_conflicts_positive_concept",
+        "issues": [
+          {
+            "code": "planner.draft.exclude_conflicts_positive_concept",
+            "detail": "exclude 'fine-grained attention' conflicts with positive concept C1 'fine-grained attention'",
+            "fix": "remove the conflicting exclude or replace it with a true noise term",
+            "paths": [
+              [
+                "concepts",
+                0,
+                "exclude"
+              ]
+            ]
+          }
+        ],
+        "node": "compilation",
+        "retry_delay_seconds": 0.0,
+        "terminal_reason": ""
+      }
+    ]
+  },
+  "planner_event_id": "planner_0010",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:36:26.365665+00:00",
+  "run_id": "run-20261018T153609753099Z-cc3a447e20",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-exclude"
+  },
+  "step": "recovery_succeeded",
+  "task_id": "T-live-exclude"
+}

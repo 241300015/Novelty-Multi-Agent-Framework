@@ -1,0 +1,309 @@
+{
+  "git_head": "86b3a5104ba5dbe57e0a1fee82d556c2df221a71",
+  "model_alias": "local-qwen2.5-7b",
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "cases": [
+    "natural_en",
+    "natural_zh",
+    "supplement",
+    "schema",
+    "exclude",
+    "reference",
+    "json",
+    "terminal_scope"
+  ],
+  "concurrency": 2,
+  "max_requests": 24,
+  "inputs_sha256": "cd362f51709dbd575669d4c0bee95c155dafef563e0bad8f72a4e236da76c7e9",
+  "qualification": "Fixed-task live Planner test; injected cases are not natural model error-rate measurements.",
+  "results": [
+    {
+      "case": "natural_en",
+      "topic": "graph",
+      "fault_injection": null,
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 7.575,
+      "model_requests": 1,
+      "actual_provider_responses": 1,
+      "mutation_count": 0,
+      "runtime_dir": "natural_en/natural_en/runtime/run-20261018T153556100724Z-6a480d9d88",
+      "response_ids": [
+        "chatcmpl-e1dcccd55de740f8b5aacc94f858aa4c"
+      ],
+      "prompt_tokens": 1465,
+      "completion_tokens": 326,
+      "planner_steps": [
+        "parsed_model_json",
+        "validated_draft",
+        "compiled_plan"
+      ]
+    },
+    {
+      "case": "natural_zh",
+      "topic": "music",
+      "fault_injection": null,
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 6.85,
+      "model_requests": 1,
+      "actual_provider_responses": 1,
+      "mutation_count": 0,
+      "runtime_dir": "natural_zh/natural_zh/runtime/run-20261018T153556115730Z-a55b73903e",
+      "response_ids": [
+        "chatcmpl-2be131f343634a548431bb4bfa6718f3"
+      ],
+      "prompt_tokens": 1293,
+      "completion_tokens": 300,
+      "planner_steps": [
+        "parsed_model_json",
+        "validated_draft",
+        "compiled_plan"
+      ]
+    },
+    {
+      "case": "supplement",
+      "topic": "graph",
+      "fault_injection": null,
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 6.769,
+      "model_requests": 1,
+      "actual_provider_responses": 1,
+      "mutation_count": 0,
+      "runtime_dir": "supplement/supplement/runtime/run-20261018T153602974002Z-bc72df7445",
+      "response_ids": [
+        "chatcmpl-5c52b75e06534362b91ee2a8c8d49660"
+      ],
+      "prompt_tokens": 1464,
+      "completion_tokens": 291,
+      "planner_steps": [
+        "parsed_model_json",
+        "validated_draft",
+        "compiled_plan"
+      ]
+    },
+    {
+      "case": "schema",
+      "topic": "graph",
+      "fault_injection": "importance",
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 14.699,
+      "model_requests": 2,
+      "actual_provider_responses": 2,
+      "mutation_count": 1,
+      "runtime_dir": "schema/schema/runtime/run-20261018T153603688417Z-13aec101fa",
+      "response_ids": [
+        "chatcmpl-3f5d29fb74304dafb75913ac623c4ee8",
+        "chatcmpl-744f92269e9b4745a17fa4db802d1b63"
+      ],
+      "prompt_tokens": 3401,
+      "completion_tokens": 604,
+      "planner_steps": [
+        "parsed_model_json",
+        "draft_validation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_scope_checked",
+        "validated_draft",
+        "compiled_plan",
+        "repair_revalidated",
+        "recovery_succeeded"
+      ]
+    },
+    {
+      "case": "exclude",
+      "topic": "music",
+      "fault_injection": "exclude",
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 16.64,
+      "model_requests": 2,
+      "actual_provider_responses": 2,
+      "mutation_count": 1,
+      "runtime_dir": "exclude/exclude/runtime/run-20261018T153609753099Z-cc3a447e20",
+      "response_ids": [
+        "chatcmpl-c01b0c31bd24484ca9969e00259577d9",
+        "chatcmpl-30f4c8a393a743118433aa969f51c759"
+      ],
+      "prompt_tokens": 3112,
+      "completion_tokens": 671,
+      "planner_steps": [
+        "parsed_model_json",
+        "validated_draft",
+        "compilation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_scope_checked",
+        "validated_draft",
+        "compiled_plan",
+        "repair_revalidated",
+        "recovery_succeeded"
+      ]
+    },
+    {
+      "case": "reference",
+      "topic": "graph",
+      "fault_injection": "reference",
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 14.93,
+      "model_requests": 2,
+      "actual_provider_responses": 2,
+      "mutation_count": 1,
+      "runtime_dir": "reference/reference/runtime/run-20261018T153618397700Z-18934c0fb9",
+      "response_ids": [
+        "chatcmpl-8476f000ebdf41efbcaf80f5a0cd296f",
+        "chatcmpl-5b8ce77cb96a48e3af81a25e6e4256dc"
+      ],
+      "prompt_tokens": 3434,
+      "completion_tokens": 616,
+      "planner_steps": [
+        "parsed_model_json",
+        "validated_draft",
+        "compilation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_scope_checked",
+        "validated_draft",
+        "compiled_plan",
+        "repair_revalidated",
+        "recovery_succeeded"
+      ]
+    },
+    {
+      "case": "json",
+      "topic": "music",
+      "fault_injection": "json",
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 16.361,
+      "model_requests": 2,
+      "actual_provider_responses": 2,
+      "mutation_count": 1,
+      "runtime_dir": "json/json/runtime/run-20261018T153626402094Z-f432f90896",
+      "response_ids": [
+        "chatcmpl-3654518ac922415e8504b14cc9c685c6",
+        "chatcmpl-3861995cc90141c0b7995a9de62e73f9"
+      ],
+      "prompt_tokens": 3099,
+      "completion_tokens": 673,
+      "planner_steps": [
+        "draft_validation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_scope_checked",
+        "validated_draft",
+        "compiled_plan",
+        "repair_revalidated",
+        "recovery_succeeded"
+      ]
+    },
+    {
+      "case": "terminal_scope",
+      "topic": "graph",
+      "fault_injection": "terminal_scope",
+      "passed": true,
+      "status": "FAILED",
+      "code": "planner.repair.scope_violation",
+      "error": "SearchPlanner failed: {\"attempts\": 2, \"code\": \"planner.repair.scope_violation\", \"failure_category\": \"repair_protocol_error\", \"history\": [{\"action\": \"repair_output\", \"attempt\": 1, \"code\": \"model.output.schema_invalid\", \"issues\": [{\"code\": \"model.output.schema_invalid\", \"detail\": \"Input should be less than or equal to 3\", \"path\": [\"concepts\", 0, \"importance\"], \"validation_type\": \"less_than_equal\"}], \"node\": \"draft_validation\", \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"stop\", \"attempt\": 2, \"code\": \"planner.repair.scope_violation\", \"issues\": [{\"code\": \"planner.repair.scope_violation\", \"detail\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\"}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"repair_schema_fields\"], \"allowed_paths\": [[\"concepts\", 0, \"importance\"]], \"changed_paths\": [[\"concepts\", 0, \"importance\"], [\"concepts\", 0, \"terms\", 0]], \"option_id\": \"repair_a7daaedf1a5deeb7\", \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0, \"terminal_reason\": \"non_retryable\"}], \"last_error\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-live-terminal_scope\", \"terminal_reason\": \"non_retryable\"}",
+      "audit": {
+        "novelty_point_id": "NP-1",
+        "task_id": "T-live-terminal_scope",
+        "attempts": 2,
+        "last_error": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]",
+        "failure_category": "repair_protocol_error",
+        "code": "planner.repair.scope_violation",
+        "terminal_reason": "non_retryable",
+        "history": [
+          {
+            "attempt": 1,
+            "node": "draft_validation",
+            "code": "model.output.schema_invalid",
+            "issues": [
+              {
+                "code": "model.output.schema_invalid",
+                "path": [
+                  "concepts",
+                  0,
+                  "importance"
+                ],
+                "validation_type": "less_than_equal",
+                "detail": "Input should be less than or equal to 3"
+              }
+            ],
+            "action": "repair_output",
+            "terminal_reason": "",
+            "retry_delay_seconds": 0.0
+          },
+          {
+            "attempt": 2,
+            "node": "repair_admission",
+            "code": "planner.repair.scope_violation",
+            "issues": [
+              {
+                "code": "planner.repair.scope_violation",
+                "detail": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]"
+              }
+            ],
+            "action": "stop",
+            "terminal_reason": "non_retryable",
+            "retry_delay_seconds": 0,
+            "repair": {
+              "stage": "failed",
+              "option_id": "repair_a7daaedf1a5deeb7",
+              "actions": [
+                "repair_schema_fields"
+              ],
+              "allowed_paths": [
+                [
+                  "concepts",
+                  0,
+                  "importance"
+                ]
+              ],
+              "changed_paths": [
+                [
+                  "concepts",
+                  0,
+                  "importance"
+                ],
+                [
+                  "concepts",
+                  0,
+                  "terms",
+                  0
+                ]
+              ],
+              "revalidation": "not_run"
+            }
+          }
+        ]
+      },
+      "seconds": 14.617,
+      "model_requests": 2,
+      "actual_provider_responses": 2,
+      "mutation_count": 2,
+      "runtime_dir": "terminal_scope/terminal_scope/runtime/run-20261018T153633337843Z-190ab8a6a7",
+      "response_ids": [
+        "chatcmpl-e63ed616ef2845f998131b0d2c007d86",
+        "chatcmpl-45cbbee2ba7b4a1caea4b3cd2bd2e566"
+      ],
+      "prompt_tokens": 3400,
+      "completion_tokens": 610,
+      "planner_steps": [
+        "parsed_model_json",
+        "draft_validation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_terminated",
+        "repair_rejected",
+        "planning_terminated"
+      ]
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

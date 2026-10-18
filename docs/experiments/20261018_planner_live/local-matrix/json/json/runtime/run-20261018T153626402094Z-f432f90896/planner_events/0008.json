@@ -1,0 +1,34 @@
+{
+  "attempt": 2,
+  "parent_llm_call_id": "llm_0002",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "history": [
+      {
+        "action": "repair_output",
+        "attempt": 1,
+        "code": "model.output.json_invalid",
+        "issues": [
+          {
+            "code": "model.output.json_invalid",
+            "detail": "SearchPlanner 返回内容不是合法 JSON：Extra data（line=2, column=1）"
+          }
+        ],
+        "node": "model_call",
+        "retry_delay_seconds": 0.0,
+        "terminal_reason": ""
+      }
+    ]
+  },
+  "planner_event_id": "planner_0008",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:36:42.740931+00:00",
+  "run_id": "run-20261018T153626402094Z-f432f90896",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-json"
+  },
+  "step": "recovery_succeeded",
+  "task_id": "T-live-json"
+}

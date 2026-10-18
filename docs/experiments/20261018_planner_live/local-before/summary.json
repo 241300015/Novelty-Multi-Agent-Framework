@@ -1,0 +1,92 @@
+{
+  "git_head": "86b3a5104ba5dbe57e0a1fee82d556c2df221a71",
+  "model_alias": "local-qwen2.5-7b",
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "cases": [
+    "natural_en",
+    "natural_zh",
+    "schema"
+  ],
+  "concurrency": 2,
+  "max_requests": 9,
+  "inputs_sha256": "cd362f51709dbd575669d4c0bee95c155dafef563e0bad8f72a4e236da76c7e9",
+  "qualification": "Fixed-task live Planner test; injected cases are not natural model error-rate measurements.",
+  "results": [
+    {
+      "case": "natural_en",
+      "topic": "graph",
+      "fault_injection": null,
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 7.099,
+      "model_requests": 1,
+      "actual_provider_responses": 1,
+      "mutation_count": 0,
+      "runtime_dir": "natural_en/natural_en/runtime/run-20261018T153456035982Z-2a0a18bae2",
+      "response_ids": [
+        "chatcmpl-b94b75b6622945d0b7a5707023aa2c37"
+      ],
+      "prompt_tokens": 1465,
+      "completion_tokens": 289,
+      "planner_steps": [
+        "parsed_model_json",
+        "validated_draft",
+        "compiled_plan"
+      ]
+    },
+    {
+      "case": "natural_zh",
+      "topic": "music",
+      "fault_injection": null,
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 7.669,
+      "model_requests": 1,
+      "actual_provider_responses": 1,
+      "mutation_count": 0,
+      "runtime_dir": "natural_zh/natural_zh/runtime/run-20261018T153456050948Z-c5729d8380",
+      "response_ids": [
+        "chatcmpl-cc1c973029f545e3ac7f9dda5e9c7bb7"
+      ],
+      "prompt_tokens": 1293,
+      "completion_tokens": 306,
+      "planner_steps": [
+        "parsed_model_json",
+        "validated_draft",
+        "compiled_plan"
+      ]
+    },
+    {
+      "case": "schema",
+      "topic": "graph",
+      "fault_injection": "importance",
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 15.77,
+      "model_requests": 2,
+      "actual_provider_responses": 2,
+      "mutation_count": 1,
+      "runtime_dir": "schema/schema/runtime/run-20261018T153503146485Z-0db804eaab",
+      "response_ids": [
+        "chatcmpl-a5eb6c9febd746568e57284dcb1806d3",
+        "chatcmpl-bf29843854c24d6583d7f853ccf1a063"
+      ],
+      "prompt_tokens": 3439,
+      "completion_tokens": 677,
+      "planner_steps": [
+        "parsed_model_json",
+        "draft_validation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_scope_checked",
+        "validated_draft",
+        "compiled_plan",
+        "repair_revalidated",
+        "recovery_succeeded"
+      ]
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}

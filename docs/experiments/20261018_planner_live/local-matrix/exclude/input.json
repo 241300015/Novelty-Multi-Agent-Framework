@@ -1,0 +1,58 @@
+{
+  "source": "docs/experiments/20260917_005448/runs/full/0002/MG19333vrw-debug-full-20260907/novelty-points.json",
+  "point": {
+    "point_id": "NP-1",
+    "claim": "提出Museformer模型，一种结合细粒度和粗粒度注意力的Transformer变体，用于音乐生成中的长序列建模和音乐结构建模。",
+    "claim_en": "Proposes Museformer, a Transformer model with a novel fine- and coarse-grained attention for long sequence and music structure modeling in music generation.",
+    "technical_features": [
+      "细粒度注意力机制：每个token直接关注与音乐结构最相关的小节的所有token。",
+      "粗粒度注意力机制：每个token只关注其他小节的总结信息，而非每个具体token，以降低计算成本。",
+      "结合细粒度和粗粒度注意力，同时捕获音乐结构相关信息和上下文信息。",
+      "相比原始Transformer，具有更低的存储和计算复杂度，能建模超过3倍长的音乐序列。"
+    ],
+    "technical_features_en": [
+      "Fine-grained attention: a token of a specific bar directly attends to all tokens of the bars most relevant to music structures.",
+      "Coarse-grained attention: a token only attends to the summarization of other bars rather than each token, reducing computational cost.",
+      "Combines fine- and coarse-grained attention to capture both music structure-related correlations and contextual information.",
+      "Compared to vanilla Transformer, it has lower storage and computation complexity and can model over 3 times longer music sequences."
+    ],
+    "source_locations": [
+      "abstract",
+      "english_abstract",
+      "第三章 Museformer：结合细和粗粒度注意力的 Transformer 模型"
+    ]
+  },
+  "task": {
+    "task_id": "T-live-exclude",
+    "novelty_point_id": "NP-1",
+    "task_type": "literature_search",
+    "language": "en",
+    "description": "Find prior reference work covering the technical mechanism in this novelty point.",
+    "attempt": 1
+  },
+  "model_options": {
+    "temperature": 0.2,
+    "max_tokens": 2048,
+    "timeout_seconds": 180.0,
+    "response_format": {
+      "type": "json_object"
+    },
+    "top_p": null,
+    "stop": null,
+    "tools": null,
+    "tool_choice": null,
+    "extra_body": {
+      "enable_thinking": false
+    }
+  },
+  "limits": {
+    "max_concepts": 6,
+    "max_terms_per_concept": 5,
+    "max_alias_per_concept": 4,
+    "max_exclude_per_concept": 3,
+    "max_term_words": 8,
+    "require_escape": false
+  },
+  "fault": "exclude",
+  "scope": "Planner only; no retrieval/research/review"
+}

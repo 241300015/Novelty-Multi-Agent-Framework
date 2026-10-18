@@ -1,0 +1,109 @@
+{
+  "search_plans": [
+    {
+      "concepts": [
+        {
+          "alias": [],
+          "concept_id": "C1",
+          "exclude": [],
+          "importance": 3,
+          "name": "fine-grained attention",
+          "role": "method",
+          "terms": [
+            "fine-grained attention"
+          ]
+        },
+        {
+          "alias": [],
+          "concept_id": "C2",
+          "exclude": [],
+          "importance": 3,
+          "name": "coarse-grained attention",
+          "role": "method",
+          "terms": [
+            "coarse-grained attention"
+          ]
+        },
+        {
+          "alias": [
+            "fine-coarse attention"
+          ],
+          "concept_id": "C3",
+          "exclude": [],
+          "importance": 3,
+          "name": "combined attention",
+          "role": "method",
+          "terms": [
+            "combined attention"
+          ]
+        },
+        {
+          "alias": [
+            "music synthesis"
+          ],
+          "concept_id": "C4",
+          "exclude": [],
+          "importance": 2,
+          "name": "music generation",
+          "role": "feature",
+          "terms": [
+            "music generation"
+          ]
+        },
+        {
+          "alias": [],
+          "concept_id": "C5",
+          "exclude": [],
+          "importance": 2,
+          "name": "long sequence modeling",
+          "role": "feature",
+          "terms": [
+            "long sequence modeling"
+          ]
+        },
+        {
+          "alias": [],
+          "concept_id": "C6",
+          "exclude": [],
+          "importance": 2,
+          "name": "music structure modeling",
+          "role": "feature",
+          "terms": [
+            "music structure modeling"
+          ]
+        }
+      ],
+      "novelty_point_id": "NP-1",
+      "protected_concept_ids": [
+        "C1"
+      ],
+      "strategies": [
+        {
+          "description": "fine-grained attention AND coarse-grained attention AND combined attention",
+          "expression": "C1 AND C2 AND C3",
+          "level": "strict",
+          "strategy_id": "S1",
+          "use_alias": false,
+          "use_exclude": true
+        },
+        {
+          "description": "fine-grained attention AND coarse-grained attention",
+          "expression": "C1 AND C2",
+          "level": "medium",
+          "strategy_id": "S2",
+          "use_alias": true,
+          "use_exclude": true
+        },
+        {
+          "description": "fine-grained attention",
+          "expression": "C1",
+          "level": "broad",
+          "strategy_id": "S3",
+          "use_alias": true,
+          "use_exclude": true
+        }
+      ],
+      "task_id": "T-live-scope_concepts"
+    }
+  ]
+}

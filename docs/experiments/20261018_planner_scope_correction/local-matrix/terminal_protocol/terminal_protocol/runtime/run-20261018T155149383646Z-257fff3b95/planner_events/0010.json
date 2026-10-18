@@ -1,0 +1,163 @@
+{
+  "attempt": 3,
+  "parent_llm_call_id": "llm_0003",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "attempts": 3,
+    "code": "harness.decision.schema_invalid",
+    "failure_category": "repair_protocol_error",
+    "history": [
+      {
+        "action": "repair_output",
+        "attempt": 1,
+        "code": "model.output.schema_invalid",
+        "issues": [
+          {
+            "code": "model.output.schema_invalid",
+            "detail": "Input should be less than or equal to 3",
+            "path": [
+              "concepts",
+              0,
+              "importance"
+            ],
+            "validation_type": "less_than_equal"
+          }
+        ],
+        "node": "draft_validation",
+        "retry_delay_seconds": 0.0,
+        "terminal_reason": ""
+      },
+      {
+        "action": "restrict_repair",
+        "attempt": 2,
+        "code": "planner.repair.scope_violation",
+        "issues": [
+          {
+            "code": "planner.repair.scope_violation",
+            "detail": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]",
+            "paths": [
+              [
+                "concepts",
+                0,
+                "terms",
+                0
+              ]
+            ]
+          }
+        ],
+        "node": "repair_admission",
+        "repair": {
+          "actions": [
+            "repair_schema_fields"
+          ],
+          "allowed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ]
+          ],
+          "changed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ],
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "fields": null,
+          "option_id": "repair_34796bf454c4fce2",
+          "protocol_corrections": 0,
+          "rejected_paths": [
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "revalidation": "not_run",
+          "stage": "failed"
+        },
+        "retry_delay_seconds": 0.0,
+        "terminal_reason": ""
+      },
+      {
+        "action": "stop",
+        "attempt": 3,
+        "code": "harness.decision.schema_invalid",
+        "issues": [
+          {
+            "code": "harness.decision.schema_invalid",
+            "detail": "Only program-issued field IDs are allowed in updates"
+          }
+        ],
+        "node": "repair_admission",
+        "repair": {
+          "actions": [
+            "repair_schema_fields"
+          ],
+          "allowed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ]
+          ],
+          "changed_paths": [],
+          "fields": {
+            "field_0": {
+              "operation": "replace",
+              "path": [
+                "concepts",
+                0,
+                "importance"
+              ],
+              "value_schema": {
+                "default": 2,
+                "maximum": 3,
+                "minimum": 1,
+                "title": "Importance",
+                "type": "integer"
+              }
+            }
+          },
+          "option_id": "scoped_repair_34796bf454c4fce2",
+          "protocol_corrections": 1,
+          "rejected_paths": [
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "revalidation": "not_run",
+          "stage": "failed"
+        },
+        "retry_delay_seconds": 0,
+        "terminal_reason": "non_retryable"
+      }
+    ],
+    "last_error": "Only program-issued field IDs are allowed in updates",
+    "novelty_point_id": "NP-1",
+    "task_id": "T-live-terminal_protocol",
+    "terminal_reason": "non_retryable"
+  },
+  "planner_event_id": "planner_0010",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:52:05.142557+00:00",
+  "run_id": "run-20261018T155149383646Z-257fff3b95",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-terminal_protocol"
+  },
+  "step": "planning_terminated",
+  "task_id": "T-live-terminal_protocol"
+}

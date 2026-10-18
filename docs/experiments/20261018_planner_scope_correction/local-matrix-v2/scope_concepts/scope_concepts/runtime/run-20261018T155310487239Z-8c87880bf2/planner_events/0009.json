@@ -1,0 +1,118 @@
+{
+  "attempt": 3,
+  "parent_llm_call_id": "llm_0003",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "actions": [
+      "rebuild_concepts"
+    ],
+    "allowed_paths": [
+      [
+        "concepts"
+      ],
+      [
+        "strategies",
+        0,
+        "focus_concepts"
+      ],
+      [
+        "strategies",
+        1,
+        "focus_concepts"
+      ],
+      [
+        "strategies",
+        2,
+        "focus_concepts"
+      ]
+    ],
+    "changed_paths": [
+      [
+        "concepts"
+      ]
+    ],
+    "fields": {
+      "field_0": {
+        "operation": "replace",
+        "path": [
+          "concepts"
+        ],
+        "value_schema": {
+          "items": {
+            "$ref": "#/$defs/SearchConceptDraft"
+          },
+          "minItems": 1,
+          "title": "Concepts",
+          "type": "array"
+        }
+      },
+      "field_1": {
+        "operation": "replace",
+        "path": [
+          "strategies",
+          0,
+          "focus_concepts"
+        ],
+        "value_schema": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Focus Concepts",
+          "type": "array"
+        }
+      },
+      "field_2": {
+        "operation": "replace",
+        "path": [
+          "strategies",
+          1,
+          "focus_concepts"
+        ],
+        "value_schema": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Focus Concepts",
+          "type": "array"
+        }
+      },
+      "field_3": {
+        "operation": "replace",
+        "path": [
+          "strategies",
+          2,
+          "focus_concepts"
+        ],
+        "value_schema": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Focus Concepts",
+          "type": "array"
+        }
+      }
+    },
+    "option_id": "scoped_repair_4e7281be0a5cbc8a",
+    "protocol_corrections": 1,
+    "rejected_paths": [
+      [
+        "strategies",
+        0,
+        "level"
+      ]
+    ],
+    "revalidation": "not_run",
+    "stage": "scope_checked"
+  },
+  "planner_event_id": "planner_0009",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:53:33.538412+00:00",
+  "run_id": "run-20261018T155310487239Z-8c87880bf2",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-scope_concepts"
+  },
+  "step": "repair_scope_checked",
+  "task_id": "T-live-scope_concepts"
+}

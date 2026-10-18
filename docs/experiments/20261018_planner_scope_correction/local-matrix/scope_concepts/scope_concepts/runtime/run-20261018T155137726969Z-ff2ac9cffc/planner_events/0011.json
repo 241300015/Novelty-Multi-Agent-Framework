@@ -1,0 +1,151 @@
+{
+  "attempt": 3,
+  "parent_llm_call_id": "llm_0003",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "action": "stop",
+    "attempt": 3,
+    "code": "model.output.schema_invalid",
+    "error": "SearchPlanner 输出不符合 SearchPlanDraft schema",
+    "issues": [
+      {
+        "code": "model.output.schema_invalid",
+        "detail": "List should have at least 1 item after validation, not 0",
+        "path": [
+          "concepts"
+        ],
+        "validation_type": "too_short"
+      }
+    ],
+    "node": "draft_validation",
+    "previous_output": {
+      "concepts": [],
+      "strategies": [
+        {
+          "level": "strict"
+        },
+        {
+          "level": "medium"
+        },
+        {
+          "level": "broad"
+        }
+      ]
+    },
+    "repair": {
+      "actions": [
+        "rebuild_concepts"
+      ],
+      "allowed_paths": [
+        [
+          "concepts"
+        ],
+        [
+          "strategies",
+          0,
+          "focus_concepts"
+        ],
+        [
+          "strategies",
+          1,
+          "focus_concepts"
+        ],
+        [
+          "strategies",
+          2,
+          "focus_concepts"
+        ]
+      ],
+      "changed_paths": [
+        [
+          "concepts"
+        ]
+      ],
+      "fields": {
+        "field_0": {
+          "operation": "replace",
+          "path": [
+            "concepts"
+          ],
+          "value_schema": {
+            "items": {
+              "$ref": "#/$defs/SearchConceptDraft"
+            },
+            "minItems": 1,
+            "title": "Concepts",
+            "type": "array"
+          }
+        },
+        "field_1": {
+          "operation": "replace",
+          "path": [
+            "strategies",
+            0,
+            "focus_concepts"
+          ],
+          "value_schema": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Focus Concepts",
+            "type": "array"
+          }
+        },
+        "field_2": {
+          "operation": "replace",
+          "path": [
+            "strategies",
+            1,
+            "focus_concepts"
+          ],
+          "value_schema": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Focus Concepts",
+            "type": "array"
+          }
+        },
+        "field_3": {
+          "operation": "replace",
+          "path": [
+            "strategies",
+            2,
+            "focus_concepts"
+          ],
+          "value_schema": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Focus Concepts",
+            "type": "array"
+          }
+        }
+      },
+      "option_id": "scoped_repair_58eb1afc09a31f78",
+      "protocol_corrections": 1,
+      "rejected_paths": [
+        [
+          "strategies",
+          0,
+          "level"
+        ]
+      ],
+      "revalidation": "failed",
+      "stage": "failed"
+    },
+    "retry_delay_seconds": 0,
+    "terminal_reason": "attempt_limit"
+  },
+  "planner_event_id": "planner_0011",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:51:54.464414+00:00",
+  "run_id": "run-20261018T155137726969Z-ff2ac9cffc",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-scope_concepts"
+  },
+  "step": "draft_validation_failed",
+  "task_id": "T-live-scope_concepts"
+}

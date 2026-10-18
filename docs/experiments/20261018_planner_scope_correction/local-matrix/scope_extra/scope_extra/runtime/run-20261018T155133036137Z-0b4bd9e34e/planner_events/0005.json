@@ -1,0 +1,147 @@
+{
+  "attempt": 2,
+  "parent_llm_call_id": "llm_0002",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "action": "restrict_repair",
+    "attempt": 2,
+    "code": "planner.repair.scope_violation",
+    "error": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]",
+    "issues": [
+      {
+        "code": "planner.repair.scope_violation",
+        "detail": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]",
+        "paths": [
+          [
+            "concepts",
+            0,
+            "terms",
+            0
+          ]
+        ]
+      }
+    ],
+    "node": "repair_admission",
+    "previous_output": {
+      "draft": {
+        "concepts": [
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 3,
+            "role": "method",
+            "terms": [
+              "unauthorized replacement phrase"
+            ]
+          },
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 3,
+            "role": "method",
+            "terms": [
+              "graph autoencoder"
+            ]
+          },
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 3,
+            "role": "method",
+            "terms": [
+              "recurrent neural network"
+            ]
+          },
+          {
+            "alias": [
+              "dynamic time series graph"
+            ],
+            "exclude": [],
+            "importance": 2,
+            "role": "feature",
+            "terms": [
+              "dynamic sequential graph"
+            ]
+          },
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 2,
+            "role": "feature",
+            "terms": [
+              "node representation"
+            ]
+          },
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 2,
+            "role": "feature",
+            "terms": [
+              "temporal feature"
+            ]
+          }
+        ],
+        "strategies": [
+          {
+            "level": "strict"
+          },
+          {
+            "level": "medium"
+          },
+          {
+            "level": "broad"
+          }
+        ]
+      },
+      "option_id": "repair_cfa47b7ec1fcfc4e"
+    },
+    "repair": {
+      "actions": [
+        "repair_schema_fields"
+      ],
+      "allowed_paths": [
+        [
+          "task_id"
+        ]
+      ],
+      "changed_paths": [
+        [
+          "concepts",
+          0,
+          "terms",
+          0
+        ],
+        [
+          "task_id"
+        ]
+      ],
+      "fields": null,
+      "option_id": "repair_cfa47b7ec1fcfc4e",
+      "protocol_corrections": 0,
+      "rejected_paths": [
+        [
+          "concepts",
+          0,
+          "terms",
+          0
+        ]
+      ],
+      "revalidation": "not_run",
+      "stage": "failed"
+    },
+    "retry_delay_seconds": 0.0,
+    "terminal_reason": ""
+  },
+  "planner_event_id": "planner_0005",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:51:48.202474+00:00",
+  "run_id": "run-20261018T155133036137Z-0b4bd9e34e",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-scope_extra"
+  },
+  "step": "repair_rejected",
+  "task_id": "T-live-scope_extra"
+}

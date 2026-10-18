@@ -1,0 +1,105 @@
+{
+  "task_id": "T-live-scope_element",
+  "novelty_point_id": "NP-1",
+  "concepts": [
+    {
+      "concept_id": "C1",
+      "name": "museformer",
+      "terms": [
+        "museformer"
+      ],
+      "role": "method",
+      "alias": [],
+      "exclude": [],
+      "importance": 3
+    },
+    {
+      "concept_id": "C2",
+      "name": "coarse-grained attention",
+      "terms": [
+        "coarse-grained attention"
+      ],
+      "role": "method",
+      "alias": [],
+      "exclude": [],
+      "importance": 3
+    },
+    {
+      "concept_id": "C3",
+      "name": "combined attention",
+      "terms": [
+        "combined attention"
+      ],
+      "role": "method",
+      "alias": [
+        "fine-coarse attention"
+      ],
+      "exclude": [],
+      "importance": 3
+    },
+    {
+      "concept_id": "C4",
+      "name": "music generation",
+      "terms": [
+        "music generation"
+      ],
+      "role": "feature",
+      "alias": [
+        "music synthesis"
+      ],
+      "exclude": [],
+      "importance": 2
+    },
+    {
+      "concept_id": "C5",
+      "name": "long sequence modeling",
+      "terms": [
+        "long sequence modeling"
+      ],
+      "role": "feature",
+      "alias": [],
+      "exclude": [],
+      "importance": 2
+    },
+    {
+      "concept_id": "C6",
+      "name": "music structure modeling",
+      "terms": [
+        "music structure modeling"
+      ],
+      "role": "feature",
+      "alias": [],
+      "exclude": [],
+      "importance": 2
+    }
+  ],
+  "strategies": [
+    {
+      "strategy_id": "S1",
+      "level": "strict",
+      "expression": "C2 AND C1 AND C3",
+      "description": "coarse-grained attention AND museformer AND combined attention",
+      "use_alias": false,
+      "use_exclude": true
+    },
+    {
+      "strategy_id": "S2",
+      "level": "medium",
+      "expression": "C2 AND C1",
+      "description": "coarse-grained attention AND museformer",
+      "use_alias": true,
+      "use_exclude": true
+    },
+    {
+      "strategy_id": "S3",
+      "level": "broad",
+      "expression": "C2",
+      "description": "coarse-grained attention",
+      "use_alias": true,
+      "use_exclude": true
+    }
+  ],
+  "protected_concept_ids": [
+    "C2"
+  ]
+}

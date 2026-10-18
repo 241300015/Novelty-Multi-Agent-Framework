@@ -1,0 +1,100 @@
+{
+  "attempt": 3,
+  "parent_llm_call_id": "llm_0003",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "history": [
+      {
+        "action": "repair_output",
+        "attempt": 1,
+        "code": "model.output.schema_invalid",
+        "issues": [
+          {
+            "code": "model.output.schema_invalid",
+            "detail": "Input should be a valid string",
+            "path": [
+              "concepts",
+              0,
+              "terms",
+              0
+            ],
+            "validation_type": "string_type"
+          }
+        ],
+        "node": "draft_validation",
+        "retry_delay_seconds": 0.0,
+        "terminal_reason": ""
+      },
+      {
+        "action": "restrict_repair",
+        "attempt": 2,
+        "code": "planner.repair.scope_violation",
+        "issues": [
+          {
+            "code": "planner.repair.scope_violation",
+            "detail": "Repair changed unauthorized fields: [[\"concepts\", 0, \"importance\"]]",
+            "paths": [
+              [
+                "concepts",
+                0,
+                "importance"
+              ]
+            ]
+          }
+        ],
+        "node": "repair_admission",
+        "repair": {
+          "actions": [
+            "repair_schema_fields"
+          ],
+          "allowed_paths": [
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "changed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ],
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "fields": null,
+          "option_id": "repair_34408b5e254e836c",
+          "protocol_corrections": 0,
+          "rejected_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ]
+          ],
+          "revalidation": "not_run",
+          "stage": "failed"
+        },
+        "retry_delay_seconds": 0.0,
+        "terminal_reason": ""
+      }
+    ]
+  },
+  "planner_event_id": "planner_0012",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:51:37.695654+00:00",
+  "run_id": "run-20261018T155118448323Z-2556d04947",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-scope_element"
+  },
+  "step": "recovery_succeeded",
+  "task_id": "T-live-scope_element"
+}

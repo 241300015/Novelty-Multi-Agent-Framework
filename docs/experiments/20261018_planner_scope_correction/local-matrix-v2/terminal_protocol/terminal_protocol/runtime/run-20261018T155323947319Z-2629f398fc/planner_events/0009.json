@@ -1,0 +1,80 @@
+{
+  "attempt": 3,
+  "parent_llm_call_id": "llm_0003",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "action": "stop",
+    "attempt": 3,
+    "code": "harness.decision.schema_invalid",
+    "error": "Only program-issued field IDs are allowed in updates",
+    "issues": [
+      {
+        "code": "harness.decision.schema_invalid",
+        "detail": "Only program-issued field IDs are allowed in updates"
+      }
+    ],
+    "node": "repair_admission",
+    "previous_output": {
+      "option_id": "scoped_repair_329a868eef514359",
+      "updates": {
+        "field_0": 3,
+        "unissued_field": "unauthorized"
+      }
+    },
+    "repair": {
+      "actions": [
+        "repair_schema_fields"
+      ],
+      "allowed_paths": [
+        [
+          "concepts",
+          0,
+          "importance"
+        ]
+      ],
+      "changed_paths": [],
+      "fields": {
+        "field_0": {
+          "operation": "replace",
+          "path": [
+            "concepts",
+            0,
+            "importance"
+          ],
+          "value_schema": {
+            "default": 2,
+            "maximum": 3,
+            "minimum": 1,
+            "title": "Importance",
+            "type": "integer"
+          }
+        }
+      },
+      "option_id": "scoped_repair_329a868eef514359",
+      "protocol_corrections": 1,
+      "rejected_paths": [
+        [
+          "concepts",
+          0,
+          "terms",
+          0
+        ]
+      ],
+      "revalidation": "not_run",
+      "stage": "failed"
+    },
+    "retry_delay_seconds": 0,
+    "terminal_reason": "non_retryable"
+  },
+  "planner_event_id": "planner_0009",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:53:38.628383+00:00",
+  "run_id": "run-20261018T155323947319Z-2629f398fc",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-terminal_protocol"
+  },
+  "step": "repair_rejected",
+  "task_id": "T-live-terminal_protocol"
+}

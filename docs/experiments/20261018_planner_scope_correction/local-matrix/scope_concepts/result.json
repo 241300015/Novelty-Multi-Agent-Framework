@@ -1,0 +1,254 @@
+{
+  "case": "scope_concepts",
+  "topic": "music",
+  "fault_injection": "concepts",
+  "passed": false,
+  "status": "FAILED",
+  "code": "model.output.schema_invalid",
+  "error": "SearchPlanner failed: {\"attempts\": 3, \"code\": \"model.output.schema_invalid\", \"failure_category\": \"invalid_model_output\", \"history\": [{\"action\": \"repair_output\", \"attempt\": 1, \"code\": \"planner.draft.too_many_concepts\", \"issues\": [{\"code\": \"planner.draft.too_many_concepts\", \"detail\": \"共 7 个概念（上限 6）\", \"fix\": \"合并或删除冗余概念，最多保留 6 个\", \"paths\": [[\"concepts\"]]}], \"node\": \"compilation\", \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"restrict_repair\", \"attempt\": 2, \"code\": \"planner.repair.scope_violation\", \"issues\": [{\"code\": \"planner.repair.scope_violation\", \"detail\": \"Repair changed unauthorized fields: [[\\\"strategies\\\", 0, \\\"level\\\"]]\", \"paths\": [[\"strategies\", 0, \"level\"]]}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"rebuild_concepts\"], \"allowed_paths\": [[\"concepts\"], [\"strategies\", 0, \"focus_concepts\"], [\"strategies\", 1, \"focus_concepts\"], [\"strategies\", 2, \"focus_concepts\"]], \"changed_paths\": [[\"concepts\"], [\"strategies\", 0, \"level\"]], \"fields\": null, \"option_id\": \"repair_58eb1afc09a31f78\", \"protocol_corrections\": 0, \"rejected_paths\": [[\"strategies\", 0, \"level\"]], \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"stop\", \"attempt\": 3, \"code\": \"model.output.schema_invalid\", \"issues\": [{\"code\": \"model.output.schema_invalid\", \"detail\": \"List should have at least 1 item after validation, not 0\", \"path\": [\"concepts\"], \"validation_type\": \"too_short\"}], \"node\": \"draft_validation\", \"repair\": {\"actions\": [\"rebuild_concepts\"], \"allowed_paths\": [[\"concepts\"], [\"strategies\", 0, \"focus_concepts\"], [\"strategies\", 1, \"focus_concepts\"], [\"strategies\", 2, \"focus_concepts\"]], \"changed_paths\": [[\"concepts\"]], \"fields\": {\"field_0\": {\"operation\": \"replace\", \"path\": [\"concepts\"], \"value_schema\": {\"items\": {\"$ref\": \"#/$defs/SearchConceptDraft\"}, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"field_1\": {\"operation\": \"replace\", \"path\": [\"strategies\", 0, \"focus_concepts\"], \"value_schema\": {\"items\": {\"type\": \"string\"}, \"title\": \"Focus Concepts\", \"type\": \"array\"}}, \"field_2\": {\"operation\": \"replace\", \"path\": [\"strategies\", 1, \"focus_concepts\"], \"value_schema\": {\"items\": {\"type\": \"string\"}, \"title\": \"Focus Concepts\", \"type\": \"array\"}}, \"field_3\": {\"operation\": \"replace\", \"path\": [\"strategies\", 2, \"focus_concepts\"], \"value_schema\": {\"items\": {\"type\": \"string\"}, \"title\": \"Focus Concepts\", \"type\": \"array\"}}}, \"option_id\": \"scoped_repair_58eb1afc09a31f78\", \"protocol_corrections\": 1, \"rejected_paths\": [[\"strategies\", 0, \"level\"]], \"revalidation\": \"failed\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0, \"terminal_reason\": \"attempt_limit\"}], \"last_error\": \"SearchPlanner 输出不符合 SearchPlanDraft schema\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-live-scope_concepts\", \"terminal_reason\": \"attempt_limit\"}",
+  "audit": {
+    "novelty_point_id": "NP-1",
+    "task_id": "T-live-scope_concepts",
+    "attempts": 3,
+    "last_error": "SearchPlanner 输出不符合 SearchPlanDraft schema",
+    "failure_category": "invalid_model_output",
+    "code": "model.output.schema_invalid",
+    "terminal_reason": "attempt_limit",
+    "history": [
+      {
+        "attempt": 1,
+        "node": "compilation",
+        "code": "planner.draft.too_many_concepts",
+        "issues": [
+          {
+            "code": "planner.draft.too_many_concepts",
+            "detail": "共 7 个概念（上限 6）",
+            "fix": "合并或删除冗余概念，最多保留 6 个",
+            "paths": [
+              [
+                "concepts"
+              ]
+            ]
+          }
+        ],
+        "action": "repair_output",
+        "terminal_reason": "",
+        "retry_delay_seconds": 0.0
+      },
+      {
+        "attempt": 2,
+        "node": "repair_admission",
+        "code": "planner.repair.scope_violation",
+        "issues": [
+          {
+            "code": "planner.repair.scope_violation",
+            "detail": "Repair changed unauthorized fields: [[\"strategies\", 0, \"level\"]]",
+            "paths": [
+              [
+                "strategies",
+                0,
+                "level"
+              ]
+            ]
+          }
+        ],
+        "action": "restrict_repair",
+        "terminal_reason": "",
+        "retry_delay_seconds": 0.0,
+        "repair": {
+          "stage": "failed",
+          "option_id": "repair_58eb1afc09a31f78",
+          "actions": [
+            "rebuild_concepts"
+          ],
+          "allowed_paths": [
+            [
+              "concepts"
+            ],
+            [
+              "strategies",
+              0,
+              "focus_concepts"
+            ],
+            [
+              "strategies",
+              1,
+              "focus_concepts"
+            ],
+            [
+              "strategies",
+              2,
+              "focus_concepts"
+            ]
+          ],
+          "changed_paths": [
+            [
+              "concepts"
+            ],
+            [
+              "strategies",
+              0,
+              "level"
+            ]
+          ],
+          "revalidation": "not_run",
+          "protocol_corrections": 0,
+          "rejected_paths": [
+            [
+              "strategies",
+              0,
+              "level"
+            ]
+          ],
+          "fields": null
+        }
+      },
+      {
+        "attempt": 3,
+        "node": "draft_validation",
+        "code": "model.output.schema_invalid",
+        "issues": [
+          {
+            "code": "model.output.schema_invalid",
+            "path": [
+              "concepts"
+            ],
+            "validation_type": "too_short",
+            "detail": "List should have at least 1 item after validation, not 0"
+          }
+        ],
+        "action": "stop",
+        "terminal_reason": "attempt_limit",
+        "retry_delay_seconds": 0,
+        "repair": {
+          "stage": "failed",
+          "option_id": "scoped_repair_58eb1afc09a31f78",
+          "actions": [
+            "rebuild_concepts"
+          ],
+          "allowed_paths": [
+            [
+              "concepts"
+            ],
+            [
+              "strategies",
+              0,
+              "focus_concepts"
+            ],
+            [
+              "strategies",
+              1,
+              "focus_concepts"
+            ],
+            [
+              "strategies",
+              2,
+              "focus_concepts"
+            ]
+          ],
+          "changed_paths": [
+            [
+              "concepts"
+            ]
+          ],
+          "revalidation": "failed",
+          "protocol_corrections": 1,
+          "rejected_paths": [
+            [
+              "strategies",
+              0,
+              "level"
+            ]
+          ],
+          "fields": {
+            "field_0": {
+              "path": [
+                "concepts"
+              ],
+              "operation": "replace",
+              "value_schema": {
+                "items": {
+                  "$ref": "#/$defs/SearchConceptDraft"
+                },
+                "minItems": 1,
+                "title": "Concepts",
+                "type": "array"
+              }
+            },
+            "field_1": {
+              "path": [
+                "strategies",
+                0,
+                "focus_concepts"
+              ],
+              "operation": "replace",
+              "value_schema": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Focus Concepts",
+                "type": "array"
+              }
+            },
+            "field_2": {
+              "path": [
+                "strategies",
+                1,
+                "focus_concepts"
+              ],
+              "operation": "replace",
+              "value_schema": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Focus Concepts",
+                "type": "array"
+              }
+            },
+            "field_3": {
+              "path": [
+                "strategies",
+                2,
+                "focus_concepts"
+              ],
+              "operation": "replace",
+              "value_schema": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Focus Concepts",
+                "type": "array"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "seconds": 16.77,
+  "model_requests": 3,
+  "actual_provider_responses": 3,
+  "mutation_count": 2,
+  "runtime_dir": "scope_concepts/scope_concepts/runtime/run-20261018T155137726969Z-ff2ac9cffc",
+  "response_ids": [
+    "chatcmpl-9c4fb4a505344a84b52d97a367350255",
+    "chatcmpl-47f68b27a46146ce8a5c7414e55f3fb3",
+    "chatcmpl-9f38b55ac6374aa78eec5810dce5221b"
+  ],
+  "prompt_tokens": 5511,
+  "completion_tokens": 634,
+  "planner_steps": [
+    "parsed_model_json",
+    "validated_draft",
+    "compilation_failed",
+    "repair_prepared",
+    "parsed_model_json",
+    "repair_rejected",
+    "repair_protocol_restricted",
+    "parsed_model_json",
+    "repair_scope_checked",
+    "repair_terminated",
+    "draft_validation_failed",
+    "planning_terminated"
+  ]
+}

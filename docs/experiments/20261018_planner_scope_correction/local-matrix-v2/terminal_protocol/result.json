@@ -1,0 +1,180 @@
+{
+  "case": "terminal_protocol",
+  "topic": "graph",
+  "fault_injection": "terminal_protocol",
+  "passed": true,
+  "status": "FAILED",
+  "code": "harness.decision.schema_invalid",
+  "error": "SearchPlanner failed: {\"attempts\": 3, \"code\": \"harness.decision.schema_invalid\", \"failure_category\": \"repair_protocol_error\", \"history\": [{\"action\": \"repair_output\", \"attempt\": 1, \"code\": \"model.output.schema_invalid\", \"issues\": [{\"code\": \"model.output.schema_invalid\", \"detail\": \"Input should be less than or equal to 3\", \"path\": [\"concepts\", 0, \"importance\"], \"validation_type\": \"less_than_equal\"}], \"node\": \"draft_validation\", \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"restrict_repair\", \"attempt\": 2, \"code\": \"planner.repair.scope_violation\", \"issues\": [{\"code\": \"planner.repair.scope_violation\", \"detail\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\", \"paths\": [[\"concepts\", 0, \"terms\", 0]]}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"repair_schema_fields\"], \"allowed_paths\": [[\"concepts\", 0, \"importance\"]], \"changed_paths\": [[\"concepts\", 0, \"importance\"], [\"concepts\", 0, \"terms\", 0]], \"fields\": null, \"option_id\": \"repair_329a868eef514359\", \"protocol_corrections\": 0, \"rejected_paths\": [[\"concepts\", 0, \"terms\", 0]], \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"stop\", \"attempt\": 3, \"code\": \"harness.decision.schema_invalid\", \"issues\": [{\"code\": \"harness.decision.schema_invalid\", \"detail\": \"Only program-issued field IDs are allowed in updates\"}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"repair_schema_fields\"], \"allowed_paths\": [[\"concepts\", 0, \"importance\"]], \"changed_paths\": [], \"fields\": {\"field_0\": {\"operation\": \"replace\", \"path\": [\"concepts\", 0, \"importance\"], \"value_schema\": {\"default\": 2, \"maximum\": 3, \"minimum\": 1, \"title\": \"Importance\", \"type\": \"integer\"}}}, \"option_id\": \"scoped_repair_329a868eef514359\", \"protocol_corrections\": 1, \"rejected_paths\": [[\"concepts\", 0, \"terms\", 0]], \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0, \"terminal_reason\": \"non_retryable\"}], \"last_error\": \"Only program-issued field IDs are allowed in updates\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-live-terminal_protocol\", \"terminal_reason\": \"non_retryable\"}",
+  "audit": {
+    "novelty_point_id": "NP-1",
+    "task_id": "T-live-terminal_protocol",
+    "attempts": 3,
+    "last_error": "Only program-issued field IDs are allowed in updates",
+    "failure_category": "repair_protocol_error",
+    "code": "harness.decision.schema_invalid",
+    "terminal_reason": "non_retryable",
+    "history": [
+      {
+        "attempt": 1,
+        "node": "draft_validation",
+        "code": "model.output.schema_invalid",
+        "issues": [
+          {
+            "code": "model.output.schema_invalid",
+            "path": [
+              "concepts",
+              0,
+              "importance"
+            ],
+            "validation_type": "less_than_equal",
+            "detail": "Input should be less than or equal to 3"
+          }
+        ],
+        "action": "repair_output",
+        "terminal_reason": "",
+        "retry_delay_seconds": 0.0
+      },
+      {
+        "attempt": 2,
+        "node": "repair_admission",
+        "code": "planner.repair.scope_violation",
+        "issues": [
+          {
+            "code": "planner.repair.scope_violation",
+            "detail": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]",
+            "paths": [
+              [
+                "concepts",
+                0,
+                "terms",
+                0
+              ]
+            ]
+          }
+        ],
+        "action": "restrict_repair",
+        "terminal_reason": "",
+        "retry_delay_seconds": 0.0,
+        "repair": {
+          "stage": "failed",
+          "option_id": "repair_329a868eef514359",
+          "actions": [
+            "repair_schema_fields"
+          ],
+          "allowed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ]
+          ],
+          "changed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ],
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "revalidation": "not_run",
+          "protocol_corrections": 0,
+          "rejected_paths": [
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "fields": null
+        }
+      },
+      {
+        "attempt": 3,
+        "node": "repair_admission",
+        "code": "harness.decision.schema_invalid",
+        "issues": [
+          {
+            "code": "harness.decision.schema_invalid",
+            "detail": "Only program-issued field IDs are allowed in updates"
+          }
+        ],
+        "action": "stop",
+        "terminal_reason": "non_retryable",
+        "retry_delay_seconds": 0,
+        "repair": {
+          "stage": "failed",
+          "option_id": "scoped_repair_329a868eef514359",
+          "actions": [
+            "repair_schema_fields"
+          ],
+          "allowed_paths": [
+            [
+              "concepts",
+              0,
+              "importance"
+            ]
+          ],
+          "changed_paths": [],
+          "revalidation": "not_run",
+          "protocol_corrections": 1,
+          "rejected_paths": [
+            [
+              "concepts",
+              0,
+              "terms",
+              0
+            ]
+          ],
+          "fields": {
+            "field_0": {
+              "path": [
+                "concepts",
+                0,
+                "importance"
+              ],
+              "operation": "replace",
+              "value_schema": {
+                "default": 2,
+                "maximum": 3,
+                "minimum": 1,
+                "title": "Importance",
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "seconds": 14.715,
+  "model_requests": 3,
+  "actual_provider_responses": 3,
+  "mutation_count": 3,
+  "runtime_dir": "terminal_protocol/terminal_protocol/runtime/run-20261018T155323947319Z-2629f398fc",
+  "response_ids": [
+    "chatcmpl-39f1c8b050dc482ea863636aaab8433b",
+    "chatcmpl-51656ee1b9d842558f35af4cba3e0bc9",
+    "chatcmpl-58817c0bad514978aef3153b0ca96763"
+  ],
+  "prompt_tokens": 5843,
+  "completion_tokens": 566,
+  "planner_steps": [
+    "parsed_model_json",
+    "draft_validation_failed",
+    "repair_prepared",
+    "parsed_model_json",
+    "repair_rejected",
+    "repair_protocol_restricted",
+    "parsed_model_json",
+    "repair_terminated",
+    "repair_rejected",
+    "planning_terminated"
+  ]
+}

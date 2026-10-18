@@ -1,0 +1,38 @@
+{
+  "final_validation": {
+    "checks_passed": 7,
+    "checks_total": 7,
+    "actual_local_calls": 23,
+    "matrix": "local-matrix-v2/summary.json",
+    "batches": [
+      "batch-success/summary.json",
+      "batch-failure/summary.json"
+    ]
+  },
+  "exploration": {
+    "checks_passed": 4,
+    "checks_total": 5,
+    "actual_local_calls": 15,
+    "matrix": "local-matrix/summary.json",
+    "finding": "Concept reconstruction produced empty array; schema rejected and stopped at attempt 3. Clarified collection instructions before final validation."
+  },
+  "total_actual_local_calls": 38,
+  "unique_provider_response_ids": 38,
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "model": "qwen2.5-7b-instruct",
+  "base_commit": "5152ec93c5df8e9e7d1a744eeb05d325b5fd776b",
+  "final_production_source_sha256": {
+    "backend/src/novelty_agent_framework/agents/search_planner.py": "2d98e939fe96537f15fc55d7eb75fd42ca198a8b9c39f2bcbc247caa4fe6cfc7",
+    "backend/src/novelty_agent_framework/core/planner_repair.py": "e1f2dd517a2423e3397cbe0e6ec2ca1cda991c54311d2ae18e3506649821aed0",
+    "backend/src/novelty_agent_framework/prompts/search_planner/plan.md": "e233e361dc45bd5ef0412a1a42eb4d9c72eebb42cf13ab84fd7ca131a921ef27"
+  },
+  "non_live_tests": {
+    "passed": 1577,
+    "skipped": 3,
+    "deselected": 6,
+    "seconds": 39.4
+  },
+  "qualification": "All planner generations and repairs use local real model. Draft errors and scope violations explicitly injected after recording real responses. No downstream research or review; not a natural error rate or general repair-success estimate.",
+  "archive_branch": "experiment/planner-scope-correction-20261018",
+  "verified_production_commit": "71848954c8c968711b02a543925272e14e69d3ff"
+}

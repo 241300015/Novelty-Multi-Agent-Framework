@@ -1,0 +1,134 @@
+{
+  "attempt": 1,
+  "parent_llm_call_id": "llm_0001",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "action": "repair_output",
+    "attempt": 1,
+    "code": "planner.draft.too_many_concepts",
+    "error": "SearchPlanDraft 语义校验失败：[too_many_concepts] 共 7 个概念（上限 6） —— 修复：合并或删除冗余概念，最多保留 6 个",
+    "issues": [
+      {
+        "code": "planner.draft.too_many_concepts",
+        "detail": "共 7 个概念（上限 6）",
+        "fix": "合并或删除冗余概念，最多保留 6 个",
+        "paths": [
+          [
+            "concepts"
+          ]
+        ]
+      }
+    ],
+    "node": "compilation",
+    "previous_output": {
+      "concepts": [
+        {
+          "alias": [],
+          "exclude": [],
+          "importance": 3,
+          "role": "method",
+          "terms": [
+            "fine-grained attention"
+          ]
+        },
+        {
+          "alias": [],
+          "exclude": [],
+          "importance": 3,
+          "role": "method",
+          "terms": [
+            "coarse-grained attention"
+          ]
+        },
+        {
+          "alias": [
+            "fine-coarse attention"
+          ],
+          "exclude": [],
+          "importance": 3,
+          "role": "method",
+          "terms": [
+            "combined attention"
+          ]
+        },
+        {
+          "alias": [
+            "music synthesis"
+          ],
+          "exclude": [],
+          "importance": 2,
+          "role": "feature",
+          "terms": [
+            "music generation"
+          ]
+        },
+        {
+          "alias": [],
+          "exclude": [],
+          "importance": 2,
+          "role": "feature",
+          "terms": [
+            "long sequence modeling"
+          ]
+        },
+        {
+          "alias": [],
+          "exclude": [],
+          "importance": 2,
+          "role": "feature",
+          "terms": [
+            "music structure modeling"
+          ]
+        },
+        {
+          "alias": [],
+          "exclude": [],
+          "importance": 3,
+          "role": "method",
+          "terms": [
+            "fine-grained attention"
+          ]
+        }
+      ],
+      "strategies": [
+        {
+          "focus_concepts": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "level": "strict"
+        },
+        {
+          "focus_concepts": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "level": "medium"
+        },
+        {
+          "focus_concepts": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "level": "broad"
+        }
+      ]
+    },
+    "retry_delay_seconds": 0.0,
+    "terminal_reason": ""
+  },
+  "planner_event_id": "planner_0003",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:53:19.534380+00:00",
+  "run_id": "run-20261018T155310487239Z-8c87880bf2",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-scope_concepts"
+  },
+  "step": "compilation_failed",
+  "task_id": "T-live-scope_concepts"
+}

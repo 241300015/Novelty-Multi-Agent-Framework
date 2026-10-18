@@ -1,0 +1,555 @@
+{
+  "git_head": "5152ec93c5df8e9e7d1a744eeb05d325b5fd776b",
+  "model_alias": "local-qwen2.5-7b",
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "cases": [
+    "scope_importance",
+    "scope_element",
+    "scope_extra",
+    "scope_concepts",
+    "terminal_protocol"
+  ],
+  "concurrency": 2,
+  "max_requests": 15,
+  "inputs_sha256": "cd362f51709dbd575669d4c0bee95c155dafef563e0bad8f72a4e236da76c7e9",
+  "qualification": "Fixed-task live Planner test; injected cases are not natural model error-rate measurements.",
+  "source_diff_sha256": "94876fb8909483269ec0873ba010ecb8b6a2e8acf93ceb95c5ae75ed4c17a851",
+  "results": [
+    {
+      "case": "scope_importance",
+      "topic": "graph",
+      "fault_injection": "importance",
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 14.591,
+      "model_requests": 3,
+      "actual_provider_responses": 3,
+      "mutation_count": 2,
+      "runtime_dir": "scope_importance/scope_importance/runtime/run-20261018T155118432659Z-9bb162dde8",
+      "response_ids": [
+        "chatcmpl-d6b4430b9efb4a5ca67e63065c7de9c0",
+        "chatcmpl-32787164e08a4d798059009baa8f6c10",
+        "chatcmpl-def988a8d2b74b109f6a7074fdf98ba5"
+      ],
+      "prompt_tokens": 5860,
+      "completion_tokens": 560,
+      "planner_steps": [
+        "parsed_model_json",
+        "draft_validation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_rejected",
+        "repair_protocol_restricted",
+        "parsed_model_json",
+        "repair_scope_checked",
+        "validated_draft",
+        "compiled_plan",
+        "repair_revalidated",
+        "recovery_succeeded"
+      ]
+    },
+    {
+      "case": "scope_element",
+      "topic": "music",
+      "fault_injection": "element",
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 19.269,
+      "model_requests": 3,
+      "actual_provider_responses": 3,
+      "mutation_count": 2,
+      "runtime_dir": "scope_element/scope_element/runtime/run-20261018T155118448323Z-2556d04947",
+      "response_ids": [
+        "chatcmpl-6c7c1844e5d94a82a58c9ba5f5d0e0ac",
+        "chatcmpl-3273a62eae2644aeb2f42c5ca0890e6f",
+        "chatcmpl-1ca7c04c11d043bcbd53fefe64b54690"
+      ],
+      "prompt_tokens": 5366,
+      "completion_tokens": 756,
+      "planner_steps": [
+        "parsed_model_json",
+        "draft_validation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_rejected",
+        "repair_protocol_restricted",
+        "parsed_model_json",
+        "repair_scope_checked",
+        "validated_draft",
+        "compiled_plan",
+        "repair_revalidated",
+        "recovery_succeeded"
+      ]
+    },
+    {
+      "case": "scope_extra",
+      "topic": "graph",
+      "fault_injection": "extra",
+      "passed": true,
+      "status": "SUCCESS",
+      "seconds": 16.339,
+      "model_requests": 3,
+      "actual_provider_responses": 3,
+      "mutation_count": 2,
+      "runtime_dir": "scope_extra/scope_extra/runtime/run-20261018T155133036137Z-0b4bd9e34e",
+      "response_ids": [
+        "chatcmpl-29d7f7f433fc4caeb34b85f47984e044",
+        "chatcmpl-de57825653d94b3ea84ed3f694ba1713",
+        "chatcmpl-9bb68e44c6154a4f943b90dc9efdcf9d"
+      ],
+      "prompt_tokens": 5672,
+      "completion_tokens": 628,
+      "planner_steps": [
+        "parsed_model_json",
+        "draft_validation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_rejected",
+        "repair_protocol_restricted",
+        "parsed_model_json",
+        "repair_scope_checked",
+        "validated_draft",
+        "compiled_plan",
+        "repair_revalidated",
+        "recovery_succeeded"
+      ]
+    },
+    {
+      "case": "scope_concepts",
+      "topic": "music",
+      "fault_injection": "concepts",
+      "passed": false,
+      "status": "FAILED",
+      "code": "model.output.schema_invalid",
+      "error": "SearchPlanner failed: {\"attempts\": 3, \"code\": \"model.output.schema_invalid\", \"failure_category\": \"invalid_model_output\", \"history\": [{\"action\": \"repair_output\", \"attempt\": 1, \"code\": \"planner.draft.too_many_concepts\", \"issues\": [{\"code\": \"planner.draft.too_many_concepts\", \"detail\": \"共 7 个概念（上限 6）\", \"fix\": \"合并或删除冗余概念，最多保留 6 个\", \"paths\": [[\"concepts\"]]}], \"node\": \"compilation\", \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"restrict_repair\", \"attempt\": 2, \"code\": \"planner.repair.scope_violation\", \"issues\": [{\"code\": \"planner.repair.scope_violation\", \"detail\": \"Repair changed unauthorized fields: [[\\\"strategies\\\", 0, \\\"level\\\"]]\", \"paths\": [[\"strategies\", 0, \"level\"]]}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"rebuild_concepts\"], \"allowed_paths\": [[\"concepts\"], [\"strategies\", 0, \"focus_concepts\"], [\"strategies\", 1, \"focus_concepts\"], [\"strategies\", 2, \"focus_concepts\"]], \"changed_paths\": [[\"concepts\"], [\"strategies\", 0, \"level\"]], \"fields\": null, \"option_id\": \"repair_58eb1afc09a31f78\", \"protocol_corrections\": 0, \"rejected_paths\": [[\"strategies\", 0, \"level\"]], \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"stop\", \"attempt\": 3, \"code\": \"model.output.schema_invalid\", \"issues\": [{\"code\": \"model.output.schema_invalid\", \"detail\": \"List should have at least 1 item after validation, not 0\", \"path\": [\"concepts\"], \"validation_type\": \"too_short\"}], \"node\": \"draft_validation\", \"repair\": {\"actions\": [\"rebuild_concepts\"], \"allowed_paths\": [[\"concepts\"], [\"strategies\", 0, \"focus_concepts\"], [\"strategies\", 1, \"focus_concepts\"], [\"strategies\", 2, \"focus_concepts\"]], \"changed_paths\": [[\"concepts\"]], \"fields\": {\"field_0\": {\"operation\": \"replace\", \"path\": [\"concepts\"], \"value_schema\": {\"items\": {\"$ref\": \"#/$defs/SearchConceptDraft\"}, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"field_1\": {\"operation\": \"replace\", \"path\": [\"strategies\", 0, \"focus_concepts\"], \"value_schema\": {\"items\": {\"type\": \"string\"}, \"title\": \"Focus Concepts\", \"type\": \"array\"}}, \"field_2\": {\"operation\": \"replace\", \"path\": [\"strategies\", 1, \"focus_concepts\"], \"value_schema\": {\"items\": {\"type\": \"string\"}, \"title\": \"Focus Concepts\", \"type\": \"array\"}}, \"field_3\": {\"operation\": \"replace\", \"path\": [\"strategies\", 2, \"focus_concepts\"], \"value_schema\": {\"items\": {\"type\": \"string\"}, \"title\": \"Focus Concepts\", \"type\": \"array\"}}}, \"option_id\": \"scoped_repair_58eb1afc09a31f78\", \"protocol_corrections\": 1, \"rejected_paths\": [[\"strategies\", 0, \"level\"]], \"revalidation\": \"failed\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0, \"terminal_reason\": \"attempt_limit\"}], \"last_error\": \"SearchPlanner 输出不符合 SearchPlanDraft schema\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-live-scope_concepts\", \"terminal_reason\": \"attempt_limit\"}",
+      "audit": {
+        "novelty_point_id": "NP-1",
+        "task_id": "T-live-scope_concepts",
+        "attempts": 3,
+        "last_error": "SearchPlanner 输出不符合 SearchPlanDraft schema",
+        "failure_category": "invalid_model_output",
+        "code": "model.output.schema_invalid",
+        "terminal_reason": "attempt_limit",
+        "history": [
+          {
+            "attempt": 1,
+            "node": "compilation",
+            "code": "planner.draft.too_many_concepts",
+            "issues": [
+              {
+                "code": "planner.draft.too_many_concepts",
+                "detail": "共 7 个概念（上限 6）",
+                "fix": "合并或删除冗余概念，最多保留 6 个",
+                "paths": [
+                  [
+                    "concepts"
+                  ]
+                ]
+              }
+            ],
+            "action": "repair_output",
+            "terminal_reason": "",
+            "retry_delay_seconds": 0.0
+          },
+          {
+            "attempt": 2,
+            "node": "repair_admission",
+            "code": "planner.repair.scope_violation",
+            "issues": [
+              {
+                "code": "planner.repair.scope_violation",
+                "detail": "Repair changed unauthorized fields: [[\"strategies\", 0, \"level\"]]",
+                "paths": [
+                  [
+                    "strategies",
+                    0,
+                    "level"
+                  ]
+                ]
+              }
+            ],
+            "action": "restrict_repair",
+            "terminal_reason": "",
+            "retry_delay_seconds": 0.0,
+            "repair": {
+              "stage": "failed",
+              "option_id": "repair_58eb1afc09a31f78",
+              "actions": [
+                "rebuild_concepts"
+              ],
+              "allowed_paths": [
+                [
+                  "concepts"
+                ],
+                [
+                  "strategies",
+                  0,
+                  "focus_concepts"
+                ],
+                [
+                  "strategies",
+                  1,
+                  "focus_concepts"
+                ],
+                [
+                  "strategies",
+                  2,
+                  "focus_concepts"
+                ]
+              ],
+              "changed_paths": [
+                [
+                  "concepts"
+                ],
+                [
+                  "strategies",
+                  0,
+                  "level"
+                ]
+              ],
+              "revalidation": "not_run",
+              "protocol_corrections": 0,
+              "rejected_paths": [
+                [
+                  "strategies",
+                  0,
+                  "level"
+                ]
+              ],
+              "fields": null
+            }
+          },
+          {
+            "attempt": 3,
+            "node": "draft_validation",
+            "code": "model.output.schema_invalid",
+            "issues": [
+              {
+                "code": "model.output.schema_invalid",
+                "path": [
+                  "concepts"
+                ],
+                "validation_type": "too_short",
+                "detail": "List should have at least 1 item after validation, not 0"
+              }
+            ],
+            "action": "stop",
+            "terminal_reason": "attempt_limit",
+            "retry_delay_seconds": 0,
+            "repair": {
+              "stage": "failed",
+              "option_id": "scoped_repair_58eb1afc09a31f78",
+              "actions": [
+                "rebuild_concepts"
+              ],
+              "allowed_paths": [
+                [
+                  "concepts"
+                ],
+                [
+                  "strategies",
+                  0,
+                  "focus_concepts"
+                ],
+                [
+                  "strategies",
+                  1,
+                  "focus_concepts"
+                ],
+                [
+                  "strategies",
+                  2,
+                  "focus_concepts"
+                ]
+              ],
+              "changed_paths": [
+                [
+                  "concepts"
+                ]
+              ],
+              "revalidation": "failed",
+              "protocol_corrections": 1,
+              "rejected_paths": [
+                [
+                  "strategies",
+                  0,
+                  "level"
+                ]
+              ],
+              "fields": {
+                "field_0": {
+                  "path": [
+                    "concepts"
+                  ],
+                  "operation": "replace",
+                  "value_schema": {
+                    "items": {
+                      "$ref": "#/$defs/SearchConceptDraft"
+                    },
+                    "minItems": 1,
+                    "title": "Concepts",
+                    "type": "array"
+                  }
+                },
+                "field_1": {
+                  "path": [
+                    "strategies",
+                    0,
+                    "focus_concepts"
+                  ],
+                  "operation": "replace",
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Focus Concepts",
+                    "type": "array"
+                  }
+                },
+                "field_2": {
+                  "path": [
+                    "strategies",
+                    1,
+                    "focus_concepts"
+                  ],
+                  "operation": "replace",
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Focus Concepts",
+                    "type": "array"
+                  }
+                },
+                "field_3": {
+                  "path": [
+                    "strategies",
+                    2,
+                    "focus_concepts"
+                  ],
+                  "operation": "replace",
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Focus Concepts",
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "seconds": 16.77,
+      "model_requests": 3,
+      "actual_provider_responses": 3,
+      "mutation_count": 2,
+      "runtime_dir": "scope_concepts/scope_concepts/runtime/run-20261018T155137726969Z-ff2ac9cffc",
+      "response_ids": [
+        "chatcmpl-9c4fb4a505344a84b52d97a367350255",
+        "chatcmpl-47f68b27a46146ce8a5c7414e55f3fb3",
+        "chatcmpl-9f38b55ac6374aa78eec5810dce5221b"
+      ],
+      "prompt_tokens": 5511,
+      "completion_tokens": 634,
+      "planner_steps": [
+        "parsed_model_json",
+        "validated_draft",
+        "compilation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_rejected",
+        "repair_protocol_restricted",
+        "parsed_model_json",
+        "repair_scope_checked",
+        "repair_terminated",
+        "draft_validation_failed",
+        "planning_terminated"
+      ]
+    },
+    {
+      "case": "terminal_protocol",
+      "topic": "graph",
+      "fault_injection": "terminal_protocol",
+      "passed": true,
+      "status": "FAILED",
+      "code": "harness.decision.schema_invalid",
+      "error": "SearchPlanner failed: {\"attempts\": 3, \"code\": \"harness.decision.schema_invalid\", \"failure_category\": \"repair_protocol_error\", \"history\": [{\"action\": \"repair_output\", \"attempt\": 1, \"code\": \"model.output.schema_invalid\", \"issues\": [{\"code\": \"model.output.schema_invalid\", \"detail\": \"Input should be less than or equal to 3\", \"path\": [\"concepts\", 0, \"importance\"], \"validation_type\": \"less_than_equal\"}], \"node\": \"draft_validation\", \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"restrict_repair\", \"attempt\": 2, \"code\": \"planner.repair.scope_violation\", \"issues\": [{\"code\": \"planner.repair.scope_violation\", \"detail\": \"Repair changed unauthorized fields: [[\\\"concepts\\\", 0, \\\"terms\\\", 0]]\", \"paths\": [[\"concepts\", 0, \"terms\", 0]]}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"repair_schema_fields\"], \"allowed_paths\": [[\"concepts\", 0, \"importance\"]], \"changed_paths\": [[\"concepts\", 0, \"importance\"], [\"concepts\", 0, \"terms\", 0]], \"fields\": null, \"option_id\": \"repair_34796bf454c4fce2\", \"protocol_corrections\": 0, \"rejected_paths\": [[\"concepts\", 0, \"terms\", 0]], \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0.0, \"terminal_reason\": \"\"}, {\"action\": \"stop\", \"attempt\": 3, \"code\": \"harness.decision.schema_invalid\", \"issues\": [{\"code\": \"harness.decision.schema_invalid\", \"detail\": \"Only program-issued field IDs are allowed in updates\"}], \"node\": \"repair_admission\", \"repair\": {\"actions\": [\"repair_schema_fields\"], \"allowed_paths\": [[\"concepts\", 0, \"importance\"]], \"changed_paths\": [], \"fields\": {\"field_0\": {\"operation\": \"replace\", \"path\": [\"concepts\", 0, \"importance\"], \"value_schema\": {\"default\": 2, \"maximum\": 3, \"minimum\": 1, \"title\": \"Importance\", \"type\": \"integer\"}}}, \"option_id\": \"scoped_repair_34796bf454c4fce2\", \"protocol_corrections\": 1, \"rejected_paths\": [[\"concepts\", 0, \"terms\", 0]], \"revalidation\": \"not_run\", \"stage\": \"failed\"}, \"retry_delay_seconds\": 0, \"terminal_reason\": \"non_retryable\"}], \"last_error\": \"Only program-issued field IDs are allowed in updates\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-live-terminal_protocol\", \"terminal_reason\": \"non_retryable\"}",
+      "audit": {
+        "novelty_point_id": "NP-1",
+        "task_id": "T-live-terminal_protocol",
+        "attempts": 3,
+        "last_error": "Only program-issued field IDs are allowed in updates",
+        "failure_category": "repair_protocol_error",
+        "code": "harness.decision.schema_invalid",
+        "terminal_reason": "non_retryable",
+        "history": [
+          {
+            "attempt": 1,
+            "node": "draft_validation",
+            "code": "model.output.schema_invalid",
+            "issues": [
+              {
+                "code": "model.output.schema_invalid",
+                "path": [
+                  "concepts",
+                  0,
+                  "importance"
+                ],
+                "validation_type": "less_than_equal",
+                "detail": "Input should be less than or equal to 3"
+              }
+            ],
+            "action": "repair_output",
+            "terminal_reason": "",
+            "retry_delay_seconds": 0.0
+          },
+          {
+            "attempt": 2,
+            "node": "repair_admission",
+            "code": "planner.repair.scope_violation",
+            "issues": [
+              {
+                "code": "planner.repair.scope_violation",
+                "detail": "Repair changed unauthorized fields: [[\"concepts\", 0, \"terms\", 0]]",
+                "paths": [
+                  [
+                    "concepts",
+                    0,
+                    "terms",
+                    0
+                  ]
+                ]
+              }
+            ],
+            "action": "restrict_repair",
+            "terminal_reason": "",
+            "retry_delay_seconds": 0.0,
+            "repair": {
+              "stage": "failed",
+              "option_id": "repair_34796bf454c4fce2",
+              "actions": [
+                "repair_schema_fields"
+              ],
+              "allowed_paths": [
+                [
+                  "concepts",
+                  0,
+                  "importance"
+                ]
+              ],
+              "changed_paths": [
+                [
+                  "concepts",
+                  0,
+                  "importance"
+                ],
+                [
+                  "concepts",
+                  0,
+                  "terms",
+                  0
+                ]
+              ],
+              "revalidation": "not_run",
+              "protocol_corrections": 0,
+              "rejected_paths": [
+                [
+                  "concepts",
+                  0,
+                  "terms",
+                  0
+                ]
+              ],
+              "fields": null
+            }
+          },
+          {
+            "attempt": 3,
+            "node": "repair_admission",
+            "code": "harness.decision.schema_invalid",
+            "issues": [
+              {
+                "code": "harness.decision.schema_invalid",
+                "detail": "Only program-issued field IDs are allowed in updates"
+              }
+            ],
+            "action": "stop",
+            "terminal_reason": "non_retryable",
+            "retry_delay_seconds": 0,
+            "repair": {
+              "stage": "failed",
+              "option_id": "scoped_repair_34796bf454c4fce2",
+              "actions": [
+                "repair_schema_fields"
+              ],
+              "allowed_paths": [
+                [
+                  "concepts",
+                  0,
+                  "importance"
+                ]
+              ],
+              "changed_paths": [],
+              "revalidation": "not_run",
+              "protocol_corrections": 1,
+              "rejected_paths": [
+                [
+                  "concepts",
+                  0,
+                  "terms",
+                  0
+                ]
+              ],
+              "fields": {
+                "field_0": {
+                  "path": [
+                    "concepts",
+                    0,
+                    "importance"
+                  ],
+                  "operation": "replace",
+                  "value_schema": {
+                    "default": 2,
+                    "maximum": 3,
+                    "minimum": 1,
+                    "title": "Importance",
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "seconds": 15.789,
+      "model_requests": 3,
+      "actual_provider_responses": 3,
+      "mutation_count": 3,
+      "runtime_dir": "terminal_protocol/terminal_protocol/runtime/run-20261018T155149383646Z-257fff3b95",
+      "response_ids": [
+        "chatcmpl-6392518e6b664b51843f1fce79857858",
+        "chatcmpl-febd6c2e38d2498595d291e3d5787ba1",
+        "chatcmpl-86e4a247565c4914b09ea235a98019d0"
+      ],
+      "prompt_tokens": 5744,
+      "completion_tokens": 642,
+      "planner_steps": [
+        "parsed_model_json",
+        "draft_validation_failed",
+        "repair_prepared",
+        "parsed_model_json",
+        "repair_rejected",
+        "repair_protocol_restricted",
+        "parsed_model_json",
+        "repair_terminated",
+        "repair_rejected",
+        "planning_terminated"
+      ]
+    }
+  ],
+  "passed": 4,
+  "total": 5
+}

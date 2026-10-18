@@ -1,0 +1,58 @@
+{
+  "attempt": 3,
+  "parent_llm_call_id": "llm_0004",
+  "parent_stage_id": "stage_0002",
+  "payload": {
+    "actions": [
+      "repair_schema_fields"
+    ],
+    "allowed_paths": [
+      [
+        "concepts",
+        0,
+        "importance"
+      ]
+    ],
+    "changed_paths": [],
+    "fields": {
+      "field_0": {
+        "operation": "replace",
+        "path": [
+          "concepts",
+          0,
+          "importance"
+        ],
+        "value_schema": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Importance",
+          "type": "integer"
+        }
+      }
+    },
+    "option_id": "scoped_repair_27910a8e53f165fc",
+    "protocol_corrections": 1,
+    "rejected_paths": [
+      [
+        "concepts",
+        0,
+        "terms",
+        0
+      ]
+    ],
+    "revalidation": "not_run",
+    "stage": "failed"
+  },
+  "planner_event_id": "planner_0011",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:53:57.232768+00:00",
+  "run_id": "run-20261018T155343772677Z-cf60874266",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-1"
+  },
+  "step": "repair_terminated",
+  "task_id": "T-1"
+}

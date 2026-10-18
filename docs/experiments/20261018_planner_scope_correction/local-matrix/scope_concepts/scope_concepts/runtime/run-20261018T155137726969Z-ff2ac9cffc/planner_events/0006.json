@@ -1,0 +1,159 @@
+{
+  "attempt": 2,
+  "parent_llm_call_id": "llm_0002",
+  "parent_stage_id": "stage_0001",
+  "payload": {
+    "action": "restrict_repair",
+    "attempt": 2,
+    "code": "planner.repair.scope_violation",
+    "error": "Repair changed unauthorized fields: [[\"strategies\", 0, \"level\"]]",
+    "issues": [
+      {
+        "code": "planner.repair.scope_violation",
+        "detail": "Repair changed unauthorized fields: [[\"strategies\", 0, \"level\"]]",
+        "paths": [
+          [
+            "strategies",
+            0,
+            "level"
+          ]
+        ]
+      }
+    ],
+    "node": "repair_admission",
+    "previous_output": {
+      "draft": {
+        "concepts": [
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 3,
+            "role": "method",
+            "terms": [
+              "fine-grained attention"
+            ]
+          },
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 3,
+            "role": "method",
+            "terms": [
+              "coarse-grained attention"
+            ]
+          },
+          {
+            "alias": [
+              "fine-coarse attention"
+            ],
+            "exclude": [],
+            "importance": 3,
+            "role": "method",
+            "terms": [
+              "combined attention"
+            ]
+          },
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 2,
+            "role": "feature",
+            "terms": [
+              "storage complexity"
+            ]
+          },
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 2,
+            "role": "feature",
+            "terms": [
+              "computation complexity"
+            ]
+          },
+          {
+            "alias": [],
+            "exclude": [],
+            "importance": 2,
+            "role": "feature",
+            "terms": [
+              "music sequence length"
+            ]
+          }
+        ],
+        "strategies": [
+          {
+            "level": "unauthorized-level"
+          },
+          {
+            "level": "medium"
+          },
+          {
+            "level": "broad"
+          }
+        ]
+      },
+      "option_id": "repair_58eb1afc09a31f78"
+    },
+    "repair": {
+      "actions": [
+        "rebuild_concepts"
+      ],
+      "allowed_paths": [
+        [
+          "concepts"
+        ],
+        [
+          "strategies",
+          0,
+          "focus_concepts"
+        ],
+        [
+          "strategies",
+          1,
+          "focus_concepts"
+        ],
+        [
+          "strategies",
+          2,
+          "focus_concepts"
+        ]
+      ],
+      "changed_paths": [
+        [
+          "concepts"
+        ],
+        [
+          "strategies",
+          0,
+          "level"
+        ]
+      ],
+      "fields": null,
+      "option_id": "repair_58eb1afc09a31f78",
+      "protocol_corrections": 0,
+      "rejected_paths": [
+        [
+          "strategies",
+          0,
+          "level"
+        ]
+      ],
+      "revalidation": "not_run",
+      "stage": "failed"
+    },
+    "retry_delay_seconds": 0.0,
+    "terminal_reason": ""
+  },
+  "planner_event_id": "planner_0006",
+  "point_id": "NP-1",
+  "recorded_at": "2026-10-18T15:51:52.931113+00:00",
+  "run_id": "run-20261018T155137726969Z-ff2ac9cffc",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-live-scope_concepts"
+  },
+  "step": "repair_rejected",
+  "task_id": "T-live-scope_concepts"
+}

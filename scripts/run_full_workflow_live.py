@@ -49,6 +49,9 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--max-model-calls", type=int)
     result.add_argument("--max-physical-provider-requests", type=int)
     result.add_argument("--force-reference-bootstrap", action="store_true")
+    result.add_argument("--verify-metadata", action="store_true",
+                        help="Verify evidence identity through DOI.org, Crossref and DataCite.")
+    result.add_argument("--metadata-ip-family", choices=("auto", "ipv4", "ipv6"), default="ipv4")
     return result
 
 
@@ -111,6 +114,7 @@ def main() -> None:
     _write_json(manifest_path, run_manifest)
 
     workflow = None
+    metadata_service = None
     try:
         overrides = {"project": {"workflow": {}, "runtime_debug": {}}}
         for field in ("max_rounds", "max_concurrency"):
@@ -146,6 +150,23 @@ def main() -> None:
         _write_json(run_dir / "experiment-manifest.json", frozen)
         _write_json(run_dir / "paper-input.json", paper.model_dump(mode="json"))
         workflow = build_standard_full_workflow(config, output_root=run_dir)
+        if args.verify_metadata:
+            from novelty_agent_framework.agents.evidence_validator import DefaultEvidenceValidator
+            from novelty_agent_framework.tools.metadata_retrieval import build_metadata_retrieval_service
+
+            metadata_settings = {
+                "sources": {name: {"enabled": True, "ip_family": args.metadata_ip_family,
+                                    "timeout_seconds": 20.0}
+                            for name in ("doi_org", "crossref", "datacite")},
+                "query_limit": 32,
+            }
+            metadata_service = build_metadata_retrieval_service(metadata_settings["sources"])
+            workflow.validator = DefaultEvidenceValidator(
+                metadata_retrieval=metadata_service, metadata_query_limit=metadata_settings["query_limit"])
+            workflow.runtime_config["metadata_verification"] = metadata_settings
+            run_manifest["metadata_verification"] = metadata_settings
+            _write_json(run_dir / "metadata-verification.json", metadata_settings)
+            _write_json(manifest_path, run_manifest)
         stable_root = _stable_output_root(paper_json, paper.paper_id)
         prepare_paper_input_references(
             paper,
@@ -189,6 +210,9 @@ def main() -> None:
             result_path=result_path,
         )
         print(json.dumps(payload, ensure_ascii=False, indent=2))
+    finally:
+        if metadata_service is not None:
+            metadata_service.close()
 
 
 def _stable_output_root(paper_json: Path, paper_id: str) -> Path:

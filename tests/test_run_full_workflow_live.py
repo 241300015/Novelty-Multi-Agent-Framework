@@ -49,7 +49,8 @@ def test_concurrent_run_directory_allocation_is_unique(tmp_path):
     assert len({path for _, path in allocated}) == 8
 
 
-def test_paper_input_entrypoint_uses_numbered_workspace(tmp_path, monkeypatch) -> None:
+@pytest.mark.parametrize("verify_metadata", [False, True])
+def test_paper_input_entrypoint_uses_numbered_workspace(tmp_path, monkeypatch, verify_metadata) -> None:
     paper_json = tmp_path / "paper.json"
     paper_json.write_text(
         json.dumps({"paper_id": "paper-1", "title": "Paper", "full_text": "body"}),
@@ -63,6 +64,8 @@ def test_paper_input_entrypoint_uses_numbered_workspace(tmp_path, monkeypatch) -
             return json.dumps({"ok": True})
 
     class Workflow:
+        runtime_config = {}
+        validator = None
         last_runtime_run_id = "run-runtime-id"
         last_rendered_report_path = "/run/0001/paper-1/report/report.md"
         last_rendered_report_paths = {
@@ -71,11 +74,25 @@ def test_paper_input_entrypoint_uses_numbered_workspace(tmp_path, monkeypatch) -
         }
 
         def run(self, paper, *, run_identity=None):
+            if verify_metadata:
+                assert self.validator.metadata_retrieval is metadata
+                assert self.runtime_config["metadata_verification"]["query_limit"] == 32
             captured["paper"] = paper
             captured["run_identity"] = run_identity
             return Result()
 
     from novelty_agent_framework.config import load_application_config
+    from novelty_agent_framework.tools import metadata_retrieval
+    class Metadata:
+        closed = False
+        def close(self):
+            self.closed = True
+    metadata = Metadata()
+    def build_metadata(sources):
+        assert set(sources) == {"doi_org", "crossref", "datacite"}
+        assert all(value["ip_family"] == "ipv4" for value in sources.values())
+        return metadata
+    monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service", build_metadata)
     config = load_application_config(environ={})
     monkeypatch.setattr(live, "_load_dev_env", lambda: None)
     monkeypatch.setenv("LOCAL_VLLM_API_KEY", "offline-test")
@@ -104,7 +121,10 @@ def test_paper_input_entrypoint_uses_numbered_workspace(tmp_path, monkeypatch) -
         ],
     )
 
+    if verify_metadata:
+        sys.argv.append("--verify-metadata")
     live.main()
+    assert metadata.closed == verify_metadata
 
     run_dir = runs_root / "0001"
     identity = captured["run_identity"]

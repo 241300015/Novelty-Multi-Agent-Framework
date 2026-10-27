@@ -150,6 +150,8 @@ class TaskResearchResult(StrictModel):
     card_build_rejections: list[EvidenceCardBuildRejection] = Field(default_factory=list)
     card_correction_rejections: list[EvidenceCardBuildRejection] = Field(default_factory=list)
     card_correction_failure: FailureEvent | None = None
+    # Runtime-only mapping of per-work options, selected original spans and attempts.
+    card_generation_audit: list[dict[str, Any]] = Field(default_factory=list)
     harness_diagnostics: list[FailureEvent] = Field(default_factory=list)
     execution_failures: list[FailureEvent] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)

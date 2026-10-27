@@ -1,0 +1,2317 @@
+[
+  {
+    "point": "NP-1",
+    "read_count": 16,
+    "steps": 16,
+    "elapsed": 66.7257264029995,
+    "cards": [
+      {
+        "card_id": "card_af3298f09d3f1115cf3d8ae4",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-1",
+        "document_title": "Aggregating User Preferences while Ensuring Equity, Diversity, and Inclusion using Graph Summarization",
+        "main_contribution": "通过引入图摘要技术，将用户偏好建模为加权属性二分图，并通过贪婪粗化算法迭代合并用户节点以满足公平性差距约束、列表内多样性约束和群体包容性约束，从而在聚合过程中直接嵌入公平性多样性包容性（EDI）",
+        "overlaps": [
+          "与待评估论文的技术特征相似，两者都涉及图摘要技术的应用。",
+          "但待评估论文侧重于解决图神经网络处理动态图的问题，而当前文献关注的是在聚合用户偏好时嵌入EDI约束。",
+          "待评估论文的技术特征包括图自编码器的学习和重构误差训练，而当前文献则专注于通过图摘要技术来确保聚合过程中的EDI"
+        ],
+        "differences": [
+          "待评估论文提出的GSAERU模型主要应用于图表示学习，而当前文献则应用于用户偏好聚合。",
+          "待评估论文的技术实现细节集中在图自编码器和重构误差训练，而当前文献则强调通过图摘要技术来嵌入EDI约束。",
+          "待评估论文的结果展示了其在多个数据集上的表现，而当前文献则强调了在不同数据集上嵌入EDI约束的效果"
+        ],
+        "sources": [
+          {
+            "title": "Aggregating User Preferences while Ensuring Equity, Diversity, and Inclusion using Graph Summarization",
+            "quote": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. We address this problem through EDI-constrained graph summarization. User preferences are modeled as a weighted attributed bipartite graph, and a greedy coarsening algorithm iteratively merges user nodes while enforcing three structural EDI criteria: an equity gap constraint ($ΔE$), an intra-list diversity constraint (ILD), and a group inclusion constraint. Rather than correcting fairness after aggregation, our method embeds EDI",
+            "location": "artifact art_92fe530b7da620888a2593ac chars:0-790",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2610.07128"
+          },
+          {
+            "title": "Aggregating User Preferences while Ensuring Equity, Diversity, and Inclusion using Graph Summarization",
+            "quote": "preservation directly into the graph structure. We evaluate across five datasets spanning four domains: MovieLens 100k and 1M, libimseti.cz, Rate My Professors, and OpenAlex (2018-2023). Our method, AURORA, achieves the largest and most consistent diversity gains over classical voting rules, and on MovieLens 100k at $k = 20$ it simultaneously improves all three EDI criteria over both Borda and Condorcet. On Rate My Professors, it combines high diversity (ILD = 0.808) with the highest female item representation (60%), at a moderate equity cost, and it achieves the lowest equity gap ($ΔE = 0.031$) on OpenAlex, where Borda-based methods recommend zero female authors. On libimseti.cz, the only dataset where the sensitive attribute is present on both sides of the bipartite graph, our method",
+            "location": "artifact art_92fe530b7da620888a2593ac chars:791-1587",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2610.07128"
+          },
+          {
+            "title": "Aggregating User Preferences while Ensuring Equity, Diversity, and Inclusion using Graph Summarization",
+            "quote": "does not reduce the equity gap, a limitation we connect to prior findings that demographic parity is not always an appropriate target. These results demonstrate that embedding EDI constraints into aggregation structure yields more robust fairness-diversity trade-offs than post-hoc approaches.",
+            "location": "artifact art_92fe530b7da620888a2593ac chars:1588-1881",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2610.07128"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.7,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "ev_7d19791f8e67d30941d703a8",
+          "ev_5a10a4e16edc4cd8a1a05e45",
+          "ev_d11d73d284d3e8c44cd97142"
+        ]
+      },
+      {
+        "card_id": "card_08ebfafcec6e03f9838584ed",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-1",
+        "document_title": "CGS: Configurable Graph Summarization with Bounded Neighborhood Loss and Query Support",
+        "main_contribution": "提出了一个可配置图摘要框架CGS，该框架能够根据用户需求生成紧凑的摘要图，并支持多种图形查询。",
+        "overlaps": [
+          "CGS框架与GSAERU在解决图形摘要问题上存在一定的相似性，但CGS更侧重于用户可配置性和图形查询的支持。",
+          "两者都涉及图形摘要技术，但CGS通过聚合具有共同邻域的节点来构建摘要图，而GSAERU则通过图自编码器学习节点表示。"
+        ],
+        "differences": [
+          "CGS提供了无损和有损摘要方案，而GSAERU主要关注通过图自编码器学习节点表示并利用重构误差进行训练。",
+          "CGS通过引入用户指定的邻域损失容忍阈值来限制重建损失，而GSAERU则通过图自编码器直接学习节点表示。"
+        ],
+        "sources": [
+          {
+            "title": "CGS: Configurable Graph Summarization with Bounded Neighborhood Loss and Query Support",
+            "quote": "Given a large graph, how to generate a compact summary graph that is configurable by the user and supports multiple graph queries with either no loss or with high accuracy? The ever growing size of graph datasets makes the above question on graph summarization very pertinent. Although, there are several approaches, there does not exist a configurable graph summarization method that offers high compression along with support for multiple graph queries on the summary graph with high accuracy, and allows the user to configure the summarization based on: (1) lossless or lossy summarization, (2) amount of tolerable neighborhood loss, (3) the type of loss it can tolerate, in terms of false positive edges (i.e., extra edges), false negative edges (i.e., missing edges), or neither, in both the",
+            "location": "artifact art_c057c1380f173be8d5395db0 chars:0-796",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2607.10969"
+          },
+          {
+            "title": "CGS: Configurable Graph Summarization with Bounded Neighborhood Loss and Query Support",
+            "quote": "(a) reconstructed graph and the (b) query answers. To overcome these limitations, we propose a novel graph summarization framework CGS (Configurable Graph Summarizer) that builds upon the idea of aggregating nodes with common neighborhoods. The CGS framework consists of three summarization variants, CGS-E, CGS-I and CGS-U. While CGS-E is a lossless scheme, CGS-I and CGS-U are lossy schemes that allow reconstruction of the input graph with no false positive edges and no false negative edges, respectively. To bound the graph reconstruction loss, we introduce a user-specified parameter neighborhood loss tolerance threshold, that limits the maximum loss allowed in the neighborhood of each node. This allows graph reconstruction and neighborhood query evaluation with either no loss or with",
+            "location": "artifact art_c057c1380f173be8d5395db0 chars:797-1591",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2607.10969"
+          },
+          {
+            "title": "CGS: Configurable Graph Summarization with Bounded Neighborhood Loss and Query Support",
+            "quote": "bounded loss guarantees. Empirical evaluation on several synthetic and real-world graphs shows that CGS offers superior summarization than the state-of-the-art methods, and can answer graph queries with fairly high accuracy and efficiency.",
+            "location": "artifact art_c057c1380f173be8d5395db0 chars:1592-1831",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2607.10969"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.85,
+        "confidence": 0.9,
+        "evidence_ids": [
+          "ev_ee4b095bd85857b5771ed788",
+          "ev_83cf02847852d9d5aadf2aea",
+          "ev_be5c221d5d83643c321ad922"
+        ]
+      },
+      {
+        "card_id": "card_0cc64885ef26f2500258ebe4",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-1",
+        "document_title": "Solve the Useless Link Problem in Graph Condensation by Mining Link Information from Single Nodes",
+        "main_contribution": "提出了LISN（Link Information in Single Node）框架，揭示了在压缩图中链接信息不是由节点对携带的，而是编码在节点特征中。",
+        "overlaps": [
+          "与现有方法相比，LISN框架提供了统一的方法来解决结构缺陷问题。",
+          "LISN框架不仅提供了一个简单的基线方法，还提出了一种策略来挖掘压缩图中的链接信息，以及一种增强现有压缩图方法转移性的策略。"
+        ],
+        "differences": [
+          "LISN关注的是链接信息如何在单个节点特征中编码，而GSAERU则侧重于通过图自编码器学习节点表示并利用重构误差进行训练。",
+          "LISN的目标是提高链接预测性能，同时保持节点分类准确性，而GSAERU旨在解决动态图处理问题。"
+        ],
+        "sources": [
+          {
+            "title": "Solve the Useless Link Problem in Graph Condensation by Mining Link Information from Single Nodes",
+            "quote": "Graph Neural Networks face great computational challenges when used to train on large-scale graph datasets. Graph Condensation (GC) offers a promising solution. It aims at condensing a small graph such that models trained on the small graph get comparable performance to models trained on the large graph. This gap has led to a common but poorly understood issue: links in condensed graphs often appear ineffective, causing existing methods to either ignore structure, attempt to preserve it with limited success, or discard it altogether. Consequently, performance on structure-sensitive tasks like link prediction remains sub-optimal. In this work, we analyze this “useless link problem” and reveal that link information is not carried by node pairs but is instead encoded within the features of",
+            "location": "artifact art_d3027db6333c02c12017a997 chars:0-797",
+            "doi": "10.1007/978-3-032-38410-2_53",
+            "url": "http://link.springer.com/openurl/fulltext?id=doi:10.1007/978-3-032-38410-2_53"
+          },
+          {
+            "title": "Solve the Useless Link Problem in Graph Condensation by Mining Link Information from Single Nodes",
+            "quote": "individual nodes in the condensed graph. This new understanding, which we term LISN, provides a unified framework for addressing structural deficiencies in GC. Based on this, we propose a simple yet strong GC baseline, a strategy to mine link information from any condensed graph, and a condensation strategy to enhance the transferability of any existing GC method. Extensive experiments demonstrate that our methods significantly improve link prediction performance over existing GC approaches, while maintaining node classification accuracy, thereby providing a new perspective on preserving structural information in graph condensation. Our code will be publicly available at https://github.com/lzwqbh/LISN.",
+            "location": "artifact art_d3027db6333c02c12017a997 chars:798-1509",
+            "doi": "10.1007/978-3-032-38410-2_53",
+            "url": "http://link.springer.com/openurl/fulltext?id=doi:10.1007/978-3-032-38410-2_53"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.85,
+        "confidence": 0.85,
+        "evidence_ids": [
+          "ev_455eb94dbf8b1b0985a0283e",
+          "ev_4a8481d4919a5c5880b78314"
+        ]
+      },
+      {
+        "card_id": "card_1740f8cc00adadbf6eb02fb5",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-1",
+        "document_title": "KgDRIFT: Modeling the Evolution of User Interests Exploiting Summaries",
+        "main_contribution": "kgDRIFT 提出了一种基于查询日志驱动的知识图谱总结和时间漂移分析的确定性和模块化框架。",
+        "overlaps": [
+          "kgDRIFT 使用插件编码器嵌入实体并聚类以生成表示高级用户兴趣的商图摘要，这与 GSAERU 使用图自编码器学习节点表示的方法有所不同。",
+          "两者都关注用户兴趣的变化，但 kgDRIFT 更侧重于时间漂移分析，而 GSAERU 则专注于图神经网络模型的改进。",
+          "kgDRIFT 通过中心相似度和最优匹配对连续摘要进行对齐，以实现跨时间的有原则比较，而 GSAERU 通过重构误差训练节点表示。"
+        ],
+        "differences": [
+          "kgDRIFT 强调知识图谱总结和时间漂移分析，而 GSAERU 关注图表示学习。",
+          "kgDRIFT 使用查询日志直接提取实体，而 GSAERU 未提及使用查询日志的具体方法。"
+        ],
+        "sources": [
+          {
+            "title": "KgDRIFT: Modeling the Evolution of User Interests Exploiting Summaries",
+            "quote": "Understanding user behavior is key to tasks such as knowledge graph (KG) exploration, search personalization, recommendation, trend analysis, and system optimization. Query logs provide a direct signal of such behavior, but only recently have they been used for knowledge graph summarization. Nevertheless, existing approaches mostly produce static snapshots that overlook how user interests evolve over time. We propose kgDRIFT , a deterministic and modular framework for query-log-driven knowledge graph summarization and temporal drift analysis. For each time window, kgDRIFT extracts entities from query logs, embeds them using a pluggable encoder, and clusters them to induce quotient graph summaries representing high-level user interests. Consecutive summaries are then aligned through",
+            "location": "artifact art_8906df96a3f8e02d643bcdf9 chars:0-792",
+            "doi": "10.1007/978-3-032-42015-2_24",
+            "url": "http://link.springer.com/openurl/fulltext?id=doi:10.1007/978-3-032-42015-2_24"
+          },
+          {
+            "title": "KgDRIFT: Modeling the Evolution of User Interests Exploiting Summaries",
+            "quote": "centroid similarity and optimal matching, enabling principled comparison across time. This allows kgDRIFT to capture distributional shifts in attention, semantic drift in topic meaning, and structural changes such as topic emergence, disappearance, splitting, and merging. By transforming query logs into interpretable temporal abstractions, kgDRIFT provides a unified framework for summarizing, tracking, and explaining the evolution of user interests in KG query workloads.",
+            "location": "artifact art_8906df96a3f8e02d643bcdf9 chars:793-1268",
+            "doi": "10.1007/978-3-032-42015-2_24",
+            "url": "http://link.springer.com/openurl/fulltext?id=doi:10.1007/978-3-032-42015-2_24"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.85,
+        "confidence": 0.85,
+        "evidence_ids": [
+          "ev_3a429baa2a03d5e12146b3b4",
+          "ev_20b67a6b3b05961273040e7e"
+        ]
+      },
+      {
+        "card_id": "card_a0c0fd78348516eb752c54af",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-1",
+        "document_title": "Adaptive competitive balance regulation in professional sports leagues via graph attention networks and proximal policy optimization",
+        "main_contribution": "提出了结合图注意力网络（GAT）和近端策略优化（PPO）的框架，用于适应性和数据驱动的监管政策设计。",
+        "overlaps": [
+          "与待评估论文相比，当前文献也涉及图结构的数据处理方法，但主要应用于体育联赛的竞争平衡调节，而非直接解决图神经网络处理动态图的问题。",
+          "两者都采用了图神经网络技术，但应用领域和目标不同。"
+        ],
+        "differences": [
+          "当前文献侧重于通过图注意力网络提取图的紧凑状态向量，并结合近端策略优化进行多阶段的监管决策优化。",
+          "待评估论文则专注于基于图摘要技术的图表示学习模型GSAERU，旨在解决现有图神经网络无法处理动态图的问题。"
+        ],
+        "sources": [
+          {
+            "title": "Adaptive competitive balance regulation in professional sports leagues via graph attention networks and proximal policy optimization",
+            "quote": "Sustaining competitive balance underpins both the commercial vitality and fan engagement of professional sports leagues, yet most regulatory regimes still rely on static rules that cannot track shifting competitive dynamics. We present an integrated framework that couples graph attention networks (GATs) with proximal policy optimization (PPO) for adaptive, data-driven regulatory policy design. The league is cast as a weighted directed graph in which clubs are nodes and edges encode match outcomes, financial flows, and dominance relations. A multi-layer GAT encoder distills this graph into a compact state vector that retains relational patterns across structural scales, and a PPO agent acts on that vector to optimize multi-instrument regulatory actions—salary caps, revenue-sharing ratios,",
+            "location": "artifact art_70df75722ce30b3a669ba993 chars:0-798",
+            "doi": "10.1038/s41598-026-57715-8",
+            "url": "https://www.nature.com/articles/s41598-026-57715-8.pdf"
+          },
+          {
+            "title": "Adaptive competitive balance regulation in professional sports leagues via graph attention networks and proximal policy optimization",
+            "quote": "and draft lottery parameters—over multi-season horizons. A composite reward balances competitive parity, revenue preservation, and policy stability. In simulation experiments calibrated to twenty seasons of English Premier League (EPL) and National Basketball Association (NBA) data, the proposed GAT-PPO framework attains competitive balance improvement rates of 32.7% (95% CI: [30.3%, 35.1%]) and 22.1% (95% CI: [19.9%, 24.3%]), respectively, outperforming fixed-rule baselines and ablated variants at statistically significant levels (paired t-test, p < 0.01, Bonferroni-corrected). To remove any ambiguity about comparability, every baseline is evaluated under the same simulator, the same observation frequency, the same state-space dimensionality, and the same five random seeds; this fairness",
+            "location": "artifact art_70df75722ce30b3a669ba993 chars:799-1598",
+            "doi": "10.1038/s41598-026-57715-8",
+            "url": "https://www.nature.com/articles/s41598-026-57715-8.pdf"
+          },
+          {
+            "title": "Adaptive competitive balance regulation in professional sports leagues via graph attention networks and proximal policy optimization",
+            "quote": "protocol is detailed in Sect. 4.1. Interpretability analysis shows context-sensitive regulatory behavior: interventions intensify under severe imbalance and relax once parity overshoots the target. All results derive from a calibrated simulation environment with bounded-rational agent assumptions. We do not treat “simulation-based” as the endpoint of validation. Instead, we propose and partially execute a three-stage real-world validation pathway: (i) distributional face-validity checks against twenty seasons of historical EPL and NBA data using Kolmogorov–Smirnov tests on RSD, HHI, and Gini indices; (ii) directional concordance backtesting against four documented regulatory interventions (NBA 2011 CBA reform, EPL 2013 FFP introduction, NBA 2017 apron rule, EPL 2018 PSR tightening); and",
+            "location": "artifact art_70df75722ce30b3a669ba993 chars:1599-2396",
+            "doi": "10.1038/s41598-026-57715-8",
+            "url": "https://www.nature.com/articles/s41598-026-57715-8.pdf"
+          },
+          {
+            "title": "Adaptive competitive balance regulation in professional sports leagues via graph attention networks and proximal policy optimization",
+            "quote": "(iii) zero-shot transfer to a third league (MLB) outside the training distribution. Together these findings demonstrate the practical promise of pairing graph-structured deep learning with sequential decision-making for league governance.",
+            "location": "artifact art_70df75722ce30b3a669ba993 chars:2397-2635",
+            "doi": "10.1038/s41598-026-57715-8",
+            "url": "https://www.nature.com/articles/s41598-026-57715-8.pdf"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.7,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "ev_7d86401efea8d93ee5f02593",
+          "ev_187ad0cba3c1b7552fa6ef47",
+          "ev_ee98088ee3b2c8f81bf72be3",
+          "ev_80a59fae0ab4ea2a22ee8c9c"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev_7d19791f8e67d30941d703a8",
+        "work_id": "wrk_7331528a977142cf91370d8d",
+        "artifact_id": "art_92fe530b7da620888a2593ac",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. We address this problem through EDI-constrained graph summarization. User preferences are modeled as a weighted attributed bipartite graph, and a greedy coarsening algorithm iteratively merges user nodes while enforcing three structural EDI criteria: an equity gap constraint ($ΔE$), an intra-list diversity constraint (ILD), and a group inclusion constraint. Rather than correcting fairness after aggregation, our method embeds EDI",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 0,
+          "char_end": 790,
+          "selector": null
+        },
+        "interpretation": "通过引入图摘要技术，将用户偏好建模为加权属性二分图，并通过贪婪粗化算法迭代合并用户节点以满足公平性差距约束、列表内多样性约束和群体包容性约束，从而在聚合过程中直接嵌入公平性多样性包容性（EDI）",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_4e31baaa37885f78c47a8767",
+          "read_char_start": 0,
+          "read_char_end": 1881,
+          "quote_char_start": 0,
+          "quote_char_end": 790,
+          "source_record_id": "src_9ce66f9239d279cd75e1c9c8",
+          "quotation_option_id": "span_220423810994fb90694c19dd"
+        }
+      },
+      {
+        "evidence_id": "ev_5a10a4e16edc4cd8a1a05e45",
+        "work_id": "wrk_7331528a977142cf91370d8d",
+        "artifact_id": "art_92fe530b7da620888a2593ac",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "preservation directly into the graph structure. We evaluate across five datasets spanning four domains: MovieLens 100k and 1M, libimseti.cz, Rate My Professors, and OpenAlex (2018-2023). Our method, AURORA, achieves the largest and most consistent diversity gains over classical voting rules, and on MovieLens 100k at $k = 20$ it simultaneously improves all three EDI criteria over both Borda and Condorcet. On Rate My Professors, it combines high diversity (ILD = 0.808) with the highest female item representation (60%), at a moderate equity cost, and it achieves the lowest equity gap ($ΔE = 0.031$) on OpenAlex, where Borda-based methods recommend zero female authors. On libimseti.cz, the only dataset where the sensitive attribute is present on both sides of the bipartite graph, our method",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 791,
+          "char_end": 1587,
+          "selector": null
+        },
+        "interpretation": "通过图摘要技术直接嵌入公平性多样性包容性（EDI），并在多个数据集上实现了显著的多样性增益",
+        "confidence": 0.8,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_4e31baaa37885f78c47a8767",
+          "read_char_start": 0,
+          "read_char_end": 1881,
+          "quote_char_start": 791,
+          "quote_char_end": 1587,
+          "source_record_id": "src_9ce66f9239d279cd75e1c9c8",
+          "quotation_option_id": "span_1d885270be59594794ee6aae"
+        }
+      },
+      {
+        "evidence_id": "ev_d11d73d284d3e8c44cd97142",
+        "work_id": "wrk_7331528a977142cf91370d8d",
+        "artifact_id": "art_92fe530b7da620888a2593ac",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "does not reduce the equity gap, a limitation we connect to prior findings that demographic parity is not always an appropriate target. These results demonstrate that embedding EDI constraints into aggregation structure yields more robust fairness-diversity trade-offs than post-hoc approaches.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 1588,
+          "char_end": 1881,
+          "selector": null
+        },
+        "interpretation": "嵌入EDI约束的聚合结构比事后方法提供了更稳健的公平性多样性权衡",
+        "confidence": 0.8,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_4e31baaa37885f78c47a8767",
+          "read_char_start": 0,
+          "read_char_end": 1881,
+          "quote_char_start": 1588,
+          "quote_char_end": 1881,
+          "source_record_id": "src_9ce66f9239d279cd75e1c9c8",
+          "quotation_option_id": "span_480661e6aa7490539aa5c81f"
+        }
+      },
+      {
+        "evidence_id": "ev_ee4b095bd85857b5771ed788",
+        "work_id": "wrk_f3889b4c6601b1aba4aab33b",
+        "artifact_id": "art_c057c1380f173be8d5395db0",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "Given a large graph, how to generate a compact summary graph that is configurable by the user and supports multiple graph queries with either no loss or with high accuracy? The ever growing size of graph datasets makes the above question on graph summarization very pertinent. Although, there are several approaches, there does not exist a configurable graph summarization method that offers high compression along with support for multiple graph queries on the summary graph with high accuracy, and allows the user to configure the summarization based on: (1) lossless or lossy summarization, (2) amount of tolerable neighborhood loss, (3) the type of loss it can tolerate, in terms of false positive edges (i.e., extra edges), false negative edges (i.e., missing edges), or neither, in both the",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 0,
+          "char_end": 796,
+          "selector": null
+        },
+        "interpretation": "介绍了CGS框架的背景和必要性，指出当前图形摘要方法无法满足高压缩率和多查询准确性的要求。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_7c972552ed2e62e497d6a11b",
+          "read_char_start": 0,
+          "read_char_end": 1831,
+          "quote_char_start": 0,
+          "quote_char_end": 796,
+          "source_record_id": "src_d1ed0e4edebb5682bb529bec",
+          "quotation_option_id": "span_0543cd66bd9ed426cebfa2e5"
+        }
+      },
+      {
+        "evidence_id": "ev_83cf02847852d9d5aadf2aea",
+        "work_id": "wrk_f3889b4c6601b1aba4aab33b",
+        "artifact_id": "art_c057c1380f173be8d5395db0",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "(a) reconstructed graph and the (b) query answers. To overcome these limitations, we propose a novel graph summarization framework CGS (Configurable Graph Summarizer) that builds upon the idea of aggregating nodes with common neighborhoods. The CGS framework consists of three summarization variants, CGS-E, CGS-I and CGS-U. While CGS-E is a lossless scheme, CGS-I and CGS-U are lossy schemes that allow reconstruction of the input graph with no false positive edges and no false negative edges, respectively. To bound the graph reconstruction loss, we introduce a user-specified parameter neighborhood loss tolerance threshold, that limits the maximum loss allowed in the neighborhood of each node. This allows graph reconstruction and neighborhood query evaluation with either no loss or with",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 797,
+          "char_end": 1591,
+          "selector": null
+        },
+        "interpretation": "详细描述了CGS框架的设计思路及其三个变体，包括无损和有损摘要方案，以及如何通过邻域损失容忍阈值来控制重建损失。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_7c972552ed2e62e497d6a11b",
+          "read_char_start": 0,
+          "read_char_end": 1831,
+          "quote_char_start": 797,
+          "quote_char_end": 1591,
+          "source_record_id": "src_d1ed0e4edebb5682bb529bec",
+          "quotation_option_id": "span_83ee53bbf7be34a644f218d5"
+        }
+      },
+      {
+        "evidence_id": "ev_be5c221d5d83643c321ad922",
+        "work_id": "wrk_f3889b4c6601b1aba4aab33b",
+        "artifact_id": "art_c057c1380f173be8d5395db0",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "bounded loss guarantees. Empirical evaluation on several synthetic and real-world graphs shows that CGS offers superior summarization than the state-of-the-art methods, and can answer graph queries with fairly high accuracy and efficiency.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 1592,
+          "char_end": 1831,
+          "selector": null
+        },
+        "interpretation": "实验结果显示CGS在多个合成和真实世界图上的表现优于现有方法，并且能够以较高的准确性和效率回答图形查询。",
+        "confidence": 0.8,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_7c972552ed2e62e497d6a11b",
+          "read_char_start": 0,
+          "read_char_end": 1831,
+          "quote_char_start": 1592,
+          "quote_char_end": 1831,
+          "source_record_id": "src_d1ed0e4edebb5682bb529bec",
+          "quotation_option_id": "span_b8ab98af79399861b10a1644"
+        }
+      },
+      {
+        "evidence_id": "ev_455eb94dbf8b1b0985a0283e",
+        "work_id": "wrk_538fa4235782041e5a15ca3c",
+        "artifact_id": "art_d3027db6333c02c12017a997",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "Graph Neural Networks face great computational challenges when used to train on large-scale graph datasets. Graph Condensation (GC) offers a promising solution. It aims at condensing a small graph such that models trained on the small graph get comparable performance to models trained on the large graph. This gap has led to a common but poorly understood issue: links in condensed graphs often appear ineffective, causing existing methods to either ignore structure, attempt to preserve it with limited success, or discard it altogether. Consequently, performance on structure-sensitive tasks like link prediction remains sub-optimal. In this work, we analyze this “useless link problem” and reveal that link information is not carried by node pairs but is instead encoded within the features of",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 0,
+          "char_end": 797,
+          "selector": null
+        },
+        "interpretation": "分析了压缩图中的“无用链接问题”，指出链接信息不是由节点对携带的，而是编码在节点特征中。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_83f0c4ca9ebfe8edf2ded287",
+          "read_char_start": 0,
+          "read_char_end": 1509,
+          "quote_char_start": 0,
+          "quote_char_end": 797,
+          "source_record_id": "src_6c4845093b9756ad508e4090",
+          "quotation_option_id": "span_2e6640646994a4048ad9be4f"
+        }
+      },
+      {
+        "evidence_id": "ev_4a8481d4919a5c5880b78314",
+        "work_id": "wrk_538fa4235782041e5a15ca3c",
+        "artifact_id": "art_d3027db6333c02c12017a997",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "individual nodes in the condensed graph. This new understanding, which we term LISN, provides a unified framework for addressing structural deficiencies in GC. Based on this, we propose a simple yet strong GC baseline, a strategy to mine link information from any condensed graph, and a condensation strategy to enhance the transferability of any existing GC method. Extensive experiments demonstrate that our methods significantly improve link prediction performance over existing GC approaches, while maintaining node classification accuracy, thereby providing a new perspective on preserving structural information in graph condensation. Our code will be publicly available at https://github.com/lzwqbh/LISN.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 798,
+          "char_end": 1509,
+          "selector": null
+        },
+        "interpretation": "提出了LISN框架，提供了一个简单但强大的压缩图基线方法，以及挖掘压缩图中链接信息和增强现有压缩图方法转移性的策略。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_83f0c4ca9ebfe8edf2ded287",
+          "read_char_start": 0,
+          "read_char_end": 1509,
+          "quote_char_start": 798,
+          "quote_char_end": 1509,
+          "source_record_id": "src_6c4845093b9756ad508e4090",
+          "quotation_option_id": "span_e83b06283680b4b1e5b83060"
+        }
+      },
+      {
+        "evidence_id": "ev_3a429baa2a03d5e12146b3b4",
+        "work_id": "wrk_b377e8a13cfa582422a2ea44",
+        "artifact_id": "art_8906df96a3f8e02d643bcdf9",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "Understanding user behavior is key to tasks such as knowledge graph (KG) exploration, search personalization, recommendation, trend analysis, and system optimization. Query logs provide a direct signal of such behavior, but only recently have they been used for knowledge graph summarization. Nevertheless, existing approaches mostly produce static snapshots that overlook how user interests evolve over time. We propose kgDRIFT , a deterministic and modular framework for query-log-driven knowledge graph summarization and temporal drift analysis. For each time window, kgDRIFT extracts entities from query logs, embeds them using a pluggable encoder, and clusters them to induce quotient graph summaries representing high-level user interests. Consecutive summaries are then aligned through",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 0,
+          "char_end": 792,
+          "selector": null
+        },
+        "interpretation": "kgDRIFT 强调了用户行为理解在知识图谱探索、个性化搜索、推荐、趋势分析和系统优化等任务中的重要性。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_866f7fd7f3e9d52825008c6a",
+          "read_char_start": 0,
+          "read_char_end": 1268,
+          "quote_char_start": 0,
+          "quote_char_end": 792,
+          "source_record_id": "src_ae3e49e7555d200b8a4837cd",
+          "quotation_option_id": "span_e45b1d3b7282f492b70c4c7f"
+        }
+      },
+      {
+        "evidence_id": "ev_20b67a6b3b05961273040e7e",
+        "work_id": "wrk_b377e8a13cfa582422a2ea44",
+        "artifact_id": "art_8906df96a3f8e02d643bcdf9",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "centroid similarity and optimal matching, enabling principled comparison across time. This allows kgDRIFT to capture distributional shifts in attention, semantic drift in topic meaning, and structural changes such as topic emergence, disappearance, splitting, and merging. By transforming query logs into interpretable temporal abstractions, kgDRIFT provides a unified framework for summarizing, tracking, and explaining the evolution of user interests in KG query workloads.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 793,
+          "char_end": 1268,
+          "selector": null
+        },
+        "interpretation": "通过将查询日志转换为可解释的时间抽象，kgDRIFT 提供了一个统一框架来总结、跟踪和解释用户兴趣随时间的变化。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_866f7fd7f3e9d52825008c6a",
+          "read_char_start": 0,
+          "read_char_end": 1268,
+          "quote_char_start": 793,
+          "quote_char_end": 1268,
+          "source_record_id": "src_ae3e49e7555d200b8a4837cd",
+          "quotation_option_id": "span_7de53223d72888bddf248c9c"
+        }
+      },
+      {
+        "evidence_id": "ev_7d86401efea8d93ee5f02593",
+        "work_id": "wrk_a535f4fe1bbb3a180ecedc28",
+        "artifact_id": "art_70df75722ce30b3a669ba993",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "Sustaining competitive balance underpins both the commercial vitality and fan engagement of professional sports leagues, yet most regulatory regimes still rely on static rules that cannot track shifting competitive dynamics. We present an integrated framework that couples graph attention networks (GATs) with proximal policy optimization (PPO) for adaptive, data-driven regulatory policy design. The league is cast as a weighted directed graph in which clubs are nodes and edges encode match outcomes, financial flows, and dominance relations. A multi-layer GAT encoder distills this graph into a compact state vector that retains relational patterns across structural scales, and a PPO agent acts on that vector to optimize multi-instrument regulatory actions—salary caps, revenue-sharing ratios,",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 0,
+          "char_end": 798,
+          "selector": null
+        },
+        "interpretation": "介绍了结合图注意力网络和近端策略优化的框架，用于体育联赛的竞争平衡调节。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_4cc546625260a799130711cd",
+          "read_char_start": 0,
+          "read_char_end": 2635,
+          "quote_char_start": 0,
+          "quote_char_end": 798,
+          "source_record_id": "src_7992faa406decc12243ba4cf",
+          "quotation_option_id": "span_8e0a6113bb6ea0601f84fbc9"
+        }
+      },
+      {
+        "evidence_id": "ev_187ad0cba3c1b7552fa6ef47",
+        "work_id": "wrk_a535f4fe1bbb3a180ecedc28",
+        "artifact_id": "art_70df75722ce30b3a669ba993",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "and draft lottery parameters—over multi-season horizons. A composite reward balances competitive parity, revenue preservation, and policy stability. In simulation experiments calibrated to twenty seasons of English Premier League (EPL) and National Basketball Association (NBA) data, the proposed GAT-PPO framework attains competitive balance improvement rates of 32.7% (95% CI: [30.3%, 35.1%]) and 22.1% (95% CI: [19.9%, 24.3%]), respectively, outperforming fixed-rule baselines and ablated variants at statistically significant levels (paired t-test, p < 0.01, Bonferroni-corrected). To remove any ambiguity about comparability, every baseline is evaluated under the same simulator, the same observation frequency, the same state-space dimensionality, and the same five random seeds; this fairness",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 799,
+          "char_end": 1598,
+          "selector": null
+        },
+        "interpretation": "通过模拟实验验证了所提出的框架的有效性，结果显示其在保持竞争平衡方面优于静态规则基准。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_4cc546625260a799130711cd",
+          "read_char_start": 0,
+          "read_char_end": 2635,
+          "quote_char_start": 799,
+          "quote_char_end": 1598,
+          "source_record_id": "src_7992faa406decc12243ba4cf",
+          "quotation_option_id": "span_35ceb0cea762b7cce3ae448e"
+        }
+      },
+      {
+        "evidence_id": "ev_ee98088ee3b2c8f81bf72be3",
+        "work_id": "wrk_a535f4fe1bbb3a180ecedc28",
+        "artifact_id": "art_70df75722ce30b3a669ba993",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "protocol is detailed in Sect. 4.1. Interpretability analysis shows context-sensitive regulatory behavior: interventions intensify under severe imbalance and relax once parity overshoots the target. All results derive from a calibrated simulation environment with bounded-rational agent assumptions. We do not treat “simulation-based” as the endpoint of validation. Instead, we propose and partially execute a three-stage real-world validation pathway: (i) distributional face-validity checks against twenty seasons of historical EPL and NBA data using Kolmogorov–Smirnov tests on RSD, HHI, and Gini indices; (ii) directional concordance backtesting against four documented regulatory interventions (NBA 2011 CBA reform, EPL 2013 FFP introduction, NBA 2017 apron rule, EPL 2018 PSR tightening); and",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 1599,
+          "char_end": 2396,
+          "selector": null
+        },
+        "interpretation": "解释了框架的可解释性分析，表明干预措施在严重不平衡时会加强，在平衡过度时会减弱。",
+        "confidence": 0.8,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_4cc546625260a799130711cd",
+          "read_char_start": 0,
+          "read_char_end": 2635,
+          "quote_char_start": 1599,
+          "quote_char_end": 2396,
+          "source_record_id": "src_7992faa406decc12243ba4cf",
+          "quotation_option_id": "span_9143fb28c496bba7a13bc578"
+        }
+      },
+      {
+        "evidence_id": "ev_80a59fae0ab4ea2a22ee8c9c",
+        "work_id": "wrk_a535f4fe1bbb3a180ecedc28",
+        "artifact_id": "art_70df75722ce30b3a669ba993",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "(iii) zero-shot transfer to a third league (MLB) outside the training distribution. Together these findings demonstrate the practical promise of pairing graph-structured deep learning with sequential decision-making for league governance.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 2397,
+          "char_end": 2635,
+          "selector": null
+        },
+        "interpretation": "总结了研究发现，展示了将图结构深度学习与序列决策相结合在体育联赛治理中的实际潜力。",
+        "confidence": 0.8,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_4cc546625260a799130711cd",
+          "read_char_start": 0,
+          "read_char_end": 2635,
+          "quote_char_start": 2397,
+          "quote_char_end": 2635,
+          "source_record_id": "src_7992faa406decc12243ba4cf",
+          "quotation_option_id": "span_33bdcfa2b35099470a70684c"
+        }
+      }
+    ],
+    "failures": [],
+    "audit": [
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "status": "no_evidence",
+        "options": {
+          "span_de2ac4587d85c063c0604259": {
+            "read_id": "read_287d8a0baf954f8a77401c5a",
+            "artifact_id": "art_865984a202a99e3cffb02868",
+            "sha256": "14106264035409b8e51cfccc61e941536803d08a4d54ac238314d146e9592a66",
+            "char_start": 0,
+            "char_end": 799,
+            "text_sha256": "b201bd40378fdecd5c1fabb1a9787b3ee6c812962be04a63b0202064335a5130"
+          },
+          "span_a70c3a46de0fb9bb1ec26c1a": {
+            "read_id": "read_287d8a0baf954f8a77401c5a",
+            "artifact_id": "art_865984a202a99e3cffb02868",
+            "sha256": "14106264035409b8e51cfccc61e941536803d08a4d54ac238314d146e9592a66",
+            "char_start": 800,
+            "char_end": 1403,
+            "text_sha256": "d8d801054e9195bd80b3990ed2b3bb5570f2b308fcc4620a142ec7fce45da0b0"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 831,
+              "total_tokens": 850,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_9e24297ee638e5903860e9f5",
+        "status": "no_evidence",
+        "options": {
+          "span_5bcd7f16332ecd0962dc8dd5": {
+            "read_id": "read_8df80eee0b2d655105a9df98",
+            "artifact_id": "art_36da27db26a962f63f52307e",
+            "sha256": "2e6644e43e3514c9cc7442414adc5612be49c82b65e1c6f2da8361991ab9145d",
+            "char_start": 0,
+            "char_end": 796,
+            "text_sha256": "9b32c69ccd6a95f337eba9df45b7229f44a9bc32bca941ba40eda0c51f84f37a"
+          },
+          "span_771fe32adb8a926582163d17": {
+            "read_id": "read_8df80eee0b2d655105a9df98",
+            "artifact_id": "art_36da27db26a962f63f52307e",
+            "sha256": "2e6644e43e3514c9cc7442414adc5612be49c82b65e1c6f2da8361991ab9145d",
+            "char_start": 797,
+            "char_end": 1151,
+            "text_sha256": "28c05c9b773197e5ae8545dae781296cd48bf5563da8f01414556bdb5e69d618"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 843,
+              "total_tokens": 862,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_7331528a977142cf91370d8d",
+        "status": "completed",
+        "options": {
+          "span_220423810994fb90694c19dd": {
+            "read_id": "read_4e31baaa37885f78c47a8767",
+            "artifact_id": "art_92fe530b7da620888a2593ac",
+            "sha256": "bc0341a7332ded59b3812d2ca9be63f9b4262ec5ccb293b5df2c9133dd061088",
+            "char_start": 0,
+            "char_end": 790,
+            "text_sha256": "9ecd1b440209347729db108691133a6db7cadb073dd4d199324fd79bbe0d1b40"
+          },
+          "span_1d885270be59594794ee6aae": {
+            "read_id": "read_4e31baaa37885f78c47a8767",
+            "artifact_id": "art_92fe530b7da620888a2593ac",
+            "sha256": "bc0341a7332ded59b3812d2ca9be63f9b4262ec5ccb293b5df2c9133dd061088",
+            "char_start": 791,
+            "char_end": 1587,
+            "text_sha256": "8ffed4cb0fa8f54688d794e1ae3b3ebffb9ed16a1559e9f4ce997ca82f6b3636"
+          },
+          "span_480661e6aa7490539aa5c81f": {
+            "read_id": "read_4e31baaa37885f78c47a8767",
+            "artifact_id": "art_92fe530b7da620888a2593ac",
+            "sha256": "bc0341a7332ded59b3812d2ca9be63f9b4262ec5ccb293b5df2c9133dd061088",
+            "char_start": 1588,
+            "char_end": 1881,
+            "text_sha256": "9f07ee20ae6b359ae25edfbc9b6d28047bc5efce48925ed1c64431cbd87133dc"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"通过引入图摘要技术，将用户偏好建模为加权属性二分图，并通过贪婪粗化算法迭代合并用户节点以满足公平性差距约束、列表内多样性约束和群体包容性约束，从而在聚合过程中直接嵌入公平性多样性包容性（EDI）\",\n    \"overlaps\": [\n      \"与待评估论文的技术特征相似，两者都涉及图摘要技术的应用。\",\n      \"但待评估论文侧重于解决图神经网络处理动态图的问题，而当前文献关注的是在聚合用户偏好时嵌入EDI约束。\",\n      \"待评估论文的技术特征包括图自编码器的学习和重构误差训练，而当前文献则专注于通过图摘要技术来确保聚合过程中的EDI\"\n    ],\n    \"differences\": [\n      \"待评估论文提出的GSAERU模型主要应用于图表示学习，而当前文献则应用于用户偏好聚合。\",\n      \"待评估论文的技术实现细节集中在图自编码器和重构误差训练，而当前文献则强调通过图摘要技术来嵌入EDI约束。\",\n      \"待评估论文的结果展示了其在多个数据集上的表现，而当前文献则强调了在不同数据集上嵌入EDI约束的效果\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_220423810994fb90694c19dd\",\n        \"interpretation\": \"通过引入图摘要技术，将用户偏好建模为加权属性二分图，并通过贪婪粗化算法迭代合并用户节点以满足公平性差距约束、列表内多样性约束和群体包容性约束，从而在聚合过程中直接嵌入公平性多样性包容性（EDI）\",\n        \"confidence\": 0.9\n      },\n      {\n        \"option_id\": \"span_1d885270be59594794ee6aae\",\n        \"interpretation\": \"通过图摘要技术直接嵌入公平性多样性包容性（EDI），并在多个数据集上实现了显著的多样性增益\",\n        \"confidence\": 0.8\n      },\n      {\n        \"option_id\": \"span_480661e6aa7490539aa5c81f\",\n        \"interpretation\": \"嵌入EDI约束的聚合结构比事后方法提供了更稳健的公平性多样性权衡\",\n        \"confidence\": 0.8\n      }\n    ],\n    \"relevance\": 0.7,\n    \"confidence\": 0.8\n  },\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 1036,
+              "total_tokens": 1603,
+              "completion_tokens": 567,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_220423810994fb90694c19dd",
+          "span_1d885270be59594794ee6aae",
+          "span_480661e6aa7490539aa5c81f"
+        ],
+        "card_ids": [
+          "card_af3298f09d3f1115cf3d8ae4"
+        ]
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_f3889b4c6601b1aba4aab33b",
+        "status": "completed",
+        "options": {
+          "span_0543cd66bd9ed426cebfa2e5": {
+            "read_id": "read_7c972552ed2e62e497d6a11b",
+            "artifact_id": "art_c057c1380f173be8d5395db0",
+            "sha256": "c215cf3acc406c48a172c5f798447790492e33431eb6ae3e52632aa492a9da98",
+            "char_start": 0,
+            "char_end": 796,
+            "text_sha256": "4625bd200a61cc06f3feb3443ea37e80379556308382af51419c50727d8b4919"
+          },
+          "span_83ee53bbf7be34a644f218d5": {
+            "read_id": "read_7c972552ed2e62e497d6a11b",
+            "artifact_id": "art_c057c1380f173be8d5395db0",
+            "sha256": "c215cf3acc406c48a172c5f798447790492e33431eb6ae3e52632aa492a9da98",
+            "char_start": 797,
+            "char_end": 1591,
+            "text_sha256": "81ee3ee6d4cc325a2e00676dd42b9e54a3619cb84700b84d2db32c9963f3ba96"
+          },
+          "span_b8ab98af79399861b10a1644": {
+            "read_id": "read_7c972552ed2e62e497d6a11b",
+            "artifact_id": "art_c057c1380f173be8d5395db0",
+            "sha256": "c215cf3acc406c48a172c5f798447790492e33431eb6ae3e52632aa492a9da98",
+            "char_start": 1592,
+            "char_end": 1831,
+            "text_sha256": "adf45cdcf82c3e8b94d2393ff12a171d03515892c332d1f4701c93a14b2cd8ff"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"提出了一个可配置图摘要框架CGS，该框架能够根据用户需求生成紧凑的摘要图，并支持多种图形查询。\",\n    \"overlaps\": [\n      \"CGS框架与GSAERU在解决图形摘要问题上存在一定的相似性，但CGS更侧重于用户可配置性和图形查询的支持。\",\n      \"两者都涉及图形摘要技术，但CGS通过聚合具有共同邻域的节点来构建摘要图，而GSAERU则通过图自编码器学习节点表示。\"\n    ],\n    \"differences\": [\n      \"CGS提供了无损和有损摘要方案，而GSAERU主要关注通过图自编码器学习节点表示并利用重构误差进行训练。\",\n      \"CGS通过引入用户指定的邻域损失容忍阈值来限制重建损失，而GSAERU则通过图自编码器直接学习节点表示。\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_0543cd66bd9ed426cebfa2e5\",\n        \"interpretation\": \"介绍了CGS框架的背景和必要性，指出当前图形摘要方法无法满足高压缩率和多查询准确性的要求。\",\n        \"confidence\": 0.9\n      },\n      {\n        \"option_id\": \"span_83ee53bbf7be34a644f218d5\",\n        \"interpretation\": \"详细描述了CGS框架的设计思路及其三个变体，包括无损和有损摘要方案，以及如何通过邻域损失容忍阈值来控制重建损失。\",\n        \"confidence\": 0.9\n      },\n      {\n        \"option_id\": \"span_b8ab98af79399861b10a1644\",\n        \"interpretation\": \"实验结果显示CGS在多个合成和真实世界图上的表现优于现有方法，并且能够以较高的准确性和效率回答图形查询。\",\n        \"confidence\": 0.8\n      }\n    ]\n ,\n    \"relevance\": 0.85\n  ,\n    \"confidence\": 0.9\n}\n  ,\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 986,
+              "total_tokens": 1476,
+              "completion_tokens": 490,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_0543cd66bd9ed426cebfa2e5",
+          "span_83ee53bbf7be34a644f218d5",
+          "span_b8ab98af79399861b10a1644"
+        ],
+        "card_ids": [
+          "card_08ebfafcec6e03f9838584ed"
+        ]
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_c10fcc7a41de45e34d1f2b86",
+        "status": "no_evidence",
+        "options": {
+          "span_894946d707a6d7de3b915a99": {
+            "read_id": "read_94cc042421c286bcb604ccf4",
+            "artifact_id": "art_53d80a7aff6abbdda9f6b289",
+            "sha256": "dc73b81dd3b5830a8481c7fab7a7226f492501c49ace90c7fc7d2ec397b43eda",
+            "char_start": 0,
+            "char_end": 795,
+            "text_sha256": "e9db43ae7f16e4a4804789ba439a6c25225cf9dda9b55110ad86d4815c40cefb"
+          },
+          "span_3fe33e3001e32c74d451b707": {
+            "read_id": "read_94cc042421c286bcb604ccf4",
+            "artifact_id": "art_53d80a7aff6abbdda9f6b289",
+            "sha256": "dc73b81dd3b5830a8481c7fab7a7226f492501c49ace90c7fc7d2ec397b43eda",
+            "char_start": 796,
+            "char_end": 1484,
+            "text_sha256": "e1b23c8ca8a24c035e8258425431851c6945b053097fea55cdc5f803619ac7b3"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 845,
+              "total_tokens": 864,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+        "status": "no_evidence",
+        "options": {
+          "span_12ed7368f9f14e203a41aa1e": {
+            "read_id": "read_5b75553bb5925b2483719aee",
+            "artifact_id": "art_5ce76cb72f920a1f9e54f586",
+            "sha256": "ee69950f321d5f7b0af5ee63d7b57cd69e43556b0cfa5bd5bdec5ff62237e28d",
+            "char_start": 0,
+            "char_end": 794,
+            "text_sha256": "329e6b6a35ce83277b3cc63cf9f3c1a190eab4a53df796d6b71284bd95503bd2"
+          },
+          "span_5ee15b44c4b6631f36c01285": {
+            "read_id": "read_5b75553bb5925b2483719aee",
+            "artifact_id": "art_5ce76cb72f920a1f9e54f586",
+            "sha256": "ee69950f321d5f7b0af5ee63d7b57cd69e43556b0cfa5bd5bdec5ff62237e28d",
+            "char_start": 795,
+            "char_end": 1488,
+            "text_sha256": "5b0c3e82fdf777be740d1515c3ae5e27005244cc0acf0749ff4ba419be0aa0d0"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 894,
+              "total_tokens": 913,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_94666f8e830b18b322843bc7",
+        "status": "no_evidence",
+        "options": {
+          "span_e20de765d3a8d3840c46ff94": {
+            "read_id": "read_2cc34d8629225dcd4b75d55d",
+            "artifact_id": "art_788924ac971ef8377792f5ed",
+            "sha256": "7f358fcdd8edd41a62115f44c07ccc8e99faa3bccd21319800a892d3e65f975f",
+            "char_start": 0,
+            "char_end": 798,
+            "text_sha256": "dc9cead6695eb5ed38cc9a7ab23f09dd4666e417da2932eec046c83be740bf80"
+          },
+          "span_0d82928faae8ccafe3295af2": {
+            "read_id": "read_2cc34d8629225dcd4b75d55d",
+            "artifact_id": "art_788924ac971ef8377792f5ed",
+            "sha256": "7f358fcdd8edd41a62115f44c07ccc8e99faa3bccd21319800a892d3e65f975f",
+            "char_start": 799,
+            "char_end": 1592,
+            "text_sha256": "fb7d3d048b17466107d78212c3d1d24b498ccc1a64f89c93cf4a1d089bcb3583"
+          },
+          "span_b0896f30317c86cdc154bfea": {
+            "read_id": "read_2cc34d8629225dcd4b75d55d",
+            "artifact_id": "art_788924ac971ef8377792f5ed",
+            "sha256": "7f358fcdd8edd41a62115f44c07ccc8e99faa3bccd21319800a892d3e65f975f",
+            "char_start": 1593,
+            "char_end": 1827,
+            "text_sha256": "b83034a6032c7c976aee67d47c9c3edc595aa67ab2cac5e4958a86ee2cc2d833"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 1050,
+              "total_tokens": 1069,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_a51c4316926c7d4ade239803",
+        "status": "no_evidence",
+        "options": {
+          "span_2b64dc5e39382d7e8b242328": {
+            "read_id": "read_ee4f98dc1218425581eb07cc",
+            "artifact_id": "art_bc577dca2506cb7b7f9b8e7c",
+            "sha256": "afc0c165131840e3e114537ba9dd50eb19074300d6e38e1522c6d920b4bb0dc2",
+            "char_start": 0,
+            "char_end": 798,
+            "text_sha256": "83fcb1d6b2e1ca0351edd3e883a1230dd66653ad1546945433cc142f4ca98548"
+          },
+          "span_4772857349a151817415a1af": {
+            "read_id": "read_ee4f98dc1218425581eb07cc",
+            "artifact_id": "art_bc577dca2506cb7b7f9b8e7c",
+            "sha256": "afc0c165131840e3e114537ba9dd50eb19074300d6e38e1522c6d920b4bb0dc2",
+            "char_start": 799,
+            "char_end": 1594,
+            "text_sha256": "081237b1efd95142b5a1dd5401e07d1310ba99bcc157ea4b88b19f20e5721c1e"
+          },
+          "span_3e360ce13b7214cff8706e3a": {
+            "read_id": "read_ee4f98dc1218425581eb07cc",
+            "artifact_id": "art_bc577dca2506cb7b7f9b8e7c",
+            "sha256": "afc0c165131840e3e114537ba9dd50eb19074300d6e38e1522c6d920b4bb0dc2",
+            "char_start": 1595,
+            "char_end": 1652,
+            "text_sha256": "4d49d391128e9741ec9bfbcb474ac25f9124981f7ddcebf753350ee4b8f3a39b"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 926,
+              "total_tokens": 945,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_c0bef0d51bf986df927dc3e6",
+        "status": "no_evidence",
+        "options": {
+          "span_49f3e5515d7fb5b0af1f098d": {
+            "read_id": "read_b768467604a94257eb342187",
+            "artifact_id": "art_7bd9e39414be7e72de059e1d",
+            "sha256": "6dc0dda3a53c944f111d95c82652377ca374477a1af62c0fbc8dd4c029dd459f",
+            "char_start": 0,
+            "char_end": 794,
+            "text_sha256": "ec77b82eb1432d9491b368acb821ce62792df4c3d1b296c08cb036ce90437146"
+          },
+          "span_73f2772f31e846ab6dafcf60": {
+            "read_id": "read_b768467604a94257eb342187",
+            "artifact_id": "art_7bd9e39414be7e72de059e1d",
+            "sha256": "6dc0dda3a53c944f111d95c82652377ca374477a1af62c0fbc8dd4c029dd459f",
+            "char_start": 795,
+            "char_end": 1205,
+            "text_sha256": "bd1ed1da3874e5da17ebfeb04ba9d9deb33f454af762419d91498ac331ea0582"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 774,
+              "total_tokens": 793,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_538fa4235782041e5a15ca3c",
+        "status": "completed",
+        "options": {
+          "span_2e6640646994a4048ad9be4f": {
+            "read_id": "read_83f0c4ca9ebfe8edf2ded287",
+            "artifact_id": "art_d3027db6333c02c12017a997",
+            "sha256": "a66fdb6588049a551939625bd36dc759d87af26ce91cb9f61cdda4a5da61d1bc",
+            "char_start": 0,
+            "char_end": 797,
+            "text_sha256": "93e1dcc1b907916120286a9a1557fff4eca2076009266c162f1743f8729a16cd"
+          },
+          "span_e83b06283680b4b1e5b83060": {
+            "read_id": "read_83f0c4ca9ebfe8edf2ded287",
+            "artifact_id": "art_d3027db6333c02c12017a997",
+            "sha256": "a66fdb6588049a551939625bd36dc759d87af26ce91cb9f61cdda4a5da61d1bc",
+            "char_start": 798,
+            "char_end": 1509,
+            "text_sha256": "5f567f8038a10f04ae87d34b502fae4eb8ff55a2d9570268ac665e64ce8df375"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"提出了LISN（Link Information in Single Node）框架，揭示了在压缩图中链接信息不是由节点对携带的，而是编码在节点特征中。\",\n    \"overlaps\": [\n      \"与现有方法相比，LISN框架提供了统一的方法来解决结构缺陷问题。\",\n      \"LISN框架不仅提供了一个简单的基线方法，还提出了一种策略来挖掘压缩图中的链接信息，以及一种增强现有压缩图方法转移性的策略。\"\n    ],\n    \"differences\": [\n      \"LISN关注的是链接信息如何在单个节点特征中编码，而GSAERU则侧重于通过图自编码器学习节点表示并利用重构误差进行训练。\",\n      \"LISN的目标是提高链接预测性能，同时保持节点分类准确性，而GSAERU旨在解决动态图处理问题。\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_2e6640646994a4048ad9be4f\",\n        \"interpretation\": \"分析了压缩图中的“无用链接问题”，指出链接信息不是由节点对携带的，而是编码在节点特征中。\",\n        \"confidence\": 0.9\n      },\n      {\n        \"option_id\": \"span_e83b06283680b4b1e5b83060\",\n        \"interpretation\": \"提出了LISN框架，提供了一个简单但强大的压缩图基线方法，以及挖掘压缩图中链接信息和增强现有压缩图方法转移性的策略。\",\n        \"confidence\": 0.9\n      }\n    ]\n ,\n    \"relevance\": 0.85,\n    \"confidence\": 0.85\n  }\n,\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 865,
+              "total_tokens": 1273,
+              "completion_tokens": 408,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_2e6640646994a4048ad9be4f",
+          "span_e83b06283680b4b1e5b83060"
+        ],
+        "card_ids": [
+          "card_0cc64885ef26f2500258ebe4"
+        ]
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_b377e8a13cfa582422a2ea44",
+        "status": "completed",
+        "options": {
+          "span_e45b1d3b7282f492b70c4c7f": {
+            "read_id": "read_866f7fd7f3e9d52825008c6a",
+            "artifact_id": "art_8906df96a3f8e02d643bcdf9",
+            "sha256": "a9d05c5d992d7d8cb4567a67076cb5fa43d0cadc1b4276fb93180a02a8c4b22a",
+            "char_start": 0,
+            "char_end": 792,
+            "text_sha256": "fed4d0504be3e4d2d9965885c4c9c8a55c2ec2d7ba644209024686f3eefc4e64"
+          },
+          "span_7de53223d72888bddf248c9c": {
+            "read_id": "read_866f7fd7f3e9d52825008c6a",
+            "artifact_id": "art_8906df96a3f8e02d643bcdf9",
+            "sha256": "a9d05c5d992d7d8cb4567a67076cb5fa43d0cadc1b4276fb93180a02a8c4b22a",
+            "char_start": 793,
+            "char_end": 1268,
+            "text_sha256": "1f871f6cd8085fc7e4e6fa940f4fd141a69f6418634d6d74e39c1c988c8f1a62"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"kgDRIFT 提出了一种基于查询日志驱动的知识图谱总结和时间漂移分析的确定性和模块化框架。\",\n    \"overlaps\": [\n      \"kgDRIFT 使用插件编码器嵌入实体并聚类以生成表示高级用户兴趣的商图摘要，这与 GSAERU 使用图自编码器学习节点表示的方法有所不同。\",\n      \"两者都关注用户兴趣的变化，但 kgDRIFT 更侧重于时间漂移分析，而 GSAERU 则专注于图神经网络模型的改进。\",\n      \"kgDRIFT 通过中心相似度和最优匹配对连续摘要进行对齐，以实现跨时间的有原则比较，而 GSAERU 通过重构误差训练节点表示。\"\n    ],\n    \"differences\": [\n      \"kgDRIFT 强调知识图谱总结和时间漂移分析，而 GSAERU 关注图表示学习。\",\n      \"kgDRIFT 使用查询日志直接提取实体，而 GSAERU 未提及使用查询日志的具体方法。\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_e45b1d3b7282f492b70c4c7f\",\n        \"interpretation\": \"kgDRIFT 强调了用户行为理解在知识图谱探索、个性化搜索、推荐、趋势分析和系统优化等任务中的重要性。\",\n        \"confidence\": 0.9\n      },\n      {\n        \"option_id\": \"span_7de53223d72888bddf248c9c\",\n        \"interpretation\": \"通过将查询日志转换为可解释的时间抽象，kgDRIFT 提供了一个统一框架来总结、跟踪和解释用户兴趣随时间的变化。\",\n        \"confidence\": 0.9\n      }\n    ]\n ,\n    \"relevance\": 0.85\n  ,\n    \"confidence\": 0.85\n}\n  ,\n    \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 818,
+              "total_tokens": 1272,
+              "completion_tokens": 454,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_e45b1d3b7282f492b70c4c7f",
+          "span_7de53223d72888bddf248c9c"
+        ],
+        "card_ids": [
+          "card_1740f8cc00adadbf6eb02fb5"
+        ]
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_7fce32b3bf09223954dc2513",
+        "status": "no_evidence",
+        "options": {
+          "span_23ffb81f2e6af097d243b719": {
+            "read_id": "read_eaee5f9b8e7c58cf96e39295",
+            "artifact_id": "art_1b0ca7eb041c3ed8656839a8",
+            "sha256": "031bb5600756f3ff75c8f3bd93ae73d2c5f0723133ab059341df56a76f0071db",
+            "char_start": 0,
+            "char_end": 317,
+            "text_sha256": "031bb5600756f3ff75c8f3bd93ae73d2c5f0723133ab059341df56a76f0071db"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 610,
+              "total_tokens": 629,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_71d905a2aa9364e771e617cd",
+        "status": "no_evidence",
+        "options": {
+          "span_b91cb9037878de4e98c013ef": {
+            "read_id": "read_800fc4a894985bbe73d03239",
+            "artifact_id": "art_c8b083f29dff1fc8058b2fec",
+            "sha256": "101310616c8834c223e45a41581a02136eeb436ee29dee0b0290834d0f32821f",
+            "char_start": 0,
+            "char_end": 799,
+            "text_sha256": "d84d1107896268f0cf23207c071a27a45fa994e943f906dfcdbf9476074fed62"
+          },
+          "span_6dec214c985fdffdc55276cf": {
+            "read_id": "read_800fc4a894985bbe73d03239",
+            "artifact_id": "art_c8b083f29dff1fc8058b2fec",
+            "sha256": "101310616c8834c223e45a41581a02136eeb436ee29dee0b0290834d0f32821f",
+            "char_start": 800,
+            "char_end": 1549,
+            "text_sha256": "91d9df250c15a2db98a5e90144cbbe885ee0007d6c50f850963d007d220721fe"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 849,
+              "total_tokens": 868,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_bf2e3298c3354f43d9e12a7e",
+        "status": "no_evidence",
+        "options": {
+          "span_45b9df35b0343d44572f00b6": {
+            "read_id": "read_01c62466740e1f59a09ee47a",
+            "artifact_id": "art_f4cd06318bb1676a2d866302",
+            "sha256": "51854a1aac10adbee894e0695328c7f77124ce50f32a7400fd4589b3ddf90cb0",
+            "char_start": 0,
+            "char_end": 799,
+            "text_sha256": "85349d69f38170f360c950eed47e59961efb8187e53b8dd6793285643ecf9ed6"
+          },
+          "span_6a6aded07141045af2ee48c5": {
+            "read_id": "read_01c62466740e1f59a09ee47a",
+            "artifact_id": "art_f4cd06318bb1676a2d866302",
+            "sha256": "51854a1aac10adbee894e0695328c7f77124ce50f32a7400fd4589b3ddf90cb0",
+            "char_start": 800,
+            "char_end": 1556,
+            "text_sha256": "d228c9f603a4f71f5554b840149d64d00119fbe67eaa9a65651d0f0e0cebd308"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 896,
+              "total_tokens": 915,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_ebe6f9c3ca9e72cfb9f17958",
+        "status": "no_evidence",
+        "options": {
+          "span_e1eb6308ec4d0a70d47befb4": {
+            "read_id": "read_2184a4276c1c5a16cfe2f7b6",
+            "artifact_id": "art_8d29f8ae01f88ebe6b0c20ab",
+            "sha256": "12c5c3639412d2255e80c9064b21b62e456bab8f03b278935d6906cfe2057f61",
+            "char_start": 0,
+            "char_end": 792,
+            "text_sha256": "fc327606138b6e7e67b3eb67437df25ee49e0bf9cde018f61c51f63a9cb9b714"
+          },
+          "span_37fcc169e1956727d8ad767a": {
+            "read_id": "read_2184a4276c1c5a16cfe2f7b6",
+            "artifact_id": "art_8d29f8ae01f88ebe6b0c20ab",
+            "sha256": "12c5c3639412d2255e80c9064b21b62e456bab8f03b278935d6906cfe2057f61",
+            "char_start": 793,
+            "char_end": 1149,
+            "text_sha256": "0f0e7dd4319ddedb8790373b610e21b839008d2843129c0a831337d909b389b2"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 796,
+              "total_tokens": 815,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_a535f4fe1bbb3a180ecedc28",
+        "status": "completed",
+        "options": {
+          "span_8e0a6113bb6ea0601f84fbc9": {
+            "read_id": "read_4cc546625260a799130711cd",
+            "artifact_id": "art_70df75722ce30b3a669ba993",
+            "sha256": "004aad330185c1a33dd89b2457cf913d9d4657c4def14c4ce9a4d9074a909c28",
+            "char_start": 0,
+            "char_end": 798,
+            "text_sha256": "0e4bbfe00d514dd47a4978ca5f6133693fc955cc743dbe08404a8ef977dc3677"
+          },
+          "span_35ceb0cea762b7cce3ae448e": {
+            "read_id": "read_4cc546625260a799130711cd",
+            "artifact_id": "art_70df75722ce30b3a669ba993",
+            "sha256": "004aad330185c1a33dd89b2457cf913d9d4657c4def14c4ce9a4d9074a909c28",
+            "char_start": 799,
+            "char_end": 1598,
+            "text_sha256": "29c67d10502d1ac1292e3299f69189029084bac0d4c090185e06c8b2b836fb1f"
+          },
+          "span_9143fb28c496bba7a13bc578": {
+            "read_id": "read_4cc546625260a799130711cd",
+            "artifact_id": "art_70df75722ce30b3a669ba993",
+            "sha256": "004aad330185c1a33dd89b2457cf913d9d4657c4def14c4ce9a4d9074a909c28",
+            "char_start": 1599,
+            "char_end": 2396,
+            "text_sha256": "3a633e5a101afe667d64f6389c9bd7046d78509dba6783b61850a242d4b81398"
+          },
+          "span_33bdcfa2b35099470a70684c": {
+            "read_id": "read_4cc546625260a799130711cd",
+            "artifact_id": "art_70df75722ce30b3a669ba993",
+            "sha256": "004aad330185c1a33dd89b2457cf913d9d4657c4def14c4ce9a4d9074a909c28",
+            "char_start": 2397,
+            "char_end": 2635,
+            "text_sha256": "c80f1eae7092189f37c02c3606ad434332c1c5563d673bbe9b02a017a847bf13"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"提出了结合图注意力网络（GAT）和近端策略优化（PPO）的框架，用于适应性和数据驱动的监管政策设计。\",\n    \"overlaps\": [\n      \"与待评估论文相比，当前文献也涉及图结构的数据处理方法，但主要应用于体育联赛的竞争平衡调节，而非直接解决图神经网络处理动态图的问题。\",\n      \"两者都采用了图神经网络技术，但应用领域和目标不同。\"\n    ],\n    \"differences\": [\n      \"当前文献侧重于通过图注意力网络提取图的紧凑状态向量，并结合近端策略优化进行多阶段的监管决策优化。\",\n      \"待评估论文则专注于基于图摘要技术的图表示学习模型GSAERU，旨在解决现有图神经网络无法处理动态图的问题。\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_8e0a6113bb6ea0601f84fbc9\",\n        \"interpretation\": \"介绍了结合图注意力网络和近端策略优化的框架，用于体育联赛的竞争平衡调节。\",\n        \"confidence\": 0.9\n      },\n      {\n        \"option_id\": \"span_35ceb0cea762b7cce3ae448e\",\n        \"interpretation\": \"通过模拟实验验证了所提出的框架的有效性，结果显示其在保持竞争平衡方面优于静态规则基准。\",\n        \"confidence\": 0.9\n      },\n      {\n        \"option_id\": \"span_9143fb28c496bba7a13bc578\",\n        \"interpretation\": \"解释了框架的可解释性分析，表明干预措施在严重不平衡时会加强，在平衡过度时会减弱。\",\n        \"confidence\": 0.8\n      },\n      {\n        \"option_id\": \"span_33bdcfa2b35099470a70684c\",\n        \"interpretation\": \"总结了研究发现，展示了将图结构深度学习与序列决策相结合在体育联赛治理中的实际潜力。\",\n        \"confidence\": 0.8\n      }\n    ],\n    \"relevance\": 0.7,\n    \"confidence\": 0.8\n  },\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 1217,
+              "total_tokens": 1727,
+              "completion_tokens": 510,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_8e0a6113bb6ea0601f84fbc9",
+          "span_35ceb0cea762b7cce3ae448e",
+          "span_9143fb28c496bba7a13bc578",
+          "span_33bdcfa2b35099470a70684c"
+        ],
+        "card_ids": [
+          "card_a0c0fd78348516eb752c54af"
+        ]
+      }
+    ],
+    "warnings": [
+      "No Card for A Comprehensive Survey on Graph Summarization with Graph Neural Networks: 未",
+      "No Card for Graph Coarsening Enables Escaping Local Optima in Compute-Constrained Nonconvex MAX-CUT: 未",
+      "No Card for Geometric Flow enhanced Graph Coarsening: 未",
+      "No Card for HERALD: High-Fidelity Exemplar Retrieval with Adaptive Landmark Distillation for Heterophily-Aware Graph Condensation: 未",
+      "No Card for GNN-Guided Graph Coarsening and Adaptive QUBO Penalties for the Capacitated Vehicle Routing Problem with Time Windows on a Quantum Annealer: 未",
+      "No Card for Efficient Recommendations via Graph Coarsening and Label Propagation: 未",
+      "No Card for A Survey of Link Prediction in Temporal Networks: 未",
+      "No Card for Graph Neural Networks (GNNs): 未",
+      "No Card for A Survey of Single-Cell Clustering Methods Based on Encoder Types: Embedded, Topological, and Multi-Modal: 未",
+      "No Card for Fully Inductive Cardinality Estimation: 未",
+      "No Card for DDI Prediction Using Patient Demographics in Knowledge Graphs: 未"
+    ],
+    "all_quotes_exact": true
+  },
+  {
+    "point": "NP-2",
+    "read_count": 8,
+    "steps": 8,
+    "elapsed": 55.73569274500005,
+    "cards": [
+      {
+        "card_id": "card_76436aaa84bd83613d169b2a",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "document_title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+        "main_contribution": "提出了SDT-GNN框架，这是一种基于流处理的分布式图神经网络训练框架，通过输入流形式的边进行图划分，从而减少内存需求，即使GPU聚合内存小于图和特征数据大小也能实现分布式训练。",
+        "overlaps": [
+          "与DSGNN相比，SDT-GNN同样关注于降低内存需求以支持分布式训练。",
+          "两者都旨在解决大规模图神经网络模型训练中的内存问题，但方法不同：DSGNN使用图摘要技术进行小批量训练，而SDT-GNN则通过流处理方式减少内存占用。"
+        ],
+        "differences": [
+          "SDT-GNN采用流处理方式，而DSGNN采用图摘要技术进行小批量训练。",
+          "SDT-GNN特别强调在GPU聚合内存小于图和特征数据大小的情况下仍能实现分布式训练，而DSGNN没有提及这一点。"
+        ],
+        "sources": [
+          {
+            "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+            "quote": "Recently, distributed GNN training frameworks, such as DistDGL and PyG, have been developed to enable training GNN models on large graphs by leveraging multiple GPUs in a distributed manner. Despite these advances, their memory requirements are still excessively high, thereby hindering GNN training on large graphs using commodity workstations. In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework. Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning. It also enables distributed GNN training even when the aggregated memory size of GPUs is smaller than the size of the graph and feature data. Furthermore, to improve the quality of",
+            "location": "artifact art_54da6e025cc0ed386d08e5d1 chars:0-794",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2404.02300"
+          },
+          {
+            "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+            "quote": "partitioning, we propose SPRING, a novel streaming partitioning algorithm for distributed GNN training. We demonstrate the effectiveness and efficiency of SDT-GNN on seven large public datasets. SDT-GNN has up to 95% less memory footprint than DistDGL and PyG without sacrificing the prediction accuracy. SPRING also outperforms state-of-the-art streaming partitioning algorithms significantly.",
+            "location": "artifact art_54da6e025cc0ed386d08e5d1 chars:795-1189",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2404.02300"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.8,
+        "confidence": 0.85,
+        "evidence_ids": [
+          "ev_cc73e39c9c4de7f038871bdd",
+          "ev_5a680aa297576c6228207068"
+        ]
+      },
+      {
+        "card_id": "card_9eb33548efeba8c98e12e184",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "document_title": "RapidGNN: Energy and Communication-Efficient Distributed Training on Large-Scale Graph Neural Networks",
+        "main_contribution": "提出了RapidGNN框架，通过确定性的采样调度机制优化了缓存构建和远程特征预取，从而提高了大规模图神经网络模型的端到端训练吞吐量。",
+        "overlaps": [
+          "与DSGNN相比，RapidGNN同样关注于提高大规模图神经网络的训练效率，但采用了不同的方法。",
+          "两者都旨在解决大规模图神经网络分布式训练中的通信开销问题，但DSGNN侧重于图摘要技术，而RapidGNN则侧重于确定性采样调度和远程特征预取。"
+        ],
+        "differences": [
+          "DSGNN采用了领导-工作者模式和基于边分割的图流划分算法，而RapidGNN则专注于确定性采样调度和远程特征预取。",
+          "在性能方面，RapidGNN在端到端训练吞吐量上表现出色，平均提高了2.46倍至3.00倍，而DSGNN则通过减少远程特征获取次数来提高效率。"
+        ],
+        "sources": [
+          {
+            "title": "RapidGNN: Energy and Communication-Efficient Distributed Training on Large-Scale Graph Neural Networks",
+            "quote": "Graph Neural Networks (GNNs) have become popular across a diverse set of tasks in exploring structural relationships between entities. However, due to the highly connected structure of the datasets, distributed training of GNNs on large-scale graphs poses significant challenges. Traditional sampling-based approaches mitigate the computational loads, yet the communication overhead remains a challenge. This paper presents RapidGNN, a distributed GNN training framework with deterministic sampling-based scheduling to enable efficient cache construction and prefetching of remote features. Evaluation on benchmark graph datasets demonstrates RapidGNN's effectiveness across different scales and topologies. RapidGNN improves end-to-end training throughput by 2.46x to 3.00x on average over baseline",
+            "location": "artifact art_27dfb88fffff2af0fb620c59 chars:0-799",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2509.05207"
+          },
+          {
+            "title": "RapidGNN: Energy and Communication-Efficient Distributed Training on Large-Scale Graph Neural Networks",
+            "quote": "methods across the benchmark datasets, while cutting remote feature fetches by over 9.70x to 15.39x. RapidGNN further demonstrates near-linear scalability with an increasing number of computing units efficiently. Furthermore, it achieves increased energy efficiency over the baseline methods for both CPU and GPU by 44% and 32%, respectively.",
+            "location": "artifact art_27dfb88fffff2af0fb620c59 chars:800-1142",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2509.05207"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.85,
+        "confidence": 0.9,
+        "evidence_ids": [
+          "ev_de9837c1c8229cfa69a7d4dc",
+          "ev_5f77473e65bf609c1c03c9aa"
+        ]
+      },
+      {
+        "card_id": "card_d66cc8258e61f20a39918d66",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "document_title": "Demystifying Distributed Training of Graph Neural Networks for Link Prediction",
+        "main_contribution": "提出了SpLPG方法，通过图稀疏化有效缓解了分布式训练中性能下降的问题，同时将通信开销降低了约80%，基本保持了链路预测的准确性。",
+        "overlaps": [
+          "与待评估论文相比，当前文献同样关注于分布式图神经网络训练中的性能问题，但主要集中在链路预测任务上。",
+          "两者都探讨了分布式训练中的性能下降原因，但当前文献更侧重于通过图稀疏化来解决这一问题，而待评估论文则强调了信息损失和负样本采样的影响。"
+        ],
+        "differences": [
+          "待评估论文提出了DSGNN框架，而当前文献提出了SpLPG方法。",
+          "待评估论文的技术特点是采用领导-工作者模式进行分布式训练、基于边分割的图流划分算法和使用图摘要技术进行小批量训练，而当前文献的方法是通过图稀疏化来缓解性能下降问题。"
+        ],
+        "sources": [
+          {
+            "title": "Demystifying Distributed Training of Graph Neural Networks for Link Prediction",
+            "quote": "preserves link prediction accuracy, it incurs a high communication cost. We propose SpLPG, which effectively leverages graph sparsification to mitigate the issue of performance degradation at a reduced communication cost. Experiment results on several public real-world datasets demonstrate the effectiveness of SpLPG, which reduces the communication overhead by up to about 80% while mostly preserving link prediction accuracy.",
+            "location": "artifact art_b54435ebe9238a13558f323d chars:800-1228",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2506.20818"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.8,
+        "confidence": 0.9,
+        "evidence_ids": [
+          "ev_3653e84fcd0b47a23035a0e4"
+        ]
+      },
+      {
+        "card_id": "card_661dd9770c7eb2d69e698403",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "document_title": "RapidGNN: Communication Efficient Large-Scale Distributed Training of Graph Neural Networks",
+        "main_contribution": "提出了RapidGNN，一种通过确定性采样策略预先计算小批量数据的方法，以减少远程特征获取的频率和延迟，从而提高大规模图神经网络模型的训练效率。",
+        "overlaps": [
+          "与DSGNN相比，RapidGNN同样关注于提高大规模图神经网络模型的训练效率，但采用了不同的方法，即确定性采样策略而非分布式图流划分。",
+          "两者都旨在解决分布式训练中的通信效率问题，但RapidGNN更侧重于通过优化缓存构建和提前获取远程特征来减少通信开销，而DSGNN则侧重于分布式图流划分和图摘要技术。"
+        ],
+        "differences": [
+          "RapidGNN采用确定性采样策略，而DSGNN采用领导-工作者模式和基于边分割的图流划分算法。",
+          "RapidGNN通过准确预测特征访问模式来优化缓存构建和提前获取远程特征，而DSGNN则依赖于图摘要技术进行小批量训练。"
+        ],
+        "sources": [
+          {
+            "title": "RapidGNN: Communication Efficient Large-Scale Distributed Training of Graph Neural Networks",
+            "quote": "Graph Neural Networks (GNNs) have achieved state-of-the-art (SOTA) performance in diverse domains. However, training GNNs on large-scale graphs poses significant challenges due to high memory demands and significant communication overhead in distributed settings. Traditional sampling-based approaches mitigate computation load to some extent but often fail to address communication inefficiencies inherent in distributed environments. This paper presents RapidGNN that introduces a deterministic sampling strategy to precompute mini-batches. By leveraging the sampling strategy, RapidGNN accurately anticipates feature access patterns, enabling optimal cache construction and timely prefetching of remote features. This reduces the frequency and latency of remote data transfers without",
+            "location": "artifact art_9d467f523e2a6d0e9b5eb45d chars:0-787",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2505.10806"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.85,
+        "confidence": 0.85,
+        "evidence_ids": [
+          "ev_1a836655bba73f46ea3c72e6"
+        ]
+      },
+      {
+        "card_id": "card_205d59464820593965d436dc",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "document_title": "Armada: Memory-Efficient Distributed Training of Large-Scale Graph Neural Networks",
+        "main_contribution": "提出了一个名为Armada的新系统，用于分布式图神经网络训练，其关键贡献是GREM算法，这是一种新型的最小边割划分算法。",
+        "overlaps": [
+          "GREM算法与现有的最小边割划分算法类似，但通过在流式处理过程中不断优化顶点分配，减少了边切割的数量。",
+          "Armada系统利用了分解架构来进一步提高效率，但在技术细节上与DSGNN不同，DSGNN侧重于领导-工作者模式和图摘要技术。"
+        ],
+        "differences": [
+          "GREM算法在流式处理过程中不断优化顶点分配，而DSGNN则使用基于边分割的图流划分算法。",
+          "Armada系统强调分解架构以确保昂贵的GPU保持饱和状态，而DSGNN则专注于分布式训练框架和图摘要技术。"
+        ],
+        "sources": [
+          {
+            "title": "Armada: Memory-Efficient Distributed Training of Large-Scale Graph Neural Networks",
+            "quote": "We study distributed training of Graph Neural Networks (GNNs) on billion-scale graphs that are partitioned across machines. Efficient training in this setting relies on min-edge-cut partitioning algorithms, which minimize cross-machine communication due to GNN neighborhood sampling. Yet, min-edge-cut partitioning over large graphs remains a challenge: State-of-the-art (SoTA) offline methods (e.g., METIS) are effective, but they require orders of magnitude more memory and runtime than GNN training itself, while computationally efficient algorithms (e.g., streaming greedy approaches) suffer from increased edge cuts. Thus, in this work we introduce Armada, a new end-to-end system for distributed GNN training whose key contribution is GREM, a novel min-edge-cut partitioning algorithm that can",
+            "location": "artifact art_c1aee4987514403a288ad1be chars:0-799",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2502.17846"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.85,
+        "confidence": 0.85,
+        "evidence_ids": [
+          "ev_7abf6bdd56c2d90cda3488eb"
+        ]
+      },
+      {
+        "card_id": "card_d4f352457163c375918ef3c9",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "document_title": "Sparsity-Aware Communication for Distributed Graph Neural Network Training",
+        "main_contribution": "提出了针对图神经网络训练中的通信瓶颈的新方法，通过减少不必要的矩阵元素通信、优化图分区模型以及平衡通信负载来提高训练效率。",
+        "overlaps": [
+          "与待评估论文相比，当前文献也关注于解决图神经网络训练中的通信瓶颈问题，但主要侧重于通信避免策略而非分布式训练框架。",
+          "两者都涉及减少通信开销，但当前文献侧重于通信避免和优化，而待评估论文则提出了基于图摘要的分布式训练框架DSGNN。"
+        ],
+        "differences": [
+          "当前文献主要通过减少通信量和优化通信模式来提高训练效率，而待评估论文则提出了一种新的分布式图神经网络训练框架DSGNN。",
+          "当前文献没有提及使用图摘要技术进行小批量训练，而是专注于通信避免策略。"
+        ],
+        "sources": [
+          {
+            "title": "Sparsity-Aware Communication for Distributed Graph Neural Network Training",
+            "quote": "communication bottlenecks in GNN training with three novel approaches. First, we communicate only the necessary matrix elements. Second, we utilize a graph partitioning model to reorder the matrix and drastically reduce the amount of communicated elements. Finally, we address the high load imbalance in communication with a tailored partitioning model, which minimizes both the total communication volume and the maximum sending volume. We further couple these sparsity-exploiting approaches with a communication-avoiding approach (1.5D parallel SpMM) in which submatrices are replicated to reduce communication. We explore the tradeoffs of these combined optimizations and show up to 14X improvement on 256 GPUs and on some instances reducing communication to almost zero resulting in a",
+            "location": "artifact art_43ac0defe64855a0ab055e42 chars:799-1587",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2504.04673"
+          },
+          {
+            "title": "Sparsity-Aware Communication for Distributed Graph Neural Network Training",
+            "quote": "communication-free parallel training relative to a popular GNN framework based on communication-oblivious SpMM.",
+            "location": "artifact art_43ac0defe64855a0ab055e42 chars:1588-1699",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2504.04673"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.85,
+        "confidence": 0.85,
+        "evidence_ids": [
+          "ev_067333d21e46227cd20ee25d",
+          "ev_a58d1b3ea8b171c19ba36333"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev_cc73e39c9c4de7f038871bdd",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "Recently, distributed GNN training frameworks, such as DistDGL and PyG, have been developed to enable training GNN models on large graphs by leveraging multiple GPUs in a distributed manner. Despite these advances, their memory requirements are still excessively high, thereby hindering GNN training on large graphs using commodity workstations. In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework. Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning. It also enables distributed GNN training even when the aggregated memory size of GPUs is smaller than the size of the graph and feature data. Furthermore, to improve the quality of",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 0,
+          "char_end": 794,
+          "selector": null
+        },
+        "interpretation": "SDT-GNN是一种基于流处理的分布式图神经网络训练框架，通过输入流形式的边进行图划分，从而减少内存需求，即使GPU聚合内存小于图和特征数据大小也能实现分布式训练。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_89da42c157a9c8d242b63711",
+          "read_char_start": 0,
+          "read_char_end": 1189,
+          "quote_char_start": 0,
+          "quote_char_end": 794,
+          "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+          "quotation_option_id": "span_883d19c1b2d24a4cf0d9ac33"
+        }
+      },
+      {
+        "evidence_id": "ev_5a680aa297576c6228207068",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "partitioning, we propose SPRING, a novel streaming partitioning algorithm for distributed GNN training. We demonstrate the effectiveness and efficiency of SDT-GNN on seven large public datasets. SDT-GNN has up to 95% less memory footprint than DistDGL and PyG without sacrificing the prediction accuracy. SPRING also outperforms state-of-the-art streaming partitioning algorithms significantly.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 795,
+          "char_end": 1189,
+          "selector": null
+        },
+        "interpretation": "我们展示了SDT-GNN在七个大型公共数据集上的有效性和效率，其内存占用比DistDGL和PyG低95%，且预测精度无明显损失。SPRING也显著优于最先进的流处理分区算法。",
+        "confidence": 0.85,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_89da42c157a9c8d242b63711",
+          "read_char_start": 0,
+          "read_char_end": 1189,
+          "quote_char_start": 795,
+          "quote_char_end": 1189,
+          "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+          "quotation_option_id": "span_02396aa990d4d7f0698364ee"
+        }
+      },
+      {
+        "evidence_id": "ev_de9837c1c8229cfa69a7d4dc",
+        "work_id": "wrk_8425cd1c5fa18e5f0b810873",
+        "artifact_id": "art_27dfb88fffff2af0fb620c59",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "Graph Neural Networks (GNNs) have become popular across a diverse set of tasks in exploring structural relationships between entities. However, due to the highly connected structure of the datasets, distributed training of GNNs on large-scale graphs poses significant challenges. Traditional sampling-based approaches mitigate the computational loads, yet the communication overhead remains a challenge. This paper presents RapidGNN, a distributed GNN training framework with deterministic sampling-based scheduling to enable efficient cache construction and prefetching of remote features. Evaluation on benchmark graph datasets demonstrates RapidGNN's effectiveness across different scales and topologies. RapidGNN improves end-to-end training throughput by 2.46x to 3.00x on average over baseline",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 0,
+          "char_end": 799,
+          "selector": null
+        },
+        "interpretation": "RapidGNN通过确定性的采样调度机制优化了缓存构建和远程特征预取，显著提高了大规模图神经网络模型的端到端训练吞吐量。",
+        "confidence": 0.95,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_bb16a094437aa1ac57e7bcdd",
+          "read_char_start": 0,
+          "read_char_end": 1142,
+          "quote_char_start": 0,
+          "quote_char_end": 799,
+          "source_record_id": "src_91afaa7274b4e9e5e4c9e1bc",
+          "quotation_option_id": "span_8ec4c1b3289bd9e49951ddb6"
+        }
+      },
+      {
+        "evidence_id": "ev_5f77473e65bf609c1c03c9aa",
+        "work_id": "wrk_8425cd1c5fa18e5f0b810873",
+        "artifact_id": "art_27dfb88fffff2af0fb620c59",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "methods across the benchmark datasets, while cutting remote feature fetches by over 9.70x to 15.39x. RapidGNN further demonstrates near-linear scalability with an increasing number of computing units efficiently. Furthermore, it achieves increased energy efficiency over the baseline methods for both CPU and GPU by 44% and 32%, respectively.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 800,
+          "char_end": 1142,
+          "selector": null
+        },
+        "interpretation": "RapidGNN进一步展示了随着计算单元数量增加，其具有接近线性的可扩展性，并且在CPU和GPU上分别实现了44%和32%的能量效率提升。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_bb16a094437aa1ac57e7bcdd",
+          "read_char_start": 0,
+          "read_char_end": 1142,
+          "quote_char_start": 800,
+          "quote_char_end": 1142,
+          "source_record_id": "src_91afaa7274b4e9e5e4c9e1bc",
+          "quotation_option_id": "span_a65e0531345ef8565255aeaf"
+        }
+      },
+      {
+        "evidence_id": "ev_3653e84fcd0b47a23035a0e4",
+        "work_id": "wrk_7185ca46ec489af0ed0ede7c",
+        "artifact_id": "art_b54435ebe9238a13558f323d",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "preserves link prediction accuracy, it incurs a high communication cost. We propose SpLPG, which effectively leverages graph sparsification to mitigate the issue of performance degradation at a reduced communication cost. Experiment results on several public real-world datasets demonstrate the effectiveness of SpLPG, which reduces the communication overhead by up to about 80% while mostly preserving link prediction accuracy.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 800,
+          "char_end": 1228,
+          "selector": null
+        },
+        "interpretation": "SpLPG方法通过图稀疏化有效地解决了分布式训练中的性能下降问题，同时显著减少了通信开销。",
+        "confidence": 0.95,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_1677fbc0fe9d94f6e64a5467",
+          "read_char_start": 0,
+          "read_char_end": 1228,
+          "quote_char_start": 800,
+          "quote_char_end": 1228,
+          "source_record_id": "src_9afd8044030337f135627dc2",
+          "quotation_option_id": "span_cf58f1adab396c76a9defd06"
+        }
+      },
+      {
+        "evidence_id": "ev_1a836655bba73f46ea3c72e6",
+        "work_id": "wrk_00e78c14dbbf2a5752126821",
+        "artifact_id": "art_9d467f523e2a6d0e9b5eb45d",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "Graph Neural Networks (GNNs) have achieved state-of-the-art (SOTA) performance in diverse domains. However, training GNNs on large-scale graphs poses significant challenges due to high memory demands and significant communication overhead in distributed settings. Traditional sampling-based approaches mitigate computation load to some extent but often fail to address communication inefficiencies inherent in distributed environments. This paper presents RapidGNN that introduces a deterministic sampling strategy to precompute mini-batches. By leveraging the sampling strategy, RapidGNN accurately anticipates feature access patterns, enabling optimal cache construction and timely prefetching of remote features. This reduces the frequency and latency of remote data transfers without",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 0,
+          "char_end": 787,
+          "selector": null
+        },
+        "interpretation": "RapidGNN通过确定性采样策略预先计算小批量数据，以减少远程特征获取的频率和延迟，从而提高大规模图神经网络模型的训练效率。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_5c0a50638a114890d21129d7",
+          "read_char_start": 0,
+          "read_char_end": 1463,
+          "quote_char_start": 0,
+          "quote_char_end": 787,
+          "source_record_id": "src_85114e1f3c7e31f9795e239e",
+          "quotation_option_id": "span_af9eac8e75d2aff30a130705"
+        }
+      },
+      {
+        "evidence_id": "ev_7abf6bdd56c2d90cda3488eb",
+        "work_id": "wrk_40522140b6cc151a515ec66f",
+        "artifact_id": "art_c1aee4987514403a288ad1be",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "We study distributed training of Graph Neural Networks (GNNs) on billion-scale graphs that are partitioned across machines. Efficient training in this setting relies on min-edge-cut partitioning algorithms, which minimize cross-machine communication due to GNN neighborhood sampling. Yet, min-edge-cut partitioning over large graphs remains a challenge: State-of-the-art (SoTA) offline methods (e.g., METIS) are effective, but they require orders of magnitude more memory and runtime than GNN training itself, while computationally efficient algorithms (e.g., streaming greedy approaches) suffer from increased edge cuts. Thus, in this work we introduce Armada, a new end-to-end system for distributed GNN training whose key contribution is GREM, a novel min-edge-cut partitioning algorithm that can",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 0,
+          "char_end": 799,
+          "selector": null
+        },
+        "interpretation": "介绍了Armada系统的关键贡献是GREM算法，这是一种新的最小边割划分算法。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_b9c4415d654bf8deff5f2cb8",
+          "read_char_start": 0,
+          "read_char_end": 1855,
+          "quote_char_start": 0,
+          "quote_char_end": 799,
+          "source_record_id": "src_c54344f7b4c0a38b558d5367",
+          "quotation_option_id": "span_d29088a180c805c87d7db90f"
+        }
+      },
+      {
+        "evidence_id": "ev_067333d21e46227cd20ee25d",
+        "work_id": "wrk_6f970989e80105a5c350bb39",
+        "artifact_id": "art_43ac0defe64855a0ab055e42",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "communication bottlenecks in GNN training with three novel approaches. First, we communicate only the necessary matrix elements. Second, we utilize a graph partitioning model to reorder the matrix and drastically reduce the amount of communicated elements. Finally, we address the high load imbalance in communication with a tailored partitioning model, which minimizes both the total communication volume and the maximum sending volume. We further couple these sparsity-exploiting approaches with a communication-avoiding approach (1.5D parallel SpMM) in which submatrices are replicated to reduce communication. We explore the tradeoffs of these combined optimizations and show up to 14X improvement on 256 GPUs and on some instances reducing communication to almost zero resulting in a",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 799,
+          "char_end": 1587,
+          "selector": null
+        },
+        "interpretation": "通过减少不必要的矩阵元素通信、优化图分区模型以及平衡通信负载来提高图神经网络训练的效率。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_e27b8e83358608dd34f1f223",
+          "read_char_start": 0,
+          "read_char_end": 1699,
+          "quote_char_start": 799,
+          "quote_char_end": 1587,
+          "source_record_id": "src_a29ab49e323696accb0731cc",
+          "quotation_option_id": "span_673f0075e3f3f07afc13e3ff"
+        }
+      },
+      {
+        "evidence_id": "ev_a58d1b3ea8b171c19ba36333",
+        "work_id": "wrk_6f970989e80105a5c350bb39",
+        "artifact_id": "art_43ac0defe64855a0ab055e42",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "communication-free parallel training relative to a popular GNN framework based on communication-oblivious SpMM.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 1588,
+          "char_end": 1699,
+          "selector": null
+        },
+        "interpretation": "在某些情况下，通过减少通信量实现了几乎无通信的并行训练。",
+        "confidence": 0.8,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_e27b8e83358608dd34f1f223",
+          "read_char_start": 0,
+          "read_char_end": 1699,
+          "quote_char_start": 1588,
+          "quote_char_end": 1699,
+          "source_record_id": "src_a29ab49e323696accb0731cc",
+          "quotation_option_id": "span_7dbf23a0e3760887fa22d9d6"
+        }
+      }
+    ],
+    "failures": [],
+    "audit": [
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "status": "completed",
+        "options": {
+          "span_883d19c1b2d24a4cf0d9ac33": {
+            "read_id": "read_89da42c157a9c8d242b63711",
+            "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+            "sha256": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+            "char_start": 0,
+            "char_end": 794,
+            "text_sha256": "7325df17a0eb03f8a4ed4cc1ad9aa305be97dc8059900bc9164e0d324f367e42"
+          },
+          "span_02396aa990d4d7f0698364ee": {
+            "read_id": "read_89da42c157a9c8d242b63711",
+            "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+            "sha256": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+            "char_start": 795,
+            "char_end": 1189,
+            "text_sha256": "3e919e8ac22217e483fc521a33218d5f63b8e65282345ef8024eef48469295d4"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"提出了SDT-GNN框架，这是一种基于流处理的分布式图神经网络训练框架，通过输入流形式的边进行图划分，从而减少内存需求，即使GPU聚合内存小于图和特征数据大小也能实现分布式训练。\",\n    \"overlaps\": [\n      \"与DSGNN相比，SDT-GNN同样关注于降低内存需求以支持分布式训练。\",\n      \"两者都旨在解决大规模图神经网络模型训练中的内存问题，但方法不同：DSGNN使用图摘要技术进行小批量训练，而SDT-GNN则通过流处理方式减少内存占用。\"\n    ],\n    \"differences\": [\n      \"SDT-GNN采用流处理方式，而DSGNN采用图摘要技术进行小批量训练。\",\n      \"SDT-GNN特别强调在GPU聚合内存小于图和特征数据大小的情况下仍能实现分布式训练，而DSGNN没有提及这一点。\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_883d19c1b2d24a4cf0d9ac33\",\n        \"interpretation\": \"SDT-GNN是一种基于流处理的分布式图神经网络训练框架，通过输入流形式的边进行图划分，从而减少内存需求，即使GPU聚合内存小于图和特征数据大小也能实现分布式训练。\",\n        \"confidence\": 0.9\n      },\n      {\n        \"option_id\": \"span_02396aa990d4d7f0698364ee\",\n        \"interpretation\": \"我们展示了SDT-GNN在七个大型公共数据集上的有效性和效率，其内存占用比DistDGL和PyG低95%，且预测精度无明显损失。SPRING也显著优于最先进的流处理分区算法。\",\n        \"confidence\": 0.85\n      }\n    ],\n    \"relevance\": 0.8\n ,\n    \"confidence\": 0.85\n  }\n  ,\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 807,
+              "total_tokens": 1258,
+              "completion_tokens": 451,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_883d19c1b2d24a4cf0d9ac33",
+          "span_02396aa990d4d7f0698364ee"
+        ],
+        "card_ids": [
+          "card_76436aaa84bd83613d169b2a"
+        ]
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_8425cd1c5fa18e5f0b810873",
+        "status": "completed",
+        "options": {
+          "span_8ec4c1b3289bd9e49951ddb6": {
+            "read_id": "read_bb16a094437aa1ac57e7bcdd",
+            "artifact_id": "art_27dfb88fffff2af0fb620c59",
+            "sha256": "eca5cad54f22f8cda8b58828e8ae5603553f5f47514c8469dde43f929488f605",
+            "char_start": 0,
+            "char_end": 799,
+            "text_sha256": "d1546a74767b3a2cd4ba983ae6a3252e0fee526b6bd3018ab0e5a80afb644c02"
+          },
+          "span_a65e0531345ef8565255aeaf": {
+            "read_id": "read_bb16a094437aa1ac57e7bcdd",
+            "artifact_id": "art_27dfb88fffff2af0fb620c59",
+            "sha256": "eca5cad54f22f8cda8b58828e8ae5603553f5f47514c8469dde43f929488f605",
+            "char_start": 800,
+            "char_end": 1142,
+            "text_sha256": "f02de840ef9625ce1f36d6c0df1d4526b5803968c5e033cec134d4fe3479bf94"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"提出了RapidGNN框架，通过确定性的采样调度机制优化了缓存构建和远程特征预取，从而提高了大规模图神经网络模型的端到端训练吞吐量。\",\n    \"overlaps\": [\n      \"与DSGNN相比，RapidGNN同样关注于提高大规模图神经网络的训练效率，但采用了不同的方法。\",\n      \"两者都旨在解决大规模图神经网络分布式训练中的通信开销问题，但DSGNN侧重于图摘要技术，而RapidGNN则侧重于确定性采样调度和远程特征预取。\"\n    ],\n    \"differences\": [\n      \"DSGNN采用了领导-工作者模式和基于边分割的图流划分算法，而RapidGNN则专注于确定性采样调度和远程特征预取。\",\n      \"在性能方面，RapidGNN在端到端训练吞吐量上表现出色，平均提高了2.46倍至3.00倍，而DSGNN则通过减少远程特征获取次数来提高效率。\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_8ec4c1b3289bd9e49951ddb6\",\n        \"interpretation\": \"RapidGNN通过确定性的采样调度机制优化了缓存构建和远程特征预取，显著提高了大规模图神经网络模型的端到端训练吞吐量。\",\n        \"confidence\": 0.95\n      },\n      {\n        \"option_id\": \"span_a65e0531345ef8565255aeaf\",\n        \"interpretation\": \"RapidGNN进一步展示了随着计算单元数量增加，其具有接近线性的可扩展性，并且在CPU和GPU上分别实现了44%和32%的能量效率提升。\",\n        \"confidence\": 0.9\n      }\n    ],\n    \"relevance\": 0.85,\n    \"confidence\": 0.9\n  }\n  \n  ,\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 794,
+              "total_tokens": 1255,
+              "completion_tokens": 461,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_8ec4c1b3289bd9e49951ddb6",
+          "span_a65e0531345ef8565255aeaf"
+        ],
+        "card_ids": [
+          "card_9eb33548efeba8c98e12e184"
+        ]
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_e5865fd0794a0b6b82d47144",
+        "status": "no_evidence",
+        "options": {
+          "span_eac3428e2095338550df3889": {
+            "read_id": "read_6467708b204fa96643201757",
+            "artifact_id": "art_00ea5d4bffcc0be9ca49ba34",
+            "sha256": "7d6a43cb67ece61cbbac75dab9dfed56ea7a00047d1e01da8a19d1edf64d36fa",
+            "char_start": 0,
+            "char_end": 799,
+            "text_sha256": "af42c7254361d0316ea1746ac48f0e036896e7a70ba5a53208139aa8bc334627"
+          },
+          "span_3fcb758bd40e88b48d9870a1": {
+            "read_id": "read_6467708b204fa96643201757",
+            "artifact_id": "art_00ea5d4bffcc0be9ca49ba34",
+            "sha256": "7d6a43cb67ece61cbbac75dab9dfed56ea7a00047d1e01da8a19d1edf64d36fa",
+            "char_start": 800,
+            "char_end": 1216,
+            "text_sha256": "195d6c56a4d822ddc11fc10a0ced2e3db94ac10e4ff866d6389cb11bc92a1014"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 799,
+              "total_tokens": 818,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_7185ca46ec489af0ed0ede7c",
+        "status": "completed",
+        "options": {
+          "span_ae29262b11fe81273316443e": {
+            "read_id": "read_1677fbc0fe9d94f6e64a5467",
+            "artifact_id": "art_b54435ebe9238a13558f323d",
+            "sha256": "f13340841abb0b5a651f521c0cfdf8b5ef818244eb6fe603ce81063a552361e0",
+            "char_start": 0,
+            "char_end": 799,
+            "text_sha256": "f53b692fe2d29e643658d0347bfe83f57628371e48c0515eb7c00707a0f4ed82"
+          },
+          "span_cf58f1adab396c76a9defd06": {
+            "read_id": "read_1677fbc0fe9d94f6e64a5467",
+            "artifact_id": "art_b54435ebe9238a13558f323d",
+            "sha256": "f13340841abb0b5a651f521c0cfdf8b5ef818244eb6fe603ce81063a552361e0",
+            "char_start": 800,
+            "char_end": 1228,
+            "text_sha256": "2f5f394e87286e5ddb42bf676dd92993394cfb82d79b08862c109b7d31f78b9b"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"提出了SpLPG方法，通过图稀疏化有效缓解了分布式训练中性能下降的问题，同时将通信开销降低了约80%，基本保持了链路预测的准确性。\",\n    \"overlaps\": [\n      \"与待评估论文相比，当前文献同样关注于分布式图神经网络训练中的性能问题，但主要集中在链路预测任务上。\",\n      \"两者都探讨了分布式训练中的性能下降原因，但当前文献更侧重于通过图稀疏化来解决这一问题，而待评估论文则强调了信息损失和负样本采样的影响。\"\n    ],\n    \"differences\": [\n      \"待评估论文提出了DSGNN框架，而当前文献提出了SpLPG方法。\",\n      \"待评估论文的技术特点是采用领导-工作者模式进行分布式训练、基于边分割的图流划分算法和使用图摘要技术进行小批量训练，而当前文献的方法是通过图稀疏化来缓解性能下降问题。\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_cf58f1adab396c76a9defd06\",\n        \"interpretation\": \"SpLPG方法通过图稀疏化有效地解决了分布式训练中的性能下降问题，同时显著减少了通信开销。\",\n        \"confidence\": 0.95\n      }\n    ],\n    \"relevance\": 0.8,\n    \"confidence\": 0.9\n  },\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 789,
+              "total_tokens": 1123,
+              "completion_tokens": 334,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_cf58f1adab396c76a9defd06"
+        ],
+        "card_ids": [
+          "card_d66cc8258e61f20a39918d66"
+        ]
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_00e78c14dbbf2a5752126821",
+        "status": "completed",
+        "options": {
+          "span_af9eac8e75d2aff30a130705": {
+            "read_id": "read_5c0a50638a114890d21129d7",
+            "artifact_id": "art_9d467f523e2a6d0e9b5eb45d",
+            "sha256": "ebcdcbf11fe360d738686b43305ba02302b4da8961a0bfb5f56037ad2dc9e8a1",
+            "char_start": 0,
+            "char_end": 787,
+            "text_sha256": "af581812004b138c1050138fd0c019b5fb4a09b9540cc3abedf3dc3e39b6d6ec"
+          },
+          "span_d76cc1c0bcb7765c0a7bcfe8": {
+            "read_id": "read_5c0a50638a114890d21129d7",
+            "artifact_id": "art_9d467f523e2a6d0e9b5eb45d",
+            "sha256": "ebcdcbf11fe360d738686b43305ba02302b4da8961a0bfb5f56037ad2dc9e8a1",
+            "char_start": 788,
+            "char_end": 1463,
+            "text_sha256": "08905f1e1d4cfee5f4591d0d4854f00cca9f3a4a1ca13d349f70b437c51a6653"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"提出了RapidGNN，一种通过确定性采样策略预先计算小批量数据的方法，以减少远程特征获取的频率和延迟，从而提高大规模图神经网络模型的训练效率。\",\n    \"overlaps\": [\n      \"与DSGNN相比，RapidGNN同样关注于提高大规模图神经网络模型的训练效率，但采用了不同的方法，即确定性采样策略而非分布式图流划分。\",\n      \"两者都旨在解决分布式训练中的通信效率问题，但RapidGNN更侧重于通过优化缓存构建和提前获取远程特征来减少通信开销，而DSGNN则侧重于分布式图流划分和图摘要技术。\"\n    ],\n    \"differences\": [\n      \"RapidGNN采用确定性采样策略，而DSGNN采用领导-工作者模式和基于边分割的图流划分算法。\",\n      \"RapidGNN通过准确预测特征访问模式来优化缓存构建和提前获取远程特征，而DSGNN则依赖于图摘要技术进行小批量训练。\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_af9eac8e75d2aff30a130705\",\n        \"interpretation\": \"RapidGNN通过确定性采样策略预先计算小批量数据，以减少远程特征获取的频率和延迟，从而提高大规模图神经网络模型的训练效率。\",\n        \"confidence\": 0.9\n      }\n    ],\n    \"relevance\": 0.85,\n    \"confidence\": 0.85\n  },\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 844,
+              "total_tokens": 1211,
+              "completion_tokens": 367,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_af9eac8e75d2aff30a130705"
+        ],
+        "card_ids": [
+          "card_661dd9770c7eb2d69e698403"
+        ]
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_1292cb0a54b5869aa99323fa",
+        "status": "no_evidence",
+        "options": {
+          "span_f42d5386b554c53d43e89a7e": {
+            "read_id": "read_0c705c7f4a23b4c5b47cd7b1",
+            "artifact_id": "art_2b74d1be62363bad15e791bd",
+            "sha256": "81ca10c9aef14446a6caab41c0dba030d5c2b2f7cc5ad83aa6b886efe6aa398e",
+            "char_start": 0,
+            "char_end": 797,
+            "text_sha256": "5e22dc650813e0899d29abada3cf0f4df9395270d9599520e96539b1272719c4"
+          },
+          "span_0c07742e6235e56c419c0ec2": {
+            "read_id": "read_0c705c7f4a23b4c5b47cd7b1",
+            "artifact_id": "art_2b74d1be62363bad15e791bd",
+            "sha256": "81ca10c9aef14446a6caab41c0dba030d5c2b2f7cc5ad83aa6b886efe6aa398e",
+            "char_start": 798,
+            "char_end": 1324,
+            "text_sha256": "139cec81090825748683f285c9ec4f355eafd8105ef1a8e679c0394981922df8"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": null,\n  \"no_evidence_reason\": \"未\"\n}",
+            "provider_usage": {
+              "prompt_tokens": 807,
+              "total_tokens": 826,
+              "completion_tokens": 19,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "reason": "未",
+        "selected_options": []
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_40522140b6cc151a515ec66f",
+        "status": "completed",
+        "options": {
+          "span_d29088a180c805c87d7db90f": {
+            "read_id": "read_b9c4415d654bf8deff5f2cb8",
+            "artifact_id": "art_c1aee4987514403a288ad1be",
+            "sha256": "e7d12964388169e6b075c74d86f5cdf1ed731ede37a965e46fdd39507ec45bc9",
+            "char_start": 0,
+            "char_end": 799,
+            "text_sha256": "82e8ac198789f9e6721aa2d57478dcce0ab1bfb8bb6ee9d82539b5f38d08e96a"
+          },
+          "span_a81972298ef7e9c56c9381a6": {
+            "read_id": "read_b9c4415d654bf8deff5f2cb8",
+            "artifact_id": "art_c1aee4987514403a288ad1be",
+            "sha256": "e7d12964388169e6b075c74d86f5cdf1ed731ede37a965e46fdd39507ec45bc9",
+            "char_start": 800,
+            "char_end": 1591,
+            "text_sha256": "3bfbf1c8798757d6ab6689527c6fd412455ffa53afd14e757a329089da528826"
+          },
+          "span_35789a1d7a2481dd764b95dc": {
+            "read_id": "read_b9c4415d654bf8deff5f2cb8",
+            "artifact_id": "art_c1aee4987514403a288ad1be",
+            "sha256": "e7d12964388169e6b075c74d86f5cdf1ed731ede37a965e46fdd39507ec45bc9",
+            "char_start": 1592,
+            "char_end": 1855,
+            "text_sha256": "ba8199fbabc8779753d97ec93e66c0ab07f7f51d78d22b988269bdc56e8964c0"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"提出了一个名为Armada的新系统，用于分布式图神经网络训练，其关键贡献是GREM算法，这是一种新型的最小边割划分算法。\",\n    \"overlaps\": [\n      \"GREM算法与现有的最小边割划分算法类似，但通过在流式处理过程中不断优化顶点分配，减少了边切割的数量。\",\n      \"Armada系统利用了分解架构来进一步提高效率，但在技术细节上与DSGNN不同，DSGNN侧重于领导-工作者模式和图摘要技术。\"\n    ],\n    \"differences\": [\n      \"GREM算法在流式处理过程中不断优化顶点分配，而DSGNN则使用基于边分割的图流划分算法。\",\n      \"Armada系统强调分解架构以确保昂贵的GPU保持饱和状态，而DSGNN则专注于分布式训练框架和图摘要技术。\"\n    ]\n ,\n  \"quote_selections\": [\n    {\n      \"option_id\": \"span_d29088a180c805c87d7db90f\",\n      \"interpretation\": \"介绍了Armada系统的关键贡献是GREM算法，这是一种新的最小边割划分算法。\",\n      \"confidence\": 0.9\n    }\n  ]\n  ,\n  \"relevance\": 0.85,\n  \"confidence\": 0.85\n} \n  ,\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 969,
+              "total_tokens": 1285,
+              "completion_tokens": 316,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_d29088a180c805c87d7db90f"
+        ],
+        "card_ids": [
+          "card_205d59464820593965d436dc"
+        ]
+      },
+      {
+        "namespace": "research_reference",
+        "work_id": "wrk_6f970989e80105a5c350bb39",
+        "status": "completed",
+        "options": {
+          "span_0033d78d72c490efa6b613d7": {
+            "read_id": "read_e27b8e83358608dd34f1f223",
+            "artifact_id": "art_43ac0defe64855a0ab055e42",
+            "sha256": "41f97b58663d30b6a2c0e476b0d25d6fd04b3f81a855ce0f5e62d84143cced18",
+            "char_start": 0,
+            "char_end": 798,
+            "text_sha256": "e4e92138418b68e6072682a2beac09744b8e54dc2c665f48a986683952ed896e"
+          },
+          "span_673f0075e3f3f07afc13e3ff": {
+            "read_id": "read_e27b8e83358608dd34f1f223",
+            "artifact_id": "art_43ac0defe64855a0ab055e42",
+            "sha256": "41f97b58663d30b6a2c0e476b0d25d6fd04b3f81a855ce0f5e62d84143cced18",
+            "char_start": 799,
+            "char_end": 1587,
+            "text_sha256": "d51e0cae51bfd8dd39d8ce9606470b950a22311dda51572a346999306ac98d07"
+          },
+          "span_7dbf23a0e3760887fa22d9d6": {
+            "read_id": "read_e27b8e83358608dd34f1f223",
+            "artifact_id": "art_43ac0defe64855a0ab055e42",
+            "sha256": "41f97b58663d30b6a2c0e476b0d25d6fd04b3f81a855ce0f5e62d84143cced18",
+            "char_start": 1588,
+            "char_end": 1699,
+            "text_sha256": "5291a6ccfa5fe9ce085f39603d1e1b1f1cfa68615af2a88868c9b923966bbc41"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_output": "{\n  \"card\": {\n    \"main_contribution\": \"提出了针对图神经网络训练中的通信瓶颈的新方法，通过减少不必要的矩阵元素通信、优化图分区模型以及平衡通信负载来提高训练效率。\",\n    \"overlaps\": [\n      \"与待评估论文相比，当前文献也关注于解决图神经网络训练中的通信瓶颈问题，但主要侧重于通信避免策略而非分布式训练框架。\",\n      \"两者都涉及减少通信开销，但当前文献侧重于通信避免和优化，而待评估论文则提出了基于图摘要的分布式训练框架DSGNN。\"\n    ],\n    \"differences\": [\n      \"当前文献主要通过减少通信量和优化通信模式来提高训练效率，而待评估论文则提出了一种新的分布式图神经网络训练框架DSGNN。\",\n      \"当前文献没有提及使用图摘要技术进行小批量训练，而是专注于通信避免策略。\"\n    ],\n    \"quote_selections\": [\n      {\n        \"option_id\": \"span_673f0075e3f3f07afc13e3ff\",\n        \"interpretation\": \"通过减少不必要的矩阵元素通信、优化图分区模型以及平衡通信负载来提高图神经网络训练的效率。\",\n        \"confidence\": 0.9\n      },\n      {\n        \"option_id\": \"span_7dbf23a0e3760887fa22d9d6\",\n        \"interpretation\": \"在某些情况下，通过减少通信量实现了几乎无通信的并行训练。\",\n        \"confidence\": 0.8\n      }\n    ]\n ,\n    \"relevance\": 0.85\n  ,\n    \"confidence\": 0.85\n}\n,\n  \"no_evidence_reason\": null\n}",
+            "provider_usage": {
+              "prompt_tokens": 914,
+              "total_tokens": 1298,
+              "completion_tokens": 384,
+              "prompt_tokens_details": null
+            },
+            "status": "accepted"
+          }
+        ],
+        "excluded_reads": [],
+        "selected_options": [
+          "span_673f0075e3f3f07afc13e3ff",
+          "span_7dbf23a0e3760887fa22d9d6"
+        ],
+        "card_ids": [
+          "card_d4f352457163c375918ef3c9"
+        ]
+      }
+    ],
+    "warnings": [
+      "No Card for ABC: Aggregation before Communication, a Communication Reduction Framework for Distributed Graph Neural Network Training and Effective Partition: 未",
+      "No Card for Graph Neural Network-Based Distributed Optimal Control for Linear Networked Systems: An Online Distributed Training Approach: 未"
+    ],
+    "all_quotes_exact": true
+  }
+]

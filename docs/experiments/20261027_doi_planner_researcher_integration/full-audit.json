@@ -1,0 +1,678 @@
+{
+  "runtime": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/outputs/branch-integration-20261027/runs/0001/MF2033k6lC/runtime/run-8a0c012a4d1842f5a63548a8cedfacdb",
+  "calls": 11,
+  "finish_reasons": {
+    "stop": 9,
+    "None": 2
+  },
+  "error_types": {
+    "null": 9,
+    "CancelledError": 2
+  },
+  "reported_total_tokens": 56821,
+  "context_rejections": 0,
+  "tool_calls": 0,
+  "stages": [
+    {
+      "stage": "0001_extract_points",
+      "status": "SUCCESS",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "0002_plan",
+      "status": "SUCCESS",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "0003_dispatch_planning_tasks",
+      "status": "SUCCESS",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "0004_plan_research_task",
+      "status": "FAILED",
+      "error_type": "CancelledError",
+      "audit": null
+    },
+    {
+      "stage": "0005_plan_research_task",
+      "status": "FAILED",
+      "error_type": "SearchPlannerExhaustedError",
+      "audit": {
+        "attempts": 2,
+        "catalog_sha256": null,
+        "code": "planner.draft.missing_en_term",
+        "failure_category": "plan_compilation_error",
+        "history": [
+          {
+            "action": "repair_output",
+            "attempt": 1,
+            "code": "planner.draft.missing_en_term",
+            "issues": [
+              {
+                "code": "planner.draft.missing_en_term",
+                "detail": "en 任务含非英文检索词或中英混合词项",
+                "fix": "将标记字段内的检索词改为英文术语或缩写；GSAERU模型等混合词不合格",
+                "paths": [
+                  [
+                    "concepts",
+                    0,
+                    "terms"
+                  ],
+                  [
+                    "concepts",
+                    1,
+                    "terms"
+                  ],
+                  [
+                    "concepts",
+                    1,
+                    "alias"
+                  ],
+                  [
+                    "concepts",
+                    2,
+                    "terms"
+                  ],
+                  [
+                    "concepts",
+                    2,
+                    "alias"
+                  ],
+                  [
+                    "concepts",
+                    3,
+                    "terms"
+                  ],
+                  [
+                    "concepts",
+                    3,
+                    "alias"
+                  ],
+                  [
+                    "concepts",
+                    4,
+                    "terms"
+                  ],
+                  [
+                    "concepts",
+                    4,
+                    "alias"
+                  ],
+                  [
+                    "concepts",
+                    5,
+                    "terms"
+                  ],
+                  [
+                    "concepts",
+                    5,
+                    "alias"
+                  ]
+                ]
+              }
+            ],
+            "node": "compilation",
+            "planning_stage": "concepts",
+            "retry_delay_seconds": 0.0,
+            "terminal_reason": ""
+          },
+          {
+            "action": "stop",
+            "attempt": 2,
+            "code": "planner.draft.missing_en_term",
+            "issues": [
+              {
+                "code": "planner.draft.missing_en_term",
+                "detail": "en 任务含非英文检索词或中英混合词项",
+                "fix": "将标记字段内的检索词改为英文术语或缩写；GSAERU模型等混合词不合格",
+                "paths": [
+                  [
+                    "concepts",
+                    3,
+                    "alias"
+                  ],
+                  [
+                    "concepts",
+                    4,
+                    "terms"
+                  ],
+                  [
+                    "concepts",
+                    4,
+                    "alias"
+                  ],
+                  [
+                    "concepts",
+                    5,
+                    "terms"
+                  ],
+                  [
+                    "concepts",
+                    5,
+                    "alias"
+                  ]
+                ]
+              }
+            ],
+            "node": "compilation",
+            "planning_stage": "concepts",
+            "repair": {
+              "actions": [
+                "repair_terms"
+              ],
+              "allowed_paths": [
+                [
+                  "concepts",
+                  0,
+                  "terms"
+                ],
+                [
+                  "concepts",
+                  1,
+                  "terms"
+                ],
+                [
+                  "concepts",
+                  1,
+                  "alias"
+                ],
+                [
+                  "concepts",
+                  2,
+                  "terms"
+                ],
+                [
+                  "concepts",
+                  2,
+                  "alias"
+                ],
+                [
+                  "concepts",
+                  3,
+                  "terms"
+                ],
+                [
+                  "concepts",
+                  3,
+                  "alias"
+                ],
+                [
+                  "concepts",
+                  4,
+                  "terms"
+                ],
+                [
+                  "concepts",
+                  4,
+                  "alias"
+                ],
+                [
+                  "concepts",
+                  5,
+                  "terms"
+                ],
+                [
+                  "concepts",
+                  5,
+                  "alias"
+                ]
+              ],
+              "changed_paths": [
+                [
+                  "concepts",
+                  0,
+                  "terms",
+                  0
+                ],
+                [
+                  "concepts",
+                  1,
+                  "alias",
+                  0
+                ],
+                [
+                  "concepts",
+                  1,
+                  "terms",
+                  0
+                ],
+                [
+                  "concepts",
+                  2,
+                  "alias",
+                  0
+                ],
+                [
+                  "concepts",
+                  2,
+                  "terms",
+                  0
+                ],
+                [
+                  "concepts",
+                  3,
+                  "terms",
+                  0
+                ]
+              ],
+              "fields": {
+                "field_0": {
+                  "concept_context": {
+                    "alias": [],
+                    "exclude": [],
+                    "importance": 3,
+                    "role": "method",
+                    "terms": [
+                      "分布式图神经网络训练框架"
+                    ]
+                  },
+                  "current_value": [
+                    "分布式图神经网络训练框架"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    0,
+                    "terms"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "title": "Terms",
+                    "type": "array"
+                  }
+                },
+                "field_1": {
+                  "concept_context": {
+                    "alias": [
+                      "leader-worker模式"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "领导-工作者模式"
+                    ]
+                  },
+                  "current_value": [
+                    "领导-工作者模式"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    1,
+                    "terms"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "title": "Terms",
+                    "type": "array"
+                  }
+                },
+                "field_10": {
+                  "concept_context": {
+                    "alias": [
+                      "mini-batch训练"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "小批量训练"
+                    ]
+                  },
+                  "current_value": [
+                    "mini-batch训练"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    5,
+                    "alias"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Alias",
+                    "type": "array"
+                  }
+                },
+                "field_2": {
+                  "concept_context": {
+                    "alias": [
+                      "leader-worker模式"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "领导-工作者模式"
+                    ]
+                  },
+                  "current_value": [
+                    "leader-worker模式"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    1,
+                    "alias"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Alias",
+                    "type": "array"
+                  }
+                },
+                "field_3": {
+                  "concept_context": {
+                    "alias": [
+                      "edge分割"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "边分割"
+                    ]
+                  },
+                  "current_value": [
+                    "边分割"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    2,
+                    "terms"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "title": "Terms",
+                    "type": "array"
+                  }
+                },
+                "field_4": {
+                  "concept_context": {
+                    "alias": [
+                      "edge分割"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "边分割"
+                    ]
+                  },
+                  "current_value": [
+                    "edge分割"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    2,
+                    "alias"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Alias",
+                    "type": "array"
+                  }
+                },
+                "field_5": {
+                  "concept_context": {
+                    "alias": [
+                      "graph流划分算法"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "图流划分算法"
+                    ]
+                  },
+                  "current_value": [
+                    "图流划分算法"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    3,
+                    "terms"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "title": "Terms",
+                    "type": "array"
+                  }
+                },
+                "field_6": {
+                  "concept_context": {
+                    "alias": [
+                      "graph流划分算法"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "图流划分算法"
+                    ]
+                  },
+                  "current_value": [
+                    "graph流划分算法"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    3,
+                    "alias"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Alias",
+                    "type": "array"
+                  }
+                },
+                "field_7": {
+                  "concept_context": {
+                    "alias": [
+                      "graph摘要技术"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "图摘要技术"
+                    ]
+                  },
+                  "current_value": [
+                    "图摘要技术"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    4,
+                    "terms"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "title": "Terms",
+                    "type": "array"
+                  }
+                },
+                "field_8": {
+                  "concept_context": {
+                    "alias": [
+                      "graph摘要技术"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "图摘要技术"
+                    ]
+                  },
+                  "current_value": [
+                    "graph摘要技术"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    4,
+                    "alias"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Alias",
+                    "type": "array"
+                  }
+                },
+                "field_9": {
+                  "concept_context": {
+                    "alias": [
+                      "mini-batch训练"
+                    ],
+                    "exclude": [],
+                    "importance": 2,
+                    "role": "feature",
+                    "terms": [
+                      "小批量训练"
+                    ]
+                  },
+                  "current_value": [
+                    "小批量训练"
+                  ],
+                  "operation": "replace",
+                  "path": [
+                    "concepts",
+                    5,
+                    "terms"
+                  ],
+                  "value_schema": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "title": "Terms",
+                    "type": "array"
+                  }
+                }
+              },
+              "option_id": "repair_fa2677ae526b369b",
+              "protocol_corrections": 0,
+              "protocol_error": null,
+              "rejected_paths": [],
+              "revalidation": "failed",
+              "stage": "failed"
+            },
+            "retry_delay_seconds": 0,
+            "terminal_reason": "repair_budget_exhausted"
+          }
+        ],
+        "last_error": "概念阶段检查失败",
+        "novelty_point_id": "NP-2",
+        "planning_stage": "concepts",
+        "task_id": "T-1",
+        "terminal_reason": "repair_budget_exhausted"
+      }
+    },
+    {
+      "stage": "0006_plan_research_task",
+      "status": "FAILED",
+      "error_type": "CancelledError",
+      "audit": null
+    },
+    {
+      "stage": "not_run_check_final_evidence_sufficiency",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_dispatch_research_tasks",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_persist_report",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_plan_supplement",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_render_report",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_review_evidence",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_run_research_task",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_synthesize_report",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_validate_evidence",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_validate_report_integrity",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    },
+    {
+      "stage": "not_run_validate_synthesis_input",
+      "status": "NOT_RUN",
+      "error_type": null,
+      "audit": null
+    }
+  ]
+}

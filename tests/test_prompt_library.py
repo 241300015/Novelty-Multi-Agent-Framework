@@ -114,8 +114,14 @@ def test_multiline_system_keeps_paragraphs_indentation_and_next_metadata(newline
 
 def test_real_planner_prompt_keeps_rules_and_examples_after_blank_lines():
     root = Path(__file__).resolve().parents[1] / "backend/src/novelty_agent_framework/prompts"
-    rendered = PromptLibrary(root).render("search_planner/plan", point_json="{}",
+    library = PromptLibrary(root)
+    rendered = library.render("search_planner/concepts", point_json="{}",
         task_json="{}", retry_reason="无", draft_schema="{}")
-    for section in ("## 角色", "## 概念", "## 策略", "## 输出要求", "## 正例", "## 反例"):
+    for section in ("## 概念", "## 跨领域检索入口"):
         assert section in rendered.system
-    assert "全部 terms、alias、exclude" in rendered.system
+    assert "terms、alias、exclude 均使用英文" in rendered.system
+    assert "别名必须属于当前概念" in rendered.system
+    strategy = library.render("search_planner/plan", point_json="{}",
+        task_json="{}", retry_reason="无", draft_schema="{}")
+    assert "focus_concepts" in strategy.system
+    assert "保持只读" in strategy.system

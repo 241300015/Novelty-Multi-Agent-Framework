@@ -11,11 +11,11 @@ def test_live_factory_hides_testing_only_source_but_explicit_test_can_use_it(tmp
     store = ReferenceStore(tmp_path)
     live = build_database_search_tool(config, reference_store=store,
                                       include_testing_only=False)
-    assert set(live.tools_by_source) == {"arxiv"}
+    assert set(live.tools_by_source) == {"arxiv", "springer"}
     assert "null_catalog" not in live.description
     test = build_database_search_tool(config, reference_store=store,
                                       include_testing_only=True)
-    assert set(test.tools_by_source) == {"arxiv", "null_catalog"}
+    assert set(test.tools_by_source) == {"arxiv", "springer", "null_catalog"}
 
 
 def test_standard_full_workflow_model_tool_schema_omits_null_catalog(tmp_path, monkeypatch):

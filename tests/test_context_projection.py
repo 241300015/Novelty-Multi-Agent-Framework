@@ -82,10 +82,15 @@ def run(client, registry=None, *, config=None, task="T-1"):
     return result, registry
 
 
-def test_projection_replaces_one_state_without_touching_original_history():
+def test_projection_replaces_one_state_without_touching_original_history(monkeypatch):
+    from uuid import UUID
+    # Compare equivalent executions, including the new per-read receipt IDs.
+    ids = iter(range(1, 100))
+    monkeypatch.setattr("uuid.uuid4", lambda: UUID(int=next(ids)))
     responses = [call("reader", artifact_id="artifact", max_chars=len(TEXT)), ModelResponse(content="done")]
     off, on = Client(responses), Client(responses)
     run(off, config=ToolCallHarnessConfig())
+    ids = iter(range(1, 100))
     run(on)
     for (old_messages, _), (new_messages, _) in zip(off.calls, on.calls, strict=True):
         state(new_messages)

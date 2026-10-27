@@ -195,13 +195,13 @@ def test_one_correctable_error_in_each_stage_does_not_accumulate_across_stages()
     assert sum(e.detail == 'temporary_decision_correction' for e in result.trace) > 1
 
 
-def test_workflow_repairs_mixed_final_as_result_and_marks_repeated_decision_partial():
+def test_guided_workflow_defers_cards_and_never_requests_empty_collective_draft():
     from novelty_agent_framework.workflows.research_task import TaskResearcherWorkflow, TaskResearcherConfig
     from test_task_researcher_workflow import FakeModel, FakeBuilder
     mixed = ModelResponse(content='{"option_id":"ResearchFinishDraft","cards":[],"no_evidence_reason":"empty"}')
     for database, responses, expected_status, steps in [
-        (EmptyDatabase(), [mixed, ModelResponse(content=FINAL)], 'completed', 2),
-        (Database(), [mixed, mixed, ModelResponse(content=FINAL)], 'partial', 3),
+        (EmptyDatabase(), [], 'completed', 0),
+        (Database(), [mixed, mixed], 'partial', 2),
     ]:
         model = FakeModel(responses)
         workflow = TaskResearcherWorkflow(model, ResearcherToolRegistry([database, Reader()]), FakeBuilder(),
@@ -213,4 +213,5 @@ def test_workflow_repairs_mixed_final_as_result_and_marks_repeated_decision_part
             assert any(f.code == C.HARNESS_DECISION_SCHEMA for f in result.execution_failures)
             assert any('temporary repeated decision error' in w for w in result.warnings)
         else:
-            assert any('single format repair' in w for w in result.warnings)
+            assert not result.evidence_cards
+            assert any('No successful original-text reads' in w for w in result.warnings)

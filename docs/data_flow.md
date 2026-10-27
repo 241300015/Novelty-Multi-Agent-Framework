@@ -26,9 +26,10 @@ database_search → Provider → Work / SourceRecord / Artifact
 Reader：artifact_id → 命名空间、Manifest、文件 → ReferenceReadResult
     → 原文片段和读取索引进入模型上下文，并进入工具执行轨迹
     ↓
-模型输出 ResearchFinishDraft（语义说明、逐字引文；不自行填写来源 ID）
+ResearchCardHarness：按 namespace + Work 隔离原文，发放 quotation_options
+    → 模型逐篇选择片段编号并填写技术解释（不生成 quote 或来源字段）
     ↓
-EvidenceCardBuilder：quote → 可信读取 → Work / Artifact / 字符范围
+Harness 按所选片段填入原文与精确位置 → EvidenceCardBuilder 绑定当前 Work / Artifact
     → Evidence + EvidenceCard → TaskResearchResult
     ↓
 并行结果收集 → Validator → 接受/拒绝 Card，落盘
@@ -58,7 +59,7 @@ Gate B → report.json → Renderer 读取工作区文件 → Markdown 报告
 | Planner → Researcher | 屏障检查任务与计划完整性后，构造 TaskResearchRequest | 分发前写 `retrieval-plans.json`；执行仍传对象，不是让 Researcher 重载文件 |
 | 数据库工具 → Researcher | 候选元数据、`source_record_id`、`artifact_ids`、`full_text_artifact_ids` | Work/SourceRecord/Artifact 持久化在文献 Manifest |
 | Reader → 模型 | 读取结果含原文 text、范围及身份字段 | 底层按文件索引读取；返回后正文片段进入内存和模型对话，不是纯索引通道 |
-| Reader → Builder | 本次工具轨迹中成功、可信的 ReferenceReadResult | 模型草稿只有 quote；Builder 在读取结果中匹配并确定来源 |
+| Reader → 单篇 Card Harness → Builder | 按文献隔离的可信读取与程序发放的原文片段选项 | 模型只返回片段编号和解释；程序填原文及精确位置。选项映射、选择与失败记录随 TaskResearchResult.card_generation_audit 落盘 |
 | Researcher → Validator | TaskResearchResult 的 Evidence、Cards 在 state 收集；Validator 同时核验存储 | `research-runs/<NP>/<Task>/attempt-N.json`；Validator 在评审前写 `evidence-cards.json` |
 | Validator → Reviewer | 当前 NP / Task / Cards / Evidence 对象 | 不重新读取 evidence-cards.json；回读原文仍经过 Reader |
 | 单卡 Reviewer → NP 汇总 | 内存中的单卡结果、引文投影、登记的增量证据 | 有单卡记录和汇总 checkpoint；汇总保留新增证据对应的读取观察 |
@@ -236,9 +237,11 @@ Reader 通过 Manifest 读取 role、路径与身份；不能从目录名或 ID 
 检索执行 ID 包含数据库和查新点身份，避免相同 query 在不同库发生记录覆盖。
 摘要去重按已读 Artifact 句柄；正文获取失败时保留工具错误并继续其他候选，不伪造正文。
 补检的指定读取/获取保持材料约束；重试/换库补检仅执行一次原冻结计划，不擅自缩减补检范围。
-正常完成和受限收尾共用独立结果入口、`research/finalize` 提示与 `ResearchFinishDraft` schema；
-阶段决定响应如何解析，不通过是否含 option_id 猜测阶段，不再发送空动作菜单。最终格式错误
-进入既有一次格式修复。受限收尾不能据此宣称已读完全部正文。
+正式受控路径在正常完成或预算／重复错误退出后，将已有读取交给 `ResearchCardHarness`。
+不再调用模型生成跨文献的 ResearchFinishDraft，也不发送空动作菜单。每篇文献单独使用
+`research/card_selection` 提示与动态选项 schema，最多两次调用（初次生成和一次临时协议纠正）。
+结果失败只影响当前文献，其他成功结果保留；共享模型调用预算耗尽时后续文献记录为 not_run。
+受限收尾不能据此宣称已读完全部正文。
 菜单发放前检查注册表和工具／读取预算，过滤不可执行动作并记录原因；读取参数由 Harness
 裁剪到剩余额度。必需操作不可用标记 partial，可选获取不可用保留限制并继续其他材料。
 缓存命中同样推进 policy，但不算新物理读取或新证据。
@@ -260,7 +263,32 @@ Researcher 暂时启用重复决策错误限制：同阶段、同选项集合、
 检索轮次采用 3→2→1 的原始策略子集递减；底层检索器仍自行处理编译、回退和结果。
 首轮已包含全部档位，后两轮不保证出现新查询或新候选。菜单不能保证选文或引文语义正确。
 
-### 按来源拆分 Card
+### 单篇 Card 与原文选项
+
+`ResearchCardHarness` 从本次成功读取中按 `(namespace, work_id)` 建立候选组。工具返回的原文
+仍保持通用 Reader 契约；Harness 复用 Builder 的来源规则排除生成摘要与 Web 补充材料，
+然后按段落切分原文，较长段落再切成至多 800 字符的精确片段，不翻译、不改写、不拼接。
+
+每篇请求是独立对话，只包含当前文献标题、本篇 `quotation_options`、比较用查新点与执行限制，
+不继承其他候选文献或之前阅读阶段的对话。查新点不进入选项。模型选择当前选项编号并填写
+interpretation、main_contribution、overlaps、differences 等技术分析；无法形成 Card 时明确返回原因。
+动态 schema 与后置检查都限制当前候选，拒绝模型填写 quote、work_id、read_id 或字符范围。
+
+程序从选择映射恢复原文、原读取回执与绝对位置，Builder 使用受绑定的单篇读取和选定区间，
+不再跨文献搜索字符串来猜来源。同一句话在两个文献或同一原文多处出现时，仍沿所选位置绑定。
+Evidence 保留 quotation_option_id，任务结果记录 card_generation_audit；开启 Runtime 时有逐篇
+`research_card` 阶段。没有合格原文时不调用生成模型，不将查新点或元数据补成证据。
+
+正常、预算收尾、指定读取／获取恢复和结果纠错共用这个入口。单篇纠错沿用同一片段目录与
+schema，只纠正选项或分析结构，不能改写引用原文；这是暂定的一次协议纠正机会。明确输出截断
+单独记录，当前没有实现续写恢复。每篇的实际调用继续经过既有模型客户端、上下文预检与全局预算。
+
+单篇隔离与原文绑定约束输出来源，不保证模型选段充分、解释正确或比较准确。跨文献综合仍由
+后续 Reviewer／Coordinator 接收已绑定的 Cards 后进行。直接原生工具调用的兼容基线
+（guided_reading=false）及其 checkpoint 保留旧 ResearchFinishDraft／引句匹配接口，不属于此正式受控协议。
+
+### 兼容基线的按来源拆卡
+
 
 [EvidenceCardBuilder](../backend/src/novelty_agent_framework/tools/evidence_card_builder.py)
 先沿用整卡引文交集判断；不能归属单篇论文，但每条引文都能唯一归属某篇论文时，按 namespace + Work 拆开。

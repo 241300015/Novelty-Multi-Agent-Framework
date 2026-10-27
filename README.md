@@ -109,7 +109,9 @@ Tool / Runtime           实际检索与读取、持久化、预算和运行轨�
 
 正式 Researcher 使用受控选择：模型只选择 Harness 发放的 option_id，不填写底层
 source_record_id、artifact_id 或读取偏移。程序先检查能力和预算，再执行自动操作或发放
-可选动作；完成后直接请求 ResearchFinishDraft，不以空菜单让模型猜测下一阶段。
+可选动作；完成后按文献独立生成 Card，不以空菜单让模型猜测下一阶段。
+Researcher 仅选择当前文献的原文片段选项并撰写技术分析，Harness 填入原文、来源和精确位置；
+比较用查新点不作为可引用证据，结果生成不携带其他候选文献的对话。
 
 工具内部通过持久化标识连接。Reader 返回目标内容及读取标识，Harness／Runtime 记录
 调用者与读取回执；Reviewer 的依据只从 Harness 发放的 evidence_id 候选中选择，

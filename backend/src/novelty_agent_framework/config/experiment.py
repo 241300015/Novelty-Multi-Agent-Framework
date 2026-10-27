@@ -71,6 +71,10 @@ def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, st
     if config.reviewer is not None and config.reviewer.enabled:
         result["reviewer"] = {"review": config.reviewer.support_prompt if config.reviewer.guided_reading
                              else config.reviewer.prompt, "summary": "reviewer/summarize_reviews"}
+    if config.researcher.harness.guided_reading:
+        if config.researcher.prompt == "research/native_tool_loop":
+            result["researcher"]["research"] = "research/choice_only"
+        result["researcher"]["card_generation"] = "research/card_selection"
     return result
 
 

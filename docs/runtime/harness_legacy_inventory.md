@@ -66,8 +66,13 @@ became the formal runtime. Nothing listed here is physically removed in this pha
 - ACTIVE: Harness reconciles proposed actions with registry/budgets before issuing
   choices, clips program-owned read lengths and feeds cached observations back to
   the policy without registering new physical reads.
-- ACTIVE: normal and forced finalization share the ResearchFinishDraft schema and
-  `research/finalize` prompt. Final responses never re-enter action selection.
+- ACTIVE: guided normal and forced completion hand observations to `ResearchCardHarness`.
+  Each Work gets an isolated conversation and a dynamically constrained original-span
+  selection schema (`research/card_selection`); quote text/identity/ranges are program-owned.
+  Empty materials cause no model call. Results and rejected per-source attempts are retained
+  in `TaskResearchResult.card_generation_audit`; final responses never re-enter action selection.
+- COMPATIBILITY: direct native-tool baseline and evidence checkpoint still use
+  ResearchFinishDraft, `research/finalize`, and historical free-text quotation matching.
 - TEMPORARY: Researcher enables repeat_error_limit=2 for stage-local decision errors.
   One feedback opportunity precedes tool-free partial finalization on recurrence.
   This does not classify zero results as errors or validate semantic progress;

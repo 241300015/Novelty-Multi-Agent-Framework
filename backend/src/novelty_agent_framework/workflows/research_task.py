@@ -15,6 +15,8 @@ from backend.env import ChatMessage, ModelCallOptions, ModelClient, PromptLibrar
 from pydantic import ValidationError
 
 from ..core.format_repair import repair_json
+from ..core.research_card_harness import ResearchCardHarness
+from ..core.tool_call_harness import ToolCallHarnessResult
 from ..core import ToolCallHarness, ToolCallHarnessConfig, ToolCallHarnessError
 from ..schemas import (
     ReferenceReadResult,
@@ -112,9 +114,12 @@ class TaskResearcherWorkflow:
                 if self.config.guided_reading else None,
             config=ToolCallHarnessConfig(
                 caller_role="researcher",
-                final_schema=ResearchFinishDraft.model_json_schema(),
-                final_system_prompt=PromptLibrary(Path(__file__).resolve().parents[1] / "prompts").render(
-                    "research/finalize").system,
+                defer_final_output=self.config.guided_reading,
+                finalization_instruction=("Harness 已结束工具阶段，将依据已返回的原文逐篇生成 Card，保留执行限制。"
+                                          if self.config.guided_reading else None),
+                final_schema=None if self.config.guided_reading else ResearchFinishDraft.model_json_schema(),
+                final_system_prompt=(None if self.config.guided_reading else
+                    PromptLibrary(Path(__file__).resolve().parents[1] / "prompts").render("research/finalize").system),
                 repeat_error_limit=2,  # Temporary policy; explicitly pending further research.
                 round_budgets=self.config.guided_reading,
                 text_choices=self.config.text_choices,
@@ -169,6 +174,14 @@ class TaskResearcherWorkflow:
         except ToolCallHarnessError as exc:
             reads, read_warnings = _trusted_reads(exc.trace)
             bundles, bundle_warnings = _trusted_bundles(exc.trace)
+            if self.config.guided_reading:
+                stopped = ToolCallHarnessResult(final_content=None, trace=exc.trace,
+                    tool_calls_used=sum(e.kind == "tool_call" for e in exc.trace),
+                    turns_used=_turns_in_trace(exc.trace), stop_reason=_safe_error(exc),
+                    stop_code=_execution_failure(request, exc).code,
+                    execution_limits=tuple(getattr(exc, "execution_limits", ())))
+                return await self._selected_result(request, stopped, reads, bundles,
+                                                    read_warnings, bundle_warnings), exc.trace
             return _partial(
                 request,
                 reads=reads,
@@ -190,6 +203,9 @@ class TaskResearcherWorkflow:
 
         reads, read_warnings = _trusted_reads(harness_result.trace)
         bundles, bundle_warnings = _trusted_bundles(harness_result.trace)
+        if self.config.guided_reading:
+            return await self._selected_result(request, harness_result, reads, bundles,
+                                                read_warnings, bundle_warnings), harness_result.trace
         format_turns = 0
         format_warnings = []
         try:
@@ -260,7 +276,41 @@ class TaskResearcherWorkflow:
                     for index, item in enumerate(harness_result.execution_limits) if item.get("required", True)],
         ), harness_result.trace
 
+    async def _selected_result(self, request, harness_result, reads, bundles, read_warnings, bundle_warnings):
+        library = self.prompts or PromptLibrary(Path(__file__).resolve().parents[1] / "prompts")
+        generated = await ResearchCardHarness(self.model_client, self.evidence_builder,
+            system_prompt=library.render("research/card_selection").system,
+            options=self.config.model_options).run(request, reads,
+                execution_limits=harness_result.execution_limits, stop_reason=harness_result.stop_reason)
+        from ..core.read_authorization import attach_evidence_receipts
+        failures = list(generated.failures)
+        if harness_result.stop_reason:
+            failures.append(make_failure(harness_result.stop_code or _budget_code(harness_result.trace),
+                scope=_failure_scope(request).model_copy(update={"node":"harness.finalize"}),
+                message=harness_result.stop_reason, occurrence_id="exploration-finalization"))
+        for index, item in enumerate(harness_result.execution_limits):
+            if item.get("required", True):
+                failures.append(make_failure(item['code'],
+                    scope=_failure_scope(request).model_copy(update={"node":"harness.availability"}),
+                    message=item['reason'], occurrence_id=f"unavailable-{index}"))
+        if read_warnings:
+            failures.append(make_failure(FailureCode.READER_VERIFICATION_FAILED,
+                scope=_failure_scope(request).model_copy(update={"node":"researcher.card_generation"}),
+                message="Malformed read observations excluded from quotation options.", occurrence_id="malformed-reads"))
+        return TaskResearchResult(task_id=request.research_task.task_id,
+            novelty_point_id=request.novelty_point.point_id,
+            status=TaskResearchStatus.PARTIAL if failures else TaskResearchStatus.COMPLETED,
+            research_bundles=bundles, read_results=reads,
+            evidence=attach_evidence_receipts(generated.built.evidence, harness_result.trace),
+            evidence_cards=generated.built.evidence_cards, card_generation_audit=generated.audit,
+            warnings=[*read_warnings, *bundle_warnings, *generated.built.warnings,
+                *([f"research stopped; per-source results retained: {harness_result.stop_reason}"]
+                  if harness_result.stop_reason else []),
+                *("Harness action unavailable: " + item['reason'] for item in harness_result.execution_limits)],
+            execution_failures=failures, steps_used=harness_result.turns_used + generated.steps)
+
     async def _correct_rejected_cards(self, draft, built, reads, request):
+        """Legacy direct-tool baseline only; guided generation never rewrites quotes."""
         payload = {
             "novelty_point": _project_novelty_point(request.novelty_point),
             "rejected_cards": [

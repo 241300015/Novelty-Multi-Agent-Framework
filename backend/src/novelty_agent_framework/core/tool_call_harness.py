@@ -87,6 +87,8 @@ class ToolCallDecisionExhausted(ToolCallHarnessError):
 @dataclass(frozen=True)
 class ToolCallHarnessConfig:
     caller_role: str = "agent"
+    # A workflow-owned result phase can consume observations without a shared model draft.
+    defer_final_output: bool = False
     final_schema: dict[str, Any] | None = None
     final_system_prompt: str | None = None
     # Temporary policy: one correction, then stop the decision loop on recurrence.
@@ -168,6 +170,8 @@ class ToolCallHarness:
         self.observation_projector = observation_projector
         if self.config.text_choices and action_policy_factory is None:
             raise ValueError("text_choices requires an action policy")
+        if self.config.defer_final_output and action_policy_factory is None:
+            raise ValueError("deferred final output requires an action policy")
 
     def _tool_message(self, *, role="tool", tool_call_id, content):
         if self.config.text_choices:
@@ -243,6 +247,13 @@ class ToolCallHarness:
                 "evidence, return cards=[] with a concrete no_evidence_reason."
             )) + f"\nStop reason: {error}",
         )))
+        if self.config.defer_final_output:
+            log.append(ToolCallHarnessEvent(kind="finish", detail="deferred result phase after execution boundary"))
+            return ToolCallHarnessResult(final_content=None, trace=tuple(log),
+                tool_calls_used=sum(e.kind == "tool_call" for e in log),
+                turns_used=sum(e.kind == "assistant_response" for e in log),
+                stop_reason=str(error), stop_code=getattr(error, "failure_code", None),
+                execution_limits=tuple(getattr(error, "execution_limits", ())))
         try:
             if self.config.final_schema is not None:
                 response = await self._complete_final(system_prompt, log, options, error.runtime_state)
@@ -395,6 +406,11 @@ class ToolCallHarness:
                         message=ChatMessage(role="user", content="Harness 操作限制：" + json.dumps(notice, ensure_ascii=False))))
             if policy is not None and getattr(policy, "can_finish", False) and (
                     hasattr(policy, "prepare_actions") or self.config.final_schema is not None):
+                if self.config.defer_final_output:
+                    log.append(ToolCallHarnessEvent(kind="finish", detail="deferred result phase"))
+                    return ToolCallHarnessResult(final_content=None, trace=tuple(log),
+                        tool_calls_used=tool_calls_used, turns_used=turn,
+                        execution_limits=tuple(getattr(policy, "execution_limits", ())))
                 # Phase, not response field names, determines the output contract.
                 log.append(ToolCallHarnessEvent(kind="initial_user_message", detail="result_phase",
                     message=ChatMessage(role="user", content="Harness 已完成动作阶段，现在直接生成结果。")))

@@ -44,7 +44,7 @@ def card_handoff(row, review, evidence):
 
 
 class SummaryVerification:
-    """One synthesis invocation. Only requested, fully displayed sources authorize changes."""
+    """Invocation-local retained-source verification and provenance checks."""
     def __init__(self, request, rows, *, max_chars, max_requests):
         self.request, self.rows = request, rows
         self.max_chars, self.max_requests = max_chars, max_requests
@@ -88,15 +88,21 @@ class SummaryVerification:
         self.records.append(record)
         return record
 
-    def validate(self, review):
-        """Accept exact inherited comparisons or changes grounded in a targeted recheck.
+    def validate(self, review, *, adopted_card_ids=None):
+        """With adopted_card_ids, accept only exact facts from those selected cards.
 
+        Unscoped validation remains available for historical handoff audits.
         Free-form point reasoning remains semantic model work. This guard does not
         resolve the separately tracked point-level unknown/verdict policy.
         """
         origins = []
         handoffs = [CardSummaryHandoff.model_validate(row["handoff"]) for row in self.rows]
+        if adopted_card_ids is not None:
+            handoffs = [h for h in handoffs if h.card_id in adopted_card_ids]
         for work in review.highly_relevant_works:
+            if adopted_card_ids is not None and not any(
+                    h.review and work in h.review.highly_relevant_works for h in handoffs):
+                raise ValueError("summary Work was not copied from an adopted card")
             permitted_for_work = set()
             for card_id in work.card_ids:
                 handoff = next((h for h in handoffs if h.card_id == card_id), None)
@@ -117,7 +123,11 @@ class SummaryVerification:
             checks = [r for r in self.records
                       if (r["feature_id"], r["work_id"]) == (item.feature_id, item.work_id)]
             verified = {q["evidence_id"] for r in checks for q in r["quotes"]}
-            if matching and len(relations) <= 1:
+            if adopted_card_ids is not None:
+                if not matching:
+                    raise ValueError("summary comparison was not copied from an adopted card")
+                mode = "inherited"
+            elif matching and len(relations) <= 1:
                 mode = "inherited"
             elif item.evidence_refs and set(item.evidence_refs) <= verified:
                 mode = "rechecked"

@@ -8,6 +8,7 @@ from pydantic import Field
 from .domain import (
     StrictModel, FeatureComparison, RelevantWork, SupplementRequest,
     ReviewStatus, CardSupportStatus,
+    NoveltyVerdict,
 )
 
 
@@ -48,6 +49,10 @@ class SummaryRecheckTarget(StrictModel):
     question: str = Field(min_length=1)
 
 
-class SummaryRecheckRequest(StrictModel):
-    """Alternative to a final draft; the runtime resolves existing selected evidence."""
-    recheck: SummaryRecheckTarget
+class ReviewerSummaryNarrative(StrictModel):
+    """Model-owned prose only; Harness supplies all card judgments and identities."""
+    status: ReviewStatus
+    verdict: NoveltyVerdict | None = None
+    verdict_reason: str | None = None
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    supplement_request: SupplementRequest | None = None

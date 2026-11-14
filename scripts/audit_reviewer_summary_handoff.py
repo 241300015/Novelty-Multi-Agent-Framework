@@ -53,7 +53,7 @@ def audit(checkpoint_path, prior_call_path):
             "displayed_source_characters": sum(len(q["quote"]) for r in original["card_reviews"] for q in r.get("key_quotes", [])),
             "omitted_selected_evidence_ids": [q["evidence_id"] for r in original["card_reviews"]
                 for q in r.get("key_quotes", []) if q.get("cited_by_card") and not q["quote"]]},
-        "after": {"contract_version": "card_choices_v2",
+        "after": {"contract_version": "card_choices_v3",
             "handoff_characters": len(json.dumps(wire_handoffs, ensure_ascii=False)),
             "displayed_source_characters": 0, "selected_evidence_ids": sorted(ids),
             "retained_ledger_entries": sum(len(r.get("review_evidence", [])) for r in rows),

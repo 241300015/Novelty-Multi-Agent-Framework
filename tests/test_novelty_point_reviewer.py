@@ -44,8 +44,9 @@ class ScriptedClient:
 
     async def acomplete(self, messages, *, options=None):
         self.calls.append((list(messages), options))
-        from reviewer_wire_fixtures import summary_response
-        return summary_response(self, self.responses.pop(0), messages)
+        from reviewer_wire_fixtures import summary_response, summary_menu_response
+        menu = summary_menu_response(messages)
+        return menu or summary_response(self, self.responses.pop(0), messages)
 
 
 class RecordingReader:
@@ -257,9 +258,10 @@ def test_review_card_and_summary_receive_evidence_boundary_templates():
         assert "摘要、局部片段或截短引文未提及" in system
         assert "status=insufficient_evidence" in system
     assert "本轮只核验一张 Card" in card_system
-    assert "card_choices_v2" in summary_system
-    assert "默认重读原文" in summary_system
-    assert "review_schema" in client.calls[1][0][1].content
+    assert "card_choices_v3" in summary_system
+    assert "原文和阅读账本保留在数据面" in summary_system
+    assert "option_id" in client.calls[1][0][-1].content
+    assert "review_schema" in client.calls[2][0][-2].content
     assert client.calls[1][1].tool_choice == "none"
 
 
@@ -276,7 +278,10 @@ def test_reviewer_does_not_lexically_override_absence_claim(card_only):
     assert review.status.value == "reviewed"
     assert review.verdict is not None
     assert review.highly_relevant_works[0].evidence_ids == ["E-1"]
-    assert "未采用" in review.highly_relevant_works[0].relevance_reason
+    if card_only:
+        assert "未采用" in review.highly_relevant_works[0].relevance_reason
+    else:
+        assert review.highly_relevant_works[0].relevance_reason == _indexed_review()["review"]["highly_relevant_works"][0]["relevance_reason"]
 
 
 def test_summary_does_not_lexically_override_novel_verdict():
@@ -290,7 +295,8 @@ def test_summary_does_not_lexically_override_novel_verdict():
     ).summarize_reviews(_request(), [_indexed_review()]))
     assert review.status.value == "reviewed"
     assert review.verdict.value == "novel"
-    assert "未披露" in review.highly_relevant_works[0].relevance_reason
+    assert "未披露" in review.verdict_reason
+    assert review.highly_relevant_works[0].relevance_reason == _indexed_review()["review"]["highly_relevant_works"][0]["relevance_reason"]
 
 
 def test_reviewer_keeps_limited_judgment_when_quote_explicitly_denies_feature():
@@ -500,7 +506,7 @@ def _indexed_review():
             "status": "completed", "review": json.loads(_review_json())}
 
 
-def test_summary_is_one_tool_free_call_with_selected_evidence_handles():
+def test_summary_adoption_and_narrative_use_two_tool_free_calls_with_handles():
     client = ScriptedClient(ModelResponse(content=_review_json()))
     reviewer = _reviewer(client, RecordingReader())
     request = _request()
@@ -510,12 +516,12 @@ def test_summary_is_one_tool_free_call_with_selected_evidence_handles():
     request.evidence[0].provenance = {"detail": "FULL_PROVENANCE_" * 1000}
     result = asyncio.run(reviewer.summarize_reviews(request, [_indexed_review()]))
     assert result.status.value == "reviewed"
-    assert len(client.calls) == 1
+    assert len(client.calls) == 2
     messages, options = client.calls[0]
     assert options.tool_choice == "none" and options.tools == ()
     assert "source text" not in messages[1].content
     payload = json.loads(messages[1].content)
-    assert set(payload) == {"today", "novelty_point", "card_reviews", "review_schema", "recheck_schema", "feature_catalog"}
+    assert set(payload) == {"today", "novelty_point", "card_reviews", "feature_catalog"}
     assert payload["card_reviews"][0]["index"] == 1
     for marker in ("FULL_CARD_BODY_", "FULL_TASK_BODY_", "FULL_INTERPRETATION_", "FULL_PROVENANCE_"):
         assert marker not in messages[1].content
@@ -541,15 +547,17 @@ def test_summary_limits_quotes_and_excludes_unreviewed_evidence():
 
 
 def test_summary_cannot_cite_evidence_not_verified_in_card_stage():
+    from test_reviewer_summary_policy import WireClient, narrative
     request = _request()
     request.evidence.append(request.evidence[0].model_copy(update={"evidence_id": "E-unreviewed"}))
     request.cards[0].evidence_ids.append("E-unreviewed")
     output = json.loads(_review_json())
     output["highly_relevant_works"][0]["evidence_ids"] = ["E-unreviewed"]
-    client = ScriptedClient(ModelResponse(content=json.dumps(output)))
+    client = WireClient(final=lambda c, r: {**narrative(), "highly_relevant_works": output["highly_relevant_works"]})
     result = asyncio.run(_reviewer(client, RecordingReader()).summarize_reviews(request, [_indexed_review()]))
-    assert result.status.value == "insufficient_evidence"
-    assert "selection" in result.supplement_request.reason
+    assert result.incomplete_reason == "technical_error"
+    assert not result.highly_relevant_works
+    assert "extra_forbidden" in result.supplement_request.reason
 
 
 def test_summary_invalid_json_fails_closed_without_an_extra_model_call():
@@ -567,10 +575,10 @@ def test_summary_repairs_its_own_strict_draft_once():
     result = asyncio.run(_reviewer(client, RecordingReader()).summarize_reviews(
         _request(), [_indexed_review()]))
     assert result.status.value == "reviewed"
-    assert len(client.calls) == 2
-    repair_schema = json.loads(client.calls[1][0][1].content)["schema"]
+    assert len(client.calls) == 3
+    repair_schema = json.loads(client.calls[2][0][1].content)["schema"]
     assert "review_evidence" not in json.dumps(repair_schema)
-    assert client.calls[1][1].tools == ()
+    assert client.calls[2][1].tools == ()
 
 
 def test_card_and_summary_timeouts_are_bounded():

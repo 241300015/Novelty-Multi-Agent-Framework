@@ -1,0 +1,342 @@
+{
+  "validation_scope": "real local Qwen full standard workflow, sample MF2033k6lC; no new PDF parsing",
+  "run": {
+    "run_number": 1,
+    "status": "SUCCESS",
+    "entrypoint": "paper_input",
+    "paper_id": "MF2033k6lC",
+    "paper_json_source": "outputs/reviewer-summary-harness-live-20261109/input/MF2033k6lC/paper-input/others/paper.json",
+    "paper_sha256": "89fcc578efcc840daa9c4e0698943314f794e096e176c067dbbd6e603d42ea66",
+    "git_commit": "0911b5f591b6fbb657d9cb3440f6633b98d14761",
+    "max_rounds": 2,
+    "max_concurrency": 4,
+    "max_model_calls": 210,
+    "max_physical_provider_requests": 48,
+    "started_at": "2026-11-09T08:03:10.737628+00:00",
+    "effective_config_sha256": "992b176a6cf900b02781c983c6d3869c083c8c763f12f8f751013f7c025eaece",
+    "finished_at": "2026-11-09T08:09:24.477334+00:00",
+    "duration": 373.73971,
+    "runtime_run_id": "run-ff2e883cc13b4de4ae4bb56dab00a9da",
+    "result_path": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/outputs/reviewer-summary-harness-live-20261109/runs/0001/result.json",
+    "rendered_report_path": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/outputs/reviewer-summary-harness-live-20261109/runs/0001/MF2033k6lC/report/MF2033k6lC-report.md",
+    "rendered_report_paths": {
+      "default": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/outputs/reviewer-summary-harness-live-20261109/runs/0001/MF2033k6lC/report/MF2033k6lC-report.md",
+      "concise": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/outputs/reviewer-summary-harness-live-20261109/runs/0001/MF2033k6lC/report/MF2033k6lC-concise.md"
+    }
+  },
+  "stage_statuses": {
+    "SUCCESS": 29
+  },
+  "model_calls": {
+    "total": 75,
+    "status_counts": {
+      "SUCCESS": 74,
+      "FAILED": 1
+    },
+    "aliases": {
+      "local-qwen2.5-7b": 75
+    },
+    "by_stage": {
+      "extract_points": 3,
+      "plan_research_task": 5,
+      "run_research_task": 50,
+      "review_evidence": 12,
+      "plan_supplement": 4,
+      "synthesize_report": 1
+    },
+    "tokens": {
+      "input_tokens": 476018,
+      "output_tokens": 7125,
+      "total_tokens": 483143
+    },
+    "paid_model_calls": 0
+  },
+  "failed_model_calls": [
+    {
+      "call": "0052_local-qwen2.5-7b.json",
+      "stage": "run_research_task",
+      "error": {
+        "message": "模型 HTTP 调用失败: 400 {\"object\":\"error\",\"message\":\"This model's maximum context length is 32768 tokens. However, you requested 34135 tokens (30039 in the messages, 4096 in the completion). Please reduce the length of the messages or completion.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}",
+        "type": "ModelClientError"
+      }
+    }
+  ],
+  "reader": {
+    "calls": 2,
+    "status_counts": {
+      "SUCCESS": 2
+    },
+    "roles": {
+      "abstract": 2
+    }
+  },
+  "physical_provider_requests": {
+    "count": 23,
+    "status_counts": {
+      "200": 23
+    }
+  },
+  "contracts": {
+    "contracts": {
+      "harness_decision": 8,
+      "reviewer_support_draft": 2,
+      "reviewer_summary_narrative": 2
+    },
+    "final_calls": [
+      {
+        "call": "0056_local-qwen2.5-7b.json",
+        "status": "SUCCESS",
+        "schema_sha256": "e3382254362ed6f43fb210cf852b8be096183afbc767f88781755bf93dff54c1"
+      },
+      {
+        "call": "0058_local-qwen2.5-7b.json",
+        "status": "SUCCESS",
+        "schema_sha256": "383aad3a0d53fa2e786a7175157110533a58799a9d92d4638ec315c1bf207ad2"
+      },
+      {
+        "call": "0072_local-qwen2.5-7b.json",
+        "status": "SUCCESS",
+        "schema_sha256": "515c1c14d320de0d017a54627c5e42812c878d622fb23f59807cf57aa5f76863"
+      },
+      {
+        "call": "0074_local-qwen2.5-7b.json",
+        "status": "SUCCESS",
+        "schema_sha256": "383aad3a0d53fa2e786a7175157110533a58799a9d92d4638ec315c1bf207ad2"
+      }
+    ],
+    "format_repair_calls": [],
+    "schema_or_returned_field_errors": [],
+    "report_authority_binding_errors": [],
+    "rendering": {
+      "overall_summary": true,
+      "per_point_per_paper": true,
+      "per_paper_blocks": 1,
+      "unlinked_work_blocks": 0,
+      "missing_single_review_notices": 0
+    },
+    "note": "Mechanical checks do not establish scientific judgment quality or OpenAI backend compatibility."
+  },
+  "point_harness": {
+    "point_model_calls": [
+      {
+        "call": "0057_local-qwen2.5-7b.json",
+        "stage": "select_judgments",
+        "status": "SUCCESS",
+        "schema_name": "harness_decision",
+        "tokens": {
+          "available": true,
+          "billable_breakdown_available": true,
+          "cached_input_tokens": 0,
+          "input_tokens": 2387,
+          "output_tokens": 38,
+          "reasoning_tokens": 0,
+          "total_tokens": 2425
+        },
+        "point_id": "NP-1",
+        "default_handoff_characters": 1962,
+        "output_fields": [
+          "option_id"
+        ]
+      },
+      {
+        "call": "0058_local-qwen2.5-7b.json",
+        "stage": "draft",
+        "status": "SUCCESS",
+        "schema_name": "reviewer_summary_narrative",
+        "tokens": {
+          "available": true,
+          "billable_breakdown_available": true,
+          "cached_input_tokens": 0,
+          "input_tokens": 2661,
+          "output_tokens": 106,
+          "reasoning_tokens": 0,
+          "total_tokens": 2767
+        },
+        "point_id": "NP-1",
+        "default_handoff_characters": 1962,
+        "output_fields": [
+          "confidence",
+          "status",
+          "supplement_request",
+          "verdict",
+          "verdict_reason"
+        ]
+      },
+      {
+        "call": "0073_local-qwen2.5-7b.json",
+        "stage": "select_judgments",
+        "status": "SUCCESS",
+        "schema_name": "harness_decision",
+        "tokens": {
+          "available": true,
+          "billable_breakdown_available": true,
+          "cached_input_tokens": 0,
+          "input_tokens": 2508,
+          "output_tokens": 39,
+          "reasoning_tokens": 0,
+          "total_tokens": 2547
+        },
+        "point_id": "NP-1",
+        "default_handoff_characters": 2170,
+        "output_fields": [
+          "option_id"
+        ]
+      },
+      {
+        "call": "0074_local-qwen2.5-7b.json",
+        "stage": "draft",
+        "status": "SUCCESS",
+        "schema_name": "reviewer_summary_narrative",
+        "tokens": {
+          "available": true,
+          "billable_breakdown_available": true,
+          "cached_input_tokens": 0,
+          "input_tokens": 2778,
+          "output_tokens": 235,
+          "reasoning_tokens": 0,
+          "total_tokens": 3013
+        },
+        "point_id": "NP-1",
+        "default_handoff_characters": 2170,
+        "output_fields": [
+          "confidence",
+          "status",
+          "supplement_request",
+          "verdict",
+          "verdict_reason"
+        ]
+      }
+    ],
+    "accepted_summaries": [
+      {
+        "event": "0006.json",
+        "point_id": "NP-1",
+        "model_calls": 2,
+        "status": "reviewed",
+        "verdict": "novel",
+        "incomplete_reason": null,
+        "adopted_card_ids": [
+          "card_d78acc7cf4192918effd4d37"
+        ],
+        "discarded_card_ids": [],
+        "decisions": [
+          {
+            "action": "finish",
+            "option_id": "rs_ceeac0b732f74c92b7ce0d771557cca1_1_0",
+            "stage": "select_judgments",
+            "target": null
+          }
+        ],
+        "rechecks": [],
+        "exact_card_copy": {
+          "feature_comparisons": true,
+          "highly_relevant_works": true
+        },
+        "model_output_fields": [
+          "confidence",
+          "status",
+          "supplement_request",
+          "verdict",
+          "verdict_reason"
+        ]
+      },
+      {
+        "event": "0012.json",
+        "point_id": "NP-1",
+        "model_calls": 2,
+        "status": "reviewed",
+        "verdict": "partially_novel",
+        "incomplete_reason": null,
+        "adopted_card_ids": [
+          "card_d78acc7cf4192918effd4d37"
+        ],
+        "discarded_card_ids": [],
+        "decisions": [
+          {
+            "action": "finish",
+            "option_id": "rs_cb30f92d19fc433a9bcf782b263215dd_1_0",
+            "stage": "select_judgments",
+            "target": null
+          }
+        ],
+        "rechecks": [],
+        "exact_card_copy": {
+          "feature_comparisons": true,
+          "highly_relevant_works": true
+        },
+        "model_output_fields": [
+          "confidence",
+          "status",
+          "supplement_request",
+          "verdict",
+          "verdict_reason"
+        ]
+      }
+    ],
+    "summary_fallbacks": [],
+    "targeted_verifications": [],
+    "action_counts": {
+      "finish": 2
+    },
+    "mechanical_errors": [],
+    "production_files_changed_during_run": [],
+    "original_input_files_changed": [],
+    "note": "Saved real wire and provenance audit only; not a scientific novelty verdict."
+  },
+  "mechanical_evidence_audit_errors": [],
+  "final_reviews": [
+    {
+      "point_id": "NP-1",
+      "status": "reviewed",
+      "verdict": "partially_novel",
+      "incomplete_reason": null
+    },
+    {
+      "point_id": "NP-2",
+      "status": "insufficient_evidence",
+      "verdict": null,
+      "incomplete_reason": "material_unavailable"
+    },
+    {
+      "point_id": "NP-3",
+      "status": "insufficient_evidence",
+      "verdict": null,
+      "incomplete_reason": "material_unavailable"
+    }
+  ],
+  "failure_codes": {
+    "validator.metadata.no_match": 2,
+    "validator.metadata.identity_mismatch": 8,
+    "model.request.http_rejected": 1,
+    "evidence.missing": 4,
+    "coverage.no_match": 2
+  },
+  "semantic_acceptance": false,
+  "findings": [
+    "NP-1: abstract omission was treated as contradicted by single-card Reviewer; point Reviewer adopted it without targeted verification.",
+    "NP-1 verdict changed from novel to partially_novel across two rounds; both rely on insufficient absence reasoning.",
+    "NP-2 Researcher received HTTP 400 for 30039 input + 4096 output reservation > 32768 context, produced no card; point summary was not exercised.",
+    "NP-3 produced no valid card. No claims about absence of related research follow."
+  ],
+  "live_coverage": {
+    "point_adopt_then_narrative": true,
+    "exact_harness_card_copy": true,
+    "single_card_reader": true,
+    "targeted_recheck": false,
+    "discard_card": false,
+    "multiple_card_selection": false,
+    "summary_format_repair": false,
+    "openai_backend": false
+  },
+  "artifact_sha256": {
+    "outputs/reviewer-summary-harness-live-20261109/source.json": "6aef88fadcd7a4244ea1e263d26882172c2615294f8707d8bb79fbeceeb7414d",
+    "outputs/reviewer-summary-harness-live-20261109/audit.py": "e560def43d6b61318be6c9517e5b22bf5109a1bb17b830c7101eb1e9b931243a",
+    "outputs/reviewer-summary-harness-live-20261109/audit_contracts.py": "f10a91478a1570ace796a96ebc7f4eb8273c4b53fc018a00e9f77e222f2cb297",
+    "outputs/reviewer-summary-harness-live-20261109/audit_point_harness.py": "745e90238c6c5a844c2f24a8634e2f6bc4f6687c08da45c83c7c61366e8877a2",
+    "outputs/reviewer-summary-harness-live-20261109/audit-summary.json": "e46afa8141f80941072bb140bf8020adcd265f489ffc4dd2607c1cacad9400d6",
+    "outputs/reviewer-summary-harness-live-20261109/contract-audit.json": "ddf0527472706afd54f55639dd08f349857246b054e7e0110200d0894239427b",
+    "outputs/reviewer-summary-harness-live-20261109/point-harness-audit.json": "de36cddd160f8eb49babec5a17944db9c57c4e1c64d70c06934a06c9e51edee7",
+    "outputs/reviewer-summary-harness-live-20261109/runs/0001/run.json": "35e2538976a6e9cfee6e26f6571005a99472be6e2a628a04dcc20317e4f2a352",
+    "outputs/reviewer-summary-harness-live-20261109/runs/0001/MF2033k6lC/report/MF2033k6lC-concise.md": "4bbaff2fb20faea416361f71d8f82f79d3f6947e7481bfdcc26c535dbdbbef93"
+  }
+}

@@ -225,8 +225,9 @@ class _ScriptedClient:
 
     async def acomplete(self, messages, *, options=None):
         self.calls.append((list(messages), options))
-        from reviewer_wire_fixtures import summary_response
-        return summary_response(self, self.responses.pop(0), messages)
+        from reviewer_wire_fixtures import summary_response, summary_menu_response
+        menu = summary_menu_response(messages)
+        return menu or summary_response(self, self.responses.pop(0), messages)
 
 
 def test_read_evidence_is_registered_and_carried_to_summary() -> None:
@@ -268,7 +269,7 @@ def test_read_evidence_is_registered_and_carried_to_summary() -> None:
     assert _summary_model_rows(rows)[0]["selected_evidence"][0]["evidence_id"] == new.evidence_id
     assert _legacy_guard_shadow(review, request)["would_change"] is False
     summary_output = review.model_dump(mode="json")
-    for system_field in ("read_citations", "review_evidence", "incomplete_reason", "execution_issues", "reader_observations"):
+    for system_field in ("read_citations", "review_evidence", "incomplete_reason", "execution_issues", "reader_observations", "summary_harness_state"):
         summary_output.pop(system_field)
     summary_client = _ScriptedClient(ModelResponse(content=json.dumps(summary_output, ensure_ascii=False)))
     summary_client.summary_fixture = (request, rows)

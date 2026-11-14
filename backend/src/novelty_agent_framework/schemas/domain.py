@@ -377,6 +377,8 @@ class NoveltyPointReview(StrictModel):
     execution_issues: list[FailureEvent] = Field(default_factory=list)
     reader_observations: list[ReviewerReadAudit] = Field(default_factory=list)
 
+    summary_harness_state: dict[str, Any] = Field(default_factory=dict)
+
     @model_validator(mode="after")
     def validate_review_semantics(self) -> "NoveltyPointReview":
         if self.status is ReviewStatus.REVIEWED:
@@ -479,7 +481,7 @@ class ReviewerCardDraft(StrictModel):
 
 
 class ReviewerSummaryDraft(StrictModel):
-    """Model-owned point synthesis; it cannot introduce reads or evidence objects."""
+    """Assembled point synthesis; Harness supplies the single-card judgments."""
 
     novelty_point_id: str = Field(min_length=1)
     status: ReviewStatus

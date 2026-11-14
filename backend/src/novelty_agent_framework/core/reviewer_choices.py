@@ -8,7 +8,6 @@ from __future__ import annotations
 from copy import deepcopy
 import secrets
 
-from ..schemas.domain import ReviewerSummaryDraft
 
 # Domain field -> (wire field, identity namespace, collection).
 FIELDS = {
@@ -131,81 +130,20 @@ class SummaryChoices(ReviewerChoices):
             if review:
                 for work in review["highly_relevant_works"]:
                     self.register("w", work["work_id"])
-                    self.register("r", work)
                 for comparison in review["feature_comparisons"]:
                     self.register("w", comparison["work_id"])
-                    self.register("j", comparison)
         self.handoffs = deepcopy(handoffs)
 
     def model_handoffs(self):
         result = self.project(self.handoffs)
         for row in result:
-            row["contract_version"] = "card_choices_v2"
-            if row.get("review"):
-                for domain, kind in (("feature_comparisons", "j"), ("highly_relevant_works", "r")):
-                    for entry in row["review"][domain]:
-                        entry["inherit_choice"] = self.choice(kind, self.compile(entry))
+            row["contract_version"] = "card_choices_v3"
         return result
 
     def restore_handoffs(self, rows):
         result = deepcopy(rows)
         for row in result:
-            if row.get("contract_version") != "card_choices_v2":
+            if row.get("contract_version") != "card_choices_v3":
                 raise ValueError("unexpected model handoff version")
             row["contract_version"] = "card_judgment_v1"
-            if row.get("review"):
-                for domain, kind in (("feature_comparisons", "j"), ("highly_relevant_works", "r")):
-                    for entry in row["review"][domain]:
-                        selected = self.resolve(kind, entry.pop("inherit_choice"))
-                        if self.compile(entry) != selected:
-                            raise ValueError("handoff inheritance choice differs from judgment")
         return self.compile(result)
-
-    def final_schema(self):
-        result = self.schema(ReviewerSummaryDraft.model_json_schema())
-        for field, kind in (("inherit_comparisons", "j"), ("inherit_works", "r")):
-            result["properties"][field] = {"type": "array", "items": {"type": "string"}}
-            if self.bindings[kind]:
-                result["properties"][field]["items"]["enum"] = list(self.bindings[kind])
-            else:
-                result["properties"][field]["maxItems"] = 0
-        for domain, wire in (("feature_comparisons", "revised_comparisons"),
-                             ("highly_relevant_works", "additional_works")):
-            result["properties"][wire] = result["properties"].pop(domain)
-        result["properties"]["revised_comparisons"]["description"] = (
-            "Only new or revised judgments after targeted verification, or unresolved unknowns. "
-            "Use [] when inheriting all comparisons. Never copy inherited entries here.")
-        result["properties"]["additional_works"]["description"] = (
-            "Only additional Work selections; use [] when inherit_works already selects the Works.")
-        result["properties"]["inherit_comparisons"]["description"] = (
-            "Select each inherited comparison once. Harness copies its complete judgment and evidence. "
-            "Do not repeat these comparisons in revised_comparisons.")
-        result["properties"]["inherit_works"]["description"] = (
-            "Select each inherited Work entry once; do not repeat it in additional_works.")
-        return result
-
-    def compile_final(self, payload):
-        if not isinstance(payload, dict) or set(payload) - set(self.final_schema()["properties"]):
-            raise ValueError("summary output must match the choice draft schema")
-        payload = deepcopy(payload)
-        inherited = {}
-        for field, kind, domain in (("inherit_comparisons", "j", "feature_comparisons"),
-                                    ("inherit_works", "r", "highly_relevant_works")):
-            selections = payload.pop(field, [])
-            if not isinstance(selections, list) or any(not isinstance(s, str) for s in selections):
-                raise ReviewerSelectionError(f"{field} must be an option list")
-            if len(set(selections)) != len(selections):
-                raise ReviewerSelectionError("duplicate inherited selection")
-            inherited[domain] = [self.resolve(kind, selection) for selection in selections]
-        payload["feature_comparisons"] = payload.pop("revised_comparisons", [])
-        payload["highly_relevant_works"] = payload.pop("additional_works", [])
-        # Validate model-authored structure before combining inherited facts. An
-        # extra field is a repairable format error, not an identity authorization.
-        compiled = ReviewerSummaryDraft.model_validate(self.compile(payload)).model_dump(mode="json")
-        for domain, items in inherited.items():
-            compiled[domain] = [*items, *compiled.get(domain, [])]
-        comparisons = compiled["feature_comparisons"]
-        identities = [(v["feature_id"], v["work_id"]) for v in comparisons]
-        if len(identities) != len(set(identities)):
-            raise ValueError("duplicate feature/Work judgment; select inheritance or a revised judgment, not both")
-        return ReviewerSummaryDraft.model_validate(compiled)

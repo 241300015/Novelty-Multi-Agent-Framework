@@ -1,87 +1,93 @@
 # 单卡判断到点级综合的交接契约
 
-本轮确认的职责：点级 Reviewer 主要综合单卡判断，必要时才定向复核，不默认重新读原文。
-本改动不调整 Reader 的读取粒度，不实现通用上下文压缩，也不另建 Reviewer 或审查 subagent。
+当前协议为 `card_choices_v3`：点级 Reviewer 选择采用已有单卡判断，必要时定向复核，最后只撰写点级结论。
+Harness 管理阶段、提供选项、复制判断并绑定证据。模型不重新填写单卡比较，也不修改原单卡记录。
 
 ## 数据边界
 
 | 环节 | 数据与职责 |
 | --- | --- |
-| Reader | 返回授权范围内的原文和真实读取回执；本轮保持原实现 |
-| 单卡持久化结果 | 保留单卡判断、全部阅读账本、读取事实和失败记录 |
-| 默认点级输入 | 内部 `CardSummaryHandoff` 经 Harness 投影为 `card_choices_v2`：文献和证据选项、单卡判断、继承选项、未知项和局限 |
-| 定向复核 | 明确指定卡片、Work、特征、选中证据及疑点后，展示对应的已留存原文 |
-| 点级输出 | 模型输出选择草稿；Harness 回填身份和继承判断，验证后组成原有 `ReviewerSummaryDraft` / 领域结果 |
+| Reader / 单卡 Reviewer | 保持现有阅读和评审流程，留存完整证据账本、单卡比较及审计 |
+| 默认点级输入 | `CardSummaryHandoff` 经选项映射提供单卡判断、未知项、局限和已选证据句柄；不展开原文 |
+| 点级选择 | Harness 提供“采用剩余判断”“定向复核某卡某特征”“放弃某张卡” |
+| 定向复核后 | 选择保留原判断或放弃整张卡；不能编辑特征关系、理由或证据 |
+| 最终模型输出 | 仅 `status / verdict / verdict_reason / confidence / supplement_request` |
+| 最终程序输出 | 结论加上所有已采用卡片的完整比较、相关文献条目和原证据关联 |
 
-`schemas/reviewer_handoff.py` 单独声明 `card_judgment_v1` 输入模型，拒绝额外字段。
-程序通过白名单投影交接，再经 `core/reviewer_choices.py` 绑定为当前调用的选项；不直接发送持久化对象。
-`review_evidence`、`reader_observations`、读取坐标、原文和旧 `key_quotes` 不在默认交接中。
-仅单卡 `highly_relevant_works.evidence_ids` 和 `feature_comparisons.evidence_refs` 选中的
-证据进入 `selected_evidence`；读过但未选中的材料仍留在数据面。
-单卡执行失败，或结果内部标注技术错误、预算中断、材料不可用时，不提供可承接判断。
+内部 `card_judgment_v1` 和历史持久化单卡格式保持兼容。新增 `ReviewerSummaryNarrative` 只约束模型输出，
+既有 `ReviewerSummaryDraft` 用于程序装配。`NoveltyPointReview.summary_harness_state` 默认空字典，旧报告无需迁移。
+`core/reviewer_choices.py` 不再提供允许模型重填 `revised_comparisons / additional_works` 的点级编译入口。
 
-单卡判断中的来源范围、理由、补充建议、unknown 和执行局限继续交接。历史点级形状的
-单卡结果仍可解析，其 `verdict_reason` 用作支撑说明，不把旧单卡 verdict/confidence
-传给点级模型投票。旧数据缺少特征比较时，程序不会替它补造特征判断。
+## 阶段与放弃规则
 
-## 承接与定向复核
+`ReviewerSummaryPolicy` 接入现有 `ToolCallHarness`，每个调用创建独立菜单及版本。菜单阶段严格输出一个
+`option_id`；未选完不能提前提交结论。最终阶段和格式修复都使用同一严格的结论 schema，禁止附带单卡字段。
 
-默认可承接单卡已选引用，不要求相同原文在点级输入中再次展示。
-模型用 `inherit_comparisons` 和 `inherit_works` 选择交接条目的 `inherit_choice`。
-Harness 从本次注册表复制完整判断（包括原理由、来源归属、全部真实证据 ID），不让模型逐字段转抄。
-`verdict_reason` 仍是点级 Reviewer 的跨文献综合；`revised_comparisons` 只用于新增或修改判断，
-`additional_works` 只用于补充文献选择。全部承接时这两个列表为空；重复的同特征/Work 判断会被拒绝，
-允许一次格式修复澄清结构，程序不静默决定保留哪个版本。新增或修改判断仍须通过复核边界验证。
+默认一次选择采用全部剩余判断，然后一次调用撰写结论。模型可先选择复核或放弃某张卡，再采用剩余判断。
+放弃以整张卡为单位，仅对本次汇总有效：该卡比较和相关文献条目均不进入最终结构化判断；
+原单卡结果、留存证据和 checkpoint 不删除、不改写。另一张卡即使对应同一 Work，也可继续采用。
+最终及失败结果的 `summary_harness_state` 记录放弃、采用和阶段选择，避免失败后丢失已发生的控制动作。
 
-模型可输出如下请求，替代当轮最终草稿：
+如果全部卡片被放弃，只提供证据不足收尾。剩余卡片对同一 Work/feature 的关系、依据类型或来源归属冲突时，
+不能直接采用它们输出裁定：可以复核、放弃某张卡，或保留冲突并以证据不足收尾。
+程序只去掉完全相同的结构化重复项，不合并不同理由或引用，不替模型选择更“正确”的判断。
+不同条目仍受既有 `not_novel` 完整单篇覆盖校验约束。
 
-```json
-{
-  "recheck": {
-    "card_choice": "c12ab34cd_1",
-    "work_choice": "w12ab34cd_1",
-    "feature_id": "F3",
-    "evidence_choices": ["e12ab34cd_4"],
-    "question": "模型平均同步的描述能否支持图摘要小批量训练这一特征？"
-  }
-}
-```
+## 定向复核与证据
 
-示例选项仅为说明，必须以当前模型输入为准。程序解析选项并验证目标和引用均属于该卡交接，
-才返回相应 `quote` 与哈希；模型看到的返回值也只含选项，审计记录则保留真实身份。这里复用已留存的正式证据，
-不重新调用 Reader、不获取新论文、不默认重评整张卡，也不允许请求未选中的整个阅读账本。
-原文不足以解决问题时，应保留未知或返回补充请求；新材料获取和进一步范围阅读不在本次实现中。
+复核目标由 Harness 从该卡现有特征比较构造，固定 Card、Work、feature 和该比较的全部 evidence_refs。
+模型只选择菜单，不填写目标身份或工具参数。内部 `reviewer_recheck` 返回这些已留存证据的完整原文和哈希；
+模型看到的是当前调用的短选项，数据面保留真实 ID。不会调用外部 Reader、重新获取论文或重评整张卡。
+单卡 Reader 工具的回读能力保持不变。
 
-最终引用仍经过既有 Card/Work/point/feature 绑定验证。新增、修改或互相冲突的特征判断，
-还须引用本次针对该 Work 和特征实际展开的证据。其他特征的复核不能授权此项修改。
-可以退回不带证据断言的 `unknown + insufficient`，但不能凭未读到内容断言已证实差异。
-每次点级调用都有独立复核状态，不能沿用上一调用的复核授权。
+没有选中证据的 unknown 项不提供原文复核选项；模型仍可放弃该卡。超出剩余字符预算的目标不出现在菜单中，
+不截断后假装展示了完整证据。复核失败明确回传失败，由模型决定是否继续信任原判断或放弃该卡，失败不算核验成功。
+这里没有实现新材料读取、通用上下文压缩或单卡自动重评。
 
-运行时审计事件 `summary_targeted_verification` 保存明确目标、疑点、原文哈希及来源；
-`summary_result.comparison_origins` 区分 `inherited / rechecked / unresolved`。
-这些是运行时审计记录，不是模型自行填写的科学可信度。原文出现及引用合法仍不保证语义判断正确。
+Harness 复制后继续验证 Card/Work/point/feature 与选中证据的关联。点级比较必须与已采用卡片中的某条记录完全一致。
+`summary_result.comparison_origins` 的 `assembly=harness_card_selection` 表示程序复制，不再把模型碰巧抄对视作程序承接。
+身份与来源合法不证明单卡语义正确；点级自由文本也仍需语义验收。
 
-## 预算与恢复
+## 预算、恢复与报告
 
-点级预算与单卡预算分开，可在 Reviewer 配置中设置：
+- `summary_max_calls=6` 包含菜单、结论和一次格式修复；正常采用需要两次模型调用。
+- 一次复核、决定保留或放弃、采用剩余判断、撰写结论通常共四次调用。
+- `summary_max_rechecks=2`、`summary_max_recheck_chars=32000` 和 `summary_timeout_seconds=180` 继续独立控制点级预算。
+- 预算不够不会跳过待完成菜单强行生成裁定；返回失败并记录当前阶段。
 
-- `summary_max_calls=6`：包含最终输出、复核决策和格式修复的模型调用总数。
-- `summary_max_rechecks=2`：定向复核请求次数。
-- `summary_max_recheck_chars=32000`：本次汇总主动请求展开的原文字符总数。
-- `summary_timeout_seconds=180`：整个点级过程的共享期限。
+旧单卡事实可用新协议重新生成点级总结，通常无需重新阅读。仅重渲染旧报告不会执行新菜单或改变原裁定。
+若单卡判断本身缺少可靠依据，仍需补评。提示版本变更会改变 checkpoint 配置指纹，不能绕过旧 checkpoint
+的冻结检查；应保留旧实验，从原单卡事实建立新 checkpoint。
 
-复核预算不足时按预算失败返回，不截短原文后仍授权完整证据 ID。
-无复核需要时仍只有一次正常总结调用；格式修复也不默认注入账本。
-默认交接不再使用每卡 12,000 字符展示预算。以上限制不等于模型 token 准入或通用上下文管理。
+Coordinator 共享 summary、Renderer 和报告模板本次未修改。新点级结果用于各报告模式；
+本次没有完成“unknown 被升级为最终结论”或“文献展示编号关联丢失”的独立验收。
 
-持久化领域数据和已有报告不做就地迁移。旧单卡结果可用新契约重新生成点级总结，通常无需重新阅读；
-若缺少可靠的特征判断或选中依据，则需要补充评审。仅重渲染旧报告不会产生新总结。
-本轮改变了汇总提示和配置指纹，旧 checkpoint 的冻结恢复会正确拒绝配置变化；应在确认来源完整后
-从原单卡事实建立新 checkpoint/新实验，不能修改旧指纹或覆盖原结果。
-旧固定 S1 实验脚本仍核对其历史 payload，不能用它冒充新协议实验。
+## v3 离线验证
 
-Coordinator 的共享 summary 要求和 600 字限制、Renderer 和报告模板均未改动。
-新的点级结果会被所有报告模式使用，因此其内容变化不是仅限简洁版。
+`tests/test_reviewer_summary_policy.py` 直接检查实际模型请求和菜单，不把领域结果转换成模型输出：
+覆盖完整复制、七个长原文块默认不展开、精确复核、整卡放弃与其他卡保留、全部放弃、冲突、unknown、旧数据、
+禁止重填字段、严格 schema 与格式修复、过期选项/非法工具参数/提前结束拒绝、预算及调用隔离。
+交接、单卡、checkpoint、工作流和报告回归继续覆盖其原职责。旧领域测试的适配器只用于提供结论夹具，
+不代表生产兼容旧点级输出协议。本次尚未执行真实本地模型或 OpenAI 后端实验。
+
+本次完成的回归为 **401 passed、3 skipped（9.12 秒）**，覆盖 Reviewer、严格输出、
+单卡/点级交接、checkpoint、点级工作流集成、Renderer、报告绑定、配置加载/工厂和通用 Harness。
+三项跳过均因旧 Reviewer benchmark 原文归档缺失。新工作流集成验证放弃 C-1 后仅采用 C-2，
+同时持久化的原单卡结果不变。`git diff --check` 通过。
+
+完整扩展回归未完成：沙箱中 `test_configuration_startup.py` 的 PDF 服务测试停在 asyncio 关闭阶段，
+另行运行时 `test_operation_prompt_config.py` 和数据库检索 Harness 集成测试也发生异步挂起，
+均设置时间上限终止。两次申请沙箱外离线执行均因自动审批超时而未启动。
+未将上述中断的测试集合算作通过，也未运行本轮真实模型、公共检索或付费 API 实验。
+
+本次改造入口为主工作流两阶段中的 `summarize_reviews`。旧的直接 `review(request)` 迁移入口未改造；
+它不能作为新点级协议的验收路径。单卡 Reader 行为与历史数据保持兼容。
+
+后续已完成[样例论文完整真实实验](experiments/20261109_reviewer_summary_harness_full_live/REPORT.md)：
+75 次本地模型调用，完整流程运行成功。两次 NP-1 汇总均实际执行“菜单采用 + 结论草稿”，
+Harness 原样复制单卡判断，协议与引用审计通过；但单卡将摘要未详述误判为 contradicted，
+点级模型直接采用，科学评判未通过。NP-2 Researcher 发生上下文超限，没有形成评审卡。
+本轮真实运行没有触发定向复核、放弃、多卡取舍或格式修复，不能把离线覆盖当作真实验收。
 
 ## v1 阶段离线验证与实际 NP-2 数据回放（历史记录）
 
@@ -129,7 +135,7 @@ unknown 与最终新颖性裁定之间的既有风险。独立 NP-2 因模型抄
 没有触发定向复核，不能宣称真实复核路径已验收。运行成功不代表模型协议与科学判断通过验收。
 
 
-## v2：证据身份由 Harness 负责
+## v2：证据身份由 Harness 负责（历史记录）
 
 修正前，Harness 虽生成了真实证据 ID，模型仍须在最终草稿中转抄，NP-2 实验出现
 `rev_ev_f3449d99a94e1634b0ebfce9` 被抄成 `rev_ev_f3449d9d9a94e1634b0ebfce9`。

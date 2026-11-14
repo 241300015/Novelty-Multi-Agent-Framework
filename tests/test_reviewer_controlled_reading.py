@@ -384,7 +384,7 @@ def test_new_support_checkpoint_recovers_summary_without_rereading(tmp_path):
     saved = next(tmp_path.rglob("checkpoint.json")).read_bytes()
     second = asyncio.run(service.recover_summary(request, output_root=tmp_path, run_id="new-support",
                                                 checkpoint_id=first.checkpoint_id))
-    assert second.status == "completed" and len(client.calls) == 2
+    assert second.status == "completed" and len(client.calls) == 3
     assert next(tmp_path.rglob("checkpoint.json")).read_bytes() == saved
     assert second.partial_card_results == rows
     assert second.review.review_evidence == support.review_evidence

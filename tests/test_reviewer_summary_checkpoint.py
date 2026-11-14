@@ -20,6 +20,11 @@ class Client:
         self.responses, self.calls = list(responses), []
     async def acomplete(self, messages, *, options=None):
         self.calls.append((messages, options))
+        from reviewer_wire_fixtures import summary_menu_response
+        if self.responses and not isinstance(self.responses[0], BaseException):
+            menu = summary_menu_response(messages)
+            if menu:
+                return menu
         value = self.responses.pop(0)
         if isinstance(value, BaseException):
             raise value
@@ -85,7 +90,7 @@ def test_failed_summary_retains_card_facts_and_recovers_only_summary(tmp_path, i
     calls = len(client.calls)
     recovered = asyncio.run(reviewer.recover_summary(request, output_root=tmp_path,
         run_id='run-A', checkpoint_id=initial.checkpoint_id))
-    assert len(client.calls) == calls + 1
+    assert len(client.calls) == calls + 2
     assert client.calls[-1][1].tools == () and client.calls[-1][1].tool_choice == 'none'
     assert recovered.status == 'completed' and recovered.review.status.value == 'reviewed'
     assert recovered.partial_card_results == rows
@@ -95,7 +100,7 @@ def test_failed_summary_retains_card_facts_and_recovers_only_summary(tmp_path, i
         assert recovered.review.review_evidence[0].exact_quote == rows[0]['review']['review_evidence'][0]['exact_quote']
     with pytest.raises(FileExistsError):
         asyncio.run(reviewer.recover_summary(request, output_root=tmp_path, run_id='run-A', checkpoint_id=initial.checkpoint_id))
-    assert len(client.calls) == calls + 1
+    assert len(client.calls) == calls + 2
 
 
 @pytest.mark.parametrize('mutation',['artifact','scope','run','config','checkpoint','read_ledger','read_range','quote','work'])
@@ -168,7 +173,7 @@ def test_concurrent_explicit_recoveries_reserve_only_one_attempt(tmp_path):
     calls = len(client.calls)
     outcomes = asyncio.run(concurrent())
     assert sum(isinstance(item, FileExistsError) for item in outcomes) == 1
-    assert len(client.calls) == calls+1
+    assert len(client.calls) == calls+2
 
 
 def test_failed_retry_preserves_initial_snapshot_and_original_failure(tmp_path):

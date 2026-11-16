@@ -83,6 +83,20 @@ class ResearchReadingPolicy:
     def can_finish(self):
         return not self.actions
 
+    def context_state(self):
+        """Trusted cursors for continuation; consumed does not mean analyzed."""
+        from ..core.context_session import jsonable
+
+        return jsonable({"round_index": self.round_index, "version": self.version,
+            "search_stopped": self.search_stopped, "active": self.active,
+            "pending_bodies": self.bodies, "candidates": {aid: {k: v for k, v in record.items()
+                if k in {"work_id", "source_record_id", "source_id", "title"}}
+                for aid, record in self.candidates.items()},
+            "consumed": sorted(self.consumed), "attempted_reads": sorted(self.attempted_reads),
+            "actions": self.actions, "artifact_rounds": self.artifact_rounds,
+            "record_rounds": [[*key, value] for key, value in self.record_rounds.items()],
+            "recovery_fetches": self.recovery_fetches, "issued_options": sorted(self.issued_options)})
+
     @property
     def budget_scope_count(self):
         # Recovery and missing strategy levels must not grant three rounds.

@@ -70,6 +70,8 @@ def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, st
     }
     if config.reviewer is not None and config.reviewer.enabled:
         result["reviewer"] = {"review": config.reviewer.prompt}
+    if config.researcher.harness.compression.mode != "off" and config.context_compressor is not None:
+        result["context_compressor"] = {"compress": config.context_compressor.prompt}
     return result
 
 
@@ -166,15 +168,26 @@ def preflight_config(config: ApplicationConfig, *, environ: Mapping[str, str] | 
 
     roles = {name: getattr(config, name) for name in
              ("researcher", "search_planner", "coordinator", "point_extractor")}
+    if config.researcher.harness.compression.mode != "off":
+        roles["context_compressor"] = config.context_compressor
     if config.reviewer and config.reviewer.enabled:
         roles["reviewer"] = config.reviewer
     elif require_reviewer:
         add("reviewer_required", "reviewer", "This entrypoint requires an enabled Reviewer.")
     if active_roles is not None:
-        unknown_roles = set(active_roles) - set(roles)
+        selected_roles = set(active_roles)
+        if "researcher" in selected_roles and config.researcher.harness.compression.mode != "off":
+            selected_roles.add("context_compressor")
+        unknown_roles = selected_roles - set(roles)
         if unknown_roles:
             add("unknown_active_role", "active_roles", "Requested role is missing or disabled.")
-        roles = {name: role for name, role in roles.items() if name in active_roles}
+        roles = {name: role for name, role in roles.items() if name in selected_roles}
+    if "context_compressor" in roles:
+        for name in ("researcher", "context_compressor"):
+            profile = config.models[getattr(config, name).model.alias]
+            if profile.context_admission.counter != "vllm":
+                add("compression_counter_required", f"models.{getattr(config, name).model.alias}.context_admission",
+                    "Compression requires a configured exact request counter for both roles.")
     def require_capability(alias: str, capability: str, path: str) -> None:
         declared = getattr(config.models[alias].capabilities, capability)
         if declared is not True:
@@ -424,7 +437,8 @@ def prepare_startup(config: ApplicationConfig, *, output_root: Path,
     config_root = Path(__file__).resolve().parent.relative_to(PROJECT_ROOT)
     split_names = {"project": "settings.example.json", "models": "models.example.json",
                    **{role: f"agents/{role}.example.json" for role in
-                      ("researcher", "search_planner", "reviewer", "coordinator", "point_extractor")}}
+                      ("researcher", "search_planner", "reviewer", "coordinator", "point_extractor",
+                       "context_compressor")}}
     generated_config_files = []
     for key, name in split_names.items():
         relative = (Path("source") / config_root / name).as_posix()

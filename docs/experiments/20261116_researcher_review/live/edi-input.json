@@ -1,0 +1,166 @@
+{
+  "case": "EDI",
+  "title": "Aggregating User Preferences while Ensuring Equity, Diversity, and Inclusion using Graph Summarization",
+  "scope": {
+    "subject_paper_id": "MF2033k6lC",
+    "run_id": "fixed-material-retest-20261116-edi",
+    "novelty_point": {
+      "point_id": "NP-1",
+      "claim": "提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络无法处理动态图的问题。",
+      "claim_en": "Proposed a graph representation learning model GSAERU based on graph summarization technology, solving the problem that existing GNN models cannot handle dynamic graphs.",
+      "technical_features": [
+        "引入图摘要技术将原图映射到固定规模的新图中",
+        "通过图自编码器学习节点表征",
+        "利用重构误差训练节点表征"
+      ],
+      "technical_features_en": [
+        "Introduced graph summarization technology to map the original graph to a fixed-size new graph",
+        "Learned node representations using a graph autoencoder",
+        "Trained node representations using reconstruction error"
+      ],
+      "source_locations": [
+        "paper:run-149c76a3657649a6aa07a0f1d24844da:e608cdadd860e54059d2590fe627a8b6ed8fb227ab21ca460d01c35ee0ff2661:abstract"
+      ]
+    },
+    "research_task": {
+      "task_id": "T-1",
+      "novelty_point_id": "NP-1",
+      "task_type": "literature_search",
+      "language": "en",
+      "description": "针对该查新点执行英文文献检索。",
+      "attempt": 1
+    },
+    "search_plan": {
+      "task_id": "T-1",
+      "novelty_point_id": "NP-1",
+      "concepts": [
+        {
+          "concept_id": "C1",
+          "name": "graph summarization",
+          "terms": [
+            "graph summarization"
+          ],
+          "role": "object",
+          "alias": [
+            "graph condensation",
+            "graph coarsening"
+          ],
+          "exclude": [],
+          "importance": 3
+        },
+        {
+          "concept_id": "C2",
+          "name": "graph autoencoder",
+          "terms": [
+            "graph autoencoder"
+          ],
+          "role": "method",
+          "alias": [
+            "GAE"
+          ],
+          "exclude": [],
+          "importance": 3
+        },
+        {
+          "concept_id": "C3",
+          "name": "reconstruction error",
+          "terms": [
+            "reconstruction error"
+          ],
+          "role": "feature",
+          "alias": [
+            "recon error"
+          ],
+          "exclude": [],
+          "importance": 2
+        },
+        {
+          "concept_id": "C4",
+          "name": "dynamic graph",
+          "terms": [
+            "dynamic graph"
+          ],
+          "role": "feature",
+          "alias": [
+            "time-varying graph"
+          ],
+          "exclude": [],
+          "importance": 2
+        },
+        {
+          "concept_id": "C5",
+          "name": "distributed training",
+          "terms": [
+            "distributed training"
+          ],
+          "role": "setting",
+          "alias": [
+            "parallel training"
+          ],
+          "exclude": [],
+          "importance": 1
+        }
+      ],
+      "strategies": [
+        {
+          "strategy_id": "S1",
+          "level": "strict",
+          "expression": "C1 AND C2",
+          "description": "graph summarization AND graph autoencoder",
+          "use_alias": false,
+          "use_exclude": true
+        },
+        {
+          "strategy_id": "S2",
+          "level": "medium",
+          "expression": "C1 AND C2",
+          "description": "graph summarization AND graph autoencoder",
+          "use_alias": true,
+          "use_exclude": true
+        },
+        {
+          "strategy_id": "S3",
+          "level": "broad",
+          "expression": "C1",
+          "description": "graph summarization",
+          "use_alias": true,
+          "use_exclude": true
+        }
+      ],
+      "protected_concept_ids": [
+        "C1"
+      ]
+    },
+    "target_identity": {
+      "title": "面向大规模动态图的图神经网络优化机制研究",
+      "alternate_titles": [],
+      "authors": [],
+      "identifiers": []
+    },
+    "recovery": null
+  },
+  "read": {
+    "namespace": "research_reference",
+    "read_id": "read_4e31baaa37885f78c47a8767",
+    "work_id": "wrk_7331528a977142cf91370d8d",
+    "artifact_id": "art_92fe530b7da620888a2593ac",
+    "role": "abstract",
+    "char_start": 0,
+    "char_end": 1881,
+    "text": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. We address this problem through EDI-constrained graph summarization. User preferences are modeled as a weighted attributed bipartite graph, and a greedy coarsening algorithm iteratively merges user nodes while enforcing three structural EDI criteria: an equity gap constraint ($ΔE$), an intra-list diversity constraint (ILD), and a group inclusion constraint. Rather than correcting fairness after aggregation, our method embeds EDI preservation directly into the graph structure. We evaluate across five datasets spanning four domains: MovieLens 100k and 1M, libimseti.cz, Rate My Professors, and OpenAlex (2018-2023). Our method, AURORA, achieves the largest and most consistent diversity gains over classical voting rules, and on MovieLens 100k at $k = 20$ it simultaneously improves all three EDI criteria over both Borda and Condorcet. On Rate My Professors, it combines high diversity (ILD = 0.808) with the highest female item representation (60%), at a moderate equity cost, and it achieves the lowest equity gap ($ΔE = 0.031$) on OpenAlex, where Borda-based methods recommend zero female authors. On libimseti.cz, the only dataset where the sensitive attribute is present on both sides of the bipartite graph, our method does not reduce the equity gap, a limitation we connect to prior findings that demographic parity is not always an appropriate target. These results demonstrate that embedding EDI constraints into aggregation structure yields more robust fairness-diversity trade-offs than post-hoc approaches.",
+    "has_more": false,
+    "sha256": "bc0341a7332ded59b3812d2ca9be63f9b4262ec5ccb293b5df2c9133dd061088"
+  },
+  "source_stage": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/runtime/run-149c76a3657649a6aa07a0f1d24844da/stages/0013_research_card/input.json",
+  "source_request": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/runtime/run-149c76a3657649a6aa07a0f1d24844da/stages/0008_run_research_task/input.json",
+  "source_attempt": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/research-runs/NP-1/T-1/attempt-1.json",
+  "artifact_file": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/references/documents/wrk_7331528a977142cf91370d8d/art_92fe530b7da620888a2593ac.txt",
+  "validation": {
+    "full_read_match": true,
+    "read_id_match": true,
+    "artifact_hash_match": true,
+    "original_range_match": true,
+    "request_semantics_match": true,
+    "search_plan_match": true
+  }
+}

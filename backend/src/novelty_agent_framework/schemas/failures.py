@@ -48,6 +48,7 @@ class FailureCode(StrEnum):
     MODEL_TRANSPORT = "model.transport"
     MODEL_CONTEXT_LIMIT = "model.context_limit"
     MODEL_CONTEXT_UNAVAILABLE = "model.context_unavailable"
+    MODEL_CONTEXT_COMPRESSION = "model.context.compression_stopped"
     MODEL_OUTPUT_SCHEMA = "model.output_schema"
     MODEL_OUTPUT_REFERENCE = "model.output_reference"
     MODEL_USAGE_UNAVAILABLE = "model.usage_unavailable"
@@ -269,6 +270,7 @@ FAILURE_CATALOG = MappingProxyType({
     FailureCode.MODEL_TRANSPORT: D("model", "network", (A.RESTORE_CHECKPOINT, A.RETRY_REQUEST, A.STOP), 1, effect="blocks_point"),
     FailureCode.MODEL_CONTEXT_LIMIT: D("model", "context", (A.RESTORE_CHECKPOINT, A.STOP), effect="blocks_point"),
     FailureCode.MODEL_CONTEXT_UNAVAILABLE: D("model", "context", (A.MANUAL, A.STOP), effect="blocks_point"),
+    FailureCode.MODEL_CONTEXT_COMPRESSION: D("model", "context", (A.MANUAL, A.STOP), effect="blocks_point"),
     FailureCode.MODEL_OUTPUT_SCHEMA: D("model", "contract", (A.REPAIR_OUTPUT, A.STOP), 1, True, "blocks_point"),
     FailureCode.MODEL_OUTPUT_REFERENCE: D("reviewer", "integrity", (A.REPAIR_OUTPUT, A.STOP), 1, True, "blocks_point"),
     FailureCode.MODEL_USAGE_UNAVAILABLE: D("runtime", "unknown", (A.NONE,), effect="accounting_unknown"),
@@ -580,6 +582,7 @@ _FAILURE_FAMILY_DESCRIPTIONS = {
     FailureCode.MODEL_TRANSPORT: '模型传输或响应边界失败，尚未细分',
     FailureCode.MODEL_CONTEXT_LIMIT: '模型请求超出已知上下文限制',
     FailureCode.MODEL_CONTEXT_UNAVAILABLE: '上下文计数或准入信息不可用',
+    FailureCode.MODEL_CONTEXT_COMPRESSION: '上下文压缩或容量校验失败，保留恢复记录并受控停止',
     FailureCode.MODEL_OUTPUT_SCHEMA: '模型输出不满足结构契约',
     FailureCode.MODEL_OUTPUT_REFERENCE: '模型输出的引用、对象或范围绑定无效',
     FailureCode.MODEL_USAGE_UNAVAILABLE: '模型供应商未返回可核对用量',

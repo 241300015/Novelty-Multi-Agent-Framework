@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "case": "EDI",
+      "status": "failed",
+      "model_starts": 1,
+      "generation_requests": 0,
+      "usage": [],
+      "cards": 0,
+      "evidence": 0,
+      "protocol_checks": {
+        "exact_quote_bindings": null,
+        "only_current_candidate": true,
+        "no_tools": true,
+        "accepted_draft": false
+      },
+      "technical_quality": "pending manual review",
+      "failures": [
+        {
+          "schema_version": 1,
+          "event_id": "failure_bba37ece6ab842762255344e",
+          "code": "model.config.credential_missing",
+          "layer": "model",
+          "category": "config",
+          "scope": {
+            "node": "researcher.card_generation",
+            "paper_id": "MF2033k6lC",
+            "run_id": "fixed-material-retest-20261116-edi",
+            "point_id": "NP-1",
+            "task_id": "T-1",
+            "attempt": null,
+            "card_id": null,
+            "artifact_id": null,
+            "provider": null,
+            "feature_ids": []
+          },
+          "execution_status": "incomplete",
+          "semantic_status": "not_adjudicated",
+          "retry": {
+            "allowed": true,
+            "max_additional_attempts": 1,
+            "requires_input_change": false,
+            "retry_after_seconds": null
+          },
+          "recovery": "restore_checkpoint",
+          "conclusion_effect": "blocks_point",
+          "evidence_refs": [],
+          "cause_event_ids": [],
+          "message": "缺少模型 API Key，请配置 NOVELTY_API_KEY 或 LLM_API_KEY"
+        }
+      ]
+    }
+  ],
+  "generation_call_cap": 6,
+  "search_requests": 0,
+  "paid_api_requests": 0,
+  "cost_note": "Local model only; zero paid API calls. Local compute is not claimed free.",
+  "stopped_reason": "measurement, transport, or budget error; no further case dispatched",
+  "phase_counts": {
+    "START": 1,
+    "CONTEXT_MEASUREMENT_REQUEST": 3,
+    "CONTEXT_MEASUREMENT_RESPONSE": 3,
+    "CONTEXT_ADMISSION": 1,
+    "COMPLETE": 1
+  },
+  "generation_requests": 0,
+  "measurement_requests": 3,
+  "total_http_requests": 3,
+  "token_usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "input_files_unchanged": true
+}

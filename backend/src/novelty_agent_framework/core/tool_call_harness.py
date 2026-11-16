@@ -16,6 +16,8 @@ Business tool implementations do not belong here.
 from __future__ import annotations
 
 import json
+import hashlib
+import asyncio
 import time
 import uuid
 from dataclasses import dataclass, field, replace
@@ -34,6 +36,7 @@ from ..schemas import ResearcherToolObservation
 from ..schemas.failures import FailureCode as C, CodedFailure
 from .failure_classification import model_failure_code
 from .runtime_artifacts import current_runtime_artifacts
+from .context_session import ContextFrame, ContextSource, jsonable
 
 HarnessEventKind = Literal[
     "initial_user_message",
@@ -156,28 +159,41 @@ class ToolCallHarness:
 
     async def run(
         self, *, system_prompt: str, initial_user_message: str,
-        scope: Any, options: ModelCallOptions | None = None,
+        scope: Any, options: ModelCallOptions | None = None, context_session=None,
     ) -> ToolCallHarnessResult:
         log: list[ToolCallHarnessEvent] = []
         try:
-            return await self._run(
+            result = await self._run(
                 system_prompt=system_prompt, initial_user_message=initial_user_message,
-                scope=scope, options=options, log=log,
+                scope=scope, options=options, log=log, context_session=context_session,
             )
         except ToolCallBudgetExhausted as exc:
             if not self.config.finalize_on_budget:
+                if context_session is not None:
+                    context_session.finish(exc.trace)
                 raise
-            return await self._finalize(system_prompt, exc, options)
-        except ToolCallHarnessError:
+            result = await self._finalize(system_prompt, exc, options, context_session=context_session)
+        except ToolCallHarnessError as exc:
+            if context_session is not None:
+                context_session.finish(exc.trace)
             raise
         except Exception as exc:
             # Policy/bookkeeping failures must not discard completed tool work.
             # BaseException (cancellation or refused model switching) still aborts.
             detail = f"Harness failed: {type(exc).__name__}: {exc}"
             _append_error(log, detail, C.UNKNOWN)
+            if context_session is not None:
+                context_session.finish(log)
             raise ToolCallHarnessError(detail, trace=tuple(log)) from exc
+        except asyncio.CancelledError:
+            if context_session is not None:
+                context_session.finish(log)
+            raise
+        if context_session is not None:
+            context_session.finish(result.trace)
+        return result
 
-    async def _finalize(self, system_prompt, error, options):
+    async def _finalize(self, system_prompt, error, options, *, context_session=None):
         # Complete any outstanding assistant/tool pair before appending a user turn.
         log = list(error.trace)
         pending = {}
@@ -207,14 +223,19 @@ class ToolCallHarness:
             context = _build_context(system_prompt, tuple(log))
             if self.config.runtime_state_projection and error.runtime_state is not None:
                 context = _with_runtime_state(context, error.runtime_state)
-            response = await self.model_client.acomplete(
-                context,
-                options=replace(options or ModelCallOptions(), tools=(), tool_choice="none"),
-            )
+            final_options = replace(options or ModelCallOptions(), tools=(), tool_choice="none")
+            if context_session is None:
+                response = await self.model_client.acomplete(context, options=final_options)
+            else:
+                frame = _context_frame(context, len(context), log, error.runtime_state or {})
+                response = await context_session.complete(self.model_client, frame, options=final_options,
+                    turn=1 + sum(e.kind == "assistant_response" for e in log))
             if response.tool_calls:
                 raise CodedFailure(C.HARNESS_NATIVE_CALL, "finalization attempted a tool call")
         except Exception as exc:
             _append_error(log, f"budget finalization failed: {type(exc).__name__}: {exc}", model_failure_code(exc))
+            if context_session is not None:
+                context_session.finish(log)
             raise ToolCallHarnessError("budget finalization failed", trace=tuple(log)) from exc
         log.append(ToolCallHarnessEvent(kind="assistant_response", message=ChatMessage(
             role="assistant", content=response.content,
@@ -230,6 +251,7 @@ class ToolCallHarness:
     async def _run(
         self, *, system_prompt: str, initial_user_message: str,
         scope: Any, log: list[ToolCallHarnessEvent], options: ModelCallOptions | None = None,
+        context_session=None,
     ) -> ToolCallHarnessResult:
         log.append(
             ToolCallHarnessEvent(
@@ -274,6 +296,8 @@ class ToolCallHarness:
                 deadline=getattr(self.model_client, "deadline", None))
             if scoped_budgets:
                 state["budget"]["remaining_per_tool_by_round"] = scope_budgets()
+            if context_session is not None and policy is not None and hasattr(policy, "context_state"):
+                state["reading_policy"] = policy.context_state()
             return state
 
         def budget_error(detail, code):
@@ -289,7 +313,7 @@ class ToolCallHarness:
             )
             return ToolCallBudgetExhausted(detail, trace=tuple(log), runtime_state=(
                 projected_state(remaining_turns=0, phase="finalization", stop_reason=detail)
-                if self.config.runtime_state_projection else None))
+                if self.config.runtime_state_projection or context_session is not None else None))
 
         exploration_turns = config.max_turns - int(self.config.reserve_final_turn)
         if exploration_turns < 1:
@@ -325,6 +349,7 @@ class ToolCallHarness:
                     **({"remaining_per_tool_by_round": scope_budgets()} if scoped_budgets else {}),
                     "instruction": "Finish within the remaining exploration budget; a reserved tool-free final turn follows if needed.",
                 }))
+            base_context_size = len(context)
             if policy is not None:
                 if self.config.text_choices:
                     choices = policy.choices()
@@ -344,9 +369,13 @@ class ToolCallHarness:
                         "arguments. Earlier tool names/options are not callable now. You may finish "
                         "with the required JSON when the menu is empty; complete pending stages first.")
             try:
-                response = await self.model_client.acomplete(
-                    context, options=call_options
-                )
+                if context_session is None:
+                    response = await self.model_client.acomplete(context, options=call_options)
+                else:
+                    frame = _context_frame(context, base_context_size, log,
+                        projected_state(remaining_turns=exploration_turns - turn + 1))
+                    response = await context_session.complete(self.model_client, frame,
+                                                             options=call_options, turn=turn)
             except Exception as exc:
                 _append_error(log, f"model call failed: {type(exc).__name__}: {exc}", model_failure_code(exc))
                 raise ToolCallHarnessError(
@@ -837,6 +866,31 @@ def _build_context(
         in {"initial_user_message", "assistant_response", "tool_result"}
     )
     return messages
+
+
+def _context_frame(context, base_size, trace, state):
+    """Adapt this harness without imposing its tool protocol on other agents."""
+    history = tuple(_build_context("", tuple(trace))[2:])
+    sources = {}
+    message_count = 0
+    for event in trace:
+        if event.message is not None and event.kind in {
+            "initial_user_message", "assistant_response", "tool_result"
+        }:
+            message_count += 1
+        observation = event.observation
+        if observation is None or observation.tool_name != "reader" or not observation.succeeded:
+            continue
+        for row in _reader_results(observation):
+            if not row.get("text"):
+                continue
+            binding = {key: value for key, value in row.items() if key != "text"}
+            binding["text_sha256"] = hashlib.sha256(row["text"].encode()).hexdigest()
+            sources[f"r{len(sources)}"] = ContextSource(binding=binding, text=row["text"],
+                                                       history_end=message_count - 1)
+    return ContextFrame(prefix=tuple(context[:base_size - len(history)]), history=history,
+                        suffix=tuple(context[base_size:]), state=jsonable(state),
+                        sources=sources, raw_trace=jsonable(trace))
 
 
 def _serialize_tool_result(model_context: dict) -> str:

@@ -1,0 +1,22 @@
+{
+  "alias": "fixed-material-local",
+  "model": "qwen2.5-7b-instruct",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "api_key": "[configured]",
+  "provider": "openai_compatible",
+  "context_window": 32768,
+  "supported_params": [],
+  "defaults": {
+    "temperature": 0,
+    "max_tokens": 4096,
+    "timeout_seconds": 90
+  },
+  "context_admission": {
+    "mode": "enforce",
+    "counter": "vllm",
+    "on_unavailable": "reject",
+    "timeout_seconds": 5.0,
+    "tokenize_path": "/tokenize",
+    "vllm_tools_mode": "v0_8_5_kwargs"
+  }
+}

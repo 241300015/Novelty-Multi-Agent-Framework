@@ -1,0 +1,88 @@
+{
+  "built": {
+    "evidence": [],
+    "evidence_cards": [],
+    "warnings": [
+      "Card generation failed for wrk_7331528a977142cf91370d8d: 缺少模型 API Key，请配置 NOVELTY_API_KEY 或 LLM_API_KEY"
+    ],
+    "rejections": [],
+    "correction_rejections": [],
+    "correction_failure": null
+  },
+  "failures": [
+    {
+      "schema_version": 1,
+      "event_id": "failure_bba37ece6ab842762255344e",
+      "code": "model.config.credential_missing",
+      "layer": "model",
+      "category": "config",
+      "scope": {
+        "node": "researcher.card_generation",
+        "paper_id": "MF2033k6lC",
+        "run_id": "fixed-material-retest-20261116-edi",
+        "point_id": "NP-1",
+        "task_id": "T-1",
+        "attempt": null,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": true,
+        "max_additional_attempts": 1,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "restore_checkpoint",
+      "conclusion_effect": "blocks_point",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "缺少模型 API Key，请配置 NOVELTY_API_KEY 或 LLM_API_KEY"
+    }
+  ],
+  "audit": [
+    {
+      "namespace": "research_reference",
+      "work_id": "wrk_7331528a977142cf91370d8d",
+      "status": "failed",
+      "options": {
+        "span_ff9737808adccbeb0862b779": {
+          "read_id": "read_4e31baaa37885f78c47a8767",
+          "artifact_id": "art_92fe530b7da620888a2593ac",
+          "sha256": "bc0341a7332ded59b3812d2ca9be63f9b4262ec5ccb293b5df2c9133dd061088",
+          "char_start": 0,
+          "char_end": 790,
+          "text_sha256": "9ecd1b440209347729db108691133a6db7cadb073dd4d199324fd79bbe0d1b40"
+        },
+        "span_dd882864de27636431ef9098": {
+          "read_id": "read_4e31baaa37885f78c47a8767",
+          "artifact_id": "art_92fe530b7da620888a2593ac",
+          "sha256": "bc0341a7332ded59b3812d2ca9be63f9b4262ec5ccb293b5df2c9133dd061088",
+          "char_start": 791,
+          "char_end": 1587,
+          "text_sha256": "8ffed4cb0fa8f54688d794e1ae3b3ebffb9ed16a1559e9f4ce997ca82f6b3636"
+        },
+        "span_71480e8b2b10f7f444e959d4": {
+          "read_id": "read_4e31baaa37885f78c47a8767",
+          "artifact_id": "art_92fe530b7da620888a2593ac",
+          "sha256": "bc0341a7332ded59b3812d2ca9be63f9b4262ec5ccb293b5df2c9133dd061088",
+          "char_start": 1588,
+          "char_end": 1881,
+          "text_sha256": "9f07ee20ae6b359ae25edfbc9b6d28047bc5efce48925ed1c64431cbd87133dc"
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1
+        }
+      ],
+      "excluded_reads": [],
+      "code": "model.config.credential_missing",
+      "error": "缺少模型 API Key，请配置 NOVELTY_API_KEY 或 LLM_API_KEY"
+    }
+  ],
+  "steps": 1
+}

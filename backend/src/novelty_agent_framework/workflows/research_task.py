@@ -8,6 +8,7 @@ from ..core.failure_classification import output_failure_code, model_failure_cod
 
 import json
 import re
+import uuid
 from pathlib import Path
 from dataclasses import dataclass, field, replace
 
@@ -31,6 +32,8 @@ from .candidate_audit import build_candidate_audit
 from .research_reading_policy import ResearchReadingPolicy
 from ..tools.recovery_registry import RecoveryToolRegistry
 from ..schemas.failures import FailureEvent, FailureScope, FailureCode, make_failure
+from ..schemas.context_memory import ContextCompressionPolicy
+from ..core.context_session import ContextSession
 
 
 def _extract_finish_json(content: str | None) -> str:
@@ -76,6 +79,7 @@ class TaskResearcherConfig:
     runtime_state_projection: bool = False
     guided_reading: bool = False
     text_choices: bool = False
+    compression: ContextCompressionPolicy = field(default_factory=ContextCompressionPolicy)
 
     def __post_init__(self) -> None:
         if self.text_choices and not self.guided_reading:
@@ -98,12 +102,17 @@ class TaskResearcherWorkflow:
         *,
         prompts: PromptLibrary | None = None,
         config: TaskResearcherConfig | None = None,
+        context_compressor=None,
     ) -> None:
         self.model_client = model_client
         self.tools = tool_registry
         self.evidence_builder = evidence_builder
         self.prompts = prompts
         self.config = config or TaskResearcherConfig()
+        self.context_compressor = context_compressor
+        if self.config.compression.mode != "off":
+            if context_compressor is None or not hasattr(model_client, "ameasure_request"):
+                raise ValueError("compression requires a compressor and exact request measurement")
         self.harness = ToolCallHarness(
             model_client,
             tool_registry,
@@ -134,32 +143,44 @@ class TaskResearcherWorkflow:
         harness = (ToolCallHarness(self.model_client, registry, config=self.harness.config,
                                    action_policy_factory=self.harness.action_policy_factory)
                    if checkpoint or request.recovery is not None else self.harness)
-        result, trace = await self._research(request, harness=harness)
+        session = None
+        if self.config.compression.mode != "off":
+            invocation_id = uuid.uuid4().hex
+            session = ContextSession(scope={"request": request.model_dump(mode="json"),
+                "invocation_id": invocation_id}, directory=(self.evidence_builder.reference_store.output_root /
+                "context-sessions" / invocation_id), policy=self.config.compression,
+                compressor=self.context_compressor)
+        result, trace = await self._research(request, harness=harness, context_session=session)
         if checkpoint is not None:
             result = checkpoint.merge_into(result)
         failures = [*result.execution_failures, *(failure for bundle in result.research_bundles for failure in bundle.execution_failures),
                     *_observed_tool_failures(trace, request)]
-        return result.model_copy(update={"harness_diagnostics": _harness_diagnostics(trace, request),
+        result = result.model_copy(update={"harness_diagnostics": _harness_diagnostics(trace, request),
                                         "execution_failures": list({f.event_id:f for f in failures}.values()),
                                         "search_executions": _search_audit(trace), "candidate_audit": build_candidate_audit(
             trace, result.read_results, result.evidence, result.evidence_cards,
             interrupted=result.status == TaskResearchStatus.PARTIAL,
         )})
+        if session is not None:
+            session.record_result(result)
+        return result
 
     def recover_checkpoint(self, request: TaskResearchRequest, *, invocation_id: str) -> TaskResearchResult:
         """Explicit recovery only; no task is restarted and no verdict is promoted."""
         return EvidenceCheckpointSession.recover(self.evidence_builder, request,
                                                 invocation_id=invocation_id)
 
-    async def _research(self, request: TaskResearchRequest, *, harness=None):
+    async def _research(self, request: TaskResearchRequest, *, harness=None, context_session=None):
         request = TaskResearchRequest.model_validate(request)
         system_prompt, user_message = self._render_prompt(request, tool_names=(harness or self.harness).registry.names)
+        repair_client = context_session.fixed_client(self.model_client) if context_session else self.model_client
         try:
             harness_result = await (harness or self.harness).run(
                 system_prompt=with_chinese_explanations(system_prompt),
                 initial_user_message=user_message,
                 scope=request,
                 options=self.config.model_options,
+                **({"context_session": context_session} if context_session is not None else {}),
             )
         except ToolCallHarnessError as exc:
             reads, read_warnings = _trusted_reads(exc.trace)
@@ -192,7 +213,7 @@ class TaskResearcherWorkflow:
                 draft, format_warnings = _parse_finish(harness_result.final_content)
             except (ValidationError, ValueError):
                 format_turns = 1
-                repaired = await repair_json(self.model_client, harness_result.final_content,
+                repaired = await repair_json(repair_client, harness_result.final_content,
                                              ResearchFinishDraft.model_json_schema(), self.config.model_options)
                 draft, format_warnings = _parse_finish(repaired)
                 format_warnings.append("single format repair recovered ResearchFinishDraft")
@@ -227,7 +248,7 @@ class TaskResearcherWorkflow:
         if repairable:
             correction_turns = 1
             built = await self._correct_rejected_cards(
-                draft, built.model_copy(update={"rejections": repairable}), reads, request,
+                draft, built.model_copy(update={"rejections": repairable}), reads, request, client=repair_client,
             )
         stop_warnings = ([f"research stopped; finalization completed: {harness_result.stop_reason}"]
                          if harness_result.stop_reason else [])
@@ -249,7 +270,7 @@ class TaskResearcherWorkflow:
                 occurrence_id="exploration-finalization")] if harness_result.stop_reason else []),
         ), harness_result.trace
 
-    async def _correct_rejected_cards(self, draft, built, reads, request):
+    async def _correct_rejected_cards(self, draft, built, reads, request, *, client=None):
         payload = {
             "novelty_point": _project_novelty_point(request.novelty_point),
             "rejected_cards": [
@@ -260,7 +281,7 @@ class TaskResearcherWorkflow:
             "finish_schema": ResearchFinishDraft.model_json_schema(),
         }
         try:
-            response = await self.model_client.acomplete([
+            response = await (client or self.model_client).acomplete([
                 ChatMessage(role="system", content=with_chinese_explanations(
                     "Correct only the rejected evidence drafts. No tools are available. "
                     "Copy quotes verbatim from reader_results[].text, preserving LaTeX and punctuation. Group each card by source work. "

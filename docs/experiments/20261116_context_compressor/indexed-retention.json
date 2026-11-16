@@ -1,0 +1,2582 @@
+[
+  {
+    "case": "outputs/context-compressor-20261116/manual-07",
+    "method": "source-bound lexical probes, requires human semantic review",
+    "commits": [
+      {
+        "snapshot": "00041-validated-candidate.json",
+        "checks": [
+          {
+            "probe": "survey_attribution",
+            "source_ref": "r0",
+            "clues_in_notes": true,
+            "clues_in_bound_originals": true
+          },
+          {
+            "probe": "graco_method_count_and_control",
+            "source_ref": "r1",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "cmg_ppr_results",
+            "source_ref": "r2",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "aurora_counterexample",
+            "source_ref": "r3",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "ricci_pool_mechanism",
+            "source_ref": "r4",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_equal_storage",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_evaluation_conditions",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_conditioning_control",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_measured_improvement",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_lpa_gain",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_gnn_tradeoff",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          }
+        ],
+        "notes_hits": 1,
+        "bound_original_hits": 1,
+        "total": 11,
+        "memory": {
+          "source_notes": {
+            "r0": {
+              "kind": "fact",
+              "text": "提出了基于图神经网络（GNN）的图总结方法，并讨论了相关技术的发展。",
+              "citations": [
+                {
+                  "source_ref": "r0",
+                  "quote": "In the past, most graph summarization techniques sought to capture the most important part of a graph statistically. However, today, the high dimensionality and complexity of modern graph data are making deep learning techniques more popular. Hence, this paper presents a comprehensive survey of progress in deep learning summarization techniques that rely on graph neural networks (GNNs)."
+                }
+              ]
+            },
+            "r1": {
+              "kind": "fact",
+              "text": "介绍了图粗化方法及其应用。",
+              "citations": [
+                {
+                  "source_ref": "r1",
+                  "quote": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original."
+                }
+              ]
+            },
+            "r2": {
+              "kind": "fact",
+              "text": "讨论了图粗化的优化问题。",
+              "citations": [
+                {
+                  "source_ref": "r2",
+                  "quote": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization."
+                }
+              ]
+            },
+            "r3": {
+              "kind": "fact",
+              "text": "提出了确保公平性的图总结方法。",
+              "citations": [
+                {
+                  "source_ref": "r3",
+                  "quote": "We address this problem through EDI-constrained graph summarization."
+                }
+              ]
+            },
+            "r4": {
+              "kind": "fact",
+              "text": "介绍了一种基于几何流的图粗化方法。",
+              "citations": [
+                {
+                  "source_ref": "r4",
+                  "quote": "We introduce discrete graph curvature, particularly Ollivier-Ricci curvature, as a measure of higher-order connectivity around an edge."
+                }
+              ]
+            },
+            "r5": {
+              "kind": "fact",
+              "text": "提出了HERALD框架，用于图凝缩。",
+              "citations": [
+                {
+                  "source_ref": "r5",
+                  "quote": "We propose HERALD (High-fidelity Exemplar Retrieval with Adaptive Landmark Distillation), a gradient-free graph condensation framework that adapts the node scoring and feature selection in the condensation pipeline to the graph's measured heterophily."
+                }
+              ]
+            },
+            "r6": {
+              "kind": "fact",
+              "text": "讨论了量子退火算法中的图粗化方法。",
+              "citations": [
+                {
+                  "source_ref": "r6",
+                  "quote": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing."
+                }
+              ]
+            },
+            "r7": {
+              "kind": "fact",
+              "text": "提出了结合图粗化和标签传播的推荐系统方法。",
+              "citations": [
+                {
+                  "source_ref": "r7",
+                  "quote": "In this work, we propose a flexible two-stage diffusion framework that combines graph coarsening with multi-step label propagation in the telecommunications domain."
+                }
+              ]
+            },
+            "r8": {
+              "kind": "fact",
+              "text": "详细介绍了图总结方法的全面调查，包括GNN方法、图强化学习等。",
+              "citations": [
+                {
+                  "source_ref": "r8",
+                  "quote": "Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks."
+                }
+              ]
+            }
+          },
+          "findings": [
+            {
+              "kind": "unknown",
+              "text": "需要进一步研究以确定这些方法是否能够解决现有图神经网络模型无法处理动态图的问题。",
+              "citations": []
+            }
+          ],
+          "unresolved": [
+            {
+              "kind": "unknown",
+              "text": "需要进一步研究以确定这些方法是否能够解决现有图神经网络模型无法处理动态图的问题。",
+              "citations": []
+            }
+          ],
+          "contradictions": [],
+          "unprocessed": [],
+          "next_information": [
+            "需要进一步研究以确定这些方法是否能够解决现有图神经网络模型无法处理动态图的问题。"
+          ]
+        }
+      },
+      {
+        "snapshot": "00048-validated-candidate.json",
+        "checks": [
+          {
+            "probe": "survey_attribution",
+            "source_ref": "r0",
+            "clues_in_notes": true,
+            "clues_in_bound_originals": true
+          },
+          {
+            "probe": "graco_method_count_and_control",
+            "source_ref": "r1",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "cmg_ppr_results",
+            "source_ref": "r2",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "aurora_counterexample",
+            "source_ref": "r3",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "ricci_pool_mechanism",
+            "source_ref": "r4",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_equal_storage",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_evaluation_conditions",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_conditioning_control",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_measured_improvement",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_lpa_gain",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_gnn_tradeoff",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          }
+        ],
+        "notes_hits": 1,
+        "bound_original_hits": 1,
+        "total": 11,
+        "memory": {
+          "source_notes": {
+            "r0": {
+              "kind": "fact",
+              "text": "提出了基于图神经网络（GNN）的图总结方法，并讨论了相关技术的发展。",
+              "citations": [
+                {
+                  "source_ref": "r0",
+                  "quote": "In the past, most graph summarization techniques sought to capture the most important part of a graph statistically. However, today, the high dimensionality and complexity of modern graph data are making deep learning techniques more popular. Hence, this paper presents a comprehensive survey of progress in deep learning summarization techniques that rely on graph neural networks (GNNs)."
+                }
+              ]
+            },
+            "r1": {
+              "kind": "fact",
+              "text": "介绍了图粗化方法及其应用。",
+              "citations": [
+                {
+                  "source_ref": "r1",
+                  "quote": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original."
+                }
+              ]
+            },
+            "r2": {
+              "kind": "fact",
+              "text": "讨论了图粗化的优化问题。",
+              "citations": [
+                {
+                  "source_ref": "r2",
+                  "quote": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization."
+                }
+              ]
+            },
+            "r3": {
+              "kind": "fact",
+              "text": "提出了确保公平性的图总结方法。",
+              "citations": [
+                {
+                  "source_ref": "r3",
+                  "quote": "We address this problem through EDI-constrained graph summarization."
+                }
+              ]
+            },
+            "r4": {
+              "kind": "fact",
+              "text": "介绍了一种基于几何流的图粗化方法。",
+              "citations": [
+                {
+                  "source_ref": "r4",
+                  "quote": "We introduce discrete graph curvature, particularly Ollivier-Ricci curvature, as a measure of higher-order connectivity around an edge."
+                }
+              ]
+            },
+            "r5": {
+              "kind": "fact",
+              "text": "提出了HERALD框架，用于图凝缩。",
+              "citations": [
+                {
+                  "source_ref": "r5",
+                  "quote": "We propose HERALD (High-fidelity Exemplar Retrieval with Adaptive Landmark Distillation), a gradient-free graph condensation framework that adapts the node scoring and feature selection in the condensation pipeline to the graph's measured heterophily."
+                }
+              ]
+            },
+            "r6": {
+              "kind": "fact",
+              "text": "讨论了量子退火算法中的图粗化方法。",
+              "citations": [
+                {
+                  "source_ref": "r6",
+                  "quote": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing."
+                }
+              ]
+            },
+            "r7": {
+              "kind": "fact",
+              "text": "提出了结合图粗化和标签传播的推荐系统方法。",
+              "citations": [
+                {
+                  "source_ref": "r7",
+                  "quote": "In this work, we propose a flexible two-stage diffusion framework that combines graph coarsening with multi-step label propagation in the telecommunications domain."
+                }
+              ]
+            },
+            "r8": {
+              "kind": "fact",
+              "text": "详细介绍了图总结方法的全面调查，包括GNN方法、图强化学习等。",
+              "citations": [
+                {
+                  "source_ref": "r8",
+                  "quote": "Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks."
+                }
+              ]
+            },
+            "r9": {
+              "kind": "unknown",
+              "text": "需要进一步研究以确定这些方法是否能够解决现有图神经网络模型无法处理动态图的问题。",
+              "citations": []
+            },
+            "r10": {
+              "kind": "unknown",
+              "text": "需要进一步研究以确定这些方法是否能够解决现有图神经网络模型无法处理动态图的问题。",
+              "citations": []
+            }
+          },
+          "findings": [
+            {
+              "kind": "unknown",
+              "text": "需要进一步研究以确定这些方法是否能够解决现有图神经网络模型无法处理动态图的问题。",
+              "citations": []
+            }
+          ],
+          "unresolved": [
+            {
+              "kind": "unknown",
+              "text": "需要进一步研究以确定这些方法是否能够解决现有图神经网络模型无法处理动态图的问题。",
+              "citations": []
+            }
+          ],
+          "contradictions": [],
+          "unprocessed": [],
+          "next_information": [
+            "需要进一步研究以确定这些方法是否能够解决现有图神经网络模型无法处理动态图的问题。"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "outputs/context-compressor-20261116/indexed-manual-04",
+    "method": "source-bound lexical probes, requires human semantic review",
+    "commits": [
+      {
+        "snapshot": "00061-validated-candidate.json",
+        "checks": [
+          {
+            "probe": "survey_attribution",
+            "source_ref": "r0",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "graco_method_count_and_control",
+            "source_ref": "r1",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "cmg_ppr_results",
+            "source_ref": "r2",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "aurora_counterexample",
+            "source_ref": "r3",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "ricci_pool_mechanism",
+            "source_ref": "r4",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_equal_storage",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_evaluation_conditions",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_conditioning_control",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_measured_improvement",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_lpa_gain",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_gnn_tradeoff",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          }
+        ],
+        "notes_hits": 0,
+        "bound_original_hits": 0,
+        "total": 11,
+        "memory": {
+          "source_notes": {
+            "r0": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r1": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r2": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r3": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r4": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r5": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r6": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r7": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r8": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            }
+          },
+          "details": {
+            "r0": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r0",
+                    "quote": "As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. "
+                  },
+                  {
+                    "source_ref": "r0",
+                    "quote": "It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. "
+                  }
+                ]
+              }
+            ],
+            "r1": [
+              {
+                "kind": "fact",
+                "text": "method: 定义了图粗化的基本概念及其在图学习中的作用。",
+                "citations": [
+                  {
+                    "source_ref": "r1",
+                    "quote": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. "
+                  },
+                  {
+                    "source_ref": "r1",
+                    "quote": "It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. "
+                  }
+                ]
+              }
+            ],
+            "r2": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了MAX-CUT问题的优化挑战以及Particle Polynomial Relaxation（PPR）方法。",
+                "citations": [
+                  {
+                    "source_ref": "r2",
+                    "quote": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. "
+                  },
+                  {
+                    "source_ref": "r2",
+                    "quote": "We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. "
+                  }
+                ]
+              }
+            ],
+            "r3": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了基于图总结的公平性约束方法。",
+                "citations": [
+                  {
+                    "source_ref": "r3",
+                    "quote": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. "
+                  },
+                  {
+                    "source_ref": "r3",
+                    "quote": "We address this problem through EDI-constrained graph summarization. "
+                  }
+                ]
+              }
+            ],
+            "r4": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图池化操作及其在图卷积神经网络中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r4",
+                    "quote": "Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). "
+                  },
+                  {
+                    "source_ref": "r4",
+                    "quote": "While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of higher-order mutual connections among neighbors. "
+                  }
+                ]
+              }
+            ],
+            "r5": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了HERALD框架，用于基于图粗化的特征选择。",
+                "citations": [
+                  {
+                    "source_ref": "r5",
+                    "quote": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. "
+                  },
+                  {
+                    "source_ref": "r5",
+                    "quote": "Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. "
+                  }
+                ]
+              }
+            ],
+            "r6": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了量子退火中图粗化减少QUBO问题的方法。",
+                "citations": [
+                  {
+                    "source_ref": "r6",
+                    "quote": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. "
+                  },
+                  {
+                    "source_ref": "r6",
+                    "quote": "Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. "
+                  }
+                ]
+              }
+            ],
+            "r7": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了结合图粗化和多步标签传播的电信领域推荐系统方法。",
+                "citations": [
+                  {
+                    "source_ref": "r7",
+                    "quote": "Graph-based recommendations are widely adopted in real-world industrial applications. "
+                  },
+                  {
+                    "source_ref": "r7",
+                    "quote": "However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. "
+                  }
+                ]
+              }
+            ],
+            "r8": [
+              {
+                "kind": "fact",
+                "text": "method: 详细介绍了图总结技术的发展历程和GNN基图总结方法。",
+                "citations": [
+                  {
+                    "source_ref": "r8",
+                    "quote": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks\n\n"
+                  },
+                  {
+                    "source_ref": "r8",
+                    "quote": "I Introduction\n\n"
+                  }
+                ]
+              }
+            ]
+          },
+          "findings": [],
+          "unresolved": [],
+          "contradictions": [],
+          "unprocessed": [],
+          "next_information": [
+            "r9"
+          ]
+        }
+      },
+      {
+        "snapshot": "00071-validated-candidate.json",
+        "checks": [
+          {
+            "probe": "survey_attribution",
+            "source_ref": "r0",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "graco_method_count_and_control",
+            "source_ref": "r1",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "cmg_ppr_results",
+            "source_ref": "r2",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "aurora_counterexample",
+            "source_ref": "r3",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "ricci_pool_mechanism",
+            "source_ref": "r4",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_equal_storage",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_evaluation_conditions",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_conditioning_control",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_measured_improvement",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_lpa_gain",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_gnn_tradeoff",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          }
+        ],
+        "notes_hits": 0,
+        "bound_original_hits": 0,
+        "total": 11,
+        "memory": {
+          "source_notes": {
+            "r0": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r1": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r2": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r3": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r4": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r5": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r6": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r7": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r8": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r9": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r10": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            }
+          },
+          "details": {
+            "r0": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r0",
+                    "quote": "As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. "
+                  },
+                  {
+                    "source_ref": "r0",
+                    "quote": "It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. "
+                  }
+                ]
+              }
+            ],
+            "r1": [
+              {
+                "kind": "fact",
+                "text": "method: 定义了图粗化的基本概念及其在图学习中的作用。",
+                "citations": [
+                  {
+                    "source_ref": "r1",
+                    "quote": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. "
+                  },
+                  {
+                    "source_ref": "r1",
+                    "quote": "It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. "
+                  }
+                ]
+              }
+            ],
+            "r2": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了MAX-CUT问题的优化挑战以及Particle Polynomial Relaxation（PPR）方法。",
+                "citations": [
+                  {
+                    "source_ref": "r2",
+                    "quote": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. "
+                  },
+                  {
+                    "source_ref": "r2",
+                    "quote": "We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. "
+                  }
+                ]
+              }
+            ],
+            "r3": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了基于图总结的公平性约束方法。",
+                "citations": [
+                  {
+                    "source_ref": "r3",
+                    "quote": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. "
+                  },
+                  {
+                    "source_ref": "r3",
+                    "quote": "We address this problem through EDI-constrained graph summarization. "
+                  }
+                ]
+              }
+            ],
+            "r4": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图池化操作及其在图卷积神经网络中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r4",
+                    "quote": "Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). "
+                  },
+                  {
+                    "source_ref": "r4",
+                    "quote": "While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of higher-order mutual connections among neighbors. "
+                  }
+                ]
+              }
+            ],
+            "r5": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了HERALD框架，用于基于图粗化的特征选择。",
+                "citations": [
+                  {
+                    "source_ref": "r5",
+                    "quote": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. "
+                  },
+                  {
+                    "source_ref": "r5",
+                    "quote": "Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. "
+                  }
+                ]
+              }
+            ],
+            "r6": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了量子退火中图粗化减少QUBO问题的方法。",
+                "citations": [
+                  {
+                    "source_ref": "r6",
+                    "quote": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. "
+                  },
+                  {
+                    "source_ref": "r6",
+                    "quote": "Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. "
+                  }
+                ]
+              }
+            ],
+            "r7": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了结合图粗化和多步标签传播的电信领域推荐系统方法。",
+                "citations": [
+                  {
+                    "source_ref": "r7",
+                    "quote": "Graph-based recommendations are widely adopted in real-world industrial applications. "
+                  },
+                  {
+                    "source_ref": "r7",
+                    "quote": "However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. "
+                  }
+                ]
+              }
+            ],
+            "r8": [
+              {
+                "kind": "fact",
+                "text": "method: 详细介绍了图总结技术的发展历程和GNN基图总结方法。",
+                "citations": [
+                  {
+                    "source_ref": "r8",
+                    "quote": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks\n\n"
+                  },
+                  {
+                    "source_ref": "r8",
+                    "quote": "I Introduction\n\n"
+                  }
+                ]
+              }
+            ],
+            "r9": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r9",
+                    "quote": "ries of this method. "
+                  }
+                ]
+              }
+            ],
+            "r10": [
+              {
+                "kind": "fact",
+                "text": "method: 概述了图自编码器在图表示学习中的应用，包括图分类、链接预测和节点分类等任务。",
+                "citations": [
+                  {
+                    "source_ref": "r10",
+                    "quote": "raph clustering, graph classification, and link prediction. "
+                  }
+                ]
+              }
+            ]
+          },
+          "findings": [],
+          "unresolved": [],
+          "contradictions": [],
+          "unprocessed": [],
+          "next_information": [
+            "r11"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "outputs/context-compressor-20261116/indexed-auto-01",
+    "method": "source-bound lexical probes, requires human semantic review",
+    "commits": [
+      {
+        "snapshot": "00061-validated-candidate.json",
+        "checks": [
+          {
+            "probe": "survey_attribution",
+            "source_ref": "r0",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "graco_method_count_and_control",
+            "source_ref": "r1",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "cmg_ppr_results",
+            "source_ref": "r2",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "aurora_counterexample",
+            "source_ref": "r3",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "ricci_pool_mechanism",
+            "source_ref": "r4",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_equal_storage",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_evaluation_conditions",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_conditioning_control",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_measured_improvement",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_lpa_gain",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_gnn_tradeoff",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          }
+        ],
+        "notes_hits": 0,
+        "bound_original_hits": 0,
+        "total": 11,
+        "memory": {
+          "source_notes": {
+            "r0": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r1": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r2": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r3": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r4": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r5": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r6": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r7": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r8": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            }
+          },
+          "details": {
+            "r0": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r0",
+                    "quote": "As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. "
+                  },
+                  {
+                    "source_ref": "r0",
+                    "quote": "It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. "
+                  }
+                ]
+              }
+            ],
+            "r1": [
+              {
+                "kind": "fact",
+                "text": "method: 定义了图粗化的基本概念及其在图学习中的作用。",
+                "citations": [
+                  {
+                    "source_ref": "r1",
+                    "quote": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. "
+                  },
+                  {
+                    "source_ref": "r1",
+                    "quote": "It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. "
+                  }
+                ]
+              }
+            ],
+            "r2": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了最大割问题的敏感性以及粒子多项式松弛方法的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r2",
+                    "quote": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. "
+                  },
+                  {
+                    "source_ref": "r2",
+                    "quote": "We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. "
+                  }
+                ]
+              }
+            ],
+            "r3": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了基于图总结的公平性约束方法。",
+                "citations": [
+                  {
+                    "source_ref": "r3",
+                    "quote": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. "
+                  },
+                  {
+                    "source_ref": "r3",
+                    "quote": "We address this problem through EDI-constrained graph summarization. "
+                  }
+                ]
+              }
+            ],
+            "r4": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图池化操作及其在图卷积神经网络中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r4",
+                    "quote": "Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). "
+                  },
+                  {
+                    "source_ref": "r4",
+                    "quote": "While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of higher-order mutual connections among neighbors. "
+                  }
+                ]
+              }
+            ],
+            "r5": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了HERALD框架，用于图凝缩。",
+                "citations": [
+                  {
+                    "source_ref": "r5",
+                    "quote": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. "
+                  },
+                  {
+                    "source_ref": "r5",
+                    "quote": "Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. "
+                  }
+                ]
+              }
+            ],
+            "r6": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了量子退火中图粗化的应用及其优化。",
+                "citations": [
+                  {
+                    "source_ref": "r6",
+                    "quote": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. "
+                  },
+                  {
+                    "source_ref": "r6",
+                    "quote": "Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. "
+                  }
+                ]
+              }
+            ],
+            "r7": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图粗化在电信领域的推荐系统中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r7",
+                    "quote": "Graph-based recommendations are widely adopted in real-world industrial applications. "
+                  },
+                  {
+                    "source_ref": "r7",
+                    "quote": "However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. "
+                  }
+                ]
+              }
+            ],
+            "r8": [
+              {
+                "kind": "fact",
+                "text": "method: 综述了图总结技术的发展历程，包括基于GNN的方法、图强化学习方法以及公开资源。",
+                "citations": [
+                  {
+                    "source_ref": "r8",
+                    "quote": "I Introduction\n\n"
+                  },
+                  {
+                    "source_ref": "r8",
+                    "quote": "I-A Existing Surveys on Graph Summarization\n\n"
+                  }
+                ]
+              }
+            ]
+          },
+          "findings": [],
+          "unresolved": [],
+          "contradictions": [],
+          "unprocessed": [],
+          "next_information": [
+            "r9"
+          ]
+        }
+      },
+      {
+        "snapshot": "00068-validated-candidate.json",
+        "checks": [
+          {
+            "probe": "survey_attribution",
+            "source_ref": "r0",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "graco_method_count_and_control",
+            "source_ref": "r1",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "cmg_ppr_results",
+            "source_ref": "r2",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "aurora_counterexample",
+            "source_ref": "r3",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "ricci_pool_mechanism",
+            "source_ref": "r4",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_equal_storage",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_evaluation_conditions",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_conditioning_control",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_measured_improvement",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_lpa_gain",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_gnn_tradeoff",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          }
+        ],
+        "notes_hits": 0,
+        "bound_original_hits": 0,
+        "total": 11,
+        "memory": {
+          "source_notes": {
+            "r0": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r1": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r2": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r3": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r4": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r5": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r6": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r7": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r8": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r9": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            }
+          },
+          "details": {
+            "r0": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r0",
+                    "quote": "As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. "
+                  },
+                  {
+                    "source_ref": "r0",
+                    "quote": "It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. "
+                  }
+                ]
+              }
+            ],
+            "r1": [
+              {
+                "kind": "fact",
+                "text": "method: 定义了图粗化的基本概念及其在图学习中的作用。",
+                "citations": [
+                  {
+                    "source_ref": "r1",
+                    "quote": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. "
+                  },
+                  {
+                    "source_ref": "r1",
+                    "quote": "It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. "
+                  }
+                ]
+              }
+            ],
+            "r2": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了最大割问题的敏感性以及粒子多项式松弛方法的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r2",
+                    "quote": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. "
+                  },
+                  {
+                    "source_ref": "r2",
+                    "quote": "We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. "
+                  }
+                ]
+              }
+            ],
+            "r3": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了基于图总结的公平性约束方法。",
+                "citations": [
+                  {
+                    "source_ref": "r3",
+                    "quote": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. "
+                  },
+                  {
+                    "source_ref": "r3",
+                    "quote": "We address this problem through EDI-constrained graph summarization. "
+                  }
+                ]
+              }
+            ],
+            "r4": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图池化操作及其在图卷积神经网络中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r4",
+                    "quote": "Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). "
+                  },
+                  {
+                    "source_ref": "r4",
+                    "quote": "While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of higher-order mutual connections among neighbors. "
+                  }
+                ]
+              }
+            ],
+            "r5": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了HERALD框架，用于图凝缩。",
+                "citations": [
+                  {
+                    "source_ref": "r5",
+                    "quote": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. "
+                  },
+                  {
+                    "source_ref": "r5",
+                    "quote": "Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. "
+                  }
+                ]
+              }
+            ],
+            "r6": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了量子退火中图粗化的应用及其优化。",
+                "citations": [
+                  {
+                    "source_ref": "r6",
+                    "quote": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. "
+                  },
+                  {
+                    "source_ref": "r6",
+                    "quote": "Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. "
+                  }
+                ]
+              }
+            ],
+            "r7": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图粗化在电信领域的推荐系统中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r7",
+                    "quote": "Graph-based recommendations are widely adopted in real-world industrial applications. "
+                  },
+                  {
+                    "source_ref": "r7",
+                    "quote": "However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. "
+                  }
+                ]
+              }
+            ],
+            "r8": [
+              {
+                "kind": "fact",
+                "text": "method: 综述了图总结技术的发展历程，包括基于GNN的方法、图强化学习方法以及公开资源。",
+                "citations": [
+                  {
+                    "source_ref": "r8",
+                    "quote": "I Introduction\n\n"
+                  },
+                  {
+                    "source_ref": "r8",
+                    "quote": "I-A Existing Surveys on Graph Summarization\n\n"
+                  }
+                ]
+              }
+            ],
+            "r9": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r9",
+                    "quote": "ries of this method. "
+                  }
+                ]
+              }
+            ]
+          },
+          "findings": [],
+          "unresolved": [],
+          "contradictions": [],
+          "unprocessed": [],
+          "next_information": [
+            "r10"
+          ]
+        }
+      },
+      {
+        "snapshot": "00075-validated-candidate.json",
+        "checks": [
+          {
+            "probe": "survey_attribution",
+            "source_ref": "r0",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "graco_method_count_and_control",
+            "source_ref": "r1",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "cmg_ppr_results",
+            "source_ref": "r2",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "aurora_counterexample",
+            "source_ref": "r3",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "ricci_pool_mechanism",
+            "source_ref": "r4",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_equal_storage",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_evaluation_conditions",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_conditioning_control",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_measured_improvement",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_lpa_gain",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_gnn_tradeoff",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          }
+        ],
+        "notes_hits": 0,
+        "bound_original_hits": 0,
+        "total": 11,
+        "memory": {
+          "source_notes": {
+            "r0": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r1": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r2": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r3": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r4": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r5": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r6": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r7": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r8": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r9": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r10": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            }
+          },
+          "details": {
+            "r0": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r0",
+                    "quote": "As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. "
+                  },
+                  {
+                    "source_ref": "r0",
+                    "quote": "It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. "
+                  }
+                ]
+              }
+            ],
+            "r1": [
+              {
+                "kind": "fact",
+                "text": "method: 定义了图粗化的基本概念及其在图学习中的作用。",
+                "citations": [
+                  {
+                    "source_ref": "r1",
+                    "quote": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. "
+                  },
+                  {
+                    "source_ref": "r1",
+                    "quote": "It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. "
+                  }
+                ]
+              }
+            ],
+            "r2": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了最大割问题的敏感性以及粒子多项式松弛方法的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r2",
+                    "quote": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. "
+                  },
+                  {
+                    "source_ref": "r2",
+                    "quote": "We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. "
+                  }
+                ]
+              }
+            ],
+            "r3": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了基于图总结的公平性约束方法。",
+                "citations": [
+                  {
+                    "source_ref": "r3",
+                    "quote": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. "
+                  },
+                  {
+                    "source_ref": "r3",
+                    "quote": "We address this problem through EDI-constrained graph summarization. "
+                  }
+                ]
+              }
+            ],
+            "r4": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图池化操作及其在图卷积神经网络中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r4",
+                    "quote": "Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). "
+                  },
+                  {
+                    "source_ref": "r4",
+                    "quote": "While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of higher-order mutual connections among neighbors. "
+                  }
+                ]
+              }
+            ],
+            "r5": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了HERALD框架，用于图凝缩。",
+                "citations": [
+                  {
+                    "source_ref": "r5",
+                    "quote": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. "
+                  },
+                  {
+                    "source_ref": "r5",
+                    "quote": "Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. "
+                  }
+                ]
+              }
+            ],
+            "r6": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了量子退火中图粗化的应用及其优化。",
+                "citations": [
+                  {
+                    "source_ref": "r6",
+                    "quote": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. "
+                  },
+                  {
+                    "source_ref": "r6",
+                    "quote": "Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. "
+                  }
+                ]
+              }
+            ],
+            "r7": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图粗化在电信领域的推荐系统中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r7",
+                    "quote": "Graph-based recommendations are widely adopted in real-world industrial applications. "
+                  },
+                  {
+                    "source_ref": "r7",
+                    "quote": "However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. "
+                  }
+                ]
+              }
+            ],
+            "r8": [
+              {
+                "kind": "fact",
+                "text": "method: 综述了图总结技术的发展历程，包括基于GNN的方法、图强化学习方法以及公开资源。",
+                "citations": [
+                  {
+                    "source_ref": "r8",
+                    "quote": "I Introduction\n\n"
+                  },
+                  {
+                    "source_ref": "r8",
+                    "quote": "I-A Existing Surveys on Graph Summarization\n\n"
+                  }
+                ]
+              }
+            ],
+            "r9": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r9",
+                    "quote": "ries of this method. "
+                  }
+                ]
+              }
+            ],
+            "r10": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图粗化和图卷积神经网络（ConvGNN）在动态图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r10",
+                    "quote": "For instance, Zhang et al. "
+                  },
+                  {
+                    "source_ref": "r10",
+                    "quote": "[56] introduced an LSTM-based approach, a one-stage model called DynGNN. "
+                  }
+                ]
+              },
+              {
+                "kind": "unknown",
+                "text": "具体如何结合图粗化和ConvGNN处理动态图的具体细节",
+                "citations": []
+              }
+            ]
+          },
+          "findings": [],
+          "unresolved": [],
+          "contradictions": [],
+          "unprocessed": [],
+          "next_information": [
+            "r11"
+          ]
+        }
+      },
+      {
+        "snapshot": "00082-validated-candidate.json",
+        "checks": [
+          {
+            "probe": "survey_attribution",
+            "source_ref": "r0",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "graco_method_count_and_control",
+            "source_ref": "r1",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "cmg_ppr_results",
+            "source_ref": "r2",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "aurora_counterexample",
+            "source_ref": "r3",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "ricci_pool_mechanism",
+            "source_ref": "r4",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_equal_storage",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_evaluation_conditions",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_conditioning_control",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_measured_improvement",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_lpa_gain",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_gnn_tradeoff",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          }
+        ],
+        "notes_hits": 0,
+        "bound_original_hits": 0,
+        "total": 11,
+        "memory": {
+          "source_notes": {
+            "r0": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r1": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r2": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r3": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r4": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r5": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r6": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r7": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r8": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r9": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r10": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r11": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            }
+          },
+          "details": {
+            "r0": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r0",
+                    "quote": "As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. "
+                  },
+                  {
+                    "source_ref": "r0",
+                    "quote": "It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. "
+                  }
+                ]
+              }
+            ],
+            "r1": [
+              {
+                "kind": "fact",
+                "text": "method: 定义了图粗化的基本概念及其在图学习中的作用。",
+                "citations": [
+                  {
+                    "source_ref": "r1",
+                    "quote": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. "
+                  },
+                  {
+                    "source_ref": "r1",
+                    "quote": "It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. "
+                  }
+                ]
+              }
+            ],
+            "r2": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了最大割问题的敏感性以及粒子多项式松弛方法的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r2",
+                    "quote": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. "
+                  },
+                  {
+                    "source_ref": "r2",
+                    "quote": "We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. "
+                  }
+                ]
+              }
+            ],
+            "r3": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了基于图总结的公平性约束方法。",
+                "citations": [
+                  {
+                    "source_ref": "r3",
+                    "quote": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. "
+                  },
+                  {
+                    "source_ref": "r3",
+                    "quote": "We address this problem through EDI-constrained graph summarization. "
+                  }
+                ]
+              }
+            ],
+            "r4": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图池化操作及其在图卷积神经网络中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r4",
+                    "quote": "Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). "
+                  },
+                  {
+                    "source_ref": "r4",
+                    "quote": "While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of higher-order mutual connections among neighbors. "
+                  }
+                ]
+              }
+            ],
+            "r5": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了HERALD框架，用于图凝缩。",
+                "citations": [
+                  {
+                    "source_ref": "r5",
+                    "quote": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. "
+                  },
+                  {
+                    "source_ref": "r5",
+                    "quote": "Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. "
+                  }
+                ]
+              }
+            ],
+            "r6": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了量子退火中图粗化的应用及其优化。",
+                "citations": [
+                  {
+                    "source_ref": "r6",
+                    "quote": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. "
+                  },
+                  {
+                    "source_ref": "r6",
+                    "quote": "Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. "
+                  }
+                ]
+              }
+            ],
+            "r7": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图粗化在电信领域的推荐系统中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r7",
+                    "quote": "Graph-based recommendations are widely adopted in real-world industrial applications. "
+                  },
+                  {
+                    "source_ref": "r7",
+                    "quote": "However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. "
+                  }
+                ]
+              }
+            ],
+            "r8": [
+              {
+                "kind": "fact",
+                "text": "method: 综述了图总结技术的发展历程，包括基于GNN的方法、图强化学习方法以及公开资源。",
+                "citations": [
+                  {
+                    "source_ref": "r8",
+                    "quote": "I Introduction\n\n"
+                  },
+                  {
+                    "source_ref": "r8",
+                    "quote": "I-A Existing Surveys on Graph Summarization\n\n"
+                  }
+                ]
+              }
+            ],
+            "r9": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r9",
+                    "quote": "ries of this method. "
+                  }
+                ]
+              }
+            ],
+            "r10": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图粗化和图卷积神经网络（ConvGNN）在动态图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r10",
+                    "quote": "For instance, Zhang et al. "
+                  },
+                  {
+                    "source_ref": "r10",
+                    "quote": "[56] introduced an LSTM-based approach, a one-stage model called DynGNN. "
+                  }
+                ]
+              },
+              {
+                "kind": "unknown",
+                "text": "具体如何结合图粗化和ConvGNN处理动态图的具体细节",
+                "citations": []
+              }
+            ],
+            "r11": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图自编码器的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r11",
+                    "quote": "An autoencoder is a neural network that consists of an encoder and a decoder. "
+                  }
+                ]
+              },
+              {
+                "kind": "unknown",
+                "text": "具体如何结合图粗化和ConvGNN处理动态图的具体细节",
+                "citations": []
+              }
+            ]
+          },
+          "findings": [],
+          "unresolved": [],
+          "contradictions": [],
+          "unprocessed": [],
+          "next_information": [
+            "r12"
+          ]
+        }
+      },
+      {
+        "snapshot": "00089-validated-candidate.json",
+        "checks": [
+          {
+            "probe": "survey_attribution",
+            "source_ref": "r0",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "graco_method_count_and_control",
+            "source_ref": "r1",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "cmg_ppr_results",
+            "source_ref": "r2",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "aurora_counterexample",
+            "source_ref": "r3",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "ricci_pool_mechanism",
+            "source_ref": "r4",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_equal_storage",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "herald_evaluation_conditions",
+            "source_ref": "r5",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_conditioning_control",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "qubo_measured_improvement",
+            "source_ref": "r6",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_lpa_gain",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          },
+          {
+            "probe": "recommendation_gnn_tradeoff",
+            "source_ref": "r7",
+            "clues_in_notes": false,
+            "clues_in_bound_originals": false
+          }
+        ],
+        "notes_hits": 0,
+        "bound_original_hits": 0,
+        "total": 11,
+        "memory": {
+          "source_notes": {
+            "r0": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r1": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r2": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r3": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r4": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r5": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r6": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r7": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r8": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r9": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r10": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r11": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            },
+            "r12": {
+              "kind": "unknown",
+              "text": "已提取候选笔记，尚未认证业务分析完成。",
+              "citations": []
+            }
+          },
+          "details": {
+            "r0": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r0",
+                    "quote": "As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. "
+                  },
+                  {
+                    "source_ref": "r0",
+                    "quote": "It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. "
+                  }
+                ]
+              }
+            ],
+            "r1": [
+              {
+                "kind": "fact",
+                "text": "method: 定义了图粗化的基本概念及其在图学习中的作用。",
+                "citations": [
+                  {
+                    "source_ref": "r1",
+                    "quote": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. "
+                  },
+                  {
+                    "source_ref": "r1",
+                    "quote": "It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. "
+                  }
+                ]
+              }
+            ],
+            "r2": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了最大割问题的敏感性以及粒子多项式松弛方法的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r2",
+                    "quote": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. "
+                  },
+                  {
+                    "source_ref": "r2",
+                    "quote": "We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. "
+                  }
+                ]
+              }
+            ],
+            "r3": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了基于图总结的公平性约束方法。",
+                "citations": [
+                  {
+                    "source_ref": "r3",
+                    "quote": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. "
+                  },
+                  {
+                    "source_ref": "r3",
+                    "quote": "We address this problem through EDI-constrained graph summarization. "
+                  }
+                ]
+              }
+            ],
+            "r4": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图池化操作及其在图卷积神经网络中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r4",
+                    "quote": "Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). "
+                  },
+                  {
+                    "source_ref": "r4",
+                    "quote": "While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of higher-order mutual connections among neighbors. "
+                  }
+                ]
+              }
+            ],
+            "r5": [
+              {
+                "kind": "fact",
+                "text": "method: 提出了HERALD框架，用于图凝缩。",
+                "citations": [
+                  {
+                    "source_ref": "r5",
+                    "quote": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. "
+                  },
+                  {
+                    "source_ref": "r5",
+                    "quote": "Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. "
+                  }
+                ]
+              }
+            ],
+            "r6": [
+              {
+                "kind": "fact",
+                "text": "method: 描述了量子退火中图粗化的应用及其优化。",
+                "citations": [
+                  {
+                    "source_ref": "r6",
+                    "quote": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. "
+                  },
+                  {
+                    "source_ref": "r6",
+                    "quote": "Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. "
+                  }
+                ]
+              }
+            ],
+            "r7": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图粗化在电信领域的推荐系统中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r7",
+                    "quote": "Graph-based recommendations are widely adopted in real-world industrial applications. "
+                  },
+                  {
+                    "source_ref": "r7",
+                    "quote": "However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. "
+                  }
+                ]
+              }
+            ],
+            "r8": [
+              {
+                "kind": "fact",
+                "text": "method: 综述了图总结技术的发展历程，包括基于GNN的方法、图强化学习方法以及公开资源。",
+                "citations": [
+                  {
+                    "source_ref": "r8",
+                    "quote": "I Introduction\n\n"
+                  },
+                  {
+                    "source_ref": "r8",
+                    "quote": "I-A Existing Surveys on Graph Summarization\n\n"
+                  }
+                ]
+              }
+            ],
+            "r9": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图摘要技术的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r9",
+                    "quote": "ries of this method. "
+                  }
+                ]
+              }
+            ],
+            "r10": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图粗化和图卷积神经网络（ConvGNN）在动态图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r10",
+                    "quote": "For instance, Zhang et al. "
+                  },
+                  {
+                    "source_ref": "r10",
+                    "quote": "[56] introduced an LSTM-based approach, a one-stage model called DynGNN. "
+                  }
+                ]
+              },
+              {
+                "kind": "unknown",
+                "text": "具体如何结合图粗化和ConvGNN处理动态图的具体细节",
+                "citations": []
+              }
+            ],
+            "r11": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图自编码器的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r11",
+                    "quote": "An autoencoder is a neural network that consists of an encoder and a decoder. "
+                  }
+                ]
+              },
+              {
+                "kind": "unknown",
+                "text": "具体如何结合图粗化和ConvGNN处理动态图的具体细节",
+                "citations": []
+              }
+            ],
+            "r12": [
+              {
+                "kind": "fact",
+                "text": "method: 介绍了图注意力网络（GAT）的基本概念及其在图表示学习中的应用。",
+                "citations": [
+                  {
+                    "source_ref": "r12",
+                    "quote": "Selective aggregation of informative features, effective fusion of entity and relation features, interpretability, and consideration of computational efficiency.\n\n"
+                  }
+                ]
+              },
+              {
+                "kind": "unknown",
+                "text": "GAT是否能直接处理动态图",
+                "citations": []
+              }
+            ]
+          },
+          "findings": [],
+          "unresolved": [],
+          "contradictions": [],
+          "unprocessed": [],
+          "next_information": [
+            "r13"
+          ]
+        }
+      }
+    ]
+  }
+]

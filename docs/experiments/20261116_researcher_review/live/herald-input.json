@@ -1,0 +1,166 @@
+{
+  "case": "HERALD",
+  "title": "HERALD: High-Fidelity Exemplar Retrieval with Adaptive Landmark Distillation for Heterophily-Aware Graph Condensation",
+  "scope": {
+    "subject_paper_id": "MF2033k6lC",
+    "run_id": "fixed-material-retest-20261116-herald",
+    "novelty_point": {
+      "point_id": "NP-1",
+      "claim": "提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络无法处理动态图的问题。",
+      "claim_en": "Proposed a graph representation learning model GSAERU based on graph summarization technology, solving the problem that existing GNN models cannot handle dynamic graphs.",
+      "technical_features": [
+        "引入图摘要技术将原图映射到固定规模的新图中",
+        "通过图自编码器学习节点表征",
+        "利用重构误差训练节点表征"
+      ],
+      "technical_features_en": [
+        "Introduced graph summarization technology to map the original graph to a fixed-size new graph",
+        "Learned node representations using a graph autoencoder",
+        "Trained node representations using reconstruction error"
+      ],
+      "source_locations": [
+        "paper:run-149c76a3657649a6aa07a0f1d24844da:e608cdadd860e54059d2590fe627a8b6ed8fb227ab21ca460d01c35ee0ff2661:abstract"
+      ]
+    },
+    "research_task": {
+      "task_id": "T-1",
+      "novelty_point_id": "NP-1",
+      "task_type": "literature_search",
+      "language": "en",
+      "description": "针对该查新点执行英文文献检索。",
+      "attempt": 1
+    },
+    "search_plan": {
+      "task_id": "T-1",
+      "novelty_point_id": "NP-1",
+      "concepts": [
+        {
+          "concept_id": "C1",
+          "name": "graph summarization",
+          "terms": [
+            "graph summarization"
+          ],
+          "role": "object",
+          "alias": [
+            "graph condensation",
+            "graph coarsening"
+          ],
+          "exclude": [],
+          "importance": 3
+        },
+        {
+          "concept_id": "C2",
+          "name": "graph autoencoder",
+          "terms": [
+            "graph autoencoder"
+          ],
+          "role": "method",
+          "alias": [
+            "GAE"
+          ],
+          "exclude": [],
+          "importance": 3
+        },
+        {
+          "concept_id": "C3",
+          "name": "reconstruction error",
+          "terms": [
+            "reconstruction error"
+          ],
+          "role": "feature",
+          "alias": [
+            "recon error"
+          ],
+          "exclude": [],
+          "importance": 2
+        },
+        {
+          "concept_id": "C4",
+          "name": "dynamic graph",
+          "terms": [
+            "dynamic graph"
+          ],
+          "role": "feature",
+          "alias": [
+            "time-varying graph"
+          ],
+          "exclude": [],
+          "importance": 2
+        },
+        {
+          "concept_id": "C5",
+          "name": "distributed training",
+          "terms": [
+            "distributed training"
+          ],
+          "role": "setting",
+          "alias": [
+            "parallel training"
+          ],
+          "exclude": [],
+          "importance": 1
+        }
+      ],
+      "strategies": [
+        {
+          "strategy_id": "S1",
+          "level": "strict",
+          "expression": "C1 AND C2",
+          "description": "graph summarization AND graph autoencoder",
+          "use_alias": false,
+          "use_exclude": true
+        },
+        {
+          "strategy_id": "S2",
+          "level": "medium",
+          "expression": "C1 AND C2",
+          "description": "graph summarization AND graph autoencoder",
+          "use_alias": true,
+          "use_exclude": true
+        },
+        {
+          "strategy_id": "S3",
+          "level": "broad",
+          "expression": "C1",
+          "description": "graph summarization",
+          "use_alias": true,
+          "use_exclude": true
+        }
+      ],
+      "protected_concept_ids": [
+        "C1"
+      ]
+    },
+    "target_identity": {
+      "title": "面向大规模动态图的图神经网络优化机制研究",
+      "alternate_titles": [],
+      "authors": [],
+      "identifiers": []
+    },
+    "recovery": null
+  },
+  "read": {
+    "namespace": "research_reference",
+    "read_id": "read_5b75553bb5925b2483719aee",
+    "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+    "artifact_id": "art_5ce76cb72f920a1f9e54f586",
+    "role": "abstract",
+    "char_start": 0,
+    "char_end": 1488,
+    "text": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. We propose HERALD (High-fidelity Exemplar Retrieval with Adaptive Landmark Distillation), a gradient-free graph condensation framework that adapts the node scoring and feature selection in the condensation pipeline to the graph's measured heterophily. HERALD selects features via a joint Fisher-discriminability and activation-density criterion that down-weights aggregated representations on heterophilic graphs, and scores nodes by a weighted combination of prototype representativeness, decision-boundary proximity, and Local Intrinsic Dimensionality (LID), where the weights are driven by a smooth sigmoid function of the heterophily ratio. Nodes are then assembled into a condensed subgraph through score-ordered BFS expansion, Personalised PageRank pruning, and class rebalancing, all at an identical storage budget to BONSAI, enabling direct comparison. Experiments on eight benchmark datasets spanning homophilic and heterophilic settings show that HERALD matches or outperforms state-of-the-art condensers on heterophilic graphs and remains competitive on homophilic ones across four GNN architectures.",
+    "has_more": false,
+    "sha256": "ee69950f321d5f7b0af5ee63d7b57cd69e43556b0cfa5bd5bdec5ff62237e28d"
+  },
+  "source_stage": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/runtime/run-149c76a3657649a6aa07a0f1d24844da/stages/0015_research_card/input.json",
+  "source_request": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/runtime/run-149c76a3657649a6aa07a0f1d24844da/stages/0008_run_research_task/input.json",
+  "source_attempt": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/research-runs/NP-1/T-1/attempt-1.json",
+  "artifact_file": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/references/documents/wrk_a5cdb86b4b08b34e23d7636c/art_5ce76cb72f920a1f9e54f586.txt",
+  "validation": {
+    "full_read_match": true,
+    "read_id_match": true,
+    "artifact_hash_match": true,
+    "original_range_match": true,
+    "request_semantics_match": true,
+    "search_plan_match": true
+  }
+}

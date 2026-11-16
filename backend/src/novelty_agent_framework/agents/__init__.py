@@ -1,4 +1,5 @@
 from .coordinator import NoveltyCoordinatorAgent
+from .context_compressor import ContextCompressorAgent
 from .demo import (
     DemoCoordinator,
     DemoQueryAdapter,
@@ -22,6 +23,7 @@ from .research import NoveltyResearchAgent
 from .search_planner import SearchPlannerAgent, SearchPlannerExhaustedError
 
 __all__ = [
+    "ContextCompressorAgent",
     "DemoPointExtractor",
     "DemoQueryAdapter",
     "DefaultEvidenceValidator",

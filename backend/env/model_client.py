@@ -187,6 +187,14 @@ class ChatMessage:
 
 
 @dataclass(frozen=True)
+class ModelRequestConstraint:
+    """Internal admission contract; never serialized to the provider."""
+
+    payload_sha256: str
+    safety_margin: int = 0
+
+
+@dataclass(frozen=True)
 class ModelCallOptions:
     temperature: float | None = None
     max_tokens: int | None = None
@@ -197,6 +205,7 @@ class ModelCallOptions:
     tools: Sequence[ToolDefinition] | None = None
     tool_choice: str | Mapping[str, Any] | None = None
     extra_body: Mapping[str, Any] = field(default_factory=dict)
+    request_constraint: ModelRequestConstraint | None = None
 
 
 @dataclass(frozen=True)
@@ -304,6 +313,37 @@ class OpenAICompatibleChatClient:
         self._token_counter = token_counter
         self._context_measurement_mismatch: dict[str, Any] | None = None
 
+    def prepare_request(self, messages, *, options=None) -> dict[str, Any]:
+        """The same frozen payload used by measurement, tracing and transport."""
+        return json.loads(json.dumps(self._build_payload(messages, options or ModelCallOptions()),
+                                     ensure_ascii=False))
+
+    def _admission(self, payload, *, observe=None, enforce=False):
+        from dataclasses import replace
+
+        config = self.profile.context_admission
+        if enforce:
+            config = replace(config, mode="enforce", on_unavailable="reject")
+        counter = self._token_counter
+        if counter is None and config.counter == "vllm":
+            counter = lambda value: count_vllm_tokens(value,
+                base_url=self.profile.base_url, api_key=self.profile.api_key,
+                config=config, observe=observe)
+        if self._context_measurement_mismatch is not None:
+            def invalid_counter(_payload):
+                raise ContextMeasurementUnavailable("prior_measurement_usage_mismatch",
+                    previous=self._context_measurement_mismatch)
+            counter = invalid_counter
+        return evaluate_context_admission(payload, profile_context_window=self.profile.context_window,
+                                          config=config, counter=counter)
+
+    def measure_request(self, messages, *, options=None) -> dict[str, Any]:
+        """Exact preflight without START, generation, fallback or call-budget debit."""
+        return self._admission(self.prepare_request(messages, options=options), enforce=True)
+
+    async def ameasure_request(self, messages, *, options=None):
+        return await asyncio.to_thread(self.measure_request, messages, options=options)
+
     def complete(
         self,
         messages: Sequence[ChatMessage],
@@ -312,7 +352,9 @@ class OpenAICompatibleChatClient:
     ) -> ModelResponse:
         session = model_switch_session.get() or self._switch_session
         session.check(lambda: bool(_async_cancel_event.get() and _async_cancel_event.get().is_set()))
-        if not self._fallback_profiles:
+        # A constrained request has been measured for this exact deployment.
+        # Fail closed on transport errors; changing model needs a new measurement.
+        if not self._fallback_profiles or (options and options.request_constraint is not None):
             return self._complete_once(messages, options=options)
         profiles = (self.profile, *self._fallback_profiles)
         chain = tuple(profile.alias for profile in profiles)
@@ -358,7 +400,7 @@ class OpenAICompatibleChatClient:
         effective_options = options or ModelCallOptions()
         # Snapshot once: count, trace and transport must refer to identical
         # serialized input even if a caller later mutates a defaults mapping.
-        request_payload = json.loads(json.dumps(self._build_payload(messages, effective_options), ensure_ascii=False))
+        request_payload = self.prepare_request(messages, options=effective_options)
         request_options = {
             "timeout_seconds": (effective_options.timeout_seconds
                                 if effective_options.timeout_seconds is not None
@@ -380,20 +422,17 @@ class OpenAICompatibleChatClient:
                 except Exception as exc:
                     raise ContextRecordingError("context admission trace could not be recorded") from exc
 
-            config = self.profile.context_admission
-            counter = self._token_counter
-            if counter is None and config.counter == "vllm":
-                counter = lambda payload: count_vllm_tokens(payload,
-                    base_url=self.profile.base_url, api_key=self.profile.api_key,
-                    config=config, observe=measurement_event)
-            if self._context_measurement_mismatch is not None:
-                def invalid_counter(_payload):
-                    raise ContextMeasurementUnavailable("prior_measurement_usage_mismatch",
-                        previous=self._context_measurement_mismatch)
-                counter = invalid_counter
-            admission = evaluate_context_admission(request_payload,
-                profile_context_window=self.profile.context_window, config=config, counter=counter)
-            if config.mode != "off":
+            constraint = effective_options.request_constraint
+            admission = self._admission(request_payload, observe=measurement_event,
+                                        enforce=constraint is not None)
+            if constraint is not None and (
+                constraint.payload_sha256 != admission["payload_sha256"]
+                or not admission["exact"]
+                or admission["requested_total_tokens"] + constraint.safety_margin > admission["effective_context_window"]
+            ):
+                admission.update(decision="reject", code="CONTEXT_LIMIT_EXCEEDED",
+                                 constraint_failure=True)
+            if self.profile.context_admission.mode != "off" or constraint is not None:
                 measurement_event("CONTEXT_ADMISSION", admission)
             if admission["decision"] == "reject":
                 raise ModelContextAdmissionError(admission)

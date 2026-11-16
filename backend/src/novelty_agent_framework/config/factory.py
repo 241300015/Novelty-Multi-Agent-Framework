@@ -26,6 +26,8 @@ from ..agents import (
     SearchPlannerAgent,
 )
 from ..agents.search_plan_compiler import SemanticLimits
+from ..agents.context_compressor import ContextCompressorAgent
+from ..schemas.context_memory import ContextCompressionPolicy
 from ..core.runtime_artifacts import RuntimeDebugConfig
 from ..tools import (
     BaiduSearchBackend,
@@ -440,7 +442,10 @@ def build_workflow(
         tool_registry,
         EvidenceCardBuilder(store),
         prompts=prompts,
+        context_compressor=(_context_compressor(raw.get("context_compressor"), registry, prompts)
+                            if budget_cfg.get("compression", {}).get("mode", "off") != "off" else None),
         config=TaskResearcherConfig(
+            compression=ContextCompressionPolicy.model_validate(budget_cfg.get("compression", {})),
             runtime_state_projection=bool(budget_cfg.get("runtime_state_projection", False)),
             guided_reading=bool(budget_cfg.get("guided_reading", False)),
             text_choices=bool(budget_cfg.get("text_choices", False)),
@@ -714,7 +719,10 @@ def _build_workflow_from_application_config(
         tool_registry,
         EvidenceCardBuilder(store),
         prompts=prompts,
+        context_compressor=(_context_compressor(config.context_compressor.model_dump(mode="python"),
+                            registry, prompts) if researcher.harness.compression.mode != "off" else None),
         config=TaskResearcherConfig(
+            compression=researcher.harness.compression,
             runtime_state_projection=researcher.harness.runtime_state_projection,
             guided_reading=researcher.harness.guided_reading,
             text_choices=researcher.harness.text_choices,
@@ -891,6 +899,14 @@ def _apply_env_overrides(config: dict[str, Any]) -> None:
         if env_value:
             agent_cfg["model"] = env_value
             config.setdefault("configuration_resolution", {}).setdefault("field_sources", {})[f"agents.{role}.model"] = "environment"
+
+
+def _context_compressor(settings, registry, prompts):
+    if settings is None:
+        raise ValueError("context_compressor settings are required")
+    return ContextCompressorAgent(registry.client_for(settings["model"]["alias"]), prompts=prompts,
+                                  memory_protocol=settings.get("memory_protocol", "quotes"),
+                                  prompt_name=settings["prompt"], options=_model_options(settings["model"]))
 
 
 def _model_options(

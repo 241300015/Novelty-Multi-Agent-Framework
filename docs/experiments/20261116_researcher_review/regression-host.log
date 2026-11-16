@@ -1,0 +1,26 @@
+........................................................................ [ 23%]
+.................F...................................................... [ 46%]
+........................................................................ [ 70%]
+........................................................................ [ 93%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+_____ test_projection_replaces_one_state_without_touching_original_history _____
+
+    def test_projection_replaces_one_state_without_touching_original_history():
+        responses = [call("reader", artifact_id="artifact", max_chars=len(TEXT)), ModelResponse(content="done")]
+        off, on = Client(responses), Client(responses)
+        run(off, config=ToolCallHarnessConfig())
+        run(on)
+        for (old_messages, _), (new_messages, _) in zip(off.calls, on.calls, strict=True):
+            state(new_messages)
+>           assert [m for m in new_messages if not (isinstance(m.content, str) and m.content.startswith(RUNTIME_STATE_PREFIX))] == old_messages
+E           assert [ChatMessage(...ll_id='call')] == [ChatMessage(...ll_id='call')]
+E             
+E             At index 3 diff: ChatMessage(role='tool', content='{"arguments": {"artifact_id": "artifact", "max_chars": 47}, "elapsed_ms": 0, "error": null, "payload": {"read_receipts": [{"artifact_id": "artifact", "call_id": "call_df1101eda3774478bb10bc97e8b06bae", "caller": {"card_ids": [], "invocation_id": "694c61d285e24db5baca035abd07689d", "paper_id": null, "point_id": null, "role": "agent", "run_id": null, "task_id": null}, "char_end": 47, "char_start": 0, "material_id": null, "namespace": "ns", "read_id": "read-0-47", "receipt_id": "receipt_80027d45087f43f8ad22d7e2b0b97de5", "...
+E             
+E             ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_context_projection.py:92: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_context_projection.py::test_projection_replaces_one_state_without_touching_original_history
+1 failed, 307 passed in 5.30s

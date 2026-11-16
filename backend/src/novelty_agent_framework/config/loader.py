@@ -19,6 +19,7 @@ DEFAULT_SEARCH_PLANNER_PATH = CONFIG_DIR / "agents" / "search_planner.example.js
 DEFAULT_COORDINATOR_PATH = CONFIG_DIR / "agents" / "coordinator.example.json"
 DEFAULT_POINT_EXTRACTOR_PATH = CONFIG_DIR / "agents" / "point_extractor.example.json"
 DEFAULT_REVIEWER_PATH = CONFIG_DIR / "agents" / "reviewer.example.json"
+DEFAULT_COMPRESSOR_PATH = CONFIG_DIR / "agents" / "context_compressor.example.json"
 
 
 def read_json(path: str | Path) -> dict[str, Any]:
@@ -39,6 +40,7 @@ def load_application_config(
     coordinator_path: str | Path = DEFAULT_COORDINATOR_PATH,
     point_extractor_path: str | Path = DEFAULT_POINT_EXTRACTOR_PATH,
     reviewer_path: str | Path = DEFAULT_REVIEWER_PATH,
+    context_compressor_path: str | Path = DEFAULT_COMPRESSOR_PATH,
     environ: Mapping[str, str] | None = None,
     profile_path: str | Path | None = None,
     overrides: Mapping[str, Any] | None = None,
@@ -51,6 +53,7 @@ def load_application_config(
         "coordinator": read_json(coordinator_path),
         "point_extractor": read_json(point_extractor_path),
         "reviewer": read_json(reviewer_path),
+        "context_compressor": read_json(context_compressor_path),
     }
     values = os.environ if environ is None else environ
     # All callers share: split files < profile < environment < explicit overrides.
@@ -75,6 +78,7 @@ def load_application_config(
         "coordinator": ("NOVELTY_COORDINATOR_MODEL",),
         "point_extractor": ("NOVELTY_POINT_EXTRACTOR_MODEL",),
         "reviewer": ("NOVELTY_REVIEWER_MODEL",),
+        "context_compressor": ("NOVELTY_CONTEXT_COMPRESSOR_MODEL",),
     }.items():
         if any(values.get(name) for name in names):
             origins[f"{role}.model.alias"] = "environment"
@@ -91,7 +95,8 @@ def load_application_config(
     config = ApplicationConfig.model_validate(raw)
     paths = dict(project=project_path, models=models_path, researcher=researcher_path,
                  search_planner=search_planner_path, coordinator=coordinator_path,
-                 point_extractor=point_extractor_path, reviewer=reviewer_path)
+                 point_extractor=point_extractor_path, reviewer=reviewer_path,
+                 context_compressor=context_compressor_path)
     if selected_profile:
         paths["profile"] = selected_profile
     config._resolution = {
@@ -133,6 +138,7 @@ def _apply_model_overrides(raw: dict[str, Any], environ: Mapping[str, str]) -> N
         "coordinator": ("NOVELTY_COORDINATOR_MODEL",),
         "point_extractor": ("NOVELTY_POINT_EXTRACTOR_MODEL",),
         "reviewer": ("NOVELTY_REVIEWER_MODEL",),
+        "context_compressor": ("NOVELTY_CONTEXT_COMPRESSOR_MODEL",),
     }
     for role, names in mapping.items():
         value = next((environ[name] for name in names if environ.get(name)), None)
@@ -166,6 +172,8 @@ def legacy_shape(config: ApplicationConfig) -> dict[str, Any]:
     db = config.researcher.tools.database_search
     return {
         **config.project.model_dump(mode="python"),
+        "context_compressor": (config.context_compressor.model_dump(mode="python")
+                               if config.context_compressor else None),
         "models": {
             alias: item.model_dump(mode="python")
             for alias, item in config.models.items()
@@ -229,6 +237,7 @@ def legacy_shape(config: ApplicationConfig) -> dict[str, Any]:
             },
         },
         "task_researcher": {
+            "compression": config.researcher.harness.compression.model_dump(mode="python"),
             "guided_reading": config.researcher.harness.guided_reading,
             "text_choices": config.researcher.harness.text_choices,
             "runtime_state_projection": config.researcher.harness.runtime_state_projection,

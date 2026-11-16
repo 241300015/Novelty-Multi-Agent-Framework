@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
+from ..schemas.context_memory import ContextCompressionPolicy
 
 
 class ConfigModel(BaseModel):
@@ -63,6 +64,7 @@ class ModelInvocationConfig(ConfigModel):
 
 
 class HarnessConfig(ConfigModel):
+    compression: ContextCompressionPolicy = Field(default_factory=ContextCompressionPolicy)
     guided_reading: bool = True
     text_choices: bool = True
     runtime_state_projection: bool = False
@@ -285,6 +287,12 @@ class ProjectSettingsConfig(ConfigModel):
         return self
 
 
+class ContextCompressorConfig(ConfigModel):
+    model: ModelInvocationConfig
+    prompt: str = "context_compressor/continue"
+    memory_protocol: Literal["quotes", "indexed"] = "quotes"
+
+
 class ApplicationConfig(ConfigModel):
     _resolution: dict[str, Any] = PrivateAttr(default_factory=dict)
     _loaded_values: dict[str, Any] = PrivateAttr(default_factory=dict)
@@ -296,6 +304,7 @@ class ApplicationConfig(ConfigModel):
     reviewer: ReviewerConfig | None = None
     coordinator: CoordinatorConfig
     point_extractor: PointExtractorConfig
+    context_compressor: ContextCompressorConfig | None = None
 
     @model_validator(mode="after")
     def known_model_aliases(self):
@@ -308,6 +317,10 @@ class ApplicationConfig(ConfigModel):
         }
         if self.reviewer is not None and self.reviewer.enabled:
             roles["reviewer"] = self.reviewer.model.alias
+        if self.researcher.harness.compression.mode != "off":
+            if self.context_compressor is None:
+                raise ValueError("enabled compression requires context_compressor config")
+            roles["context_compressor"] = self.context_compressor.model.alias
         unknown = {role: alias for role, alias in roles.items() if alias not in aliases}
         for key in ("ocr_model", "llm_model"):
             alias = self.project.processing.get(key)

@@ -1,0 +1,145 @@
+{
+  "outcome": "three_fixed_material_cases_completed",
+  "head": "832f9a9aac0a4aa4fa4d3c7945e230156b8969f3",
+  "first_attempt": {
+    "outcome": "credential_missing_before_generation",
+    "generation_requests": 0,
+    "measurement_requests": 3
+  },
+  "continuation": "documented-local-key",
+  "generation_requests": 3,
+  "generation_cap": 6,
+  "correction_calls": 0,
+  "measurement_requests": 12,
+  "total_http_requests": 15,
+  "search_requests": 0,
+  "paid_api_requests": 0,
+  "token_usage": {
+    "prompt_tokens": 2728,
+    "completion_tokens": 616,
+    "total_tokens": 3344
+  },
+  "all_generation_measurements_match_provider_usage": true,
+  "all_generation_responses_without_tool_calls": true,
+  "input_files_unchanged": true,
+  "cases": [
+    {
+      "case": "EDI",
+      "status": "completed",
+      "model_starts": 1,
+      "generation_requests": 1,
+      "usage": [
+        {
+          "prompt_tokens": 1035,
+          "total_tokens": 1569,
+          "completion_tokens": 534,
+          "prompt_tokens_details": null
+        }
+      ],
+      "cards": 1,
+      "evidence": 3,
+      "protocol_checks": {
+        "exact_quote_bindings": true,
+        "only_current_candidate": true,
+        "no_tools": true,
+        "accepted_draft": true
+      },
+      "technical_quality": "unsupported_elaboration",
+      "failures": []
+    },
+    {
+      "case": "HERALD",
+      "status": "no_evidence",
+      "model_starts": 1,
+      "generation_requests": 1,
+      "usage": [
+        {
+          "prompt_tokens": 890,
+          "total_tokens": 938,
+          "completion_tokens": 48,
+          "prompt_tokens_details": null
+        }
+      ],
+      "cards": 0,
+      "evidence": 0,
+      "protocol_checks": {
+        "exact_quote_bindings": null,
+        "only_current_candidate": true,
+        "no_tools": true,
+        "accepted_draft": true
+      },
+      "technical_quality": "over_narrow_no_evidence",
+      "failures": []
+    },
+    {
+      "case": "ABC",
+      "status": "no_evidence",
+      "model_starts": 1,
+      "generation_requests": 1,
+      "usage": [
+        {
+          "prompt_tokens": 803,
+          "total_tokens": 837,
+          "completion_tokens": 34,
+          "prompt_tokens_details": null
+        }
+      ],
+      "cards": 0,
+      "evidence": 0,
+      "protocol_checks": {
+        "exact_quote_bindings": null,
+        "only_current_candidate": true,
+        "no_tools": true,
+        "accepted_draft": true
+      },
+      "technical_quality": "over_narrow_no_evidence",
+      "failures": []
+    }
+  ],
+  "independent_binding_checks": [
+    {
+      "case": "EDI",
+      "all_issued_options_match_verified_artifact": true,
+      "all_selected_options_match_current_source": true,
+      "exact_quote_bindings": true
+    },
+    {
+      "case": "HERALD",
+      "all_issued_options_match_verified_artifact": true,
+      "all_selected_options_match_current_source": null,
+      "exact_quote_bindings": null
+    },
+    {
+      "case": "ABC",
+      "all_issued_options_match_verified_artifact": true,
+      "all_selected_options_match_current_source": null,
+      "exact_quote_bindings": null
+    }
+  ],
+  "technical_review": [
+    {
+      "case": "EDI",
+      "historical_subject_object_reversal": "not_observed_this_sample",
+      "technical_quality": "unsupported_elaboration",
+      "finding": "The final difference invents dynamic target datasets and static candidate datasets, neither established in supplied materials."
+    },
+    {
+      "case": "HERALD",
+      "historical_narrow_reason": "observed_this_sample",
+      "technical_quality": "over_narrow_no_evidence",
+      "finding": "Rejects absent GSAERU implementation/direct comparison despite explicit small surrogate graph/condensation material."
+    },
+    {
+      "case": "ABC",
+      "historical_narrow_reason": "observed_this_sample",
+      "technical_quality": "over_narrow_no_evidence",
+      "finding": "Rejects absent full graph-summarization framework despite explicit distributed GNN communication and partition material."
+    }
+  ],
+  "limitations": [
+    "Single sample per candidate; no rates or generalization.",
+    "Fixed materials only; retrieval and full workflow not tested.",
+    "Random production option ids can affect tokens/output.",
+    "Zero paid API usage does not mean free local compute."
+  ]
+}

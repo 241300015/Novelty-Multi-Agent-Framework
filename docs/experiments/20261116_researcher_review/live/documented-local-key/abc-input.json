@@ -1,0 +1,178 @@
+{
+  "case": "ABC",
+  "title": "ABC: Aggregation before Communication, a Communication Reduction Framework for Distributed Graph Neural Network Training and Effective Partition",
+  "scope": {
+    "subject_paper_id": "MF2033k6lC",
+    "run_id": "fixed-material-retest-20261116-abc",
+    "novelty_point": {
+      "point_id": "NP-2",
+      "claim": "提出了一种基于图摘要技术的分布式图神经网络训练框架DSGNN，提高了大规模图神经网络的训练效率。",
+      "claim_en": "Proposed a distributed graph neural network training framework DSGNN based on graph summarization technology, improving the training efficiency of large-scale GNN models.",
+      "technical_features": [
+        "采用领导-工作者模式进行分布式训练",
+        "使用基于边分割的图流划分算法",
+        "通过图摘要技术进行小批量训练"
+      ],
+      "technical_features_en": [
+        "Used a leader-worker mode for distributed training",
+        "Applied an edge-segmentation-based graph flow partition algorithm",
+        "Performed mini-batch training using graph summarization technology"
+      ],
+      "source_locations": [
+        "paper:run-149c76a3657649a6aa07a0f1d24844da:e608cdadd860e54059d2590fe627a8b6ed8fb227ab21ca460d01c35ee0ff2661:abstract"
+      ]
+    },
+    "research_task": {
+      "task_id": "T-1",
+      "novelty_point_id": "NP-2",
+      "task_type": "literature_search",
+      "language": "en",
+      "description": "针对该查新点执行英文文献检索。",
+      "attempt": 1
+    },
+    "search_plan": {
+      "task_id": "T-1",
+      "novelty_point_id": "NP-2",
+      "concepts": [
+        {
+          "concept_id": "C1",
+          "name": "distributed graph neural network training framework",
+          "terms": [
+            "distributed graph neural network training framework"
+          ],
+          "role": "object",
+          "alias": [
+            "Distributed GNN Training Framework"
+          ],
+          "exclude": [],
+          "importance": 3
+        },
+        {
+          "concept_id": "C2",
+          "name": "graph summarization technology",
+          "terms": [
+            "graph summarization technology"
+          ],
+          "role": "method",
+          "alias": [
+            "Graph Summarization Tech"
+          ],
+          "exclude": [],
+          "importance": 3
+        },
+        {
+          "concept_id": "C3",
+          "name": "leader-worker mode",
+          "terms": [
+            "leader-worker mode"
+          ],
+          "role": "feature",
+          "alias": [
+            "Leader-Worker Mode"
+          ],
+          "exclude": [],
+          "importance": 2
+        },
+        {
+          "concept_id": "C4",
+          "name": "edge-segmentation-based graph flow partition algorithm",
+          "terms": [
+            "edge-segmentation-based graph flow partition algorithm"
+          ],
+          "role": "feature",
+          "alias": [
+            "Edge-Segmentation-Based Graph Flow Partition Algorithm"
+          ],
+          "exclude": [],
+          "importance": 2
+        },
+        {
+          "concept_id": "C5",
+          "name": "mini-batch training",
+          "terms": [
+            "mini-batch training"
+          ],
+          "role": "feature",
+          "alias": [
+            "Mini-Batch Training"
+          ],
+          "exclude": [],
+          "importance": 2
+        },
+        {
+          "concept_id": "C6",
+          "name": "large-scale graph neural network",
+          "terms": [
+            "large-scale graph neural network"
+          ],
+          "role": "setting",
+          "alias": [
+            "Large-Scale GNN"
+          ],
+          "exclude": [],
+          "importance": 1
+        }
+      ],
+      "strategies": [
+        {
+          "strategy_id": "S1",
+          "level": "strict",
+          "expression": "C1 AND C2",
+          "description": "distributed graph neural network training framework AND graph summarization technology",
+          "use_alias": false,
+          "use_exclude": true
+        },
+        {
+          "strategy_id": "S2",
+          "level": "medium",
+          "expression": "C1 AND C2",
+          "description": "distributed graph neural network training framework AND graph summarization technology",
+          "use_alias": true,
+          "use_exclude": true
+        },
+        {
+          "strategy_id": "S3",
+          "level": "broad",
+          "expression": "C1",
+          "description": "distributed graph neural network training framework",
+          "use_alias": true,
+          "use_exclude": true
+        }
+      ],
+      "protected_concept_ids": [
+        "C1"
+      ]
+    },
+    "target_identity": {
+      "title": "面向大规模动态图的图神经网络优化机制研究",
+      "alternate_titles": [],
+      "authors": [],
+      "identifiers": []
+    },
+    "recovery": null
+  },
+  "read": {
+    "namespace": "research_reference",
+    "read_id": "read_6467708b204fa96643201757",
+    "work_id": "wrk_e5865fd0794a0b6b82d47144",
+    "artifact_id": "art_00ea5d4bffcc0be9ca49ba34",
+    "role": "abstract",
+    "char_start": 0,
+    "char_end": 1216,
+    "text": "Graph Neural Networks(GNNs) are a family of neural models tailored for graph-structure data and have shown superior performance in learning representations for graph-structured data. However, training GNNs on large graphs remains challenging and a promising direction is distributed GNN training, which is to partition the input graph and distribute the workload across multiple machines. The key bottleneck of the existing distributed GNNs training framework is the across-machine communication induced by the dependency on the graph data and aggregation operator of GNNs. In this paper, we study the communication complexity during distributed GNNs training and propose a simple lossless communication reduction method, termed the Aggregation before Communication (ABC) method. ABC method exploits the permutation-invariant property of the GNNs layer and leads to a paradigm where vertex-cut is proved to admit a superior communication performance than the currently popular paradigm (edge-cut). In addition, we show that the new partition paradigm is particularly ideal in the case of dynamic graphs where it is infeasible to control the edge placement due to the unknown stochastic of the graph-changing process.",
+    "has_more": false,
+    "sha256": "7d6a43cb67ece61cbbac75dab9dfed56ea7a00047d1e01da8a19d1edf64d36fa"
+  },
+  "source_stage": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/runtime/run-149c76a3657649a6aa07a0f1d24844da/stages/0020_research_card/input.json",
+  "source_request": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/runtime/run-149c76a3657649a6aa07a0f1d24844da/stages/0009_run_research_task/input.json",
+  "source_attempt": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/research-runs/NP-2/T-1/attempt-1.json",
+  "artifact_file": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-researcher/outputs/researcher-investigation-20261102/runs/0003/MF2033k6lC/references/documents/wrk_e5865fd0794a0b6b82d47144/art_00ea5d4bffcc0be9ca49ba34.txt",
+  "validation": {
+    "full_read_match": true,
+    "read_id_match": true,
+    "artifact_hash_match": true,
+    "original_range_match": true,
+    "request_semantics_match": true,
+    "search_plan_match": true
+  }
+}

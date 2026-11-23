@@ -482,6 +482,9 @@ def _project_search_plan(plan: SearchPlan) -> dict:
     都携带本投影，体积约省 30-40%。
     """
 
+    from ..schemas.planner_v1 import SearchPlanV1, render_expression
+    if isinstance(plan, SearchPlanV1):
+        return {"strategies": [{"level": s.level, "expression": render_expression(s.expression)} for s in plan.strategies]}
     return {
         "concepts": [
             {

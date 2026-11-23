@@ -7,6 +7,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import Field, StringConstraints, model_validator
 
+from .plan_reader import PlanningResult, check_execution_scope
 from .domain import EvidenceCard, NoveltyPoint, ResearchTask, SearchPlan, StrictModel
 from .references import Evidence, ExternalIdentifier, ResearchBundle, SearchExecution
 from .research_tools import ResearchFinishDraft, ReferenceReadResult, EvidenceCardBuildRejection
@@ -27,7 +28,8 @@ class TaskResearchRequest(StrictModel):
     run_id: NonEmptyStr
     novelty_point: NoveltyPoint
     research_task: ResearchTask
-    search_plan: SearchPlan
+    search_plan: PlanningResult
+    selected_strategy_ids: tuple[str, ...] | None = None
     target_identity: TargetPaperIdentity | None = None
     recovery: RecoveryDecision | None = None
 
@@ -35,6 +37,7 @@ class TaskResearchRequest(StrictModel):
     def bind_task(self) -> TaskResearchRequest:
         if self.research_task.novelty_point_id != self.novelty_point.point_id:
             raise ValueError("research_task must belong to novelty_point")
+        check_execution_scope(self.search_plan, self.research_task, self.selected_strategy_ids)
         if self.search_plan.task_id != self.research_task.task_id:
             raise ValueError("search_plan must belong to research_task")
         if self.search_plan.novelty_point_id != self.research_task.novelty_point_id:

@@ -40,8 +40,8 @@ class ResearchReadingPolicy:
             # or interpret provider results/fallbacks here. Skip duplicate/empty subsets.
             for removed in (set(), {"strict"}, {"strict", "medium"}):
                 strategies = [s for s in plan.strategies if s.level not in removed]
-                if strategies and not any(strategies == r.strategies for r in self.rounds):
-                    self.rounds.append(plan.model_copy(update={"strategies": strategies}))
+                if strategies and not any(strategies == r for r in self.rounds):
+                    self.rounds.append(strategies)
         self.bodies = {}
         self.search_stopped = False
         self.recovery_fetches = []
@@ -55,7 +55,7 @@ class ResearchReadingPolicy:
         if directive is not None:
             # Every recovery gets one round, including a newly compiled replan.
             # Its menu and budget must authorize the same number of rounds.
-            self.rounds = [plan] if plan is not None and plan.strategies else []
+            self.rounds = [list(plan.strategies)] if plan is not None and plan.strategies else []
         if action in {"read_artifact", "fetch_fulltext"}:
             self.sources = ()
             self.search_stopped = True
@@ -75,7 +75,7 @@ class ResearchReadingPolicy:
     def _searches(self):
         if self.search_stopped or self.round_index >= len(self.rounds):
             return []
-        levels = ", ".join(s.level for s in self.rounds[self.round_index].strategies)
+        levels = ", ".join(s.level for s in self.rounds[self.round_index])
         return [_Action(f"执行第 {self.round_index + 1} 轮检索：{source}（{levels}）",
                         "database_search", {"source_id": source}) for source in self.sources]
 
@@ -109,7 +109,11 @@ class ResearchReadingPolicy:
                 raise ValueError("no remaining search strategies; discovery is stopped")
             if self.discovery_recovery:
                 return self.scope
-            return self.scope.model_copy(update={"search_plan": self.rounds[self.round_index]})
+            from ..schemas.planner_v1 import SearchPlanV1
+            selected = self.rounds[self.round_index]
+            if isinstance(self.scope.search_plan, SearchPlanV1):
+                return self.scope.model_copy(update={"selected_strategy_ids": tuple(s.strategy_id for s in selected)})
+            return self.scope.model_copy(update={"search_plan": self.scope.search_plan.model_copy(update={"strategies": selected})})
         return self.scope
 
     def _round_boundary(self):

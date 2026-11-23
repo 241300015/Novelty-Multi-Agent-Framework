@@ -333,6 +333,11 @@ def _planned_search_expressions(plans: list[Mapping[str, Any]]) -> list[str]:
     expressions = []
     for point_plan in plans:
         for plan in point_plan.get("search_plans", []):
+            if "schema_version" in plan:
+                from ..schemas.plan_reader import read_plan
+                from ..schemas.planner_v1 import render_expression
+                expressions.extend(render_expression(s.expression) for s in read_plan(plan).strategies)
+                continue
             concepts = {c["concept_id"]: c for c in plan.get("concepts", [])}
             for strategy in plan.get("strategies", []):
                 try:

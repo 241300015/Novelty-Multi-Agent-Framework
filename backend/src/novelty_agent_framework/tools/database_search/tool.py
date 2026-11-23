@@ -113,6 +113,7 @@ class DatabaseSearchTool:
                 novelty_point=scope.novelty_point,
                 research_task=scope.research_task,
                 search_plan=scope.search_plan,
+                selected_strategy_ids=scope.selected_strategy_ids,
             )
         acquisition = bool(arguments.full_text_source_record_ids)
         bundle = (await retrieval.acquire_full_texts(request, arguments.full_text_source_record_ids)

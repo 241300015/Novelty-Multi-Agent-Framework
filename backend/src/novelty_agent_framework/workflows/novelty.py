@@ -61,6 +61,7 @@ from ..agents import (
     DemoTaskResearcher,
     build_paper_digest,
 )
+from ..schemas.plan_reader import bind_plan
 from ..schemas import (
     EvidenceCard,
     InsufficientFinalEvidence,
@@ -516,7 +517,7 @@ class NoveltyWorkflow:
         task = state["current_task"]
         prior_plan = state.get("recovery_search_plans", {}).get(_recovery_key(point.point_id, task.task_id))
         if prior_plan is not None:
-            return {"search_plans": [prior_plan]}
+            return {"search_plans": [bind_plan(prior_plan, task)]}
         # Planner owns bounded correction. A terminal failure must propagate to
         # the graph; it is not a completed research result or an evidence gap.
         planner = self.services.search_planner
@@ -526,7 +527,7 @@ class NoveltyWorkflow:
         else:
             # Legacy synchronous planners must not block graph fan-out.
             plan_value = await asyncio.to_thread(planner.plan, point, task)
-        plan = SearchPlan.model_validate(await _resolve(plan_value))
+        plan = bind_plan(await _resolve(plan_value), task)
         if plan.task_id != task.task_id or plan.novelty_point_id != point.point_id:
             raise WorkflowExecutionError(
                 f"SearchPlan 与任务绑定不一致：{point.point_id} / {task.task_id}"

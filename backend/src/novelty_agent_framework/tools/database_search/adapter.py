@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from ...schemas import SearchConcept, SearchPlan
+from ...schemas.planner_v1 import CompiledStrategy, SearchPlanV1, render_expression
 
 _TOKEN = re.compile(r"C\d+(?![A-Za-z0-9_])|AND(?![A-Za-z0-9_])|OR(?![A-Za-z0-9_])|[()]")
 _CONCEPT_ID = re.compile(r"C\d+")
@@ -34,8 +35,11 @@ class QueryAdapter(ABC):
 
     database: str
 
-    def compile(self, plan: SearchPlan) -> Sequence[CompiledQuery]:
+    def compile(self, plan: SearchPlan | SearchPlanV1) -> Sequence[CompiledQuery]:
         """按原顺序编译计划中的全部策略，不执行实际检索。"""
+
+        if isinstance(plan, SearchPlanV1):
+            return [self.compile_strategy(plan, strategy) for strategy in plan.strategies]
 
         concepts: dict[str, SearchConcept] = {}
         rendered: dict[str, str] = {}
@@ -69,6 +73,17 @@ class QueryAdapter(ABC):
                 )
             )
         return compiled
+
+    def compile_strategy(self, plan: SearchPlanV1, strategy: CompiledStrategy) -> CompiledQuery:
+        query = render_expression(strategy.expression, self._render_term)
+        max_chars = getattr(self, "max_query_chars", None)
+        if max_chars and len(query) > max_chars:
+            raise QueryAdapterError(f"{self.database} query exceeds {max_chars} characters")
+        return CompiledQuery(self.database, plan.task_id, plan.novelty_point_id,
+                             strategy.strategy_id, strategy.level, query)
+
+    def _render_term(self, term: str) -> str:
+        return '"' + _escape_quoted_term(term) + '"'
 
     @abstractmethod
     def _render_concept(
@@ -145,7 +160,7 @@ class AdapterFactory:
 
 
 def compile_search_plan(
-    plan: SearchPlan,
+    plan: SearchPlan | SearchPlanV1,
     *,
     database: str = "arxiv",
 ) -> list[CompiledQuery]:

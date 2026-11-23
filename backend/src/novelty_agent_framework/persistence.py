@@ -585,6 +585,27 @@ def persist_novelty_points(
     return path
 
 
+def _publish_planner_snapshot(workspace, run_id, task, plan):
+    """Publish one immutable, fully written plan per run, point, task and attempt."""
+    key = [run_id, task.novelty_point_id, task.task_id, task.attempt]
+    digest = hashlib.sha256(json.dumps(key, ensure_ascii=False).encode()).hexdigest()
+    directory = workspace / "planner-snapshots"
+    directory.mkdir(exist_ok=True, parents=True)
+    final = directory / f"{digest}.json"
+    payload = {"binding": key, "plan": plan.model_dump(mode="json")}
+    with tempfile.NamedTemporaryFile(dir=directory, delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        _atomic_write_json(temporary, payload)
+        try:
+            os.link(temporary, final)
+        except FileExistsError:
+            if json.loads(final.read_text(encoding="utf-8")) != payload:
+                raise ValueError("Conflicting published plan for the same planning attempt")
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def persist_retrieval_plans(
     paper: PaperInput,
     tasks: Sequence[ResearchTask],
@@ -604,7 +625,13 @@ def persist_retrieval_plans(
     for task in tasks:
         grouped.setdefault(task.novelty_point_id, []).append(task)
     grouped_plans: dict[str, list[SearchPlan]] = {}
+    from .schemas.planner_v1 import SearchPlanV1
+    from .schemas.plan_reader import bind_plan
+    binding = {(t.novelty_point_id, t.task_id): t for t in tasks}
     for plan in search_plans:
+        if isinstance(plan, SearchPlanV1) and run_id:
+            task = binding[(plan.novelty_point_id, plan.task_id)]
+            _publish_planner_snapshot(workspace, run_id, task, bind_plan(plan, task))
         grouped_plans.setdefault(plan.novelty_point_id, []).append(plan)
     grouped_queries: dict[str, list[Mapping[str, Any]]] = {}
     for query in executed_queries:

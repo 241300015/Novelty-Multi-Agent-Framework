@@ -35,7 +35,8 @@ from ...schemas import (
     WorkType,
     SearchStrategy,
 )
-from .adapter import CompiledQuery
+from ...schemas.planner_v1 import SearchPlanV1
+from .adapter import CompiledQuery, QueryAdapterError
 from ...agents.search_plan_compiler import FallbackVariant, build_fallback_chain
 from ...core.runtime_artifacts import (ProviderPhysicalBudgetExceeded,
                                        current_runtime_artifacts)
@@ -285,7 +286,12 @@ class StructuredSourceRetrievalTool:
                 f"tool source_id {self.source_id!r}"
             )
         plan = request.search_plan
-        chain = build_fallback_chain(plan, preserve_protected=self.fallback_protection)
+        if isinstance(plan, SearchPlanV1):
+            chain = [FallbackVariant(s.strategy_id, s.strategy_id, s.level, s.expression, False, False)
+                     for s in plan.strategies if request.selected_strategy_ids is None
+                     or s.strategy_id in request.selected_strategy_ids]
+        else:
+            chain = build_fallback_chain(plan, preserve_protected=self.fallback_protection)
         pending, failed, unique_hits, chain_warnings = await self._search(chain, request)
         runtime = current_runtime_artifacts()
         if runtime is not None:
@@ -487,6 +493,9 @@ class StructuredSourceRetrievalTool:
     ) -> list[CompiledQuery]:
         """把一条放宽变体编译为数据库查询（纯代码，不执行）。"""
 
+        if isinstance(plan, SearchPlanV1):
+            strategy = next(s for s in plan.strategies if s.strategy_id == variant.base_strategy_id)
+            return [self.source.query_adapter.compile_strategy(plan, strategy)]
         single = plan.model_copy(
             update={
                 "strategies": [
@@ -533,7 +542,7 @@ class StructuredSourceRetrievalTool:
         fallback_bases = {v.base_strategy_id for v in chain
                           if v.variant_id != v.base_strategy_id}
         for variant in ordered:
-            if (variant.variant_id == variant.base_strategy_id
+            if (not isinstance(request.search_plan, SearchPlanV1) and variant.variant_id == variant.base_strategy_id
                     and variant.level != "broad"
                     and variant.base_strategy_id not in fallback_bases):
                 warnings.append(
@@ -552,7 +561,23 @@ class StructuredSourceRetrievalTool:
             ):
                 warnings.append(f"{variant.variant_id}: fallback_not_applicable; base strategy hit")
                 continue
-            compiled = self._compile_variant(variant, request.search_plan)
+            try:
+                compiled = self._compile_variant(variant, request.search_plan)
+            except QueryAdapterError as exc:
+                now = datetime.now(timezone.utc)
+                from ...schemas.planner_v1 import render_expression
+                neutral = render_expression(variant.expression)
+                failed.append(SearchExecution(
+                    execution_id=self.adapter.stable_id("sex", request.run_id or request.subject_paper_id,
+                        request.novelty_point.point_id, request.research_task.task_id, self.source_id, variant.variant_id),
+                    run_id=request.run_id, tool_name=self.name, source_id=self.source_id, query=neutral,
+                    parameters={"strategy_id": variant.variant_id, "not_run_reason": "query_compile_failure",
+                                "query_representation": "database_independent"},
+                    status=SearchExecutionStatus.NOT_RUN, error=str(exc),
+                    failure=make_failure(FailureCode.RETRIEVAL_SKIPPED, scope=_failure_scope(request),
+                                         message=f"Adapter rejected strategy: {exc}"),
+                    started_at=now, completed_at=now))
+                continue
             if not compiled:
                 warnings.append(
                     f"fallback variant {variant.variant_id} failed to compile; skipped"

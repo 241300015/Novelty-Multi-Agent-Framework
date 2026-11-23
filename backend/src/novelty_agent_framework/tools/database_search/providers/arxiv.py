@@ -90,9 +90,23 @@ class ArxivQueryAdapter(QueryAdapter):
 
     database = "arxiv"
 
-    def __init__(self, *, render_v2: bool = True, phrase_max_words: int = 3) -> None:
+    def __init__(self, *, render_v2: bool = True, phrase_max_words: int = 3, web_transport: bool = False) -> None:
+        self.web_transport = web_transport
         self.render_v2 = render_v2
         self.phrase_max_words = phrase_max_words
+
+    def _render_term(self, term):
+        return render_arxiv_term(term, field="all", render_v2=False)
+
+    def compile_strategy(self, plan, strategy):
+        query = super().compile_strategy(plan, strategy)
+        if self.web_transport:
+            from ..adapter import QueryAdapterError
+            from .arxiv_web import translate_arxiv_query
+            converted = translate_arxiv_query(query.query)
+            if converted.notes:
+                raise QueryAdapterError("; ".join(converted.notes))
+        return query
 
     def _render_concept(
         self,
@@ -504,7 +518,7 @@ def build_arxiv_source(config: Mapping[str, Any]) -> RetrievalSource:
         search_tool = build_arxiv_web_search_tool(config, session=session)
         return RetrievalSource(
             source_id="arxiv",
-            query_adapter=ArxivQueryAdapter(render_v2=render_v2),
+            query_adapter=ArxivQueryAdapter(render_v2=render_v2, web_transport=True),
             search_tool=search_tool,
             full_text_tool=full_text_tool,
             # 复用检索工具的 /abs/ 缓存：同一 work_id 先被检索链解析、再被元数据

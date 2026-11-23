@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from operator import add
 from typing import Annotated, TypedDict
 
+from ..schemas.plan_reader import PlanningResult
 from ..schemas import (
     EvidenceCard,
     EvidenceReviewDecision,
@@ -48,9 +49,9 @@ class NoveltyState(TypedDict, total=False):
     subject_paper_id: str
     current_point: NoveltyPoint
     current_task: ResearchTask
-    current_search_plan: SearchPlan
+    current_search_plan: PlanningResult
     target_identity: TargetPaperIdentity
-    search_plans: Annotated[list[SearchPlan], add]
+    search_plans: Annotated[list[PlanningResult], add]
     task_research_results: Annotated[list[TaskResearchResult], add]
     raw_evidence: Annotated[list[Evidence], add]
     raw_evidence_cards: Annotated[list[EvidenceCard], add]
@@ -64,7 +65,7 @@ class NoveltyState(TypedDict, total=False):
     recovery_decisions: list[RecoveryDecision]
     recovery_history: list[RecoveryDecision]
     recovery_directives: dict[str, RecoveryDecision]
-    recovery_search_plans: dict[str, SearchPlan]
+    recovery_search_plans: dict[str, PlanningResult]
     current_recovery: RecoveryDecision
     review_summary_attempts: list[dict]
     issues: Annotated[list[WorkflowIssue], add]

@@ -10,6 +10,7 @@ from typing import Annotated, Any
 
 from pydantic import Field, StringConstraints, field_validator, model_validator
 
+from .plan_reader import PlanningResult, check_execution_scope
 from .domain import NoveltyPoint, ResearchTask, SearchPlan, StrictModel
 from .failures import FailureEvent
 
@@ -400,7 +401,8 @@ class StructuredSourceRetrievalRequest(StrictModel):
     source_id: NonEmptyStr
     novelty_point: NoveltyPoint
     research_task: ResearchTask
-    search_plan: SearchPlan
+    search_plan: PlanningResult
+    selected_strategy_ids: tuple[str, ...] | None = None
     run_id: NonEmptyStr | None = None
 
     @field_validator("source_id")
@@ -414,6 +416,7 @@ class StructuredSourceRetrievalRequest(StrictModel):
             raise ValueError(
                 "research_task.novelty_point_id must match novelty_point.point_id"
             )
+        check_execution_scope(self.search_plan, self.research_task, self.selected_strategy_ids)
         if self.search_plan.task_id != self.research_task.task_id:
             raise ValueError("search_plan.task_id must match research_task.task_id")
         if self.search_plan.novelty_point_id != self.research_task.novelty_point_id:

@@ -66,7 +66,7 @@ def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, st
             "correct": config.point_extractor.harness.correction_prompt,
         },
         "researcher": {"research": config.researcher.prompt},
-        "search_planner": {"plan": config.search_planner.prompt},
+        "search_planner": {"plan": config.search_planner.prompt, **config.search_planner.stage_prompts.model_dump()},
     }
     if config.reviewer is not None and config.reviewer.enabled:
         result["reviewer"] = {"review": config.reviewer.prompt}
@@ -319,6 +319,7 @@ def _startup_source_files() -> list[Path]:
     paths = {p for folder in (PROJECT_ROOT / "backend", PROJECT_ROOT / "scripts")
              for p in folder.rglob("*.py") if "__pycache__" not in p.parts}
     paths.update(PROMPTS_ROOT.rglob("*.md"))
+    paths.add(PROMPTS_ROOT.parent / "config" / "planner-v1.json")
     for folder in ("templates", "skills"):
         paths.update((PROMPTS_ROOT.parent / folder).rglob("*.md"))
     pricing = PROMPTS_ROOT.parent / "config" / "llm_pricing.json"
@@ -375,6 +376,11 @@ def prepare_startup(config: ApplicationConfig, *, output_root: Path,
             if previous["code"]["source_snapshot"]["snapshot_files"].get("inputs/" + name) != hashlib.sha256(data).hexdigest():
                 raise ValueError("input contents changed after startup snapshot")
         verify_startup_snapshot(Path(previous["code"]["source_snapshot"]["path"]))
+        if config.search_planner.rules_path:
+            current_rules = Path(config.search_planner.rules_path).read_bytes()
+            expected_rules = previous["code"]["source_snapshot"]["snapshot_files"]["inputs/planner-rules.json"]
+            if hashlib.sha256(current_rules).hexdigest() != expected_rules:
+                raise ValueError("planner rules changed after startup snapshot")
         expected_sources = previous["code"]["source_snapshot"]["source_files"]
         current_sources = {p.relative_to(PROJECT_ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                            for p in _startup_source_files()}
@@ -431,6 +437,8 @@ def prepare_startup(config: ApplicationConfig, *, output_root: Path,
         save(relative, (json.dumps(frozen["effective_config"][key], ensure_ascii=False, indent=2) + "\n").encode())
         generated_config_files.append(relative)
     inputs = dict(input_contents or {})
+    if config.search_planner.rules_path:
+        inputs["planner-rules.json"] = Path(config.search_planner.rules_path).read_bytes()
     if input_path is not None:
         input_bytes = input_path.read_bytes()
         if hashlib.sha256(input_bytes).hexdigest() != frozen["input"]["sha256"]:

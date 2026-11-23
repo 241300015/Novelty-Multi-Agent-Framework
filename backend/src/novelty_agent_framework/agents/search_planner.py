@@ -1,10 +1,4 @@
-"""SearchPlanner Agent：把查新点和调研任务转换为数据库无关的检索计划。
-
-模型只输出最小契约 SearchPlanDraft v2（concepts.role/terms/alias/exclude/importance
- + strategies.level/focus_concepts）；布尔表达式由编译器模板生成；
-机械字段（concept_id/strategy_id/task_id/novelty_point_id/level/name/description）
-由 search_plan_compiler.build_runtime_plan 确定性补全，模型不参与生成。
-"""
+"""Search planning agents for two-stage literature searches and legacy supplements."""
 
 from __future__ import annotations
 
@@ -14,6 +8,7 @@ from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any
+from pathlib import Path
 
 from pydantic import ValidationError
 
@@ -30,6 +25,9 @@ from backend.env.model_client import ModelCallBudgetExceeded
 from ..response_language import with_chinese_explanations
 from ..core.failure_classification import model_failure_code
 from ..core.planner_repair import PlannerRepairHarness
+from ..core.planner_harness import PlannerHarness, load_rules
+from ..schemas.plan_reader import PlanningResult
+from ..schemas.planner_v1 import ConceptDraftSet, HAN, StrategyChoices
 from ..ports import SearchPlanner
 from ..schemas import NoveltyPoint, ResearchTask, SearchPlan, SearchPlanDraft
 from ..schemas.failures import CodedFailure, FailureCode as C
@@ -92,7 +90,7 @@ _TRANSIENT_MODEL_CODES = frozenset({
 })
 
 
-class SearchPlannerAgent(SearchPlanner):
+class LegacySearchPlannerAgent(SearchPlanner):
     """用 LLM 生成最小契约 SearchPlanDraft，并补全为运行时 SearchPlan。"""
 
     def __init__(
@@ -123,7 +121,7 @@ class SearchPlannerAgent(SearchPlanner):
         self.semantic_limits = semantic_limits
         self.prompt_name = prompt_name
 
-    def plan(self, point: NoveltyPoint, task: ResearchTask) -> SearchPlan:
+    def plan(self, point: NoveltyPoint, task: ResearchTask) -> PlanningResult:
         """将 NoveltyPoint + ResearchTask 转换为经过补全的运行时 SearchPlan。"""
 
         try:
@@ -132,7 +130,7 @@ class SearchPlannerAgent(SearchPlanner):
             return asyncio.run(self._plan(point, task, use_async_client=False))
         raise RuntimeError("事件循环中请使用 await planner.aplan(point, task)")
 
-    async def aplan(self, point: NoveltyPoint, task: ResearchTask) -> SearchPlan:
+    async def aplan(self, point: NoveltyPoint, task: ResearchTask) -> PlanningResult:
         """异步生成、校验和编译方案；等待模型期间不阻塞其他任务。"""
         return await self._plan(point, task, use_async_client=True)
 
@@ -438,3 +436,112 @@ def _validate_draft_data(data: Any) -> SearchPlanDraft:
                   for e in exc.errors(include_url=False, include_context=False, include_input=False)]
         raise _DraftOutputError(C.MODEL_SCHEMA_INVALID,
             "SearchPlanner 输出不符合 SearchPlanDraft schema", output=data, issues=issues) from exc
+
+
+class SearchPlannerAgent(LegacySearchPlannerAgent):
+    """Two-stage planner for literature searches; supplements retain the legacy contract."""
+    def __init__(self, *args, rules_path=None, stage_prompts=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.planning_rules = load_rules(rules_path)
+        self.stage_prompt_names = {stage: f"search_planner/{stage}"
+                                   for stage in ("translate", "concepts", "strategies", "reserve_aliases")}
+        self.stage_prompt_names.update(stage_prompts or {})
+        self._stage_prompts = self._prompts or PromptLibrary(Path(__file__).parents[1] / "prompts")
+
+    async def _plan(self, point, task, *, use_async_client):
+        if task.task_type != "literature_search":
+            return await super()._plan(point, task, use_async_client=use_async_client)
+        return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()
+
+    def _stage_request(self, stage, payload):
+        if stage == "translate":
+            keys = payload["fields"]
+            enclosed = {"type": "object", "properties": {k: {"type": "string"} for k in keys},
+                        "required": list(keys), "additionalProperties": False}
+            schema = {"type": "object", "properties": {"translations": enclosed},
+                      "required": ["translations"], "additionalProperties": False}
+        elif stage == "concepts":
+            schema = ConceptDraftSet.model_json_schema()
+            fields = schema["$defs"]["ConceptDraft"]["properties"]
+            limits = payload["rules"]
+            if "max_concepts" in limits:
+                schema["properties"]["concepts"]["maxItems"] = limits["max_concepts"]
+                if limits["max_aliases"]:
+                    fields["aliases"]["maxItems"] = limits["max_aliases"]
+                else:
+                    fields["aliases"] = {"type": "array", "const": []}
+            for key in ("role", "necessity"):
+                fields[key]["enum"] = list(payload["rules"][key])
+        elif stage == "reserve_aliases":
+            ids = [c["id"] for c in payload["candidates"]]
+            selection = {"type": "array", "items": {"type": "string", "enum": ids},
+                         "minItems": payload["count"], "maxItems": payload["count"]}
+            schema = {"type": "object", "properties": {"concept_ids": selection},
+                      "required": ["concept_ids"], "additionalProperties": False}
+        else:
+            schema = StrategyChoices.model_json_schema()
+            ids = [c["id"] for c in payload["catalog"]["concepts"]]
+            leaf = schema["$defs"]["AliasChoice"]["properties"]
+            leaf["concept_id"]["enum"] = ids
+        # Concept vocabulary comes from the language-prepared technical material.
+        # Task routing is internal; a substantive scope can prioritize that evidence.
+        model_input = payload
+        if stage == "concepts":
+            model_input = {k: payload[k] for k in ("novelty_point", "scope", "rules", "repair") if k in payload}
+        prompt = self._stage_prompts.render(self.stage_prompt_names[stage],
+            payload=json.dumps(model_input, ensure_ascii=False), schema=json.dumps(schema))
+        if payload.get("task", {}).get("language") == "en" and any(
+                HAN.search(text) for text in (prompt.system, prompt.user)):
+            raise ValueError("English planning prompts and rules must be free of untranslated text")
+        response_format = {"type": "json_schema", "json_schema": {
+            "name": f"planner_{stage}", "strict": True, "schema": schema}}
+        options = replace(self.model_options, tools=(), tool_choice="none", response_format=response_format)
+        return [ChatMessage(role="system", content=prompt.system), ChatMessage(role="user", content=prompt.user)], options
+
+    def _stage_output(self, name, response):
+        raw = self._parse_model_response(response)
+        cls = {"concepts": ConceptDraftSet, "strategies": StrategyChoices}.get(name)
+        if cls is None:
+            return raw
+        try:
+            return cls.model_validate(raw)
+        except ValidationError as exc:
+            issues = [{"code": e["type"], "path": "/" + "/".join(
+                str(k).replace("~", "~0").replace("/", "~1") for k in e["loc"]),
+                "message": e["msg"]} for e in exc.errors(include_input=False)][:12]
+            raise _DraftOutputError(C.MODEL_SCHEMA_INVALID, "Invalid stage candidate", output=raw, issues=issues) from exc
+
+    def _stage(self, name, request):
+        messages, options = self._stage_request(name, request)
+        return self._stage_output(name, self._client().complete(messages, options=options))
+
+    async def _astage(self, name, request):
+        client = self._client()
+        if not callable(getattr(client, "acomplete", None)):
+            return await asyncio.to_thread(self._stage, name, request)
+        messages, options = self._stage_request(name, request)
+        return self._stage_output(name, await client.acomplete(messages, options=options))
+
+    def translate_inputs(self, request):
+        return self._stage("translate", request)
+
+    async def atranslate_inputs(self, request):
+        return await self._astage("translate", request)
+
+    def generate_concepts(self, request):
+        return self._stage("concepts", request)
+
+    async def agenerate_concepts(self, request):
+        return await self._astage("concepts", request)
+
+    def generate_strategies(self, request):
+        return self._stage("strategies", request)
+
+    async def agenerate_strategies(self, request):
+        return await self._astage("strategies", request)
+
+    def select_reserved_aliases(self, request):
+        return self._stage("reserve_aliases", request)
+
+    async def aselect_reserved_aliases(self, request):
+        return await self._astage("reserve_aliases", request)

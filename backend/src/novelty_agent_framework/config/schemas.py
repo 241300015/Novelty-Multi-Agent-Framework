@@ -171,7 +171,16 @@ class SearchPlannerLimitsConfig(ConfigModel):
     require_escape: bool = False
 
 
+class PlannerStagePrompts(ConfigModel):
+    translate: str = "search_planner/translate"
+    concepts: str = "search_planner/concepts"
+    strategies: str = "search_planner/strategies"
+    reserve_aliases: str = "search_planner/reserve_aliases"
+
+
 class SearchPlannerConfig(ConfigModel):
+    stage_prompts: PlannerStagePrompts = Field(default_factory=PlannerStagePrompts)
+    rules_path: str | None = None
     version: int = Field(ge=1)
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)

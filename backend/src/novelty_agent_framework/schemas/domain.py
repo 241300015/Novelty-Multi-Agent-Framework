@@ -138,6 +138,9 @@ class NoveltyPoint(StrictModel):
     source_locations: list[str] = Field(default_factory=list)
 
 
+INITIAL_LITERATURE_DESCRIPTION = "查找可用于核对该查新点的文献证据。"
+
+
 class ResearchTask(StrictModel):
     """某个 NoveltyPoint 下的一条独立调研任务。"""
 

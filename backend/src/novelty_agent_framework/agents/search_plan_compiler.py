@@ -22,6 +22,7 @@ from ..core.search_plan_expression import (
     parse_search_plan_expression,
 )
 from ..schemas import ResearchTask, SearchConcept, SearchPlan, SearchStrategy
+from ..schemas.planner_v1 import Expression
 from ..schemas.search_plan_draft import SearchPlanDraft
 from ..schemas.failures import FailureCode
 
@@ -279,6 +280,25 @@ def _exclude_conflicts(exclude: tuple[str, ...], positive: tuple[str, ...]) -> b
                for index in range(len(positive) - len(exclude) + 1))
 
 
+def compile_strategies(draft, catalog):
+    from ..schemas.planner_v1 import CompiledStrategy, ConceptRef, LEVELS, Term, TermGroup
+
+    concepts = {c.id: c for c in catalog.concepts}
+    by_level = {s.level: s for s in draft.strategies}
+
+    def expand(node):
+        if isinstance(node, ConceptRef):
+            concept = concepts[node.concept_id]
+            leaves = tuple(Term(term=t) for t in dict.fromkeys(
+                (concept.canonical_term, *node.selected_aliases)))
+            return leaves[0] if len(leaves) == 1 else TermGroup(op="OR", children=leaves)
+        return TermGroup(op=node.op, children=tuple(expand(c) for c in node.children))
+
+    return tuple(CompiledStrategy(strategy_id=f"S{i}", level=level,
+                                  expression=expand(by_level[level].root))
+                 for i, level in enumerate(LEVELS, 1))
+
+
 def build_runtime_plan(
     draft: SearchPlanDraft,
     *,
@@ -449,7 +469,7 @@ class FallbackVariant:
     variant_id: str
     base_strategy_id: str
     level: str
-    expression: str
+    expression: str | Expression
     use_alias: bool
     use_exclude: bool = True
     drop_reason: str = ""

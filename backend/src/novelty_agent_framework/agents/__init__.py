@@ -19,7 +19,7 @@ from .point_extractor import (
     build_paper_digest,
 )
 from .research import NoveltyResearchAgent
-from .search_planner import SearchPlannerAgent, SearchPlannerExhaustedError
+from .search_planner import LegacySearchPlannerAgent, SearchPlannerAgent, SearchPlannerExhaustedError
 
 __all__ = [
     "DemoPointExtractor",
@@ -37,6 +37,7 @@ __all__ = [
     "NoveltyEvidenceReviewer",
     "NoveltyPointExtractorAgent",
     "NoveltyResearchAgent",
+    "LegacySearchPlannerAgent",
     "SearchPlannerAgent",
     "SearchPlannerExhaustedError",
     "build_paper_digest",

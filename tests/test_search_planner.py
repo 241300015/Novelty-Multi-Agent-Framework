@@ -17,7 +17,7 @@ from backend.env import (ModelClientError, ModelProfile, ModelResponse,
                          OpenAICompatibleChatClient, PromptLibrary)
 from novelty_agent_framework.core import RuntimeArtifactManager, RuntimeDebugConfig
 from novelty_agent_framework.agents import (
-    SearchPlannerAgent,
+    LegacySearchPlannerAgent as SearchPlannerAgent,
     SearchPlannerExhaustedError,
 )
 from novelty_agent_framework.schemas import NoveltyPoint, ResearchTask, SearchPlan

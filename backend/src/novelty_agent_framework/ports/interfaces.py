@@ -15,6 +15,7 @@ from ..schemas.failures import FailureEvent, RecoveryAttempt, RecoveryDecision
 if TYPE_CHECKING:
     from ..persistence import ReferenceStore
 
+from ..schemas.plan_reader import PlanningResult
 from ..schemas import (
     EvidenceCard,
     Evidence,
@@ -162,14 +163,14 @@ class SearchPlanner(Protocol):
 
     async def aplan(
         self, point: NoveltyPoint, task: ResearchTask,
-    ) -> SearchPlan:
+    ) -> PlanningResult:
         ...
 
     def plan(
         self,
         point: NoveltyPoint,
         task: ResearchTask,
-    ) -> SearchPlan:
+    ) -> PlanningResult:
         ...
 
 

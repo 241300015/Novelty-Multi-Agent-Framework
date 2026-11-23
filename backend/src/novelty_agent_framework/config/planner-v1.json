@@ -1,0 +1,30 @@
+{
+  "version": "planner-v1.0",
+  "role": {
+    "object": "Entity studied or served",
+    "problem": "Problem or task",
+    "method": "Technical method",
+    "execution": "Execution process",
+    "component": "Part or module",
+    "constraint": "Condition or limit"
+  },
+  "necessity": {
+    "required": "Every hit must match this concept",
+    "optional": "Can be removed to broaden coverage"
+  },
+  "levels": {
+    "strict": "Include distinguishing constraints",
+    "medium": "Relax a constraint or add a frozen alias",
+    "broad": "Relax further while retaining every required concept"
+  },
+  "operators": [
+    "AND",
+    "OR"
+  ],
+  "broad_alias_reserve": 1,
+  "limits": {
+    "max_tree_depth": 16,
+    "max_tree_nodes": 128,
+    "max_solver_steps": 250000
+  }
+}

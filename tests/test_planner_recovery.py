@@ -8,7 +8,7 @@ import pytest
 
 from backend.env import ModelClientError, ModelResponse, ModelToolCall, PromptLibrary
 from backend.env.model_client import ModelCallBudgetExceeded, ModelContextAdmissionError
-from novelty_agent_framework.agents import SearchPlannerAgent, SearchPlannerExhaustedError
+from novelty_agent_framework.agents import LegacySearchPlannerAgent as SearchPlannerAgent, SearchPlannerExhaustedError
 from novelty_agent_framework.agents.search_plan_compiler import SearchPlanCompilationError, SemanticLimits
 from novelty_agent_framework.schemas.failures import FailureCode as C
 from test_search_planner import make_point, make_task, valid_draft, PROMPTS_ROOT, repair_reply

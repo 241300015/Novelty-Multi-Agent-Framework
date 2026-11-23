@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from novelty_agent_framework.agents import SearchPlannerAgent, SearchPlannerExhaustedError
+from novelty_agent_framework.agents import LegacySearchPlannerAgent as SearchPlannerAgent, SearchPlannerExhaustedError
 from novelty_agent_framework.agents.search_plan_compiler import SemanticLimits
 from novelty_agent_framework.core import RuntimeArtifactManager, RuntimeDebugConfig
 from novelty_agent_framework.core.planner_repair import PlannerRepairHarness

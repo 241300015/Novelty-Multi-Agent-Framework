@@ -44,6 +44,7 @@ from ..core.recovery_planning import SUPPLEMENT_ACTIONS
 from ..core.coordinator_harness import CoordinatorRecoveryHarness
 from ..core.tool_call_harness import ToolCallHarnessConfig
 from ..core.supplement_input import build_supplement_input
+from ..schemas.domain import INITIAL_LITERATURE_DESCRIPTION
 from ..schemas.supplement_planning import SupplementPlanningInput, SupplementPlanningResult
 from ..schemas.failures import RecoveryAction, RecoveryAttempt, RecoveryDecision
 
@@ -386,17 +387,13 @@ def _initial_tasks_for_point(
 ) -> tuple[ResearchTask, ...]:
     """为单个查新点按启用语言创建首轮任务。"""
 
-    descriptions = {
-        "en": "针对该查新点执行英文文献检索。",
-        "zh": "针对该查新点执行中文文献检索。",
-    }
     return tuple(
         ResearchTask(
             task_id=f"T-{index}",
             novelty_point_id=point.point_id,
             task_type="literature_search",
             language=language,
-            description=descriptions[language],
+            description=INITIAL_LITERATURE_DESCRIPTION,
             attempt=attempt,
         )
         for index, language in enumerate(languages, 1)

@@ -191,6 +191,8 @@ def build_search_planner(
     runtime = config.get("search_planner_runtime", {})
     invocation = runtime.get("model", {})
     return SearchPlannerAgent(
+        rules_path=runtime.get("rules_path"),
+        stage_prompts=runtime.get("stage_prompts"),
         prompts=prompts,
         models=registry,
         model_alias=search_planner_cfg.get(
@@ -604,7 +606,13 @@ def _build_workflow_from_application_config(
             response_format={"type": "json_object"},
         ),
     )
+    rules_path = config.search_planner.rules_path
+    if snapshot:
+        rules_path = (Path(snapshot["path"]) / "inputs" / "planner-rules.json" if rules_path
+                      else prompt_root.parent / "config" / "planner-v1.json")
     search_planner = SearchPlannerAgent(
+        rules_path=rules_path,
+        stage_prompts=config.search_planner.stage_prompts.model_dump(),
         prompts=prompts,
         models=registry,
         model_alias=config.search_planner.model.alias,

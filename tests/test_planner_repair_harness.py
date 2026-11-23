@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from novelty_agent_framework.agents import SearchPlannerAgent, SearchPlannerExhaustedError
+from novelty_agent_framework.agents import LegacySearchPlannerAgent as SearchPlannerAgent, SearchPlannerExhaustedError
 from novelty_agent_framework.agents.search_plan_compiler import (
     DraftIssue, SearchPlanCompilationError, SemanticLimits,
 )

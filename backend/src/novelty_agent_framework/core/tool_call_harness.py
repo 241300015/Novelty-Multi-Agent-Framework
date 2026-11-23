@@ -631,7 +631,9 @@ class ToolCallHarness:
                     detail=f"research_round:{budget_scope}" if scoped_budgets else None)
             )
             execution_plan = getattr(execution_scope, "search_plan", None)
+            selected_ids = getattr(execution_scope, "selected_strategy_ids", None)
             cache_key = json.dumps({"arguments": resolved_arguments,
+                "selected_strategy_ids": sorted(set(selected_ids)) if selected_ids is not None else None,
                 "search_plan": execution_plan.model_dump(mode="json") if execution_plan is not None else None},
                 sort_keys=True, default=str)
             reusable = self.config.reuse_database_results and tool_call.name == "database_search"

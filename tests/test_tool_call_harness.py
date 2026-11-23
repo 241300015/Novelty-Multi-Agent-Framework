@@ -95,13 +95,14 @@ def test_database_reuse_is_limited_to_one_harness_invocation(succeeded, summary)
         client = ScriptedModelClient()
         harness = ToolCallHarness(client, ResearcherToolRegistry([tool]),
                                   config=ToolCallHarnessConfig(reuse_database_results=True))
-        for _ in range(2):
+        for selection in (None, ("S1",)):
             client.responses = [
                 ModelResponse(content=None, tool_calls=(ModelToolCall(
                     id=f"call-{i}", name="database_search", arguments={"value": "query"},
                 ),)) for i in range(2)
             ] + [ModelResponse(content="done")]
-            result = await harness.run(system_prompt="test", initial_user_message="test", scope=scope())
+            request = scope().model_copy(update={"selected_strategy_ids": selection})
+            result = await harness.run(system_prompt="test", initial_user_message="test", scope=request)
             observations = [event for event in result.trace if event.observation is not None]
             assert len(observations) == 2
             assert ("reused_result" in observations[1].message.content) == cacheable

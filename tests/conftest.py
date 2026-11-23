@@ -7,6 +7,7 @@ import os
 import pytest
 
 from novelty_agent_framework.schemas import SearchConcept, SearchPlan, SearchStrategy
+from novelty_agent_framework.schemas.planner_v1 import SearchPlanV1
 
 
 def minimal_search_plan(task_id: str, novelty_point_id: str) -> SearchPlan:
@@ -20,6 +21,30 @@ def minimal_search_plan(task_id: str, novelty_point_id: str) -> SearchPlan:
             SearchStrategy(strategy_id="S1", level="strict", expression="C1")
         ],
     )
+
+
+def minimal_v1_search_plan(task_id: str, novelty_point_id: str) -> SearchPlanV1:
+    sensor = {"term": "sensor"}
+    return SearchPlanV1.model_validate({
+        "schema_version": "planner.search-plan.v1",
+        "catalog": {
+            "task_id": task_id, "novelty_point_id": novelty_point_id,
+            "language": "en", "ruleset_version": "test",
+            "concepts": [
+                {"id": "C1", "canonical_term": "sensor", "aliases": ["detector"],
+                 "role": "object", "necessity": "required"},
+                {"id": "C2", "canonical_term": "optical", "aliases": [],
+                 "role": "method", "necessity": "optional"},
+            ],
+        },
+        "strategies": [
+            {"strategy_id": "S1", "level": "strict",
+             "expression": {"op": "AND", "children": [sensor, {"term": "optical"}]}},
+            {"strategy_id": "S2", "level": "medium", "expression": sensor},
+            {"strategy_id": "S3", "level": "broad",
+             "expression": {"op": "OR", "children": [sensor, {"term": "detector"}]}},
+        ],
+    })
 
 
 def pytest_collection_modifyitems(config, items) -> None:

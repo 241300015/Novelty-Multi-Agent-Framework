@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from conftest import minimal_v1_search_plan
 from backend.env import ModelResponse, ModelToolCall
 from novelty_agent_framework.core.tool_call_harness import ToolCallHarness, ToolCallHarnessConfig
 from novelty_agent_framework.schemas import DatabaseSearchArguments, ResearcherToolObservation, SearchStrategy
@@ -260,6 +261,29 @@ def test_three_rounds_use_plan_subsets_and_never_reuse_previous_round_cache(fail
     for plan in db.plans:
         for strategy in plan["strategies"]:
             assert strategy in original["search_plan"]["strategies"]
+
+
+def test_v1_guided_rounds_execute_each_selected_strategy_subset():
+    class EmptyDatabase(Database):
+        def __init__(self):
+            self.selections = []
+
+        async def ainvoke(self, arguments, *, scope):
+            assert scope.search_plan == plan
+            self.selections.append(scope.selected_strategy_ids)
+            return ResearcherToolObservation(tool_name=self.name, succeeded=True,
+                payload={"research_bundle": {"source_records": [], "artifacts": []}})
+
+    request = task_scope()
+    plan = minimal_v1_search_plan(request.research_task.task_id, request.novelty_point.point_id)
+    db = EmptyDatabase()
+    harness = ToolCallHarness(MenuModel(stop=False), ResearcherToolRegistry([db, Reader()]),
+        config=ToolCallHarnessConfig(text_choices=True, max_turns=5, max_tool_calls=3,
+                                     reuse_database_results=True),
+        action_policy_factory=ResearchReadingPolicy)
+    asyncio.run(harness.run(system_prompt="test", initial_user_message="test",
+                            scope=request.model_copy(update={"search_plan": plan})))
+    assert db.selections == [("S1", "S2", "S3"), ("S2", "S3"), ("S3",)]
 
 
 def test_repeated_candidates_are_not_reread_and_three_rounds_still_stop():

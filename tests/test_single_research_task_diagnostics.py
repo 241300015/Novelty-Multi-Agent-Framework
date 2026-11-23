@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from conftest import minimal_search_plan
+from conftest import minimal_search_plan, minimal_v1_search_plan
 from novelty_agent_framework.schemas import (
     NoveltyPoint,
     ResearchTask,
@@ -83,6 +83,29 @@ def test_request_and_runtime_use_the_same_unique_run_id(tmp_path) -> None:
     assert request.run_id == run_id
     assert request.novelty_point.point_id == "NP-2"
     assert request.research_task.task_id == "T-2"
+
+
+def test_replay_selects_v1_plan_from_mixed_archive(tmp_path) -> None:
+    output_root, _ = _write_inputs(tmp_path)
+    path = output_root / "paper-1" / "retrieval-plans.json"
+    archive = json.loads(path.read_text(encoding="utf-8"))
+    bundle = archive["novelty_point_plans"][0]
+    task = {**bundle["research_tasks"][0], "task_id": "T-v1"}
+    bundle["research_tasks"].append(task)
+    v1 = minimal_v1_search_plan(task["task_id"], task["novelty_point_id"])
+    bundle["search_plans"].append(v1.model_dump(mode="json"))
+    path.write_text(json.dumps(archive), encoding="utf-8")
+
+    def replay(task_id):
+        return build_request(output_root, "paper-1", run_id="run-1", point_id="NP-1",
+                             task_id=task_id).search_plan
+
+    assert replay("T-v1") == v1
+    assert replay("T-1") == minimal_search_plan("T-1", "NP-1")
+    bundle["search_plans"].append(v1.model_dump(mode="json"))
+    path.write_text(json.dumps(archive), encoding="utf-8")
+    with pytest.raises(SystemExit, match="tasks=1, plans=2"):
+        replay("T-v1")
 
 
 def test_exact_task_selectors_fail_clearly(tmp_path) -> None:

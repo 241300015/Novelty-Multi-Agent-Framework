@@ -35,7 +35,6 @@ from novelty_agent_framework.schemas import (
     NoveltyPoint,
     PaperInput,
     ResearchTask,
-    SearchPlan,
     TaskResearchRequest,
     TaskResearchStatus,
 )
@@ -76,9 +75,11 @@ def build_request(
     matched_tasks = [
         item for item in bundle.get("research_tasks", []) if item.get("task_id") == task_id
     ]
-    matched_plans = [
-        item for item in bundle.get("search_plans", []) if item.get("task_id") == task_id
-    ]
+    matched_plans = []
+    for item in bundle.get("search_plans", []):
+        binding = item.get("catalog") if "schema_version" in item else item
+        if isinstance(binding, dict) and binding.get("task_id") == task_id:
+            matched_plans.append(item)
     if len(matched_tasks) != 1 or len(matched_plans) != 1:
         raise SystemExit(
             f"ResearchTask/SearchPlan 必须按 ID 各精确匹配一次："

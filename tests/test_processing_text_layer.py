@@ -7,7 +7,7 @@ from novelty_agent_framework.processing import DefaultPaperProcessor
 from novelty_agent_framework.processing.cli import main as cli_main
 from novelty_agent_framework.schemas import PaperDocument, PaperInput
 
-PDF = "examples/MF2033k6lC.pdf"
+PDF = "examples/paper-samples/MF2033k6lC.pdf"
 EXPECTED_TITLE = "面向大规模动态图的图神经网络优化机制研究"
 
 

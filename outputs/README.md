@@ -47,7 +47,7 @@ PDF 解析阶段只写入 `paper-input/`：
 
 ```bash
 python -m novelty_agent_framework.processing.cli \
-  --input examples/MF2033k6lC.pdf \
+  --input examples/paper-samples/MF2033k6lC.pdf \
   --output outputs
 ```
 

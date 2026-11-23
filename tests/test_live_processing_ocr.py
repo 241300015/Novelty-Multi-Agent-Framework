@@ -19,7 +19,7 @@ from novelty_agent_framework.processing.textify import OCR_PROMPT
 
 pytestmark = pytest.mark.live
 
-PDF = Path("examples/MF2033k6lC.pdf")
+PDF = Path("examples/paper-samples/MF2033k6lC.pdf")
 
 
 @pytest.mark.skipif(

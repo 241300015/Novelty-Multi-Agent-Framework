@@ -354,12 +354,12 @@ pip install -U "mineru[core]==3.4.5"
 
 # 默认走 MinerU，失败自动回退
 python -m novelty_agent_framework.processing.cli \
-  --input examples/MF2033k6lC.pdf \
+  --input examples/paper-samples/MF2033k6lC.pdf \
   --output outputs
 
 # 强制走旧文本层/OCR
 python -m novelty_agent_framework.processing.cli \
-  --input examples/MF2033k6lC.pdf \
+  --input examples/paper-samples/MF2033k6lC.pdf \
   --output outputs --parser text_layer
 ```
 
@@ -444,7 +444,7 @@ pytest -m live tests/test_live_arxiv_tools.py -s
 
 ## 第一次真实原型实验
 
-`examples/MF2033k6lC.pdf` 已完成一次成功的两轮真实流程：
+`examples/paper-samples/MF2033k6lC.pdf` 已完成一次成功的两轮真实流程：
 
 | 指标 | 结果 |
 | --- | ---: |

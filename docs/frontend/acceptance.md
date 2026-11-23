@@ -26,7 +26,7 @@
 | `frontend: npm run build` | TypeScript + Vite 生产构建通过；dist 已生成且忽略提交 |
 | npm 依赖安装审计 | Vitest 更新到 4.1.11 后 0 vulnerabilities |
 | FastAPI TestClient | 新 API 与原 API 回归通过；报告预览／下载／源文件字节一致，路径隔离、重启和错误契约通过 |
-| 真实 PDF + 离线工作流 | `examples/MF2033k6lC.pdf` 进入现有文本解析器、图与 Renderer；替换 Demo agents，禁用外部参考服务；全部阶段成果可发布 |
+| 真实 PDF + 离线工作流 | `examples/paper-samples/MF2033k6lC.pdf` 进入现有文本解析器、图与 Renderer；替换 Demo agents，禁用外部参考服务；全部阶段成果可发布 |
 | Headless Chromium，localhost | 上传、刷新恢复、连接中断提示、报告读取失败保持 completed、重试、报告下载通过；无 pageerror |
 | 桌面 1440×1080／移动 390×844 | 页面可用，移动端无横向溢出 |
 | Service Worker | 注册及接管成功，只缓存静态 shell，无 /api 请求缓存；离线重新打开可见后端不可用提示 |
@@ -41,7 +41,7 @@
 
 ## 未测试／阻塞
 
-1. **真实 HTTP PDF → 外部模型／检索 → 本轮报告**：尝试启动时自动审批拒绝执行。理由：`examples/MF2033k6lC.pdf` 及派生内容可能发送到配置的外部模型／检索服务并产生费用，审批器认为需要针对该负载和目的地的明确授权。没有绕过拒绝，没有产生真实运行编号，也没有以旧报告冒充本轮产物。待用户明确授权后执行并追加记录。
+1. **真实 HTTP PDF → 外部模型／检索 → 本轮报告**：尝试启动时自动审批拒绝执行。理由：`examples/paper-samples/MF2033k6lC.pdf` 及派生内容可能发送到配置的外部模型／检索服务并产生费用，审批器认为需要针对该负载和目的地的明确授权。没有绕过拒绝，没有产生真实运行编号，也没有以旧报告冒充本轮产物。待用户明确授权后执行并追加记录。
 2. 桌面 Chrome／Edge 安装、独立窗口图标启动及更新交互：已实现配置，但本次仅验证 headless Chromium 的 Service Worker，尚未手工安装验收。
 3. 服务器 HTTPS：没有可用验收部署目标，未发布服务器、未修改反向代理。
 

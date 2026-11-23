@@ -16,7 +16,7 @@ from ..schemas import NoveltyPoint, PaperInput, TaskResearchResult
 from ..workflows import NoveltyWorkflow, NoveltyWorkflowConfig, NoveltyWorkflowServices
 from .evidence_card_builder_live_smoke import MeasuredModelClient, _trace
 
-PDF = Path("examples/MF2033k6lC.pdf")
+PDF = Path("examples/paper-samples/MF2033k6lC.pdf")
 OUTPUT = Path("outputs/experiments/mf2033k6lc-v3-full-workflow")
 BACKUP = Path("backups/MF2033k6lC/v2")
 TASK_ID = contextvars.ContextVar("mf2033_task_id", default="unknown")

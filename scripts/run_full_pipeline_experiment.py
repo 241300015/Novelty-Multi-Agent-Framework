@@ -565,7 +565,7 @@ MinerU internal inference tokens: N/A
 def main() -> int:
     _load_dev_env()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf", type=Path, default=Path("examples/MG19333vrw.pdf"))
+    parser.add_argument("--pdf", type=Path, default=Path("examples/paper-samples/MG19333vrw.pdf"))
     parser.add_argument("--paper-id", default=DEFAULT_PAPER_ID)
     parser.add_argument(
         "--resume", action="store_true",

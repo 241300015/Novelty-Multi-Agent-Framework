@@ -1,4 +1,4 @@
-"""M5 探针：单任务 Planner 直连测试（NP-1/T-1，v2 契约）。
+"""M5 探针：单任务 Planner 直连测试（NP-1/T-1）。
 """
 
 from __future__ import annotations
@@ -34,27 +34,7 @@ def main() -> None:
     print(json.dumps({
         "elapsed_seconds": elapsed,
         "task": f"{task.novelty_point_id}/{task.task_id}",
-        "concepts": [
-            {
-                "id": c.concept_id,
-                "name": c.name,
-                "role": c.role,
-                "terms": c.terms,
-                "alias": c.alias,
-                "importance": c.importance,
-            }
-            for c in plan.concepts
-        ],
-        "strategies": [
-            {
-                "id": s.strategy_id,
-                "level": s.level,
-                "expression": s.expression,
-                "use_alias": s.use_alias,
-                "use_exclude": s.use_exclude,
-            }
-            for s in plan.strategies
-        ],
+        "plan": plan.model_dump(mode="json"),
     }, ensure_ascii=False, indent=2))
 
 

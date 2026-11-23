@@ -30,6 +30,7 @@ from novelty_agent_framework.core.integrity_gates import validate_synthesis_inpu
 from novelty_agent_framework.core.run_identity import file_run_identity
 from novelty_agent_framework.core.runtime_artifacts import RuntimeArtifactManager, RuntimeDebugConfig
 from novelty_agent_framework.persistence import ReferenceStore
+from novelty_agent_framework.schemas.plan_reader import bind_plan
 from novelty_agent_framework.schemas import (
     NoveltyPoint,
     PaperInput,
@@ -92,7 +93,7 @@ def build_request(
         run_id=run_id,
         novelty_point=point,
         research_task=task,
-        search_plan=SearchPlan.model_validate(matched_plans[0]),
+        search_plan=bind_plan(matched_plans[0], task),
     )
 
 

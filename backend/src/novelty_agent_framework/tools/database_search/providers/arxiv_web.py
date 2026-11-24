@@ -34,7 +34,7 @@ import re
 import threading
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urljoin, urlsplit
 from .arxiv_scheduler import _runtime_recorder, retry_delay, provider_task_id
 from collections.abc import Mapping, Sequence
@@ -492,7 +492,7 @@ def _compact_clauses(clauses: Sequence[_Clause]) -> list[_Clause]:
 
 
 def translate_arxiv_query(
-    query: str, *, page_size: int = DEFAULT_PAGE_SIZE
+    query: str, *, page_size: int = DEFAULT_PAGE_SIZE, submitted_before_day: date | None = None
 ) -> MainSiteQueryPlan:
     """把 API 风格查询编译为主站 ``/search/advanced`` 参数。
 
@@ -527,6 +527,14 @@ def translate_arxiv_query(
         "size": page_size,
         "order": "-announced_date_first",
     }
+    if submitted_before_day is not None:
+        # arXiv accepts inclusive whole days. Exclude the cutoff day in UTC.
+        params.update({
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": (submitted_before_day - timedelta(days=1)).isoformat(),
+            "date-date_type": "submitted_date_first",
+        })
     for index, clause in enumerate(clauses):
         params[f"terms-{index}-operator"] = "AND"
         params[f"terms-{index}-term"] = clause.text
@@ -640,7 +648,8 @@ class ArxivWebSession:
     def get(self, url: str, *, params: Mapping[str, Any] | None = None) -> httpx.Response:
         operation = "search" if "/search" in url else "metadata" if "/abs/" in url else "full_text"
         logical_id = uuid.uuid4().hex
-        self._emit("logical_request", operation, logical_request_id=logical_id)
+        historical = {"web_parameters": dict(params)} if params and "date-to_date" in params else {}
+        self._emit("logical_request", operation, logical_request_id=logical_id, **historical)
         deadline = time.monotonic() + self._budget
         for redirect in range(6):
             response = self._get_request(url, params=params, deadline=deadline,
@@ -904,11 +913,18 @@ class ArxivWebSearchTool(SearchTool):
         *,
         session: ArxivWebSession | None = None,
         page_size: int = DEFAULT_PAGE_SIZE,
+        search_cutoff_utc: str | None = None,
     ) -> None:
         if page_size < 1:
             raise ValueError("page_size must be positive")
         self._session = session or ArxivWebSession()
         self._page_size = page_size
+        self._submitted_before_day = None
+        if search_cutoff_utc is not None:
+            cutoff = datetime.fromisoformat(search_cutoff_utc.replace("Z", "+00:00"))
+            if cutoff.tzinfo is None:
+                raise ValueError("web_search_cutoff_utc must include a timezone")
+            self._submitted_before_day = cutoff.astimezone(timezone.utc).date()
         self._abs_cache: dict[str, SearchHit | None] = {}
         self._abs_lock = threading.Lock()
         self.last_error: str | None = None
@@ -918,7 +934,7 @@ class ArxivWebSearchTool(SearchTool):
         """主题检索；通道故障传播给检索层并记为 FAILED。"""
 
         page_size = self._size_for(limit)
-        plan = translate_arxiv_query(query, page_size=page_size)
+        plan = translate_arxiv_query(query, page_size=page_size, submitted_before_day=self._submitted_before_day)
         self.last_plan = plan
         if not any(key.endswith("-term") for key in plan.params):
             # 全部条件都被 ANDNOT 吃掉时不能空手打主站（那等于全库检索）。
@@ -1103,12 +1119,17 @@ def build_arxiv_web_search_tool(
     *,
     session: ArxivWebSession | None = None,
 ) -> ArxivWebSearchTool:
-    """按配置构造主站检索工具，接口与 ``ArxivSearchTool`` 对齐。"""
+    """按配置构造主站检索工具。
+
+    ``web_search_cutoff_utc`` 接受含时区的 ISO 时间。主题检索只选首次提交于
+    UTC 截止日之前的论文。摘要、元数据和全文仍由各自通道提供当前可用版本。
+    """
 
     config = dict(options or {})
     return ArxivWebSearchTool(
         session=session or build_arxiv_web_session(config),
         page_size=int(config.get("web_page_size", DEFAULT_PAGE_SIZE)),
+        search_cutoff_utc=config.get("web_search_cutoff_utc"),
     )
 
 

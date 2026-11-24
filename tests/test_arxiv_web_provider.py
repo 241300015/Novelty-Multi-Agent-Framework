@@ -391,6 +391,41 @@ def test_search_requests_advanced_form_and_show_abstracts() -> None:
     assert captured["terms-0-field"] == "title"
     assert captured["terms-0-term"] == '"graph neural network"'
     assert captured["size"] == "25"
+    assert "date-to_date" not in captured
+
+
+@pytest.mark.parametrize(("cutoff", "last_day"), [
+    ("2020-10-22T17:55:59Z", "2020-10-21"),
+    ("2021-06-17T17:37:18Z", "2021-06-16"),
+    ("2021-06-18T01:37:18+08:00", "2021-06-16"),
+])
+def test_historical_search_sends_and_records_first_submission_dates(cutoff, last_day) -> None:
+    requests = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, text="<html></html>")
+
+    session = _session(handler)
+    tool = build_arxiv_web_search_tool({"web_search_cutoff_utc": cutoff}, session=session)
+    tool.search('ti:"image classification"', limit=8)
+
+    request, = requests
+    assert request.url.path == "/search/advanced"
+    sent = dict(request.url.params)
+    assert sent["date-filter_by"] == "date_range"
+    assert sent["date-date_type"] == "submitted_date_first"
+    assert sent["date-from_date"] == "1991-01-01"
+    assert sent["date-to_date"] == last_day
+    assert sent["order"] == "-announced_date_first"
+    logical, = [event for event in session.stats()["events"] if event["event_type"] == "logical_request"]
+    assert logical["web_parameters"] == tool.last_plan.params
+    assert sent == {key: str(value) for key, value in logical["web_parameters"].items()}
+
+
+def test_historical_search_rejects_ambiguous_local_cutoff() -> None:
+    with pytest.raises(ValueError, match="timezone"):
+        build_arxiv_web_search_tool({"web_search_cutoff_utc": "2021-06-17T17:37:18"})
 
 
 def test_search_raises_on_channel_failure() -> None:

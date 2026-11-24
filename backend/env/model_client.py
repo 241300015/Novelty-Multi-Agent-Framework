@@ -279,6 +279,42 @@ class ModelClient(Protocol):
         ...
 
 
+def _adapt_luna_response_format(payload: dict[str, Any]) -> None:
+    response_format = payload.get("response_format", {})
+    definition = response_format.get("json_schema", {})
+    if response_format.get("type") != "json_schema":
+        return
+    schema = definition["schema"]
+
+    # Chat Completions rejects these root constraints even with strict=false.
+    # Preserve the exact constraint (including current menu IDs) in the input.
+    if schema.keys() & {"oneOf", "anyOf", "allOf", "enum", "const", "not"}:
+        payload["response_format"] = {"type": "json_object"}
+        payload["messages"].append({
+            "role": "user", "content": "Return a JSON object matching this schema:\n"
+            + json.dumps(schema, ensure_ascii=False, separators=(",", ":")),
+        })
+        return
+    if definition.get("strict") is not True:
+        return
+
+    # Strict output requires closed objects with every field required. Preserve
+    # schemas with optional fields in best-effort mode for the harness validator.
+    pending = [schema]
+    while pending:
+        node = pending.pop()
+        properties = node.get("properties", {})
+        if node.get("type") == "object" and (node.get("additionalProperties") is not False
+                or set(node.get("required", ())) != set(properties)):
+            payload["response_format"] = {**response_format, "json_schema": {**definition, "strict": False}}
+            return
+        pending.extend(properties.values())
+        pending.extend(node.get("$defs", {}).values())
+        pending.extend(node.get("anyOf", ()))
+        if isinstance(node.get("items"), dict):
+            pending.append(node["items"])
+
+
 class OpenAICompatibleChatClient:
     """兼容 OpenAI chat completions 格式的模型客户端。"""
 
@@ -579,6 +615,12 @@ class OpenAICompatibleChatClient:
                     payload["thinking"] = {"type": "enabled" if value else "disabled"}
                 else:
                     payload[key] = value
+        if profile.model == "gpt-6-luna":
+            if "max_tokens" in payload:
+                payload.setdefault("max_completion_tokens", payload.pop("max_tokens"))
+            if not payload.get("tools") and payload.get("tool_choice") == "none":
+                payload.pop("tool_choice")
+            _adapt_luna_response_format(payload)
         return payload
 
     async def acomplete(

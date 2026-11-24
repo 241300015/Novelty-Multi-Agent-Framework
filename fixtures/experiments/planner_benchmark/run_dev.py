@@ -74,21 +74,6 @@ class HistoricalSearch:
         return self.session.get(url, params=self.params)
 
 
-def use_luna_request_fields(client):
-    # Match the successful v1 Luna run. The model and generation limits stay the same.
-    build_payload = client._build_payload
-
-    def build_luna_payload(messages, options):
-        payload = build_payload(messages, options)
-        if "max_tokens" in payload:
-            payload["max_completion_tokens"] = payload.pop("max_tokens")
-        if not payload.get("tools") and payload.get("tool_choice") == "none":
-            payload.pop("tool_choice")
-        return payload
-
-    client._build_payload = build_luna_payload
-
-
 async def plan_case(case, planner, adapter):
     from novelty_agent_framework.schemas.domain import (
         INITIAL_LITERATURE_DESCRIPTION, NoveltyPoint, ResearchTask,
@@ -183,8 +168,6 @@ async def run(args):
     checkpoint()
     print(model, record["source_run"], flush=True)
     planner = build_workflow(config, output_root=output / "workflow").services.search_planner
-    if model == "gpt-6-luna":
-        use_luna_request_fields(planner._client())
     provider = config.researcher.tools.database_search.providers["arxiv"]
     adapter = ArxivQueryAdapter(render_v2=bool(provider.get("render_v2", True)), web_transport=True)
     planned = await asyncio.gather(*(plan_case(case, planner, adapter) for case in cases))

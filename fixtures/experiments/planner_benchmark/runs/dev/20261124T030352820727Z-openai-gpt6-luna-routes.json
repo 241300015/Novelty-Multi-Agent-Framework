@@ -1,0 +1,605 @@
+{
+  "started_utc": "2026-11-24T03:03:52.820727+00:00",
+  "model": "gpt-6-luna",
+  "planner": "独立检索路线 v1",
+  "source_run": "outputs/planner_benchmark/20261124T030352820727Z-openai-gpt6-luna-routes",
+  "cases_sha256": "2d1932379ea729d9e952a8a718391c6494d5a0397d77567130ff8c9a22fed1ef",
+  "protocol": {
+    "transport": "arxiv-web",
+    "date_filter": "arxiv_v1_before_utc_cutoff_day",
+    "sort": "-announced_date_first",
+    "rank_merge": "round_robin_by_strategy",
+    "query_budget_per_case": 8,
+    "per_query_limit": 8,
+    "full_text_budget_per_case": 0,
+    "web_page_size": 25
+  },
+  "cases": {
+    "dev-01": {
+      "cutoff_utc": "2020-10-22T17:55:59Z",
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "route_1",
+          "query": "((all:\"vision transformer\" OR all:\"image transformer\") AND (all:\"image classification\" OR all:\"visual recognition\"))",
+          "started_utc": "2026-11-24T03:03:59.846031+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2008.03143",
+              "returned_id": "2008.03143v1",
+              "title": "Image Transformation Network for Privacy-Preserving Deep Neural Networks and Its Security Evaluation"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2006.01342",
+              "returned_id": "2006.01342v1",
+              "title": "A GAN-Based Image Transformation Scheme for Privacy-Preserving Deep Neural Networks"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "2001.03856",
+              "returned_id": "2001.03856v2",
+              "title": "Fine-grained Image-to-Image Transformation towards Visual Recognition"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "1910.02785",
+              "returned_id": "1910.02785v2",
+              "title": "BUZz: BUffer Zones for defending adversarial examples in image classification"
+            },
+            {
+              "rank": 5,
+              "arxiv_id": "1902.00236",
+              "returned_id": "1902.00236v1",
+              "title": "Natural and Adversarial Error Detection using Invariance to Image Transformations"
+            },
+            {
+              "rank": 6,
+              "arxiv_id": "1809.02492",
+              "returned_id": "1809.02492v3",
+              "title": "On the Importance of Visual Context for Data Augmentation in Scene Understanding"
+            },
+            {
+              "rank": 7,
+              "arxiv_id": "1804.01552",
+              "returned_id": "1804.01552v1",
+              "title": "Self-supervised Learning of Geometrically Stable Features Through Probabilistic Introspection"
+            },
+            {
+              "rank": 8,
+              "arxiv_id": "1711.00117",
+              "returned_id": "1711.00117v3",
+              "title": "Countering Adversarial Images using Input Transformations"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"vision transformer\" OR \"image transformer\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"image classification\" OR \"visual recognition\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "route_2",
+          "query": "((all:\"image patches\" OR all:\"visual tokens\" OR all:\"region features\") AND (all:\"self-attention\" OR all:\"Transformer\"))",
+          "started_utc": "2026-11-24T03:04:01.238126+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2009.13682",
+              "returned_id": "2009.13682v2",
+              "title": "VIVO: Visual Vocabulary Pre-Training for Novel Object Captioning"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2009.09926",
+              "returned_id": "2009.09926v1",
+              "title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "2009.00726",
+              "returned_id": "2009.00726v2",
+              "title": "SPAN: Spatial Pyramid Attention Network forImage Manipulation Localization"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "2008.05655",
+              "returned_id": "2008.05655v1",
+              "title": "ISIA Food-500: A Dataset for Large-Scale Food Recognition via Stacked Global-Local Attention Network"
+            },
+            {
+              "rank": 5,
+              "arxiv_id": "2008.01860",
+              "returned_id": "2008.01860v1",
+              "title": "Importance of Self-Consistency in Active Learning for Semantic Segmentation"
+            },
+            {
+              "rank": 6,
+              "arxiv_id": "2008.00697",
+              "returned_id": "2008.00697v1",
+              "title": "Adversarial Semantic Data Augmentation for Human Pose Estimation"
+            },
+            {
+              "rank": 7,
+              "arxiv_id": "2006.03677",
+              "returned_id": "2006.03677v4",
+              "title": "Visual Transformers: Token-based Image Representation and Processing for Computer Vision"
+            },
+            {
+              "rank": 8,
+              "arxiv_id": "2005.12991",
+              "returned_id": "2005.12991v2",
+              "title": "Kernel Self-Attention in Deep Multiple Instance Learning"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image patches\" OR \"visual tokens\" OR \"region features\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"self-attention\" OR \"Transformer\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "route_3",
+          "query": "((all:\"image patches\" OR all:\"patch embeddings\") AND (all:\"attention pooling\" OR all:\"non-local attention\" OR all:\"self-attention\"))",
+          "started_utc": "2026-11-24T03:04:09.571303+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2009.00726",
+              "returned_id": "2009.00726v2",
+              "title": "SPAN: Spatial Pyramid Attention Network forImage Manipulation Localization"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2005.12991",
+              "returned_id": "2005.12991v2",
+              "title": "Kernel Self-Attention in Deep Multiple Instance Learning"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "1912.01521",
+              "returned_id": "1912.01521v1",
+              "title": "Multiscale Self Attentive Convolutions for Vision and Language Modeling"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image patches\" OR \"patch embeddings\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"attention pooling\" OR \"non-local attention\" OR \"self-attention\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "full_text_reads": 0,
+      "plan": {
+        "schema_version": "planner.search-routes.v1",
+        "task_id": "T-1",
+        "novelty_point_id": "dev-01",
+        "language": "en",
+        "strategies": [
+          {
+            "strategy_id": "S1",
+            "level": "route_1",
+            "purpose": "Find direct predecessors that apply Transformer self-attention to image patches for image-level classification.",
+            "verify_on_read": "Check whether the paper divides images into fixed-size patches, embeds each patch as a token, and uses global self-attention to predict an image-level class.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "vision transformer"
+                    },
+                    {
+                      "term": "image transformer"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "image classification"
+                    },
+                    {
+                      "term": "visual recognition"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S2",
+            "level": "route_2",
+            "purpose": "Find work establishing the underlying use of Transformer attention over patch or region tokens in another visual task, which may supply a partial predecessor.",
+            "verify_on_read": "Check whether the method represents an image as patch or region tokens and relates them with Transformer self-attention, even if its task is not whole-image classification.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "image patches"
+                    },
+                    {
+                      "term": "visual tokens"
+                    },
+                    {
+                      "term": "region features"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "self-attention"
+                    },
+                    {
+                      "term": "Transformer"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S3",
+            "level": "route_3",
+            "purpose": "Find earlier alternative approaches that represent images as patch tokens and use attention to capture relationships across the image, to compare the claimed mechanism with prior techniques.",
+            "verify_on_read": "Check whether an earlier attention-based image model uses patch-level representations to aggregate information across the image, and how its attention mechanism differs from global Transformer self-attention.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "image patches"
+                    },
+                    {
+                      "term": "patch embeddings"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "attention pooling"
+                    },
+                    {
+                      "term": "non-local attention"
+                    },
+                    {
+                      "term": "self-attention"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ranking": [
+        "2008.03143",
+        "2009.13682",
+        "2009.00726",
+        "2006.01342",
+        "2009.09926",
+        "2005.12991",
+        "2001.03856",
+        "1912.01521",
+        "1910.02785",
+        "2008.05655",
+        "1902.00236",
+        "2008.01860",
+        "1809.02492",
+        "2008.00697",
+        "1804.01552",
+        "2006.03677",
+        "1711.00117"
+      ]
+    },
+    "dev-02": {
+      "cutoff_utc": "2021-06-17T17:37:18Z",
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "route_1",
+          "query": "((all:\"low-rank adaptation\" OR all:\"low-rank update\") AND (all:\"pretrained language model\" OR all:\"Transformer\"))",
+          "started_utc": "2026-11-24T03:04:17.055691+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2010.04205",
+              "returned_id": "2010.04205v1",
+              "title": "Gaussian MRF Covariance Modeling for Efficient Black-Box Adversarial Attacks"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "1910.08652",
+              "returned_id": "1910.08652v1",
+              "title": "On the shift-invert Lanczos method for the buckling eigenvalue problem"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "1710.00617",
+              "returned_id": "1710.00617v1",
+              "title": "Distributed Low-Rank Adaptive Algorithms Based on Alternating Optimization and Applications"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"low-rank adaptation\" OR \"low-rank update\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"pretrained language model\" OR \"Transformer\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "route_2",
+          "query": "((all:\"low-rank adaptation\" OR all:\"low-rank fine-tuning\") AND (all:\"neural network\" OR all:\"deep learning\"))",
+          "started_utc": "2026-11-24T03:04:25.109702+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"low-rank adaptation\" OR \"low-rank fine-tuning\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"neural network\" OR \"deep learning\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "route_3",
+          "query": "((all:\"parameter-efficient fine-tuning\" OR all:\"efficient fine-tuning\") AND (all:\"pretrained language model\" OR all:\"Transformer\"))",
+          "started_utc": "2026-11-24T03:04:32.868234+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2106.04647",
+              "returned_id": "2106.04647v2",
+              "title": "Compacter: Efficient Low-Rank Hypercomplex Adapter Layers"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2106.04489",
+              "returned_id": "2106.04489v1",
+              "title": "Parameter-efficient Multi-task Fine-tuning for Transformers via Shared Hypernetworks"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "2012.06460",
+              "returned_id": "2012.06460v1",
+              "title": "Orthogonal Language and Task Adapters in Zero-Shot Cross-Lingual Transfer"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "2012.03619",
+              "returned_id": "2012.03619v2",
+              "title": "Structural Text Segmentation of Legal Documents"
+            },
+            {
+              "rank": 5,
+              "arxiv_id": "1612.03217",
+              "returned_id": "1612.03217v1",
+              "title": "Automatic Lymphocyte Detection in H&E Images with Deep Neural Networks"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"parameter-efficient fine-tuning\" OR \"efficient fine-tuning\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"pretrained language model\" OR \"Transformer\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "full_text_reads": 0,
+      "plan": {
+        "schema_version": "planner.search-routes.v1",
+        "task_id": "T-1",
+        "novelty_point_id": "dev-02",
+        "language": "en",
+        "strategies": [
+          {
+            "strategy_id": "S1",
+            "level": "route_1",
+            "purpose": "Find direct predecessors that adapt pretrained Transformers by learning a low-rank additive update while keeping the original weights fixed.",
+            "verify_on_read": "Check whether the paper freezes pretrained projection weights and parameterizes their update as a product of two trainable low-rank matrices.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "low-rank adaptation"
+                    },
+                    {
+                      "term": "low-rank update"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "pretrained language model"
+                    },
+                    {
+                      "term": "Transformer"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S2",
+            "level": "route_2",
+            "purpose": "Find earlier work establishing low-rank weight updates as a parameter-efficient way to adapt neural networks, even outside language modeling.",
+            "verify_on_read": "Check whether the method adds a learned low-rank matrix update to existing weights and trains fewer parameters than full fine-tuning.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "low-rank adaptation"
+                    },
+                    {
+                      "term": "low-rank fine-tuning"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "neural network"
+                    },
+                    {
+                      "term": "deep learning"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S3",
+            "level": "route_3",
+            "purpose": "Find alternative or older parameter-efficient adaptation methods that achieve a similar effect by restricting which parameters are trained, for comparison with low-rank weight updates.",
+            "verify_on_read": "Check whether the paper adapts a pretrained model without updating all original weights, and compare its trainable parameterization with a factorized additive weight update.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "parameter-efficient fine-tuning"
+                    },
+                    {
+                      "term": "efficient fine-tuning"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "pretrained language model"
+                    },
+                    {
+                      "term": "Transformer"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ranking": [
+        "2010.04205",
+        "2106.04647",
+        "1910.08652",
+        "2106.04489",
+        "1710.00617",
+        "2012.06460",
+        "2012.03619",
+        "1612.03217"
+      ]
+    }
+  },
+  "planner_config": {
+    "strategy_mode": "independent_routes",
+    "prompts": {
+      "routes": {
+        "name": "search_planner/routes",
+        "sha256": "393e2cbe440a9116e04ba4d8a26f4e5c9f783fa66ca17efafdad1e8e1ce2dbda"
+      },
+      "translate": {
+        "name": "search_planner/translate",
+        "sha256": "ff32fec0747693a6503e87edbbabca9da03103753f8438128aa2bed88ed27cbf"
+      }
+    },
+    "provenance_note": "Template digests recorded after retrieval from the unchanged templates used for this run."
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "started_utc": "2026-11-24T03:04:19.926163+00:00",
+  "model": "qwen2.5-7b-instruct",
+  "planner": "独立检索路线 v1",
+  "source_run": "outputs/planner_benchmark/20261124T030419926163Z-local-workflow-routes",
+  "cases_sha256": "2d1932379ea729d9e952a8a718391c6494d5a0397d77567130ff8c9a22fed1ef",
+  "protocol": {
+    "transport": "arxiv-web",
+    "date_filter": "arxiv_v1_before_utc_cutoff_day",
+    "sort": "-announced_date_first",
+    "rank_merge": "round_robin_by_strategy",
+    "query_budget_per_case": 8,
+    "per_query_limit": 8,
+    "full_text_budget_per_case": 0,
+    "web_page_size": 25
+  },
+  "cases": {
+    "dev-01": {
+      "cutoff_utc": "2020-10-22T17:55:59Z",
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "route_1",
+          "query": "((all:\"image blocks\" OR all:\"image patches\") AND (all:\"fixed-size blocks\" OR all:\"block-based\"))",
+          "started_utc": "2026-11-24T03:04:27.221631+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2001.09632",
+              "returned_id": "2001.09632v3",
+              "title": "Adaptive Block Compressive Sensing: towards a real-time and low-complexity implementation"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "1908.11221",
+              "returned_id": "1908.11221v2",
+              "title": "Multi-Channel Deep Networks for Block-Based Image Compressive Sensing"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "1804.02680",
+              "returned_id": "1804.02680v1",
+              "title": "Semi-fragile Tamper Detection and Recovery based on Region Categorization and Two-Sided Circular Block Dependency"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "1610.09152",
+              "returned_id": "1610.09152v2",
+              "title": "Steerable Discrete Cosine Transform"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image blocks\" OR \"image patches\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"fixed-size blocks\" OR \"block-based\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "route_2",
+          "query": "((all:\"global self-attention\" OR all:\"global attention mechanism\") AND (all:\"Transformer\" OR all:\"self-attention mechanism\"))",
+          "started_utc": "2026-11-24T03:04:28.531440+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2010.10711",
+              "returned_id": "2010.10711v1",
+              "title": "On the Global Self-attention Mechanism for Graph Convolutional Networks"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2010.05406",
+              "returned_id": "2010.05406v1",
+              "title": "VMSMO: Learning to Generate Multimodal Summary for Video-based News Articles"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "2002.03740",
+              "returned_id": "2002.03740v3",
+              "title": "Convolutional Hierarchical Attention Network for Query-Focused Video Summarization"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "1912.01202",
+              "returned_id": "1912.01202v3",
+              "title": "Real-Time Panoptic Segmentation from Dense Detections"
+            },
+            {
+              "rank": 5,
+              "arxiv_id": "1909.07369",
+              "returned_id": "1909.07369v2",
+              "title": "Spatiotemporal Attention Networks for Wind Power Forecasting"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"global self-attention\" OR \"global attention mechanism\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"Transformer\" OR \"self-attention mechanism\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "route_3",
+          "query": "((all:\"token mapping\" OR all:\"block tokenization\") AND (all:\"image tokenization\" OR all:\"block encoding\"))",
+          "started_utc": "2026-11-24T03:04:36.522273+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"token mapping\" OR \"block tokenization\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"image tokenization\" OR \"block encoding\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "full_text_reads": 0,
+      "plan": {
+        "schema_version": "planner.search-routes.v1",
+        "task_id": "T-1",
+        "novelty_point_id": "dev-01",
+        "language": "en",
+        "strategies": [
+          {
+            "strategy_id": "S1",
+            "level": "route_1",
+            "purpose": "Find papers that directly cut images into blocks for processing.",
+            "verify_on_read": "image blocks",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "image blocks"
+                    },
+                    {
+                      "term": "image patches"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "fixed-size blocks"
+                    },
+                    {
+                      "term": "block-based"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S2",
+            "level": "route_2",
+            "purpose": "Discover works that use global self-attention mechanisms in image processing.",
+            "verify_on_read": "global self-attention image",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "global self-attention"
+                    },
+                    {
+                      "term": "global attention mechanism"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "Transformer"
+                    },
+                    {
+                      "term": "self-attention mechanism"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S3",
+            "level": "route_3",
+            "purpose": "Identify studies that map image blocks to tokens for further processing.",
+            "verify_on_read": "token mapping image",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "token mapping"
+                    },
+                    {
+                      "term": "block tokenization"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "image tokenization"
+                    },
+                    {
+                      "term": "block encoding"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ranking": [
+        "2001.09632",
+        "2010.10711",
+        "1908.11221",
+        "2010.05406",
+        "1804.02680",
+        "2002.03740",
+        "1610.09152",
+        "1912.01202",
+        "1909.07369"
+      ]
+    },
+    "dev-02": {
+      "cutoff_utc": "2021-06-17T17:37:18Z",
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "route_1",
+          "query": "((all:\"fine-tuning pre-trained model\" OR all:\"pre-trained model fine-tuning\") AND (all:\"fixed weight matrix\" OR all:\"weight matrix freezing\"))",
+          "started_utc": "2026-11-24T03:04:44.144840+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"fine-tuning pre-trained model\" OR \"pre-trained model fine-tuning\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"fixed weight matrix\" OR \"weight matrix freezing\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "route_2",
+          "query": "((all:\"low-rank approximation\" OR all:\"rank reduction\") AND (all:\"neural network weights\" OR all:\"matrix factorization\"))",
+          "started_utc": "2026-11-24T03:04:52.156046+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2010.15636",
+              "returned_id": "2010.15636v2",
+              "title": "Exact solutions in low-rank approximation with zeros"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2010.01935",
+              "returned_id": "2010.01935v2",
+              "title": "Algorithms for Nonnegative Matrix Factorization with the Kullback-Leibler Divergence"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "2008.04552",
+              "returned_id": "2008.04552v1",
+              "title": "Random Projections and Dimension Reduction"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "2008.04447",
+              "returned_id": "2008.04447v1",
+              "title": "Randomized Projection for Rank-Revealing Matrix Factorizations and Low-Rank Approximations"
+            },
+            {
+              "rank": 5,
+              "arxiv_id": "1911.11772",
+              "returned_id": "1911.11772v2",
+              "title": "Shifted Randomized Singular Value Decomposition"
+            },
+            {
+              "rank": 6,
+              "arxiv_id": "1907.06470",
+              "returned_id": "1907.06470v1",
+              "title": "Out-of-core singular value decomposition"
+            },
+            {
+              "rank": 7,
+              "arxiv_id": "1906.00495",
+              "returned_id": "1906.00495v1",
+              "title": "Truncated Cauchy Non-negative Matrix Factorization"
+            },
+            {
+              "rank": 8,
+              "arxiv_id": "1903.10593",
+              "returned_id": "1903.10593v3",
+              "title": "Quaternion Non-negative Matrix Factorization: definition, uniqueness and algorithm"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"low-rank approximation\" OR \"rank reduction\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"neural network weights\" OR \"matrix factorization\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "route_3",
+          "query": "((all:\"additive weight update\" OR all:\"weight update addition\") AND (all:\"Transformer training\" OR all:\"neural network training\"))",
+          "started_utc": "2026-11-24T03:05:00.830354+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"additive weight update\" OR \"weight update addition\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"Transformer training\" OR \"neural network training\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "full_text_reads": 0,
+      "plan": {
+        "schema_version": "planner.search-routes.v1",
+        "task_id": "T-1",
+        "novelty_point_id": "dev-02",
+        "language": "en",
+        "strategies": [
+          {
+            "strategy_id": "S1",
+            "level": "route_1",
+            "purpose": "Find papers discussing the fine-tuning of pre-trained models and the use of fixed weight matrices.",
+            "verify_on_read": "fine-tuning pre-trained model with fixed weight matrix",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "fine-tuning pre-trained model"
+                    },
+                    {
+                      "term": "pre-trained model fine-tuning"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "fixed weight matrix"
+                    },
+                    {
+                      "term": "weight matrix freezing"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S2",
+            "level": "route_2",
+            "purpose": "Identify works that use low-rank approximations for neural network weights in machine learning tasks.",
+            "verify_on_read": "low-rank approximation for neural network weights",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "low-rank approximation"
+                    },
+                    {
+                      "term": "rank reduction"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "neural network weights"
+                    },
+                    {
+                      "term": "matrix factorization"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S3",
+            "level": "route_3",
+            "purpose": "Locate studies that discuss the use of additive updates in the context of neural network training, particularly in Transformers.",
+            "verify_on_read": "additive weight update in Transformers",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "additive weight update"
+                    },
+                    {
+                      "term": "weight update addition"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "Transformer training"
+                    },
+                    {
+                      "term": "neural network training"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ranking": [
+        "2010.15636",
+        "2010.01935",
+        "2008.04552",
+        "2008.04447",
+        "1911.11772",
+        "1907.06470",
+        "1906.00495",
+        "1903.10593"
+      ]
+    }
+  },
+  "planner_config": {
+    "strategy_mode": "independent_routes",
+    "prompts": {
+      "routes": {
+        "name": "search_planner/routes",
+        "sha256": "393e2cbe440a9116e04ba4d8a26f4e5c9f783fa66ca17efafdad1e8e1ce2dbda"
+      },
+      "translate": {
+        "name": "search_planner/translate",
+        "sha256": "ff32fec0747693a6503e87edbbabca9da03103753f8438128aa2bed88ed27cbf"
+      }
+    },
+    "provenance_note": "Template digests recorded after retrieval from the unchanged templates used for this run."
+  }
+}

@@ -42,6 +42,20 @@ python score.py dev results.json
 
 留出评测把 `dev` 换成 `holdout`，使用该 split 的结果文件。两个方案的运行结果和检索日志可保存于仓库的 `outputs/planner_benchmark/`。
 
+## 复跑独立检索路线
+
+在仓库根目录激活后端 Python 环境，执行下列命令。示例假定主工作树与当前工作树位于同一父目录，`--env-file` 只在当前进程加载。已配置环境变量时可以省略该参数。
+
+```sh
+python fixtures/experiments/planner_benchmark/run_dev.py --profile config/profiles/local-workflow.json --env-file ../Novelty-Multi-Agent-Framework/backend/.env
+python fixtures/experiments/planner_benchmark/run_dev.py --profile config/profiles/openai-gpt6-luna.json --env-file ../Novelty-Multi-Agent-Framework/backend/.env
+python fixtures/experiments/planner_benchmark/leaderboard.py
+```
+
+每次运行读取 `dev/cases.json`，调用应用内的独立路线 planner，每题生成三式。检索沿用基线的 arXiv 网页排序，日期上限为 UTC 截止日的前一天，每式保留前 8 篇。各式轮流贡献一篇，按论文 ID 去重后取前 20。Luna 使用基线运行所用的请求字段兼容处理。
+
+每次尝试的计划、检索式、实际网页参数、命中与最终排名逐步写入 `outputs/planner_benchmark/<运行名>/run.json`。两题都成功后，脚本将完整记录归档到 `runs/dev/`，另存 `rankings.json` 供 `score.py dev` 使用。单独执行 `leaderboard.py` 时才读取标注并更新榜单。
+
 ## 维护榜单
 
 榜单按一次完整运行记一行。开发阶段使用 `runs/dev/`。当前题号 dev-01 为 ViT，dev-02 为 LoRA。按照每题的已知核心文献召回率取宏平均，分数相同时按首篇核心的平均倒数排名排序，两项都相同则并列。候选数和请求数作为诊断信息。

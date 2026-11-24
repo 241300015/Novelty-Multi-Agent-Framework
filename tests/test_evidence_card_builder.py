@@ -249,6 +249,91 @@ def test_evidence_locators_stay_inside_read_bounds(tmp_path) -> None:
         assert evidence.locator.char_start >= 10
         assert evidence.locator.char_end <= 10 + len(TEXT_A)
 
+
+def test_pdf_wraps_bind_verbatim_source_and_pass_gate_a(tmp_path):
+    import hashlib
+
+    from novelty_agent_framework.core.integrity_gates import validate_synthesis_input
+
+    prefix = "PDF 前言\n"
+    segment = "use Incep-\ntionV4 to gener-\r\n  ate pre-\ntrained embeddings."
+    document = prefix + "Next, " + segment + "\nFinal paragraph."
+    store = prepare_store(tmp_path)
+    manifest = store.load_manifest("paper-1")
+    artifact = manifest.artifacts[0]
+    store.write_document("paper-1", work_id=artifact.work_id, artifact_id=artifact.artifact_id,
+                         extension="txt", content=document)
+    artifact.sha256 = hashlib.sha256(document.encode()).hexdigest()
+    store.persist_manifest("paper-1", manifest)
+    chunk = document[len(prefix):]
+    receipt = read(text=chunk, char_start=len(prefix), char_end=len(document), sha256=artifact.sha256)
+
+    result = EvidenceCardBuilder(store).build(
+        finish(card(quote("use InceptionV4 to generate pre-trained embeddings."))),
+        scope=scope(), read_results=[receipt],
+    )
+    evidence, = result.evidence
+    source, = result.evidence_cards[0].sources
+    start = document.index(segment)
+    assert evidence.quote == source.quote == segment
+    assert evidence.locator == EvidenceLocator(char_start=start, char_end=start + len(segment))
+    assert evidence.provenance["quote_char_start"] == start
+    assert evidence.provenance["quote_char_end"] == start + len(segment)
+    checked = validate_synthesis_input(result.evidence_cards, evidence=result.evidence,
+                                       tasks=[scope().research_task], novelty_points=[scope().novelty_point],
+                                       paper_id="paper-1", reference_store=store)
+    assert checked.accepted == tuple(result.evidence_cards), checked.rejected
+
+
+@pytest.mark.parametrize(("excerpt", "claim"), [
+    ("pre-trained", "pretrained"), ("pre- trained", "pretrained"),
+    ("pre-\n\ntrained", "pretrained"), ("pre—\ntrained", "pretrained"),
+    ("delta−\nvalue", "deltavalue"), ("x-\ny", "xy"),
+    ("gener-\nate embeddings", "generates embeddings"),
+    ("gener-\nate embeddings", "Generate embeddings"),
+])
+def test_pdf_wraps_require_a_line_end_and_preserve_words(tmp_path, excerpt, claim):
+    # The same read has a valid wrap elsewhere, so negatives exercise the fallback.
+    result = builder(tmp_path).build(finish(card(quote(claim))), scope=scope(),
+                                     read_results=[read(text="Em-\nbeddings. " + excerpt)])
+    assert result.rejections and not result.evidence
+
+
+def test_joined_quote_keeps_cross_work_ambiguity(tmp_path):
+    claim = "generate patch embeddings"
+    result = builder(tmp_path).build(
+        finish(card(quote(claim))), scope=scope(),
+        read_results=[read(text="gener-\nate patch embeddings"), read("wrk_b", "art_b", claim)],
+    )
+    assert not result.evidence and "ambiguous" in result.rejections[0].reason
+
+
+def test_literal_match_in_same_work_keeps_its_read_and_offset(tmp_path):
+    claim = "generate patch embeddings"
+    text = "prefix " + claim + ". " + claim
+    result = builder(tmp_path).build(
+        finish(card(quote(claim))), scope=scope(),
+        read_results=[read(text="gener-\nate patch embeddings", read_id="early"),
+                      read(text=text, read_id="later", char_start=100, char_end=100 + len(text))],
+    )
+    evidence, = result.evidence
+    assert evidence.quote == claim
+    assert evidence.provenance["read_id"] == "later"
+    assert evidence.locator.char_start == 100 + text.index(claim)
+
+
+def test_joined_quote_applies_to_extracted_body_only(tmp_path):
+    store = prepare_store(tmp_path)
+    manifest = store.load_manifest("paper-1")
+    manifest.artifacts[0].role = ArtifactRole.ABSTRACT
+    store.persist_manifest("paper-1", manifest)
+    result = EvidenceCardBuilder(store).build(
+        finish(card(quote("generate patch embeddings"))), scope=scope(),
+        read_results=[read(text="gener-\nate patch embeddings", role=ArtifactRole.ABSTRACT)],
+    )
+    assert result.rejections and not result.evidence
+
+
 def test_built_card_passes_default_evidence_validator(tmp_path) -> None:
     import hashlib
 

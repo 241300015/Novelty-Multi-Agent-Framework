@@ -14,6 +14,7 @@ from ..persistence import ReferenceStore, reference_store_for_artifact_namespace
 from ..schemas import (
     Artifact,
     ArtifactNamespace,
+    ArtifactRole,
     Evidence,
     EvidenceCard,
     EvidenceCardBuilderResult,
@@ -104,7 +105,7 @@ class EvidenceCardBuilder:
                     for quote in card_draft.quotes
                 ]
                 candidate_sets = [
-                    {(read.namespace, read.work_id) for read, _artifact in matches}
+                    {(read.namespace, read.work_id) for read, _ in matches}
                     for matches in matched_by_quote
                 ]
                 resolved = set.intersection(*candidate_sets)
@@ -202,15 +203,20 @@ class EvidenceCardBuilder:
         reads: Sequence[ReferenceReadResult],
         indexes: dict[ArtifactNamespace, _ManifestIndex],
         scope: TaskResearchRequest | None = None,
-    ) -> list[tuple[ReferenceReadResult, Artifact]]:
-        matches: list[tuple[ReferenceReadResult, Artifact]] = []
+    ) -> list[tuple[ReferenceReadResult, tuple[int, int] | None]]:
+        matches = []
         supplementary_match = False
         generated_match = False
         for read in reads:
-            if not _quote_matches(quote.quote, read.text):
-                continue
             index = indexes[read.namespace]
             artifact = index.artifacts.get(read.artifact_id)
+            wrapped_span = None
+            if not _quote_matches(quote.quote, read.text):
+                if artifact is None or artifact.role != ArtifactRole.EXTRACTED_TEXT:
+                    continue
+                wrapped_span = _wrapped_quote_span(quote.quote, read.text)
+                if wrapped_span is None:
+                    continue
             if artifact is None:
                 raise CodedFailure(C.BUILDER_ARTIFACT_MISSING, f"missing Artifact {read.artifact_id}")
             if artifact.provenance.get("content_origin") == "llm_summary":
@@ -232,7 +238,7 @@ class EvidenceCardBuilder:
                 raise CodedFailure(C.BUILDER_RECORD_MISSING,
                     f"Artifact {artifact.artifact_id} references missing SourceRecord"
                 )
-            matches.append((read, artifact))
+            matches.append((read, wrapped_span))
         if not matches and supplementary_match:
             raise CodedFailure(C.BUILDER_WEB_SUPPLEMENT, "web supplementary material cannot be used as evidence")
         if not matches:
@@ -251,7 +257,7 @@ class EvidenceCardBuilder:
     @staticmethod
     def _build_card_items(
         draft: EvidenceCardDraft,
-        matched_by_quote: Sequence[list[tuple[ReferenceReadResult, Artifact]]],
+        matched_by_quote: Sequence[list[tuple[ReferenceReadResult, tuple[int, int] | None]]],
         work: Work,
         namespace: ArtifactNamespace,
         index: _ManifestIndex,
@@ -261,7 +267,7 @@ class EvidenceCardBuilder:
         evidence: list[Evidence] = []
         sources: list[EvidenceSource] = []
         for quote, matches in zip(draft.quotes, matched_by_quote, strict=True):
-            read, artifact = min(
+            read, wrapped_span = min(
                 (
                     item
                     for item in matches
@@ -269,6 +275,7 @@ class EvidenceCardBuilder:
                     and item[0].work_id == work.work_id
                 ),
                 key=lambda item: (
+                    item[1] is not None,  # Prefer an existing literal/typography match in the resolved work.
                     item[0].namespace.value,
                     item[0].artifact_id,
                     item[0].char_start,
@@ -276,7 +283,6 @@ class EvidenceCardBuilder:
                     item[0].read_id,
                 ),
             )
-            # Re-resolve rather than trusting the tuple retained during matching.
             persisted_artifact = index.artifacts.get(read.artifact_id)
             if persisted_artifact is None:
                 raise CodedFailure(C.BUILDER_ARTIFACT_MISSING, f"missing Artifact {read.artifact_id}")
@@ -287,10 +293,11 @@ class EvidenceCardBuilder:
             record = _resolve_source_record(persisted_artifact, work, index.records)
             if record is None:
                 warnings.append(f"missing source record for work {work.work_id}")
-            local_start, local_end = _find_quote_span(quote.quote, read.text)
+            local_start, local_end = wrapped_span or _find_quote_span(quote.quote, read.text)
+            source_quote = read.text[local_start:local_end] if wrapped_span else quote.quote
             quote_char_start = read.char_start + local_start
             quote_char_end = read.char_start + local_end
-            normalized_quote = _normalize_whitespace(quote.quote)
+            normalized_quote = _normalize_whitespace(source_quote)
             item = Evidence(
                 evidence_id=_stable_id(
                     "ev",
@@ -306,7 +313,7 @@ class EvidenceCardBuilder:
                 artifact_id=persisted_artifact.artifact_id,
                 novelty_point_id=scope.novelty_point.point_id,
                 task_id=scope.research_task.task_id,
-                quote=quote.quote,
+                quote=source_quote,
                 locator=EvidenceLocator(
                     char_start=quote_char_start, char_end=quote_char_end
                 ),
@@ -332,7 +339,7 @@ class EvidenceCardBuilder:
             sources.append(
                 EvidenceSource(
                     title=work.title,
-                    quote=quote.quote,
+                    quote=source_quote,
                     location=(
                         f"artifact {persisted_artifact.artifact_id} "
                         f"chars:{quote_char_start}-{quote_char_end}"
@@ -409,28 +416,67 @@ def normalize_quote_whitespace(value: str) -> str:
 _normalize_whitespace = normalize_quote_whitespace
 
 
-_WS_RE = re.compile(r"\s")
+# A PDF word can end one line with a discretionary hyphen. Require two
+# letters on each side of a single physical line break. In particular, don't
+# elide inline hyphens, a minus sign, an em dash, or a paragraph break.
+_WORD_WRAP = r"(?<=[A-Za-z]{2})[-\u00ad\u2010][ \t]*\r?\n[ \t]*(?=[a-z]{2})"
+_WRAP_RE = re.compile(_WORD_WRAP)
+_SPACE_RE = re.compile(r"\s+")
+_WRAP_OR_SPACE = re.compile(rf"(?P<wrap>{_WORD_WRAP})|\s+")
 
 
-def _normalized_spans(value: str) -> tuple[str, list[tuple[int, int]]]:
-    """Collapse whitespace like _normalize_whitespace while keeping original offsets."""
-
-    chars: list[str] = []
-    spans: list[tuple[int, int]] = []
+def _wrapped_quote_span(quote: str, text: str) -> tuple[int, int] | None:
+    """Find a quote across PDF word wraps, returning offsets into the raw read."""
+    wraps = list(_WRAP_RE.finditer(text))
+    if not wraps:
+        return None
+    wanted = _normalize_whitespace(quote)
+    if not wanted:
+        return None
+    projected, offsets = _normalized_spans(text, _WRAP_OR_SPACE)
+    # Cheap rejection before compiling any regex. Only the check below can
+    # authorize a span: ordinary hyphens and whitespace must still match.
+    discard = {ord("-"): None, ord(" "): None, ord("\n"): None}
+    if wanted.translate(discard) not in projected.translate(discard):
+        return None
+    # Ordinary whitespace has become a space, so only a verified word wrap
+    # is represented by a newline. The draft may join it or keep its hyphen.
+    pairs = {text[m.start()-1] + text[m.end()] for m in wraps}
+    pattern = []
     index = 0
-    while index < len(value):
-        if _WS_RE.match(value[index]):
-            end = index + 1
-            while end < len(value) and _WS_RE.match(value[end]):
-                end += 1
-            chars.append(" ")
-            spans.append((index, end))
-            index = end
-        else:
-            chars.append(fold_quote_typography(value[index]))
-            spans.append((index, index + 1))
+    while index < len(wanted):
+        if index and wanted[index - 1:index + 1] in pairs:
+            pattern.append(r"\n?")
+        if wanted.startswith("- ", index):
+            pattern.append(r"(?:- |\n)")
+            index += 2
+        elif wanted[index] == "-":
+            pattern.append(r"[-\n]")
             index += 1
-    return "".join(chars), spans
+        else:
+            pattern.append(re.escape(wanted[index]))
+            index += 1
+    match = re.search("".join(pattern), projected)
+    if not match:
+        return None
+    start, end = match.span()
+    return offsets[start], offsets[end]
+
+
+def _normalized_spans(value: str, layout: re.Pattern[str] = _SPACE_RE) -> tuple[str, list[int]]:
+    """Fold layout and map every projected boundary back to the original text."""
+    parts = []
+    offsets = []
+    cursor = 0
+    for match in layout.finditer(value):
+        parts.append(fold_quote_typography(value[cursor:match.start()]))
+        offsets.extend(range(cursor, match.start()))
+        parts.append("\n" if match.lastgroup == "wrap" else " ")
+        offsets.append(match.start())
+        cursor = match.end()
+    parts.append(fold_quote_typography(value[cursor:]))
+    offsets.extend(range(cursor, len(value) + 1))
+    return "".join(parts), offsets
 
 
 def _find_quote_span(quote: str, text: str) -> tuple[int, int]:
@@ -445,15 +491,13 @@ def _find_quote_span(quote: str, text: str) -> tuple[int, int]:
     if exact >= 0:
         return exact, exact + len(quote)
 
-    normalized_text, spans = _normalized_spans(text)
+    normalized_text, offsets = _normalized_spans(text)
     wanted = _normalize_whitespace(quote)
     normalized_start = normalized_text.find(wanted)
     if normalized_start < 0:
         raise ValueError(f"quote not found in read text: {quote!r}")
     normalized_end = normalized_start + len(wanted)
-    if normalized_end > len(spans):
-        raise ValueError(f"quote span out of bounds: {quote!r}")
-    return spans[normalized_start][0], spans[normalized_end - 1][1]
+    return offsets[normalized_start], offsets[normalized_end]
 
 
 def _resolve_source_record(

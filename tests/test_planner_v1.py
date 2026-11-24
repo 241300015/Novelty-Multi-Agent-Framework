@@ -246,6 +246,30 @@ def test_strategy_repair_preserves_draft_and_reports_each_levels_guarantees():
     assert "AND" in repair["guidance"] and "use_aliases" in repair["guidance"]
 
 
+@pytest.mark.parametrize("bad_medium", ["mixed_role_or", "equivalent"])
+def test_strategy_recovery_with_no_model_calls_left(bad_medium):
+    entries = catalog()
+    entries["concepts"][1]["necessity"] = "required"
+    entries["concepts"][1]["aliases"] = ["text to speech"]
+    strict = group("AND", choice(1), choice(2))
+    medium = (group("OR", choice(1), choice(2)) if bad_medium == "mixed_role_or"
+              else group("AND", choice(1, True), choice(2)))
+    broad = group("AND", choice(1, True), choice(2))
+    client = Client([
+        {"translations": {"claim": "Talking cart", "feature_0": "speech synthesis"}},
+        entries,
+        skeleton(strict, medium, broad),
+    ])
+
+    plan = SearchPlannerAgent(client, max_attempts=3).plan(*inputs())
+
+    assert len(client.messages) == 3
+    expressions = [strategy.expression.model_dump_json() for strategy in plan.strategies]
+    assert all("assistive cart" in expr and "speech synthesis" in expr for expr in expressions)
+    assert ["mobility cart" in expr for expr in expressions] == [False, True, True]
+    assert ["text to speech" in expr for expr in expressions] == [False, False, True]
+
+
 def test_concurrent_snapshot_publication(tmp_path):
     from novelty_agent_framework.persistence import _publish_planner_snapshot
     p, task = inputs()

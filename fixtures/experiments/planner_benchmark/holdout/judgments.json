@@ -1,0 +1,42 @@
+{
+  "holdout-01": {
+    "target": {
+      "title": "An End-to-End Earthquake Detection Method for Joint Phase Picking and Association using Deep Learning",
+      "arxiv_id": "2109.09911v1",
+      "url": "https://arxiv.org/pdf/2109.09911v1#page=5",
+      "locator": "§2、图 2"
+    },
+    "papers": [
+      {
+        "title": "Earthquake Arrival Association with Backprojection and Graph Theory",
+        "arxiv_id": "1904.00980v1",
+        "url": "https://arxiv.org/pdf/1904.00980v1#page=4",
+        "locator": "Notation Conventions、The Backprojection Space",
+        "v1_date": "2019-04-01",
+        "grade": "core",
+        "in_target_bibliography": false,
+        "reason": "用理论走时反投影汇总多台站到时、识别事件候选并估计位置，是走时对齐和事件检测的直接对照。算法的输入是已拾取的到时，后续使用图聚类和整数优化。"
+      },
+      {
+        "title": "PhaseNet: A Deep-Neural-Network-Based Seismic Arrival Time Picking Method",
+        "arxiv_id": "1803.03211v1",
+        "url": "https://arxiv.org/pdf/1803.03211v1#page=7",
+        "locator": "§3",
+        "v1_date": "2018-03-08",
+        "grade": "partial",
+        "in_target_bibliography": true,
+        "reason": "从三分量波形预测 P 波、S 波与噪声的概率序列，覆盖学习式相位拾取。输入样本是单台站三分量记录，事件关联还需另行处理。"
+      },
+      {
+        "title": "PhaseLink: A Deep Learning Approach to Seismic Phase Association",
+        "arxiv_id": "1809.02880v1",
+        "url": "https://arxiv.org/pdf/1809.02880v1",
+        "locator": "摘要",
+        "v1_date": "2018-09-08",
+        "grade": "partial",
+        "in_target_bibliography": true,
+        "reason": "学习把跨台站的 P/S 到时归到同一个地震源，覆盖学习式多台站相位关联。模型输入是已经拾取的到时序列。"
+      }
+    ]
+  }
+}

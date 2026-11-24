@@ -1,0 +1,374 @@
+{
+  "started_utc": "2026-11-24T02:36:29.686672+00:00",
+  "model": "qwen2.5-7b-instruct",
+  "planner": "v1（三档，含策略恢复）",
+  "source_run": "outputs/planner_benchmark/current-planner-dev/local-qwen-fixed",
+  "cases_sha256": "2d1932379ea729d9e952a8a718391c6494d5a0397d77567130ff8c9a22fed1ef",
+  "protocol": {
+    "transport": "arxiv-web",
+    "date_filter": "arxiv_v1_before_utc_cutoff_day",
+    "sort": "-announced_date_first",
+    "rank_merge": "round_robin_by_strategy",
+    "query_budget_per_case": 8,
+    "per_query_limit": 8,
+    "full_text_budget_per_case": 0,
+    "web_page_size": 25
+  },
+  "cases": {
+    "dev-01": {
+      "cutoff_utc": "2020-10-22T17:55:59Z",
+      "catalog": {
+        "task_id": "T-1",
+        "novelty_point_id": "dev-01",
+        "language": "en",
+        "ruleset_version": "planner-v1.0",
+        "concepts": [
+          {
+            "canonical_term": "image",
+            "aliases": [
+              "picture",
+              "visual content",
+              "img"
+            ],
+            "role": "object",
+            "necessity": "required",
+            "id": "C1"
+          },
+          {
+            "canonical_term": "Transformer",
+            "aliases": [
+              "transformer model"
+            ],
+            "role": "method",
+            "necessity": "required",
+            "id": "C2"
+          },
+          {
+            "canonical_term": "global self-attention",
+            "aliases": [
+              "self-attention mechanism",
+              "global attention"
+            ],
+            "role": "method",
+            "necessity": "required",
+            "id": "C3"
+          },
+          {
+            "canonical_term": "fixed-size blocks",
+            "aliases": [
+              "blocks",
+              "patches",
+              "fixed patches"
+            ],
+            "role": "component",
+            "necessity": "optional",
+            "id": "C4"
+          },
+          {
+            "canonical_term": "tokenization",
+            "aliases": [
+              "mapping to tokens",
+              "token mapping"
+            ],
+            "role": "method",
+            "necessity": "optional",
+            "id": "C5"
+          },
+          {
+            "canonical_term": "image classification",
+            "aliases": [
+              "classification",
+              "classifying images"
+            ],
+            "role": "problem",
+            "necessity": "required",
+            "id": "C6"
+          }
+        ]
+      },
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "strict",
+          "query": "(all:\"image\" AND all:\"Transformer\" AND all:\"global self-attention\" AND all:\"image classification\")",
+          "started_utc": "2026-11-24T02:36:44.861222+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"Transformer\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"global self-attention\"",
+            "terms-2-field": "all",
+            "terms-3-operator": "AND",
+            "terms-3-term": "\"image classification\"",
+            "terms-3-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "medium",
+          "query": "((all:\"image\" OR all:\"picture\" OR all:\"visual content\" OR all:\"img\") AND all:\"Transformer\" AND all:\"global self-attention\" AND all:\"image classification\")",
+          "started_utc": "2026-11-24T02:36:45.968680+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image\" OR \"picture\" OR \"visual content\" OR \"img\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"Transformer\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"global self-attention\"",
+            "terms-2-field": "all",
+            "terms-3-operator": "AND",
+            "terms-3-term": "\"image classification\"",
+            "terms-3-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "((all:\"image\" OR all:\"picture\" OR all:\"visual content\" OR all:\"img\") AND (all:\"Transformer\" OR all:\"transformer model\") AND (all:\"global self-attention\" OR all:\"self-attention mechanism\" OR all:\"global attention\") AND (all:\"image classification\" OR all:\"classification\" OR all:\"classifying images\"))",
+          "started_utc": "2026-11-24T02:36:53.867693+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2002.11296",
+              "returned_id": "2002.11296v1",
+              "title": "Sparse Sinkhorn Attention"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2002.05544",
+              "returned_id": "2002.05544v2",
+              "title": "Superpixel Image Classification with Graph Attention Networks"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "1912.00969",
+              "returned_id": "1912.00969v2",
+              "title": "IENet: Interacting Embranchment One Stage Anchor Free Detector for Orientation Aerial Object Detection"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "1908.04008",
+              "returned_id": "1908.04008v2",
+              "title": "Instance Enhancement Batch Normalization: an Adaptive Regulator of Batch Noise"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image\" OR \"picture\" OR \"visual content\" OR \"img\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"Transformer\" OR \"transformer model\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"global self-attention\" OR \"self-attention mechanism\" OR \"global attention\"",
+            "terms-2-field": "all",
+            "terms-3-operator": "AND",
+            "terms-3-term": "\"image classification\" OR \"classification\" OR \"classifying images\"",
+            "terms-3-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "ranking": [
+        "2002.11296",
+        "2002.05544",
+        "1912.00969",
+        "1908.04008"
+      ],
+      "full_text_reads": 0
+    },
+    "dev-02": {
+      "cutoff_utc": "2021-06-17T17:37:18Z",
+      "catalog": {
+        "task_id": "T-1",
+        "novelty_point_id": "dev-02",
+        "language": "en",
+        "ruleset_version": "planner-v1.0",
+        "concepts": [
+          {
+            "canonical_term": "fine-tuning",
+            "aliases": [
+              "pre-training"
+            ],
+            "role": "method",
+            "necessity": "required",
+            "id": "C1"
+          },
+          {
+            "canonical_term": "pre-trained language model",
+            "aliases": [
+              "language model"
+            ],
+            "role": "object",
+            "necessity": "required",
+            "id": "C2"
+          },
+          {
+            "canonical_term": "weight matrix W₀",
+            "aliases": [
+              "original weight matrix"
+            ],
+            "role": "component",
+            "necessity": "required",
+            "id": "C3"
+          },
+          {
+            "canonical_term": "trainable matrices BA",
+            "aliases": [
+              "low-rank additive weight update"
+            ],
+            "role": "component",
+            "necessity": "required",
+            "id": "C4"
+          },
+          {
+            "canonical_term": "linear projection",
+            "aliases": [
+              "projection layer"
+            ],
+            "role": "component",
+            "necessity": "optional",
+            "id": "C5"
+          },
+          {
+            "canonical_term": "Transformer",
+            "aliases": [
+              "transformer architecture"
+            ],
+            "role": "component",
+            "necessity": "optional",
+            "id": "C6"
+          }
+        ]
+      },
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "strict",
+          "query": "(all:\"fine-tuning\" AND all:\"pre-trained language model\" AND all:\"weight matrix W₀\" AND all:\"trainable matrices BA\")",
+          "started_utc": "2026-11-24T02:37:02.513938+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"fine-tuning\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"pre-trained language model\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"weight matrix W₀\"",
+            "terms-2-field": "all",
+            "terms-3-operator": "AND",
+            "terms-3-term": "\"trainable matrices BA\"",
+            "terms-3-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "medium",
+          "query": "(all:\"fine-tuning\" AND all:\"pre-trained language model\" AND all:\"weight matrix W₀\" AND (all:\"trainable matrices BA\" OR all:\"low-rank additive weight update\"))",
+          "started_utc": "2026-11-24T02:37:09.849992+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"fine-tuning\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"pre-trained language model\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"weight matrix W₀\"",
+            "terms-2-field": "all",
+            "terms-3-operator": "AND",
+            "terms-3-term": "\"trainable matrices BA\" OR \"low-rank additive weight update\"",
+            "terms-3-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "((all:\"fine-tuning\" OR all:\"pre-training\") AND (all:\"pre-trained language model\" OR all:\"language model\") AND (all:\"weight matrix W₀\" OR all:\"original weight matrix\") AND (all:\"trainable matrices BA\" OR all:\"low-rank additive weight update\"))",
+          "started_utc": "2026-11-24T02:37:17.811831+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"fine-tuning\" OR \"pre-training\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"pre-trained language model\" OR \"language model\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"weight matrix W₀\" OR \"original weight matrix\"",
+            "terms-2-field": "all",
+            "terms-3-operator": "AND",
+            "terms-3-term": "\"trainable matrices BA\" OR \"low-rank additive weight update\"",
+            "terms-3-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "ranking": [],
+      "full_text_reads": 0
+    }
+  }
+}

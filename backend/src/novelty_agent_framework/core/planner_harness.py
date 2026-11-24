@@ -9,7 +9,8 @@ from pydantic import ValidationError
 from backend.env import ModelClientError
 from backend.env.model_client import ModelCallBudgetExceeded
 from ..schemas.domain import INITIAL_LITERATURE_DESCRIPTION
-from ..schemas.planner_v1 import FrozenCatalog, FrozenConcept, SearchPlanV1, StrategyChoices
+from ..schemas.planner_v1 import (AliasChoice, ChoiceGroup, FrozenCatalog, FrozenConcept,
+                                  SearchPlanV1, StrategyChoice, StrategyChoices)
 from .planner_validation import (HAN, AliasReserveIssue, PlannerIssue, VerificationLimit, validate_concepts,
                                 strategy_repair_feedback, validate_gradient, validate_strategy_set)
 from .runtime_artifacts import current_runtime_artifacts
@@ -32,6 +33,59 @@ def load_rules(path=None):
     if type(reserve) is not int or reserve < 0:
         raise ValueError("broad_alias_reserve must be a nonnegative integer")
     return rules
+
+
+def _strategy_recovery_candidates(choices, catalog):
+    """Relax a flat strict conjunction using its existing optional terms and aliases."""
+    submitted = {strategy.level: strategy.root for strategy in choices.strategies}
+    if set(submitted) != {"strict", "medium", "broad"}:
+        return
+    strict = submitted["strict"]
+    leaves = (strict,) if isinstance(strict, AliasChoice) else strict.children
+    if (isinstance(strict, ChoiceGroup) and strict.op != "AND"
+            or not all(isinstance(leaf, AliasChoice) for leaf in leaves)):
+        return
+
+    concepts = {concept.id: concept for concept in catalog.concepts}
+    required = {concept.id for concept in catalog.concepts if concept.necessity == "required"}
+    ids = {leaf.concept_id for leaf in leaves}
+    if not required <= ids <= concepts.keys() or len(ids) != len(leaves):
+        return
+
+    def root(items):
+        return items[0] if len(items) == 1 else ChoiceGroup(op="AND", children=items)
+
+    def term_key(term):
+        return " ".join(term.casefold().split())
+
+    alias_indices = [
+        i for i, leaf in enumerate(leaves)
+        if not leaf.use_aliases and any(
+            term_key(alias) != term_key(concepts[leaf.concept_id].canonical_term)
+            for alias in concepts[leaf.concept_id].aliases
+        )
+    ]
+    enabled_leaves = tuple(
+        leaf.model_copy(update={"use_aliases": True}) if i in alias_indices else leaf
+        for i, leaf in enumerate(leaves)
+    )
+    broad = root(tuple(leaf for leaf in enabled_leaves if leaf.concept_id in required))
+    medium_roots = [submitted["medium"]]
+    medium_roots.extend(root(leaves[:i] + leaves[i + 1:]) for i, leaf in enumerate(leaves)
+                        if leaf.concept_id not in required)
+    medium_roots.extend(
+        root(leaves[:i] + (enabled_leaves[i],) + leaves[i + 1:]) for i in alias_indices
+    )
+
+    for broad_root in (submitted["broad"], broad):
+        for medium in medium_roots:
+            if medium in (strict, broad_root):
+                continue
+            yield StrategyChoices(strategies=(
+                StrategyChoice(level="strict", root=strict),
+                StrategyChoice(level="medium", root=medium),
+                StrategyChoice(level="broad", root=broad_root),
+            ))
 
 
 class PlannerHarness:
@@ -61,7 +115,7 @@ class PlannerHarness:
         self.record(stage, "planning_terminated", error.audit)
         raise error
 
-    async def generate(self, stage, payload, accept, reserve):
+    async def generate(self, stage, payload, accept, reserve, *, recover=None):
         from ..agents.search_planner import _DraftOutputError, _TRANSIENT_MODEL_CODES, _transport_retry_delay
         from ..schemas.failures import FailureCode
         from .failure_classification import model_failure_code
@@ -77,6 +131,8 @@ class PlannerHarness:
                 try:
                     return accept(output)
                 except AliasReserveIssue as exc:
+                    if recover and self.calls + reserve >= self.agent.max_attempts:
+                        raise
                     self.history.append({"stage": stage, "attempt": self.calls, "issues": [exc.issue]})
                     self.record(stage, "candidate_rejected", {"previous_output": output, "issues": [exc.issue]})
                     decision = {
@@ -123,6 +179,10 @@ class PlannerHarness:
             self.history.append({"stage": stage, "attempt": self.calls, "issues": issues})
             self.record(stage, "candidate_rejected", {**repair, "previous_output": output})
             request = {**payload, "repair": repair}
+            if recover and self.calls + reserve >= self.agent.max_attempts:
+                recovered = recover(output, issues)
+                if recovered is not None:
+                    return recovered
         self.stop(stage, "attempt_limit", str(self.history[-1:] or "Insufficient planning budget"))
 
     async def prepare(self):
@@ -206,10 +266,29 @@ class PlannerHarness:
             self.record("generate_strategies", "gradient_witnesses", witnesses)
             self.record("generate_strategies", "accepted_skeleton", draft.model_dump(mode="json"))
             return SearchPlanV1(schema_version="planner.search-plan.v1", catalog=catalog, strategies=compiled)
+        def recover(choices, issues):
+            if not isinstance(choices, StrategyChoices):
+                return None
+            broad_paths = {f"/strategies/{i}/root" for i, strategy in enumerate(choices.strategies)
+                           if strategy.level == "broad"}
+            if not any(issue["code"] == "mixed_role_or" or (
+                    issue["code"] == "equivalent" and issue["path"] in broad_paths) for issue in issues):
+                return None
+            for candidate in _strategy_recovery_candidates(choices, catalog):
+                try:
+                    plan = compile_candidate(candidate)
+                except PlannerIssue:
+                    continue
+                except VerificationLimit:
+                    break
+                self.record("generate_strategies", "strategy_recovered", {"issues": issues})
+                return plan
+            return None
+
         request = {**snapshot, "catalog": catalog.model_dump(mode="json"),
                    "required_ids": [c.id for c in catalog.concepts if c.necessity == "required"],
                    "optional_ids": [c.id for c in catalog.concepts if c.necessity == "optional"],
                    "rules": {k: rules[k] for k in ("version", "levels", "operators", "limits")}}
-        plan = await self.generate("generate_strategies", request, compile_candidate, 0)
+        plan = await self.generate("generate_strategies", request, compile_candidate, 0, recover=recover)
         self.record("generate_strategies", "compiled_plan", plan.model_dump(mode="json"))
         return plan

@@ -1,0 +1,324 @@
+{
+  "started_utc": "2026-11-24T02:43:18.587985+00:00",
+  "model": "gpt-6-luna",
+  "planner": "v1（三档，含策略恢复）",
+  "source_run": "outputs/planner_benchmark/current-planner-dev/luna-main-env-run",
+  "cases_sha256": "2d1932379ea729d9e952a8a718391c6494d5a0397d77567130ff8c9a22fed1ef",
+  "protocol": {
+    "transport": "arxiv-web",
+    "date_filter": "arxiv_v1_before_utc_cutoff_day",
+    "sort": "-announced_date_first",
+    "rank_merge": "round_robin_by_strategy",
+    "query_budget_per_case": 8,
+    "per_query_limit": 8,
+    "full_text_budget_per_case": 0,
+    "web_page_size": 25
+  },
+  "cases": {
+    "dev-01": {
+      "cutoff_utc": "2020-10-22T17:55:59Z",
+      "catalog": {
+        "task_id": "T-1",
+        "novelty_point_id": "dev-01",
+        "language": "en",
+        "ruleset_version": "planner-v1.0",
+        "concepts": [
+          {
+            "canonical_term": "image classification",
+            "aliases": [
+              "image recognition"
+            ],
+            "role": "problem",
+            "necessity": "required",
+            "id": "C1"
+          },
+          {
+            "canonical_term": "Vision Transformer",
+            "aliases": [
+              "ViT"
+            ],
+            "role": "object",
+            "necessity": "required",
+            "id": "C2"
+          },
+          {
+            "canonical_term": "image patch",
+            "aliases": [
+              "image patch token"
+            ],
+            "role": "component",
+            "necessity": "optional",
+            "id": "C3"
+          },
+          {
+            "canonical_term": "linear patch embedding",
+            "aliases": [
+              "linear projection of image patches"
+            ],
+            "role": "method",
+            "necessity": "optional",
+            "id": "C4"
+          },
+          {
+            "canonical_term": "global self-attention",
+            "aliases": [
+              "global attention"
+            ],
+            "role": "method",
+            "necessity": "optional",
+            "id": "C5"
+          },
+          {
+            "canonical_term": "fixed-size patching",
+            "aliases": [
+              "fixed-size image patches"
+            ],
+            "role": "execution",
+            "necessity": "optional",
+            "id": "C6"
+          }
+        ]
+      },
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "strict",
+          "query": "(all:\"image classification\" AND all:\"Vision Transformer\" AND all:\"image patch\" AND all:\"linear patch embedding\" AND all:\"global self-attention\" AND all:\"fixed-size patching\")",
+          "started_utc": "2026-11-24T02:43:25.758181+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image classification\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"Vision Transformer\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"image patch\"",
+            "terms-2-field": "all",
+            "terms-3-operator": "AND",
+            "terms-3-term": "\"linear patch embedding\"",
+            "terms-3-field": "all",
+            "terms-4-operator": "AND",
+            "terms-4-term": "\"global self-attention\"",
+            "terms-4-field": "all",
+            "terms-5-operator": "AND",
+            "terms-5-term": "\"fixed-size patching\"",
+            "terms-5-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "medium",
+          "query": "(all:\"image classification\" AND all:\"Vision Transformer\" AND (all:\"image patch\" OR all:\"image patch token\") AND all:\"linear patch embedding\" AND all:\"global self-attention\")",
+          "started_utc": "2026-11-24T02:43:26.717983+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image classification\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"Vision Transformer\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"image patch\" OR \"image patch token\"",
+            "terms-2-field": "all",
+            "terms-3-operator": "AND",
+            "terms-3-term": "\"linear patch embedding\"",
+            "terms-3-field": "all",
+            "terms-4-operator": "AND",
+            "terms-4-term": "\"global self-attention\"",
+            "terms-4-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "(all:\"image classification\" AND all:\"Vision Transformer\" AND (all:\"image patch\" OR all:\"image patch token\") AND all:\"linear patch embedding\")",
+          "started_utc": "2026-11-24T02:43:34.785038+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image classification\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"Vision Transformer\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"image patch\" OR \"image patch token\"",
+            "terms-2-field": "all",
+            "terms-3-operator": "AND",
+            "terms-3-term": "\"linear patch embedding\"",
+            "terms-3-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "ranking": [],
+      "full_text_reads": 0
+    },
+    "dev-02": {
+      "cutoff_utc": "2021-06-17T17:37:18Z",
+      "catalog": {
+        "task_id": "T-1",
+        "novelty_point_id": "dev-02",
+        "language": "en",
+        "ruleset_version": "planner-v1.0",
+        "concepts": [
+          {
+            "canonical_term": "pretrained language model",
+            "aliases": [
+              "pre-trained language model"
+            ],
+            "role": "object",
+            "necessity": "required",
+            "id": "C1"
+          },
+          {
+            "canonical_term": "low-rank additive weight update",
+            "aliases": [
+              "low-rank weight update",
+              "low-rank update"
+            ],
+            "role": "method",
+            "necessity": "required",
+            "id": "C2"
+          },
+          {
+            "canonical_term": "frozen pretrained weights",
+            "aliases": [
+              "frozen original weights",
+              "frozen weight matrix"
+            ],
+            "role": "constraint",
+            "necessity": "optional",
+            "id": "C3"
+          },
+          {
+            "canonical_term": "Transformer linear projection",
+            "aliases": [
+              "linear projection in a Transformer"
+            ],
+            "role": "component",
+            "necessity": "optional",
+            "id": "C4"
+          },
+          {
+            "canonical_term": "trainable factor matrices",
+            "aliases": [
+              "trainable matrices A and B"
+            ],
+            "role": "component",
+            "necessity": "optional",
+            "id": "C5"
+          }
+        ]
+      },
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "strict",
+          "query": "(all:\"pretrained language model\" AND all:\"low-rank additive weight update\" AND all:\"frozen pretrained weights\")",
+          "started_utc": "2026-11-24T02:43:42.702996+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"pretrained language model\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"low-rank additive weight update\"",
+            "terms-1-field": "all",
+            "terms-2-operator": "AND",
+            "terms-2-term": "\"frozen pretrained weights\"",
+            "terms-2-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "medium",
+          "query": "((all:\"pretrained language model\" OR all:\"pre-trained language model\") AND all:\"low-rank additive weight update\")",
+          "started_utc": "2026-11-24T02:43:50.643550+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"pretrained language model\" OR \"pre-trained language model\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"low-rank additive weight update\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "((all:\"pretrained language model\" OR all:\"pre-trained language model\") AND (all:\"low-rank additive weight update\" OR all:\"low-rank weight update\" OR all:\"low-rank update\"))",
+          "started_utc": "2026-11-24T02:43:58.639548+00:00",
+          "hits": [],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"pretrained language model\" OR \"pre-trained language model\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"low-rank additive weight update\" OR \"low-rank weight update\" OR \"low-rank update\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "ranking": [],
+      "full_text_reads": 0
+    }
+  }
+}

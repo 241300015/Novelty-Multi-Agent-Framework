@@ -1,0 +1,82 @@
+{
+  "dev-01": {
+    "target": {
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "arxiv_id": "2010.11929v1",
+      "url": "https://arxiv.org/pdf/2010.11929v1#page=3",
+      "locator": "§3.1，式（1）–（4）"
+    },
+    "papers": [
+      {
+        "title": "On the Relationship between Self-Attention and Convolutional Layers",
+        "arxiv_id": "1911.03584v1",
+        "url": "https://arxiv.org/pdf/1911.03584v1#page=6",
+        "locator": "§4.1",
+        "v1_date": "2019-11-08",
+        "grade": "core",
+        "in_target_bibliography": true,
+        "reason": "对图像做 2×2 可逆降采样，接六层多头自注意力，通过均值池化和线性分类器完成 CIFAR-10 整图分类。与目标的 patch 投影、位置编码和分类读出实现有差异。"
+      },
+      {
+        "title": "Stand-Alone Self-Attention in Vision Models",
+        "arxiv_id": "1906.05909v1",
+        "url": "https://arxiv.org/pdf/1906.05909v1#page=3",
+        "locator": "§2–3",
+        "v1_date": "2019-06-13",
+        "grade": "partial",
+        "in_target_bibliography": true,
+        "reason": "在 ResNet 中以局部自注意力替换空间卷积，并用于 ImageNet 分类，保留了局部邻域结构。"
+      },
+      {
+        "title": "Attention-based Deep Multiple Instance Learning",
+        "arxiv_id": "1802.04712v1",
+        "url": "https://arxiv.org/pdf/1802.04712v1#page=7",
+        "locator": "§2.4、§4.3",
+        "v1_date": "2018-02-13",
+        "grade": "partial",
+        "in_target_bibliography": false,
+        "reason": "将病理图像切成 32×32 像素块，用卷积特征和注意力加权池化做图像分类。块之间的交互机制与 Transformer 自注意力不同。"
+      }
+    ]
+  },
+  "dev-02": {
+    "target": {
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "arxiv_id": "2106.09685v1",
+      "url": "https://arxiv.org/pdf/2106.09685v1#page=3",
+      "locator": "§3，式（3）"
+    },
+    "papers": [
+      {
+        "title": "Efficient parametrization of multi-domain deep neural networks",
+        "arxiv_id": "1803.10082v1",
+        "url": "https://arxiv.org/pdf/1803.10082v1#page=4",
+        "locator": "§3.1.2、§3.4、§4.1",
+        "v1_date": "2018-03-27",
+        "grade": "core",
+        "in_target_bibliography": false,
+        "reason": "冻结预训练视觉卷积权重，学习能并入原卷积的并联适配量。对已学习的适配矩阵进行低秩分解并再次微调。应用对象和训练顺序有差异。目标首版引用的是同作者另一篇 2017 年论文。"
+      },
+      {
+        "title": "Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning",
+        "arxiv_id": "2012.13255v1",
+        "url": "https://arxiv.org/pdf/2012.13255v1",
+        "locator": "§2",
+        "v1_date": "2020-12-22",
+        "grade": "partial",
+        "in_target_bibliography": true,
+        "reason": "通过低维参数的随机投影在全参数空间中生成增量。低维优化空间与逐权重矩阵的低秩双因子更新是两种约束。"
+      },
+      {
+        "title": "Compacter: Efficient Low-Rank Hypercomplex Adapter Layers",
+        "arxiv_id": "2106.04647v1",
+        "url": "https://arxiv.org/pdf/2106.04647v1#page=5",
+        "locator": "§3、图 2",
+        "v1_date": "2021-06-08",
+        "grade": "partial",
+        "in_target_bibliography": false,
+        "reason": "在预训练语言模型上做低秩适配，把低秩参数化用于新增适配器的投影矩阵。"
+      }
+    ]
+  }
+}

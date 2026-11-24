@@ -94,6 +94,13 @@ python fixtures/experiments/planner_benchmark/researcher_blind.py --run outputs/
 
 第四条命令生成逐任务独立打乱的四份盲包，评审人只读取该次运行的 `blind/`。按事前评分规则记录结果后，用 `private/blind-key.json` 解盲。此次计数的卡经过正式 EvidenceCardBuilder 构建，语义质量由盲评单独判读。
 
+要复现数据库获取额度耗尽的历史轨迹，运行下方第一条命令，默认读取上一轮 Luna 在 ViT NP-2 的动作记录和冻结的参考文献库。第二条命令在新的目录执行 28 次真实任务，包含字段消融和同配置独立重复。该批结果仍可用 `researcher_blind.py` 打包。[预算修复与字段对照结果](runs/diagnostics/2026-11-24-researcher-budget-and-fields.md)
+
+```sh
+python fixtures/experiments/planner_benchmark/replay_researcher_budget.py
+python fixtures/experiments/planner_benchmark/run_researcher_ab.py --field-ablation --env-file ../Novelty-Multi-Agent-Framework/backend/.env --output outputs/planner_benchmark/researcher-ab/new-fields-run
+```
+
 ## 维护榜单
 
 榜单按一次完整运行记一行。开发阶段使用 `runs/dev/`。当前题号 dev-01 为 ViT，dev-02 为 LoRA。按照每题的已知核心文献召回率取宏平均，分数相同时按首篇核心的平均倒数排名排序，两项都相同则并列。候选数和请求数作为诊断信息。

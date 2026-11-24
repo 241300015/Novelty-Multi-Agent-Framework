@@ -1,0 +1,3601 @@
+{
+  "schema_version": 1,
+  "experiment": "20261124-budget-route-fields",
+  "frozen_materials_sha256": "ceff5c124c0e020da61cab69115495fe2d1e0b68df269f2e5e4acad4cc454c5e",
+  "source_files_manifest_sha256": "7df8c5bd5527fb5abda059d77698cb0605c56d971d04a699cce58a03097026c0",
+  "initial_projections_sha256": "fd3b289660032476b523a295fb5229bb148c4c9fb8e2603826561830c9383dbf",
+  "metric_definitions": {
+    "selected_full_text_works": "Distinct works chosen before a tool dispatch budget check.",
+    "dispatched_full_text_works": "Distinct works for which acquisition actually executed.",
+    "read_full_text_works": "Distinct works with a recorded extracted_text read.",
+    "exact_evidence": "Unaltered quote matches the named work and artifact slice.",
+    "evidence_in_recorded_reads": "Exact quote also lies within its named and verified Reader receipt.",
+    "nonexact_evidence": "Character differences and read-range checks reported independently of semantics.",
+    "reported_tokens": "Sum of available per-call usage receipts. Missing usage has unknown cost."
+  },
+  "model_arm_orders": {
+    "luna": [
+      [
+        "control",
+        "no-rank",
+        "routes",
+        "plan-only"
+      ],
+      [
+        "routes",
+        "no-verify",
+        "control",
+        "no-purpose",
+        "routes-repeat",
+        "control-repeat"
+      ],
+      [
+        "control",
+        "routes"
+      ],
+      [
+        "routes",
+        "control"
+      ]
+    ],
+    "qwen": [
+      [
+        "routes",
+        "plan-only",
+        "control",
+        "no-rank"
+      ],
+      [
+        "control",
+        "no-purpose",
+        "routes",
+        "no-verify",
+        "control-repeat",
+        "routes-repeat"
+      ],
+      [
+        "routes",
+        "control"
+      ],
+      [
+        "control",
+        "routes"
+      ]
+    ]
+  },
+  "models": {
+    "qwen": {
+      "model": "qwen2.5-7b-instruct",
+      "configuration": {
+        "max_steps": 48,
+        "max_tool_calls": 30,
+        "max_chars_per_read": 16000,
+        "max_total_read_chars": 192000,
+        "per_tool_limits": {
+          "reference_search": 8,
+          "database_search": 4,
+          "web_search": 5,
+          "browser": 3,
+          "reader": 26
+        },
+        "model_options": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "timeout_seconds": 300.0,
+          "response_format": null,
+          "top_p": null,
+          "stop": null,
+          "tools": null,
+          "tool_choice": "auto",
+          "extra_body": {
+            "enable_thinking": false
+          }
+        },
+        "prompt_name": "research/choice_only",
+        "reuse_reader_results": false,
+        "enable_evidence_checkpoint": false,
+        "runtime_state_projection": false,
+        "guided_reading": true,
+        "text_choices": true
+      },
+      "model_request_options": {
+        "temperature": 0.3,
+        "max_tokens": 4096
+      }
+    },
+    "luna": {
+      "model": "gpt-6-luna",
+      "configuration": {
+        "max_steps": 48,
+        "max_tool_calls": 30,
+        "max_chars_per_read": 16000,
+        "max_total_read_chars": 192000,
+        "per_tool_limits": {
+          "reference_search": 8,
+          "database_search": 4,
+          "web_search": 5,
+          "browser": 3,
+          "reader": 26
+        },
+        "model_options": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "timeout_seconds": 300.0,
+          "response_format": null,
+          "top_p": null,
+          "stop": null,
+          "tools": null,
+          "tool_choice": "auto",
+          "extra_body": {
+            "enable_thinking": false,
+            "reasoning_effort": "none"
+          }
+        },
+        "prompt_name": "research/choice_only",
+        "reuse_reader_results": false,
+        "enable_evidence_checkpoint": false,
+        "runtime_state_projection": false,
+        "guided_reading": true,
+        "text_choices": true
+      },
+      "model_request_options": {
+        "temperature": 0.3,
+        "max_completion_tokens": 4096,
+        "reasoning_effort": "none"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "case": "dev-01",
+      "point": "NP-1",
+      "packet_sha256": "7959b250aa4b9763f0663b2a2669533f66864da6b95281a692d29c7a6eac8bb6",
+      "reported_guidance_cues": {},
+      "packet": "task-dev-01-NP-1.json",
+      "trials": [
+        {
+          "arm": "qwen-routes",
+          "label": "A",
+          "status": "completed",
+          "condition": "routes",
+          "started_utc": "2026-11-24T05:21:19.808358+00:00",
+          "seconds": 79.212,
+          "calls": 22,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 208340,
+            "completion_tokens": 1376,
+            "total_tokens": 209716
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.near_match": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.near_match": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_10ed0187a0c910a14220b90f"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_10ed0187a0c910a14220b90f"
+          ],
+          "acquired_full_text_works": [
+            "wrk_10ed0187a0c910a14220b90f"
+          ],
+          "read_full_text_works": [
+            "wrk_10ed0187a0c910a14220b90f"
+          ],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 55217,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 3
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "qwen-control",
+          "label": "B",
+          "status": "completed",
+          "condition": "control",
+          "started_utc": "2026-11-24T05:23:12.231938+00:00",
+          "seconds": 31.871,
+          "calls": 18,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 107452,
+            "completion_tokens": 466,
+            "total_tokens": 107918
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [
+            {
+              "card_id": "card_123ee8601c084915d7a5aa4c",
+              "document_title": "TCDesc: Learning Topology Consistent Descriptors",
+              "evidence_ids": [
+                "ev_ecec4b9772a9af3b235b29c6"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_ecec4b9772a9af3b235b29c6",
+              "work_id": "wrk_10ed0187a0c910a14220b90f",
+              "artifact_id": "art_2d5a4152e852e17f7dafc715",
+              "read_id": "read_1ac61b6113d69bf4fd1ac358",
+              "char_start": 306,
+              "char_end": 452,
+              "quote": "we propose topology measure besides Euclidean distance to learn topology consistent descriptors by considering kNN descriptors of positive sample.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1107
+              }
+            }
+          ],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 9064,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 1,
+          "evidence": 1,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "qwen-plan-only",
+          "label": "C",
+          "status": "completed",
+          "condition": "plan-only",
+          "started_utc": "2026-11-24T05:22:39.276966+00:00",
+          "seconds": 32.828,
+          "calls": 18,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 111790,
+            "completion_tokens": 463,
+            "total_tokens": 112253
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [
+            {
+              "card_id": "card_123ee8601c084915d7a5aa4c",
+              "document_title": "TCDesc: Learning Topology Consistent Descriptors",
+              "evidence_ids": [
+                "ev_8697b3b48a6589b06369be2a"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_8697b3b48a6589b06369be2a",
+              "work_id": "wrk_10ed0187a0c910a14220b90f",
+              "artifact_id": "art_2d5a4152e852e17f7dafc715",
+              "read_id": "read_1ac61b6113d69bf4fd1ac358",
+              "char_start": 453,
+              "char_end": 641,
+              "quote": "First we establish a novel topology vector for each descriptor followed by Locally Linear Embedding (LLE) to indicate the topological relation among the descriptor and its kNN descriptors.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1107
+              }
+            }
+          ],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 9064,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 1,
+          "evidence": 1,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "luna-no-rank",
+          "label": "D",
+          "status": "completed",
+          "condition": "no-rank",
+          "started_utc": "2026-11-24T05:22:12.973623+00:00",
+          "seconds": 47.417,
+          "calls": 22,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 188804,
+            "completion_tokens": 1499,
+            "total_tokens": 190303
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 44254,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 3
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "luna-plan-only",
+          "label": "E",
+          "status": "completed",
+          "condition": "plan-only",
+          "started_utc": "2026-11-24T05:23:47.216288+00:00",
+          "seconds": 45.143,
+          "calls": 22,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 172202,
+            "completion_tokens": 1560,
+            "total_tokens": 173762
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 44254,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 3
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "luna-control",
+          "label": "F",
+          "status": "completed",
+          "condition": "control",
+          "started_utc": "2026-11-24T05:21:19.658984+00:00",
+          "seconds": 53.186,
+          "calls": 22,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 168217,
+            "completion_tokens": 1433,
+            "total_tokens": 169650
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 44254,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 3
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "luna-routes",
+          "label": "G",
+          "status": "completed",
+          "condition": "routes",
+          "started_utc": "2026-11-24T05:23:00.519761+00:00",
+          "seconds": 46.569,
+          "calls": 22,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 190413,
+            "completion_tokens": 1480,
+            "total_tokens": 191893
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 44254,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 3
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "qwen-no-rank",
+          "label": "H",
+          "status": "completed",
+          "condition": "no-rank",
+          "started_utc": "2026-11-24T05:23:44.229313+00:00",
+          "seconds": 72.942,
+          "calls": 22,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 206522,
+            "completion_tokens": 1120,
+            "total_tokens": 207642
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.near_match": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.near_match": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_10ed0187a0c910a14220b90f"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_10ed0187a0c910a14220b90f"
+          ],
+          "acquired_full_text_works": [
+            "wrk_10ed0187a0c910a14220b90f"
+          ],
+          "read_full_text_works": [
+            "wrk_10ed0187a0c910a14220b90f"
+          ],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 55217,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 3
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        }
+      ],
+      "candidates": [
+        {
+          "work_id": "wrk_10ed0187a0c910a14220b90f",
+          "external_id": "2006.03254v1",
+          "title": "TCDesc: Learning Topology Consistent Descriptors",
+          "sources": [
+            {
+              "artifact_id": "art_2d5a4152e852e17f7dafc715",
+              "role": "abstract",
+              "sha256": "b3bbecde103a00cd7cc2546e117e4e80ecef1f0a7cd9637531268ebdea23005a"
+            },
+            {
+              "artifact_id": "art_748de8d4f0a3609a7ac4e737",
+              "role": "extracted_text",
+              "sha256": "f597d5c015e6e605a26d854365d95e2d4cb4900d01002fb6258f3c04aa725e7f"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_f629f028500eef89aec24e74",
+          "external_id": "2009.09926v1",
+          "title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+          "sources": [
+            {
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "role": "abstract",
+              "sha256": "54cfd7eed0699dcac3ee645229a5b110de42ad2f0971a7294d78070aa6ee51eb"
+            },
+            {
+              "artifact_id": "art_9aee5e8920f7cec9bf6b1360",
+              "role": "extracted_text",
+              "sha256": "89bf8d346b54486a9bfc8721b03c7992835be089485cfc42875c75240069da64"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_cb65c4803b72df13a5580dcd",
+          "external_id": "2008.01064v2",
+          "title": "Predicting What You Already Know Helps: Provable Self-Supervised Learning",
+          "sources": [
+            {
+              "artifact_id": "art_785cfc2703f5d9d68c6fcd68",
+              "role": "abstract",
+              "sha256": "1d4924f7ebed82619a52313f69577221f8a8a20b5fe5768863edc4767ceea82a"
+            },
+            {
+              "artifact_id": "art_788a2184a0d0d657b955e35d",
+              "role": "extracted_text",
+              "sha256": "26734096675463388de5dd0a1348a8b843dd5df6775d16c2d19e357fec5b3e74"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_6ff3208f8d836bbfdc692784",
+          "external_id": "1004.3980v1",
+          "title": "Hashing Image Patches for Zooming",
+          "sources": [
+            {
+              "artifact_id": "art_b829613f870358968e2024df",
+              "role": "abstract",
+              "sha256": "1486d4a9c4eec45694c3ebe4980493f8beafc272a84285cc99592a13cdcebbe4"
+            },
+            {
+              "artifact_id": "art_b8533f80918bfb8b8fd69056",
+              "role": "extracted_text",
+              "sha256": "a7bf0ce53fe1fba3f5982aa6c003171224136b46ffcc06309edfb2d4b36056c1"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_35f0d240edca7f7fb94fe415",
+          "external_id": "2007.15444v6",
+          "title": "flexgrid2vec: Learning Efficient Visual Representations Vectors",
+          "sources": [
+            {
+              "artifact_id": "art_abbb45208f38073a6f668f33",
+              "role": "abstract",
+              "sha256": "98543c24f9c603ee12b9d95fe3b478f0dd87b81110ac4adc04bf643676f5fff4"
+            },
+            {
+              "artifact_id": "art_2d1b3c324ffcf37cda7c400a",
+              "role": "extracted_text",
+              "sha256": "cfe9e5475af3a6f77904e264027ae992bc8ec5622b51efeedad28fa4b7293dd5"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_f0b36089035f56ff942fa25d",
+          "external_id": "2006.11767v1",
+          "title": "Patch Based Classification of Remote Sensing Data: A Comparison of 2D-CNN, SVM and NN Classifiers",
+          "sources": [
+            {
+              "artifact_id": "art_5061928c9b963e1e95903acb",
+              "role": "abstract",
+              "sha256": "f7d4066eb05288185fa6a76a6a67312e032bcca36bbc9eda83913f0eabd31beb"
+            },
+            {
+              "artifact_id": "art_508827e9a3395602650a3137",
+              "role": "extracted_text",
+              "sha256": "0e60d98c205245291e0f9f86a3b263147d90664003bdb8bca374f83f0c9b7484"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_5b8fa5fbf874cc7966407c9a",
+          "external_id": "2003.13987v1",
+          "title": "Deep semantic gaze embedding and scanpath comparison for expertise classification during OPT viewing",
+          "sources": [
+            {
+              "artifact_id": "art_1b5549a79f5868cc5e5db3c3",
+              "role": "abstract",
+              "sha256": "71172f5c77c14bce08461b0f9e54bff2e284e55c77b87e6c21a6b0f3c2a3fed8"
+            },
+            {
+              "artifact_id": "art_de97f3d4caffd31ec95f78cb",
+              "role": "extracted_text",
+              "sha256": "43ea9eb19d9e1865daf7084de23f29516dfeff337604a3339d292720b7f4745e"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_47aaf45c08f294971969a9c1",
+          "external_id": "1911.05327v2",
+          "title": "Rotation Differential Invariants of Images Generated by Two Fundamental Differential Operators",
+          "sources": [
+            {
+              "artifact_id": "art_12d6a4147da2ff059f3e1a33",
+              "role": "abstract",
+              "sha256": "318d4f4dd416d2abe4498175ce300c0ba917a48f7348313a7b4d6629d3afe20e"
+            },
+            {
+              "artifact_id": "art_e09a86f4ea07387c6cf047e0",
+              "role": "extracted_text",
+              "sha256": "31c4a1e464955846f5b3b4d5689b55b1f18488bd0a9fa7155ddd13f6e9ce8f78"
+            }
+          ]
+        }
+      ],
+      "first_wire_audit": {
+        "qwen": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "60f0f39a31ebed2d27a68ace6cef9dfac87479a750a45dd073a46a18c1894c54",
+          "conditions": [
+            "routes",
+            "plan-only",
+            "control",
+            "no-rank"
+          ],
+          "menu_audit": {
+            "routes": {
+              "menus": 21,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 11
+            },
+            "plan-only": {
+              "menus": 18,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            },
+            "control": {
+              "menus": 18,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            },
+            "no-rank": {
+              "menus": 21,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 11
+            }
+          },
+          "actual_first_wire_sha256": {
+            "routes": "7fdec7281b9bbcbb308c95c93790135690270227d1c6cb28aeb7180bbdabb823",
+            "plan-only": "7fdec7281b9bbcbb308c95c93790135690270227d1c6cb28aeb7180bbdabb823",
+            "control": "60f0f39a31ebed2d27a68ace6cef9dfac87479a750a45dd073a46a18c1894c54",
+            "no-rank": "7fdec7281b9bbcbb308c95c93790135690270227d1c6cb28aeb7180bbdabb823"
+          }
+        },
+        "luna": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "1cfb94cb578b4fcaabeeec3188371daec8eac19b24dac72176627b20da6b4486",
+          "conditions": [
+            "control",
+            "no-rank",
+            "routes",
+            "plan-only"
+          ],
+          "menu_audit": {
+            "control": {
+              "menus": 21,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            },
+            "no-rank": {
+              "menus": 21,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 11
+            },
+            "routes": {
+              "menus": 21,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 11
+            },
+            "plan-only": {
+              "menus": 21,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            }
+          },
+          "actual_first_wire_sha256": {
+            "control": "1cfb94cb578b4fcaabeeec3188371daec8eac19b24dac72176627b20da6b4486",
+            "no-rank": "cc958b123fea2dbd14837f1e345c55a102095e2ec5fa3d5b8641f84390edfc86",
+            "routes": "cc958b123fea2dbd14837f1e345c55a102095e2ec5fa3d5b8641f84390edfc86",
+            "plan-only": "cc958b123fea2dbd14837f1e345c55a102095e2ec5fa3d5b8641f84390edfc86"
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-01",
+      "point": "NP-2",
+      "packet_sha256": "8d7d50be9070f2ae57e2ff7a97bd0344854705c3dfca977c8a698ba5127d7c0b",
+      "reported_guidance_cues": {},
+      "packet": "task-dev-01-NP-2.json",
+      "trials": [
+        {
+          "arm": "qwen-routes-repeat",
+          "label": "A",
+          "status": "completed",
+          "condition": "routes-repeat",
+          "started_utc": "2026-11-24T05:31:38.798633+00:00",
+          "seconds": 65.545,
+          "calls": 22,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 219190,
+            "completion_tokens": 622,
+            "total_tokens": 219812
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [
+            {
+              "card_id": "card_3beb7102b540abd9455f38c0",
+              "document_title": "VIVO: Visual Vocabulary Pre-Training for Novel Object Captioning",
+              "evidence_ids": [
+                "ev_e34456613553ed6fa20664dd",
+                "ev_26cb56e5dd393d9717bc2771"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_e34456613553ed6fa20664dd",
+              "work_id": "wrk_878d5b52f174fb5a8523a122",
+              "artifact_id": "art_38f8e8343b062c79dff5e234",
+              "read_id": "read_0048e604814d0158ec899d0d",
+              "char_start": 553,
+              "char_end": 712,
+              "quote": "By breaking the dependency of paired image-caption training data in VLP, VIVO can leverage large amounts of paired image-tag data to learn a visual vocabulary.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1440
+              }
+            },
+            {
+              "evidence_id": "ev_26cb56e5dd393d9717bc2771",
+              "work_id": "wrk_878d5b52f174fb5a8523a122",
+              "artifact_id": "art_38f8e8343b062c79dff5e234",
+              "read_id": "read_0048e604814d0158ec899d0d",
+              "char_start": 1335,
+              "char_end": 1440,
+              "quote": "Our single model has achieved new state-of-the-art results on nocaps and surpassed the human CIDEr score.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1440
+              }
+            }
+          ],
+          "selected_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "acquired_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "read_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 61671,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 4
+          },
+          "cards": 1,
+          "evidence": 2,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "luna-routes",
+          "label": "B",
+          "status": "completed",
+          "condition": "routes",
+          "started_utc": "2026-11-24T05:24:32.518700+00:00",
+          "seconds": 56.678,
+          "calls": 25,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 308086,
+            "completion_tokens": 1979,
+            "total_tokens": 310065
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 2
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1,
+              "builder.quote.near_match": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 89577,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 6
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "qwen-control-repeat",
+          "label": "C",
+          "status": "completed",
+          "condition": "control-repeat",
+          "started_utc": "2026-11-24T05:30:54.271730+00:00",
+          "seconds": 44.404,
+          "calls": 18,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 109703,
+            "completion_tokens": 1007,
+            "total_tokens": 110710
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [
+            {
+              "card_id": "card_3beb7102b540abd9455f38c0",
+              "document_title": "VIVO: Visual Vocabulary Pre-Training for Novel Object Captioning",
+              "evidence_ids": [
+                "ev_80745708d343c791ef7202f4"
+              ]
+            },
+            {
+              "card_id": "card_4dae2f8945f78f8fc947aece",
+              "document_title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+              "evidence_ids": [
+                "ev_a0b8f516cf8332634d937584"
+              ]
+            },
+            {
+              "card_id": "card_69ad891674ea4eeaa2d28ca1",
+              "document_title": "SPAN: Spatial Pyramid Attention Network forImage Manipulation Localization",
+              "evidence_ids": [
+                "ev_d1cbb0a71711f754845c923b"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_80745708d343c791ef7202f4",
+              "work_id": "wrk_878d5b52f174fb5a8523a122",
+              "artifact_id": "art_38f8e8343b062c79dff5e234",
+              "read_id": "read_0048e604814d0158ec899d0d",
+              "char_start": 430,
+              "char_end": 552,
+              "quote": "This paper presents VIsual VOcabulary pretraining (VIVO) that performs pre-training in the absence of caption annotations.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1440
+              }
+            },
+            {
+              "evidence_id": "ev_a0b8f516cf8332634d937584",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 325,
+              "char_end": 494,
+              "quote": "We propose CameNN, which is a multi-task model with three tasks including Image to Text Alignment (ITA) task, Text to Image Alignment (TIA) task and CVR prediction task.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            },
+            {
+              "evidence_id": "ev_d1cbb0a71711f754845c923b",
+              "work_id": "wrk_d01ebedc85d0cbcc911a9399",
+              "artifact_id": "art_5114f750f027b0871773ee25",
+              "read_id": "read_7a045ee9886776f925e73452",
+              "char_start": 0,
+              "char_end": 143,
+              "quote": "We present a novel framework, Spatial Pyramid Attention Network (SPAN) for detection and localization of multiple types of image manipulations.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 634
+              }
+            }
+          ],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 11023,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 3,
+          "evidence": 3,
+          "exact_evidence": 3,
+          "evidence_in_recorded_reads": 3
+        },
+        {
+          "arm": "luna-control",
+          "label": "D",
+          "status": "completed",
+          "condition": "control",
+          "started_utc": "2026-11-24T05:26:29.365078+00:00",
+          "seconds": 62.993,
+          "calls": 27,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 376021,
+            "completion_tokens": 2315,
+            "total_tokens": 378336
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 2
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 2
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "acquired_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "read_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 130738,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 8
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "qwen-no-purpose",
+          "label": "E",
+          "status": "completed",
+          "condition": "no-purpose",
+          "started_utc": "2026-11-24T05:25:33.932742+00:00",
+          "seconds": 103.005,
+          "calls": 25,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 331862,
+            "completion_tokens": 700,
+            "total_tokens": 332562
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [
+            {
+              "evidence_id": "ev_7c1267a1070c948207a35c73",
+              "difference": "whitespace",
+              "coordinates_within_verified_read": true
+            }
+          ],
+          "card_citations": [
+            {
+              "card_id": "card_69ad891674ea4eeaa2d28ca1",
+              "document_title": "SPAN: Spatial Pyramid Attention Network forImage Manipulation Localization",
+              "evidence_ids": [
+                "ev_da63883903856eaa7ce34afb",
+                "ev_7c1267a1070c948207a35c73"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_da63883903856eaa7ce34afb",
+              "work_id": "wrk_d01ebedc85d0cbcc911a9399",
+              "artifact_id": "art_5114f750f027b0871773ee25",
+              "read_id": "read_7a045ee9886776f925e73452",
+              "char_start": 144,
+              "char_end": 320,
+              "quote": "The proposed architecture efficiently and effectively models the relationship between image patches at multiple scales by constructing a pyramid of local self-attention blocks.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 634
+              }
+            },
+            {
+              "evidence_id": "ev_7c1267a1070c948207a35c73",
+              "work_id": "wrk_d01ebedc85d0cbcc911a9399",
+              "artifact_id": "art_88730057b8e1cefc9f8ec18e",
+              "read_id": "read_704e81f38cfa81bdbff908c2",
+              "char_start": 4333,
+              "char_end": 4608,
+              "quote": "To better capture the spatial information of each neighbor in the self-attention block, we also introduce a positional projection which is more suitable for our localization task, instead of the original positional embedding methods used for machine translation task in [31].",
+              "exact": false,
+              "in_recorded_read": false,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 16000
+              }
+            }
+          ],
+          "selected_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "acquired_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "read_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 105035,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 7
+          },
+          "cards": 1,
+          "evidence": 2,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "qwen-control",
+          "label": "F",
+          "status": "completed",
+          "condition": "control",
+          "started_utc": "2026-11-24T05:24:57.326423+00:00",
+          "seconds": 36.48,
+          "calls": 18,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 109703,
+            "completion_tokens": 647,
+            "total_tokens": 110350
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [
+            {
+              "card_id": "card_3beb7102b540abd9455f38c0",
+              "document_title": "VIVO: Visual Vocabulary Pre-Training for Novel Object Captioning",
+              "evidence_ids": [
+                "ev_80745708d343c791ef7202f4"
+              ]
+            },
+            {
+              "card_id": "card_4dae2f8945f78f8fc947aece",
+              "document_title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+              "evidence_ids": [
+                "ev_a0b8f516cf8332634d937584"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_80745708d343c791ef7202f4",
+              "work_id": "wrk_878d5b52f174fb5a8523a122",
+              "artifact_id": "art_38f8e8343b062c79dff5e234",
+              "read_id": "read_0048e604814d0158ec899d0d",
+              "char_start": 430,
+              "char_end": 552,
+              "quote": "This paper presents VIsual VOcabulary pretraining (VIVO) that performs pre-training in the absence of caption annotations.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1440
+              }
+            },
+            {
+              "evidence_id": "ev_a0b8f516cf8332634d937584",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 325,
+              "char_end": 494,
+              "quote": "We propose CameNN, which is a multi-task model with three tasks including Image to Text Alignment (ITA) task, Text to Image Alignment (TIA) task and CVR prediction task.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            }
+          ],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 11023,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 2,
+          "evidence": 2,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "qwen-no-verify",
+          "label": "G",
+          "status": "completed",
+          "condition": "no-verify",
+          "started_utc": "2026-11-24T05:30:00.205010+00:00",
+          "seconds": 53.932,
+          "calls": 21,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 176744,
+            "completion_tokens": 640,
+            "total_tokens": 177384
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [
+            {
+              "evidence_id": "ev_22cf328ac6b2eb3d11909f3c",
+              "difference": "whitespace",
+              "coordinates_within_verified_read": true
+            }
+          ],
+          "card_citations": [
+            {
+              "card_id": "card_41b77149ad0290e958638ad9",
+              "document_title": "Unsupervised Deep Metric Learning with Transformed Attention Consistency and Contrastive Clustering Loss",
+              "evidence_ids": [
+                "ev_22cf328ac6b2eb3d11909f3c",
+                "ev_8dab6f1c858f00a699265f2b"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_22cf328ac6b2eb3d11909f3c",
+              "work_id": "wrk_b166dc87afe7ec8b256ae380",
+              "artifact_id": "art_8551a5ee9ea9cddba057053d",
+              "read_id": "read_bc2a9e35315adddc97daa85f",
+              "char_start": 441,
+              "char_end": 573,
+              "quote": "We observe that, when analyzing images, human eyes often compare images against each other instead of examining images individually.",
+              "exact": false,
+              "in_recorded_read": false,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 16000
+              }
+            },
+            {
+              "evidence_id": "ev_8dab6f1c858f00a699265f2b",
+              "work_id": "wrk_b166dc87afe7ec8b256ae380",
+              "artifact_id": "art_ff1de3bd73f3a7c96931fdad",
+              "read_id": "read_7a638107fe39c531d1d855ed",
+              "char_start": 1197,
+              "char_end": 1435,
+              "quote": "To further enhance the inter-class discriminative power of the feature generated by this network, we adapt the concept of triplet loss from supervised metric learning to our unsupervised case and introduce the contrastive clustering loss.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1626
+              }
+            }
+          ],
+          "selected_full_text_works": [
+            "wrk_b166dc87afe7ec8b256ae380"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_b166dc87afe7ec8b256ae380"
+          ],
+          "acquired_full_text_works": [
+            "wrk_b166dc87afe7ec8b256ae380"
+          ],
+          "read_full_text_works": [
+            "wrk_b166dc87afe7ec8b256ae380"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 52831,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 3
+          },
+          "cards": 1,
+          "evidence": 2,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "luna-control-repeat",
+          "label": "H",
+          "status": "completed",
+          "condition": "control-repeat",
+          "started_utc": "2026-11-24T05:29:37.758818+00:00",
+          "seconds": 61.103,
+          "calls": 25,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 282045,
+            "completion_tokens": 2124,
+            "total_tokens": 284169
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 2
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 2
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 89577,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 6
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "luna-routes-repeat",
+          "label": "I",
+          "status": "completed",
+          "condition": "routes-repeat",
+          "started_utc": "2026-11-24T05:28:31.737342+00:00",
+          "seconds": 65.882,
+          "calls": 25,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 475287,
+            "completion_tokens": 2959,
+            "total_tokens": 478246
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 3
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [
+            {
+              "evidence_id": "ev_a7ac5fb8b65fcdb03c1212ab",
+              "difference": "whitespace",
+              "coordinates_within_verified_read": true
+            }
+          ],
+          "card_citations": [
+            {
+              "card_id": "card_4dae2f8945f78f8fc947aece",
+              "document_title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+              "evidence_ids": [
+                "ev_694aa3eea89c979f0d93b84d",
+                "ev_edb17bc327a03324de6cb973"
+              ]
+            },
+            {
+              "card_id": "card_3beb7102b540abd9455f38c0",
+              "document_title": "VIVO: Visual Vocabulary Pre-Training for Novel Object Captioning",
+              "evidence_ids": [
+                "ev_48b4499d90a803e885131cba",
+                "ev_a7ac5fb8b65fcdb03c1212ab"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_694aa3eea89c979f0d93b84d",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 495,
+              "char_end": 713,
+              "quote": "We use pre-trained BERT to generate the text embedding and pre-trained InceptionV4 to generate image patch embedding (each image is split into small patches with the same pixels and treat each patch as an image token).",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            },
+            {
+              "evidence_id": "ev_edb17bc327a03324de6cb973",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_9aee5e8920f7cec9bf6b1360",
+              "read_id": "read_cdd46693a370e99956b9e70e",
+              "char_start": 17528,
+              "char_end": 17729,
+              "quote": "Since the inputs features contain sequential data, we\nchoose multi-head transformer encoder to consume these\nfeatures, which is able to learn explicit and effective se-\nquential representation of data.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 16000,
+                "char_end": 32000
+              }
+            },
+            {
+              "evidence_id": "ev_48b4499d90a803e885131cba",
+              "work_id": "wrk_878d5b52f174fb5a8523a122",
+              "artifact_id": "art_38f8e8343b062c79dff5e234",
+              "read_id": "read_0048e604814d0158ec899d0d",
+              "char_start": 713,
+              "char_end": 859,
+              "quote": "This is done by pre-training a multi-layer Transformer model that learns to align image-level tags with their corresponding image region features.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1440
+              }
+            },
+            {
+              "evidence_id": "ev_a7ac5fb8b65fcdb03c1212ab",
+              "work_id": "wrk_878d5b52f174fb5a8523a122",
+              "artifact_id": "art_fb2c12db76bd1c6af3feb70d",
+              "read_id": "read_37f4306fd70fc3cd34b97493",
+              "char_start": 15749,
+              "char_end": 16000,
+              "quote": "The input to the Transformer model consists of image region\nfeatures V and tag tokens T, where V = {vk}K\nk=1 are\nextracted from image I using a detector trained on Visual\nGenome dataset (Anderson et al. 2018), and T = {tj}T\nj=1\nare tokenized tags in G",
+              "exact": false,
+              "in_recorded_read": false,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 16000
+              }
+            }
+          ],
+          "selected_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 140225,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 10
+          },
+          "cards": 2,
+          "evidence": 4,
+          "exact_evidence": 3,
+          "evidence_in_recorded_reads": 3
+        },
+        {
+          "arm": "luna-no-purpose",
+          "label": "J",
+          "status": "completed",
+          "condition": "no-purpose",
+          "started_utc": "2026-11-24T05:27:32.484491+00:00",
+          "seconds": 59.125,
+          "calls": 25,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 306035,
+            "completion_tokens": 2406,
+            "total_tokens": 308441
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 2
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [
+            {
+              "evidence_id": "ev_0d6c1f6a4f369b2fa653e236",
+              "difference": "whitespace",
+              "coordinates_within_verified_read": true
+            },
+            {
+              "evidence_id": "ev_c099f54a9ecae06b74ad3e85",
+              "difference": "whitespace",
+              "coordinates_within_verified_read": true
+            }
+          ],
+          "card_citations": [
+            {
+              "card_id": "card_69ad891674ea4eeaa2d28ca1",
+              "document_title": "SPAN: Spatial Pyramid Attention Network forImage Manipulation Localization",
+              "evidence_ids": [
+                "ev_da63883903856eaa7ce34afb",
+                "ev_0d6c1f6a4f369b2fa653e236",
+                "ev_c099f54a9ecae06b74ad3e85"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_da63883903856eaa7ce34afb",
+              "work_id": "wrk_d01ebedc85d0cbcc911a9399",
+              "artifact_id": "art_5114f750f027b0871773ee25",
+              "read_id": "read_7a045ee9886776f925e73452",
+              "char_start": 144,
+              "char_end": 320,
+              "quote": "The proposed architecture efficiently and effectively models the relationship between image patches at multiple scales by constructing a pyramid of local self-attention blocks.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 634
+              }
+            },
+            {
+              "evidence_id": "ev_0d6c1f6a4f369b2fa653e236",
+              "work_id": "wrk_d01ebedc85d0cbcc911a9399",
+              "artifact_id": "art_88730057b8e1cefc9f8ec18e",
+              "read_id": "read_704e81f38cfa81bdbff908c2",
+              "char_start": 11573,
+              "char_end": 11702,
+              "quote": "Five layers of the local self-attention blocks are recursively applied to extract information from neighboring pixels or patches.",
+              "exact": false,
+              "in_recorded_read": false,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 16000
+              }
+            },
+            {
+              "evidence_id": "ev_c099f54a9ecae06b74ad3e85",
+              "work_id": "wrk_d01ebedc85d0cbcc911a9399",
+              "artifact_id": "art_88730057b8e1cefc9f8ec18e",
+              "read_id": "read_4afe7d806370a4e91d9120eb",
+              "char_start": 16798,
+              "char_end": 16981,
+              "quote": "Through the self-attention block, each pixel on layer 1 represents 9 pixels from layer 0; each pixel on layer 2 represents 9 pixels from layer 0, and therefore 81 pixels from layer 1.",
+              "exact": false,
+              "in_recorded_read": false,
+              "read_bounds": {
+                "char_start": 16000,
+                "char_end": 32000
+              }
+            }
+          ],
+          "selected_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 89577,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 6
+          },
+          "cards": 1,
+          "evidence": 3,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "luna-no-verify",
+          "label": "K",
+          "status": "completed",
+          "condition": "no-verify",
+          "started_utc": "2026-11-24T05:25:29.323936+00:00",
+          "seconds": 59.909,
+          "calls": 26,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 349278,
+            "completion_tokens": 1970,
+            "total_tokens": 351248
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [
+            {
+              "evidence_id": "ev_904685eaaf2863fa516f0c5b",
+              "difference": "whitespace",
+              "coordinates_within_verified_read": true
+            }
+          ],
+          "card_citations": [
+            {
+              "card_id": "card_3beb7102b540abd9455f38c0",
+              "document_title": "VIVO: Visual Vocabulary Pre-Training for Novel Object Captioning",
+              "evidence_ids": [
+                "ev_48b4499d90a803e885131cba",
+                "ev_904685eaaf2863fa516f0c5b"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_48b4499d90a803e885131cba",
+              "work_id": "wrk_878d5b52f174fb5a8523a122",
+              "artifact_id": "art_38f8e8343b062c79dff5e234",
+              "read_id": "read_0048e604814d0158ec899d0d",
+              "char_start": 713,
+              "char_end": 859,
+              "quote": "This is done by pre-training a multi-layer Transformer model that learns to align image-level tags with their corresponding image region features.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1440
+              }
+            },
+            {
+              "evidence_id": "ev_904685eaaf2863fa516f0c5b",
+              "work_id": "wrk_878d5b52f174fb5a8523a122",
+              "artifact_id": "art_fb2c12db76bd1c6af3feb70d",
+              "read_id": "read_37f4306fd70fc3cd34b97493",
+              "char_start": 15749,
+              "char_end": 15836,
+              "quote": "The input to the Transformer model consists of image region features V and tag tokens T",
+              "exact": false,
+              "in_recorded_read": false,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 16000
+              }
+            }
+          ],
+          "selected_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "acquired_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "read_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 105035,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 7
+          },
+          "cards": 1,
+          "evidence": 2,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "qwen-routes",
+          "label": "L",
+          "status": "partial",
+          "condition": "routes",
+          "started_utc": "2026-11-24T05:27:17.062471+00:00",
+          "seconds": 163.016,
+          "calls": 28,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 1,
+          "reported_tokens": {
+            "prompt_tokens": 517141,
+            "completion_tokens": 288,
+            "total_tokens": 517429
+          },
+          "calls_without_total_tokens": 1,
+          "execution_issues": [
+            {
+              "code": "model.request.http_rejected",
+              "execution_status": "incomplete",
+              "conclusion_effect": "blocks_point"
+            }
+          ],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {
+              "model.request.http_rejected": 1
+            }
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "acquired_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "read_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 182682,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 12
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        }
+      ],
+      "candidates": [
+        {
+          "work_id": "wrk_878d5b52f174fb5a8523a122",
+          "external_id": "2009.13682v2",
+          "title": "VIVO: Visual Vocabulary Pre-Training for Novel Object Captioning",
+          "sources": [
+            {
+              "artifact_id": "art_38f8e8343b062c79dff5e234",
+              "role": "abstract",
+              "sha256": "54bf6bcd1c59ba450d99f246425cadea5ce3663432ebd4bb788a317cc1c1a810"
+            },
+            {
+              "artifact_id": "art_fb2c12db76bd1c6af3feb70d",
+              "role": "extracted_text",
+              "sha256": "db2f73a36bd33aa59a062ef7f8629ab4ff03b9b795ee11aa5b599a801733f864"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_f629f028500eef89aec24e74",
+          "external_id": "2009.09926v1",
+          "title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+          "sources": [
+            {
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "role": "abstract",
+              "sha256": "54cfd7eed0699dcac3ee645229a5b110de42ad2f0971a7294d78070aa6ee51eb"
+            },
+            {
+              "artifact_id": "art_9aee5e8920f7cec9bf6b1360",
+              "role": "extracted_text",
+              "sha256": "89bf8d346b54486a9bfc8721b03c7992835be089485cfc42875c75240069da64"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_3040f824f01d58f1920bdfe4",
+          "external_id": "2009.04177v1",
+          "title": "MU-GAN: Facial Attribute Editing based on Multi-attention Mechanism",
+          "sources": [
+            {
+              "artifact_id": "art_8feb3862cea842dee976058c",
+              "role": "abstract",
+              "sha256": "cd6a242c9a1026608ed5ffaaa246b5c3d5e4687a551259c54ff2b25ea385253e"
+            },
+            {
+              "artifact_id": "art_6eb50d702bbc6fadd463acb6",
+              "role": "extracted_text",
+              "sha256": "4ea6dd03a7404aac326fdd018c622793676a440e9e70965dec37ef9a77e4045b"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_d01ebedc85d0cbcc911a9399",
+          "external_id": "2009.00726v2",
+          "title": "SPAN: Spatial Pyramid Attention Network forImage Manipulation Localization",
+          "sources": [
+            {
+              "artifact_id": "art_5114f750f027b0871773ee25",
+              "role": "abstract",
+              "sha256": "f3201c91ed73b3de35360602a562b27917277396eb9f25ad224cd21de79afe2a"
+            },
+            {
+              "artifact_id": "art_88730057b8e1cefc9f8ec18e",
+              "role": "extracted_text",
+              "sha256": "3a1968590c2c709dfdec79aec09b328bde5838a928b9c26a03c4ffa1d1c4982a"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_64c89fd042bc657442c7a3ec",
+          "external_id": "2008.05413v1",
+          "title": "Look here! A parametric learning based approach to redirect visual attention",
+          "sources": [
+            {
+              "artifact_id": "art_2dae593dba96898d9521a136",
+              "role": "abstract",
+              "sha256": "f5829fdd0c072c9e6f6da3d2de23e4a8a25b72fe9c3c156076fed253ff779854"
+            },
+            {
+              "artifact_id": "art_64d30906e8c237769729039c",
+              "role": "extracted_text",
+              "sha256": "47cb2e604f165a34f9d852a7a7a0b1e3101290e22dbd22e9d71f7f7253c6300d"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_4fe2a946bd2284ccb6138b4e",
+          "external_id": "2008.05231v2",
+          "title": "Fine-grained Visual Textual Alignment for Cross-Modal Retrieval using Transformer Encoders",
+          "sources": [
+            {
+              "artifact_id": "art_ce521ba77b9042fb4a5b1985",
+              "role": "abstract",
+              "sha256": "2e0b01f852417eda6927fc240f8b823fb11fe32ef09e6a08187fa03355fc5d4d"
+            },
+            {
+              "artifact_id": "art_04a4b1dbe4b0dbbc6f7636fe",
+              "role": "extracted_text",
+              "sha256": "532e6e4745dba3341b05ad1a34e0553b67c7970a13ef4ca6d4653b0fd7d92819"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_b166dc87afe7ec8b256ae380",
+          "external_id": "2008.04378v1",
+          "title": "Unsupervised Deep Metric Learning with Transformed Attention Consistency and Contrastive Clustering Loss",
+          "sources": [
+            {
+              "artifact_id": "art_ff1de3bd73f3a7c96931fdad",
+              "role": "abstract",
+              "sha256": "35171a05a99d616456b1be2bcf8fc4339a2f4dd6a5a019f333a17b68941f8b10"
+            },
+            {
+              "artifact_id": "art_8551a5ee9ea9cddba057053d",
+              "role": "extracted_text",
+              "sha256": "1da02fe763ea5a5e9a3e67d76481fa6ecdc8efa9c89c3f8a21e00e3e1026e5df"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_23f47d104c3682bce8fdb60c",
+          "external_id": "2008.01860v1",
+          "title": "Importance of Self-Consistency in Active Learning for Semantic Segmentation",
+          "sources": [
+            {
+              "artifact_id": "art_f5727fa06c5a91431958aebf",
+              "role": "abstract",
+              "sha256": "06228c006a29a327acc58950a0be0ffcabb7e1e86d80a8dbd82b2197642a5b0b"
+            },
+            {
+              "artifact_id": "art_5b94ed637b8f72df982331aa",
+              "role": "extracted_text",
+              "sha256": "21b3d1f315f26356db6cec0b6d2fe954be6cbf1f26f1300961340434729dd021"
+            }
+          ]
+        }
+      ],
+      "first_wire_audit": {
+        "qwen": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "873f8f13ce70e20605dd90d984db38d227ef2d2c288794024ab22fb22e30bf14",
+          "conditions": [
+            "control",
+            "no-purpose",
+            "routes",
+            "no-verify",
+            "control-repeat",
+            "routes-repeat"
+          ],
+          "menu_audit": {
+            "control": {
+              "menus": 18,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            },
+            "no-purpose": {
+              "menus": 25,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 15
+            },
+            "routes": {
+              "menus": 28,
+              "menus_at_zero_database_budget": 15,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 20
+            },
+            "no-verify": {
+              "menus": 21,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 11
+            },
+            "control-repeat": {
+              "menus": 18,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            },
+            "routes-repeat": {
+              "menus": 22,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 12
+            }
+          },
+          "actual_first_wire_sha256": {
+            "control": "873f8f13ce70e20605dd90d984db38d227ef2d2c288794024ab22fb22e30bf14",
+            "no-purpose": "743d2bba55aedcbd5606ad4bf607dd42712d55a1ea0a9ed672631d9177c16a68",
+            "routes": "c7fc3ea9e7fc72101e261c916dbef6d3a6bb87d6624f572c7f0c39b53499b47a",
+            "no-verify": "15617cebdb9c2ca658b2c98c3da336b541e76a83b2af16157176511ec712d975",
+            "control-repeat": "873f8f13ce70e20605dd90d984db38d227ef2d2c288794024ab22fb22e30bf14",
+            "routes-repeat": "c7fc3ea9e7fc72101e261c916dbef6d3a6bb87d6624f572c7f0c39b53499b47a"
+          }
+        },
+        "luna": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "cda7172d92596fef7a890a0a4ba6acb335c2dc429416f957a76a298bf3f6700c",
+          "conditions": [
+            "routes",
+            "no-verify",
+            "control",
+            "no-purpose",
+            "routes-repeat",
+            "control-repeat"
+          ],
+          "menu_audit": {
+            "routes": {
+              "menus": 24,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 14
+            },
+            "no-verify": {
+              "menus": 25,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 15
+            },
+            "control": {
+              "menus": 26,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            },
+            "no-purpose": {
+              "menus": 24,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 14
+            },
+            "routes-repeat": {
+              "menus": 24,
+              "menus_at_zero_database_budget": 15,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 18
+            },
+            "control-repeat": {
+              "menus": 24,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            }
+          },
+          "actual_first_wire_sha256": {
+            "routes": "a29bc74ad8ac93517daf1df127396e5d72287a0f7ccd50c2f817904dd10fc731",
+            "no-verify": "d62371a5e25e012bc4ff3e97f4fdd7fdf337739bf9224c0e00788a79a2f07243",
+            "control": "cda7172d92596fef7a890a0a4ba6acb335c2dc429416f957a76a298bf3f6700c",
+            "no-purpose": "c078c0abaa12168d9a8f03061c44d12b5ca7e254b1e8ad262a03e463816009db",
+            "routes-repeat": "a29bc74ad8ac93517daf1df127396e5d72287a0f7ccd50c2f817904dd10fc731",
+            "control-repeat": "cda7172d92596fef7a890a0a4ba6acb335c2dc429416f957a76a298bf3f6700c"
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-01",
+      "point": "NP-3",
+      "packet_sha256": "e006d6ce6674321f063e99f8f1563c3f42592f7a2b4b623d17747e0acd07338d",
+      "reported_guidance_cues": {},
+      "packet": "task-dev-01-NP-3.json",
+      "trials": [
+        {
+          "arm": "luna-control",
+          "label": "A",
+          "status": "completed",
+          "condition": "control",
+          "started_utc": "2026-11-24T05:30:39.062179+00:00",
+          "seconds": 36.979,
+          "calls": 18,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 106925,
+            "completion_tokens": 1670,
+            "total_tokens": 108595
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [
+            {
+              "card_id": "card_bcc4166245e7842e4acd5cce",
+              "document_title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+              "evidence_ids": [
+                "ev_76355bc4f361c58ed0d52d18",
+                "ev_c6dba9e6e6e69f1234ea8c87",
+                "ev_a87d7b1c5e8f05a2988e974d"
+              ]
+            },
+            {
+              "card_id": "card_81da66a619f0a588e6b2f5b8",
+              "document_title": "Spatially Attentive Output Layer for Image Classification",
+              "evidence_ids": [
+                "ev_2e556fe0c3ce50d61380ea62",
+                "ev_82373011a79b61c56f98e1f8"
+              ]
+            },
+            {
+              "card_id": "card_ac13f48aa80996b0e71482bc",
+              "document_title": "Image classification and retrieval with random depthwise signed convolutional neural networks",
+              "evidence_ids": [
+                "ev_51f5c0eb49aaea8933c2e0be",
+                "ev_484c828a1e96561770cd8679"
+              ]
+            },
+            {
+              "card_id": "card_c188c4480454f1105bed1cde",
+              "document_title": "Deep learning for lithological classification of carbonate rock micro-CT images",
+              "evidence_ids": [
+                "ev_6e2610fcfcf3a10eb861c696",
+                "ev_5064485ce53a40b5845e3d83"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_76355bc4f361c58ed0d52d18",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 495,
+              "char_end": 713,
+              "quote": "We use pre-trained BERT to generate the text embedding and pre-trained InceptionV4 to generate image patch embedding (each image is split into small patches with the same pixels and treat each patch as an image token).",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            },
+            {
+              "evidence_id": "ev_c6dba9e6e6e69f1234ea8c87",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 861,
+              "char_end": 971,
+              "quote": "Then transformer encoder is applied as the share-bottom layer to learn all input features' shared interaction.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            },
+            {
+              "evidence_id": "ev_a87d7b1c5e8f05a2988e974d",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 325,
+              "char_end": 494,
+              "quote": "We propose CameNN, which is a multi-task model with three tasks including Image to Text Alignment (ITA) task, Text to Image Alignment (TIA) task and CVR prediction task.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            },
+            {
+              "evidence_id": "ev_2e556fe0c3ce50d61380ea62",
+              "work_id": "wrk_4b5191bd84c72402557065d1",
+              "artifact_id": "art_1ff34b59adee1a4a53697c76",
+              "read_id": "read_399983f3fd2c030f33d12f73",
+              "char_start": 369,
+              "char_end": 537,
+              "quote": "In this paper, we propose a novel spatial output layer on top of the existing convolutional feature maps to explicitly exploit the location-specific output information.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1368
+              }
+            },
+            {
+              "evidence_id": "ev_82373011a79b61c56f98e1f8",
+              "work_id": "wrk_4b5191bd84c72402557065d1",
+              "artifact_id": "art_1ff34b59adee1a4a53697c76",
+              "read_id": "read_399983f3fd2c030f33d12f73",
+              "char_start": 716,
+              "char_end": 912,
+              "quote": "The proposed location-specific attention selectively aggregates spatial logits within a target region, which leads to not only the performance improvement but also spatially interpretable outputs.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1368
+              }
+            },
+            {
+              "evidence_id": "ev_51f5c0eb49aaea8933c2e0be",
+              "work_id": "wrk_659f6124468400b6f490ebe0",
+              "artifact_id": "art_56286383a0c8a556ad2d182d",
+              "read_id": "read_cff3e4d71042011903899634",
+              "char_start": 485,
+              "char_end": 671,
+              "quote": "In the network's final layer we perform image classification and retrieval with the linear support vector machine and k-nearest neighbor classifiers and study other empirical properties.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1915
+              }
+            },
+            {
+              "evidence_id": "ev_484c828a1e96561770cd8679",
+              "work_id": "wrk_659f6124468400b6f490ebe0",
+              "artifact_id": "art_56286383a0c8a556ad2d182d",
+              "read_id": "read_cff3e4d71042011903899634",
+              "char_start": 323,
+              "char_end": 484,
+              "quote": "This can be interpreted as partitioning the space of image patches with random hyperplanes which we formalize as a random depthwise convolutional neural network.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1915
+              }
+            },
+            {
+              "evidence_id": "ev_6e2610fcfcf3a10eb861c696",
+              "work_id": "wrk_0c4c9c26e889394323fd2b77",
+              "artifact_id": "art_f6f0166812da5023201a5214",
+              "read_id": "read_7b88440e79144d496d65f21a",
+              "char_start": 522,
+              "char_end": 721,
+              "quote": "Four convolutional neural network models were proposed. The first model includes three convolutional layers followed by fully connected layers and is used as a base model for the following proposals.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1672
+              }
+            },
+            {
+              "evidence_id": "ev_5064485ce53a40b5845e3d83",
+              "work_id": "wrk_0c4c9c26e889394323fd2b77",
+              "artifact_id": "art_f6f0166812da5023201a5214",
+              "read_id": "read_7b88440e79144d496d65f21a",
+              "char_start": 1134,
+              "char_end": 1266,
+              "quote": "The model performances were evaluated by each image individually, as well as by the most frequently predicted class for each sample.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1672
+              }
+            }
+          ],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_0c4c9c26e889394323fd2b77",
+            "wrk_142f736b424d6a05f908f42c",
+            "wrk_4b5191bd84c72402557065d1",
+            "wrk_4c6d182da38896c547103171",
+            "wrk_55237a8b56d87eb8c47dc082",
+            "wrk_659f6124468400b6f490ebe0",
+            "wrk_b7d3927cd4c41d12462c97bd",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 12487,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 4,
+          "evidence": 9,
+          "exact_evidence": 9,
+          "evidence_in_recorded_reads": 9
+        },
+        {
+          "arm": "qwen-routes",
+          "label": "B",
+          "status": "completed",
+          "condition": "routes",
+          "started_utc": "2026-11-24T05:32:44.534876+00:00",
+          "seconds": 41.498,
+          "calls": 18,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 129911,
+            "completion_tokens": 646,
+            "total_tokens": 130557
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [
+            {
+              "card_id": "card_bcc4166245e7842e4acd5cce",
+              "document_title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+              "evidence_ids": [
+                "ev_a87d7b1c5e8f05a2988e974d"
+              ]
+            },
+            {
+              "card_id": "card_81da66a619f0a588e6b2f5b8",
+              "document_title": "Spatially Attentive Output Layer for Image Classification",
+              "evidence_ids": [
+                "ev_90247b8653fe9304d57f7ed7"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_a87d7b1c5e8f05a2988e974d",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 325,
+              "char_end": 494,
+              "quote": "We propose CameNN, which is a multi-task model with three tasks including Image to Text Alignment (ITA) task, Text to Image Alignment (TIA) task and CVR prediction task.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            },
+            {
+              "evidence_id": "ev_90247b8653fe9304d57f7ed7",
+              "work_id": "wrk_4b5191bd84c72402557065d1",
+              "artifact_id": "art_1ff34b59adee1a4a53697c76",
+              "read_id": "read_399983f3fd2c030f33d12f73",
+              "char_start": 162,
+              "char_end": 368,
+              "quote": "However, this spatial aggregation procedure inherently restricts the utilization of location-specific information at the output layer, although this spatial information can be beneficial for classification.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1368
+              }
+            }
+          ],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_0c4c9c26e889394323fd2b77",
+            "wrk_142f736b424d6a05f908f42c",
+            "wrk_4b5191bd84c72402557065d1",
+            "wrk_4c6d182da38896c547103171",
+            "wrk_55237a8b56d87eb8c47dc082",
+            "wrk_659f6124468400b6f490ebe0",
+            "wrk_b7d3927cd4c41d12462c97bd",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 12487,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 2,
+          "evidence": 2,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "qwen-control",
+          "label": "C",
+          "status": "completed",
+          "condition": "control",
+          "started_utc": "2026-11-24T05:33:26.166787+00:00",
+          "seconds": 42.421,
+          "calls": 19,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 117715,
+            "completion_tokens": 840,
+            "total_tokens": 118555
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.near_match": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.near_match": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_0c4c9c26e889394323fd2b77",
+            "wrk_142f736b424d6a05f908f42c",
+            "wrk_4b5191bd84c72402557065d1",
+            "wrk_4c6d182da38896c547103171",
+            "wrk_55237a8b56d87eb8c47dc082",
+            "wrk_659f6124468400b6f490ebe0",
+            "wrk_b7d3927cd4c41d12462c97bd",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 12487,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "luna-routes",
+          "label": "D",
+          "status": "completed",
+          "condition": "routes",
+          "started_utc": "2026-11-24T05:31:16.164819+00:00",
+          "seconds": 33.022,
+          "calls": 18,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 123810,
+            "completion_tokens": 839,
+            "total_tokens": 124649
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [
+            {
+              "card_id": "card_bcc4166245e7842e4acd5cce",
+              "document_title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+              "evidence_ids": [
+                "ev_76355bc4f361c58ed0d52d18",
+                "ev_8d907b4e7d7ab0cd6c25fc09",
+                "ev_a87d7b1c5e8f05a2988e974d"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_76355bc4f361c58ed0d52d18",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 495,
+              "char_end": 713,
+              "quote": "We use pre-trained BERT to generate the text embedding and pre-trained InceptionV4 to generate image patch embedding (each image is split into small patches with the same pixels and treat each patch as an image token).",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            },
+            {
+              "evidence_id": "ev_8d907b4e7d7ab0cd6c25fc09",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 861,
+              "char_end": 1072,
+              "quote": "Then transformer encoder is applied as the share-bottom layer to learn all input features' shared interaction. Next, mixture of transformer experts (MoE) layer is implemented to model different aspects of tasks.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            },
+            {
+              "evidence_id": "ev_a87d7b1c5e8f05a2988e974d",
+              "work_id": "wrk_f629f028500eef89aec24e74",
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "read_id": "read_9e65e5bbc97079de30c0b428",
+              "char_start": 325,
+              "char_end": 494,
+              "quote": "We propose CameNN, which is a multi-task model with three tasks including Image to Text Alignment (ITA) task, Text to Image Alignment (TIA) task and CVR prediction task.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1509
+              }
+            }
+          ],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_0c4c9c26e889394323fd2b77",
+            "wrk_142f736b424d6a05f908f42c",
+            "wrk_4b5191bd84c72402557065d1",
+            "wrk_4c6d182da38896c547103171",
+            "wrk_55237a8b56d87eb8c47dc082",
+            "wrk_659f6124468400b6f490ebe0",
+            "wrk_b7d3927cd4c41d12462c97bd",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 12487,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 1,
+          "evidence": 3,
+          "exact_evidence": 3,
+          "evidence_in_recorded_reads": 3
+        }
+      ],
+      "candidates": [
+        {
+          "work_id": "wrk_f629f028500eef89aec24e74",
+          "external_id": "2009.09926v1",
+          "title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+          "sources": [
+            {
+              "artifact_id": "art_0ae68b9e9d8759e96bb87c85",
+              "role": "abstract",
+              "sha256": "54cfd7eed0699dcac3ee645229a5b110de42ad2f0971a7294d78070aa6ee51eb"
+            },
+            {
+              "artifact_id": "art_9aee5e8920f7cec9bf6b1360",
+              "role": "extracted_text",
+              "sha256": "89bf8d346b54486a9bfc8721b03c7992835be089485cfc42875c75240069da64"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_0c4c9c26e889394323fd2b77",
+          "external_id": "2007.15693v1",
+          "title": "Deep learning for lithological classification of carbonate rock micro-CT images",
+          "sources": [
+            {
+              "artifact_id": "art_f6f0166812da5023201a5214",
+              "role": "abstract",
+              "sha256": "a7c19b6c0398c8e12bf111d724d264ccbd3e3581d1c290dba5310ed3740ec53e"
+            },
+            {
+              "artifact_id": "art_d2ada8d2ebe0c5d2ada2ff8a",
+              "role": "extracted_text",
+              "sha256": "e6131f1d940f0333f6c9a9fd6d462dad5290a7a3d58b40d973e0f1688df58984"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_55237a8b56d87eb8c47dc082",
+          "external_id": "1412.4526v2",
+          "title": "Highly Efficient Forward and Backward Propagation of Convolutional Neural Networks for Pixelwise Classification",
+          "sources": [
+            {
+              "artifact_id": "art_f2fc79fdc881247ff17b5b08",
+              "role": "abstract",
+              "sha256": "92c15f75194620f5c4db86ae7cdc818c23f74b08d4d75bd19ac60bbbecf8fe1f"
+            },
+            {
+              "artifact_id": "art_7b6291cf215f7b93fa5b0da6",
+              "role": "extracted_text",
+              "sha256": "ad472698fa2e1d5f2a7f9636a1136931d17ed84c7ac4fd88ac04cbd69714213a"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_142f736b424d6a05f908f42c",
+          "external_id": "2007.02277v1",
+          "title": "Weakly Supervised Domain Adaptation for Built-up Region Segmentation in Aerial and Satellite Imagery",
+          "sources": [
+            {
+              "artifact_id": "art_66bb3979728290d7e7de618a",
+              "role": "abstract",
+              "sha256": "5e3c4a7d2c1fb744394a853aecc753f1d1ca01f3f45b597862c123b0d8423dc6"
+            },
+            {
+              "artifact_id": "art_f4e6618de58a14733605ad5a",
+              "role": "extracted_text",
+              "sha256": "cab3568396d79f173d31cec6ec4244c6af440582c243c88333ac3102d2ab6372"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_4c6d182da38896c547103171",
+          "external_id": "2006.15538v1",
+          "title": "Compositional Convolutional Neural Networks: A Robust and Interpretable Model for Object Recognition under Occlusion",
+          "sources": [
+            {
+              "artifact_id": "art_3701a34ac0fc86394ca4129b",
+              "role": "abstract",
+              "sha256": "81709f3f5f0812e462c94bd806f6962a0e7b33be4a7678c52d3c61d0402c35ab"
+            },
+            {
+              "artifact_id": "art_53fdb84795296de83d4fb497",
+              "role": "extracted_text",
+              "sha256": "0cf21eb6ec31776330b3325424a4dbc9a1ed396c33aba9587d0e4d45783d81a1"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_4b5191bd84c72402557065d1",
+          "external_id": "2004.07570v1",
+          "title": "Spatially Attentive Output Layer for Image Classification",
+          "sources": [
+            {
+              "artifact_id": "art_1ff34b59adee1a4a53697c76",
+              "role": "abstract",
+              "sha256": "81d822f0e119bc117d29b92f16f23c20a85465c2800942705b0357c313be63ac"
+            },
+            {
+              "artifact_id": "art_7537765adc471e07fbf190ed",
+              "role": "extracted_text",
+              "sha256": "30022e8551f8f621ace897510a0f8955bd41cfea7309f7999e32a020bf2eff34"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_659f6124468400b6f490ebe0",
+          "external_id": "1806.05789v3",
+          "title": "Image classification and retrieval with random depthwise signed convolutional neural networks",
+          "sources": [
+            {
+              "artifact_id": "art_56286383a0c8a556ad2d182d",
+              "role": "abstract",
+              "sha256": "189ac0be5cb37a237c563c8cf5833405cbfbbdddcee7e1c37c2659ae0f5ccd13"
+            },
+            {
+              "artifact_id": "art_53bbfc37cd9dc64033292bef",
+              "role": "extracted_text",
+              "sha256": "ddf37486f0632f4e8c7d27751b0bce5e51fc30c5c5b4eea8896207dbc16e7b6c"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_b7d3927cd4c41d12462c97bd",
+          "external_id": "1711.02831v1",
+          "title": "SIMILARnet: Simultaneous Intelligent Localization and Recognition Network",
+          "sources": [
+            {
+              "artifact_id": "art_0101b117902b82b19ce72ed9",
+              "role": "abstract",
+              "sha256": "2098c58ee1405a67f71d2e7b8987f34243bc0378cb23d88d34c8b8415db8dcc8"
+            },
+            {
+              "artifact_id": "art_13aef6b703ef0d2b68739876",
+              "role": "extracted_text",
+              "sha256": "40f6faa5a7717801703b14bd04d0e92c2096b23193def692d23bbc6ae067dda3"
+            }
+          ]
+        }
+      ],
+      "first_wire_audit": {
+        "qwen": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "7e0a3c702228284b6652ba55a29be3322364f50bc522691fecb49c89fab7d4c0",
+          "conditions": [
+            "routes",
+            "control"
+          ],
+          "menu_audit": {
+            "routes": {
+              "menus": 18,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 8
+            },
+            "control": {
+              "menus": 18,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            }
+          },
+          "actual_first_wire_sha256": {
+            "routes": "a98339c36eda2af9301b0434bd6b1674663715bb48bd43a01172e6f1ef8d6106",
+            "control": "7e0a3c702228284b6652ba55a29be3322364f50bc522691fecb49c89fab7d4c0"
+          }
+        },
+        "luna": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "e81834a1c51548487c1786641c7ab57d02732382af8436bac8a1fb6f5daa9c04",
+          "conditions": [
+            "control",
+            "routes"
+          ],
+          "menu_audit": {
+            "control": {
+              "menus": 18,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            },
+            "routes": {
+              "menus": 18,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 8,
+              "pages_with_route_guidance": 8
+            }
+          },
+          "actual_first_wire_sha256": {
+            "control": "e81834a1c51548487c1786641c7ab57d02732382af8436bac8a1fb6f5daa9c04",
+            "routes": "a087c0aefdd9275d2d2afabad65a41c9b3363cc25deba4d86d23d9bf3d7e38a4"
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-02",
+      "point": "NP-1",
+      "packet_sha256": "b4fb041a5fe087fd79034f0b7c327331af45b43cc4efb092433d3e2f1a33b875",
+      "reported_guidance_cues": {},
+      "packet": "task-dev-02-NP-1.json",
+      "trials": [
+        {
+          "arm": "qwen-control",
+          "label": "A",
+          "status": "completed",
+          "condition": "control",
+          "started_utc": "2026-11-24T05:34:08.707943+00:00",
+          "seconds": 27.299,
+          "calls": 16,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 88217,
+            "completion_tokens": 449,
+            "total_tokens": 88666
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [
+            {
+              "card_id": "card_2dcf63782805cadab0d4371f",
+              "document_title": "Breaking the Softmax Bottleneck via Learnable Monotonic Pointwise Non-linearities",
+              "evidence_ids": [
+                "ev_07f42ab2eac888c0f0e00a0d",
+                "ev_5d0c8a05e0dfa10406ba3a69"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "ev_07f42ab2eac888c0f0e00a0d",
+              "work_id": "wrk_bb269d79e3e0d20efe309554",
+              "artifact_id": "art_ca51e2d0ebe63f00566e9927",
+              "read_id": "read_a6cafc05e3fd5f6fa06325e9",
+              "char_start": 131,
+              "char_end": 267,
+              "quote": "In many applications such as language models or text generation, this model has to produce distributions over large output vocabularies.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1097
+              }
+            },
+            {
+              "evidence_id": "ev_5d0c8a05e0dfa10406ba3a69",
+              "work_id": "wrk_bb269d79e3e0d20efe309554",
+              "artifact_id": "art_ca51e2d0ebe63f00566e9927",
+              "read_id": "read_a6cafc05e3fd5f6fa06325e9",
+              "char_start": 412,
+              "char_end": 589,
+              "quote": "However, little is known about the limitations of Linear-Softmax for quantities of practical interest such as cross entropy or mode estimation, a direction that we explore here.",
+              "exact": true,
+              "in_recorded_read": true,
+              "read_bounds": {
+                "char_start": 0,
+                "char_end": 1097
+              }
+            }
+          ],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_3ef852c3d5fd6be75982082f",
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_7e1f13d9770b2fa0e93da384",
+            "wrk_bb269d79e3e0d20efe309554",
+            "wrk_ecc803a2745b5ea2bff71f01",
+            "wrk_ecedb5ab23e3a869121ff313"
+          ],
+          "read_chars": 7301,
+          "read_segments": {
+            "abstract": 7
+          },
+          "cards": 1,
+          "evidence": 2,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "luna-routes",
+          "label": "B",
+          "status": "completed",
+          "condition": "routes",
+          "started_utc": "2026-11-24T05:31:49.319271+00:00",
+          "seconds": 27.998,
+          "calls": 16,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 99757,
+            "completion_tokens": 374,
+            "total_tokens": 100131
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": true,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_3ef852c3d5fd6be75982082f",
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_7e1f13d9770b2fa0e93da384",
+            "wrk_bb269d79e3e0d20efe309554",
+            "wrk_ecc803a2745b5ea2bff71f01",
+            "wrk_ecedb5ab23e3a869121ff313"
+          ],
+          "read_chars": 7301,
+          "read_segments": {
+            "abstract": 7
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "luna-control",
+          "label": "C",
+          "status": "completed",
+          "condition": "control",
+          "started_utc": "2026-11-24T05:32:17.431405+00:00",
+          "seconds": 29.467,
+          "calls": 16,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 85070,
+            "completion_tokens": 356,
+            "total_tokens": 85426
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": true,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_3ef852c3d5fd6be75982082f",
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_7e1f13d9770b2fa0e93da384",
+            "wrk_bb269d79e3e0d20efe309554",
+            "wrk_ecc803a2745b5ea2bff71f01",
+            "wrk_ecedb5ab23e3a869121ff313"
+          ],
+          "read_chars": 7301,
+          "read_segments": {
+            "abstract": 7
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "qwen-routes",
+          "label": "D",
+          "status": "completed",
+          "condition": "routes",
+          "started_utc": "2026-11-24T05:34:36.117108+00:00",
+          "seconds": 142.427,
+          "calls": 25,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 408571,
+            "completion_tokens": 993,
+            "total_tokens": 409564
+          },
+          "calls_without_total_tokens": 0,
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "card_citations": [],
+          "citations": [],
+          "selected_full_text_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_bb269d79e3e0d20efe309554"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_bb269d79e3e0d20efe309554"
+          ],
+          "acquired_full_text_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_bb269d79e3e0d20efe309554"
+          ],
+          "read_full_text_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_bb269d79e3e0d20efe309554"
+          ],
+          "read_abstract_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_3ef852c3d5fd6be75982082f",
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_7e1f13d9770b2fa0e93da384",
+            "wrk_bb269d79e3e0d20efe309554",
+            "wrk_ecc803a2745b5ea2bff71f01",
+            "wrk_ecedb5ab23e3a869121ff313"
+          ],
+          "read_chars": 121382,
+          "read_segments": {
+            "abstract": 7,
+            "extracted_text": 8
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        }
+      ],
+      "candidates": [
+        {
+          "work_id": "wrk_5aaa39e76b1c4092ea50809d",
+          "external_id": "2010.04205v1",
+          "title": "Gaussian MRF Covariance Modeling for Efficient Black-Box Adversarial Attacks",
+          "sources": [
+            {
+              "artifact_id": "art_e95daf191025981f58f6fd0e",
+              "role": "abstract",
+              "sha256": "5d830a05f44b3064a8abcf0da75407015b07c40e5b8dc44e4cfd62ec6dfcec7b"
+            },
+            {
+              "artifact_id": "art_4f95db0179155525d5b8dba2",
+              "role": "extracted_text",
+              "sha256": "06f6de7d088184263b271b524a17ad19ea27daab7182187593e75c31c2f776cb"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_bb269d79e3e0d20efe309554",
+          "external_id": "1902.08077v2",
+          "title": "Breaking the Softmax Bottleneck via Learnable Monotonic Pointwise Non-linearities",
+          "sources": [
+            {
+              "artifact_id": "art_ca51e2d0ebe63f00566e9927",
+              "role": "abstract",
+              "sha256": "d533cfe0bc99b9f35c227cfeab342350271f54d0c7776f6118a684ee4577660c"
+            },
+            {
+              "artifact_id": "art_343d46ecc7dcb0fb0d1c84a3",
+              "role": "extracted_text",
+              "sha256": "499b596afb112e66eb295a004047d7e7710e5f755a2c86093d5e324522a9657d"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_3ef852c3d5fd6be75982082f",
+          "external_id": "1910.08652v1",
+          "title": "On the shift-invert Lanczos method for the buckling eigenvalue problem",
+          "sources": [
+            {
+              "artifact_id": "art_40f28968d496e3ce3b37288a",
+              "role": "abstract",
+              "sha256": "a917f2cfda94788d81cca6b81dc2e11e5be8cf78c8a9aae73d1914a454f2d4a5"
+            },
+            {
+              "artifact_id": "art_dbfd02b17e2d874d83648d11",
+              "role": "extracted_text",
+              "sha256": "55e815ac52c508ed57528ca4f89d628dc3632916ae5917869e394aea642f11cc"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_7e1f13d9770b2fa0e93da384",
+          "external_id": "1407.4420v2",
+          "title": "Kernel Nonnegative Matrix Factorization Without the Curse of the Pre-image - Application to Unmixing Hyperspectral Images",
+          "sources": [
+            {
+              "artifact_id": "art_339510ea3f637b58a5af91c5",
+              "role": "abstract",
+              "sha256": "93d854cb58a380fc1742a74aa1a7e9e4fd422e84222d31486dcf35593f97e2d9"
+            },
+            {
+              "artifact_id": "art_7ce4d3efc6e3a949ca3ed671",
+              "role": "extracted_text",
+              "sha256": "4f84b42e4e2d31d907870557899cb15a2e6d08cfd56996cde97dddccfedbabfc"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_3aaca056b2f21b11320cfca2",
+          "external_id": "1710.00617v1",
+          "title": "Distributed Low-Rank Adaptive Algorithms Based on Alternating Optimization and Applications",
+          "sources": [
+            {
+              "artifact_id": "art_38cb46b9e66ffbba70d4b9e7",
+              "role": "abstract",
+              "sha256": "a0a663c8b60daf37b9f84df7d1a6926459e7feaf305120a3c107505deeb62565"
+            },
+            {
+              "artifact_id": "art_8139e5380d6f5ecedc9a09df",
+              "role": "extracted_text",
+              "sha256": "dbfbd15fdd2098648836244e9fdf6857810b5db647da9e4b0053799aafe40dc2"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_ecc803a2745b5ea2bff71f01",
+          "external_id": "1209.5647v3",
+          "title": "Additive Update Algorithm for Nonnegative Matrix Factorization",
+          "sources": [
+            {
+              "artifact_id": "art_492a5eadb4b1dbb1ff2d2d65",
+              "role": "abstract",
+              "sha256": "8160d338a4012d30baff739e88ad36e57d402dfd0d4a40bb44f14a74f00e27d7"
+            },
+            {
+              "artifact_id": "art_8050bca4083b48ff49dfa8da",
+              "role": "extracted_text",
+              "sha256": "197fb178eb93bc6bc8319cc0a20b7e51bef2eeaad8e2dba452165cabf61c2b9a"
+            }
+          ]
+        },
+        {
+          "work_id": "wrk_ecedb5ab23e3a869121ff313",
+          "external_id": "1205.2151v1",
+          "title": "A Converged Algorithm for Tikhonov Regularized Nonnegative Matrix Factorization with Automatic Regularization Parameters Determination",
+          "sources": [
+            {
+              "artifact_id": "art_9ae95ef6aae99ab9dfe218e2",
+              "role": "abstract",
+              "sha256": "2d064fcd5717088100f7aca1dbd6bd197527231dc992fcd16974e19a4790046c"
+            },
+            {
+              "artifact_id": "art_74afcfa59b02957a0b04ade4",
+              "role": "extracted_text",
+              "sha256": "cf83c4aa09a8beaaf7eac26d2eff1eb84876d209966346e87aff6ece737139da"
+            }
+          ]
+        }
+      ],
+      "first_wire_audit": {
+        "qwen": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "4798c41cd4f4fc3b2fcae581196db38699b6a5874a366bd3709ba16170fbdbf2",
+          "conditions": [
+            "control",
+            "routes"
+          ],
+          "menu_audit": {
+            "control": {
+              "menus": 16,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            },
+            "routes": {
+              "menus": 24,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 7,
+              "pages_with_route_guidance": 15
+            }
+          },
+          "actual_first_wire_sha256": {
+            "control": "4798c41cd4f4fc3b2fcae581196db38699b6a5874a366bd3709ba16170fbdbf2",
+            "routes": "6ed91e5fede5acbe1c13e8e3a99f77728bc59085074b7369b2edf32182083bd1"
+          }
+        },
+        "luna": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "ca7d07a567def5c745bef5cc52e6bb8ce7b267ed90829f7de58af5b610a99de6",
+          "conditions": [
+            "routes",
+            "control"
+          ],
+          "menu_audit": {
+            "routes": {
+              "menus": 16,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 7,
+              "pages_with_route_guidance": 7
+            },
+            "control": {
+              "menus": 16,
+              "menus_at_zero_database_budget": 0,
+              "numeric_candidate_hits": 0,
+              "pages_with_route_guidance": 0
+            }
+          },
+          "actual_first_wire_sha256": {
+            "routes": "48c982519581836bbe44f56063842fd3032ff4b8a0b86960eec1d45abcc682c3",
+            "control": "ca7d07a567def5c745bef5cc52e6bb8ce7b267ed90829f7de58af5b610a99de6"
+          }
+        }
+      }
+    }
+  ],
+  "replay_config_sha256": "01b8318ab9af28d1784c65e8247ab40ec7a4091b0b7dba8188c6a0e86f38590a",
+  "conditions": {
+    "routes": {
+      "purpose": true,
+      "verify": true,
+      "candidate_routes": true,
+      "rank": true
+    },
+    "control": {
+      "purpose": false,
+      "verify": false,
+      "candidate_routes": false,
+      "rank": false
+    },
+    "plan-only": {
+      "purpose": true,
+      "verify": true,
+      "candidate_routes": false,
+      "rank": false
+    },
+    "no-rank": {
+      "purpose": true,
+      "verify": true,
+      "candidate_routes": true,
+      "rank": false
+    },
+    "routes-repeat": {
+      "purpose": true,
+      "verify": true,
+      "candidate_routes": true,
+      "rank": true
+    },
+    "control-repeat": {
+      "purpose": false,
+      "verify": false,
+      "candidate_routes": false,
+      "rank": false
+    },
+    "no-purpose": {
+      "purpose": false,
+      "verify": true,
+      "candidate_routes": true,
+      "rank": true
+    },
+    "no-verify": {
+      "purpose": true,
+      "verify": false,
+      "candidate_routes": true,
+      "rank": true
+    }
+  }
+}

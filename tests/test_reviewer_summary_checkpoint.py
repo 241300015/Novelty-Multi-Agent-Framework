@@ -77,6 +77,23 @@ def test_new_card_only_options_do_not_invalidate_historical_summary_recovery(tmp
     assert recovered.status == "completed"
 
 
+def test_card_guidance_preserves_historical_checkpoint_address(tmp_path):
+    request, reviewer, _, rows, _ = setup_case(tmp_path)
+    checkpoint = ReviewerSummaryCheckpoint.create(reviewer, request, rows, output_root=tmp_path, run_id="legacy")
+    old_request = request.model_dump(mode="json", exclude={"planner_reading_questions"})
+    assert checkpoint.directory.parent.name == digest({"run_id": "legacy", "request": old_request})
+    assert checkpoint.payload["request"] == old_request
+    recovered = ReviewerSummaryCheckpoint.load(reviewer, request, output_root=tmp_path,
+        run_id="legacy", checkpoint_id=checkpoint.checkpoint_id)
+    assert recovered.payload == checkpoint.payload
+
+    guidance = {request.cards[0].card_id: ["Which details does the source establish?"]}
+    guided = request.model_copy(update={"planner_reading_questions": guidance})
+    with pytest.raises(FileNotFoundError):
+        ReviewerSummaryCheckpoint.load(reviewer, guided, output_root=tmp_path,
+            run_id="legacy", checkpoint_id=checkpoint.checkpoint_id)
+
+
 @pytest.mark.parametrize('incremental',[False,True])
 def test_failed_summary_retains_card_facts_and_recovers_only_summary(tmp_path, incremental):
     request, reviewer, client, rows, _ = setup_case(tmp_path, incremental=incremental)

@@ -480,7 +480,7 @@ def _project_search_plan(plan: PlanningResult) -> dict:
     """Expose search expressions and reading criteria to the Researcher."""
     if isinstance(plan, SearchPlanRoutes):
         return {"strategies": [
-            {"level": route.level, "expression": render_expression(route.expression),
+            {"strategy_id": route.strategy_id, "level": route.level, "expression": render_expression(route.expression),
              "purpose": route.purpose, "verify_on_read": route.verify_on_read}
             for route in plan.strategies
         ]}

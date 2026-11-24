@@ -36,11 +36,16 @@ class ResearchReadingPolicy:
         self.artifact_rounds = {}
         self.record_rounds = {}
         self.rounds = []
+        self.routes = {}
+        self.route_ranks_by_work = {}
+        self.work_by_artifact = {}
+        self.fulltext_records_by_work = {}
         plan = getattr(scope, "search_plan", None)
         directive = getattr(scope, "recovery", None)
         if isinstance(plan, SearchPlanRoutes):
             selection = scope.selected_strategy_ids
             routes = [s for s in plan.strategies if selection is None or s.strategy_id in selection]
+            self.routes = {s.strategy_id: s for s in routes}
             if routes:
                 self.rounds.append(routes)
         elif directive is not None:
@@ -148,8 +153,41 @@ class ResearchReadingPolicy:
         self._set([self._read(aid, 0, label) for aid, label in list(self.bodies.items())[:1]])
 
     def _read(self, artifact_id, start, label):
-        return _Action(label, "reader", {"artifact_id": artifact_id,
+        return _Action(label + self._route_note(artifact_id), "reader", {"artifact_id": artifact_id,
                        "char_start": start, "max_chars": self.max_chars})
+
+    def _index_route_hits(self, results):
+        for item in results:
+            work_id = item["work_id"]
+            for hit in item.get("route_hits") or ():
+                strategy_id = hit["strategy_id"]
+                if strategy_id in self.routes:
+                    ranks = self.route_ranks_by_work.setdefault(work_id, {})
+                    ranks[strategy_id] = min(ranks.get(strategy_id, hit["rank"]), hit["rank"])
+
+    def _route_hits(self, artifact_id):
+        ranks = self.route_ranks_by_work.get(self.work_by_artifact.get(artifact_id), {})
+        return [{"strategy_id": sid, "level": route.level, "rank": ranks[sid],
+                 "verify_on_read": route.verify_on_read}
+                for sid, route in self.routes.items() if sid in ranks]
+
+    def _route_note(self, artifact_id):
+        hits = self._route_hits(artifact_id)
+        if not hits:
+            return ""
+        positions = "、".join(f"{hit['level']}/#{hit['rank']}" for hit in hits)
+        return f"（{positions}；按计划中对应路线的 verify_on_read 核验）"
+
+    def project_model_context(self, observation, context):
+        if not self.routes or observation.tool_name != "reader":
+            return context
+        rows = observation.payload.get("read_results") or [observation.payload.get("read_result", {})]
+        guidance = []
+        for row in rows:
+            hits = self._route_hits(row.get("artifact_id"))
+            if hits and row.get("text"):
+                guidance.append({"artifact_id": row["artifact_id"], "route_hits": hits})
+        return {**context, "reading_guidance": guidance} if guidance else context
 
     def _set(self, actions):
         self.version += 1
@@ -207,37 +245,77 @@ class ResearchReadingPolicy:
     def _after_database(self, call, observation):
         acquisition = bool(call.arguments.get("full_text_source_record_ids"))
         budget_round = self.budget_scope(call)
-        if not acquisition:
-            # Each attempted discovery consumes a strategy subset, including errors
-            # and zero/newless results. Providers keep their own retry/fallback logic.
-            self.round_index += 1
+        if acquisition:
+            self._after_acquisition(call, observation, budget_round)
+            return
+        # Each attempted discovery consumes a strategy subset, even on errors.
+        self.round_index += 1
         if not observation.succeeded:
             self._next_candidate()
             return
         bundle = observation.payload.get("research_bundle", {})
         artifacts = bundle.get("artifacts", observation.payload.get("artifacts", []))
         records = {r["source_record_id"]: r for r in bundle.get("source_records", [])}
-        if acquisition:
-            wanted = set(call.arguments["full_text_source_record_ids"])
-            for artifact in artifacts:
+        if self.routes:
+            self._index_route_hits(observation.payload.get("database_search_result", {}).get("results", []))
+            for record in records.values():
+                if record.get("work_id"):
+                    records_for_work = self.fulltext_records_by_work.setdefault(record["work_id"], {})
+                    key = (record["source_id"], record["source_record_id"])
+                    records_for_work[key] = record
+                    self.record_rounds.setdefault(key, budget_round)
+        for artifact in artifacts:
+            if artifact.get("role") != "abstract":
+                continue
+            aid = artifact["artifact_id"]
+            record = records.get(artifact.get("source_record_id"))
+            if record is not None and aid not in self.consumed:
+                if self.routes and record.get("work_id"):
+                    if record["work_id"] in self.work_by_artifact.values():
+                        continue
+                    self.work_by_artifact[aid] = record["work_id"]
+                self.candidates[aid] = record
+                self.artifact_rounds.setdefault(aid, budget_round)
+                self.record_rounds.setdefault((record["source_id"], record["source_record_id"]), budget_round)
+        self._next_candidate()
+
+    def _after_acquisition(self, call, observation, budget_round):
+        wanted = call.arguments["full_text_source_record_ids"]
+        acquired = False
+        if observation.succeeded:
+            bundle = observation.payload.get("research_bundle", {})
+            for artifact in bundle.get("artifacts", observation.payload.get("artifacts", [])):
                 aid = artifact.get("artifact_id")
-                if (aid and artifact.get("role") == "extracted_text"
-                        and artifact.get("source_record_id") in wanted
-                        and (aid, 0) not in self.attempted_reads):
+                if (not aid or artifact.get("role") != "extracted_text"
+                        or artifact.get("source_record_id") not in wanted):
+                    continue
+                acquired = True
+                if (aid, 0) not in self.attempted_reads:
                     self.bodies[aid] = "读取已选文献全文"
                     self.artifact_rounds.setdefault(aid, budget_round)
-        else:
-            for artifact in artifacts:
-                if artifact.get("role") != "abstract":
-                    continue
-                aid = artifact["artifact_id"]
-                record = records.get(artifact.get("source_record_id"))
-                if record is not None and aid not in self.consumed:
-                    self.candidates[aid] = record
-                    self.artifact_rounds.setdefault(aid, budget_round)
-                    self.record_rounds.setdefault(
-                        (record["source_id"], record["source_record_id"]), budget_round)
+                    if self.routes and self.active:
+                        self.work_by_artifact[aid] = self.active.get("work_id")
+        if not acquired:
+            remaining = [action for action in self.actions.values() if action.arguments != call.arguments]
+            if any(action.name == "database_search" and action.arguments.get("full_text_source_record_ids")
+                   for action in remaining):
+                self._set(remaining)
+                return
         self._next_candidate()
+
+    def _fulltext_options(self, record, note):
+        if self.discovery_recovery:
+            return []
+        records = list(self.fulltext_records_by_work.get(record.get("work_id"), {}).values()) or [record]
+        options = []
+        for source in records:
+            label = "获取此文献全文，留待停止检索后阅读"
+            if len(records) > 1:
+                label += f"（{source['source_id']} · {source.get('external_id') or source['source_record_id']}）"
+            options.append(_Action(label + note, "database_search", {
+                "source_id": source["source_id"],
+                "full_text_source_record_ids": [source["source_record_id"]]}))
+        return options
 
     def _after_read(self, call, observation):
         aid, start = call.arguments["artifact_id"], call.arguments.get("char_start", 0)
@@ -258,10 +336,9 @@ class ResearchReadingPolicy:
             self.consumed.add(aid)
             record = self.candidates[aid]
             self.active = record
-            acquisitions = [] if self.discovery_recovery else [_Action("获取此文献全文，留待停止检索后阅读", "database_search", {
-                "source_id": record["source_id"],
-                "full_text_source_record_ids": [record["source_record_id"]]})]
-            self._set(acquisitions + [_Action("不获取此文献全文，继续处理本轮摘要", "_skip", {})])
+            note = self._route_note(aid)
+            self._set(self._fulltext_options(record, note) + [
+                _Action("不获取此文献全文，继续处理本轮摘要" + note, "_skip", {})])
         else:
             self.bodies.pop(aid, None)
             self._next_body()

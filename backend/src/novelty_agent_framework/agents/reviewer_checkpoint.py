@@ -149,7 +149,9 @@ class ReviewerSummaryCheckpoint:
             raise ValueError('explicit run_id and UUID checkpoint_id are required')
         self.request = NoveltyPointReviewRequest.model_validate(request).model_copy(deep=True)
         self.output_root, self.run_id, self.checkpoint_id = Path(output_root), run_id, checkpoint_id
-        identity = {'request': self.request.model_dump(mode='json'), 'run_id': run_id}
+        # Empty guidance must resolve to the same checkpoint as a historical request.
+        excluded = set() if self.request.planner_reading_questions else {'planner_reading_questions'}
+        identity = {'request': self.request.model_dump(mode='json', exclude=excluded), 'run_id': run_id}
         self.identity = identity
         self.directory = paper_workspace(request.subject_paper_id, output_root=output_root) / 'reviewer-checkpoints' / digest(identity) / checkpoint_id
         self.path = self.directory / 'checkpoint.json'

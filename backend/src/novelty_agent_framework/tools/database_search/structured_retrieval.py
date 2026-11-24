@@ -361,7 +361,7 @@ class StructuredSourceRetrievalTool:
                     query=item.query.query,
                     parameters={
                         **_query_parameters(item.query, self.per_query_limit,
-                                            variant=item.variant),
+                                            attempt=request.research_task.attempt, variant=item.variant),
                         "requests_budget": self.max_provider_requests,
                         "candidate_output_limit": self.candidate_limit,
                         "observed_hits": [
@@ -573,7 +573,9 @@ class StructuredSourceRetrievalTool:
                     execution_id=self.adapter.stable_id("sex", request.run_id or request.subject_paper_id,
                         request.novelty_point.point_id, request.research_task.task_id, self.source_id, variant.variant_id),
                     run_id=request.run_id, tool_name=self.name, source_id=self.source_id, query=neutral,
-                    parameters={"strategy_id": variant.variant_id, "not_run_reason": "query_compile_failure",
+                    parameters={"strategy_id": variant.variant_id, "level": variant.level,
+                                "task_id": request.research_task.task_id, "novelty_point_id": request.novelty_point.point_id,
+                                "attempt": request.research_task.attempt, "not_run_reason": "query_compile_failure",
                                 "query_representation": "database_independent"},
                     status=SearchExecutionStatus.NOT_RUN, error=str(exc),
                     failure=make_failure(FailureCode.RETRIEVAL_SKIPPED, scope=_failure_scope(request),
@@ -604,7 +606,8 @@ class StructuredSourceRetrievalTool:
                         execution_id=execution_id, run_id=request.run_id,
                         tool_name=self.name, source_id=self.source_id,
                         query=query.query,
-                        parameters={**_query_parameters(query, self.per_query_limit, variant=variant),
+                        parameters={**_query_parameters(query, self.per_query_limit,
+                                                        attempt=request.research_task.attempt, variant=variant),
                                     "not_run_reason": reason,
                                     **({"blocked_by_execution_id": blocking_execution.execution_id,
                                         "blocked_by_failure_event_id": blocking_execution.failure.event_id,
@@ -655,7 +658,7 @@ class StructuredSourceRetrievalTool:
                         tool_name=self.name, source_id=self.source_id,
                         query=query.query,
                         parameters={**_query_parameters(query, self.per_query_limit,
-                                                        variant=variant),
+                                                        attempt=request.research_task.attempt, variant=variant),
                                     "not_run_reason": "retrieval_incomplete_budget",
                                     "budget_unit": "physical_provider_request"},
                         status=SearchExecutionStatus.NOT_RUN,
@@ -678,7 +681,7 @@ class StructuredSourceRetrievalTool:
                         tool_name=self.name, source_id=self.source_id,
                         query=query.query,
                         parameters={**_query_parameters(query, self.per_query_limit,
-                                                        variant=variant),
+                                                        attempt=request.research_task.attempt, variant=variant),
                                     "not_run_reason": "replay_miss"},
                         status=SearchExecutionStatus.NOT_RUN,
                         failure=make_failure(FailureCode.RETRIEVAL_SKIPPED, scope=_failure_scope(request),
@@ -706,7 +709,7 @@ class StructuredSourceRetrievalTool:
                             source_id=self.source_id,
                             query=query.query,
                             parameters=_query_parameters(
-                                query, self.per_query_limit, variant=variant
+                                query, self.per_query_limit, attempt=request.research_task.attempt, variant=variant
                             ),
                             status=SearchExecutionStatus.FAILED,
                             started_at=started,
@@ -929,11 +932,13 @@ def _query_parameters(
     query: CompiledQuery,
     limit: int,
     *,
+    attempt: int,
     variant: FallbackVariant | None = None,
 ) -> dict[str, Any]:
     parameters = {
         "limit": limit,
         "task_id": query.task_id,
+        "attempt": attempt,
         "novelty_point_id": query.novelty_point_id,
         "strategy_id": query.strategy_id,
         "level": query.level,

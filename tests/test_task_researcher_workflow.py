@@ -93,6 +93,7 @@ def test_route_plan_passes_query_and_reading_criteria_to_researcher(text_choices
         config=TaskResearcherConfig(guided_reading=text_choices, text_choices=text_choices))
     _, user = workflow._render_prompt(request)
     for route in plan.strategies:
+        assert route.strategy_id in user
         assert route.level in user
         assert route.expression.term in user
         assert route.purpose in user

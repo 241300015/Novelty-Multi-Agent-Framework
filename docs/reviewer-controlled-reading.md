@@ -16,6 +16,10 @@ assess_card → decide_reading ──跳过──→ draft → complete
 程序构造 Artifact、偏移和读取长度，不接受模型直接提交工具参数。
 菜单由每次调用的新对象持有，过期或其他调用的选项无效。
 
+独立路线 Planner 为每条查询生成 `purpose` 和 `verify_on_read`。Researcher 在任务说明中看到路线目的，读候选时看到实际命中这篇论文的路线、各自排名和核验项。同一作品命中多条路线时，阅读菜单合并该作品。
+
+对通过 Validator 的卡，工作流按运行、查新点、任务和尝试关联卡内证据所指向的作品。单卡 Reviewer 的首轮输入在 `planner_reading_guidance` 中列出这些路线的核验项，询问哪些细节获得原文支持、哪些与原文相反、哪些仍缺材料。若缺少可核对的关联，则省略该区域。检索目的和排名保留在调研侧。Reviewer 仍从原文证据菜单选择引文，点级汇总沿用已经审过的卡及其证据。整个关联和投递过程由程序完成。
+
 最终模型输出单卡选择草稿 `CardJudgmentDraft`，由 Harness 编译为兼容的 `ReviewerSupportDraft`，
 包含解释、相关 Work、特征对应和补充材料建议；绑定判断菜单的规则见下文。
 模型不填写 verdict、confidence、读取状态、read_id、引用坐标或增量证据对象。

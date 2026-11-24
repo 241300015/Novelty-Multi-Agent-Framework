@@ -248,6 +248,98 @@ def test_workflow_persists_support_result_and_keeps_point_contract():
     assert result["novelty_reviews"][0].verdict is None
 
 
+def test_review_question_follows_only_the_card_produced_from_the_observed_route(monkeypatch):
+    from conftest import independent_route_plan, minimal_v1_search_plan
+    from novelty_agent_framework.persistence import persist_workflow_input
+    from novelty_agent_framework.schemas.research import TaskResearchRequest, TaskResearchResult
+    from novelty_agent_framework.workflows.route_review import card_route_origins, reading_questions_for_cards
+
+    plan = independent_route_plan("T1", "NP1")
+    task = _task().model_copy(update={"attempt": 2})
+    request = TaskResearchRequest(subject_paper_id="review", run_id="run", novelty_point=_point(),
+                                 research_task=task, search_plan=plan)
+    observed_at = "2026-01-01T00:00:00Z"
+    record = dict(source_id="arxiv", source_record_id="r", work_id="w", title="Paper",
+                  source_kind="structured_database", access_status="metadata_only", observed_at=observed_at)
+    execution = dict(execution_id="x", run_id="run", tool_name="database_search", source_id="arxiv",
+        query="sensor", status="succeeded", started_at=observed_at,
+        parameters=dict(task_id="T1", novelty_point_id="NP1", attempt=2, strategy_id="S2", level="route_2"),
+        results=[{"source_record_id":"r", "rank":4}])
+    bundle = dict(bundle_id="b", producer="database_search", source_records=[record],
+        search_executions=[execution, {**execution, "execution_id":"retry"},
+            {**execution, "run_id":"old", "parameters":{**execution["parameters"],
+                "strategy_id":"S1", "level":"route_1"}}])
+    source = Evidence(evidence_id="e", work_id="w", artifact_id="a", novelty_point_id="NP1", task_id="T1",
+        quote="quote", interpretation="reading", confidence=.8,
+        provenance={"artifact_namespace":"research_reference", "source_record_id":"r"})
+    cited = source.model_copy(update={"evidence_id":"c", "provenance":{"artifact_namespace":"subject_reference"}})
+    other = source.model_copy(update={"evidence_id":"o", "provenance":{
+        "artifact_namespace":"research_reference", "source_record_id":"unmatched"}})
+    cards = [_card(e.evidence_id).model_copy(update={"evidence_ids":[e.evidence_id]})
+             for e in (source, cited, other)]
+    result = TaskResearchResult(task_id="T1", novelty_point_id="NP1", status="completed", steps_used=1,
+        evidence_cards=cards, evidence=[source,cited,other], research_bundles=[bundle])
+    received = {}
+
+    class Reviewer:
+        def review(self, request):
+            raise AssertionError("expected a two-stage review")
+
+        async def review_card(self, request):
+            from novelty_agent_framework.schemas import ReviewerSupportReview
+            card = request.cards[0]
+            received[card.card_id] = request.planner_reading_questions
+            return ReviewerSupportReview(novelty_point_id="NP1", status="reviewed",
+                support_status="needs_verification", support_reason="核验", harness_state={"stage":"complete"})
+
+        async def summarize_reviews(self, request, rows):
+            return NoveltyPointReview(novelty_point_id="NP1", status="insufficient_evidence")
+
+    async def research(request):
+        return result
+
+    workflow = _workflow(reviewer=Reviewer())
+    persist_workflow_input(_paper(), run_id="run", output_root=workflow.output_root)
+    monkeypatch.setattr(workflow.services.task_researcher, "ainvoke", research)
+    task_state = asyncio.run(workflow._run_research_task({
+        "subject_paper_id":"review", "run_id":"run", "current_task":task,
+        "current_point":_point(), "current_search_plan":plan,
+    }))
+    scoped = task_state["task_research_results"][0]
+    assert (scoped.run_id, scoped.attempt) == ("run", 2)
+    question = plan.strategies[1].verify_on_read
+    assert [row.model_dump() for row in scoped.card_route_origins["e"]] == [
+        {"work_id":"w", "source_id":"arxiv", "strategy_id":"S2", "rank":4, "reading_question":question}
+    ]
+    archived = json.loads((workflow.output_root / "review/research-runs/NP1/T1/attempt-2.json").read_text())
+    assert archived["card_route_origins"] == scoped.model_dump()["card_route_origins"]
+    asyncio.run(workflow._review_evidence({
+        **_state(cards), **task_state, "validator_accepted_cards":cards, "run_id":"run"
+    }))
+    assert received == {"e":{"e":[question]}, "c":{}, "o":{}}
+    assert result.evidence_cards == cards
+
+    assert reading_questions_for_cards(cards, [scoped], run_id="another") == {}
+    duplicate_attempt = scoped.model_copy(update={"attempt":3})
+    assert reading_questions_for_cards(cards, [scoped, duplicate_attempt], run_id="run") == {}
+    assert card_route_origins(request, duplicate_attempt) == {}
+    assert card_route_origins(request.model_copy(update={"search_plan":minimal_v1_search_plan("T1", "NP1")}),
+                              result) == {}
+
+    # Older cards have no namespace; their actual read or source record still binds the work.
+    from novelty_agent_framework.schemas.references import ArtifactNamespace
+    from novelty_agent_framework.schemas.research_tools import ReferenceReadResult
+    read = ReferenceReadResult(namespace="research_reference", read_id="read", work_id="w", artifact_id="a",
+                               role="abstract", char_start=0, char_end=5, text="quote", has_more=False,
+                               sha256="a" * 64)
+    old = result.model_copy(update={"evidence": [source.model_copy(update={"provenance": {}})],
+                                    "evidence_cards": cards[:1], "read_results": [read]})
+    assert card_route_origins(request, old) == scoped.card_route_origins
+    assert card_route_origins(request, old.model_copy(update={"read_results": []})) == {}
+    subject = read.model_copy(update={"namespace": ArtifactNamespace.SUBJECT_REFERENCE})
+    assert card_route_origins(request, old.model_copy(update={"read_results": [subject]})) == {}
+
+
 def test_pending_coverage_scope_is_exposed_without_claiming_complete_contributions():
     class PendingExtractor:
         last_trace = {

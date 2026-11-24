@@ -8,6 +8,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from ...persistence import ReferenceStore
+from ...schemas.route_provenance import work_route_hits
 from ...schemas import (
     DatabaseSearchArguments,
     DatabaseSearchItem,
@@ -125,6 +126,8 @@ class DatabaseSearchTool:
                     artifact.artifact_id
                 )
         works = {work.work_id: work for work in bundle.works}
+        route_hits = work_route_hits(scope.search_plan, bundle, run_id=scope.run_id,
+                                    attempt=scope.research_task.attempt)
         items: list[DatabaseSearchItem] = []
         for record in bundle.source_records:
             if record.work_id is None or record.work_id not in works:
@@ -144,6 +147,7 @@ class DatabaseSearchTool:
                     full_text_artifact_ids=[a.artifact_id for a in bundle.artifacts
                         if a.source_record_id == record.source_record_id and a.role.value == "extracted_text"],
                     abstract_preview=preview,
+                    route_hits=route_hits.get(record.work_id, []),
                 )
             )
         execution_summary = _summarize_search_executions(bundle.search_executions)
@@ -192,7 +196,9 @@ class DatabaseSearchTool:
             payload={
                 "research_bundle": bundle.model_dump(mode="json"),
                 "execution_issues": [issue.model_dump(mode="json") for issue in bundle.execution_failures],
-                "database_search_result": result.model_dump(mode="json"),
+                "database_search_result": result.model_dump(
+                    mode="json", exclude=None if route_hits else {"results": {"__all__": {"route_hits"}}}
+                ),
                 "search_executions": [
                     item.model_dump(mode="json") for item in bundle.search_executions
                 ],

@@ -291,6 +291,97 @@ def test_guided_rounds_execute_each_selected_strategy_subset(make_plan, selectio
     assert db.selections == expected
 
 
+@pytest.mark.parametrize("first_fetch", ["choose_b", "a_fails", "a_missing_text"])
+def test_route_menu_reads_one_abstract_per_work_and_keeps_attribution_through_body_pages(first_fetch):
+    request = task_scope()
+    plan = independent_route_plan(request.research_task.task_id, request.novelty_point.point_id)
+    policy = ResearchReadingPolicy(ResearcherToolRegistry([Database(), Reader()]),
+        request.model_copy(update={"search_plan": plan}))
+    records = [{"source_record_id": rid, "work_id": work, "source_id": "arxiv", "title": title}
+               for rid, work, title in [("rec_a", "w", "First title"), ("rec_b", "w", "Alternate title"),
+                                        ("c", "other", "Other work")]]
+    results = [
+        {**records[0], "route_hits": [{"strategy_id": "S3", "level": "route_3", "rank": 2},
+                                      {"strategy_id": "S1", "level": "route_1", "rank": 5}]},
+        {**records[1], "route_hits": [{"strategy_id": "S1", "level": "route_1", "rank": 1}]},
+        records[2],
+    ]
+    search = policy.resolve(choose(policy, "arxiv"))
+    policy.observe(search, ResearcherToolObservation(tool_name="database_search", succeeded=True,
+        payload={"database_search_result": {"results": results}, "research_bundle": {
+            "source_records": records, "artifacts": [
+                {"artifact_id": "abstract_" + r["source_record_id"], "role": "abstract",
+                 "source_record_id": r["source_record_id"]} for r in records]}}))
+    note = "route_1/#1、route_3/#2"
+    labels = list(policy.choices().values())
+    assert len(labels) == 2 and "First title" in labels[0] and note in labels[0]
+    assert labels[1] == "读取摘要：Other work"
+
+    def read(label, artifact_id, start, more, *, attributed=True):
+        selected = choose(policy, label)
+        action_label = policy.choices()[selected.arguments["option_id"]]
+        assert (note in action_label) is attributed
+        assert ("verify_on_read" in action_label) is attributed
+        call = policy.resolve(selected)
+        assert call.arguments == {"artifact_id": artifact_id, "char_start": start, "max_chars": 8000}
+        assert policy.budget_scope(call) == 1
+        observation = ResearcherToolObservation(tool_name="reader", succeeded=True,
+            payload={"read_result": {"artifact_id": artifact_id, "char_end": start + 4,
+                                     "text": "text", "has_more": more}})
+        policy.observe(call, observation)
+        context = policy.project_model_context(observation, observation.payload)
+        assert "reading_guidance" not in observation.payload
+        assert context["read_result"] == observation.payload["read_result"]
+        assert ("reading_guidance" in context) is attributed
+        return context
+
+    read("First title", "abstract_rec_a", 0, True)
+    read("摘要剩余部分", "abstract_rec_a", 4, False)
+    assert all(note in label and "verify_on_read" in label for label in policy.choices().values())
+
+    def fetch_choices():
+        choices = {}
+        for option_id, label in policy.choices().items():
+            if "不获取" in label:
+                continue
+            matches = [r["source_record_id"] for r in records[:2]
+                       if r["source_record_id"] in label or r["title"] in label]
+            assert len(matches) == 1, f"Full text option must identify one record: {label}"
+            choices[matches[0]] = option_id
+        return choices
+
+    def select_fetch(choices, record_id):
+        call = policy.resolve(policy.selection({"option_id": choices[record_id]}, "select-full-text"))
+        assert call.name == "database_search"
+        assert call.arguments == {"source_id": "arxiv", "full_text_source_record_ids": [record_id]}
+        assert policy.budget_scope(call) == 1
+        return call
+
+    offers = fetch_choices()
+    assert set(offers) == {"rec_a", "rec_b"}
+    if first_fetch != "choose_b":
+        failed = first_fetch == "a_fails"
+        policy.observe(select_fetch(offers, "rec_a"), ResearcherToolObservation(tool_name="database_search",
+            succeeded=not failed, error="provider error" if failed else None,
+            payload={"research_bundle": {"artifacts": []}}))
+        offers = fetch_choices()
+        assert set(offers) == {"rec_b"}
+    fetch = select_fetch(offers, "rec_b")
+    policy.observe(fetch, ResearcherToolObservation(tool_name="database_search", succeeded=True,
+        payload={"research_bundle": {"artifacts": [
+            {"artifact_id": "body_b", "source_record_id": "rec_b", "role": "extracted_text"}]}}))
+    read("Other work", "abstract_c", 0, False, attributed=False)
+    policy.resolve(choose(policy, "不获取"))
+    read("读取已选文献全文", "body_b", 0, True)
+    last_page = read("全文下一段", "body_b", 4, False)
+    assert policy.can_finish
+    assert last_page["reading_guidance"] == [{"artifact_id": "body_b", "route_hits": [
+        {"strategy_id": route.strategy_id, "level": route.level, "rank": rank,
+         "verify_on_read": route.verify_on_read}
+        for route, rank in [(plan.strategies[0], 1), (plan.strategies[2], 2)]
+    ]}]
+
+
 def test_repeated_candidates_are_not_reread_and_three_rounds_still_stop():
     class CountingDatabase(Database):
         def __init__(self): self.calls = 0

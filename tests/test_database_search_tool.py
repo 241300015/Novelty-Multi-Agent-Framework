@@ -32,7 +32,8 @@ from novelty_agent_framework.tools.database_search import (
 from novelty_agent_framework.tools.database_search.tool import (
     _summarize_search_executions,
 )
-from conftest import minimal_search_plan
+from conftest import independent_route_plan, minimal_search_plan
+from novelty_agent_framework.schemas.route_provenance import work_route_hits
 
 
 class Planner:
@@ -366,6 +367,7 @@ def test_scope_planning_persistence_projection_and_deduplication(tmp_path):
     result = observation.payload["database_search_result"]
     assert len(result["results"]) == 1
     assert result["results"][0]["artifact_ids"]
+    assert "route_hits" not in result["results"][0]
 
     manifest = store.load_manifest(scope().subject_paper_id)
     assert len(manifest.works) == 1
@@ -380,6 +382,50 @@ def test_scope_planning_persistence_projection_and_deduplication(tmp_path):
     assert "raw_metadata" not in serialized
     assert "ResearchBundle" not in serialized and "bundle" not in serialized
     assert "private_provider_field" not in serialized
+
+
+def test_database_search_exposes_multiple_route_hits_for_one_work(tmp_path):
+    tool, _, _ = build_tool(tmp_path)
+    request = scope().model_copy(update={"search_plan": independent_route_plan()})
+    observation = asyncio.run(tool.ainvoke(DatabaseSearchArguments(source_id="demo"), scope=request))
+    item, = tool.project_model_context(observation)["results"]
+    assert item["route_hits"] == [
+        {"strategy_id": f"S{i}", "level": f"route_{i}", "source_id": "demo", "rank": 1}
+        for i in (1, 2, 3)
+    ]
+    assert all(execution["parameters"]["attempt"] == request.research_task.attempt
+               for execution in observation.payload["search_executions"])
+
+
+def test_work_route_hits_require_scoped_execution_and_matching_record():
+    from novelty_agent_framework.schemas import SearchResultRef
+
+    plan = independent_route_plan()
+    value = bundle(SearchExecutionStatus.SUCCEEDED, with_result=True)
+    original = value.search_executions[0]
+    params = {"task_id": "T-1", "novelty_point_id": "NP-1", "attempt": 1,
+              "strategy_id": "S1", "level": "route_1"}
+
+    def observed(rank, *, parameters=params, record_id="record-1", **changes):
+        return original.model_copy(update={
+            "parameters": parameters,
+            "results": [SearchResultRef(source_record_id=record_id, rank=rank)],
+            **changes,
+        })
+
+    value = value.model_copy(update={"search_executions": [
+        observed(8), observed(4),
+        observed(3, parameters={k: v for k, v in params.items() if k != "attempt"}),
+        observed(1, parameters={**params, "task_id": "T-9"}),
+        observed(1, parameters={**params, "novelty_point_id": "NP-2"}),
+        observed(1, parameters={**params, "attempt": 2}),
+        observed(1, parameters={**params, "level": "strict"}),
+        observed(1, record_id="another-record"), observed(1, run_id="another-run"),
+        observed(1, source_id="another-provider"), observed(1, status=SearchExecutionStatus.NOT_RUN),
+    ]})
+    match, = work_route_hits(plan, value, run_id="run-1", attempt=1)["work-1"]
+    assert (match.strategy_id, match.rank) == ("S1", 3)
+    assert work_route_hits(minimal_search_plan("T-1", "NP-1"), value) == {}
 
 
 def test_constructor_requires_one_shared_store(tmp_path):

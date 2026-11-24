@@ -9,6 +9,7 @@ from pydantic import ConfigDict, Field, StringConstraints, field_validator, mode
 
 from .failures import FailureCode, FailureEvent
 from .domain import EvidenceCard, StrictModel
+from .route_provenance import RouteHit
 from .references import (
     AccessStatus,
     ArtifactHandle,
@@ -44,6 +45,7 @@ class DatabaseSearchItem(StrictModel):
     artifact_ids: list[NonEmptyStr] = Field(default_factory=list)
     full_text_artifact_ids: list[NonEmptyStr] = Field(default_factory=list)
     abstract_preview: str | None = None
+    route_hits: list[RouteHit] = Field(default_factory=list)
 
 
 class DatabaseSearchResult(StrictModel):

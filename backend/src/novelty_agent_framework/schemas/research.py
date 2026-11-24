@@ -57,6 +57,7 @@ class NoveltyPointReviewRequest(StrictModel):
     tasks: list[ResearchTask] = Field(default_factory=list)
     cards: list[EvidenceCard] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
+    planner_reading_questions: dict[NonEmptyStr, list[NonEmptyStr]] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def validate_bindings(self) -> "NoveltyPointReviewRequest":
@@ -65,6 +66,8 @@ class NoveltyPointReviewRequest(StrictModel):
             raise ValueError("all tasks must belong to novelty_point")
         if any(card.novelty_point_id != point_id for card in self.cards):
             raise ValueError("all cards must belong to novelty_point")
+        if self.planner_reading_questions.keys() - {card.card_id for card in self.cards}:
+            raise ValueError("planner reading questions must belong to a card in this request")
         if any(item.novelty_point_id != point_id for item in self.evidence):
             raise ValueError("all evidence must belong to novelty_point")
         evidence_ids = {item.evidence_id for item in self.evidence}
@@ -139,9 +142,22 @@ class CandidateAuditRecord(StrictModel):
     identity_match: NonEmptyStr | None = None
 
 
+class CardRouteOrigin(StrictModel):
+    """Observed discovery route for a work cited by a card, separate from its evidence."""
+
+    work_id: NonEmptyStr
+    source_id: NonEmptyStr
+    strategy_id: NonEmptyStr
+    rank: int = Field(ge=1)
+    reading_question: NonEmptyStr
+
+
 class TaskResearchResult(StrictModel):
     task_id: NonEmptyStr
     novelty_point_id: NonEmptyStr
+    run_id: NonEmptyStr | None = None
+    attempt: int | None = Field(default=None, ge=1)
+    card_route_origins: dict[NonEmptyStr, list[CardRouteOrigin]] = Field(default_factory=dict)
     status: TaskResearchStatus
     research_bundles: list[ResearchBundle] = Field(default_factory=list)
     read_results: list[ReferenceReadResult] = Field(default_factory=list)
@@ -157,6 +173,13 @@ class TaskResearchResult(StrictModel):
     execution_failures: list[FailureEvent] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     steps_used: int = Field(ge=0)
+
+    def belongs_to(self, request: TaskResearchRequest) -> bool:
+        task = request.research_task
+        return (
+            self.task_id == task.task_id and self.novelty_point_id == task.novelty_point_id
+            and self.run_id in (None, request.run_id) and self.attempt in (None, task.attempt)
+        )
 
     @model_validator(mode="after")
     def validate_bindings(self) -> TaskResearchResult:

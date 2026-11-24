@@ -88,6 +88,30 @@ def test_skip_is_three_calls_no_reads_and_no_point_verdict():
     assert parse_card_review(json.loads(_review_json())).verdict.value == "partially_novel"
 
 
+def test_planner_questions_only_change_single_card_reading_guidance(monkeypatch):
+    monkeypatch.setattr("novelty_agent_framework.core.reviewer_choices.secrets.token_hex", lambda _: "abcd1234")
+    request = _request()
+    question = "Verify that the protocol synchronizes each update."
+    guided = request.model_copy(update={"planner_reading_questions": {request.cards[0].card_id: [question]}})
+    messages = []
+    for arm in (request, guided):
+        client = ChoosingClient(read=False)
+        result = asyncio.run(reviewer(client).review_card(arm))
+        assert result.status.value == "reviewed" and len(client.calls) == 3
+        first = client.calls[0][0]
+        messages.append((first[0].content, json.loads(first[1].content)))
+        rows, _ = _compact_summary_rows(arm, [row(result, arm)])
+        assert question not in json.dumps(_summary_model_rows(rows))
+        assert all(question not in json.dumps(call[2]["evidence_choices"]) for call in client.calls)
+
+    (control_system, control), (guided_system, treatment) = messages
+    assert guided_system == control_system
+    guidance = treatment.pop("planner_reading_guidance")
+    assert guidance["source"] == "search_planner" and guidance["items_to_check"] == [question]
+    assert all(outcome in guidance["question"] for outcome in ("支持", "相反", "未说明"))
+    assert treatment == control and "planner_reading_guidance" not in control
+
+
 def test_read_registered_before_reassessment_and_carried_to_summary():
     client = ChoosingClient()
     result = asyncio.run(reviewer(client).review_card(_request()))

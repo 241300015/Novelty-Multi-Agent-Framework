@@ -83,6 +83,7 @@ from ..schemas import (
     WorkflowIssue,
 )
 from .state import NoveltyState, NoveltyWorkflowConfig, NoveltyWorkflowServices
+from .route_review import card_route_origins, reading_questions_for_cards
 from ..core.supplement_input import build_supplement_input, persisted_material_index
 from ..schemas.supplement_planning import SupplementPlanningResult
 from ..core.recovery_policy import plan_recovery
@@ -592,6 +593,8 @@ class NoveltyWorkflow:
             result = TaskResearchResult.model_validate(
                 await self.services.task_researcher.ainvoke(request)
             )
+            if not result.belongs_to(request):
+                raise ValueError("Research result belongs to another run, point, task or attempt")
             issues: list[WorkflowIssue] = []
         except Exception as exc:
             safe_error = _safe_error(exc)
@@ -616,6 +619,11 @@ class NoveltyWorkflow:
                     task_id=task.task_id,
                 )
             ]
+        result = result.model_copy(update={
+            "run_id": request.run_id,
+            "attempt": task.attempt,
+            "card_route_origins": card_route_origins(request, result),
+        })
         persist_task_research_result(
             state["subject_paper_id"],
             result,
@@ -777,6 +785,9 @@ class NoveltyWorkflow:
                                 novelty_point=request.novelty_point, tasks=request.tasks,
                                 cards=[card], evidence=[e for e in request.evidence
                                                        if e.evidence_id in card.evidence_ids],
+                                planner_reading_questions={
+                                    card.card_id: request.planner_reading_questions[card.card_id]
+                                } if card.card_id in request.planner_reading_questions else {},
                             )
                             result = parse_card_review(await _resolve(
                                 self.services.reviewer.review_card(single)
@@ -806,6 +817,9 @@ class NoveltyWorkflow:
                             if task.novelty_point_id == point.point_id
                         ],
                         cards=point_cards,
+                        planner_reading_questions=reading_questions_for_cards(
+                            point_cards, state.get("task_research_results", []), run_id=state.get("run_id")
+                        ),
                         evidence=[
                             evidence_by_id[evidence_id]
                             for evidence_id in requested_ids

@@ -16,3 +16,4 @@ MRR 取每题首篇核心文献名次倒数的平均值，未命中计 0。表�
 | 1 | 独立检索路线 v1 · gpt-6-luna | 0.0% | 0.000 | 未命中 | 未命中 | 25 | 6 | [2026-11-24](runs/dev/20261124T030352820727Z-openai-gpt6-luna-routes.json) |
 | 1 | 独立检索路线 v1 · qwen2.5-7b-instruct | 0.0% | 0.000 | 未命中 | 未命中 | 17 | 6 | [2026-11-24](runs/dev/20261124T030419926163Z-local-workflow-routes.json) |
 | 1 | 独立检索路线 v2 · gpt-6-luna | 0.0% | 0.000 | 未命中 | 未命中 | 28 | 6 | [2026-11-24](runs/dev/20261124T034314380696Z-openai-gpt6-luna-routes.json) |
+| 1 | 独立检索路线 v2 · gpt-6-luna | 0.0% | 0.000 | 未命中 | 未命中 | 26 | 6 | [2026-11-24](runs/dev/20261124T060419342396Z-openai-gpt6-luna-routes.json) |

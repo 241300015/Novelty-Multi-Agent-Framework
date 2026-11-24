@@ -1,6 +1,6 @@
 # Planner arXiv benchmark v0.1
 
-[开发集榜单](LEADERBOARD.md) · [2026-11-24 基线跑分记录](runs/2026-11-24.md)
+[开发集榜单](LEADERBOARD.md) · [基线跑分记录](runs/2026-11-24.md) · [Luna 正式工作流与引文回归](runs/2026-11-24-luna-workflow-adoption.md)
 
 两道开发题（ViT、LoRA）和一道留出题，每篇目标论文取一个查新点。用同一批题比较一次性检索规划和根据结果调整的规划。
 

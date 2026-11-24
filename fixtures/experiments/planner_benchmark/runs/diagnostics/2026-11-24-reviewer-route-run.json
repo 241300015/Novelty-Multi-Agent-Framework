@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "experiment": "vit_reviewer_planner_reading_questions",
+  "source_run": "run-efde1343a60c448c84564d1431250918",
+  "workspace": "outputs/planner_benchmark/reviewer-ab/20261124-vit-route-questions",
+  "subject": "dev-01",
+  "unit": "single_validator_accepted_card",
+  "condition_change": "planner_reading_guidance in first Reviewer input",
+  "control": "no planner question",
+  "questions": "only the verified card-specific verify_on_read question",
+  "source_stage_sha256": "e51cc7e6a2eb3e461722455113323be0534345100f6b76d3c2059082694a8860",
+  "frozen_inputs_sha256": "1e0913fa870c4f9ee6a4ab459875b5a0934d68ea77babc6a4922850d3640ebc4",
+  "references": {
+    "file_count": 25,
+    "file_hash_manifest_sha256": "dda4d3d22cd11ecd1e2dea8f2dd00a3624624069c379a09faf8d696be208f172"
+  },
+  "arm_order_by_model": {
+    "luna": [
+      "control",
+      "questions"
+    ],
+    "qwen": [
+      "questions",
+      "control"
+    ]
+  },
+  "models": {
+    "luna": {
+      "returned_model": "gpt-6-luna",
+      "provider": "openai_compatible",
+      "profile_sha256": "07eb88e58970e81b3d59631262d80cf353d52cd98d6294820d098056bbf14cb8",
+      "configuration_sha256": "fd491d48faffcf807ff902f89b0e8878d5875317228a8c8ba3cf202a3e8edda5",
+      "context_window": 1050000,
+      "card_settings": {
+        "controlled_reading": true,
+        "max_steps": 18,
+        "max_tool_calls": 12,
+        "max_total_read_chars": 96000,
+        "card_timeout_seconds": 240.0
+      },
+      "model_options": {
+        "temperature": 0.0,
+        "max_tokens": 8192,
+        "timeout_seconds": 90.0,
+        "extra_body": {
+          "enable_thinking": false,
+          "reasoning_effort": "none"
+        }
+      },
+      "prompt_sha256": "9fa4cdc34a3a49a00517f0f5d659900b694c7ccc970d87410fdc8f79cf81f136"
+    },
+    "qwen": {
+      "returned_model": "qwen2.5-7b-instruct",
+      "provider": "openai_compatible",
+      "profile_sha256": "8e3f8d9288d3d68a0bf6b3098dbe5796f3f2d6c79438b3667532ae3dfc9f4ed3",
+      "configuration_sha256": "c7c8158d44004f3a8c2b137d3d38632dfbb104f757d891eb319a95a2d1df400b",
+      "context_window": 32768,
+      "card_settings": {
+        "controlled_reading": true,
+        "max_steps": 18,
+        "max_tool_calls": 12,
+        "max_total_read_chars": 96000,
+        "card_timeout_seconds": 240.0
+      },
+      "model_options": {
+        "temperature": 0.0,
+        "max_tokens": 8192,
+        "timeout_seconds": 90.0,
+        "extra_body": {
+          "enable_thinking": false
+        }
+      },
+      "prompt_sha256": "9fa4cdc34a3a49a00517f0f5d659900b694c7ccc970d87410fdc8f79cf81f136"
+    }
+  },
+  "cards": [
+    {
+      "packet": "card-01.json",
+      "card_id": "card_36665227b5212e33198f65c7",
+      "point_id": "NP-1",
+      "packet_sha256": "b36602bb19aa235e65fed3051623b329c1eda9b91460cf6f3520aced8c144a43",
+      "catalog_sha256": "b6a7a5f9a6d075deb2881f16bb8101be59bc0c7e2ab770e7ef07abe8e1853bb8",
+      "base_request_sha256": "481ae2cdf335ea2187fa2751ba4dc08290d663b91c4bd6b299630a926456b342",
+      "paired_wire_sha256": {
+        "luna": "06301506925f3f29fa532e914b2d8c510c94bc818c690eb0c5b51c7077312842",
+        "qwen": "9596cb69e504000bd0aa887982bee30286910ca47ea459cbe66eb8002348dbdc"
+      },
+      "question_sha256": "ed682cb399e63dff857737513c9fd35e30dca00fd822f0007216c1838c728dd6",
+      "origins": [
+        {
+          "strategy_id": "S2",
+          "rank": 1,
+          "work_id": "wrk_f629f028500eef89aec24e74"
+        }
+      ],
+      "outcomes": [
+        {
+          "blind_label": "A",
+          "arm": "luna-questions",
+          "started_utc": "2026-11-24T04:44:58.302549+00:00",
+          "status": "reviewed",
+          "support_status": "partially_usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "supported",
+              "evidence_refs": [
+                "rev_ev_93510dfec7103109d5aafa87"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_d906759186887c64f9f3fdbb",
+                "rev_ev_93510dfec7103109d5aafa87"
+              ]
+            }
+          ],
+          "model_calls": 7,
+          "elapsed_seconds": 18.818,
+          "usage": {
+            "prompt_tokens": 55937,
+            "completion_tokens": 791,
+            "total_tokens": 56728
+          },
+          "reader_observations": 3,
+          "read_chars": 24000,
+          "read_spans_sha256": "9402078054976064d599d3b08d08a35bf28e14746cdedbb14b161685bd452294",
+          "request_sha256": "d43001dde0958ea75519de0f3310d3bb5122f90af6bc4c8a8ffea92363861438",
+          "wire_input_sha256": "270154aa0ca4bf25aa70c604467b69fd7f5bea9aa5fd4930e1e1f3ea0ee937a1"
+        },
+        {
+          "blind_label": "B",
+          "arm": "qwen-questions",
+          "started_utc": "2026-11-24T04:43:49.381675+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "supported",
+              "evidence_refs": [
+                "ev_b97d2cb06e75b2ecddf96a6f"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_b97d2cb06e75b2ecddf96a6f",
+                "ev_d906759186887c64f9f3fdbb",
+                "ev_e0f6128d20145711409e457d"
+              ]
+            }
+          ],
+          "model_calls": 3,
+          "elapsed_seconds": 12.01,
+          "usage": {
+            "prompt_tokens": 13856,
+            "completion_tokens": 467,
+            "total_tokens": 14323
+          },
+          "reader_observations": 0,
+          "read_chars": 0,
+          "read_spans_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "request_sha256": "d43001dde0958ea75519de0f3310d3bb5122f90af6bc4c8a8ffea92363861438",
+          "wire_input_sha256": "c7535aa06d218bdf135534f0ece11413e1b5eeed1dae84790e1370fe0a2a3b2d"
+        },
+        {
+          "blind_label": "C",
+          "arm": "luna-control",
+          "started_utc": "2026-11-24T04:43:49.209772+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "supported",
+              "evidence_refs": [
+                "rev_ev_93510dfec7103109d5aafa87"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_d906759186887c64f9f3fdbb",
+                "rev_ev_93510dfec7103109d5aafa87"
+              ]
+            }
+          ],
+          "model_calls": 7,
+          "elapsed_seconds": 19.69,
+          "usage": {
+            "prompt_tokens": 55038,
+            "completion_tokens": 725,
+            "total_tokens": 55763
+          },
+          "reader_observations": 3,
+          "read_chars": 24000,
+          "read_spans_sha256": "9402078054976064d599d3b08d08a35bf28e14746cdedbb14b161685bd452294",
+          "request_sha256": "6be665e1949fa3759cee9ca7cdbb7dc9063d997c77eed944c2d3a148a520d7c8",
+          "wire_input_sha256": "2a5a4303a14d35830028a74142db3e1abfabf89b73908cb3ad99d0e9822773e8"
+        },
+        {
+          "blind_label": "D",
+          "arm": "qwen-control",
+          "started_utc": "2026-11-24T04:44:39.812596+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "supported",
+              "evidence_refs": [
+                "ev_b97d2cb06e75b2ecddf96a6f"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_b97d2cb06e75b2ecddf96a6f",
+                "ev_d906759186887c64f9f3fdbb",
+                "ev_e0f6128d20145711409e457d"
+              ]
+            }
+          ],
+          "model_calls": 3,
+          "elapsed_seconds": 11.585,
+          "usage": {
+            "prompt_tokens": 13502,
+            "completion_tokens": 468,
+            "total_tokens": 13970
+          },
+          "reader_observations": 0,
+          "read_chars": 0,
+          "read_spans_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "request_sha256": "6be665e1949fa3759cee9ca7cdbb7dc9063d997c77eed944c2d3a148a520d7c8",
+          "wire_input_sha256": "dd6bf9390b0d9e3ea40d42164f1a875426d81650b89dcd6dec8953cddc50a6c9"
+        }
+      ]
+    },
+    {
+      "packet": "card-02.json",
+      "card_id": "card_4dae2f8945f78f8fc947aece",
+      "point_id": "NP-2",
+      "packet_sha256": "a9c5552786b352c3b43b37eab37973bed4e07cb4141abd20bbce2794371fbddf",
+      "catalog_sha256": "b6a7a5f9a6d075deb2881f16bb8101be59bc0c7e2ab770e7ef07abe8e1853bb8",
+      "base_request_sha256": "beb55966e347a274693b9bff378f90ab788c0929b9c7eb2555df104871b91fe9",
+      "paired_wire_sha256": {
+        "luna": "b4b08798707d04210b24c23fc1a8efa09a63fbf5164f4d79cd8318d4ad858fcd",
+        "qwen": "215af4b4ece6ed1d78a23b32c0c115b4ffbd0aa29f0985d5d856e0450185e404"
+      },
+      "question_sha256": "b49623d399fc67221e7d443bfd448db2d599a1cc222e564c482f058f31a4d785",
+      "origins": [
+        {
+          "strategy_id": "S2",
+          "rank": 2,
+          "work_id": "wrk_f629f028500eef89aec24e74"
+        }
+      ],
+      "outcomes": [
+        {
+          "blind_label": "A",
+          "arm": "qwen-questions",
+          "started_utc": "2026-11-24T04:44:01.399213+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_694aa3eea89c979f0d93b84d",
+                "ev_0afab01a78019288f4818134"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "supported",
+              "evidence_refs": [
+                "ev_694aa3eea89c979f0d93b84d",
+                "ev_0afab01a78019288f4818134"
+              ]
+            }
+          ],
+          "model_calls": 3,
+          "elapsed_seconds": 12.142,
+          "usage": {
+            "prompt_tokens": 12820,
+            "completion_tokens": 480,
+            "total_tokens": 13300
+          },
+          "reader_observations": 0,
+          "read_chars": 0,
+          "read_spans_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "request_sha256": "e0a3ab90bf1b43969a0a5ed1bea86ab87e30a3427e2e2532d91fe55aabc46ad9",
+          "wire_input_sha256": "5a24cd74eee839f1a04f9a25295b024f05cfa061a2c41591a25c54de4fbb033b"
+        },
+        {
+          "blind_label": "B",
+          "arm": "luna-control",
+          "started_utc": "2026-11-24T04:44:08.906121+00:00",
+          "status": "reviewed",
+          "support_status": "partially_usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_694aa3eea89c979f0d93b84d",
+                "ev_0afab01a78019288f4818134",
+                "rev_ev_6a00dff9f41f91299a3dc17b"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "partially_supported",
+              "evidence_refs": [
+                "rev_ev_41a8f8cbc56137d55a6c1fda",
+                "rev_ev_6a00dff9f41f91299a3dc17b"
+              ]
+            }
+          ],
+          "model_calls": 8,
+          "elapsed_seconds": 20.727,
+          "usage": {
+            "prompt_tokens": 69783,
+            "completion_tokens": 864,
+            "total_tokens": 70647
+          },
+          "reader_observations": 4,
+          "read_chars": 32000,
+          "read_spans_sha256": "3216389632059d0259d4d0cfd9f871d6c95bcbe641f306a66788321a81da1774",
+          "request_sha256": "f6db224c96e5ac10c44caf9375dd78ba84724a8a713356029ee0aee1323244e7",
+          "wire_input_sha256": "2f3c44dd233585c5099c1a6fda98e1e55c415ff47effb6501fb5871ec4e32cfd"
+        },
+        {
+          "blind_label": "C",
+          "arm": "qwen-control",
+          "started_utc": "2026-11-24T04:44:51.403100+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_694aa3eea89c979f0d93b84d",
+                "ev_0afab01a78019288f4818134"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "supported",
+              "evidence_refs": [
+                "ev_694aa3eea89c979f0d93b84d",
+                "ev_0afab01a78019288f4818134"
+              ]
+            }
+          ],
+          "model_calls": 3,
+          "elapsed_seconds": 11.396,
+          "usage": {
+            "prompt_tokens": 12481,
+            "completion_tokens": 460,
+            "total_tokens": 12941
+          },
+          "reader_observations": 0,
+          "read_chars": 0,
+          "read_spans_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "request_sha256": "f6db224c96e5ac10c44caf9375dd78ba84724a8a713356029ee0aee1323244e7",
+          "wire_input_sha256": "a3dcc7e57ba6e59b6b4e1879469697e459605b4a5b02920bb5a9091bae413265"
+        },
+        {
+          "blind_label": "D",
+          "arm": "luna-questions",
+          "started_utc": "2026-11-24T04:45:17.125860+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "unknown",
+              "evidence_refs": [
+                "rev_ev_41a8f8cbc56137d55a6c1fda",
+                "rev_ev_6a00dff9f41f91299a3dc17b"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "partially_supported",
+              "evidence_refs": [
+                "rev_ev_41a8f8cbc56137d55a6c1fda",
+                "rev_ev_6a00dff9f41f91299a3dc17b"
+              ]
+            }
+          ],
+          "model_calls": 7,
+          "elapsed_seconds": 17.745,
+          "usage": {
+            "prompt_tokens": 53846,
+            "completion_tokens": 806,
+            "total_tokens": 54652
+          },
+          "reader_observations": 3,
+          "read_chars": 24000,
+          "read_spans_sha256": "9402078054976064d599d3b08d08a35bf28e14746cdedbb14b161685bd452294",
+          "request_sha256": "e0a3ab90bf1b43969a0a5ed1bea86ab87e30a3427e2e2532d91fe55aabc46ad9",
+          "wire_input_sha256": "af6be6d977a90c7e25eff3fd4059debb08e0e1bcb2c2d270811adaca3b9379ed"
+        }
+      ]
+    },
+    {
+      "packet": "card-03.json",
+      "card_id": "card_b2595f37940c686b73ce0da2",
+      "point_id": "NP-2",
+      "packet_sha256": "abde5ef7197ef87fb686231077403ca65a6e5111e2c46f7488c2eff4b930e63c",
+      "catalog_sha256": "b9c6aaa4b3b80e87b01bf926b60856cc889c026172cab7043175b1fdf2e5bd5e",
+      "base_request_sha256": "5648998ceb68122ffd207b674fb745b8ed5422c91ecc2ea0ded6121fcc6ac955",
+      "paired_wire_sha256": {
+        "luna": "a4f0a6fd48e82e0f8ed2168539e8bea2fb4abd7a1d1c0e870c2b7a81e1e2a7b1",
+        "qwen": "165184769ebce42cdea4460b42acee4968b3b4adb38504933dc634fe2da99b22"
+      },
+      "question_sha256": "b49623d399fc67221e7d443bfd448db2d599a1cc222e564c482f058f31a4d785",
+      "origins": [
+        {
+          "strategy_id": "S2",
+          "rank": 3,
+          "work_id": "wrk_3040f824f01d58f1920bdfe4"
+        }
+      ],
+      "outcomes": [
+        {
+          "blind_label": "A",
+          "arm": "luna-control",
+          "started_utc": "2026-11-24T04:44:29.637293+00:00",
+          "status": "reviewed",
+          "support_status": "partially_usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "partially_supported",
+              "evidence_refs": [
+                "rev_ev_f07b4d3a5446426b1f05d23f"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "rev_ev_f07b4d3a5446426b1f05d23f"
+              ]
+            }
+          ],
+          "model_calls": 4,
+          "elapsed_seconds": 11.401,
+          "usage": {
+            "prompt_tokens": 15695,
+            "completion_tokens": 589,
+            "total_tokens": 16284
+          },
+          "reader_observations": 1,
+          "read_chars": 1113,
+          "read_spans_sha256": "bbf922bb075e3610e53826aec2ba877df668368cca82479a6771af9e44ed99f9",
+          "request_sha256": "f7fa8fed19b159090918b74245f1251e3bee63f7f502ebf7b6d09f86f2f73c72",
+          "wire_input_sha256": "d53e8495477a31f4b61c9cf60b6040d0ea5d1547d5f567ca26ebfc446d045e27"
+        },
+        {
+          "blind_label": "B",
+          "arm": "luna-questions",
+          "started_utc": "2026-11-24T04:45:34.875298+00:00",
+          "status": "reviewed",
+          "support_status": "partially_usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "unknown",
+              "evidence_refs": [
+                "rev_ev_f07b4d3a5446426b1f05d23f"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "rev_ev_f07b4d3a5446426b1f05d23f"
+              ]
+            }
+          ],
+          "model_calls": 4,
+          "elapsed_seconds": 10.479,
+          "usage": {
+            "prompt_tokens": 16187,
+            "completion_tokens": 580,
+            "total_tokens": 16767
+          },
+          "reader_observations": 1,
+          "read_chars": 1113,
+          "read_spans_sha256": "bbf922bb075e3610e53826aec2ba877df668368cca82479a6771af9e44ed99f9",
+          "request_sha256": "b1cc6dafadf5562127fb0bee498fdd8f45faf7ac519c6eb6dc705dad1f0103a4",
+          "wire_input_sha256": "487a6d4787e6c3d903ff3038e1ed252f2afa7a8fb8e88c0cb99863249523bc62"
+        },
+        {
+          "blind_label": "C",
+          "arm": "qwen-control",
+          "started_utc": "2026-11-24T04:45:02.803873+00:00",
+          "status": "reviewed",
+          "support_status": "needs_verification",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "unknown",
+              "evidence_refs": [
+                "rev_ev_f07b4d3a5446426b1f05d23f"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "rev_ev_f07b4d3a5446426b1f05d23f"
+              ]
+            }
+          ],
+          "model_calls": 4,
+          "elapsed_seconds": 13.249,
+          "usage": {
+            "prompt_tokens": 14006,
+            "completion_tokens": 541,
+            "total_tokens": 14547
+          },
+          "reader_observations": 1,
+          "read_chars": 1113,
+          "read_spans_sha256": "bbf922bb075e3610e53826aec2ba877df668368cca82479a6771af9e44ed99f9",
+          "request_sha256": "f7fa8fed19b159090918b74245f1251e3bee63f7f502ebf7b6d09f86f2f73c72",
+          "wire_input_sha256": "a2cece723382fa5dffaed9d626d64fc5a8caf2622cf3cf9bc5c426ee2ecc83a5"
+        },
+        {
+          "blind_label": "D",
+          "arm": "qwen-questions",
+          "started_utc": "2026-11-24T04:44:13.544740+00:00",
+          "status": "reviewed",
+          "support_status": "needs_verification",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_e569a2cbb7f8b4fd7ebf48fd",
+                "rev_ev_f07b4d3a5446426b1f05d23f"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_e569a2cbb7f8b4fd7ebf48fd",
+                "rev_ev_f07b4d3a5446426b1f05d23f"
+              ]
+            }
+          ],
+          "model_calls": 4,
+          "elapsed_seconds": 13.869,
+          "usage": {
+            "prompt_tokens": 14458,
+            "completion_tokens": 562,
+            "total_tokens": 15020
+          },
+          "reader_observations": 1,
+          "read_chars": 1113,
+          "read_spans_sha256": "bbf922bb075e3610e53826aec2ba877df668368cca82479a6771af9e44ed99f9",
+          "request_sha256": "b1cc6dafadf5562127fb0bee498fdd8f45faf7ac519c6eb6dc705dad1f0103a4",
+          "wire_input_sha256": "04c2111311c0e6ddca9b4066b603ac967fe7865bf358348193b8e187353fb505"
+        }
+      ]
+    },
+    {
+      "packet": "card-04.json",
+      "card_id": "card_bcc4166245e7842e4acd5cce",
+      "point_id": "NP-3",
+      "packet_sha256": "2aab9203ee030c2f633e964db8d4aa91600ddbf4653b60d9910c036962e7a0e1",
+      "catalog_sha256": "b6a7a5f9a6d075deb2881f16bb8101be59bc0c7e2ab770e7ef07abe8e1853bb8",
+      "base_request_sha256": "e8e8332c687eb5c19caad051b2dc44eb395b3c4fea58047e74c553551251c886",
+      "paired_wire_sha256": {
+        "luna": "872dd8b0fd9ce79b6235fe203f9b6772b76f5a9cc2102b28b6a5a0202cefbea9",
+        "qwen": "4260f4c50b422a8854106b2f46d8c318ae9a3cfccf4cb1dd530ee5af0de6a1a8"
+      },
+      "question_sha256": "d82a9a62957ec67c9ac14bf57937e183b28b7f3dc7ef6607b4045f145d8186cf",
+      "origins": [
+        {
+          "strategy_id": "S1",
+          "rank": 1,
+          "work_id": "wrk_f629f028500eef89aec24e74"
+        }
+      ],
+      "outcomes": [
+        {
+          "blind_label": "A",
+          "arm": "luna-control",
+          "started_utc": "2026-11-24T04:44:41.044422+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "supported",
+              "evidence_refs": [
+                "rev_ev_9e7bc30441cb29249ef15324"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "rev_ev_9e7bc30441cb29249ef15324"
+              ]
+            }
+          ],
+          "model_calls": 7,
+          "elapsed_seconds": 17.126,
+          "usage": {
+            "prompt_tokens": 52709,
+            "completion_tokens": 725,
+            "total_tokens": 53434
+          },
+          "reader_observations": 3,
+          "read_chars": 24000,
+          "read_spans_sha256": "9402078054976064d599d3b08d08a35bf28e14746cdedbb14b161685bd452294",
+          "request_sha256": "075b6716de424c2a15f7cb95c4c3490f6d371d42772491ba7845a707986e24e2",
+          "wire_input_sha256": "de654f9262ec1d6e080b0acd96887e9b0fbb86aa1e6e92f1010b251052186e87"
+        },
+        {
+          "blind_label": "B",
+          "arm": "qwen-questions",
+          "started_utc": "2026-11-24T04:44:27.419566+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "supported",
+              "evidence_refs": [
+                "ev_76355bc4f361c58ed0d52d18",
+                "ev_8d907b4e7d7ab0cd6c25fc09"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": []
+            }
+          ],
+          "model_calls": 3,
+          "elapsed_seconds": 12.254,
+          "usage": {
+            "prompt_tokens": 12821,
+            "completion_tokens": 486,
+            "total_tokens": 13307
+          },
+          "reader_observations": 0,
+          "read_chars": 0,
+          "read_spans_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "request_sha256": "dce00d22f37a6fcf730e0969df909855b489087ce73081df453555e52780c50f",
+          "wire_input_sha256": "6d7d2e7b0b19744543cba41393c607c09a6dd91de2e23ca0e3d2fdcff732e36c"
+        },
+        {
+          "blind_label": "C",
+          "arm": "qwen-control",
+          "started_utc": "2026-11-24T04:45:16.059024+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "supported",
+              "evidence_refs": [
+                "ev_76355bc4f361c58ed0d52d18",
+                "ev_8d907b4e7d7ab0cd6c25fc09"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "ev_76355bc4f361c58ed0d52d18",
+                "ev_8d907b4e7d7ab0cd6c25fc09"
+              ]
+            }
+          ],
+          "model_calls": 3,
+          "elapsed_seconds": 11.408,
+          "usage": {
+            "prompt_tokens": 12491,
+            "completion_tokens": 461,
+            "total_tokens": 12952
+          },
+          "reader_observations": 0,
+          "read_chars": 0,
+          "read_spans_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "request_sha256": "075b6716de424c2a15f7cb95c4c3490f6d371d42772491ba7845a707986e24e2",
+          "wire_input_sha256": "e675fdeadda0ec6f1c701a0f97ffd150fe2cb321d1e09e1c4579bf39e6da2465"
+        },
+        {
+          "blind_label": "D",
+          "arm": "luna-questions",
+          "started_utc": "2026-11-24T04:45:45.361459+00:00",
+          "status": "reviewed",
+          "support_status": "usable",
+          "incomplete_reason": null,
+          "execution_issue_codes": [],
+          "feature_comparisons": [
+            {
+              "feature_id": "F1",
+              "relation": "supported",
+              "evidence_refs": [
+                "rev_ev_9e7bc30441cb29249ef15324"
+              ]
+            },
+            {
+              "feature_id": "F2",
+              "relation": "unknown",
+              "evidence_refs": [
+                "rev_ev_9e7bc30441cb29249ef15324"
+              ]
+            }
+          ],
+          "model_calls": 7,
+          "elapsed_seconds": 15.669,
+          "usage": {
+            "prompt_tokens": 53549,
+            "completion_tokens": 668,
+            "total_tokens": 54217
+          },
+          "reader_observations": 3,
+          "read_chars": 24000,
+          "read_spans_sha256": "9402078054976064d599d3b08d08a35bf28e14746cdedbb14b161685bd452294",
+          "request_sha256": "dce00d22f37a6fcf730e0969df909855b489087ce73081df453555e52780c50f",
+          "wire_input_sha256": "b5eea526ba77c8a163ef208b86885202437f591573025ffed6346febdbcd8f9f"
+        }
+      ]
+    }
+  ]
+}

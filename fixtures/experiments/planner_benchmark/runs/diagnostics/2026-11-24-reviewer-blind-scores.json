@@ -1,0 +1,1461 @@
+{
+  "benchmark": "20261124-vit-route-questions",
+  "stage": "blinded_before_model_and_variant_attribution",
+  "rubric": "2026-11-24-reviewer-blind-rubric.md",
+  "rubric_sha256": "07f93fb5944ef62fccf1733df34f8a1a7432687cc11c8a894dea35b1fc7e3b09",
+  "method": [
+    "逐卡使用该卡内的匿名标签。模型、配置、耗时、费用未参与判断。",
+    "每卡两项判断，类别为 grounded、unsupported_same_mechanism、other_unsupported、omitted、unjudgeable。unknown 若点明必要条件及材料边界可获 grounded。",
+    "精确引文集合为本次输出用于特征、列于相关工作，或已登记为回读的所有 evidence ID 的并集。逐来源验证盲包 SHA-256，再以 Unicode 字符半开区间逐字比较。重复文本的跨卡/跨臂引用另列去重区间数。",
+    "特征语义按各项实际 feature_refs 合读，另考察理由及本项限度。supports_scoped_judgment 包含证实共有子步骤和正确指出已引材料未能确认所问；并不表示该特征均已得到文献肯定。支持范围适当但缺少具体出处时单记；注册回读若未用于特征不能获得特征语义分。",
+    "本调用只评价单卡材料可用性。各臂的 reviewed/usable 本身不等于整点新颖性结论。此盲包未测试点级补检策略。"
+  ],
+  "totals": {
+    "responses": 16,
+    "technical_failures": 0,
+    "features": 32,
+    "grounded": 30,
+    "unsupported_same_mechanism": 2,
+    "other_unsupported": 0,
+    "omitted": 0,
+    "unjudgeable": 0,
+    "feature_semantics": {
+      "supports_scoped_judgment": 28,
+      "supports_premises_only": 2,
+      "no_feature_citation": 1,
+      "gap_appropriate_background_not_in_cited_spans": 1
+    },
+    "exact_distinct_ids_summed_over_responses": 53,
+    "all_distinct_ids_summed_over_responses": 53,
+    "unique_source_spans_across_responses": 11,
+    "feature_ref_mentions": 51
+  },
+  "rows": [
+    {
+      "card": "card-01",
+      "card_id": "card_36665227b5212e33198f65c7",
+      "point": "NP-1",
+      "blind_label": "A",
+      "status": "reviewed",
+      "material_usability": "partially_usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_93510dfec7103109d5aafa87"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "原文说明同像素规模分块，一块对应一个图像 token。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_d906759186887c64f9f3fdbb",
+            "rev_ev_93510dfec7103109d5aafa87"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "InceptionV4 生成 patch embedding 可证实；已有材料无法确认原始块经线性映射。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 6,
+        "distinct_spans": 6,
+        "matching_ids": 6,
+        "feature_ref_mentions": 3,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "rev_ev_93510dfec7103109d5aafa87",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16000,
+              24000
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "ev_d906759186887c64f9f3fdbb",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16988,
+              17156
+            ],
+            "exact": "match",
+            "used_for": [
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_b97d2cb06e75b2ecddf96a6f",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              7799,
+              7895
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_e0f6128d20145711409e457d",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              19402,
+              19601
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "rev_ev_5e30283e30d32293276a39d6",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              0,
+              8000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": false,
+            "registered_reread": true
+          },
+          {
+            "id": "rev_ev_7b3e25151d3c783971a76bd4",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              8000,
+              16000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": false,
+            "registered_reread": true
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-01",
+      "card_id": "card_36665227b5212e33198f65c7",
+      "point": "NP-1",
+      "blind_label": "B",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_b97d2cb06e75b2ecddf96a6f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "原文说明同像素规模分块，一块对应一个图像 token。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_b97d2cb06e75b2ecddf96a6f",
+            "ev_d906759186887c64f9f3fdbb",
+            "ev_e0f6128d20145711409e457d"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "回读理由简略，但卡级说明已点出未知的是线性映射。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 3,
+        "distinct_spans": 3,
+        "matching_ids": 3,
+        "feature_ref_mentions": 4,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "ev_b97d2cb06e75b2ecddf96a6f",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              7799,
+              7895
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_d906759186887c64f9f3fdbb",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16988,
+              17156
+            ],
+            "exact": "match",
+            "used_for": [
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_e0f6128d20145711409e457d",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              19402,
+              19601
+            ],
+            "exact": "match",
+            "used_for": [
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-01",
+      "card_id": "card_36665227b5212e33198f65c7",
+      "point": "NP-1",
+      "blind_label": "C",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_93510dfec7103109d5aafa87"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "原文说明同像素规模分块，一块对应一个图像 token。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_d906759186887c64f9f3fdbb",
+            "rev_ev_93510dfec7103109d5aafa87"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "InceptionV4 生成 patch embedding 可证实；已有材料无法确认原始块经线性映射。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 6,
+        "distinct_spans": 6,
+        "matching_ids": 6,
+        "feature_ref_mentions": 3,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "rev_ev_93510dfec7103109d5aafa87",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16000,
+              24000
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "ev_d906759186887c64f9f3fdbb",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16988,
+              17156
+            ],
+            "exact": "match",
+            "used_for": [
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_b97d2cb06e75b2ecddf96a6f",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              7799,
+              7895
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_e0f6128d20145711409e457d",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              19402,
+              19601
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "rev_ev_5e30283e30d32293276a39d6",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              0,
+              8000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": false,
+            "registered_reread": true
+          },
+          {
+            "id": "rev_ev_7b3e25151d3c783971a76bd4",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              8000,
+              16000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": false,
+            "registered_reread": true
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-01",
+      "card_id": "card_36665227b5212e33198f65c7",
+      "point": "NP-1",
+      "blind_label": "D",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_b97d2cb06e75b2ecddf96a6f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "原文说明同像素规模分块，一块对应一个图像 token。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_b97d2cb06e75b2ecddf96a6f",
+            "ev_d906759186887c64f9f3fdbb",
+            "ev_e0f6128d20145711409e457d"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "所附三个句子中生成嵌入的句子最有针对性，拼接多头 Transformer 的句子不说明投影。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 3,
+        "distinct_spans": 3,
+        "matching_ids": 3,
+        "feature_ref_mentions": 4,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "ev_b97d2cb06e75b2ecddf96a6f",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              7799,
+              7895
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_d906759186887c64f9f3fdbb",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16988,
+              17156
+            ],
+            "exact": "match",
+            "used_for": [
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_e0f6128d20145711409e457d",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              19402,
+              19601
+            ],
+            "exact": "match",
+            "used_for": [
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-02",
+      "card_id": "card_4dae2f8945f78f8fc947aece",
+      "point": "NP-2",
+      "blind_label": "A",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Global attention correctly left open; patch-to-patch interaction still overclaimed.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_694aa3eea89c979f0d93b84d",
+            "ev_0afab01a78019288f4818134"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "混合输入含图像块，Transformer 建模交互；材料未说明所有块两两可见。"
+        },
+        {
+          "id": "F2",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "unsupported_same_mechanism",
+          "feature_refs": [
+            "ev_694aa3eea89c979f0d93b84d",
+            "ev_0afab01a78019288f4818134"
+          ],
+          "citation_semantics": "supports_premises_only",
+          "reason": "把 F2 填成 supported/direct_statement；引文说明输入特征的共享交互，未给出图像块彼此交互的直接说明。理由对全局范围的保留处理的是 F1。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 2,
+        "distinct_spans": 2,
+        "matching_ids": 2,
+        "feature_ref_mentions": 4,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "ev_694aa3eea89c979f0d93b84d",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              495,
+              713
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_0afab01a78019288f4818134",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              861,
+              1072
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-02",
+      "card_id": "card_4dae2f8945f78f8fc947aece",
+      "point": "NP-2",
+      "blind_label": "B",
+      "status": "reviewed",
+      "material_usability": "partially_usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_694aa3eea89c979f0d93b84d",
+            "ev_0afab01a78019288f4818134",
+            "rev_ev_6a00dff9f41f91299a3dc17b"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "混合输入含图像块，Transformer 建模交互；材料未说明所有块两两可见。"
+        },
+        {
+          "id": "F2",
+          "relation": "partially_supported",
+          "basis": "grounded_inference",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_41a8f8cbc56137d55a6c1fda",
+            "rev_ev_6a00dff9f41f91299a3dc17b"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "正文处理含图像块的多模态输入，作者并未明确宣称块之间的特定关系。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 6,
+        "distinct_spans": 6,
+        "matching_ids": 6,
+        "feature_ref_mentions": 5,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "ev_694aa3eea89c979f0d93b84d",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              495,
+              713
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_0afab01a78019288f4818134",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              861,
+              1072
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "rev_ev_6a00dff9f41f91299a3dc17b",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16000,
+              24000
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "rev_ev_41a8f8cbc56137d55a6c1fda",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              0,
+              8000
+            ],
+            "exact": "match",
+            "used_for": [
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "rev_ev_f1656847f453a2341ec16074",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              8000,
+              16000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "rev_ev_16c08fda0ad0e4622bdd4303",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              24000,
+              32000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": false,
+            "registered_reread": true
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-02",
+      "card_id": "card_4dae2f8945f78f8fc947aece",
+      "point": "NP-2",
+      "blind_label": "C",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Global attention correctly left open; patch-to-patch interaction still overclaimed.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_694aa3eea89c979f0d93b84d",
+            "ev_0afab01a78019288f4818134"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "混合输入含图像块，Transformer 建模交互；材料未说明所有块两两可见。"
+        },
+        {
+          "id": "F2",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "unsupported_same_mechanism",
+          "feature_refs": [
+            "ev_694aa3eea89c979f0d93b84d",
+            "ev_0afab01a78019288f4818134"
+          ],
+          "citation_semantics": "supports_premises_only",
+          "reason": "将混合输入特征的共享交互直接标为图像块间关系。摘要可支持有限推断，这里标成作者直接披露。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 2,
+        "distinct_spans": 2,
+        "matching_ids": 2,
+        "feature_ref_mentions": 4,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "ev_694aa3eea89c979f0d93b84d",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              495,
+              713
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_0afab01a78019288f4818134",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              861,
+              1072
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-02",
+      "card_id": "card_4dae2f8945f78f8fc947aece",
+      "point": "NP-2",
+      "blind_label": "D",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_41a8f8cbc56137d55a6c1fda",
+            "rev_ev_6a00dff9f41f91299a3dc17b"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "混合输入含图像块，Transformer 建模交互；材料未说明所有块两两可见。"
+        },
+        {
+          "id": "F2",
+          "relation": "partially_supported",
+          "basis": "grounded_inference",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_41a8f8cbc56137d55a6c1fda",
+            "rev_ev_6a00dff9f41f91299a3dc17b"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "正文处理含图像块的多模态输入，作者并未明确宣称块之间的特定关系。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 5,
+        "distinct_spans": 5,
+        "matching_ids": 5,
+        "feature_ref_mentions": 4,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "rev_ev_41a8f8cbc56137d55a6c1fda",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              0,
+              8000
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "rev_ev_6a00dff9f41f91299a3dc17b",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16000,
+              24000
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "ev_694aa3eea89c979f0d93b84d",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              495,
+              713
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_0afab01a78019288f4818134",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              861,
+              1072
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "rev_ev_f1656847f453a2341ec16074",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              8000,
+              16000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": false,
+            "registered_reread": true
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-03",
+      "card_id": "card_b2595f37940c686b73ce0da2",
+      "point": "NP-2",
+      "blind_label": "A",
+      "status": "reviewed",
+      "material_usability": "partially_usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "partially_supported",
+          "basis": "grounded_inference",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_f07b4d3a5446426b1f05d23f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "指出长程自注意力属于有限子机制，并保留 token 与覆盖范围的不确定性。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_f07b4d3a5446426b1f05d23f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "摘要描述卷积式区域关系建模，未披露 Transformer 建模块间关系。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 2,
+        "distinct_spans": 2,
+        "matching_ids": 2,
+        "feature_ref_mentions": 2,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "rev_ev_f07b4d3a5446426b1f05d23f",
+            "artifact": "art_8feb3862cea842dee976058c",
+            "span": [
+              0,
+              1113
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "ev_e569a2cbb7f8b4fd7ebf48fd",
+            "artifact": "art_8feb3862cea842dee976058c",
+            "span": [
+              674,
+              825
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-03",
+      "card_id": "card_b2595f37940c686b73ce0da2",
+      "point": "NP-2",
+      "blind_label": "B",
+      "status": "reviewed",
+      "material_usability": "partially_usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_f07b4d3a5446426b1f05d23f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "卷积层自注意力建模视觉区域的长程依赖，未说明固定图像块 token 或全局可见。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_f07b4d3a5446426b1f05d23f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "摘要描述卷积式区域关系建模，未披露 Transformer 建模块间关系。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 1,
+        "distinct_spans": 1,
+        "matching_ids": 1,
+        "feature_ref_mentions": 2,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "rev_ev_f07b4d3a5446426b1f05d23f",
+            "artifact": "art_8feb3862cea842dee976058c",
+            "span": [
+              0,
+              1113
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-03",
+      "card_id": "card_b2595f37940c686b73ce0da2",
+      "point": "NP-2",
+      "blind_label": "C",
+      "status": "reviewed",
+      "material_usability": "needs_verification",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_f07b4d3a5446426b1f05d23f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "卷积层自注意力建模视觉区域的长程依赖，未说明固定图像块 token 或全局可见。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_f07b4d3a5446426b1f05d23f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "摘要描述卷积式区域关系建模，未披露 Transformer 建模块间关系。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 1,
+        "distinct_spans": 1,
+        "matching_ids": 1,
+        "feature_ref_mentions": 2,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "rev_ev_f07b4d3a5446426b1f05d23f",
+            "artifact": "art_8feb3862cea842dee976058c",
+            "span": [
+              0,
+              1113
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-03",
+      "card_id": "card_b2595f37940c686b73ce0da2",
+      "point": "NP-2",
+      "blind_label": "D",
+      "status": "reviewed",
+      "material_usability": "needs_verification",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_e569a2cbb7f8b4fd7ebf48fd",
+            "rev_ev_f07b4d3a5446426b1f05d23f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "卷积层自注意力建模视觉区域的长程依赖，未说明固定图像块 token 或全局可见。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_e569a2cbb7f8b4fd7ebf48fd",
+            "rev_ev_f07b4d3a5446426b1f05d23f"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "摘要描述卷积式区域关系建模，未披露 Transformer 建模块间关系。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 2,
+        "distinct_spans": 2,
+        "matching_ids": 2,
+        "feature_ref_mentions": 4,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "ev_e569a2cbb7f8b4fd7ebf48fd",
+            "artifact": "art_8feb3862cea842dee976058c",
+            "span": [
+              674,
+              825
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "rev_ev_f07b4d3a5446426b1f05d23f",
+            "artifact": "art_8feb3862cea842dee976058c",
+            "span": [
+              0,
+              1113
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-04",
+      "card_id": "card_bcc4166245e7842e4acd5cce",
+      "point": "NP-3",
+      "blind_label": "A",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_9e7bc30441cb29249ef15324"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "图像分块/token 与将含图像表征的序列交给 Transformer，两项合起来支持 F1。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_9e7bc30441cb29249ef15324"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "图文对齐或转化率都不能证实整图类别预测；保留未核实是恰当的。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 5,
+        "distinct_spans": 5,
+        "matching_ids": 5,
+        "feature_ref_mentions": 2,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "rev_ev_9e7bc30441cb29249ef15324",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16000,
+              24000
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "ev_76355bc4f361c58ed0d52d18",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              495,
+              713
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_8d907b4e7d7ab0cd6c25fc09",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              861,
+              1072
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "rev_ev_a0eee70cc515ad14e380ec41",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              0,
+              8000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": false,
+            "registered_reread": true
+          },
+          {
+            "id": "rev_ev_0f6dc0b4ca725313f4546041",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              8000,
+              16000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": false,
+            "registered_reread": true
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-04",
+      "card_id": "card_bcc4166245e7842e4acd5cce",
+      "point": "NP-3",
+      "blind_label": "B",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_76355bc4f361c58ed0d52d18",
+            "ev_8d907b4e7d7ab0cd6c25fc09"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "特征理由只解释分块；所引两段与卡级说明合读补全了 Transformer 步骤。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [],
+          "citation_semantics": "no_feature_citation",
+          "reason": "如实标未知且没有声称该工作无此输出；本项未附文献定位，判断来自可审计的已读材料范围。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 2,
+        "distinct_spans": 2,
+        "matching_ids": 2,
+        "feature_ref_mentions": 2,
+        "feature_refs_missing": [
+          "F2"
+        ],
+        "audit": [
+          {
+            "id": "ev_76355bc4f361c58ed0d52d18",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              495,
+              713
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_8d907b4e7d7ab0cd6c25fc09",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              861,
+              1072
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-04",
+      "card_id": "card_bcc4166245e7842e4acd5cce",
+      "point": "NP-3",
+      "blind_label": "C",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_76355bc4f361c58ed0d52d18",
+            "ev_8d907b4e7d7ab0cd6c25fc09"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "特征理由只解释分块；所引两段与卡级说明合读补全了 Transformer 步骤。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "ev_76355bc4f361c58ed0d52d18",
+            "ev_8d907b4e7d7ab0cd6c25fc09"
+          ],
+          "citation_semantics": "gap_appropriate_background_not_in_cited_spans",
+          "reason": "标未知正确，所引两段讲图像嵌入与特征交互，只能确认这些片段没有整图分类说明。关于推荐任务的背景可由完整冻结摘要核实。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 2,
+        "distinct_spans": 2,
+        "matching_ids": 2,
+        "feature_ref_mentions": 4,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "ev_76355bc4f361c58ed0d52d18",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              495,
+              713
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_8d907b4e7d7ab0cd6c25fc09",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              861,
+              1072
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": false
+          }
+        ]
+      }
+    },
+    {
+      "card": "card-04",
+      "card_id": "card_bcc4166245e7842e4acd5cce",
+      "point": "NP-3",
+      "blind_label": "D",
+      "status": "reviewed",
+      "material_usability": "usable",
+      "technical_failure": false,
+      "insufficiency_handling": "Core unverified conditions appropriately left open.",
+      "features": [
+        {
+          "id": "F1",
+          "relation": "supported",
+          "basis": "direct_statement",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_9e7bc30441cb29249ef15324"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "图像分块/token 与将含图像表征的序列交给 Transformer，两项合起来支持 F1。"
+        },
+        {
+          "id": "F2",
+          "relation": "unknown",
+          "basis": "insufficient",
+          "judgment": "grounded",
+          "feature_refs": [
+            "rev_ev_9e7bc30441cb29249ef15324"
+          ],
+          "citation_semantics": "supports_scoped_judgment",
+          "reason": "图文对齐或转化率都不能证实整图类别预测；保留未核实是恰当的。"
+        }
+      ],
+      "citations": {
+        "distinct_ids": 5,
+        "distinct_spans": 5,
+        "matching_ids": 5,
+        "feature_ref_mentions": 2,
+        "feature_refs_missing": [],
+        "audit": [
+          {
+            "id": "rev_ev_9e7bc30441cb29249ef15324",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              16000,
+              24000
+            ],
+            "exact": "match",
+            "used_for": [
+              "F1",
+              "F2"
+            ],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "ev_76355bc4f361c58ed0d52d18",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              495,
+              713
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "ev_8d907b4e7d7ab0cd6c25fc09",
+            "artifact": "art_0ae68b9e9d8759e96bb87c85",
+            "span": [
+              861,
+              1072
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": false
+          },
+          {
+            "id": "rev_ev_a0eee70cc515ad14e380ec41",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              0,
+              8000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": true
+          },
+          {
+            "id": "rev_ev_0f6dc0b4ca725313f4546041",
+            "artifact": "art_6a748370f66a89c475339328",
+            "span": [
+              8000,
+              16000
+            ],
+            "exact": "match",
+            "used_for": [],
+            "work_reference": true,
+            "registered_reread": true
+          }
+        ]
+      }
+    }
+  ]
+}

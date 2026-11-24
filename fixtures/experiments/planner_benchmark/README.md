@@ -66,6 +66,19 @@ python fixtures/experiments/planner_benchmark/run_workflow_dev.py --case dev-02 
 
 Luna 使用机制选词模板，进行一轮英文调研。每个提取出的查新点各有一个检索任务，每个任务生成三条查询，每式最多取 8 篇，合并后最多送 8 个候选进入阅读。arXiv 主题检索按首版提交日期筛到截止日的前一天。阅读使用通道当前提供的摘要或全文。每次执行在 `outputs/planner_benchmark/workflow/` 下创建独立目录，保存本次输入、配置、报告和运行记录。[两题试跑结果](runs/2026-11-24-full-workflow.md)
 
+## 固定证据卡比较 Reviewer
+
+此对照从 ViT 已通过 Validator 的四张卡恢复卡片、原文与路线归属。每个模型各审两次同样的四张卡，一组接收所命中路线的核验项，一组沿用原输入。两组均通过正式的单卡阅读入口。LoRA 当次没有通过校验的卡。
+
+在仓库根目录运行以下命令。脚本默认读取上述 ViT 完整工作流存档，`--output` 指定新的目录。
+
+```sh
+python fixtures/experiments/planner_benchmark/run_reviewer_ab.py --prepare-only
+python fixtures/experiments/planner_benchmark/run_reviewer_ab.py --env-file ../Novelty-Multi-Agent-Framework/backend/.env --output outputs/planner_benchmark/reviewer-ab/new-run
+```
+
+脚本核对同模型、同卡两次调用的首包，去除实验新增字段后应完全一致。后续是否继续读、读哪一段由各次 Reviewer 决定。使用 `blind/` 中逐卡随机打乱的输出评分，冻结评分后再与 `blind-key.json` 对照。[盲评规则](runs/diagnostics/2026-11-24-reviewer-blind-rubric.md) · [Qwen 与 Luna 的四组对照结果](runs/diagnostics/2026-11-24-reviewer-route-context.md)
+
 ## 维护榜单
 
 榜单按一次完整运行记一行。开发阶段使用 `runs/dev/`。当前题号 dev-01 为 ViT，dev-02 为 LoRA。按照每题的已知核心文献召回率取宏平均，分数相同时按首篇核心的平均倒数排名排序，两项都相同则并列。候选数和请求数作为诊断信息。

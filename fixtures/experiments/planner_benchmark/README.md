@@ -79,6 +79,21 @@ python fixtures/experiments/planner_benchmark/run_reviewer_ab.py --env-file ../N
 
 脚本核对同模型、同卡两次调用的首包，去除实验新增字段后应完全一致。后续是否继续读、读哪一段由各次 Reviewer 决定。使用 `blind/` 中逐卡随机打乱的输出评分，冻结评分后再与 `blind-key.json` 对照。[盲评规则](runs/diagnostics/2026-11-24-reviewer-blind-rubric.md) · [Qwen 与 Luna 的四组对照结果](runs/diagnostics/2026-11-24-reviewer-route-context.md)
 
+## 固定候选比较 Researcher
+
+ViT 的三个查新点和 LoRA 的一个查新点分别复用历史工作流交付的候选。先按候选的 arXiv ID 冻结 v1 正文，再让同一模型在相同的材料库、检索式和阅读限额下，分别在有无路线信息时做全文取舍、生成证据卡。每份匿名答卷按任务独立评分。[事前选篇与证据评分规则](runs/diagnostics/2026-11-24-researcher-blind-rubric.md) · [实验报告](runs/diagnostics/2026-11-24-researcher-route-context.md)
+
+从仓库根目录运行。首次冻结需要可访问 arXiv，并保留前述两个历史工作流的运行目录。已有冻结材料库时可直接运行第三条命令，输出目录取新名字。
+
+```sh
+python fixtures/experiments/planner_benchmark/freeze_researcher_corpus.py --output outputs/planner_benchmark/researcher-ab/corpus
+python fixtures/experiments/planner_benchmark/researcher_frozen.py
+python fixtures/experiments/planner_benchmark/run_researcher_ab.py --env-file ../Novelty-Multi-Agent-Framework/backend/.env --output outputs/planner_benchmark/researcher-ab/new-run
+python fixtures/experiments/planner_benchmark/researcher_blind.py --run outputs/planner_benchmark/researcher-ab/new-run --hub outputs/planner_benchmark/researcher-ab/frozen-materials
+```
+
+第四条命令生成逐任务独立打乱的四份盲包，评审人只读取该次运行的 `blind/`。按事前评分规则记录结果后，用 `private/blind-key.json` 解盲。此次计数的卡经过正式 EvidenceCardBuilder 构建，语义质量由盲评单独判读。
+
 ## 维护榜单
 
 榜单按一次完整运行记一行。开发阶段使用 `runs/dev/`。当前题号 dev-01 为 ViT，dev-02 为 LoRA。按照每题的已知核心文献召回率取宏平均，分数相同时按首篇核心的平均倒数排名排序，两项都相同则并列。候选数和请求数作为诊断信息。

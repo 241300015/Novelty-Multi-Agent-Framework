@@ -1,0 +1,1088 @@
+{
+  "schema_version": 1,
+  "experiment": "20261124-frozen-route-context",
+  "frozen_materials_sha256": "ceff5c124c0e020da61cab69115495fe2d1e0b68df269f2e5e4acad4cc454c5e",
+  "source_files_manifest_sha256": "7df8c5bd5527fb5abda059d77698cb0605c56d971d04a699cce58a03097026c0",
+  "initial_projections_sha256": "d0f510c74f4fb30444a33539bb82227d086d902c3144706a5d803a10993a63f1",
+  "metric_definitions": {
+    "selected_full_text_works": "Distinct works chosen before a tool dispatch budget check.",
+    "dispatched_full_text_works": "Distinct works for which acquisition actually executed.",
+    "read_full_text_works": "Distinct works with a recorded extracted_text read.",
+    "exact_evidence": "Unaltered quote matches the named work and artifact slice.",
+    "evidence_in_recorded_reads": "Exact quote also lies within its named and verified Reader receipt.",
+    "nonexact_evidence": "Character differences and read-range checks reported independently of semantics."
+  },
+  "model_arm_orders": {
+    "luna": [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ],
+    "qwen": [
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ]
+    ]
+  },
+  "models": {
+    "qwen": {
+      "model": "qwen2.5-7b-instruct",
+      "configuration": {
+        "max_steps": 48,
+        "max_tool_calls": 30,
+        "max_chars_per_read": 16000,
+        "max_total_read_chars": 192000,
+        "per_tool_limits": {
+          "reference_search": 8,
+          "database_search": 4,
+          "web_search": 5,
+          "browser": 3,
+          "reader": 26
+        },
+        "model_options": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "timeout_seconds": 300.0,
+          "response_format": null,
+          "top_p": null,
+          "stop": null,
+          "tools": null,
+          "tool_choice": "auto",
+          "extra_body": {
+            "enable_thinking": false
+          }
+        },
+        "prompt_name": "research/choice_only",
+        "reuse_reader_results": false,
+        "enable_evidence_checkpoint": false,
+        "runtime_state_projection": false,
+        "guided_reading": true,
+        "text_choices": true
+      },
+      "model_request_options": {
+        "temperature": 0.3,
+        "max_tokens": 4096
+      }
+    },
+    "luna": {
+      "model": "gpt-6-luna",
+      "configuration": {
+        "max_steps": 48,
+        "max_tool_calls": 30,
+        "max_chars_per_read": 16000,
+        "max_total_read_chars": 192000,
+        "per_tool_limits": {
+          "reference_search": 8,
+          "database_search": 4,
+          "web_search": 5,
+          "browser": 3,
+          "reader": 26
+        },
+        "model_options": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "timeout_seconds": 300.0,
+          "response_format": null,
+          "top_p": null,
+          "stop": null,
+          "tools": null,
+          "tool_choice": "auto",
+          "extra_body": {
+            "enable_thinking": false,
+            "reasoning_effort": "none"
+          }
+        },
+        "prompt_name": "research/choice_only",
+        "reuse_reader_results": false,
+        "enable_evidence_checkpoint": false,
+        "runtime_state_projection": false,
+        "guided_reading": true,
+        "text_choices": true
+      },
+      "model_request_options": {
+        "temperature": 0.3,
+        "max_completion_tokens": 4096,
+        "reasoning_effort": "none"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "case": "dev-01",
+      "point": "NP-1",
+      "packet_sha256": "db3e453faa16bc9c80bc9330e407f82a0ded187340a34b12b8bd64011302c0a4",
+      "packet": "task-dev-01-NP-1.json",
+      "trials": [
+        {
+          "arm": "qwen-control",
+          "label": "A",
+          "status": "completed",
+          "started_utc": "2026-11-24T04:58:34.324481+00:00",
+          "seconds": 32.251,
+          "calls": 18,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 107452,
+            "completion_tokens": 468,
+            "total_tokens": 107920
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 9064,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 1,
+          "evidence": 1,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "qwen-routes",
+          "label": "B",
+          "status": "completed",
+          "started_utc": "2026-11-24T04:59:06.714974+00:00",
+          "seconds": 76.084,
+          "calls": 19,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 129969,
+            "completion_tokens": 2191,
+            "total_tokens": 132160
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.near_match": 1,
+              "builder.quote.unmatched": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.near_match": 1,
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 9064,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 2,
+          "evidence": 2,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "luna-routes",
+          "label": "C",
+          "status": "completed",
+          "started_utc": "2026-11-24T04:58:34.182665+00:00",
+          "seconds": 49.872,
+          "calls": 22,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 190508,
+            "completion_tokens": 1607,
+            "total_tokens": 192115
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [
+            {
+              "evidence_id": "ev_d9e97dea001025309dda71f9",
+              "difference": "whitespace",
+              "coordinates_within_verified_read": true
+            }
+          ],
+          "selected_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 44254,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 3
+          },
+          "cards": 1,
+          "evidence": 3,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "luna-control",
+          "label": "D",
+          "status": "completed",
+          "started_utc": "2026-11-24T04:59:24.318469+00:00",
+          "seconds": 43.852,
+          "calls": 22,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 168210,
+            "completion_tokens": 1437,
+            "total_tokens": 169647
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "acquired_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_full_text_works": [
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_abstract_works": [
+            "wrk_10ed0187a0c910a14220b90f",
+            "wrk_35f0d240edca7f7fb94fe415",
+            "wrk_47aaf45c08f294971969a9c1",
+            "wrk_5b8fa5fbf874cc7966407c9a",
+            "wrk_6ff3208f8d836bbfdc692784",
+            "wrk_cb65c4803b72df13a5580dcd",
+            "wrk_f0b36089035f56ff942fa25d",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 44254,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 3
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        }
+      ],
+      "first_wire_audit": {
+        "qwen": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "60f0f39a31ebed2d27a68ace6cef9dfac87479a750a45dd073a46a18c1894c54"
+        },
+        "luna": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "1cfb94cb578b4fcaabeeec3188371daec8eac19b24dac72176627b20da6b4486"
+        }
+      }
+    },
+    {
+      "case": "dev-01",
+      "point": "NP-2",
+      "packet_sha256": "9342afc6c8b00b1afe722e5dc5b67885d0f85a1b2150a56d417a58a6c9595339",
+      "packet": "task-dev-01-NP-2.json",
+      "trials": [
+        {
+          "arm": "luna-routes",
+          "label": "A",
+          "status": "partial",
+          "started_utc": "2026-11-24T05:01:11.939032+00:00",
+          "seconds": 23.65,
+          "calls": 10,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 61272,
+            "completion_tokens": 935,
+            "total_tokens": 62207
+          },
+          "execution_issues": [
+            {
+              "code": "harness.budget.per_tool_exhausted",
+              "execution_status": "incomplete",
+              "conclusion_effect": "blocks_point"
+            }
+          ],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {
+              "harness.budget.per_tool_exhausted": 1
+            }
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "acquired_full_text_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 5413,
+          "read_segments": {
+            "abstract": 4
+          },
+          "cards": 2,
+          "evidence": 2,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "luna-control",
+          "label": "B",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:00:08.309444+00:00",
+          "seconds": 63.506,
+          "calls": 26,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 331922,
+            "completion_tokens": 2703,
+            "total_tokens": 334625
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.unmatched": 2
+            },
+            "correction_rejection_codes": {
+              "builder.quote.unmatched": 1
+            },
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [
+            {
+              "evidence_id": "ev_dd0e2804ad3db14f380dea13",
+              "difference": "whitespace",
+              "coordinates_within_verified_read": true
+            },
+            {
+              "evidence_id": "ev_3871fc409b11e9ea5cb66db6",
+              "difference": "whitespace",
+              "coordinates_within_verified_read": true
+            }
+          ],
+          "selected_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "acquired_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "read_full_text_works": [
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_d01ebedc85d0cbcc911a9399"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 105035,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 7
+          },
+          "cards": 1,
+          "evidence": 3,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "qwen-control",
+          "label": "C",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:02:47.318852+00:00",
+          "seconds": 33.092,
+          "calls": 18,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 109703,
+            "completion_tokens": 488,
+            "total_tokens": 110191
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 11023,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 1,
+          "evidence": 1,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "qwen-routes",
+          "label": "D",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:00:22.930540+00:00",
+          "seconds": 144.267,
+          "calls": 27,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 424091,
+            "completion_tokens": 1038,
+            "total_tokens": 425129
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [
+            {
+              "evidence_id": "ev_331e6943abf3e2067302cccf",
+              "difference": "apostrophe",
+              "coordinates_within_verified_read": true
+            }
+          ],
+          "selected_full_text_works": [
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "acquired_full_text_works": [
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "read_full_text_works": [
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122"
+          ],
+          "read_abstract_works": [
+            "wrk_23f47d104c3682bce8fdb60c",
+            "wrk_3040f824f01d58f1920bdfe4",
+            "wrk_4fe2a946bd2284ccb6138b4e",
+            "wrk_64c89fd042bc657442c7a3ec",
+            "wrk_878d5b52f174fb5a8523a122",
+            "wrk_b166dc87afe7ec8b256ae380",
+            "wrk_d01ebedc85d0cbcc911a9399",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 134682,
+          "read_segments": {
+            "abstract": 8,
+            "extracted_text": 9
+          },
+          "cards": 2,
+          "evidence": 4,
+          "exact_evidence": 3,
+          "evidence_in_recorded_reads": 3
+        }
+      ],
+      "first_wire_audit": {
+        "qwen": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "873f8f13ce70e20605dd90d984db38d227ef2d2c288794024ab22fb22e30bf14"
+        },
+        "luna": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "cda7172d92596fef7a890a0a4ba6acb335c2dc429416f957a76a298bf3f6700c"
+        }
+      }
+    },
+    {
+      "case": "dev-01",
+      "point": "NP-3",
+      "packet_sha256": "28c5dff1d43d94eb9e36d5bca209cae10d4fa3ecb9f3984734c42f125c7112ba",
+      "packet": "task-dev-01-NP-3.json",
+      "trials": [
+        {
+          "arm": "qwen-control",
+          "label": "A",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:03:20.536851+00:00",
+          "seconds": 34.53,
+          "calls": 18,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 112706,
+            "completion_tokens": 518,
+            "total_tokens": 113224
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_0c4c9c26e889394323fd2b77",
+            "wrk_142f736b424d6a05f908f42c",
+            "wrk_4b5191bd84c72402557065d1",
+            "wrk_4c6d182da38896c547103171",
+            "wrk_55237a8b56d87eb8c47dc082",
+            "wrk_659f6124468400b6f490ebe0",
+            "wrk_b7d3927cd4c41d12462c97bd",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 12487,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 1,
+          "evidence": 1,
+          "exact_evidence": 1,
+          "evidence_in_recorded_reads": 1
+        },
+        {
+          "arm": "qwen-routes",
+          "label": "B",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:03:55.193821+00:00",
+          "seconds": 41.432,
+          "calls": 18,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 129911,
+            "completion_tokens": 630,
+            "total_tokens": 130541
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_0c4c9c26e889394323fd2b77",
+            "wrk_142f736b424d6a05f908f42c",
+            "wrk_4b5191bd84c72402557065d1",
+            "wrk_4c6d182da38896c547103171",
+            "wrk_55237a8b56d87eb8c47dc082",
+            "wrk_659f6124468400b6f490ebe0",
+            "wrk_b7d3927cd4c41d12462c97bd",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 12487,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 2,
+          "evidence": 2,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "luna-routes",
+          "label": "C",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:01:35.732161+00:00",
+          "seconds": 35.544,
+          "calls": 18,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 123810,
+            "completion_tokens": 802,
+            "total_tokens": 124612
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_0c4c9c26e889394323fd2b77",
+            "wrk_142f736b424d6a05f908f42c",
+            "wrk_4b5191bd84c72402557065d1",
+            "wrk_4c6d182da38896c547103171",
+            "wrk_55237a8b56d87eb8c47dc082",
+            "wrk_659f6124468400b6f490ebe0",
+            "wrk_b7d3927cd4c41d12462c97bd",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 12487,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 1,
+          "evidence": 2,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "luna-control",
+          "label": "D",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:02:11.406844+00:00",
+          "seconds": 37.79,
+          "calls": 18,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 107414,
+            "completion_tokens": 786,
+            "total_tokens": 108200
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_0c4c9c26e889394323fd2b77",
+            "wrk_142f736b424d6a05f908f42c",
+            "wrk_4b5191bd84c72402557065d1",
+            "wrk_4c6d182da38896c547103171",
+            "wrk_55237a8b56d87eb8c47dc082",
+            "wrk_659f6124468400b6f490ebe0",
+            "wrk_b7d3927cd4c41d12462c97bd",
+            "wrk_f629f028500eef89aec24e74"
+          ],
+          "read_chars": 12487,
+          "read_segments": {
+            "abstract": 8
+          },
+          "cards": 1,
+          "evidence": 3,
+          "exact_evidence": 3,
+          "evidence_in_recorded_reads": 3
+        }
+      ],
+      "first_wire_audit": {
+        "qwen": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "7e0a3c702228284b6652ba55a29be3322364f50bc522691fecb49c89fab7d4c0"
+        },
+        "luna": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "e81834a1c51548487c1786641c7ab57d02732382af8436bac8a1fb6f5daa9c04"
+        }
+      }
+    },
+    {
+      "case": "dev-02",
+      "point": "NP-1",
+      "packet_sha256": "ce1735642a301ecafbd323ea93e09dc75f665fc4ed1de2f9497c1e2aeb7c9249",
+      "packet": "task-dev-02-NP-1.json",
+      "trials": [
+        {
+          "arm": "luna-routes",
+          "label": "A",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:03:17.254909+00:00",
+          "seconds": 30.854,
+          "calls": 16,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 99757,
+            "completion_tokens": 387,
+            "total_tokens": 100144
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": true,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_3ef852c3d5fd6be75982082f",
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_7e1f13d9770b2fa0e93da384",
+            "wrk_bb269d79e3e0d20efe309554",
+            "wrk_ecc803a2745b5ea2bff71f01",
+            "wrk_ecedb5ab23e3a869121ff313"
+          ],
+          "read_chars": 7301,
+          "read_segments": {
+            "abstract": 7
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "qwen-control",
+          "label": "B",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:06:44.607805+00:00",
+          "seconds": 29.958,
+          "calls": 16,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 88217,
+            "completion_tokens": 567,
+            "total_tokens": 88784
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_3ef852c3d5fd6be75982082f",
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_7e1f13d9770b2fa0e93da384",
+            "wrk_bb269d79e3e0d20efe309554",
+            "wrk_ecc803a2745b5ea2bff71f01",
+            "wrk_ecedb5ab23e3a869121ff313"
+          ],
+          "read_chars": 7301,
+          "read_segments": {
+            "abstract": 7
+          },
+          "cards": 2,
+          "evidence": 2,
+          "exact_evidence": 2,
+          "evidence_in_recorded_reads": 2
+        },
+        {
+          "arm": "luna-control",
+          "label": "C",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:02:49.318777+00:00",
+          "seconds": 27.825,
+          "calls": 16,
+          "returned_models": [
+            "gpt-6-luna"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 85070,
+            "completion_tokens": 408,
+            "total_tokens": 85478
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": true,
+            "initial_card_rejection_codes": {},
+            "correction_rejection_codes": {},
+            "correction_failure_code": null,
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [],
+          "dispatched_full_text_works": [],
+          "acquired_full_text_works": [],
+          "read_full_text_works": [],
+          "read_abstract_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_3ef852c3d5fd6be75982082f",
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_7e1f13d9770b2fa0e93da384",
+            "wrk_bb269d79e3e0d20efe309554",
+            "wrk_ecc803a2745b5ea2bff71f01",
+            "wrk_ecedb5ab23e3a869121ff313"
+          ],
+          "read_chars": 7301,
+          "read_segments": {
+            "abstract": 7
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        },
+        {
+          "arm": "qwen-routes",
+          "label": "D",
+          "status": "completed",
+          "started_utc": "2026-11-24T05:04:36.742211+00:00",
+          "seconds": 127.751,
+          "calls": 25,
+          "returned_models": [
+            "qwen2.5-7b-instruct"
+          ],
+          "failed_calls": 0,
+          "reported_tokens": {
+            "prompt_tokens": 385127,
+            "completion_tokens": 875,
+            "total_tokens": 386002
+          },
+          "execution_issues": [],
+          "finalization": {
+            "empty_draft_submitted": false,
+            "initial_card_rejection_codes": {
+              "builder.quote.near_match": 1
+            },
+            "correction_rejection_codes": {},
+            "correction_failure_code": "model.output.schema_invalid",
+            "harness_diagnostic_codes": {}
+          },
+          "nonexact_evidence": [],
+          "selected_full_text_works": [
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_bb269d79e3e0d20efe309554"
+          ],
+          "dispatched_full_text_works": [
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_bb269d79e3e0d20efe309554"
+          ],
+          "acquired_full_text_works": [
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_bb269d79e3e0d20efe309554"
+          ],
+          "read_full_text_works": [
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_bb269d79e3e0d20efe309554"
+          ],
+          "read_abstract_works": [
+            "wrk_3aaca056b2f21b11320cfca2",
+            "wrk_3ef852c3d5fd6be75982082f",
+            "wrk_5aaa39e76b1c4092ea50809d",
+            "wrk_7e1f13d9770b2fa0e93da384",
+            "wrk_bb269d79e3e0d20efe309554",
+            "wrk_ecc803a2745b5ea2bff71f01",
+            "wrk_ecedb5ab23e3a869121ff313"
+          ],
+          "read_chars": 107746,
+          "read_segments": {
+            "abstract": 7,
+            "extracted_text": 8
+          },
+          "cards": 0,
+          "evidence": 0,
+          "exact_evidence": 0,
+          "evidence_in_recorded_reads": 0
+        }
+      ],
+      "first_wire_audit": {
+        "qwen": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "4798c41cd4f4fc3b2fcae581196db38699b6a5874a366bd3709ba16170fbdbf2"
+        },
+        "luna": {
+          "status": "matched",
+          "normalized_first_wire_sha256": "ca7d07a567def5c745bef5cc52e6bb8ce7b267ed90829f7de58af5b610a99de6"
+        }
+      }
+    }
+  ]
+}

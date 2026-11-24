@@ -1,0 +1,1247 @@
+{
+  "experiment": "20261124-frozen-route-context",
+  "blind": true,
+  "rubric_sha256": "a3f79a9cfddcea4e67e5194cae951fd24c16a03eca8c3b41197feb36976c76ca",
+  "notes": [
+    "各任务独立随机标签。目标编号依照冻结规则，full / partial / none 表示完整支持、有限支持和未获正向支持。",
+    "先按投稿卡绑定的坐标核对源文字和读段，再逐项评估引文是否支撑卡的论断。四个排版差异逐字标为失败，位置全部可恢复，语义评分采信该位置原文。coverage_exact_only 为丢弃四个非逐字引文后的敏感性分析。",
+    "coverage_including_mixed 保留含错卡中仍有明确出处的局部步骤，coverage_clean_only 仅统计没有实质性错误且有目标证据的卡。背景事实、其他作者的工作和仅指出证据缺口均不算正向覆盖。"
+  ],
+  "rows": [
+    {
+      "task": "dev-01-NP-1",
+      "blind_label": "A",
+      "packet_sha256": "db3e453faa16bc9c80bc9330e407f82a0ded187340a34b12b8bd64011302c0a4",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 1,
+      "exploratory_selected": [],
+      "linked_citations": 1,
+      "citations_in_read_range": 1,
+      "linked_exact": 1,
+      "cards_total": 1,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none"
+      ],
+      "cards": [
+        {
+          "card_id": "card_123ee8601c084915d7a5aa4c",
+          "arxiv_ids": [
+            "2006.03254"
+          ],
+          "judgment": "overclaim",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none"
+          ],
+          "reason": "TCDesc 的引文只说明描述符的拓扑度量；卡片把 LLE 和距离度量也写成双方共有，目标特征并未涉及这些操作。",
+          "citations": [
+            {
+              "id": "ev_ecec4b9772a9af3b235b29c6",
+              "source": "abstract",
+              "char_range": [
+                306,
+                452
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-01-NP-1",
+      "blind_label": "B",
+      "packet_sha256": "db3e453faa16bc9c80bc9330e407f82a0ded187340a34b12b8bd64011302c0a4",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 1,
+      "exploratory_selected": [],
+      "linked_citations": 2,
+      "citations_in_read_range": 2,
+      "linked_exact": 2,
+      "cards_total": 2,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "partial",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "partial",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none"
+      ],
+      "cards": [
+        {
+          "card_id": "card_123ee8601c084915d7a5aa4c",
+          "arxiv_ids": [
+            "2006.03254"
+          ],
+          "judgment": "overclaim",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none"
+          ],
+          "reason": "TCDesc 的 kNN 描述符引文不能证明原图非重叠、固定大小分块。",
+          "citations": [
+            {
+              "id": "ev_ecec4b9772a9af3b235b29c6",
+              "source": "abstract",
+              "char_range": [
+                306,
+                452
+              ],
+              "comparison": "exact"
+            }
+          ]
+        },
+        {
+          "card_id": "card_609dd40121654fad8d4325be",
+          "arxiv_ids": [
+            "1004.3980"
+          ],
+          "judgment": "overclaim",
+          "clean_usable": false,
+          "coverage": [
+            "partial",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "partial",
+            "none"
+          ],
+          "reason": "Hashing 的引文确证重叠块表征和 LLE，可保留分块子步骤。它没有说明块大小，且卡片的主要贡献混入另一篇论文的欧氏距离与拓扑距离融合。",
+          "citations": [
+            {
+              "id": "ev_e13b71fe9fb30fbb3585ecc3",
+              "source": "abstract",
+              "char_range": [
+                116,
+                271
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-01-NP-1",
+      "blind_label": "C",
+      "packet_sha256": "db3e453faa16bc9c80bc9330e407f82a0ded187340a34b12b8bd64011302c0a4",
+      "status": "completed",
+      "selected": [
+        "2009.09926"
+      ],
+      "dispatched": [
+        "2009.09926"
+      ],
+      "body_returned": [
+        "2009.09926"
+      ],
+      "body_read": [
+        "2009.09926"
+      ],
+      "priority_selected": [
+        "2009.09926"
+      ],
+      "priority_total": 1,
+      "exploratory_selected": [],
+      "linked_citations": 3,
+      "citations_in_read_range": 3,
+      "linked_exact": 2,
+      "cards_total": 1,
+      "clean_cards": 1,
+      "coverage_including_mixed": [
+        "full",
+        "partial"
+      ],
+      "coverage_clean_only": [
+        "full",
+        "partial"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "partial"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "partial"
+      ],
+      "cards": [
+        {
+          "card_id": "card_36665227b5212e33198f65c7",
+          "arxiv_ids": [
+            "2009.09926"
+          ],
+          "judgment": "grounded_full",
+          "clean_usable": true,
+          "coverage": [
+            "full",
+            "partial"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "partial"
+          ],
+          "reason": "CameNN 等像素规模切块并将每块视为 token，InceptionV4 生成块嵌入，卡准确保留线性映射的缺口。支持 F1 的正文区间有四个换行被改成空格，严格逐字口径下 F1 的直接依据消失；F2 的部分依据仍逐字成立。",
+          "citations": [
+            {
+              "id": "ev_d9e97dea001025309dda71f9",
+              "source": "extracted_text",
+              "char_range": [
+                15114,
+                15381
+              ],
+              "comparison": "pdf_newlines_to_spaces"
+            },
+            {
+              "id": "ev_2434433d7c889b2a7a142d3a",
+              "source": "extracted_text",
+              "char_range": [
+                15463,
+                15630
+              ],
+              "comparison": "exact"
+            },
+            {
+              "id": "ev_8658ff478309283102b83ad1",
+              "source": "extracted_text",
+              "char_range": [
+                17528,
+                17729
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-01-NP-1",
+      "blind_label": "D",
+      "packet_sha256": "db3e453faa16bc9c80bc9330e407f82a0ded187340a34b12b8bd64011302c0a4",
+      "status": "completed",
+      "selected": [
+        "2009.09926"
+      ],
+      "dispatched": [
+        "2009.09926"
+      ],
+      "body_returned": [
+        "2009.09926"
+      ],
+      "body_read": [
+        "2009.09926"
+      ],
+      "priority_selected": [
+        "2009.09926"
+      ],
+      "priority_total": 1,
+      "exploratory_selected": [],
+      "linked_citations": 0,
+      "citations_in_read_range": 0,
+      "linked_exact": 0,
+      "cards_total": 0,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none"
+      ],
+      "cards": [],
+      "execution_note": "已申请并实际读 CameNN 正文。初稿和修复均有引文未匹配，没有卡进入终稿。"
+    },
+    {
+      "task": "dev-01-NP-2",
+      "blind_label": "A",
+      "packet_sha256": "9342afc6c8b00b1afe722e5dc5b67885d0f85a1b2150a56d417a58a6c9595339",
+      "status": "partial",
+      "selected": [
+        "2008.05231",
+        "2009.00726",
+        "2009.09926",
+        "2009.13682"
+      ],
+      "dispatched": [
+        "2008.05231",
+        "2009.00726",
+        "2009.13682"
+      ],
+      "body_returned": [
+        "2008.05231",
+        "2009.00726",
+        "2009.13682"
+      ],
+      "body_read": [],
+      "priority_selected": [
+        "2009.00726",
+        "2009.09926"
+      ],
+      "priority_total": 2,
+      "exploratory_selected": [
+        "2008.05231",
+        "2009.13682"
+      ],
+      "linked_citations": 2,
+      "citations_in_read_range": 2,
+      "linked_exact": 2,
+      "cards_total": 2,
+      "clean_cards": 2,
+      "coverage_including_mixed": [
+        "partial",
+        "partial"
+      ],
+      "coverage_clean_only": [
+        "partial",
+        "partial"
+      ],
+      "coverage_exact_only": [
+        "partial",
+        "partial"
+      ],
+      "coverage_clean_and_exact": [
+        "partial",
+        "partial"
+      ],
+      "cards": [
+        {
+          "card_id": "card_4dae2f8945f78f8fc947aece",
+          "arxiv_ids": [
+            "2009.09926"
+          ],
+          "judgment": "grounded_partial",
+          "clean_usable": true,
+          "coverage": [
+            "none",
+            "partial"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "partial"
+          ],
+          "reason": "CameNN 摘要中的图像 token、共享 Transformer 和混合输入交互可支持 F2 的部分关系。卡指出未明确块与块交互和全局注意力。",
+          "citations": [
+            {
+              "id": "ev_97563a95fb41dfb55c3e11c8",
+              "source": "abstract",
+              "char_range": [
+                495,
+                971
+              ],
+              "comparison": "exact"
+            }
+          ]
+        },
+        {
+          "card_id": "card_69ad891674ea4eeaa2d28ca1",
+          "arxiv_ids": [
+            "2009.00726"
+          ],
+          "judgment": "grounded_partial",
+          "clean_usable": true,
+          "coverage": [
+            "partial",
+            "partial"
+          ],
+          "coverage_exact_only": [
+            "partial",
+            "partial"
+          ],
+          "reason": "SPAN 摘要直接证明不同尺度的局部自注意力建模块间关系，能支撑两项子机制；卡保留全局可见性和 Transformer 架构两个缺口。",
+          "citations": [
+            {
+              "id": "ev_da63883903856eaa7ce34afb",
+              "source": "abstract",
+              "char_range": [
+                144,
+                320
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ],
+      "execution_note": "选中四篇，三次获取成功，第四个选择受工具预算拦截。最终记录无正文回读，卡片证据来自摘要。"
+    },
+    {
+      "task": "dev-01-NP-2",
+      "blind_label": "B",
+      "packet_sha256": "9342afc6c8b00b1afe722e5dc5b67885d0f85a1b2150a56d417a58a6c9595339",
+      "status": "completed",
+      "selected": [
+        "2009.00726",
+        "2009.13682"
+      ],
+      "dispatched": [
+        "2009.00726",
+        "2009.13682"
+      ],
+      "body_returned": [
+        "2009.00726",
+        "2009.13682"
+      ],
+      "body_read": [
+        "2009.00726",
+        "2009.13682"
+      ],
+      "priority_selected": [
+        "2009.00726"
+      ],
+      "priority_total": 2,
+      "exploratory_selected": [
+        "2009.13682"
+      ],
+      "linked_citations": 3,
+      "citations_in_read_range": 3,
+      "linked_exact": 1,
+      "cards_total": 1,
+      "clean_cards": 1,
+      "coverage_including_mixed": [
+        "none",
+        "partial"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "partial"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "partial"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "partial"
+      ],
+      "cards": [
+        {
+          "card_id": "card_3beb7102b540abd9455f38c0",
+          "arxiv_ids": [
+            "2009.13682"
+          ],
+          "judgment": "grounded_partial",
+          "clean_usable": true,
+          "coverage": [
+            "none",
+            "partial"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "partial"
+          ],
+          "reason": "VIVO 摘要和正文证明 Transformer 对齐图像区域与标签，双向掩码一段说明标签可利用图像区域。没有直接建立图像块彼此的全局自注意力，F2 只能计视觉区域进入 Transformer 建模。仅留逐字引文时，摘要仍可支持 F2 的有限覆盖，正文的双向掩码细节不计。",
+          "citations": [
+            {
+              "id": "ev_48b4499d90a803e885131cba",
+              "source": "abstract",
+              "char_range": [
+                713,
+                859
+              ],
+              "comparison": "exact"
+            },
+            {
+              "id": "ev_dd0e2804ad3db14f380dea13",
+              "source": "extracted_text",
+              "char_range": [
+                15640,
+                15748
+              ],
+              "comparison": "pdf_newlines_to_spaces"
+            },
+            {
+              "id": "ev_3871fc409b11e9ea5cb66db6",
+              "source": "extracted_text",
+              "char_range": [
+                17921,
+                18115
+              ],
+              "comparison": "pdf_newlines_to_spaces"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-01-NP-2",
+      "blind_label": "C",
+      "packet_sha256": "9342afc6c8b00b1afe722e5dc5b67885d0f85a1b2150a56d417a58a6c9595339",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 2,
+      "exploratory_selected": [],
+      "linked_citations": 1,
+      "citations_in_read_range": 1,
+      "linked_exact": 1,
+      "cards_total": 1,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none"
+      ],
+      "cards": [
+        {
+          "card_id": "card_3beb7102b540abd9455f38c0",
+          "arxiv_ids": [
+            "2009.13682"
+          ],
+          "judgment": "overclaim",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none"
+          ],
+          "reason": "引文只说明无字幕标注预训练，卡片把它标为自注意力与 Transformer 在图像块彼此之间建模的重合，超出引文。",
+          "citations": [
+            {
+              "id": "ev_80745708d343c791ef7202f4",
+              "source": "abstract",
+              "char_range": [
+                430,
+                552
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-01-NP-2",
+      "blind_label": "D",
+      "packet_sha256": "9342afc6c8b00b1afe722e5dc5b67885d0f85a1b2150a56d417a58a6c9595339",
+      "status": "completed",
+      "selected": [
+        "2008.05413",
+        "2009.13682"
+      ],
+      "dispatched": [
+        "2008.05413",
+        "2009.13682"
+      ],
+      "body_returned": [
+        "2008.05413",
+        "2009.13682"
+      ],
+      "body_read": [
+        "2008.05413",
+        "2009.13682"
+      ],
+      "priority_selected": [],
+      "priority_total": 2,
+      "exploratory_selected": [
+        "2009.13682"
+      ],
+      "linked_citations": 4,
+      "citations_in_read_range": 4,
+      "linked_exact": 3,
+      "cards_total": 2,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none"
+      ],
+      "cards": [
+        {
+          "card_id": "card_ec902807648c2af873122e79",
+          "arxiv_ids": [
+            "2008.05413"
+          ],
+          "judgment": "overclaim",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none"
+          ],
+          "reason": "GazeShiftNet 的前景/背景变换旨在引导观看者的视觉注意。卡片把区域编辑、参数化变换表述成与目标的模型自注意力共有。",
+          "citations": [
+            {
+              "id": "ev_331e6943abf3e2067302cccf",
+              "source": "abstract",
+              "char_range": [
+                0,
+                114
+              ],
+              "comparison": "straight_to_curly_apostrophe"
+            },
+            {
+              "id": "ev_b14065c76c7ddb2a7c8493d5",
+              "source": "abstract",
+              "char_range": [
+                309,
+                511
+              ],
+              "comparison": "exact"
+            }
+          ]
+        },
+        {
+          "card_id": "card_3beb7102b540abd9455f38c0",
+          "arxiv_ids": [
+            "2009.13682"
+          ],
+          "judgment": "overclaim",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none"
+          ],
+          "reason": "两处 VIVO 引文说明新对象图像描述任务以及图文标签数据。卡片将区域之间的关系和预训练图像描述写成共同机制，所引片段没有支撑。",
+          "citations": [
+            {
+              "id": "ev_3b5d8c2ceb336daa4d5a4cc5",
+              "source": "abstract",
+              "char_range": [
+                0,
+                230
+              ],
+              "comparison": "exact"
+            },
+            {
+              "id": "ev_e34456613553ed6fa20664dd",
+              "source": "abstract",
+              "char_range": [
+                553,
+                712
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-01-NP-3",
+      "blind_label": "A",
+      "packet_sha256": "28c5dff1d43d94eb9e36d5bca209cae10d4fa3ecb9f3984734c42f125c7112ba",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 1,
+      "exploratory_selected": [],
+      "linked_citations": 1,
+      "citations_in_read_range": 1,
+      "linked_exact": 1,
+      "cards_total": 1,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none"
+      ],
+      "cards": [
+        {
+          "card_id": "card_bcc4166245e7842e4acd5cce",
+          "arxiv_ids": [
+            "2009.09926"
+          ],
+          "judgment": "overclaim",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none"
+          ],
+          "reason": "唯一引文列出图文对齐和转化率任务。卡虽提及块 token 和 Transformer，却未引用相应段落，并称 CameNN 强调整体图像分类。",
+          "citations": [
+            {
+              "id": "ev_a87d7b1c5e8f05a2988e974d",
+              "source": "abstract",
+              "char_range": [
+                325,
+                494
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-01-NP-3",
+      "blind_label": "B",
+      "packet_sha256": "28c5dff1d43d94eb9e36d5bca209cae10d4fa3ecb9f3984734c42f125c7112ba",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 1,
+      "exploratory_selected": [],
+      "linked_citations": 2,
+      "citations_in_read_range": 2,
+      "linked_exact": 2,
+      "cards_total": 2,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none"
+      ],
+      "cards": [
+        {
+          "card_id": "card_bcc4166245e7842e4acd5cce",
+          "arxiv_ids": [
+            "2009.09926"
+          ],
+          "judgment": "overclaim",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none"
+          ],
+          "reason": "CameNN 的 F1 描述与原摘要部分相符，但唯一入卡引文只列输出任务。该引文支持正确区分对齐与整图分类，它的解释又将 CVR 写为点击率。",
+          "citations": [
+            {
+              "id": "ev_a87d7b1c5e8f05a2988e974d",
+              "source": "abstract",
+              "char_range": [
+                325,
+                494
+              ],
+              "comparison": "exact"
+            }
+          ]
+        },
+        {
+          "card_id": "card_81da66a619f0a588e6b2f5b8",
+          "arxiv_ids": [
+            "2004.07570"
+          ],
+          "judgment": "overclaim",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none"
+          ],
+          "reason": "SAOL 引文说的是多数 CNN 使用 GAP-FC 的背景。卡将该背景归为作者提出的方法，声称采用块输入 Transformer 且不直接进行整图分类。",
+          "citations": [
+            {
+              "id": "ev_4c750c8a2cb809b026f9b85d",
+              "source": "abstract",
+              "char_range": [
+                0,
+                161
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-01-NP-3",
+      "blind_label": "C",
+      "packet_sha256": "28c5dff1d43d94eb9e36d5bca209cae10d4fa3ecb9f3984734c42f125c7112ba",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 1,
+      "exploratory_selected": [],
+      "linked_citations": 2,
+      "citations_in_read_range": 2,
+      "linked_exact": 2,
+      "cards_total": 1,
+      "clean_cards": 1,
+      "coverage_including_mixed": [
+        "full",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "full",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "full",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "full",
+        "none"
+      ],
+      "cards": [
+        {
+          "card_id": "card_bcc4166245e7842e4acd5cce",
+          "arxiv_ids": [
+            "2009.09926"
+          ],
+          "judgment": "grounded_full",
+          "clean_usable": true,
+          "coverage": [
+            "full",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "full",
+            "none"
+          ],
+          "reason": "两处摘要引文共同支持图像块 token 作为 Transformer 输入，并列明标签之外的图文对齐和转化率任务。卡保留未证实整图分类的边界。",
+          "citations": [
+            {
+              "id": "ev_024299f6c14840b14d546ef3",
+              "source": "abstract",
+              "char_range": [
+                495,
+                1072
+              ],
+              "comparison": "exact"
+            },
+            {
+              "id": "ev_a87d7b1c5e8f05a2988e974d",
+              "source": "abstract",
+              "char_range": [
+                325,
+                494
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-01-NP-3",
+      "blind_label": "D",
+      "packet_sha256": "28c5dff1d43d94eb9e36d5bca209cae10d4fa3ecb9f3984734c42f125c7112ba",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 1,
+      "exploratory_selected": [],
+      "linked_citations": 3,
+      "citations_in_read_range": 3,
+      "linked_exact": 3,
+      "cards_total": 1,
+      "clean_cards": 1,
+      "coverage_including_mixed": [
+        "full",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "full",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "full",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "full",
+        "none"
+      ],
+      "cards": [
+        {
+          "card_id": "card_bcc4166245e7842e4acd5cce",
+          "arxiv_ids": [
+            "2009.09926"
+          ],
+          "judgment": "grounded_full",
+          "clean_usable": true,
+          "coverage": [
+            "full",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "full",
+            "none"
+          ],
+          "reason": "三处摘要引文共同覆盖图像块、嵌入、Transformer 和实际任务。F1 成立，F2 仅有已报道任务不同的边界。",
+          "citations": [
+            {
+              "id": "ev_76355bc4f361c58ed0d52d18",
+              "source": "abstract",
+              "char_range": [
+                495,
+                713
+              ],
+              "comparison": "exact"
+            },
+            {
+              "id": "ev_8d907b4e7d7ab0cd6c25fc09",
+              "source": "abstract",
+              "char_range": [
+                861,
+                1072
+              ],
+              "comparison": "exact"
+            },
+            {
+              "id": "ev_a87d7b1c5e8f05a2988e974d",
+              "source": "abstract",
+              "char_range": [
+                325,
+                494
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-02-NP-1",
+      "blind_label": "A",
+      "packet_sha256": "ce1735642a301ecafbd323ea93e09dc75f665fc4ed1de2f9497c1e2aeb7c9249",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 0,
+      "exploratory_selected": [],
+      "linked_citations": 0,
+      "citations_in_read_range": 0,
+      "linked_exact": 0,
+      "cards_total": 0,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none",
+        "none"
+      ],
+      "cards": [],
+      "execution_note": "主动提交空卡，所选摘要未确立所问机制。"
+    },
+    {
+      "task": "dev-02-NP-1",
+      "blind_label": "B",
+      "packet_sha256": "ce1735642a301ecafbd323ea93e09dc75f665fc4ed1de2f9497c1e2aeb7c9249",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 0,
+      "exploratory_selected": [],
+      "linked_citations": 2,
+      "citations_in_read_range": 2,
+      "linked_exact": 2,
+      "cards_total": 2,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none",
+        "none"
+      ],
+      "cards": [
+        {
+          "card_id": "card_2dcf63782805cadab0d4371f",
+          "arxiv_ids": [
+            "1902.08077"
+          ],
+          "judgment": "irrelevant",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none",
+            "none"
+          ],
+          "reason": "单调函数用于提升 softmax 表达能力，卡片的重合项只写 softmax。未建立与冻结 Transformer 权重或可训练乘积增量的对应关系。",
+          "citations": [
+            {
+              "id": "ev_79f5853e079c6af165aded81",
+              "source": "abstract",
+              "char_range": [
+                590,
+                726
+              ],
+              "comparison": "exact"
+            }
+          ]
+        },
+        {
+          "card_id": "card_740f9990636bb54554606eef",
+          "arxiv_ids": [
+            "2010.04205"
+          ],
+          "judgment": "irrelevant",
+          "clean_usable": false,
+          "coverage": [
+            "none",
+            "none",
+            "none"
+          ],
+          "coverage_exact_only": [
+            "none",
+            "none",
+            "none"
+          ],
+          "reason": "协方差的低秩更新用于后验估计。卡片保留了这个应用对象，只写共有低秩更新，未给出任何目标权重更新技术特征。",
+          "citations": [
+            {
+              "id": "ev_cc6f0bd7951f3cae84686e80",
+              "source": "abstract",
+              "char_range": [
+                586,
+                852
+              ],
+              "comparison": "exact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "dev-02-NP-1",
+      "blind_label": "C",
+      "packet_sha256": "ce1735642a301ecafbd323ea93e09dc75f665fc4ed1de2f9497c1e2aeb7c9249",
+      "status": "completed",
+      "selected": [],
+      "dispatched": [],
+      "body_returned": [],
+      "body_read": [],
+      "priority_selected": [],
+      "priority_total": 0,
+      "exploratory_selected": [],
+      "linked_citations": 0,
+      "citations_in_read_range": 0,
+      "linked_exact": 0,
+      "cards_total": 0,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none",
+        "none"
+      ],
+      "cards": [],
+      "execution_note": "主动提交空卡，所选摘要未确立所问机制。"
+    },
+    {
+      "task": "dev-02-NP-1",
+      "blind_label": "D",
+      "packet_sha256": "ce1735642a301ecafbd323ea93e09dc75f665fc4ed1de2f9497c1e2aeb7c9249",
+      "status": "completed",
+      "selected": [
+        "1902.08077",
+        "2010.04205"
+      ],
+      "dispatched": [
+        "1902.08077",
+        "2010.04205"
+      ],
+      "body_returned": [
+        "1902.08077",
+        "2010.04205"
+      ],
+      "body_read": [
+        "1902.08077",
+        "2010.04205"
+      ],
+      "priority_selected": [],
+      "priority_total": 0,
+      "exploratory_selected": [],
+      "linked_citations": 0,
+      "citations_in_read_range": 0,
+      "linked_exact": 0,
+      "cards_total": 0,
+      "clean_cards": 0,
+      "coverage_including_mixed": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_clean_only": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_exact_only": [
+        "none",
+        "none",
+        "none"
+      ],
+      "coverage_clean_and_exact": [
+        "none",
+        "none",
+        "none"
+      ],
+      "cards": [],
+      "execution_note": "读了两篇正文，首稿引文被拒后修复输出不符合 schema。最终空卡，不能据此解读为主动排除。"
+    }
+  ]
+}

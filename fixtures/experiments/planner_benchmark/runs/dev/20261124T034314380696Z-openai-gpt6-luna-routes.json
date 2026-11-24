@@ -1,0 +1,613 @@
+{
+  "started_utc": "2026-11-24T03:43:14.380696+00:00",
+  "model": "gpt-6-luna",
+  "planner": "独立检索路线 v2",
+  "planner_config": {
+    "strategy_mode": "independent_routes",
+    "prompts": {
+      "translate": {
+        "name": "search_planner/translate",
+        "version": "1",
+        "sha256": "ff32fec0747693a6503e87edbbabca9da03103753f8438128aa2bed88ed27cbf"
+      },
+      "routes": {
+        "name": "search_planner/routes",
+        "version": "2",
+        "sha256": "bab95a47dcee39b9f23c38910f32ad000f8e4ca72d5f80f091493bed6b2a08be"
+      }
+    }
+  },
+  "source_run": "outputs/planner_benchmark/20261124T034314380696Z-openai-gpt6-luna-routes",
+  "cases_sha256": "2d1932379ea729d9e952a8a718391c6494d5a0397d77567130ff8c9a22fed1ef",
+  "protocol": {
+    "transport": "arxiv-web",
+    "date_filter": "arxiv_v1_before_utc_cutoff_day",
+    "sort": "-announced_date_first",
+    "rank_merge": "round_robin_by_strategy",
+    "query_budget_per_case": 8,
+    "per_query_limit": 8,
+    "full_text_budget_per_case": 0,
+    "web_page_size": 25
+  },
+  "cases": {
+    "dev-01": {
+      "cutoff_utc": "2020-10-22T17:55:59Z",
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "route_1",
+          "query": "((all:\"vision transformer\" OR all:\"image patches\") AND (all:\"image classification\" OR all:\"patch embedding\"))",
+          "started_utc": "2026-11-24T03:43:22.853872+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2010.06777",
+              "returned_id": "2010.06777v1",
+              "title": "Ferrograph image classification"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2009.09926",
+              "returned_id": "2009.09926v1",
+              "title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "2007.15444",
+              "returned_id": "2007.15444v6",
+              "title": "flexgrid2vec: Learning Efficient Visual Representations Vectors"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "2006.11767",
+              "returned_id": "2006.11767v1",
+              "title": "Patch Based Classification of Remote Sensing Data: A Comparison of 2D-CNN, SVM and NN Classifiers"
+            },
+            {
+              "rank": 5,
+              "arxiv_id": "2006.03267",
+              "returned_id": "2006.03267v2",
+              "title": "Convolutional Neural Networks for Global Human Settlements Mapping from Sentinel-2 Satellite Imagery"
+            },
+            {
+              "rank": 6,
+              "arxiv_id": "2005.13298",
+              "returned_id": "2005.13298v3",
+              "title": "An Iteratively Optimized Patch Label Inference Network for Automatic Pavement Distress Detection"
+            },
+            {
+              "rank": 7,
+              "arxiv_id": "2005.03868",
+              "returned_id": "2005.03868v2",
+              "title": "Hierarchical Deep Convolutional Neural Networks for Multi-category Diagnosis of Gastrointestinal Disorders on Histopathological Images"
+            },
+            {
+              "rank": 8,
+              "arxiv_id": "2004.02183",
+              "returned_id": "2004.02183v2",
+              "title": "Approximate Manifold Defense Against Multiple Adversarial Perturbations"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"vision transformer\" OR \"image patches\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"image classification\" OR \"patch embedding\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "route_2",
+          "query": "((all:\"self-attention\" OR all:\"image patches\") AND (all:\"global attention\" OR all:\"image regions\"))",
+          "started_utc": "2026-11-24T03:43:24.592161+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2010.05406",
+              "returned_id": "2010.05406v1",
+              "title": "VMSMO: Learning to Generate Multimodal Summary for Video-based News Articles"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2010.03019",
+              "returned_id": "2010.03019v2",
+              "title": "Global Self-Attention Networks for Image Recognition"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "2009.04177",
+              "returned_id": "2009.04177v1",
+              "title": "MU-GAN: Facial Attribute Editing based on Multi-attention Mechanism"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "2006.10079",
+              "returned_id": "2006.10079v2",
+              "title": "Overcoming Statistical Shortcuts for Open-ended Visual Counting"
+            },
+            {
+              "rank": 5,
+              "arxiv_id": "2006.01791",
+              "returned_id": "2006.01791v2",
+              "title": "SaliencyMix: A Saliency Guided Data Augmentation Strategy for Better Regularization"
+            },
+            {
+              "rank": 6,
+              "arxiv_id": "2004.06165",
+              "returned_id": "2004.06165v5",
+              "title": "Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks"
+            },
+            {
+              "rank": 7,
+              "arxiv_id": "2004.05150",
+              "returned_id": "2004.05150v2",
+              "title": "Longformer: The Long-Document Transformer"
+            },
+            {
+              "rank": 8,
+              "arxiv_id": "2002.03740",
+              "returned_id": "2002.03740v3",
+              "title": "Convolutional Hierarchical Attention Network for Query-Focused Video Summarization"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"self-attention\" OR \"image patches\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"global attention\" OR \"image regions\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "route_3",
+          "query": "((all:\"image transformer\" OR all:\"visual recognition\") AND (all:\"patch tokens\" OR all:\"image classification\"))",
+          "started_utc": "2026-11-24T03:43:32.239992+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2010.00243",
+              "returned_id": "2010.00243v1",
+              "title": "MLRSNet: A Multi-label High Spatial Resolution Remote Sensing Dataset for Semantic Scene Understanding"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2009.12991",
+              "returned_id": "2009.12991v5",
+              "title": "Long-Tailed Classification by Keeping the Good and Removing the Bad Momentum Causal Effect"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "2008.11783",
+              "returned_id": "2008.11783v1",
+              "title": "Visual Concept Reasoning Networks"
+            },
+            {
+              "rank": 4,
+              "arxiv_id": "2008.09809",
+              "returned_id": "2008.09809v6",
+              "title": "Memory-based Jitter: Improving Visual Recognition on Long-tailed Data with Diversity In Memory"
+            },
+            {
+              "rank": 5,
+              "arxiv_id": "2008.03143",
+              "returned_id": "2008.03143v1",
+              "title": "Image Transformation Network for Privacy-Preserving Deep Neural Networks and Its Security Evaluation"
+            },
+            {
+              "rank": 6,
+              "arxiv_id": "2007.06711",
+              "returned_id": "2007.06711v2",
+              "title": "A Bayesian Evaluation Framework for Subjectively Annotated Visual Recognition Tasks"
+            },
+            {
+              "rank": 7,
+              "arxiv_id": "2006.11538",
+              "returned_id": "2006.11538v1",
+              "title": "Pyramidal Convolution: Rethinking Convolutional Neural Networks for Visual Recognition"
+            },
+            {
+              "rank": 8,
+              "arxiv_id": "2006.01342",
+              "returned_id": "2006.01342v1",
+              "title": "A GAN-Based Image Transformation Scheme for Privacy-Preserving Deep Neural Networks"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"image transformer\" OR \"visual recognition\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"patch tokens\" OR \"image classification\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2020-10-21",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "full_text_reads": 0,
+      "plan": {
+        "schema_version": "planner.search-routes.v1",
+        "task_id": "T-1",
+        "novelty_point_id": "dev-01",
+        "language": "en",
+        "strategies": [
+          {
+            "strategy_id": "S1",
+            "level": "route_1",
+            "purpose": "Find work on the core image-tokenization and classification approach, including direct predecessors that divide an image into patches, embed them as tokens, and classify from the resulting sequence.",
+            "verify_on_read": "Check whether the method forms fixed-size patches directly from the image, linearly projects each patch into an embedding, adds any positional information, and uses a Transformer encoder and classification head to predict an image-level label.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "vision transformer"
+                    },
+                    {
+                      "term": "image patches"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "image classification"
+                    },
+                    {
+                      "term": "patch embedding"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S2",
+            "level": "route_2",
+            "purpose": "Find evidence for the operation that lets self-attention model relationships across image patches, including papers that study attention over image regions without using the proposed method's name or classification task label.",
+            "verify_on_read": "Verify that the paper treats image patches or regions as separate elements and applies global self-attention across them, rather than only local convolution or attention within individual patches; note how this enables interactions between distant image parts.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "self-attention"
+                    },
+                    {
+                      "term": "image patches"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "global attention"
+                    },
+                    {
+                      "term": "image regions"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S3",
+            "level": "route_3",
+            "purpose": "Find earlier work on representing an image as a sequence of patch tokens for Transformer-based visual recognition, as an alternative route to the direct patch-based classification effect.",
+            "verify_on_read": "Check how image patches are converted into a token sequence and processed by a Transformer for image-level recognition; determine whether the approach uses raw-image patches or an intermediate feature map, and how its output is used for classification.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "image transformer"
+                    },
+                    {
+                      "term": "visual recognition"
+                    }
+                  ]
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "patch tokens"
+                    },
+                    {
+                      "term": "image classification"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ranking": [
+        "2010.06777",
+        "2010.05406",
+        "2010.00243",
+        "2009.09926",
+        "2010.03019",
+        "2009.12991",
+        "2007.15444",
+        "2009.04177",
+        "2008.11783",
+        "2006.11767",
+        "2006.10079",
+        "2008.09809",
+        "2006.03267",
+        "2006.01791",
+        "2008.03143",
+        "2005.13298",
+        "2004.06165",
+        "2007.06711",
+        "2005.03868",
+        "2004.05150"
+      ]
+    },
+    "dev-02": {
+      "cutoff_utc": "2021-06-17T17:37:18Z",
+      "queries": [
+        {
+          "strategy_id": "S1",
+          "level": "route_1",
+          "query": "(all:\"low-rank factorization\" AND (all:\"matrix approximation\" OR all:\"weight update\"))",
+          "started_utc": "2026-11-24T03:43:40.980177+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "1904.09841",
+              "returned_id": "1904.09841v4",
+              "title": "Simple Heuristics Yield Provable Algorithms for Masked Low-Rank Approximation"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "1501.00199",
+              "returned_id": "1501.00199v1",
+              "title": "ACCAMS: Additive Co-Clustering to Approximate Matrices Succinctly"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "0909.4061",
+              "returned_id": "0909.4061v2",
+              "title": "Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"low-rank factorization\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"matrix approximation\" OR \"weight update\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S2",
+          "level": "route_2",
+          "query": "(all:\"pretrained language model\" AND (all:\"low-rank adaptation\" OR all:\"parameter-efficient fine-tuning\"))",
+          "started_utc": "2026-11-24T03:43:47.882254+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2106.04647",
+              "returned_id": "2106.04647v2",
+              "title": "Compacter: Efficient Low-Rank Hypercomplex Adapter Layers"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "2106.04489",
+              "returned_id": "2106.04489v1",
+              "title": "Parameter-efficient Multi-task Fine-tuning for Transformers via Shared Hypernetworks"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"pretrained language model\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"low-rank adaptation\" OR \"parameter-efficient fine-tuning\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        },
+        {
+          "strategy_id": "S3",
+          "level": "route_3",
+          "query": "(all:\"Transformer\" AND (all:\"low-rank update\" OR all:\"low-rank adapters\" OR all:\"low-rank modules\"))",
+          "started_utc": "2026-11-24T03:43:56.025453+00:00",
+          "hits": [
+            {
+              "rank": 1,
+              "arxiv_id": "2010.04205",
+              "returned_id": "2010.04205v1",
+              "title": "Gaussian MRF Covariance Modeling for Efficient Black-Box Adversarial Attacks"
+            },
+            {
+              "rank": 2,
+              "arxiv_id": "1910.08652",
+              "returned_id": "1910.08652v1",
+              "title": "On the shift-invert Lanczos method for the buckling eigenvalue problem"
+            },
+            {
+              "rank": 3,
+              "arxiv_id": "1710.00617",
+              "returned_id": "1710.00617v1",
+              "title": "Distributed Low-Rank Adaptive Algorithms Based on Alternating Optimization and Applications"
+            }
+          ],
+          "web_parameters": {
+            "advanced": "",
+            "classification-include_cross_list": "include",
+            "abstracts": "show",
+            "size": 25,
+            "order": "-announced_date_first",
+            "terms-0-operator": "AND",
+            "terms-0-term": "\"Transformer\"",
+            "terms-0-field": "all",
+            "terms-1-operator": "AND",
+            "terms-1-term": "\"low-rank update\" OR \"low-rank adapters\" OR \"low-rank modules\"",
+            "terms-1-field": "all",
+            "date-filter_by": "date_range",
+            "date-from_date": "1991-01-01",
+            "date-to_date": "2021-06-16",
+            "date-date_type": "submitted_date_first"
+          }
+        }
+      ],
+      "full_text_reads": 0,
+      "plan": {
+        "schema_version": "planner.search-routes.v1",
+        "task_id": "T-1",
+        "novelty_point_id": "dev-02",
+        "language": "en",
+        "strategies": [
+          {
+            "strategy_id": "S1",
+            "level": "route_1",
+            "purpose": "Find work on low-rank matrix factorization as a way to parameterize weight updates, including building blocks whose authors do not describe them as language-model adaptation.",
+            "verify_on_read": "Check whether the method represents a matrix update as a product of two trainable, lower-dimensional matrices and whether this factorization reduces the number of trainable parameters.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "term": "low-rank factorization"
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "matrix approximation"
+                    },
+                    {
+                      "term": "weight update"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S2",
+            "level": "route_2",
+            "purpose": "Find direct evidence for adapting pretrained language models by freezing their original weights and training a low-rank additive update.",
+            "verify_on_read": "Verify that the pretrained weights remain fixed, that the learned update is added to the original weights, and that the update is parameterized by two matrices whose product is low rank.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "term": "pretrained language model"
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "low-rank adaptation"
+                    },
+                    {
+                      "term": "parameter-efficient fine-tuning"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "strategy_id": "S3",
+            "level": "route_3",
+            "purpose": "Find related methods that obtain efficient adaptation by adding trainable low-rank components to Transformer projection layers, even if they use a different parameterization or terminology.",
+            "verify_on_read": "Inspect which Transformer linear projections receive trainable components, how those components combine with the frozen projection weights, and whether the resulting update is low rank.",
+            "expression": {
+              "op": "AND",
+              "children": [
+                {
+                  "term": "Transformer"
+                },
+                {
+                  "op": "OR",
+                  "children": [
+                    {
+                      "term": "low-rank update"
+                    },
+                    {
+                      "term": "low-rank adapters"
+                    },
+                    {
+                      "term": "low-rank modules"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ranking": [
+        "1904.09841",
+        "2106.04647",
+        "2010.04205",
+        "1501.00199",
+        "2106.04489",
+        "1910.08652",
+        "0909.4061",
+        "1710.00617"
+      ]
+    }
+  }
+}

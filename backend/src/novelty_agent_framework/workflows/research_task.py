@@ -30,6 +30,7 @@ from ..tools import EvidenceCardBuilder, ResearcherToolRegistry
 from ..tools.evidence_checkpoint import EvidenceCheckpointSession, EvidenceCheckpointRegistry
 from .candidate_audit import build_candidate_audit
 from .research_reading_policy import ResearchReadingPolicy
+from ..schemas.route_provenance import RouteGuidance
 from ..tools.recovery_registry import RecoveryToolRegistry
 from ..schemas.failures import FailureEvent, FailureScope, FailureCode, make_failure
 
@@ -77,8 +78,11 @@ class TaskResearcherConfig:
     runtime_state_projection: bool = False
     guided_reading: bool = False
     text_choices: bool = False
+    route_guidance: RouteGuidance = "candidate"
 
     def __post_init__(self) -> None:
+        if self.route_guidance not in {"none", "task", "candidate"}:
+            raise ValueError("unknown Researcher route_guidance")
         if self.text_choices and not self.guided_reading:
             raise ValueError("text_choices requires guided_reading=true")
         if self.guided_reading and self.enable_evidence_checkpoint:
@@ -109,8 +113,10 @@ class TaskResearcherWorkflow:
             model_client,
             tool_registry,
             action_policy_factory=(lambda registry, scope: ResearchReadingPolicy(
-                registry, scope, max_chars=min(self.config.max_chars_per_read, 16000)))
+                registry, scope, max_chars=min(self.config.max_chars_per_read, 16000),
+                route_guidance=self.config.route_guidance))
                 if self.config.guided_reading else None,
+            model_context_filter=(_hide_candidate_routes if self.config.route_guidance != "candidate" else None),
             config=ToolCallHarnessConfig(
                 round_budgets=self.config.guided_reading,
                 text_choices=self.config.text_choices,
@@ -133,7 +139,8 @@ class TaskResearcherWorkflow:
         if request.recovery is not None:
             registry = RecoveryToolRegistry(registry, request)
         harness = (ToolCallHarness(self.model_client, registry, config=self.harness.config,
-                                   action_policy_factory=self.harness.action_policy_factory)
+                                   action_policy_factory=self.harness.action_policy_factory,
+                                   model_context_filter=self.harness.model_context_filter)
                    if checkpoint or request.recovery is not None else self.harness)
         result, trace = await self._research(request, harness=harness)
         if checkpoint is not None:
@@ -303,7 +310,8 @@ class TaskResearcherWorkflow:
                 request.research_task.model_dump(mode="json"), ensure_ascii=False
             ),
             "search_plan_json": json.dumps(
-                _project_search_plan(request.search_plan), ensure_ascii=False
+                _project_search_plan(request.search_plan, self.config.route_guidance,
+                                     request.selected_strategy_ids), ensure_ascii=False
             ),
             "finish_schema_json": json.dumps(
                 ResearchFinishDraft.model_json_schema(), ensure_ascii=False
@@ -476,13 +484,26 @@ def _project_novelty_point(point: Any) -> dict:
     return payload
 
 
-def _project_search_plan(plan: PlanningResult) -> dict:
-    """Expose search expressions and reading criteria to the Researcher."""
+def _hide_candidate_routes(observation, context):
+    """Keep candidate-level discovery provenance in the raw observation only."""
+    if observation.tool_name != "database_search" or "results" not in context:
+        return context
+    return {**context, "results": [
+        {key: value for key, value in result.items() if key != "route_hits"}
+        for result in context["results"]
+    ]}
+
+
+def _project_search_plan(plan: PlanningResult, route_guidance: RouteGuidance = "candidate",
+                         selected_strategy_ids: tuple[str, ...] | None = None) -> dict:
+    """Show the Researcher the executable routes and configured task-level guidance."""
     if isinstance(plan, SearchPlanRoutes):
         return {"strategies": [
             {"strategy_id": route.strategy_id, "level": route.level, "expression": render_expression(route.expression),
-             "purpose": route.purpose, "verify_on_read": route.verify_on_read}
+             **({"purpose": route.purpose, "verify_on_read": route.verify_on_read}
+                if route_guidance != "none" else {})}
             for route in plan.strategies
+            if selected_strategy_ids is None or route.strategy_id in selected_strategy_ids
         ]}
     if isinstance(plan, SearchPlanV1):
         return {"strategies": [{"level": s.level, "expression": render_expression(s.expression)} for s in plan.strategies]}

@@ -142,11 +142,13 @@ class ToolCallHarness:
         *,
         config: ToolCallHarnessConfig | None = None,
         action_policy_factory: Callable[[Any, Any], ToolActionPolicy] | None = None,
+        model_context_filter: Callable[[ResearcherToolObservation, dict], dict] | None = None,
     ) -> None:
         self.model_client = model_client
         self.registry = registry
         self.config = config or ToolCallHarnessConfig()
         self.action_policy_factory = action_policy_factory
+        self.model_context_filter = model_context_filter
         if self.config.text_choices and action_policy_factory is None:
             raise ValueError("text_choices requires an action policy")
 
@@ -673,6 +675,8 @@ class ToolCallHarness:
                 model_context = self.registry.project_model_context(
                     tool_call.name, observation
                 )
+                if self.model_context_filter is not None:
+                    model_context = self.model_context_filter(observation, model_context)
                 if reused:
                     model_context = {**model_context, "reused_result": True,
                         "instruction": "同一任务和检索计划已执行过该来源，复用原结果，未重新请求数据库。读取已有候选或更换来源；无证据则如实收尾。"}

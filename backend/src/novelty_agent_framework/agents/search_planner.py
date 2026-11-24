@@ -1,4 +1,4 @@
-"""Search planning agents for literature searches and legacy supplements."""
+"""Search planning agents for initial searches and follow-up research."""
 
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ from ..response_language import with_chinese_explanations
 from ..core.failure_classification import model_failure_code
 from ..core.planner_repair import PlannerRepairHarness
 from ..core.planner_harness import PlannerHarness, load_rules
+from ..core.recovery_planning import TRIGGER_TASK_TYPES
 from ..schemas.plan_reader import PlanningResult
 from ..schemas.planner_v1 import ConceptDraftSet, HAN, RouteDraftSet, StrategyChoices
 from ..ports import SearchPlanner
@@ -452,12 +453,12 @@ class SearchPlannerAgent(LegacySearchPlannerAgent):
         self._stage_prompts = self._prompts or PromptLibrary(Path(__file__).parents[1] / "prompts")
 
     async def _plan(self, point, task, *, use_async_client):
-        if task.task_type != "literature_search":
-            return await super()._plan(point, task, use_async_client=use_async_client)
-        harness = PlannerHarness(self, point, task, asynchronous=use_async_client)
-        if self.strategy_mode == "independent_routes":
-            return await harness.run_routes()
-        return await harness.run()
+        initial = task.task_type == "literature_search"
+        if self.strategy_mode == "independent_routes" and (initial or task.task_type in TRIGGER_TASK_TYPES.values()):
+            return await PlannerHarness(self, point, task, asynchronous=use_async_client).run_routes()
+        if initial:
+            return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()
+        return await super()._plan(point, task, use_async_client=use_async_client)
 
     def _stage_request(self, stage, payload):
         if stage == "translate":
@@ -498,13 +499,18 @@ class SearchPlannerAgent(LegacySearchPlannerAgent):
             model_input = {k: payload[k] for k in ("novelty_point", "scope", "rules", "repair") if k in payload}
         prompt = self._stage_prompts.render(self.stage_prompt_names[stage],
             payload=json.dumps(model_input, ensure_ascii=False), schema=json.dumps(schema))
+        system = prompt.system
+        if stage == "routes" and "follow_up" in payload:
+            system += ("\nUse the assigned task and the remaining evidence gap to choose the three follow-up "
+                       "routes. Use prior query outcomes to decide which terms or relationships to change. "
+                       "Historical text from a different search language may be translated.")
         if payload.get("task", {}).get("language") == "en" and any(
-                HAN.search(text) for text in (prompt.system, prompt.user)):
+                HAN.search(text) for text in (system, prompt.user)):
             raise ValueError("English planning prompts and rules must be free of untranslated text")
         response_format = {"type": "json_schema", "json_schema": {
             "name": f"planner_{stage}", "strict": True, "schema": schema}}
         options = replace(self.model_options, tools=(), tool_choice="none", response_format=response_format)
-        return [ChatMessage(role="system", content=prompt.system), ChatMessage(role="user", content=prompt.user)], options
+        return [ChatMessage(role="system", content=system), ChatMessage(role="user", content=prompt.user)], options
 
     def _stage_output(self, name, response):
         raw = self._parse_model_response(response)

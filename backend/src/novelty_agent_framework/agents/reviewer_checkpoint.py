@@ -137,17 +137,19 @@ def _configuration(reviewer):
     # New card-only controls do not affect recovery of already frozen card facts.
     # Outcome selection changes the summary wire even when prompts are frozen.
     summary_config = {key: value for key, value in asdict(reviewer.config).items()
-                      if key not in {'controlled_reading', 'support_prompt_name'}}
+                      if key not in {'controlled_reading', 'support_prompt_name', 'planner_reading_guidance'}}
     return {'reviewer': summary_config, 'model_options': selected, 'model_identity':identity,
             'summary_contract_version': 'selected_outcome_v1',
             'summary_prompt_sha256': hashlib.sha256(reviewer._summary_checkpoint_prompt().encode()).hexdigest()}
 
 
 class ReviewerSummaryCheckpoint:
-    def __init__(self, request, *, output_root, run_id, checkpoint_id):
+    def __init__(self, request, *, output_root, run_id, checkpoint_id, include_card_questions=True):
         if not run_id or not re.fullmatch('[0-9a-f]{32}', checkpoint_id):
             raise ValueError('explicit run_id and UUID checkpoint_id are required')
         self.request = NoveltyPointReviewRequest.model_validate(request).model_copy(deep=True)
+        if not include_card_questions:
+            self.request.planner_reading_questions.clear()
         self.output_root, self.run_id, self.checkpoint_id = Path(output_root), run_id, checkpoint_id
         # Empty guidance must resolve to the same checkpoint as a historical request.
         excluded = set() if self.request.planner_reading_questions else {'planner_reading_questions'}
@@ -158,7 +160,8 @@ class ReviewerSummaryCheckpoint:
 
     @classmethod
     def create(cls, reviewer, request, rows, *, output_root, run_id):
-        session = cls(request, output_root=output_root, run_id=run_id, checkpoint_id=uuid.uuid4().hex)
+        session = cls(request, output_root=output_root, run_id=run_id, checkpoint_id=uuid.uuid4().hex,
+                      include_card_questions=reviewer.accepts_planner_reading_questions)
         rows = _rows(session.request, rows)
         sources = _source_snapshot(session.request, rows, output_root)
         payload = {'schema_version': 1, 'checkpoint_id': session.checkpoint_id,
@@ -174,7 +177,8 @@ class ReviewerSummaryCheckpoint:
 
     @classmethod
     def load(cls, reviewer, request, *, output_root, run_id, checkpoint_id):
-        session = cls(request, output_root=output_root, run_id=run_id, checkpoint_id=checkpoint_id)
+        session = cls(request, output_root=output_root, run_id=run_id, checkpoint_id=checkpoint_id,
+                      include_card_questions=reviewer.accepts_planner_reading_questions)
         payload = json.loads(session.path.read_text(encoding='utf-8'))
         checksum = payload.pop('content_sha256', None)
         if checksum != digest(payload) or payload.get('schema_version') != 1:

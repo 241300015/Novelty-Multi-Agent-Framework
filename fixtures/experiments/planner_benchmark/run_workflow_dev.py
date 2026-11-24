@@ -37,7 +37,6 @@ def main():
                             "full_text": case["novelty_point"], "references": []})
 
     profile = json.loads(PROFILE.read_text(encoding="utf-8"))
-    profile["search_planner"]["strategy_mode"] = "independent_routes"
     profile["project"].setdefault("workflow", {}).update(
         research_languages=["en"], max_rounds=1, max_concurrency=1,
     )

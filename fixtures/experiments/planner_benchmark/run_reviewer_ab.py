@@ -128,7 +128,9 @@ async def replay_model(label, arms, frozen, source, out):
     from novelty_agent_framework.schemas.research import NoveltyPointReviewRequest
 
     profile = ROOT / "config/profiles" / (PROFILES[label] + ".json")
-    config = load_application_config(profile_path=profile)
+    # In this paired experiment the question's presence in each card request
+    # controls the treatment independently of the deployment profile.
+    config = load_application_config(profile_path=profile, overrides={"reviewer": {"planner_reading_guidance": True}})
     alias = config.reviewer.model.alias
     model = config.models[alias].model
     results = []

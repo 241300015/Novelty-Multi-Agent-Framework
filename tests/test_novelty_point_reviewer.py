@@ -148,6 +148,20 @@ def _reviewer(client, reader):
     )
 
 
+@pytest.mark.parametrize("enabled", [False, True])
+def test_planner_guidance_reaches_only_enabled_legacy_single_card_calls(enabled):
+    question = "Which stage synchronizes the updates?"
+    request = _request()
+    request.planner_reading_questions[request.cards[0].card_id] = [question]
+    client = ScriptedClient(*[ModelResponse(content=_review_json()) for _ in range(2)])
+    reviewer = NoveltyEvidenceReviewer(client, config=EvidenceReviewerConfig(
+        controlled_reading=False, planner_reading_guidance=enabled))
+    asyncio.run(reviewer.review_card(request))
+    assert (question in client.calls[0][0][1].content) == enabled
+    asyncio.run(reviewer.review(request))
+    assert question not in client.calls[-1][0][1].content
+
+
 def test_batch_reviewer_reader_checks_each_artifact_scope():
     reader = RecordingReader()
     tool = ReviewerReaderTool(reader)

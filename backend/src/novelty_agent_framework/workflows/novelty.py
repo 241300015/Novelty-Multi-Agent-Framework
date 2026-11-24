@@ -739,6 +739,8 @@ class NoveltyWorkflow:
                 two_stage = callable(getattr(self.services.reviewer, "review_card", None)) and callable(
                     getattr(self.services.reviewer, "summarize_reviews", None)
                 )
+                include_card_questions = two_stage and getattr(
+                    self.services.reviewer, "accepts_planner_reading_questions", True)
                 if two_stage:
                     card_reviews = [
                         {"index": index, "card_id": card.card_id,
@@ -819,7 +821,7 @@ class NoveltyWorkflow:
                         cards=point_cards,
                         planner_reading_questions=reading_questions_for_cards(
                             point_cards, state.get("task_research_results", []), run_id=state.get("run_id")
-                        ),
+                        ) if include_card_questions else {},
                         evidence=[
                             evidence_by_id[evidence_id]
                             for evidence_id in requested_ids

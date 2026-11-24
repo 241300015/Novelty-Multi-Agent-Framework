@@ -55,11 +55,22 @@ PYTHONPATH=backend/src:. python scripts/inspect_config.py \
 
 arXiv 默认使用现有网页检索通道（`search_transport: "web"`），PaperInput/Web 启动时的参考文献初始化也读取同一份 Provider 配置。需要 API 时，显式设置 `researcher.tools.database_search.providers.arxiv.search_transport` 为 `"api"`。已有参考文献缓存继续复用。
 
+### Luna 的检索规划与阅读提示
+
+选择 [Luna profile](profiles/openai-gpt6-luna.json) 后，正式工作流使用 `search_planner.strategy_mode=independent_routes`。Planner 从技术对象、操作及其作用出发，在一次路线生成调用中给出三条查询。每条包含检索目的 `purpose`、可执行检索式和读到文献后要核实的 `verify_on_read`。需要重新规划查询、追查证据缺口或补充技术特征时，Planner 还会收到已执行的查询、候选数和当前要解决的缺口。已有定向恢复计划仍按原范围执行。缺少所需英文输入时，Planner 可先补译。程序负责绑定查新点、任务与路线编号，检索器执行查询并记录命中作品与名次。
+
+| 配置 | Luna 取值 | 模型能看到什么 |
+| --- | --- | --- |
+| `researcher.route_guidance` | `task` | 任务说明中包含路线目的和核验项。`none` 仅提供执行查询所需的信息，`candidate` 还在候选和读页时显示对应路线与名次。 |
+| `reviewer.planner_reading_guidance` | `false` | 单卡 Reviewer 按查新点和引文独立判断。设为 `true` 可在单卡输入中附上该卡作品命中路线的核验项。 |
+
+路线归属随调研结果存档，可追溯到来源、作品和名次。核验项只用于指导阅读，进入证据卡的引文必须能在实际读过的材料中定位。两项配置分别控制对应角色的模型输入。点级综合使用已评卡片与证据，Reader 和 Provider 沿用原有工具接口。[固定候选对照及依据](../fixtures/experiments/planner_benchmark/runs/diagnostics/2026-11-24-researcher-budget-and-fields.md)
+
 ### Researcher 的分轮预算
 
-开启 `researcher.harness.guided_reading` 后，Harness 按 Planner 的原始策略依次执行最多三轮：保留全部策略、移除 strict、再移除 medium。每轮独立使用 `harness.per_tool_limits` 中各工具的调用额度。例如 `database_search: 8` 表示每轮最多 8 次调用，三轮合计最多 24 次，不再共用 8 次；Reader 等工具使用同样的分轮计数规则。没有有效策略的轮次不会创建，也不会领取额度。
+开启 `researcher.harness.guided_reading` 后，独立路线在一轮中执行。三档 Planner 则依次执行最多三轮，先保留全部策略，再移除 strict，最后移除 medium。每轮独立使用 `harness.per_tool_limits` 中各工具的调用额度。例如 `database_search: 8` 表示每轮最多 8 次调用，三轮合计最多 24 次。Reader 等工具使用相同的分轮计数规则。
 
-摘要读取和全文获取计入文献所属的轮次。停止检索后集中阅读正文时，仍扣除各正文原轮次的 Reader 额度，不会把所有正文都算到第三轮。失败的工具执行也扣额度；同轮额度用尽后仍按既有机制结束探索并收尾，不能借用其他轮次的额度。
+摘要读取和全文获取计入文献所属轮次，延后阅读的正文也消耗原轮次的 Reader 额度。数据库额度用尽后，菜单隐藏后续获取动作，Researcher 可以继续阅读剩余摘要和已取得的正文。失败的工具执行也计入额度。
 
 为避免任务总额度继续把三轮截成一轮，Harness 的模型轮次、总工具调用次数、总读取字符数上限按实际可执行轮数扩大。例如三轮时，基础配置的 28 个模型轮次、24 次工具调用、192000 个读取字符，对应任务上限为 84、72、576000。这些是任务级总上限；各工具仍另外受每轮次数约束。补检恢复指令只获得一轮额度；未启用 guided reading 的旧入口维持原任务级语义。运行级的模型调用、物理数据库请求、截止时间等硬限制保持有效，不会自动放大。
 

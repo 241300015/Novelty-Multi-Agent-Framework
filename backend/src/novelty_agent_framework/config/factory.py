@@ -355,6 +355,7 @@ def build_workflow(
             models=registry,
             config=EvidenceReviewerConfig(
                 controlled_reading=bool(reviewer_cfg.get("controlled_reading", True)),
+                planner_reading_guidance=reviewer_cfg.get("planner_reading_guidance", True),
                 support_prompt_name=str(reviewer_cfg.get("support_prompt", "reviewer/review_support")),
                 enabled=True,
                 model_alias=str(reviewer_cfg.get("model", "reviewer")),
@@ -449,6 +450,7 @@ def build_workflow(
         EvidenceCardBuilder(store),
         prompts=prompts,
         config=TaskResearcherConfig(
+            route_guidance=researcher_runtime.get("route_guidance", "candidate"),
             runtime_state_projection=bool(budget_cfg.get("runtime_state_projection", False)),
             guided_reading=bool(budget_cfg.get("guided_reading", False)),
             text_choices=bool(budget_cfg.get("text_choices", False)),
@@ -657,6 +659,7 @@ def _build_workflow_from_application_config(
                 enabled=True,
                 model_alias=config.reviewer.model.alias,
                 controlled_reading=config.reviewer.controlled_reading,
+                planner_reading_guidance=config.reviewer.planner_reading_guidance,
                 support_prompt_name=config.reviewer.support_prompt,
                 temperature=config.reviewer.model.temperature,
                 max_cards_per_call=config.reviewer.max_cards_per_call,
@@ -735,6 +738,7 @@ def _build_workflow_from_application_config(
         EvidenceCardBuilder(store),
         prompts=prompts,
         config=TaskResearcherConfig(
+            route_guidance=researcher.route_guidance,
             runtime_state_projection=researcher.harness.runtime_state_projection,
             guided_reading=researcher.harness.guided_reading,
             text_choices=researcher.harness.text_choices,

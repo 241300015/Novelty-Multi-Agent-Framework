@@ -1,11 +1,16 @@
 """Connect selected search results to the routes of one bound plan."""
 
+from typing import Literal
+
 from pydantic import Field
 
 from .domain import StrictModel
 from .plan_reader import PlanningResult
 from .planner_v1 import RouteLevel, SearchPlanRoutes
 from .references import ResearchBundle, SearchExecutionStatus
+
+
+RouteGuidance = Literal["none", "task", "candidate"]
 
 
 class RouteHit(StrictModel):

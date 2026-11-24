@@ -179,6 +179,7 @@ class EvidenceReviewerConfig:
     summary_max_calls: int = 6
     summary_max_rechecks: int = 2
     summary_max_recheck_chars: int = 32_000
+    planner_reading_guidance: bool = True
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.temperature <= 2.0:
@@ -274,6 +275,9 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
         user += "\n固定特征 ID：\n" + json.dumps(_feature_catalog(request.novelty_point), ensure_ascii=False)
         if card_only:
             system += "\n" + self._render_instruction("reviewer/review_card", _CARD_FALLBACK)
+            guidance = self._card_reading_guidance(request)
+            if guidance:
+                user += "\n" + json.dumps(guidance, ensure_ascii=False)
         system += "\n" + _EVIDENCE_BOUNDARY
         phase = "model"
         try:
@@ -374,6 +378,22 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
                 f"Reviewer 无法完成可靠判定：{type(exc).__name__}: {exc}"[:500],
                 cause=_review_failure_cause(exc),
             ).model_copy(update={"execution_issues": [_review_exception_issue(exc, request, phase)]})
+
+    @property
+    def accepts_planner_reading_questions(self) -> bool:
+        return self.config.planner_reading_guidance
+
+    def _card_reading_guidance(self, request: NoveltyPointReviewRequest) -> dict:
+        questions = request.planner_reading_questions.get(request.cards[0].card_id)
+        if not self.accepts_planner_reading_questions or not questions:
+            return {}
+        return {"planner_reading_guidance": {
+            "source": "search_planner",
+            "question": "下面是 Planner 提出的待核对事项。逐项阅读这篇参考文献的原文："
+                        "哪些细节有原文支持，哪些与原文相反，哪些在已读材料中未说明？"
+                        "关系判断和引用仅以当前可选的原文证据为依据。",
+            "items_to_check": questions,
+        }}
 
     async def review_card(self, request: NoveltyPointReviewRequest) -> ReviewerSupportReview | NoveltyPointReview:
         """Assess one Card's support; retain an explicit legacy compatibility path."""

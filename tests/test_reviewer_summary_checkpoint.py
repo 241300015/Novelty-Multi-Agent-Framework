@@ -70,8 +70,10 @@ def test_new_card_only_options_do_not_invalidate_historical_summary_recovery(tmp
     request, reviewer, client, rows, _ = setup_case(tmp_path)
     assert "controlled_reading" not in _configuration(reviewer)["reviewer"]
     assert "support_prompt_name" not in _configuration(reviewer)["reviewer"]
+    assert "planner_reading_guidance" not in _configuration(reviewer)["reviewer"]
     first = asyncio.run(reviewer.summarize_with_checkpoint(request, rows, output_root=tmp_path, run_id="legacy"))
-    reviewer.config = replace(reviewer.config, controlled_reading=True, support_prompt_name="unused/new-card-prompt")
+    reviewer.config = replace(reviewer.config, controlled_reading=True, support_prompt_name="unused/new-card-prompt",
+                              planner_reading_guidance=False)
     recovered = asyncio.run(reviewer.recover_summary(request, output_root=tmp_path,
         run_id="legacy", checkpoint_id=first.checkpoint_id))
     assert recovered.status == "completed"
@@ -92,6 +94,17 @@ def test_card_guidance_preserves_historical_checkpoint_address(tmp_path):
     with pytest.raises(FileNotFoundError):
         ReviewerSummaryCheckpoint.load(reviewer, guided, output_root=tmp_path,
             run_id="legacy", checkpoint_id=checkpoint.checkpoint_id)
+    with_questions = ReviewerSummaryCheckpoint.create(reviewer, guided, rows, output_root=tmp_path, run_id="legacy")
+    assert with_questions.payload["request"]["planner_reading_questions"] == guidance
+    assert ReviewerSummaryCheckpoint.load(reviewer, guided, output_root=tmp_path,
+        run_id="legacy", checkpoint_id=with_questions.checkpoint_id).identity == with_questions.identity
+
+    reviewer.config = replace(reviewer.config, planner_reading_guidance=False)
+    without_questions = ReviewerSummaryCheckpoint.create(reviewer, guided, rows, output_root=tmp_path, run_id="legacy")
+    assert without_questions.identity == checkpoint.identity
+    assert ReviewerSummaryCheckpoint.load(reviewer, guided, output_root=tmp_path,
+        run_id="legacy", checkpoint_id=checkpoint.checkpoint_id).identity == checkpoint.identity
+    assert guided.planner_reading_questions == guidance
 
 
 @pytest.mark.parametrize('incremental',[False,True])

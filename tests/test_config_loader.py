@@ -118,6 +118,21 @@ def test_independent_routes_reaches_typed_and_legacy_planners():
         assert planner.stage_prompt_names["routes"] == "search_planner/routes"
 
 
+def test_luna_workflow_uses_independent_routes_and_scoped_guidance():
+    profile = Path(__file__).resolve().parents[1] / "config/profiles/openai-gpt6-luna.json"
+    for overrides, visibility, review in (
+        ({}, "task", False),
+        ({"researcher": {"route_guidance": "none"},
+          "reviewer": {"planner_reading_guidance": True}}, "none", True),
+    ):
+        config = load_application_config(profile_path=profile, environ={}, overrides=overrides)
+        for settings in (config, legacy_shape(config)):
+            services = build_workflow(settings).services
+            assert services.search_planner.strategy_mode == "independent_routes"
+            assert services.task_researcher.config.route_guidance == visibility
+            assert services.reviewer.config.planner_reading_guidance is review
+
+
 def test_default_text_llm_roles_are_unified_on_local_qwen():
     config = load_application_config(environ={})
     aliases = {

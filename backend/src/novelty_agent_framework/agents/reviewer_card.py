@@ -130,15 +130,7 @@ async def review_controlled_card(reviewer, request):
             "evidence": reviewer_model_view([e.model_dump(mode="json") for e in request.evidence
                                                if e.evidence_id in policy.ledger.choices()]),
             "feature_catalog": feature_catalog(request.novelty_point)})
-        questions = request.planner_reading_questions.get(request.cards[0].card_id)
-        if questions:
-            model_input["planner_reading_guidance"] = {
-                "source": "search_planner",
-                "question": "下面是 Planner 提出的待核对事项。逐项阅读这篇参考文献的原文："
-                            "哪些细节有原文支持，哪些与原文相反，哪些在已读材料中未说明？"
-                            "关系判断和引用仅以当前可选的原文证据为依据。",
-                "items_to_check": questions,
-            }
+        model_input.update(reviewer._card_reading_guidance(request))
         user = json.dumps(model_input, ensure_ascii=False)
         _record_review_event("reviewer_case_start", request, {"actual_model_input": {"system": system, "user": user},
             "draft_schema": schema, "harness_state": state()})

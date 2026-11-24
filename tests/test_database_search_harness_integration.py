@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import pytest
 
 from backend.env import ModelResponse, ModelToolCall
 
@@ -17,6 +18,7 @@ from novelty_agent_framework.schemas import (
     SearchStrategy,
     TaskResearchRequest,
 )
+from novelty_agent_framework.schemas.failures import RecoveryDecision
 from novelty_agent_framework.tools import (
     BrowserTool,
     EvidenceCardBuilder,
@@ -33,7 +35,7 @@ from novelty_agent_framework.tools.database_search import (
 )
 from novelty_agent_framework.tools.web_search_backend import SearchBackendResult, SearchHit
 from novelty_agent_framework.workflows import TaskResearcherConfig, TaskResearcherWorkflow
-from conftest import minimal_search_plan
+from conftest import independent_route_plan, minimal_search_plan
 
 DB_TEXT = "Database abstract supports temporal graph summarization."
 WEB_TEXT = "Web page confirms the documented baseline behavior."
@@ -259,6 +261,50 @@ def test_single_task_uses_scope_plan_without_legacy_planner(tmp_path):
     ] == request.search_plan.strategies[0].strategy_id
     assert len(result.read_results) == 1
     assert len(result.evidence_cards) == 1
+
+
+@pytest.mark.parametrize("mode", ["none", "task", "candidate"])
+@pytest.mark.parametrize(("guided", "text_choices"), [(False, False), (True, False), (True, True)])
+@pytest.mark.parametrize("recovering", [False, True])
+def test_route_guidance_limits_model_messages_and_keeps_actual_discovery(tmp_path, mode, guided, text_choices, recovering):
+    from test_research_reading_policy import MenuModel
+    from test_task_researcher_workflow import scope
+
+    plan = independent_route_plan()
+    retry = RecoveryDecision(point_id=plan.novelty_point_id, action="retry_request",
+                             source_id="demo", reason="Retry the selected route") if recovering else None
+    request = scope().model_copy(update={"search_plan": plan, "selected_strategy_ids": ("S2",), "recovery": retry})
+    store = ReferenceStore(tmp_path)
+    retrieval = StructuredSourceRetrievalTool(source=RetrievalSource(
+        source_id="demo", query_adapter=DemoQueryAdapter(), search_tool=DatabaseBackend()), reference_store=store)
+    registry = ResearcherToolRegistry([DatabaseSearchTool({"demo": retrieval}, store),
+                                       ReaderTool(ReferenceArtifactReaderTool(store))])
+    model = MenuModel(native=not text_choices) if guided else DatabaseReaderModel()
+    requests = []
+
+    class Capture:
+        async def acomplete(self, messages, *, options):
+            requests.append("\n".join([*(message.content or "" for message in messages),
+                                        *(tool.description for tool in options.tools)]))
+            return await model.acomplete(messages, options=options)
+
+    workflow = TaskResearcherWorkflow(Capture(), registry, EvidenceCardBuilder(store),
+        config=TaskResearcherConfig(guided_reading=guided, text_choices=text_choices, route_guidance=mode))
+    result = asyncio.run(workflow.ainvoke(request))
+    assert result.status.value == "completed"
+    assert len(result.read_results) == 1
+    (execution,) = result.research_bundles[0].search_executions
+    assert execution.parameters["strategy_id"] == "S2"
+    assert execution.results[0].rank == 1
+    selected = plan.strategies[1]
+    assert selected.expression.term in requests[0]
+    assert (selected.purpose in requests[0]) == (mode != "none")
+    assert (selected.verify_on_read in requests[0]) == (mode != "none")
+    wire = "\n".join(requests)
+    assert all(route.expression.term not in wire for route in (plan.strategies[0], plan.strategies[2]))
+    assert ('"route_hits"' in wire) == (mode == "candidate")
+    assert ('"reading_guidance"' in wire) == (guided and mode == "candidate")
+    assert ("route_2/#1" in wire) == (guided and mode == "candidate")
 
 
 def test_scripted_four_tool_chain_shares_handles_and_builds_evidence(tmp_path):

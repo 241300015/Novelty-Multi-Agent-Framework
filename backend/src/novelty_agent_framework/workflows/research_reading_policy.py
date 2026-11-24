@@ -8,6 +8,7 @@ from __future__ import annotations
 from ..schemas.failures import FailureCode as C, CodedFailure
 from ..schemas.plan_reader import ExpressionPlan
 from ..schemas.planner_v1 import SearchPlanRoutes
+from ..schemas.route_provenance import RouteGuidance
 
 import json
 from dataclasses import dataclass
@@ -23,10 +24,11 @@ class _Action:
 
 
 class ResearchReadingPolicy:
-    def __init__(self, registry, scope, *, max_chars=8000):
+    def __init__(self, registry, scope, *, max_chars=8000, route_guidance: RouteGuidance = "candidate"):
         self.registry = registry
         self.scope = scope
         self.max_chars = max_chars
+        self.route_guidance = route_guidance
         self.sources = (tuple(registry.get("database_search").tools_by_source)
                         if "database_search" in registry.names else ())
         self.candidates = {}
@@ -166,6 +168,8 @@ class ResearchReadingPolicy:
                     ranks[strategy_id] = min(ranks.get(strategy_id, hit["rank"]), hit["rank"])
 
     def _route_hits(self, artifact_id):
+        if self.route_guidance != "candidate":
+            return []
         ranks = self.route_ranks_by_work.get(self.work_by_artifact.get(artifact_id), {})
         return [{"strategy_id": sid, "level": route.level, "rank": ranks[sid],
                  "verify_on_read": route.verify_on_read}

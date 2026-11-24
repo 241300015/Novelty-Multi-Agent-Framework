@@ -288,7 +288,7 @@ def test_review_question_follows_only_the_card_produced_from_the_observed_route(
         async def review_card(self, request):
             from novelty_agent_framework.schemas import ReviewerSupportReview
             card = request.cards[0]
-            received[card.card_id] = request.planner_reading_questions
+            received[card.card_id] = request
             return ReviewerSupportReview(novelty_point_id="NP1", status="reviewed",
                 support_status="needs_verification", support_reason="核验", harness_state={"stage":"complete"})
 
@@ -313,10 +313,26 @@ def test_review_question_follows_only_the_card_produced_from_the_observed_route(
     ]
     archived = json.loads((workflow.output_root / "review/research-runs/NP1/T1/attempt-2.json").read_text())
     assert archived["card_route_origins"] == scoped.model_dump()["card_route_origins"]
-    asyncio.run(workflow._review_evidence({
-        **_state(cards), **task_state, "validator_accepted_cards":cards, "run_id":"run"
-    }))
-    assert received == {"e":{"e":[question]}, "c":{}, "o":{}}
+    review_state = {**_state(cards), **task_state, "validator_accepted_cards":cards, "run_id":"run"}
+    asyncio.run(workflow._review_evidence(review_state))
+    assert {cid: req.planner_reading_questions for cid, req in received.items()} == {
+        "e":{"e":[question]}, "c":{}, "o":{}}
+    # Exercise both wire projections with the same producer-bound card and archived route.
+    from test_reviewer_controlled_reading import ChoosingClient, reviewer
+    for enabled in (False, True):
+        client = ChoosingClient(read=False)
+        reviewed = asyncio.run(reviewer(client, planner_reading_guidance=enabled).review_card(received["e"]))
+        assert reviewed.status.value == "reviewed"
+        model_input = json.loads(client.calls[0][0][1].content)
+        guidance = model_input.pop("planner_reading_guidance", None)
+        assert (guidance["items_to_check"] if guidance else []) == ([question] if enabled else [])
+        assert question not in json.dumps(model_input)
+    assert received["e"].planner_reading_questions == {"e": [question]}
+    workflow.services.reviewer.accepts_planner_reading_questions = False
+    received.clear()
+    asyncio.run(workflow._review_evidence(review_state))
+    assert {cid: req.planner_reading_questions for cid, req in received.items()} == {"e": {}, "c": {}, "o": {}}
+    assert scoped.card_route_origins["e"][0].reading_question == question
     assert result.evidence_cards == cards
 
     assert reading_questions_for_cards(cards, [scoped], run_id="another") == {}

@@ -30,7 +30,6 @@ ARCHIVES = {
     "dev-02": WORKFLOW / "20261124T035102564616Z-dev-02/runs/0001/dev-02",
 }
 MATERIALS = ROOT / "outputs/planner_benchmark/researcher-ab/frozen-materials"
-ORIGINAL_INSTRUCTION = "Use each route's purpose and verify_on_read criteria to assess the material you read."
 CONDITIONAL_INSTRUCTION = ("When a route's purpose and verify_on_read criteria are provided, "
                            "use them to assess the material you read.")
 
@@ -99,9 +98,8 @@ class PairedResearcher(TaskResearcherWorkflow):
 
     def _render_prompt(self, request, **kwargs):
         system, user = super()._render_prompt(request, **kwargs)
-        if system.count(ORIGINAL_INSTRUCTION) != 1:
+        if system.count(CONDITIONAL_INSTRUCTION) != 1:
             raise RuntimeError("The route instruction changed; verify the experimental projection")
-        system = system.replace(ORIGINAL_INSTRUCTION, CONDITIONAL_INSTRUCTION)
         plan = _project_search_plan(request.search_plan)
         raw = json.dumps(plan, ensure_ascii=False)
         if user.count(raw) != 1:
@@ -183,7 +181,7 @@ def build_trial(request, model, condition, folder):
     point = request.novelty_point.point_id
     stage_root = folder / case / point
     profile = ROOT / "config/profiles" / (PROFILES[model] + ".json")
-    config = load_application_config(profile_path=profile)
+    config = replay_config(profile)
     historical = read(archive.parent / "effective-config.json")["researcher"]
     assert config.researcher.harness.model_dump(mode="json") == historical["harness"]
     assert config.researcher.tools.reader.model_dump(mode="json") == historical["tools"]["reader"]
@@ -213,10 +211,15 @@ def menu_signature(policy):
     return {key: (action.name, action.arguments) for key, action in policy.actions.items()}
 
 
+def replay_config(profile):
+    # Each arm projects a different subset of the full candidate guidance.
+    return load_application_config(profile_path=profile, overrides={"researcher": {"route_guidance": "candidate"}})
+
+
 def configuration_receipt(tasks):
     setup = {}
     for model, profile in PROFILES.items():
-        config = load_application_config(profile_path=ROOT / "config/profiles" / (profile + ".json"))
+        config = replay_config(ROOT / "config/profiles" / (profile + ".json"))
         alias = config.researcher.model.alias
         setup[model] = {"model": config.models[alias].model,
                         "model_profile_sha256": digest(config.models[alias].model_dump(mode="json")),

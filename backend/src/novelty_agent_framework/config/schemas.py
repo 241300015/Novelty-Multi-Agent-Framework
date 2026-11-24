@@ -6,6 +6,8 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
+from ..schemas.route_provenance import RouteGuidance
+
 
 class ConfigModel(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
@@ -154,6 +156,7 @@ class ResearcherToolsConfig(ConfigModel):
 
 class ResearcherConfig(ConfigModel):
     version: int = Field(ge=1)
+    route_guidance: RouteGuidance = "candidate"
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)
     harness: HarnessConfig
@@ -196,6 +199,7 @@ class ReviewerConfig(ConfigModel):
     version: int = Field(ge=1)
     enabled: bool = True
     controlled_reading: bool = True
+    planner_reading_guidance: bool = True
     support_prompt: str = Field(default="reviewer/review_support", min_length=1)
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)

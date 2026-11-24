@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from copy import deepcopy
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -33,6 +34,48 @@ def load_rules(path=None):
     if type(reserve) is not int or reserve < 0:
         raise ValueError("broad_alias_reserve must be a nonnegative integer")
     return rules
+
+
+def _follow_up_facts(context):
+    """Keep search outcomes and the assigned gap, omitting internal coordination handles."""
+    def records(value):
+        return [row for row in value if isinstance(row, dict)] if isinstance(value, list) else []
+
+    def select(record, *strings, counts=(), lists=()):
+        if not isinstance(record, dict):
+            return {}
+        selected = {key: record[key] for key in strings if isinstance(record.get(key), str)}
+        for key in counts:
+            value = record.get(key)
+            if type(value) is int and value >= 0:
+                selected[key] = value
+        for key in lists:
+            value = record.get(key)
+            if isinstance(value, list):
+                selected[key] = [item for item in value if isinstance(item, str)]
+        return selected
+
+    decision = select(context.get("decision"), "action", "reason", "review_reason",
+                      lists=("trigger_codes", "missing_feature_ids", "missing_aspects", "suggested_focus"))
+    attempts = []
+    for attempt in records(context.get("previous_attempts")):
+        previous = select(attempt, "task_type", "language", "description", "status",
+                          counts=("attempt", "produced_card_count"), lists=("failure_codes",))
+        previous["searches"] = [select(search, "source_id", "query", "status", counts=("candidate_count",))
+                                for search in records(attempt.get("searches"))]
+        attempts.append(previous)
+    return {**select(context, "legacy_raw_context"), "decision": decision, "previous_attempts": attempts,
+            "count_gaps": [select(gap, counts=("required_card_count", "valid_card_count"))
+                           for gap in records(context.get("count_gaps"))]}
+
+
+def _han_text_slots(node):
+    """Locate prose in the copied supplement facts for the same translation call as the claim."""
+    for key, value in (node.items() if isinstance(node, dict) else enumerate(node)):
+        if isinstance(value, (list, dict)):
+            yield from _han_text_slots(value)
+        elif isinstance(value, str) and HAN.search(value):
+            yield node, key
 
 
 def _strategy_recovery_candidates(choices, catalog):
@@ -92,7 +135,6 @@ class PlannerHarness:
     def __init__(self, agent, point, task, *, asynchronous):
         self.agent, self.point, self.task = agent, point, task
         self.asynchronous = asynchronous
-        from copy import deepcopy
         self.rules = deepcopy(agent.planning_rules)
         self.calls = 0
         self.history = []
@@ -186,7 +228,7 @@ class PlannerHarness:
                     return recovered
         self.stop(stage, "attempt_limit", str(self.history[-1:] or "Insufficient planning budget"))
 
-    async def prepare(self, *, reserve=2):
+    async def prepare(self, *, reserve=2, follow_up=None):
         p, t = self.point, self.task
         if t.language not in ("zh", "en") or t.novelty_point_id != p.point_id:
             raise ValueError("Invalid planning language or task binding")
@@ -199,6 +241,9 @@ class PlannerHarness:
         if t.language == "en":
             source = {"claim": claim, "description": description}
             source.update({f"feature_{i}": v for i, v in enumerate(features)})
+            slots = list(_han_text_slots(follow_up or {}))
+            for i, (node, key) in enumerate(slots):
+                source[f"follow_up_{i}"] = node[key]
             english = {"claim": p.claim_en or (claim if not HAN.search(claim) else ""), "description": description}
             # An incomplete list has no reliable positional alignment. Translate from source.
             if not features or len(features) == len(p.technical_features_en):
@@ -224,13 +269,20 @@ class PlannerHarness:
             claim, description = english["claim"], english["description"]
             features = [english[k] for k in sorted((k for k in english if k.startswith("feature_")),
                                                    key=lambda k: int(k.split("_")[1]))]
+            for i, (node, key) in enumerate(slots):
+                node[key] = english[f"follow_up_{i}"]
         snapshot = {"novelty_point": {"claim": claim, "technical_features": features},
                     "task": {"language": t.language, "description": description, "task_type": t.task_type}}
+        if follow_up is not None:
+            snapshot["follow_up"] = follow_up
         self.record("language_preparation", "prepared_input", snapshot)
         return snapshot
 
     async def run_routes(self):
-        snapshot = await self.prepare(reserve=1)
+        follow_up = None
+        if self.task.task_type != "literature_search":
+            follow_up = _follow_up_facts(self.task.supplement_context or {})
+        snapshot = await self.prepare(reserve=1, follow_up=follow_up)
 
         def compile_candidate(draft):
             return draft.bind(task_id=self.task.task_id, novelty_point_id=self.point.point_id,

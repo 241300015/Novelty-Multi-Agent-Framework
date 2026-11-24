@@ -56,6 +56,16 @@ python fixtures/experiments/planner_benchmark/leaderboard.py
 
 每次尝试的计划、检索式、实际网页参数、命中与最终排名逐步写入 `outputs/planner_benchmark/<运行名>/run.json`。两题都成功后，脚本将完整记录归档到 `runs/dev/`，另存 `rankings.json` 供 `score.py dev` 使用。单独执行 `leaderboard.py` 时才读取标注并更新榜单。
 
+## 完整工作流试跑
+
+在仓库根目录运行下列命令，`--case` 可选 `dev-01`（ViT）或 `dev-02`（LoRA）。入口只读取开发题的查新点，使用题号作为标题、查新点作为正文、空列表作为参考文献，调用标准 `PaperInput` 工作流。真实提取器重新生成查新点，后续执行规划、检索、阅读、证据校验、评审和报告生成。
+
+```sh
+python fixtures/experiments/planner_benchmark/run_workflow_dev.py --case dev-02 --env-file ../Novelty-Multi-Agent-Framework/backend/.env
+```
+
+Luna 使用机制选词模板，进行一轮英文调研。每个提取出的查新点各有一个检索任务，每个任务生成三条查询，每式最多取 8 篇，合并后最多送 8 个候选进入阅读。arXiv 主题检索按首版提交日期筛到截止日的前一天。阅读使用通道当前提供的摘要或全文。每次执行在 `outputs/planner_benchmark/workflow/` 下创建独立目录，保存本次输入、配置、报告和运行记录。[两题试跑结果](runs/2026-11-24-full-workflow.md)
+
 ## 维护榜单
 
 榜单按一次完整运行记一行。开发阶段使用 `runs/dev/`。当前题号 dev-01 为 ViT，dev-02 为 LoRA。按照每题的已知核心文献召回率取宏平均，分数相同时按首篇核心的平均倒数排名排序，两项都相同则并列。候选数和请求数作为诊断信息。

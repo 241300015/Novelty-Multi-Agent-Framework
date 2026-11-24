@@ -1,10 +1,11 @@
 """Paired Researcher replay over a frozen candidate and full-text pool."""
 import argparse
 import asyncio
-from dataclasses import asdict
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 from pathlib import Path
+import re
 import secrets
 import shutil
 import sys
@@ -34,6 +35,48 @@ CONDITIONAL_INSTRUCTION = ("When a route's purpose and verify_on_read criteria a
                            "use them to assess the material you read.")
 
 
+@dataclass(frozen=True)
+class RouteFields:
+    purpose: bool = True
+    verify: bool = True
+    candidate_routes: bool = True
+    rank: bool = True
+
+    def plan(self, plan):
+        return {"strategies": [
+            {k: v for k, v in row.items() if (k != "purpose" or self.purpose)
+             and (k != "verify_on_read" or self.verify)} for row in plan["strategies"]]}
+
+    def hits(self, row):
+        projected = dict(row)
+        hits = projected.pop("route_hits", None)
+        if self.candidate_routes and hits is not None:
+            projected["route_hits"] = [
+                {k: v for k, v in h.items() if (k != "verify_on_read" or self.verify)
+                 and (k != "rank" or self.rank)} for h in hits]
+        return projected
+
+
+ALL = RouteFields()
+NONE = RouteFields(False, False, False, False)
+CONDITIONS = {
+    "control": NONE, "routes": ALL, "no-purpose": replace(ALL, purpose=False),
+    "no-verify": replace(ALL, verify=False), "no-rank": replace(ALL, rank=False),
+    "plan-only": replace(ALL, candidate_routes=False, rank=False),
+    "control-repeat": NONE, "routes-repeat": ALL,
+}
+
+
+def conditions_for(request, field_ablation):
+    base = ["control", "routes"]
+    if field_ablation and request.subject_paper_id == "dev-01":
+        if request.novelty_point.point_id == "NP-1":
+            return base + ["no-rank", "plan-only"]
+        if request.novelty_point.point_id == "NP-2":
+            return base + ["no-purpose", "no-verify", "control-repeat", "routes-repeat"]
+    return base
+
+
 def collect_tasks():
     requests = []
     for paper, source in ARCHIVES.items():
@@ -49,27 +92,21 @@ def collect_tasks():
     return requests
 
 
-def without_plan_guidance(plan):
-    return {"strategies": [{k: v for k, v in s.items() if k not in {"purpose", "verify_on_read"}}
-                           for s in plan["strategies"]]}
-
-
 class PairedResearcher(TaskResearcherWorkflow):
-    def __init__(self, *args, show_routes, **kwargs):
+    def __init__(self, *args, fields, **kwargs):
         super().__init__(*args, **kwargs)
-        self.show_routes = show_routes
+        self.fields = fields
 
     def _render_prompt(self, request, **kwargs):
         system, user = super()._render_prompt(request, **kwargs)
         if system.count(ORIGINAL_INSTRUCTION) != 1:
             raise RuntimeError("The route instruction changed; verify the experimental projection")
         system = system.replace(ORIGINAL_INSTRUCTION, CONDITIONAL_INSTRUCTION)
-        if not self.show_routes:
-            plan = _project_search_plan(request.search_plan)
-            raw = json.dumps(plan, ensure_ascii=False)
-            if user.count(raw) != 1:
-                raise RuntimeError("Could not locate the one projected plan")
-            user = user.replace(raw, json.dumps(without_plan_guidance(plan), ensure_ascii=False))
+        plan = _project_search_plan(request.search_plan)
+        raw = json.dumps(plan, ensure_ascii=False)
+        if user.count(raw) != 1:
+            raise RuntimeError("Could not locate the one projected plan")
+        user = user.replace(raw, json.dumps(self.fields.plan(plan), ensure_ascii=False))
         return system, user
 
 
@@ -83,16 +120,31 @@ class RecordedPolicy(ResearchReadingPolicy):
         return resolved
 
 
-class NoRouteGuidancePolicy(RecordedPolicy):
+class ProjectedPolicy(RecordedPolicy):
+    def __init__(self, *args, fields, **kwargs):
+        self.fields = fields
+        super().__init__(*args, **kwargs)
+
     def _route_note(self, artifact_id):
-        return ""
+        if not self.fields.candidate_routes:
+            return ""
+        note = super()._route_note(artifact_id)
+        if not self.fields.rank:
+            for hit in self._route_hits(artifact_id):
+                note = note.replace(f"{hit['level']}/#{hit['rank']}", hit["level"])
+        if not self.fields.verify:
+            note = note.replace("；按计划中对应路线的 verify_on_read 核验", "")
+        return note
 
     def project_model_context(self, observation, context):
+        context = super().project_model_context(observation, context)
         if observation.tool_name == "database_search":
-            return {**context, "results": [
-                {key: value for key, value in item.items() if key != "route_hits"}
-                for item in context.get("results", [])
-            ]}
+            return {**context, "results": [self.fields.hits(item) for item in context.get("results", [])]}
+        if "reading_guidance" in context:
+            context = dict(context)
+            guidance = context.pop("reading_guidance")
+            if self.fields.candidate_routes:
+                context["reading_guidance"] = [self.fields.hits(item) for item in guidance]
         return context
 
 
@@ -123,7 +175,7 @@ class ActionLog(ResearcherToolRegistry):
         return observation
 
 
-def build_trial(request, model, show_routes, folder):
+def build_trial(request, model, condition, folder):
     from researcher_frozen import FrozenRetrieval
 
     case = request.subject_paper_id
@@ -142,11 +194,11 @@ def build_trial(request, model, show_routes, folder):
     db = DatabaseSearchTool({"arxiv": adapter}, store)
     registry = ActionLog([db, standard.tools.get("reader")], stage_root)
     recorder = CallRecorder(standard.model_client, stage_root)
+    fields = CONDITIONS[condition]
     agent = PairedResearcher(recorder, registry, standard.evidence_builder, prompts=standard.prompts,
-        config=standard.config, show_routes=show_routes)
-    policy = RecordedPolicy if show_routes else NoRouteGuidancePolicy
-    agent.harness.action_policy_factory = lambda registry, scope: policy(
-        registry, scope, max_chars=min(standard.config.max_chars_per_read, 16000))
+        config=standard.config, fields=fields)
+    agent.harness.action_policy_factory = lambda registry, scope: ProjectedPolicy(
+        registry, scope, fields=fields, max_chars=min(standard.config.max_chars_per_read, 16000))
     return agent, recorder, stage_root
 
 
@@ -179,24 +231,40 @@ def configuration_receipt(tasks):
             "code_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in code}}
 
 
-async def check_projection(request, models, materials, manifests, preflight):
+def validate_hits(rows, fields, *, page):
+    hits = [h for row in rows for h in row.get("route_hits", [])]
+    if not fields.candidate_routes:
+        assert not any("route_hits" in row for row in rows)
+        return
+    assert hits, "Expected at least one real route for this discovery or page"
+    for hit in hits:
+        assert hit.get("strategy_id") and hit.get("level")
+        assert ("rank" in hit) == fields.rank
+        assert ("verify_on_read" in hit) == (page and fields.verify)
+
+
+def projected_user(user, request, fields):
+    plan = _project_search_plan(request.search_plan)
+    shown = json.dumps(fields.plan(plan), ensure_ascii=False)
+    assert user.count(shown) == 1
+    return user.replace(shown, json.dumps(NONE.plan(plan), ensure_ascii=False))
+
+
+async def check_projection(request, models, conditions, materials, manifests, preflight):
     """Compare actual prompts and replay the same discovery and abstract in both policies."""
     case, point = request.subject_paper_id, request.novelty_point.point_id
     summaries = {}
     for model in models:
         arms = []
-        for enabled in (False, True):
-            root = preflight / model / str(enabled)
+        for condition in conditions:
+            fields = CONDITIONS[condition]
+            root = preflight / model / condition
             stage = root / case / point
             initialize_store(stage, case, materials, manifests[case])
-            agent, _, _ = build_trial(request, model, enabled, root)
+            agent, _, _ = build_trial(request, model, condition, root)
             policy = agent.harness.action_policy_factory(agent.tools, request)
             system, user = agent._render_prompt(request)
-            plan = _project_search_plan(request.search_plan)
-            if enabled:
-                user = user.replace(json.dumps(plan, ensure_ascii=False),
-                                    json.dumps(without_plan_guidance(plan), ensure_ascii=False))
-            pair = {"system_sha256": digest(system), "normalized_user_sha256": digest(user),
+            pair = {"system_sha256": digest(system), "normalized_user_sha256": digest(projected_user(user, request, fields)),
                     "budget_sha256": digest(asdict(agent.config)), "menus": [], "steps": []}
             for phase in ("discovery", "abstract"):
                 pair["menus"].append(digest(menu_signature(policy)))
@@ -211,22 +279,27 @@ async def check_projection(request, models, materials, manifests, preflight):
                 visible = policy.project_model_context(observation, projected)
                 if phase == "discovery":
                     rows = visible["results"]
-                    assert bool(rows) and any(bool(row.get("route_hits")) for row in rows) == enabled
+                    validate_hits(rows, fields, page=False)
                     visible = {**visible, "results": [{k:v for k,v in row.items() if k != "route_hits"} for row in rows]}
                 else:
-                    assert bool(visible.pop("reading_guidance", None)) == enabled
+                    guidance = visible.pop("reading_guidance", [])
+                    assert bool(guidance) == fields.candidate_routes
+                    validate_hits(guidance, fields, page=True)
                 pair["steps"].append(digest(visible))
+                labels = " ".join(policy.choices().values())
+                assert bool(re.search(r"route_[0-9]+/#\d+", labels)) == fields.rank
+                assert ("verify_on_read" in labels) == (fields.candidate_routes and fields.verify)
             pair["menus"].append(digest(menu_signature(policy)))
             arms.append(pair)
-        if arms[0] != arms[1]:
+        if any(a != arms[0] for a in arms[1:]):
             raise AssertionError(f"Projection changed inputs outside treatment: {case}/{point}/{model}: {arms}")
-        summaries[model] = arms[0]
+        summaries[model] = {**arms[0], "conditions": conditions}
     return summaries
 
 
-async def run_task(request, model, enabled, materials, manifests, output):
+async def run_task(request, model, condition, materials, manifests, output):
     case, point = request.subject_paper_id, request.novelty_point.point_id
-    arm = model + ("-routes" if enabled else "-control")
+    arm = model + "-" + condition
     folder = output / "private" / arm
     stage = folder / case / point
     if (stage / "result.json").is_file() and "outcome" in read(stage / "metrics.json"):
@@ -240,11 +313,12 @@ async def run_task(request, model, enabled, materials, manifests, output):
         interrupted.parent.mkdir(parents=True, exist_ok=True)
         stage.rename(interrupted)
     initialize_store(stage, case, materials, manifests[case])
-    agent, recorder, _ = build_trial(request, model, enabled, folder)
+    agent, recorder, _ = build_trial(request, model, condition, folder)
     save(stage / "request.json", request.model_dump(mode="json"))
     save(stage / "actions.json", [])
     save(stage / "choices.json", [])
-    metrics = {"arm": arm, "model": recorder.client.profile.model, "point": point, "case": case,
+    metrics = {"arm": arm, "condition": condition, "fields": asdict(CONDITIONS[condition]),
+               "model": recorder.client.profile.model, "point": point, "case": case,
                "started_utc": now(), "configuration": asdict(agent.config),
                "source_manifest_sha256": digest(manifests[case])}
     save(stage / "metrics.json", metrics)
@@ -269,34 +343,85 @@ async def run_task(request, model, enabled, materials, manifests, output):
     print(arm, case, point, metrics["outcome"], "calls", metrics["calls"], "cards", metrics["returned_cards"], flush=True)
 
 
-def audit_live_pair(request, model, output):
+def audit_issued_menus(stage, fields):
+    """Inspect real model inputs, including the menu after the database quota reaches zero."""
+    menu_marker = "Current Harness choices (only these option_id values are valid):\n"
+    obs_marker = "Harness observation:\n"
+    seen = set()
+    nmenus = zero_db = 0
+    actual_ranks = actual_pages = 0
+    for path in sorted((stage / "calls").glob("*.request.json")):
+        messages = read(path)["messages"]
+        for msg in messages:
+            text = msg.get("content") or ""
+            if not text.startswith(obs_marker) or text in seen:
+                continue
+            seen.add(text)
+            value = json.loads(text[len(obs_marker):])
+            for row in value.get("results", []):
+                hits = row.get("route_hits", [])
+                assert fields.candidate_routes or not hits
+                for hit in hits:
+                    assert ("rank" in hit) == fields.rank
+                    actual_ranks += int("rank" in hit)
+            for row in value.get("reading_guidance", []):
+                assert fields.candidate_routes
+                validate_hits([row], fields, page=True)
+                actual_pages += 1
+        tail = messages[-1].get("content") or ""
+        if not tail.startswith(menu_marker):
+            continue
+        nmenus += 1
+        labels = list(json.loads(tail.splitlines()[1]).values())
+        if not fields.rank:
+            assert not any(re.search(r"route_\d+/#\d+", label) for label in labels)
+        if not fields.candidate_routes:
+            assert not any("按计划中对应路线" in label for label in labels)
+        if not fields.verify:
+            assert not any("verify_on_read" in label for label in labels)
+        remaining = json.JSONDecoder().raw_decode(messages[0]["content"].split("\nBudget context: ", 1)[1])[0]
+        rounds = remaining["remaining_per_tool_by_round"]
+        assert set(rounds) == {"1"}
+        if rounds["1"]["database_search"] == 0:
+            zero_db += 1
+            assert not any(label.startswith(("获取此文献全文", "执行第")) for label in labels), path
+    return {"menus": nmenus, "menus_at_zero_database_budget": zero_db,
+            "numeric_candidate_hits": actual_ranks, "pages_with_route_guidance": actual_pages}
+
+
+def audit_live_pair(request, model, conditions, output):
     paper, point = request.subject_paper_id, request.novelty_point.point_id
     plan = _project_search_plan(request.search_plan)
-    raw = json.dumps(plan, ensure_ascii=False)
-    minimal = json.dumps(without_plan_guidance(plan), ensure_ascii=False)
     payloads = []
-    for suffix in ("control", "routes"):
+    effects = {}
+    first_wires = {}
+    for suffix in conditions:
+        fields = CONDITIONS[suffix]
         stage = output / "private" / f"{model}-{suffix}" / paper / point
         if not (stage / "calls/01.request.json").exists():
             return {"status": "unavailable", "reason": f"{suffix} produced no model request"}
         payload = read(stage / "calls/01.request.json")
         user = payload["messages"][1]["content"]
-        if suffix == "routes":
-            assert user.count(raw) == 1
-            payload["messages"][1]["content"] = user.replace(raw, minimal)
-        else:
-            assert user.count(minimal) == 1
-            criteria = [s[field] for s in plan["strategies"] for field in ("purpose", "verify_on_read")]
+        first_wires[suffix] = digest(payload)
+        payload["messages"][1]["content"] = projected_user(user, request, fields)
+        excluded = [key for key, visible in (("purpose", fields.purpose), ("verify_on_read", fields.verify)) if not visible]
+        if excluded:
+            criteria = [s[field] for s in plan["strategies"] for field in excluded]
             for path in (stage / "calls").glob("*.request.json"):
                 messages = read(path)["messages"]
                 # Check model inputs, including repair turns. Tool artifacts and
                 # unprojected domain requests still retain their real bindings.
                 text = "\n".join(m.get("content") or "" for m in messages)
                 assert not any(item in text for item in criteria), path
-                assert '"route_hits":' not in text and '"reading_guidance":' not in text, path
+        effects[suffix] = audit_issued_menus(stage, fields)
         payloads.append(payload)
-    assert payloads[0] == payloads[1], f"First wire request differs outside treatment: {model}/{paper}/{point}"
-    return {"status": "matched", "normalized_first_wire_sha256": digest(payloads[0])}
+    assert all(p == payloads[0] for p in payloads), f"First wire request differs outside treatment: {model}/{paper}/{point}"
+    for suffix in ("routes", "control"):
+        repeat = suffix + "-repeat"
+        if repeat in first_wires:
+            assert first_wires[suffix] == first_wires[repeat]
+    return {"status": "matched", "normalized_first_wire_sha256": digest(payloads[0]),
+            "conditions": conditions, "menu_audit": effects, "actual_first_wire_sha256": first_wires}
 
 
 async def main(args):
@@ -306,6 +431,9 @@ async def main(args):
     tasks = collect_tasks()
     models = list(PROFILES)
     receipt = configuration_receipt(tasks)
+    matrix = [conditions_for(request, args.field_ablation) for request in tasks]
+    receipt["condition_matrix"] = matrix
+    receipt["fields"] = {name: asdict(fields) for name, fields in CONDITIONS.items() if any(name in row for row in matrix)}
     receipt_path = output / "private/replay-config.json"
     if receipt_path.exists() and read(receipt_path) != receipt:
         raise RuntimeError("Resume rejected: requests, model configuration, prompts or replay code changed")
@@ -321,9 +449,9 @@ async def main(args):
     if not audit_path.exists():
         checks = {}
         with TemporaryDirectory(prefix="preflight-", dir=output) as temporary:
-            for request in tasks:
+            for request, conditions in zip(tasks, matrix):
                 key = f"{request.subject_paper_id}/{request.novelty_point.point_id}"
-                checks[key] = await check_projection(request, models, args.materials, manifests, Path(temporary))
+                checks[key] = await check_projection(request, models, conditions, args.materials, manifests, Path(temporary))
         save(audit_path, checks)
     print("Offline pair checks complete", flush=True)
     if args.preflight_only:
@@ -334,24 +462,31 @@ async def main(args):
     else:
         orders = {model: [] for model in models}
         first = bool(secrets.randbits(1))
-        for model in models:
-            for i in range(len(tasks)):
-                routes_first = first if i % 2 == 0 else not first
-                orders[model].append([routes_first, not routes_first])
-            first = not first
+        for i, conditions in enumerate(matrix):
+            endpoints = ["routes", "control"] if first == bool(i % 2) else ["control", "routes"]
+            extras = [n for n in conditions if n not in endpoints and not n.endswith("-repeat")]
+            secrets.SystemRandom().shuffle(extras)
+            for model in models:
+                order = [endpoints[0], *extras[:1], endpoints[1], *extras[1:]]
+                if endpoints[0] + "-repeat" in conditions:
+                    order.extend([endpoints[0] + "-repeat", endpoints[1] + "-repeat"])
+                assert set(order) == set(conditions) and len(order) == len(conditions)
+                orders[model].append(order)
+                endpoints.reverse()
+                extras.reverse()
         save(orders_path, orders)
 
     async def run_model(model):
         wires = {}
         for request, order in zip(tasks, orders[model]):
-            for enabled in order:
-                await run_task(request, model, enabled, args.materials, manifests, output)
+            for condition in order:
+                await run_task(request, model, condition, args.materials, manifests, output)
             key = f"{request.subject_paper_id}/{request.novelty_point.point_id}"
-            wires[key] = audit_live_pair(request, model, output)
+            wires[key] = audit_live_pair(request, model, order, output)
             save(output / "private" / f"{model}-wire-audit.json", wires)
 
     await asyncio.gather(*(run_model(model) for model in models))
-    print("All 16 task reviews saved", flush=True)
+    print(f"All {sum(map(len, matrix)) * len(models)} task reviews saved", flush=True)
 
 
 if __name__ == "__main__":
@@ -360,5 +495,7 @@ if __name__ == "__main__":
     parser.add_argument("--env-file", required=True, type=Path)
     parser.add_argument("--materials", type=Path, default=MATERIALS)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--field-ablation", action="store_true",
+                        help="add ViT NP-1 rank/binding contrasts and NP-2 purpose/question contrasts and repeats")
     parser.add_argument("--resume", action="store_true", help="resume an interrupted run with identical materials")
     asyncio.run(main(parser.parse_args()))

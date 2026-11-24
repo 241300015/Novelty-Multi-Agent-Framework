@@ -1,4 +1,4 @@
-"""Search planning agents for two-stage literature searches and legacy supplements."""
+"""Search planning agents for literature searches and legacy supplements."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from ..core.failure_classification import model_failure_code
 from ..core.planner_repair import PlannerRepairHarness
 from ..core.planner_harness import PlannerHarness, load_rules
 from ..schemas.plan_reader import PlanningResult
-from ..schemas.planner_v1 import ConceptDraftSet, HAN, StrategyChoices
+from ..schemas.planner_v1 import ConceptDraftSet, HAN, RouteDraftSet, StrategyChoices
 from ..ports import SearchPlanner
 from ..schemas import NoveltyPoint, ResearchTask, SearchPlan, SearchPlanDraft
 from ..schemas.failures import CodedFailure, FailureCode as C
@@ -439,19 +439,25 @@ def _validate_draft_data(data: Any) -> SearchPlanDraft:
 
 
 class SearchPlannerAgent(LegacySearchPlannerAgent):
-    """Two-stage planner for literature searches; supplements retain the legacy contract."""
-    def __init__(self, *args, rules_path=None, stage_prompts=None, **kwargs):
+    """Plan initial literature searches with the configured strategy mode."""
+    def __init__(self, *args, rules_path=None, stage_prompts=None, strategy_mode="three_levels", **kwargs):
         super().__init__(*args, **kwargs)
-        self.planning_rules = load_rules(rules_path)
+        if strategy_mode not in ("three_levels", "independent_routes"):
+            raise ValueError(f"Unknown planner strategy mode: {strategy_mode}")
+        self.strategy_mode = strategy_mode
+        self.planning_rules = load_rules(rules_path) if strategy_mode == "three_levels" else {}
         self.stage_prompt_names = {stage: f"search_planner/{stage}"
-                                   for stage in ("translate", "concepts", "strategies", "reserve_aliases")}
+                                   for stage in ("translate", "concepts", "strategies", "reserve_aliases", "routes")}
         self.stage_prompt_names.update(stage_prompts or {})
         self._stage_prompts = self._prompts or PromptLibrary(Path(__file__).parents[1] / "prompts")
 
     async def _plan(self, point, task, *, use_async_client):
         if task.task_type != "literature_search":
             return await super()._plan(point, task, use_async_client=use_async_client)
-        return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()
+        harness = PlannerHarness(self, point, task, asynchronous=use_async_client)
+        if self.strategy_mode == "independent_routes":
+            return await harness.run_routes()
+        return await harness.run()
 
     def _stage_request(self, stage, payload):
         if stage == "translate":
@@ -472,6 +478,8 @@ class SearchPlannerAgent(LegacySearchPlannerAgent):
                     fields["aliases"] = {"type": "array", "const": []}
             for key in ("role", "necessity"):
                 fields[key]["enum"] = list(payload["rules"][key])
+        elif stage == "routes":
+            schema = RouteDraftSet.model_json_schema()
         elif stage == "reserve_aliases":
             ids = [c["id"] for c in payload["candidates"]]
             selection = {"type": "array", "items": {"type": "string", "enum": ids},
@@ -500,7 +508,7 @@ class SearchPlannerAgent(LegacySearchPlannerAgent):
 
     def _stage_output(self, name, response):
         raw = self._parse_model_response(response)
-        cls = {"concepts": ConceptDraftSet, "strategies": StrategyChoices}.get(name)
+        cls = {"concepts": ConceptDraftSet, "strategies": StrategyChoices, "routes": RouteDraftSet}.get(name)
         if cls is None:
             return raw
         try:
@@ -533,6 +541,12 @@ class SearchPlannerAgent(LegacySearchPlannerAgent):
 
     async def agenerate_concepts(self, request):
         return await self._astage("concepts", request)
+
+    def generate_routes(self, request):
+        return self._stage("routes", request)
+
+    async def agenerate_routes(self, request):
+        return await self._astage("routes", request)
 
     def generate_strategies(self, request):
         return self._stage("strategies", request)

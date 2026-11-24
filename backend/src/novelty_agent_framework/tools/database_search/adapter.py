@@ -7,8 +7,9 @@ from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from ...schemas import SearchConcept, SearchPlan
-from ...schemas.planner_v1 import CompiledStrategy, SearchPlanV1, render_expression
+from ...schemas import SearchConcept
+from ...schemas.plan_reader import ExpressionPlan, PlanningResult
+from ...schemas.planner_v1 import CompiledStrategy, RouteStrategy, render_expression
 
 _TOKEN = re.compile(r"C\d+(?![A-Za-z0-9_])|AND(?![A-Za-z0-9_])|OR(?![A-Za-z0-9_])|[()]")
 _CONCEPT_ID = re.compile(r"C\d+")
@@ -35,10 +36,10 @@ class QueryAdapter(ABC):
 
     database: str
 
-    def compile(self, plan: SearchPlan | SearchPlanV1) -> Sequence[CompiledQuery]:
+    def compile(self, plan: PlanningResult) -> Sequence[CompiledQuery]:
         """按原顺序编译计划中的全部策略，不执行实际检索。"""
 
-        if isinstance(plan, SearchPlanV1):
+        if isinstance(plan, ExpressionPlan):
             return [self.compile_strategy(plan, strategy) for strategy in plan.strategies]
 
         concepts: dict[str, SearchConcept] = {}
@@ -74,7 +75,7 @@ class QueryAdapter(ABC):
             )
         return compiled
 
-    def compile_strategy(self, plan: SearchPlanV1, strategy: CompiledStrategy) -> CompiledQuery:
+    def compile_strategy(self, plan: ExpressionPlan, strategy: CompiledStrategy | RouteStrategy) -> CompiledQuery:
         query = render_expression(strategy.expression, self._render_term)
         max_chars = getattr(self, "max_query_chars", None)
         if max_chars and len(query) > max_chars:
@@ -160,7 +161,7 @@ class AdapterFactory:
 
 
 def compile_search_plan(
-    plan: SearchPlan | SearchPlanV1,
+    plan: PlanningResult,
     *,
     database: str = "arxiv",
 ) -> list[CompiledQuery]:

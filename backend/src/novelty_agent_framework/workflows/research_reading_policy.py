@@ -6,6 +6,8 @@ how to present/resolve a policy; research phases and source handles live here.
 from __future__ import annotations
 
 from ..schemas.failures import FailureCode as C, CodedFailure
+from ..schemas.plan_reader import ExpressionPlan
+from ..schemas.planner_v1 import SearchPlanRoutes
 
 import json
 from dataclasses import dataclass
@@ -35,9 +37,18 @@ class ResearchReadingPolicy:
         self.record_rounds = {}
         self.rounds = []
         plan = getattr(scope, "search_plan", None)
-        if plan is not None:
-            # Keep Planner's strategies intact; only remove levels, never compile
-            # or interpret provider results/fallbacks here. Skip duplicate/empty subsets.
+        directive = getattr(scope, "recovery", None)
+        if isinstance(plan, SearchPlanRoutes):
+            selection = scope.selected_strategy_ids
+            routes = [s for s in plan.strategies if selection is None or s.strategy_id in selection]
+            if routes:
+                self.rounds.append(routes)
+        elif directive is not None:
+            # Recovery only gets one discovery round, including a newly compiled replan.
+            if plan is not None and plan.strategies:
+                self.rounds.append(list(plan.strategies))
+        elif plan is not None:
+            # Tiered plans widen across rounds. Skip duplicate or empty subsets.
             for removed in (set(), {"strict"}, {"strict", "medium"}):
                 strategies = [s for s in plan.strategies if s.level not in removed]
                 if strategies and not any(strategies == r for r in self.rounds):
@@ -49,13 +60,8 @@ class ResearchReadingPolicy:
         self.issued_options = set()
         self.version = 0
         self.actions = {}
-        directive = getattr(scope, "recovery", None)
         action = directive.action.value if directive else None
         self.discovery_recovery = action in {"change_provider", "retry_request"}
-        if directive is not None:
-            # Every recovery gets one round, including a newly compiled replan.
-            # Its menu and budget must authorize the same number of rounds.
-            self.rounds = [list(plan.strategies)] if plan is not None and plan.strategies else []
         if action in {"read_artifact", "fetch_fulltext"}:
             self.sources = ()
             self.search_stopped = True
@@ -109,9 +115,8 @@ class ResearchReadingPolicy:
                 raise ValueError("no remaining search strategies; discovery is stopped")
             if self.discovery_recovery:
                 return self.scope
-            from ..schemas.planner_v1 import SearchPlanV1
             selected = self.rounds[self.round_index]
-            if isinstance(self.scope.search_plan, SearchPlanV1):
+            if isinstance(self.scope.search_plan, ExpressionPlan):
                 return self.scope.model_copy(update={"selected_strategy_ids": tuple(s.strategy_id for s in selected)})
             return self.scope.model_copy(update={"search_plan": self.scope.search_plan.model_copy(update={"strategies": selected})})
         return self.scope

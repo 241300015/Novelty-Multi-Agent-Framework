@@ -7,7 +7,7 @@ import os
 import pytest
 
 from novelty_agent_framework.schemas import SearchConcept, SearchPlan, SearchStrategy
-from novelty_agent_framework.schemas.planner_v1 import SearchPlanV1
+from novelty_agent_framework.schemas.planner_v1 import SearchPlanRoutes, SearchPlanV1
 
 
 def minimal_search_plan(task_id: str, novelty_point_id: str) -> SearchPlan:
@@ -43,6 +43,18 @@ def minimal_v1_search_plan(task_id: str, novelty_point_id: str) -> SearchPlanV1:
             {"strategy_id": "S2", "level": "medium", "expression": sensor},
             {"strategy_id": "S3", "level": "broad",
              "expression": {"op": "OR", "children": [sensor, {"term": "detector"}]}},
+        ],
+    })
+
+
+def independent_route_plan(task_id="T-1", novelty_point_id="NP-1", language="en") -> SearchPlanRoutes:
+    return SearchPlanRoutes.model_validate({
+        "schema_version": "planner.search-routes.v1", "task_id": task_id,
+        "novelty_point_id": novelty_point_id, "language": language,
+        "strategies": [
+            {"strategy_id": f"S{i}", "level": f"route_{i}", "expression": {"term": term},
+             "purpose": f"Find work using a {term}", "verify_on_read": f"Check the role of the {term}"}
+            for i, term in enumerate(("interferometer", "optical cavity", "phase detector"), 1)
         ],
     })
 

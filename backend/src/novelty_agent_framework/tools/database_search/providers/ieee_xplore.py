@@ -10,7 +10,8 @@ from urllib.parse import quote
 import httpx
 
 from ....ports import FullText, FullTextTool, SearchHit, SearchTool
-from ....schemas import EvidenceSource, SearchConcept, SearchPlan
+from ....schemas import EvidenceSource, SearchConcept
+from ....schemas.plan_reader import PlanningResult
 from ..adapter import CompiledQuery, QueryAdapter, QueryAdapterError
 from ..retrieval_sources import RetrievalSource
 from .common import (
@@ -38,7 +39,7 @@ class IEEEXploreQueryAdapter(QueryAdapter):
             raise ValueError("max_query_chars must be positive")
         self.max_query_chars = max_query_chars
 
-    def compile(self, plan: SearchPlan) -> Sequence[CompiledQuery]:
+    def compile(self, plan: PlanningResult) -> Sequence[CompiledQuery]:
         compiled = list(super().compile(plan))
         for item in compiled:
             if len(item.query) > self.max_query_chars:

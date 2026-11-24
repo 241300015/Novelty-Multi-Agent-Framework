@@ -43,6 +43,7 @@ def test_environment_same_value_still_has_environment_origin():
     {"project": {"workflow": {"max_rounds": 0}}},
     {"researcher": {"harenss": {"max_turns": 3}}},
     {"researcher": {"model": {"alias": "unknown"}}},
+    {"search_planner": {"strategy_mode": "unknown"}},
 ])
 def test_invalid_profile_or_cli_override_fails_before_build(overlay):
     with pytest.raises(ValidationError):
@@ -84,6 +85,21 @@ def test_snapshot_revalidates_post_load_mutation():
         freeze_config(config)
     with pytest.raises(ValidationError):
         build_workflow(config)
+
+
+@pytest.mark.parametrize(("mode", "stages"), [
+    ("three_levels", {"plan", "translate", "concepts", "strategies", "reserve_aliases"}),
+    ("independent_routes", {"plan", "translate", "routes"}),
+])
+def test_planner_snapshot_freezes_prompts_used_by_selected_mode(mode, stages):
+    config = load_application_config(environ={}, overrides={"search_planner": {"strategy_mode": mode}})
+    manifest = freeze_config(config)
+    assert manifest["effective_config"]["search_planner"]["strategy_mode"] == mode
+    prompts = manifest["selected_prompts"]["search_planner"]
+    assert set(prompts) == stages
+    for prompt in prompts.values():
+        assert prompt["exists"]
+        assert prompt["sha256"] == manifest["prompt_sha256"][prompt["name"] + ".md"]
 
 
 def test_preflight_classifies_provider_context_model_and_reviewer_errors():

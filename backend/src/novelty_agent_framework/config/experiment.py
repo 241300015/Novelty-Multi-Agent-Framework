@@ -57,6 +57,11 @@ def _sha(value: Any) -> str:
 
 
 def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, str]]:
+    planner = config.search_planner
+    if planner.strategy_mode == "independent_routes":
+        stages = planner.stage_prompts.model_dump(include={"translate", "routes"})
+    else:
+        stages = planner.stage_prompts.model_dump(exclude={"routes"})
     result = {
         "coordinator": config.coordinator.prompt_names.model_dump(),
         "point_extractor": {
@@ -66,7 +71,7 @@ def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, st
             "correct": config.point_extractor.harness.correction_prompt,
         },
         "researcher": {"research": config.researcher.prompt},
-        "search_planner": {"plan": config.search_planner.prompt, **config.search_planner.stage_prompts.model_dump()},
+        "search_planner": {"plan": planner.prompt, **stages},
     }
     if config.reviewer is not None and config.reviewer.enabled:
         result["reviewer"] = {"review": config.reviewer.prompt}

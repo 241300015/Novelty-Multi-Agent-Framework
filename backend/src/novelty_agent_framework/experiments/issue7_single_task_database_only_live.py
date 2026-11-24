@@ -15,6 +15,8 @@ from backend.env.model_client import _load_dev_env
 from ..config import build_workflow, effective_safe_config, load_application_config
 from ..core.search_plan_expression import parse_search_plan_expression
 from ..schemas import NoveltyPoint, PaperInput, ResearchFinishDraft, TaskResearchRequest
+from ..schemas.plan_reader import ExpressionPlan
+from ..schemas.planner_v1 import render_expression
 from ..tools import ResearcherToolRegistry
 from .evidence_card_builder_live_smoke import _trace
 from .mf2033k6lc_v3_researcher_attempt2 import MeasuredClient, TASK_KEY, token_total
@@ -128,21 +130,21 @@ async def run() -> dict[str, Any]:
         write_json("effective_config.json", effective_safe_config(config))
         write_json("model_calls.json", {"search_planner": planner_client.calls})
         return summary
-    defined = {concept.concept_id for concept in plan.concepts}
-    expression_checks = [
-        {
-            "strategy_id": strategy.strategy_id,
-            "level": strategy.level,
-            "expression": strategy.expression,
-            "tokens": list(
-                parse_search_plan_expression(
-                    strategy.expression, defined_concepts=defined
-                )
-            ),
-            "valid": True,
-        }
-        for strategy in plan.strategies
-    ]
+    if isinstance(plan, ExpressionPlan):
+        expression_checks = [
+            {"strategy_id": strategy.strategy_id, "level": strategy.level,
+             "expression": render_expression(strategy.expression), "valid": True}
+            for strategy in plan.strategies
+        ]
+    else:
+        defined = {concept.concept_id for concept in plan.concepts}
+        expression_checks = [
+            {"strategy_id": strategy.strategy_id, "level": strategy.level,
+             "expression": strategy.expression,
+             "tokens": list(parse_search_plan_expression(strategy.expression, defined_concepts=defined)),
+             "valid": True}
+            for strategy in plan.strategies
+        ]
     request = TaskResearchRequest(
         subject_paper_id=paper.paper_id,
         run_id="issue7-single-task-database-only-live",

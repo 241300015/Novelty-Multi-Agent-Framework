@@ -192,6 +192,7 @@ def build_search_planner(
     invocation = runtime.get("model", {})
     return SearchPlannerAgent(
         rules_path=runtime.get("rules_path"),
+        strategy_mode=runtime.get("strategy_mode", "three_levels"),
         stage_prompts=runtime.get("stage_prompts"),
         prompts=prompts,
         models=registry,
@@ -612,6 +613,7 @@ def _build_workflow_from_application_config(
                       else prompt_root.parent / "config" / "planner-v1.json")
     search_planner = SearchPlannerAgent(
         rules_path=rules_path,
+        strategy_mode=config.search_planner.strategy_mode,
         stage_prompts=config.search_planner.stage_prompts.model_dump(),
         prompts=prompts,
         models=registry,

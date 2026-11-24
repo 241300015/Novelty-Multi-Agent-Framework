@@ -182,3 +182,79 @@ class SearchPlanV1(FrozenModel):
     @property
     def novelty_point_id(self):
         return self.catalog.novelty_point_id
+
+
+RouteLevel = Literal["route_1", "route_2", "route_3"]
+ROUTE_LEVELS: tuple[RouteLevel, ...] = ("route_1", "route_2", "route_3")
+
+
+class RouteStrategy(FrozenModel):
+    strategy_id: Text
+    level: RouteLevel
+    purpose: Text
+    verify_on_read: Text
+    expression: Expression
+
+
+def _route_key(node: Expression):
+    if isinstance(node, Term):
+        return ("term", " ".join(node.term.casefold().split()))
+    return (node.op, tuple(sorted(_route_key(child) for child in node.children)))
+
+
+class SearchPlanRoutes(FrozenModel):
+    schema_version: Literal["planner.search-routes.v1"]
+    task_id: Text
+    novelty_point_id: Text
+    language: Literal["zh", "en"]
+    strategies: tuple[RouteStrategy, ...] = Field(min_length=3, max_length=3)
+
+    @model_validator(mode="after")
+    def check_routes(self):
+        for i, (route, level) in enumerate(zip(self.strategies, ROUTE_LEVELS), 1):
+            if route.strategy_id != f"S{i}" or route.level != level:
+                raise ValueError("Expected ordered routes S1, S2, S3 with corresponding route levels")
+            if self.language == "en" and any(HAN.search(s) for s in (
+                render_expression(route.expression), route.purpose, route.verify_on_read
+            )):
+                raise ValueError("Write English search terms, purpose and reading criteria for an English task")
+        if len({_route_key(route.expression) for route in self.strategies}) != len(self.strategies):
+            raise ValueError("Each route must search a distinct expression; reordering the same terms is redundant")
+        return self
+
+
+class RouteDraft(FrozenModel):
+    purpose: Text
+    verify_on_read: Text
+    # Alternatives within a group are ORed. Groups are ANDed.
+    concepts: tuple[Annotated[tuple[Text, ...], Field(min_length=1, max_length=3)], ...] = Field(
+        min_length=1, max_length=2
+    )
+
+    @model_validator(mode="after")
+    def check_unique_terms(self):
+        terms = [" ".join(s.casefold().split()) for group in self.concepts for s in group]
+        if len(set(terms)) != len(terms):
+            raise ValueError("A route must use each distinct search term only once")
+        return self
+
+    def expression(self) -> Expression:
+        groups = []
+        for alternatives in self.concepts:
+            terms = tuple(Term(term=" ".join(s.split())) for s in alternatives)
+            groups.append(terms[0] if len(terms) == 1 else TermGroup(op="OR", children=terms))
+        return groups[0] if len(groups) == 1 else TermGroup(op="AND", children=tuple(groups))
+
+
+class RouteDraftSet(FrozenModel):
+    routes: tuple[RouteDraft, ...] = Field(min_length=3, max_length=3)
+
+    def bind(self, *, task_id, novelty_point_id, language) -> SearchPlanRoutes:
+        return SearchPlanRoutes(
+            schema_version="planner.search-routes.v1", task_id=task_id,
+            novelty_point_id=novelty_point_id, language=language,
+            strategies=tuple(RouteStrategy(
+                strategy_id=f"S{i}", level=level, purpose=route.purpose,
+                verify_on_read=route.verify_on_read, expression=route.expression(),
+            ) for i, (route, level) in enumerate(zip(self.routes, ROUTE_LEVELS), 1)),
+        )

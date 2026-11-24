@@ -18,12 +18,13 @@ from ..core.format_repair import repair_json
 from ..core import ToolCallHarness, ToolCallHarnessConfig, ToolCallHarnessError
 from ..schemas import (
     ReferenceReadResult,
-    SearchPlan,
     ResearchBundle,
     ResearchFinishDraft,
     TaskResearchRequest,
 )
 from ..schemas import TaskResearchResult, TaskResearchStatus
+from ..schemas.plan_reader import PlanningResult
+from ..schemas.planner_v1 import SearchPlanRoutes, SearchPlanV1, render_expression
 from ..schemas.references import SearchExecution
 from ..tools import EvidenceCardBuilder, ResearcherToolRegistry
 from ..tools.evidence_checkpoint import EvidenceCheckpointSession, EvidenceCheckpointRegistry
@@ -475,14 +476,14 @@ def _project_novelty_point(point: Any) -> dict:
     return payload
 
 
-def _project_search_plan(plan: SearchPlan) -> dict:
-    """模型上下文投影：只给最小语义（terms + expression），不给 ID/level/name/description/绑定。
-
-    完整运行时 SearchPlan 只流向机器与审计；Researcher 提示词每轮工具循环
-    都携带本投影，体积约省 30-40%。
-    """
-
-    from ..schemas.planner_v1 import SearchPlanV1, render_expression
+def _project_search_plan(plan: PlanningResult) -> dict:
+    """Expose search expressions and reading criteria to the Researcher."""
+    if isinstance(plan, SearchPlanRoutes):
+        return {"strategies": [
+            {"level": route.level, "expression": render_expression(route.expression),
+             "purpose": route.purpose, "verify_on_read": route.verify_on_read}
+            for route in plan.strategies
+        ]}
     if isinstance(plan, SearchPlanV1):
         return {"strategies": [{"level": s.level, "expression": render_expression(s.expression)} for s in plan.strategies]}
     return {

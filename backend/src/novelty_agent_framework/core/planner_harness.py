@@ -1,4 +1,4 @@
-"""Task-scoped orchestration of target-language preparation and two-stage planning."""
+"""Prepare a literature task and orchestrate the configured search strategy."""
 from __future__ import annotations
 
 import asyncio
@@ -103,7 +103,8 @@ class PlannerHarness:
             self.runtime.record_planner_event({
                 "point_id": self.point.point_id, "task_id": self.task.task_id,
                 "task_attempt": self.task.attempt, "attempt": self.calls, "stage": stage,
-                "ruleset_version": self.rules["version"], "step": step, "payload": value})
+                "strategy_mode": self.agent.strategy_mode, "step": step, "payload": value,
+                **({"ruleset_version": self.rules["version"]} if self.rules else {})})
 
     def stop(self, stage, reason, message, code=None):
         from ..agents.search_planner import SearchPlannerExhaustedError
@@ -185,7 +186,7 @@ class PlannerHarness:
                     return recovered
         self.stop(stage, "attempt_limit", str(self.history[-1:] or "Insufficient planning budget"))
 
-    async def prepare(self):
+    async def prepare(self, *, reserve=2):
         p, t = self.point, self.task
         if t.language not in ("zh", "en") or t.novelty_point_id != p.point_id:
             raise ValueError("Invalid planning language or task binding")
@@ -219,7 +220,7 @@ class PlannerHarness:
                         raise PlannerIssue("incomplete_translation", "/translations", "Translate each keyed item to English")
                     return values
                 self.record("language_preparation", "translation_fields", missing)
-                english.update(await self.generate("translate_inputs", {"fields": missing}, accept, 2))
+                english.update(await self.generate("translate_inputs", {"fields": missing}, accept, reserve))
             claim, description = english["claim"], english["description"]
             features = [english[k] for k in sorted((k for k in english if k.startswith("feature_")),
                                                    key=lambda k: int(k.split("_")[1]))]
@@ -227,6 +228,17 @@ class PlannerHarness:
                     "task": {"language": t.language, "description": description, "task_type": t.task_type}}
         self.record("language_preparation", "prepared_input", snapshot)
         return snapshot
+
+    async def run_routes(self):
+        snapshot = await self.prepare(reserve=1)
+
+        def compile_candidate(draft):
+            return draft.bind(task_id=self.task.task_id, novelty_point_id=self.point.point_id,
+                              language=self.task.language)
+
+        plan = await self.generate("generate_routes", snapshot, compile_candidate, 0)
+        self.record("generate_routes", "compiled_plan", plan.model_dump(mode="json"))
+        return plan
 
     async def run(self):
         from ..agents.search_plan_compiler import compile_strategies

@@ -61,7 +61,7 @@ from ..agents import (
     DemoTaskResearcher,
     build_paper_digest,
 )
-from ..schemas.plan_reader import bind_plan
+from ..schemas.plan_reader import PlanningResult, bind_plan
 from ..schemas import (
     EvidenceCard,
     InsufficientFinalEvidence,
@@ -77,7 +77,6 @@ from ..schemas import (
     PaperInput,
     RejectedEvidence,
     ResearchTask,
-    SearchPlan,
     TaskResearchRequest,
     TaskResearchResult,
     TaskResearchStatus,
@@ -1467,7 +1466,7 @@ def _task_key(task: ResearchTask) -> tuple[str, str]:
 
 
 def _require_complete_search_plans(
-    tasks: list[ResearchTask], plans: list[SearchPlan]
+    tasks: list[ResearchTask], plans: list[PlanningResult]
 ) -> None:
     """Fail closed when planning fan-in does not exactly cover current tasks."""
 

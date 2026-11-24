@@ -77,7 +77,7 @@ def build_request(
     ]
     matched_plans = []
     for item in bundle.get("search_plans", []):
-        binding = item.get("catalog") if "schema_version" in item else item
+        binding = item.get("catalog") if item.get("schema_version") == "planner.search-plan.v1" else item
         if isinstance(binding, dict) and binding.get("task_id") == task_id:
             matched_plans.append(item)
     if len(matched_tasks) != 1 or len(matched_plans) != 1:

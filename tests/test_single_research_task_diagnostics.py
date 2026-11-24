@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from conftest import minimal_search_plan, minimal_v1_search_plan
+from conftest import independent_route_plan, minimal_search_plan, minimal_v1_search_plan
 from novelty_agent_framework.schemas import (
     NoveltyPoint,
     ResearchTask,
@@ -85,7 +85,7 @@ def test_request_and_runtime_use_the_same_unique_run_id(tmp_path) -> None:
     assert request.research_task.task_id == "T-2"
 
 
-def test_replay_selects_v1_plan_from_mixed_archive(tmp_path) -> None:
+def test_replay_selects_each_plan_format_from_mixed_archive(tmp_path) -> None:
     output_root, _ = _write_inputs(tmp_path)
     path = output_root / "paper-1" / "retrieval-plans.json"
     archive = json.loads(path.read_text(encoding="utf-8"))
@@ -94,6 +94,9 @@ def test_replay_selects_v1_plan_from_mixed_archive(tmp_path) -> None:
     bundle["research_tasks"].append(task)
     v1 = minimal_v1_search_plan(task["task_id"], task["novelty_point_id"])
     bundle["search_plans"].append(v1.model_dump(mode="json"))
+    routes = independent_route_plan("T-routes", task["novelty_point_id"])
+    bundle["research_tasks"].append({**task, "task_id": routes.task_id})
+    bundle["search_plans"].append(routes.model_dump(mode="json"))
     path.write_text(json.dumps(archive), encoding="utf-8")
 
     def replay(task_id):
@@ -101,6 +104,7 @@ def test_replay_selects_v1_plan_from_mixed_archive(tmp_path) -> None:
                              task_id=task_id).search_plan
 
     assert replay("T-v1") == v1
+    assert replay("T-routes") == routes
     assert replay("T-1") == minimal_search_plan("T-1", "NP-1")
     bundle["search_plans"].append(v1.model_dump(mode="json"))
     path.write_text(json.dumps(archive), encoding="utf-8")

@@ -9,7 +9,7 @@ from novelty_agent_framework.schemas import (EvidenceCardBuilderResult, NoveltyP
     ResearcherToolObservation, ResearchTask, StrictModel, TaskResearchRequest)
 from novelty_agent_framework.tools import ResearcherToolRegistry
 from novelty_agent_framework.workflows import TaskResearcherConfig, TaskResearcherWorkflow
-from conftest import minimal_search_plan
+from conftest import independent_route_plan, minimal_search_plan
 
 
 def scope():
@@ -83,6 +83,20 @@ def test_native_reader_trace_is_trusted_and_arguments_are_not_clamped():
     assert reader.max_chars == 12000
     assert len(result.read_results) == 1
     assert builder.calls[0][2] == result.read_results
+
+
+@pytest.mark.parametrize("text_choices", [False, True])
+def test_route_plan_passes_query_and_reading_criteria_to_researcher(text_choices):
+    plan = independent_route_plan()
+    request = scope().model_copy(update={"search_plan": plan})
+    workflow = TaskResearcherWorkflow(FakeModel([]), ResearcherToolRegistry(), FakeBuilder(),
+        config=TaskResearcherConfig(guided_reading=text_choices, text_choices=text_choices))
+    _, user = workflow._render_prompt(request)
+    for route in plan.strategies:
+        assert route.level in user
+        assert route.expression.term in user
+        assert route.purpose in user
+        assert route.verify_on_read in user
 
 
 def test_invalid_finish_is_partial_and_builder_is_not_called():

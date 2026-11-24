@@ -16,6 +16,7 @@ from novelty_agent_framework.config.loader import (
     DEFAULT_REVIEWER_PATH,
     DEFAULT_RESEARCHER_PATH,
     DEFAULT_SEARCH_PLANNER_PATH,
+    legacy_shape,
 )
 
 
@@ -104,6 +105,17 @@ def test_environment_model_override_is_loader_owned():
 def test_search_planner_uses_verified_default_without_environment_override():
     config = load_application_config(environ={})
     assert config.search_planner.model.alias == "local-qwen2.5-7b"
+    assert config.search_planner.strategy_mode == "three_levels"
+
+
+def test_independent_routes_reaches_typed_and_legacy_planners():
+    config = load_application_config(environ={}, overrides={
+        "search_planner": {"strategy_mode": "independent_routes"},
+    })
+    for settings in (config, legacy_shape(config)):
+        planner = build_workflow(settings).services.search_planner
+        assert planner.strategy_mode == "independent_routes"
+        assert planner.stage_prompt_names["routes"] == "search_planner/routes"
 
 
 def test_default_text_llm_roles_are_unified_on_local_qwen():

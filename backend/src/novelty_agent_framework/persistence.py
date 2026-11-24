@@ -44,11 +44,11 @@ from .schemas import (
     ReferenceReadResult,
     RejectedEvidence,
     ResearchTask,
-    SearchPlan,
     SourceRecord,
     TaskResearchResult,
     Work,
 )
+from .schemas.plan_reader import ExpressionPlan, PlanningResult, bind_plan
 
 DEFAULT_OUTPUTS_DIR = Path("outputs")
 STORAGE_VERSION = "test-version-local-file"
@@ -610,7 +610,7 @@ def persist_retrieval_plans(
     paper: PaperInput,
     tasks: Sequence[ResearchTask],
     *,
-    search_plans: Sequence[SearchPlan] = (),
+    search_plans: Sequence[PlanningResult] = (),
     executed_queries: Sequence[Mapping[str, Any]] = (),
     rounds: int,
     point_order: Sequence[str] = (),
@@ -624,12 +624,10 @@ def persist_retrieval_plans(
     grouped: dict[str, list[ResearchTask]] = {}
     for task in tasks:
         grouped.setdefault(task.novelty_point_id, []).append(task)
-    grouped_plans: dict[str, list[SearchPlan]] = {}
-    from .schemas.planner_v1 import SearchPlanV1
-    from .schemas.plan_reader import bind_plan
+    grouped_plans: dict[str, list[PlanningResult]] = {}
     binding = {(t.novelty_point_id, t.task_id): t for t in tasks}
     for plan in search_plans:
-        if isinstance(plan, SearchPlanV1) and run_id:
+        if isinstance(plan, ExpressionPlan) and run_id:
             task = binding[(plan.novelty_point_id, plan.task_id)]
             _publish_planner_snapshot(workspace, run_id, task, bind_plan(plan, task))
         grouped_plans.setdefault(plan.novelty_point_id, []).append(plan)
@@ -812,7 +810,7 @@ def persist_task_retrieval_audit(
     tasks: Sequence[ResearchTask],
     results: Sequence[TaskResearchResult],
     *,
-    search_plans: Sequence[SearchPlan] = (),
+    search_plans: Sequence[PlanningResult] = (),
     rounds: int,
     point_order: Sequence[str] = (),
     output_root: str | Path = DEFAULT_OUTPUTS_DIR,

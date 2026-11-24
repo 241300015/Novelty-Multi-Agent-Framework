@@ -291,7 +291,7 @@ def test_guided_rounds_execute_each_selected_strategy_subset(make_plan, selectio
     assert db.selections == expected
 
 
-@pytest.mark.parametrize("first_fetch", ["choose_b", "a_fails", "a_missing_text"])
+@pytest.mark.parametrize("first_fetch", ["choose_b", "a_fails", "a_missing_text", "last_call_fails"])
 def test_route_menu_reads_one_abstract_per_work_and_keeps_attribution_through_body_pages(first_fetch):
     request = task_scope()
     plan = independent_route_plan(request.research_task.task_id, request.novelty_point.point_id)
@@ -360,12 +360,18 @@ def test_route_menu_reads_one_abstract_per_work_and_keeps_attribution_through_bo
     offers = fetch_choices()
     assert set(offers) == {"rec_a", "rec_b"}
     if first_fetch != "choose_b":
-        failed = first_fetch == "a_fails"
+        failed = first_fetch in {"a_fails", "last_call_fails"}
         policy.observe(select_fetch(offers, "rec_a"), ResearcherToolObservation(tool_name="database_search",
             succeeded=not failed, error="provider error" if failed else None,
             payload={"research_bundle": {"artifacts": []}}))
         offers = fetch_choices()
         assert set(offers) == {"rec_b"}
+        if first_fetch == "last_call_fails":
+            policy.restrict_to_budget(lambda action: False)
+            read("Other work", "abstract_c", 0, False, attributed=False)
+            policy.restrict_to_budget(lambda action: False)
+            assert policy.can_finish
+            return
     fetch = select_fetch(offers, "rec_b")
     policy.observe(fetch, ResearcherToolObservation(tool_name="database_search", succeeded=True,
         payload={"research_bundle": {"artifacts": [
@@ -443,6 +449,8 @@ def test_each_round_can_read_eight_papers_and_budgets_reset_between_invocations(
     class InspectModel(MenuModel):
         async def acomplete(self, messages, *, options):
             self.last_messages = messages
+            menu = json.loads(messages[-1].content.split("valid):\n", 1)[1].split("\nReturn", 1)[0])
+            assert not any(label.startswith("获取此文献全文") for label in menu.values())
             return await super().acomplete(messages, options=options)
 
     model = InspectModel(stop=False)
@@ -457,7 +465,9 @@ def test_each_round_can_read_eight_papers_and_budgets_reset_between_invocations(
         for _ in range(2):
             result = await harness.run(system_prompt="test", initial_user_message="test", scope=task_scope())
             assert result.tool_calls_used == 27  # Three searches plus 24 abstract reads.
-            assert result.turns_used == 52 and not result.stop_reason
+            # After discovery consumes the round's database quota, the next
+            # abstract is offered directly, without a forced skip decision.
+            assert result.turns_used == 28 and not result.stop_reason
             assert not any(e.kind == "error" for e in result.trace)
             text = "\n".join(m.content or "" for m in model.last_messages)
             assert '"remaining_per_tool_by_round"' in text
@@ -468,6 +478,35 @@ def test_each_round_can_read_eight_papers_and_budgets_reset_between_invocations(
     assert db.discoveries == [1, 2, 3] * 2
     assert len(reader.calls) == 48
     assert harness.config.max_tool_calls == 9  # Shared configuration was not mutated.
+
+
+@pytest.mark.parametrize("native, scoped, rounds", [(False, True, [1, 2, 3]), (True, False, [1])])
+def test_exhausted_database_menu_keeps_unread_abstracts_and_acquired_bodies(native, scoped, rounds):
+    db, reader = RoundDatabase(papers=3), Reader()
+    harness = ToolCallHarness(MenuModel(native=native, stop=False, acquire=True),
+        ResearcherToolRegistry([db, reader]),
+        config=ToolCallHarnessConfig(text_choices=not native, round_budgets=scoped,
+            max_turns=16, max_tool_calls=8, per_tool_limits={"database_search": 2}),
+        action_policy_factory=ResearchReadingPolicy)
+    result = asyncio.run(harness.run(system_prompt="test", initial_user_message="test", scope=task_scope()))
+    assert result.stop_reason is None and db.discoveries == rounds
+    assert result.tool_calls_used == 6 * len(rounds)
+    assert [c.artifact_id for c in reader.calls] == [
+        *(f"abstract_round{i}_paper{p}" for i in rounds for p in range(3)),
+        *(f"body_round{i}_paper0" for i in rounds)]
+
+
+def test_exhausted_recovery_acquisitions_still_read_the_body_already_returned():
+    request = task_scope().model_copy(update={"recovery": SimpleNamespace(
+        action=SimpleNamespace(value="fetch_fulltext"), source_id="arxiv",
+        source_record_ids=["src_1", "src_2", "src_3"])})
+    reader = Reader()
+    harness = ToolCallHarness(MenuModel(), ResearcherToolRegistry([Database(), reader]),
+        config=ToolCallHarnessConfig(text_choices=True, round_budgets=True,
+            per_tool_limits={"database_search": 1}), action_policy_factory=ResearchReadingPolicy)
+    result = asyncio.run(harness.run(system_prompt="test", initial_user_message="test", scope=request))
+    assert result.stop_reason is None and result.tool_calls_used == 3
+    assert [(c.artifact_id, c.char_start) for c in reader.calls] == [("body_1", 0), ("body_1", 13)]
 
 
 @pytest.mark.parametrize("papers", [1, 7])

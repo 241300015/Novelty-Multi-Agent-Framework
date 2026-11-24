@@ -194,6 +194,25 @@ class ResearchReadingPolicy:
         self.actions = {f"v{self.version}_{i}": action for i, action in enumerate(actions)
                         if action.name in self.registry.names or action.name in {"_skip", "_stop"}}
 
+    def restrict_to_budget(self, has_tool_budget):
+        """Keep discovery and acquisition options within their own round's quota."""
+        while self.actions:
+            blocked = [key for key, action in self.actions.items()
+                       if action.name == "database_search" and not has_tool_budget(action)]
+            if not blocked:
+                return
+            for key in blocked:
+                del self.actions[key]
+            if any(action.name == "database_search" for action in self.actions.values()):
+                return
+            # If all acquisitions were removed, continue with the next abstract
+            # or bound recovery record. An exhausted discovery menu leads to reading.
+            if any(action.name == "_stop" for action in self.actions.values()):
+                self.search_stopped = True
+                self._next_body()
+            else:
+                self._next_candidate()
+
     def choices(self):
         self.issued_options.update(self.actions)
         return {key: action.label for key, action in self.actions.items()}

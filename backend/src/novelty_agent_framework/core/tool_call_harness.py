@@ -122,6 +122,7 @@ class ToolActionPolicy(Protocol):
     the menu is exhausted (for example, to include newly registered evidence).
     With round_budgets enabled, budget_scope_count and budget_scope(call) assign
     independent per-tool quotas. Task-wide safety ceilings scale with scope count.
+    A policy can restrict_to_budget(has_tool_budget) before exposing its next menu.
     """
 
     def definitions(self) -> tuple[ToolDefinition, ...]: ...
@@ -262,9 +263,19 @@ class ToolCallHarness:
         reader_state = _ReaderState()
         invocation_id = uuid.uuid4().hex
 
+        def remaining_tool_calls(name, index):
+            limit = self.config.per_tool_limits.get(name)
+            if limit is None:
+                return None
+            return max(0, limit - scoped_tool_counts.get(index, {}).get(name, 0))
+
+        def has_tool_budget(call):
+            index = policy.budget_scope(call) if scoped_budgets else 1
+            return remaining_tool_calls(call.name, index) != 0
+
         def scope_budgets():
-            return {str(index): {name: max(0, limit - scoped_tool_counts.get(index, {}).get(name, 0))
-                                for name, limit in self.config.per_tool_limits.items()}
+            return {str(index): {name: remaining_tool_calls(name, index)
+                                for name in self.config.per_tool_limits}
                     for index in range(1, scope_count + 1)}
 
         def projected_state(*, remaining_turns, phase="exploration", stop_reason=None):
@@ -328,6 +339,8 @@ class ToolCallHarness:
                     "instruction": "Finish within the remaining exploration budget; a reserved tool-free final turn follows if needed.",
                 }))
             if policy is not None:
+                if hasattr(policy, "restrict_to_budget"):
+                    policy.restrict_to_budget(has_tool_budget)
                 if hasattr(policy, "model_context"):
                     context.append(ChatMessage(role="user", content=policy.model_context()))
                 if self.config.text_choices:
@@ -577,9 +590,8 @@ class ToolCallHarness:
                     )
                 raise ValueError(detail)
             scope_counts = scoped_tool_counts.setdefault(budget_scope, {})
-            tool_limit = self.config.per_tool_limits.get(tool_call.name)
             tool_count = scope_counts.get(tool_call.name, 0)
-            if tool_limit is not None and tool_count >= tool_limit:
+            if remaining_tool_calls(tool_call.name, budget_scope) == 0:
                 detail = f"{tool_call.name} tool-call budget exhausted"
                 if scoped_budgets:
                     detail += f" in research round {budget_scope}"

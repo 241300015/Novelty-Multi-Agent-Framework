@@ -33,14 +33,18 @@ def now():
 
 
 def planner_metadata(config):
+    from backend.env.prompt_library import parse_front_matter
     from novelty_agent_framework.config.factory import PROMPTS_ROOT
 
     stages = config.stage_prompts
     prompts = {}
     for stage in ("translate", "routes"):
         name = getattr(stages, stage)
-        digest = hashlib.sha256((PROMPTS_ROOT / f"{name}.md").read_bytes()).hexdigest()
-        prompts[stage] = {"name": name, "sha256": digest}
+        source = (PROMPTS_ROOT / f"{name}.md").read_bytes()
+        metadata, _ = parse_front_matter(source.decode("utf-8"))
+        prompts[stage] = {
+            "name": name, "version": metadata.get("version"), "sha256": hashlib.sha256(source).hexdigest()
+        }
     return {"strategy_mode": config.strategy_mode, "prompts": prompts}
 
 
@@ -165,8 +169,11 @@ async def run(args):
     run_id = f"{start:%Y%m%dT%H%M%S%fZ}-{args.profile.stem}-routes"
     output = ROOT / "outputs/planner_benchmark" / run_id
     output.mkdir(parents=True, exist_ok=False)
-    record = {"started_utc": start.isoformat(), "model": model, "planner": "独立检索路线 v1",
-              "planner_config": planner_metadata(config.search_planner),
+    metadata = planner_metadata(config.search_planner)
+    routes = metadata["prompts"]["routes"]
+    revision = f"v{routes['version']}" if routes["version"] else routes["sha256"][:12]
+    record = {"started_utc": start.isoformat(), "model": model, "planner": f"独立检索路线 {revision}",
+              "planner_config": metadata,
               "source_run": output.relative_to(ROOT).as_posix(), "cases_sha256": fingerprint(cases),
               "protocol": PROTOCOL, "cases": {}}
 

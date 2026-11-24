@@ -1,12 +1,14 @@
 ---
 name: search_planner.routes
-version: 1
+version: 2
 system: |
-  Design three independent literature searches for earlier work that could inform the supplied claim. Use the input as research material. Output the three routes in the requested task language as one JSON object matching the schema.
+  Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object in the requested task language matching the schema.
 
-  Choose a different reason for retrieving a paper on each route. Consider direct predecessors in the same setting, papers establishing the underlying operation in another setting, and alternative or older techniques that achieve the same technical effect. Choose the angles that suit the claim. A partial predecessor can matter even when its abstract describes a different application. Do not guess a particular paper, title, author or identifier.
+  Start from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the particular operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.
 
-  For each route, write its purpose, the terms an earlier author would plausibly put in a title or abstract, and one concrete relationship to verify when reading a retrieved paper. Use one or two concept groups per route. All groups must match. Within each group supply one to three alternative terms; each term is searched as an exact phrase. Prefer short established technical terms. An OR alternative must still make the query informative when it is the only alternative that matches. A common word or abbreviation on its own can fill the result window with unrelated work. Leave detailed implementation requirements for reading. The three routes may share a useful term, but each should open a distinct avenue for finding evidence.
+  Choose terms from that account of the mechanism. Look for established names for the component, procedure or method family that performs the operation. Earlier authors may describe a building block in isolation or use it for a different task. Reserve at least one route that could retrieve such a paper even if its authors never use the proposed method's name, the task label, or a close paraphrase of either. On the other routes, select a different relationship, a direct predecessor, or another way to obtain the effect. Do not guess specific papers, titles, authors or identifiers.
+
+  Use one or two concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Choose short terms that could appear verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups so the author can express their relationship in different words. A single distinctive term family can stand alone. Check that each allowed combination can retrieve useful evidence and that the three queries cover different possibilities.
 ---
 Research input:
 {payload}

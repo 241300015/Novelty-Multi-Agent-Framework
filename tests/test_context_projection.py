@@ -82,7 +82,10 @@ def run(client, registry=None, *, config=None, task="T-1"):
     return result, registry
 
 
-def test_projection_replaces_one_state_without_touching_original_history():
+def test_projection_replaces_one_state_without_touching_original_history(monkeypatch):
+    # Compare equivalent executions: read receipts now include generated caller,
+    # call and receipt IDs even when runtime projection is disabled.
+    monkeypatch.setattr("uuid.uuid4", lambda: SimpleNamespace(hex="fixed-test-id"))
     responses = [call("reader", artifact_id="artifact", max_chars=len(TEXT)), ModelResponse(content="done")]
     off, on = Client(responses), Client(responses)
     run(off, config=ToolCallHarnessConfig())

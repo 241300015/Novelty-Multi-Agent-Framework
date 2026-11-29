@@ -239,3 +239,62 @@ def test_missing_planner_strategies_do_not_fall_back_to_execution_queries(tmp_pa
     assert 'all:"graph learning"' in complete
     assert 'all:"graph learning"' not in concise
     assert '未记录计划检索式。' in concise
+
+
+@pytest.mark.parametrize("binding_source", ["highly_relevant_works", "review_evidence"])
+def test_single_card_provenance_restores_unknown_citations_without_changing_verdict(tmp_path, binding_source):
+    seed_workspace(tmp_path)
+    workspace = tmp_path / "renderer-paper"
+    report_path = workspace / "report.json"
+    report = json.loads(report_path.read_text())
+    conclusion = report["conclusions"][0]
+    conclusion.update(
+        summary="Reviewer 核验未完成，尚不能作出新颖性裁定。",
+        review_status="insufficient_evidence", verdict=None, confidence=None,
+        verdict_reason=None, incomplete_reason="technical_error",
+        highly_relevant_works=[], review_evidence=[],
+        feature_comparisons=[
+            {"feature_id": f"F{i}", "work_id": "work-1", "relation": "unknown",
+             "evidence_refs": [], "reason": f"无法确认特征 {i}。"} for i in range(1, 4)
+        ],
+    )
+    report_path.write_text(json.dumps(report))
+    review = {"novelty_point_id": "NP-1"}
+    review[binding_source] = (
+        [{"work_id": "work-1", "card_ids": ["C1"]}]
+        if binding_source == "highly_relevant_works"
+        else [{"work_id": "work-1", "origin_card_id": "C1"}]
+    )
+    reviews_path = workspace / "novelty-reviews.json"
+    reviews_path.write_text(json.dumps({"paper_id": "renderer-paper", "card_reviews": [
+        {"card_id": "C1", "novelty_point_id": "NP-1", "status": "completed", "review": review}
+    ]}))
+    refresh_fixture_versions(workspace, "novelty-reviews.json")
+    before = {path: path.read_bytes() for path in (report_path, reviews_path)}
+    concise = render_pair(tmp_path)[1].read_text()
+    assert concise.count("文献[1]（尚不能确认该特征）") == 3
+    assert "未能关联原文" not in concise
+    assert "核验未完成，无法裁定" in concise
+    assert all(path.read_bytes() == content for path, content in before.items())
+
+
+@pytest.mark.parametrize("invalid_binding", ["wrong_point", "wrong_card", "conflicting_work"])
+def test_single_card_provenance_does_not_guess_ambiguous_or_unrelated_identity(tmp_path, invalid_binding):
+    seed_workspace(tmp_path)
+    workspace = tmp_path / "renderer-paper"
+    report_path = workspace / "report.json"
+    report = json.loads(report_path.read_text())
+    conclusion = report["conclusions"][0]
+    conclusion.update(summary="", highly_relevant_works=[], review_evidence=[],
+        feature_comparisons=[{"work_id": "work-1", "relation": "unknown", "reason": "无法确认。"}])
+    report_path.write_text(json.dumps(report))
+    works = [{"work_id": "work-1", "card_ids": ["other" if invalid_binding == "wrong_card" else "C1"]}]
+    if invalid_binding == "conflicting_work":
+        works.append({"work_id": "work-2", "card_ids": ["C1"]})
+    row = {"card_id": "C1", "novelty_point_id": "NP-1", "review": {
+        "novelty_point_id": "NP-2" if invalid_binding == "wrong_point" else "NP-1",
+        "highly_relevant_works": works}}
+    (workspace / "novelty-reviews.json").write_text(json.dumps({"card_reviews": [row]}))
+    refresh_fixture_versions(workspace, "novelty-reviews.json")
+    concise = render_pair(tmp_path)[1].read_text()
+    assert "未能关联原文的比较记录（尚不能确认该特征）" in concise

@@ -470,6 +470,30 @@ def _build_concise_context(data: Mapping[str, Any], cards: list[Mapping[str, Any
                 card_works.setdefault(card_id, set()).add(work.get("work_id"))
         for evidence in conclusion.get("review_evidence", []):
             card_works.setdefault(evidence.get("origin_card_id"), set()).add(evidence.get("work_id"))
+    # Point summaries may omit provenance retained by single-card reviews.
+    # Use only version-verified input and explicit card/point identities; this
+    # restores presentation links, never evidence support or a novelty verdict.
+    cards_by_id = {card.get("card_id"): card for card in cards}
+    for row in data.get("reviews", {}).get("card_reviews", []):
+        card_id = row.get("card_id")
+        card = cards_by_id.get(card_id)
+        review = row.get("review") or {}
+        if card is None:
+            continue
+        point_id = card.get("novelty_point_id")
+        if not point_id or any(
+            value is not None and value != point_id
+            for value in (row.get("novelty_point_id"), review.get("novelty_point_id"))
+        ):
+            continue
+        for work in review.get("highly_relevant_works", []):
+            if card_id in work.get("card_ids", []) and work.get("work_id"):
+                card_works.setdefault(card_id, set()).add(work["work_id"])
+        for evidence in review.get("review_evidence", []):
+            if (evidence.get("origin_card_id") == card_id
+                    and evidence.get("work_id")
+                    and evidence.get("novelty_point_id", point_id) == point_id):
+                card_works.setdefault(card_id, set()).add(evidence["work_id"])
     groups: dict[tuple, list[Mapping[str, Any]]] = {}
     for card in cards:
         works = card_works.get(card.get("card_id"), set()) - {None, ""}
@@ -515,7 +539,8 @@ def _build_concise_context(data: Mapping[str, Any], cards: list[Mapping[str, Any
             work_id = comparison.get("work_id")
             numbers = sorted({card_numbers[card.get('card_id')] for card in cards
                               if card.get("novelty_point_id") == point_id
-                              and work_id in card_works.get(card.get("card_id"), set())})
+                              and work_id
+                              and card_works.get(card.get("card_id"), set()) - {None, ""} == {work_id}})
             citation = "文献" + "、".join(f"[{n}]" for n in numbers) if numbers else "未能关联原文的比较记录"
             relation = {"supported": "与该特征相符", "partially_supported": "与该特征部分相符",
                         "contradicted": "与该特征不符", "unknown": "尚不能确认该特征"}.get(

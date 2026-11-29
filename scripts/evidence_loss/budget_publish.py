@@ -17,6 +17,7 @@ LOCAL_RUNS = ROOT/"outputs/evidence-loss-exact"
 PUBLIC_RECEIPTS = "model-receipts.jsonl.gz"
 PUBLIC_OUTPUTS = "model-outputs.jsonl.gz"
 INDEX = "model-receipts-manifest.json"
+USAGE = "budget-reconciliation.json"
 OUTPUTS = {"attempt.json","outcome.json","card-drafts.json","research-result.json",
            "validator.json","reviewer.json","adjudication.json"}
 
@@ -80,6 +81,49 @@ def _matches_frozen(root, calls, runs):
     return len(seen)
 
 
+def _usage_summary(calls, runs, policy):
+    """Reconcile published records once per actual attempt using Decimal money."""
+    fields = ("input_tokens", "output_tokens", "cached_input_tokens",
+              "cache_write_input_tokens", "reasoning_tokens")
+
+    def aggregate(rows):
+        sent = [row for row in rows if row["transport_invoked"]]
+        priced = [row for row in sent if row["usage_estimated_charge"] is not None]
+        planned = [row for row in sent if row["usage_estimated_charge"] is None]
+        def cost(field, candidates):
+            return str(sum((Decimal(str(row[field])) for row in candidates),Decimal(0)))
+
+        return {
+            "attempts":len(rows),"physical_dispatches":len(sent),"unpriced_dispatches":len(planned),
+            "response_envelopes":sum(row["response_archive"] is not None for row in sent),
+            "estimated_known_charge_rmb":cost("usage_estimated_charge",priced),
+            "reserved_rmb":cost("reserved_charge",rows), "unpriced_dispatch_reserve_rmb":cost("reserved_charge",planned),
+            "actual_bill_rmb":None,
+            "token_fields":{field:{
+                "reported_total":sum(row[field] for row in sent if row[field] is not None),
+                "missing_dispatches":sum(row[field] is None for row in sent),
+            } for field in fields},
+        }
+
+    all_stages = {key:aggregate([r for r in calls if r["stage"]==key]) for key in policy["stages"]}
+    actual = aggregate(calls)
+    remaining = Decimal(policy["active_reservation_cap"])-Decimal(actual["reserved_rmb"])
+    return {
+        "scope":"Current evidence-loss experiment only",
+        "allocation_rmb":policy["active_reservation_cap"], "remaining_reservation_rmb":str(remaining),
+        "user_cap":policy["user_cap"],"overall":actual,"stage":all_stages,
+        "terminal_phases":{key:aggregate([r for r in calls if r["stage"]=="terminal" and r["phase"]==key])
+                           for key in policy["stages"]["terminal"]["steps"]},
+        "terminal_arms":{key:aggregate([r for r in calls if r["stage"]=="terminal" and runs[r["physical_run_id"]]["arm"]==key])
+                         for key in ("R0","R1")},
+        "request_service_tiers":dict(Counter(row["requested_service_tier"] for row in calls if row["transport_invoked"])),
+        "response_service_tiers":dict(Counter(row["service_tier"] for row in calls
+                                               if row["transport_invoked"] and row["response_archive"] is not None)),
+        "historical_unknown_charge_recovery_call_id":policy["stages"]["reviewer_recovery"]["prior_unknown_call_id"],
+        "historical_unknown_charge_included_in_current_cost":False,
+    }
+
+
 def publish(root, result_dir):
     calls,runs = _calls_and_runs(root)
     _matches_frozen(root,calls,runs)
@@ -118,12 +162,13 @@ def publish(root, result_dir):
         outputs.append({"physical_run_id":run,"file":name,"private_file_sha256":digest,"result":pub.clean(data)})
     dump(root/PUBLIC_RECEIPTS,receipts)
     dump(root/PUBLIC_OUTPUTS,outputs)
+    dump(root/USAGE,_usage_summary(calls,runs,read(root/"budget_protocol.json")))
     index={"calls":len(calls),"runs":len(runs),"sanitized_run_output_rows":len(outputs),
            "first_terminal_requests_matching_manifest":_matches_frozen(root,calls,runs),
            "transport_invocations":sum(call["transport_invoked"] for call in calls),
            "responses_with_preserved_envelopes":sum(row["response"] is not None for row in receipts),
            "verified_private_bodies_published_in_full":0,
-           "files_sha256":{name:_file_sha(root/name) for name in (PUBLIC_RECEIPTS,PUBLIC_OUTPUTS)},
+           "files_sha256":{name:_file_sha(root/name) for name in (PUBLIC_RECEIPTS,PUBLIC_OUTPUTS,USAGE)},
            "redaction":"Exact request messages and Reader passages are retained privately; public rows preserve addressable digests, turns, responses, structured drafts and artifacts after source and credential redaction."}
     dump(root/INDEX,index)
     return verify(root)
@@ -136,7 +181,7 @@ def verify(root):
     outputs=lines(root/PUBLIC_OUTPUTS)
     if len(receipts)!=len(calls) or len(outputs)!=summary["sanitized_run_output_rows"]:
         raise ValueError("Portable receipt count differs from the experiment journal")
-    if summary["files_sha256"] != {name:_file_sha(root/name) for name in (PUBLIC_RECEIPTS,PUBLIC_OUTPUTS)}:
+    if summary["files_sha256"] != {name:_file_sha(root/name) for name in (PUBLIC_RECEIPTS,PUBLIC_OUTPUTS,USAGE)}:
         raise ValueError("Published redaction file digest changed")
     if summary["first_terminal_requests_matching_manifest"] != _matches_frozen(root,calls,runs):
         raise ValueError("The number of exact first-wire payload fixtures changed")
@@ -146,6 +191,8 @@ def verify(root):
             summary["responses_with_preserved_envelopes"]) != (len(calls),len(runs),invoked,responses):
         raise ValueError("Portable call, run, dispatch or response counts disagree")
     policy = read(root/"budget_protocol.json")
+    if _usage_summary(calls,runs,policy) != read(root/USAGE):
+        raise ValueError("Portable cost reconciliation differs from the per-call ledger")
     money = lambda x: Decimal(str(x))
     reserved = sum((money(call["reserved_charge"]) for call in calls),Decimal(0))
     if reserved > money(policy["active_reservation_cap"]):

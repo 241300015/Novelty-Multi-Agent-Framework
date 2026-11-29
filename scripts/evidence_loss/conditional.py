@@ -13,7 +13,7 @@ SCENARIOS = {"sketch": ("sketch-dbh", "FB4", 4), "vit": ("dev-01", "A", 8)}
 
 
 async def execute_tasks(root, experiment, private, historical, append, read, save, rows, use_credentials):
-    gate = experiment / "task-gate.json"
+    gate = experiment / "assessment/gate.json"
     budget.authorize_tasks(experiment, gate)
     use_credentials()
     scenes = load_snapshots(historical)

@@ -1,0 +1,2223 @@
+{
+  "mode": "datacite",
+  "upstream_stage": "docs/experiments/20260930_issue_audit_live/runs/0001/MF2033k6lC/runtime/run-480a9f6d8a59475f860887c3a6f45324/stages/0024_validate_evidence/input.json",
+  "upstream_stage_sha256": "5837d0a7bdc5a6534d2375a6e4261d645f03c759d46939a56ab4916ef394b845",
+  "reference_manifest_sha256": "9ce9090f0b28219dd27e7ab7683e5c77aacd211b9f5b8dc86a3acbd757485f4f",
+  "input_cards": [
+    {
+      "card_id": "card_5f340eac084149c20c484d9b",
+      "title": "ScaGNN: a Graph Neural Network for Multiple Scattering Simulations"
+    },
+    {
+      "card_id": "card_bf391e8faabbbad19c9037e5",
+      "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers"
+    },
+    {
+      "card_id": "card_8ba33651c1b41b8432c27c59",
+      "title": "EvoFormer: Learning Dynamic Graph-Level Representations with Structural and Temporal Bias Correction"
+    }
+  ],
+  "accepted": [
+    "card_5f340eac084149c20c484d9b",
+    "card_bf391e8faabbbad19c9037e5"
+  ],
+  "rejected": [
+    [
+      "card_8ba33651c1b41b8432c27c59",
+      "validator.metadata.no_match: 来源项 0：已返回的元数据候选中没有与本地文献匹配的记录；datacite: 当前元数据核验未找到该文献; validator.metadata.identity_mismatch: 来源项 0：外部元数据与绑定文献的身份字段不一致；返回 DOI 与待核对 DOI 不一致"
+    ]
+  ],
+  "integrity": {
+    "validation_passed": false,
+    "checked_card_count": 3,
+    "accepted_card_count": 2,
+    "rejected_card_count": 1,
+    "accepted_card_ids": [
+      "card_5f340eac084149c20c484d9b",
+      "card_bf391e8faabbbad19c9037e5"
+    ],
+    "rejected_card_ids": [
+      "card_8ba33651c1b41b8432c27c59"
+    ],
+    "rejected_cards": [
+      {
+        "card_id": "card_8ba33651c1b41b8432c27c59",
+        "reasons": [
+          "validator.metadata.no_match: 来源项 0：已返回的元数据候选中没有与本地文献匹配的记录；datacite: 当前元数据核验未找到该文献; validator.metadata.identity_mismatch: 来源项 0：外部元数据与绑定文献的身份字段不一致；返回 DOI 与待核对 DOI 不一致"
+        ]
+      }
+    ],
+    "provenance_rejected_card_ids": [],
+    "metadata_mode": "external",
+    "metadata_authenticity": {
+      "card_5f340eac084149c20c484d9b": {
+        "status": "passed",
+        "sources": [
+          {
+            "source_index": 0,
+            "evidence_ids": [
+              "ev_c4ae13507cef2b8297d677e9"
+            ],
+            "status": "passed",
+            "query_status": "complete",
+            "failure_event_ids": [],
+            "work_id": "wrk_09214cbbc59fe401d9d390c5",
+            "artifact_namespace": "research_reference",
+            "query": {
+              "doi": null,
+              "title": "ScaGNN: a Graph Neural Network for Multiple Scattering Simulations",
+              "authors": [
+                "Rémi Marsal",
+                "Stéphanie Chaillat",
+                "Alexandre Chapoutot"
+              ],
+              "year": 2026,
+              "venue": null,
+              "citation": null,
+              "limit": 5,
+              "pages": null,
+              "page_count": null,
+              "publisher": null,
+              "volume": null,
+              "issue": null
+            },
+            "retrieval": {
+              "query": {
+                "doi": null,
+                "title": "ScaGNN: a Graph Neural Network for Multiple Scattering Simulations",
+                "authors": [
+                  "Rémi Marsal",
+                  "Stéphanie Chaillat",
+                  "Alexandre Chapoutot"
+                ],
+                "year": 2026,
+                "venue": null,
+                "citation": null,
+                "limit": 5,
+                "pages": null,
+                "page_count": null,
+                "publisher": null,
+                "volume": null,
+                "issue": null
+              },
+              "providers": [
+                {
+                  "source_id": "datacite",
+                  "query": {
+                    "doi": null,
+                    "title": "ScaGNN: a Graph Neural Network for Multiple Scattering Simulations",
+                    "authors": [
+                      "Rémi Marsal",
+                      "Stéphanie Chaillat",
+                      "Alexandre Chapoutot"
+                    ],
+                    "year": 2026,
+                    "venue": null,
+                    "citation": null,
+                    "limit": 5,
+                    "pages": null,
+                    "page_count": null,
+                    "publisher": null,
+                    "volume": null,
+                    "issue": null
+                  },
+                  "status": "found",
+                  "coverage": "datacite_findable",
+                  "records": [
+                    {
+                      "source_id": "datacite",
+                      "doi": "10.48550/arxiv.2609.37509",
+                      "record_kind": "bibliographic",
+                      "title": "ScaGNN: a Graph Neural Network for Multiple Scattering Simulations",
+                      "authors": [
+                        "Marsal, Rémi",
+                        "Chaillat, Stéphanie",
+                        "Chapoutot, Alexandre"
+                      ],
+                      "year": 2026,
+                      "url": "https://arxiv.org/abs/2609.37509",
+                      "publisher": "arXiv",
+                      "resource_type": "Preprint",
+                      "abstract": "The boundary element method (BEM) provides an efficient numerical framework for solving multiple scattering problems in unbounded homogeneous domains. By restricting the discretization to the domain boundaries, it substantially reduces computational complexity. The procedure first consists in determining the solution trace on the boundaries of the domain by solving a boundary integral equation. Then, the volumetric solution can be recovered at low computational cost using a boundary integral representation. As the first step of the BEM represents the main computational bottleneck, we present ScaGNN, a learning-based approach designed to approximate the solution trace. It relies on a graph neural network architecture that incorporates a dynamic adaptive edge sampling mechanism for selecting the most relevant interactions to model. Guided by intermediate predictions of expected error and edge length, this mechanism selects, at various stages of the forward pass, the most relevant distant interactions to model. The proposed method is tailored to achieve linear complexity with the number of nodes in the input graph. To train and evaluate our network, we present a benchmark consisting of several datasets with different types of multiple scattering problems. Our experiments show that our approach surpasses existing state-of-the-art learning-based methods on the considered tasks and investigate the generalization capabilities to settings with an increased number of obstacles and out-of-distribution obstacle shapes. github.com/LARIAD/ScaGNN",
+                      "raw_metadata": {
+                        "id": "10.48550/arxiv.2609.37509",
+                        "type": "dois",
+                        "attributes": {
+                          "doi": "10.48550/arxiv.2609.37509",
+                          "identifiers": [
+                            {
+                              "identifier": "2609.37509",
+                              "identifierType": "arXiv"
+                            }
+                          ],
+                          "creators": [
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Rémi",
+                              "familyName": "Marsal",
+                              "name": "Marsal, Rémi",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Stéphanie",
+                              "familyName": "Chaillat",
+                              "name": "Chaillat, Stéphanie",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Alexandre",
+                              "familyName": "Chapoutot",
+                              "name": "Chapoutot, Alexandre",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            }
+                          ],
+                          "titles": [
+                            {
+                              "title": "ScaGNN: a Graph Neural Network for Multiple Scattering Simulations"
+                            }
+                          ],
+                          "publisher": "arXiv",
+                          "container": {},
+                          "publicationYear": 2026,
+                          "subjects": [
+                            {
+                              "subject": "Machine Learning (cs.LG)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            }
+                          ],
+                          "contributors": [],
+                          "dates": [
+                            {
+                              "date": "2026-09-29T13:06:11Z",
+                              "dateType": "Submitted",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-09-30T01:27:38Z",
+                              "dateType": "Updated",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-09",
+                              "dateType": "Available",
+                              "dateInformation": "v1"
+                            }
+                          ],
+                          "language": null,
+                          "types": {
+                            "schemaOrg": "CreativeWork",
+                            "resourceTypeGeneral": "Preprint",
+                            "citeproc": "article",
+                            "bibtex": "misc",
+                            "ris": "GEN",
+                            "resourceType": "Article"
+                          },
+                          "relatedIdentifiers": [],
+                          "relatedItems": [],
+                          "sizes": [],
+                          "formats": [],
+                          "version": "1",
+                          "rightsList": [
+                            {
+                              "rightsIdentifierScheme": "SPDX",
+                              "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+                              "schemeUri": "https://spdx.org/licenses/",
+                              "rights": "Creative Commons Attribution 4.0 International",
+                              "rightsIdentifier": "cc-by-4.0"
+                            }
+                          ],
+                          "descriptions": [
+                            {
+                              "descriptionType": "Abstract",
+                              "description": "The boundary element method (BEM) provides an efficient numerical framework for solving multiple scattering problems in unbounded homogeneous domains. By restricting the discretization to the domain boundaries, it substantially reduces computational complexity. The procedure first consists in determining the solution trace on the boundaries of the domain by solving a boundary integral equation. Then, the volumetric solution can be recovered at low computational cost using a boundary integral representation. As the first step of the BEM represents the main computational bottleneck, we present ScaGNN, a learning-based approach designed to approximate the solution trace. It relies on a graph neural network architecture that incorporates a dynamic adaptive edge sampling mechanism for selecting the most relevant interactions to model. Guided by intermediate predictions of expected error and edge length, this mechanism selects, at various stages of the forward pass, the most relevant distant interactions to model. The proposed method is tailored to achieve linear complexity with the number of nodes in the input graph. To train and evaluate our network, we present a benchmark consisting of several datasets with different types of multiple scattering problems. Our experiments show that our approach surpasses existing state-of-the-art learning-based methods on the considered tasks and investigate the generalization capabilities to settings with an increased number of obstacles and out-of-distribution obstacle shapes. github.com/LARIAD/ScaGNN"
+                            }
+                          ],
+                          "geoLocations": [],
+                          "fundingReferences": [],
+                          "url": "https://arxiv.org/abs/2609.37509",
+                          "contentUrl": null,
+                          "metadataVersion": 0,
+                          "schemaVersion": "http://datacite.org/schema/kernel-4",
+                          "source": "mds",
+                          "isActive": true,
+                          "state": "findable",
+                          "reason": null,
+                          "viewCount": 0,
+                          "downloadCount": 0,
+                          "referenceCount": 0,
+                          "citationCount": 0,
+                          "partCount": 0,
+                          "partOfCount": 0,
+                          "versionCount": 0,
+                          "versionOfCount": 0,
+                          "created": "2026-09-30T03:42:44Z",
+                          "registered": "2026-09-30T03:42:44Z",
+                          "published": null,
+                          "updated": "2026-09-30T03:42:44Z"
+                        },
+                        "relationships": {
+                          "client": {
+                            "data": {
+                              "id": "arxiv.content",
+                              "type": "clients"
+                            }
+                          }
+                        }
+                      },
+                      "venue": null,
+                      "volume": null,
+                      "issue": null,
+                      "pages": null,
+                      "page_count": null
+                    }
+                  ],
+                  "http_status": 200,
+                  "error_type": null,
+                  "truncated": false,
+                  "failure_code": null,
+                  "attempts": []
+                }
+              ],
+              "cards": [
+                {
+                  "candidate_id": "candidate:datacite:0",
+                  "metadata": {
+                    "source_id": "merged",
+                    "doi": "10.48550/arxiv.2609.37509",
+                    "record_kind": "bibliographic",
+                    "title": "ScaGNN: a Graph Neural Network for Multiple Scattering Simulations",
+                    "authors": [
+                      "Marsal, Rémi",
+                      "Chaillat, Stéphanie",
+                      "Chapoutot, Alexandre"
+                    ],
+                    "year": 2026,
+                    "url": "https://arxiv.org/abs/2609.37509",
+                    "publisher": "arXiv",
+                    "resource_type": "Preprint",
+                    "abstract": "The boundary element method (BEM) provides an efficient numerical framework for solving multiple scattering problems in unbounded homogeneous domains. By restricting the discretization to the domain boundaries, it substantially reduces computational complexity. The procedure first consists in determining the solution trace on the boundaries of the domain by solving a boundary integral equation. Then, the volumetric solution can be recovered at low computational cost using a boundary integral representation. As the first step of the BEM represents the main computational bottleneck, we present ScaGNN, a learning-based approach designed to approximate the solution trace. It relies on a graph neural network architecture that incorporates a dynamic adaptive edge sampling mechanism for selecting the most relevant interactions to model. Guided by intermediate predictions of expected error and edge length, this mechanism selects, at various stages of the forward pass, the most relevant distant interactions to model. The proposed method is tailored to achieve linear complexity with the number of nodes in the input graph. To train and evaluate our network, we present a benchmark consisting of several datasets with different types of multiple scattering problems. Our experiments show that our approach surpasses existing state-of-the-art learning-based methods on the considered tasks and investigate the generalization capabilities to settings with an increased number of obstacles and out-of-distribution obstacle shapes. github.com/LARIAD/ScaGNN",
+                    "raw_metadata": {},
+                    "venue": null,
+                    "volume": null,
+                    "issue": null,
+                    "pages": null,
+                    "page_count": null
+                  },
+                  "field_sources": {
+                    "doi": [
+                      "datacite:0"
+                    ],
+                    "title": [
+                      "datacite:0"
+                    ],
+                    "authors": [
+                      "datacite:0"
+                    ],
+                    "year": [
+                      "datacite:0"
+                    ],
+                    "url": [
+                      "datacite:0"
+                    ],
+                    "publisher": [
+                      "datacite:0"
+                    ],
+                    "resource_type": [
+                      "datacite:0"
+                    ],
+                    "abstract": [
+                      "datacite:0"
+                    ]
+                  },
+                  "conflicts": {},
+                  "records": {
+                    "datacite:0": {
+                      "source_id": "datacite",
+                      "doi": "10.48550/arxiv.2609.37509",
+                      "record_kind": "bibliographic",
+                      "title": "ScaGNN: a Graph Neural Network for Multiple Scattering Simulations",
+                      "authors": [
+                        "Marsal, Rémi",
+                        "Chaillat, Stéphanie",
+                        "Chapoutot, Alexandre"
+                      ],
+                      "year": 2026,
+                      "url": "https://arxiv.org/abs/2609.37509",
+                      "publisher": "arXiv",
+                      "resource_type": "Preprint",
+                      "abstract": "The boundary element method (BEM) provides an efficient numerical framework for solving multiple scattering problems in unbounded homogeneous domains. By restricting the discretization to the domain boundaries, it substantially reduces computational complexity. The procedure first consists in determining the solution trace on the boundaries of the domain by solving a boundary integral equation. Then, the volumetric solution can be recovered at low computational cost using a boundary integral representation. As the first step of the BEM represents the main computational bottleneck, we present ScaGNN, a learning-based approach designed to approximate the solution trace. It relies on a graph neural network architecture that incorporates a dynamic adaptive edge sampling mechanism for selecting the most relevant interactions to model. Guided by intermediate predictions of expected error and edge length, this mechanism selects, at various stages of the forward pass, the most relevant distant interactions to model. The proposed method is tailored to achieve linear complexity with the number of nodes in the input graph. To train and evaluate our network, we present a benchmark consisting of several datasets with different types of multiple scattering problems. Our experiments show that our approach surpasses existing state-of-the-art learning-based methods on the considered tasks and investigate the generalization capabilities to settings with an increased number of obstacles and out-of-distribution obstacle shapes. github.com/LARIAD/ScaGNN",
+                      "raw_metadata": {
+                        "id": "10.48550/arxiv.2609.37509",
+                        "type": "dois",
+                        "attributes": {
+                          "doi": "10.48550/arxiv.2609.37509",
+                          "identifiers": [
+                            {
+                              "identifier": "2609.37509",
+                              "identifierType": "arXiv"
+                            }
+                          ],
+                          "creators": [
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Rémi",
+                              "familyName": "Marsal",
+                              "name": "Marsal, Rémi",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Stéphanie",
+                              "familyName": "Chaillat",
+                              "name": "Chaillat, Stéphanie",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Alexandre",
+                              "familyName": "Chapoutot",
+                              "name": "Chapoutot, Alexandre",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            }
+                          ],
+                          "titles": [
+                            {
+                              "title": "ScaGNN: a Graph Neural Network for Multiple Scattering Simulations"
+                            }
+                          ],
+                          "publisher": "arXiv",
+                          "container": {},
+                          "publicationYear": 2026,
+                          "subjects": [
+                            {
+                              "subject": "Machine Learning (cs.LG)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            }
+                          ],
+                          "contributors": [],
+                          "dates": [
+                            {
+                              "date": "2026-09-29T13:06:11Z",
+                              "dateType": "Submitted",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-09-30T01:27:38Z",
+                              "dateType": "Updated",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-09",
+                              "dateType": "Available",
+                              "dateInformation": "v1"
+                            }
+                          ],
+                          "language": null,
+                          "types": {
+                            "schemaOrg": "CreativeWork",
+                            "resourceTypeGeneral": "Preprint",
+                            "citeproc": "article",
+                            "bibtex": "misc",
+                            "ris": "GEN",
+                            "resourceType": "Article"
+                          },
+                          "relatedIdentifiers": [],
+                          "relatedItems": [],
+                          "sizes": [],
+                          "formats": [],
+                          "version": "1",
+                          "rightsList": [
+                            {
+                              "rightsIdentifierScheme": "SPDX",
+                              "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+                              "schemeUri": "https://spdx.org/licenses/",
+                              "rights": "Creative Commons Attribution 4.0 International",
+                              "rightsIdentifier": "cc-by-4.0"
+                            }
+                          ],
+                          "descriptions": [
+                            {
+                              "descriptionType": "Abstract",
+                              "description": "The boundary element method (BEM) provides an efficient numerical framework for solving multiple scattering problems in unbounded homogeneous domains. By restricting the discretization to the domain boundaries, it substantially reduces computational complexity. The procedure first consists in determining the solution trace on the boundaries of the domain by solving a boundary integral equation. Then, the volumetric solution can be recovered at low computational cost using a boundary integral representation. As the first step of the BEM represents the main computational bottleneck, we present ScaGNN, a learning-based approach designed to approximate the solution trace. It relies on a graph neural network architecture that incorporates a dynamic adaptive edge sampling mechanism for selecting the most relevant interactions to model. Guided by intermediate predictions of expected error and edge length, this mechanism selects, at various stages of the forward pass, the most relevant distant interactions to model. The proposed method is tailored to achieve linear complexity with the number of nodes in the input graph. To train and evaluate our network, we present a benchmark consisting of several datasets with different types of multiple scattering problems. Our experiments show that our approach surpasses existing state-of-the-art learning-based methods on the considered tasks and investigate the generalization capabilities to settings with an increased number of obstacles and out-of-distribution obstacle shapes. github.com/LARIAD/ScaGNN"
+                            }
+                          ],
+                          "geoLocations": [],
+                          "fundingReferences": [],
+                          "url": "https://arxiv.org/abs/2609.37509",
+                          "contentUrl": null,
+                          "metadataVersion": 0,
+                          "schemaVersion": "http://datacite.org/schema/kernel-4",
+                          "source": "mds",
+                          "isActive": true,
+                          "state": "findable",
+                          "reason": null,
+                          "viewCount": 0,
+                          "downloadCount": 0,
+                          "referenceCount": 0,
+                          "citationCount": 0,
+                          "partCount": 0,
+                          "partOfCount": 0,
+                          "versionCount": 0,
+                          "versionOfCount": 0,
+                          "created": "2026-09-30T03:42:44Z",
+                          "registered": "2026-09-30T03:42:44Z",
+                          "published": null,
+                          "updated": "2026-09-30T03:42:44Z"
+                        },
+                        "relationships": {
+                          "client": {
+                            "data": {
+                              "id": "arxiv.content",
+                              "type": "clients"
+                            }
+                          }
+                        }
+                      },
+                      "venue": null,
+                      "volume": null,
+                      "issue": null,
+                      "pages": null,
+                      "page_count": null
+                    }
+                  },
+                  "urls": [
+                    "https://arxiv.org/abs/2609.37509"
+                  ],
+                  "missing_fields": [
+                    "venue",
+                    "volume",
+                    "issue",
+                    "pages",
+                    "page_count"
+                  ]
+                }
+              ],
+              "status": "complete"
+            },
+            "findings": [],
+            "matched_candidate_id": "candidate:datacite:0",
+            "doi_comparison": "not_available"
+          }
+        ],
+        "failure_event_ids": [],
+        "final_result": "accepted"
+      },
+      "card_bf391e8faabbbad19c9037e5": {
+        "status": "passed",
+        "sources": [
+          {
+            "source_index": 0,
+            "evidence_ids": [
+              "ev_e7dfbcea32a173661d75f09a"
+            ],
+            "status": "passed",
+            "query_status": "complete",
+            "failure_event_ids": [],
+            "work_id": "wrk_6139004dcb0d88886d32c9d6",
+            "artifact_namespace": "research_reference",
+            "query": {
+              "doi": null,
+              "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+              "authors": [
+                "D. M. Li",
+                "Shang-Tian Yang",
+                "Xin Qiu"
+              ],
+              "year": 2026,
+              "venue": null,
+              "citation": null,
+              "limit": 5,
+              "pages": null,
+              "page_count": null,
+              "publisher": null,
+              "volume": null,
+              "issue": null
+            },
+            "retrieval": {
+              "query": {
+                "doi": null,
+                "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                "authors": [
+                  "D. M. Li",
+                  "Shang-Tian Yang",
+                  "Xin Qiu"
+                ],
+                "year": 2026,
+                "venue": null,
+                "citation": null,
+                "limit": 5,
+                "pages": null,
+                "page_count": null,
+                "publisher": null,
+                "volume": null,
+                "issue": null
+              },
+              "providers": [
+                {
+                  "source_id": "datacite",
+                  "query": {
+                    "doi": null,
+                    "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                    "authors": [
+                      "D. M. Li",
+                      "Shang-Tian Yang",
+                      "Xin Qiu"
+                    ],
+                    "year": 2026,
+                    "venue": null,
+                    "citation": null,
+                    "limit": 5,
+                    "pages": null,
+                    "page_count": null,
+                    "publisher": null,
+                    "volume": null,
+                    "issue": null
+                  },
+                  "status": "found",
+                  "coverage": "datacite_findable",
+                  "records": [
+                    {
+                      "source_id": "datacite",
+                      "doi": "10.48550/arxiv.2609.37140",
+                      "record_kind": "bibliographic",
+                      "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                      "authors": [
+                        "Li, D. M.",
+                        "Yang, Shang-Tian",
+                        "Qiu, Xin"
+                      ],
+                      "year": 2026,
+                      "url": "https://arxiv.org/abs/2609.37140",
+                      "publisher": "arXiv",
+                      "resource_type": "Preprint",
+                      "abstract": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers.",
+                      "raw_metadata": {
+                        "id": "10.48550/arxiv.2609.37140",
+                        "type": "dois",
+                        "attributes": {
+                          "doi": "10.48550/arxiv.2609.37140",
+                          "identifiers": [
+                            {
+                              "identifier": "2609.37140",
+                              "identifierType": "arXiv"
+                            }
+                          ],
+                          "creators": [
+                            {
+                              "nameType": "Personal",
+                              "givenName": "D. M.",
+                              "familyName": "Li",
+                              "name": "Li, D. M.",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Shang-Tian",
+                              "familyName": "Yang",
+                              "name": "Yang, Shang-Tian",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Xin",
+                              "familyName": "Qiu",
+                              "name": "Qiu, Xin",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            }
+                          ],
+                          "titles": [
+                            {
+                              "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers"
+                            }
+                          ],
+                          "publisher": "arXiv",
+                          "container": {},
+                          "publicationYear": 2026,
+                          "subjects": [
+                            {
+                              "subject": "Numerical Analysis (math.NA)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "Machine Learning (cs.LG)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "FOS: Mathematics",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            },
+                            {
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            }
+                          ],
+                          "contributors": [],
+                          "dates": [
+                            {
+                              "date": "2026-09-29T09:40:48Z",
+                              "dateType": "Submitted",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-10-14T00:49:08Z",
+                              "dateType": "Updated",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-09",
+                              "dateType": "Available",
+                              "dateInformation": "v1"
+                            }
+                          ],
+                          "language": null,
+                          "types": {
+                            "schemaOrg": "CreativeWork",
+                            "resourceTypeGeneral": "Preprint",
+                            "citeproc": "article",
+                            "bibtex": "misc",
+                            "ris": "GEN",
+                            "resourceType": "Article"
+                          },
+                          "relatedIdentifiers": [],
+                          "relatedItems": [],
+                          "sizes": [],
+                          "formats": [],
+                          "version": "1",
+                          "rightsList": [
+                            {
+                              "rightsUri": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+                              "rights": "arXiv.org perpetual, non-exclusive license"
+                            }
+                          ],
+                          "descriptions": [
+                            {
+                              "descriptionType": "Abstract",
+                              "description": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers."
+                            }
+                          ],
+                          "geoLocations": [],
+                          "fundingReferences": [],
+                          "url": "https://arxiv.org/abs/2609.37140",
+                          "contentUrl": null,
+                          "metadataVersion": 1,
+                          "schemaVersion": "http://datacite.org/schema/kernel-4",
+                          "source": "mds",
+                          "isActive": true,
+                          "state": "findable",
+                          "reason": null,
+                          "viewCount": 0,
+                          "downloadCount": 0,
+                          "referenceCount": 0,
+                          "citationCount": 0,
+                          "partCount": 0,
+                          "partOfCount": 0,
+                          "versionCount": 0,
+                          "versionOfCount": 0,
+                          "created": "2026-09-30T03:34:32Z",
+                          "registered": "2026-09-30T03:34:33Z",
+                          "published": null,
+                          "updated": "2026-10-14T08:49:59Z"
+                        },
+                        "relationships": {
+                          "client": {
+                            "data": {
+                              "id": "arxiv.content",
+                              "type": "clients"
+                            }
+                          }
+                        }
+                      },
+                      "venue": null,
+                      "volume": null,
+                      "issue": null,
+                      "pages": null,
+                      "page_count": null
+                    }
+                  ],
+                  "http_status": 200,
+                  "error_type": null,
+                  "truncated": false,
+                  "failure_code": null,
+                  "attempts": []
+                }
+              ],
+              "cards": [
+                {
+                  "candidate_id": "candidate:datacite:0",
+                  "metadata": {
+                    "source_id": "merged",
+                    "doi": "10.48550/arxiv.2609.37140",
+                    "record_kind": "bibliographic",
+                    "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                    "authors": [
+                      "Li, D. M.",
+                      "Yang, Shang-Tian",
+                      "Qiu, Xin"
+                    ],
+                    "year": 2026,
+                    "url": "https://arxiv.org/abs/2609.37140",
+                    "publisher": "arXiv",
+                    "resource_type": "Preprint",
+                    "abstract": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers.",
+                    "raw_metadata": {},
+                    "venue": null,
+                    "volume": null,
+                    "issue": null,
+                    "pages": null,
+                    "page_count": null
+                  },
+                  "field_sources": {
+                    "doi": [
+                      "datacite:0"
+                    ],
+                    "title": [
+                      "datacite:0"
+                    ],
+                    "authors": [
+                      "datacite:0"
+                    ],
+                    "year": [
+                      "datacite:0"
+                    ],
+                    "url": [
+                      "datacite:0"
+                    ],
+                    "publisher": [
+                      "datacite:0"
+                    ],
+                    "resource_type": [
+                      "datacite:0"
+                    ],
+                    "abstract": [
+                      "datacite:0"
+                    ]
+                  },
+                  "conflicts": {},
+                  "records": {
+                    "datacite:0": {
+                      "source_id": "datacite",
+                      "doi": "10.48550/arxiv.2609.37140",
+                      "record_kind": "bibliographic",
+                      "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                      "authors": [
+                        "Li, D. M.",
+                        "Yang, Shang-Tian",
+                        "Qiu, Xin"
+                      ],
+                      "year": 2026,
+                      "url": "https://arxiv.org/abs/2609.37140",
+                      "publisher": "arXiv",
+                      "resource_type": "Preprint",
+                      "abstract": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers.",
+                      "raw_metadata": {
+                        "id": "10.48550/arxiv.2609.37140",
+                        "type": "dois",
+                        "attributes": {
+                          "doi": "10.48550/arxiv.2609.37140",
+                          "identifiers": [
+                            {
+                              "identifier": "2609.37140",
+                              "identifierType": "arXiv"
+                            }
+                          ],
+                          "creators": [
+                            {
+                              "nameType": "Personal",
+                              "givenName": "D. M.",
+                              "familyName": "Li",
+                              "name": "Li, D. M.",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Shang-Tian",
+                              "familyName": "Yang",
+                              "name": "Yang, Shang-Tian",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Xin",
+                              "familyName": "Qiu",
+                              "name": "Qiu, Xin",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            }
+                          ],
+                          "titles": [
+                            {
+                              "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers"
+                            }
+                          ],
+                          "publisher": "arXiv",
+                          "container": {},
+                          "publicationYear": 2026,
+                          "subjects": [
+                            {
+                              "subject": "Numerical Analysis (math.NA)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "Machine Learning (cs.LG)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "FOS: Mathematics",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            },
+                            {
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            }
+                          ],
+                          "contributors": [],
+                          "dates": [
+                            {
+                              "date": "2026-09-29T09:40:48Z",
+                              "dateType": "Submitted",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-10-14T00:49:08Z",
+                              "dateType": "Updated",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-09",
+                              "dateType": "Available",
+                              "dateInformation": "v1"
+                            }
+                          ],
+                          "language": null,
+                          "types": {
+                            "schemaOrg": "CreativeWork",
+                            "resourceTypeGeneral": "Preprint",
+                            "citeproc": "article",
+                            "bibtex": "misc",
+                            "ris": "GEN",
+                            "resourceType": "Article"
+                          },
+                          "relatedIdentifiers": [],
+                          "relatedItems": [],
+                          "sizes": [],
+                          "formats": [],
+                          "version": "1",
+                          "rightsList": [
+                            {
+                              "rightsUri": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+                              "rights": "arXiv.org perpetual, non-exclusive license"
+                            }
+                          ],
+                          "descriptions": [
+                            {
+                              "descriptionType": "Abstract",
+                              "description": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers."
+                            }
+                          ],
+                          "geoLocations": [],
+                          "fundingReferences": [],
+                          "url": "https://arxiv.org/abs/2609.37140",
+                          "contentUrl": null,
+                          "metadataVersion": 1,
+                          "schemaVersion": "http://datacite.org/schema/kernel-4",
+                          "source": "mds",
+                          "isActive": true,
+                          "state": "findable",
+                          "reason": null,
+                          "viewCount": 0,
+                          "downloadCount": 0,
+                          "referenceCount": 0,
+                          "citationCount": 0,
+                          "partCount": 0,
+                          "partOfCount": 0,
+                          "versionCount": 0,
+                          "versionOfCount": 0,
+                          "created": "2026-09-30T03:34:32Z",
+                          "registered": "2026-09-30T03:34:33Z",
+                          "published": null,
+                          "updated": "2026-10-14T08:49:59Z"
+                        },
+                        "relationships": {
+                          "client": {
+                            "data": {
+                              "id": "arxiv.content",
+                              "type": "clients"
+                            }
+                          }
+                        }
+                      },
+                      "venue": null,
+                      "volume": null,
+                      "issue": null,
+                      "pages": null,
+                      "page_count": null
+                    }
+                  },
+                  "urls": [
+                    "https://arxiv.org/abs/2609.37140"
+                  ],
+                  "missing_fields": [
+                    "venue",
+                    "volume",
+                    "issue",
+                    "pages",
+                    "page_count"
+                  ]
+                }
+              ],
+              "status": "complete"
+            },
+            "findings": [],
+            "matched_candidate_id": "candidate:datacite:0",
+            "doi_comparison": "not_available"
+          },
+          {
+            "source_index": 1,
+            "evidence_ids": [
+              "ev_704292fa03fdf9cf0acc512a"
+            ],
+            "status": "passed",
+            "query_status": "complete",
+            "failure_event_ids": [],
+            "work_id": "wrk_6139004dcb0d88886d32c9d6",
+            "artifact_namespace": "research_reference",
+            "query": {
+              "doi": null,
+              "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+              "authors": [
+                "D. M. Li",
+                "Shang-Tian Yang",
+                "Xin Qiu"
+              ],
+              "year": 2026,
+              "venue": null,
+              "citation": null,
+              "limit": 5,
+              "pages": null,
+              "page_count": null,
+              "publisher": null,
+              "volume": null,
+              "issue": null
+            },
+            "retrieval": {
+              "query": {
+                "doi": null,
+                "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                "authors": [
+                  "D. M. Li",
+                  "Shang-Tian Yang",
+                  "Xin Qiu"
+                ],
+                "year": 2026,
+                "venue": null,
+                "citation": null,
+                "limit": 5,
+                "pages": null,
+                "page_count": null,
+                "publisher": null,
+                "volume": null,
+                "issue": null
+              },
+              "providers": [
+                {
+                  "source_id": "datacite",
+                  "query": {
+                    "doi": null,
+                    "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                    "authors": [
+                      "D. M. Li",
+                      "Shang-Tian Yang",
+                      "Xin Qiu"
+                    ],
+                    "year": 2026,
+                    "venue": null,
+                    "citation": null,
+                    "limit": 5,
+                    "pages": null,
+                    "page_count": null,
+                    "publisher": null,
+                    "volume": null,
+                    "issue": null
+                  },
+                  "status": "found",
+                  "coverage": "datacite_findable",
+                  "records": [
+                    {
+                      "source_id": "datacite",
+                      "doi": "10.48550/arxiv.2609.37140",
+                      "record_kind": "bibliographic",
+                      "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                      "authors": [
+                        "Li, D. M.",
+                        "Yang, Shang-Tian",
+                        "Qiu, Xin"
+                      ],
+                      "year": 2026,
+                      "url": "https://arxiv.org/abs/2609.37140",
+                      "publisher": "arXiv",
+                      "resource_type": "Preprint",
+                      "abstract": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers.",
+                      "raw_metadata": {
+                        "id": "10.48550/arxiv.2609.37140",
+                        "type": "dois",
+                        "attributes": {
+                          "doi": "10.48550/arxiv.2609.37140",
+                          "identifiers": [
+                            {
+                              "identifier": "2609.37140",
+                              "identifierType": "arXiv"
+                            }
+                          ],
+                          "creators": [
+                            {
+                              "nameType": "Personal",
+                              "givenName": "D. M.",
+                              "familyName": "Li",
+                              "name": "Li, D. M.",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Shang-Tian",
+                              "familyName": "Yang",
+                              "name": "Yang, Shang-Tian",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Xin",
+                              "familyName": "Qiu",
+                              "name": "Qiu, Xin",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            }
+                          ],
+                          "titles": [
+                            {
+                              "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers"
+                            }
+                          ],
+                          "publisher": "arXiv",
+                          "container": {},
+                          "publicationYear": 2026,
+                          "subjects": [
+                            {
+                              "subject": "Numerical Analysis (math.NA)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "Machine Learning (cs.LG)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "FOS: Mathematics",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            },
+                            {
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            }
+                          ],
+                          "contributors": [],
+                          "dates": [
+                            {
+                              "date": "2026-09-29T09:40:48Z",
+                              "dateType": "Submitted",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-10-14T00:49:08Z",
+                              "dateType": "Updated",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-09",
+                              "dateType": "Available",
+                              "dateInformation": "v1"
+                            }
+                          ],
+                          "language": null,
+                          "types": {
+                            "schemaOrg": "CreativeWork",
+                            "resourceTypeGeneral": "Preprint",
+                            "citeproc": "article",
+                            "bibtex": "misc",
+                            "ris": "GEN",
+                            "resourceType": "Article"
+                          },
+                          "relatedIdentifiers": [],
+                          "relatedItems": [],
+                          "sizes": [],
+                          "formats": [],
+                          "version": "1",
+                          "rightsList": [
+                            {
+                              "rightsUri": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+                              "rights": "arXiv.org perpetual, non-exclusive license"
+                            }
+                          ],
+                          "descriptions": [
+                            {
+                              "descriptionType": "Abstract",
+                              "description": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers."
+                            }
+                          ],
+                          "geoLocations": [],
+                          "fundingReferences": [],
+                          "url": "https://arxiv.org/abs/2609.37140",
+                          "contentUrl": null,
+                          "metadataVersion": 1,
+                          "schemaVersion": "http://datacite.org/schema/kernel-4",
+                          "source": "mds",
+                          "isActive": true,
+                          "state": "findable",
+                          "reason": null,
+                          "viewCount": 0,
+                          "downloadCount": 0,
+                          "referenceCount": 0,
+                          "citationCount": 0,
+                          "partCount": 0,
+                          "partOfCount": 0,
+                          "versionCount": 0,
+                          "versionOfCount": 0,
+                          "created": "2026-09-30T03:34:32Z",
+                          "registered": "2026-09-30T03:34:33Z",
+                          "published": null,
+                          "updated": "2026-10-14T08:49:59Z"
+                        },
+                        "relationships": {
+                          "client": {
+                            "data": {
+                              "id": "arxiv.content",
+                              "type": "clients"
+                            }
+                          }
+                        }
+                      },
+                      "venue": null,
+                      "volume": null,
+                      "issue": null,
+                      "pages": null,
+                      "page_count": null
+                    }
+                  ],
+                  "http_status": 200,
+                  "error_type": null,
+                  "truncated": false,
+                  "failure_code": null,
+                  "attempts": []
+                }
+              ],
+              "cards": [
+                {
+                  "candidate_id": "candidate:datacite:0",
+                  "metadata": {
+                    "source_id": "merged",
+                    "doi": "10.48550/arxiv.2609.37140",
+                    "record_kind": "bibliographic",
+                    "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                    "authors": [
+                      "Li, D. M.",
+                      "Yang, Shang-Tian",
+                      "Qiu, Xin"
+                    ],
+                    "year": 2026,
+                    "url": "https://arxiv.org/abs/2609.37140",
+                    "publisher": "arXiv",
+                    "resource_type": "Preprint",
+                    "abstract": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers.",
+                    "raw_metadata": {},
+                    "venue": null,
+                    "volume": null,
+                    "issue": null,
+                    "pages": null,
+                    "page_count": null
+                  },
+                  "field_sources": {
+                    "doi": [
+                      "datacite:0"
+                    ],
+                    "title": [
+                      "datacite:0"
+                    ],
+                    "authors": [
+                      "datacite:0"
+                    ],
+                    "year": [
+                      "datacite:0"
+                    ],
+                    "url": [
+                      "datacite:0"
+                    ],
+                    "publisher": [
+                      "datacite:0"
+                    ],
+                    "resource_type": [
+                      "datacite:0"
+                    ],
+                    "abstract": [
+                      "datacite:0"
+                    ]
+                  },
+                  "conflicts": {},
+                  "records": {
+                    "datacite:0": {
+                      "source_id": "datacite",
+                      "doi": "10.48550/arxiv.2609.37140",
+                      "record_kind": "bibliographic",
+                      "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers",
+                      "authors": [
+                        "Li, D. M.",
+                        "Yang, Shang-Tian",
+                        "Qiu, Xin"
+                      ],
+                      "year": 2026,
+                      "url": "https://arxiv.org/abs/2609.37140",
+                      "publisher": "arXiv",
+                      "resource_type": "Preprint",
+                      "abstract": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers.",
+                      "raw_metadata": {
+                        "id": "10.48550/arxiv.2609.37140",
+                        "type": "dois",
+                        "attributes": {
+                          "doi": "10.48550/arxiv.2609.37140",
+                          "identifiers": [
+                            {
+                              "identifier": "2609.37140",
+                              "identifierType": "arXiv"
+                            }
+                          ],
+                          "creators": [
+                            {
+                              "nameType": "Personal",
+                              "givenName": "D. M.",
+                              "familyName": "Li",
+                              "name": "Li, D. M.",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Shang-Tian",
+                              "familyName": "Yang",
+                              "name": "Yang, Shang-Tian",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Xin",
+                              "familyName": "Qiu",
+                              "name": "Qiu, Xin",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            }
+                          ],
+                          "titles": [
+                            {
+                              "title": "BandPC: Learning Residual-Band Preconditioner Combinations for Flexible Conjugate Gradient Solvers"
+                            }
+                          ],
+                          "publisher": "arXiv",
+                          "container": {},
+                          "publicationYear": 2026,
+                          "subjects": [
+                            {
+                              "subject": "Numerical Analysis (math.NA)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "Machine Learning (cs.LG)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "FOS: Mathematics",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            },
+                            {
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            }
+                          ],
+                          "contributors": [],
+                          "dates": [
+                            {
+                              "date": "2026-09-29T09:40:48Z",
+                              "dateType": "Submitted",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-10-14T00:49:08Z",
+                              "dateType": "Updated",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2026-09",
+                              "dateType": "Available",
+                              "dateInformation": "v1"
+                            }
+                          ],
+                          "language": null,
+                          "types": {
+                            "schemaOrg": "CreativeWork",
+                            "resourceTypeGeneral": "Preprint",
+                            "citeproc": "article",
+                            "bibtex": "misc",
+                            "ris": "GEN",
+                            "resourceType": "Article"
+                          },
+                          "relatedIdentifiers": [],
+                          "relatedItems": [],
+                          "sizes": [],
+                          "formats": [],
+                          "version": "1",
+                          "rightsList": [
+                            {
+                              "rightsUri": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+                              "rights": "arXiv.org perpetual, non-exclusive license"
+                            }
+                          ],
+                          "descriptions": [
+                            {
+                              "descriptionType": "Abstract",
+                              "description": "The conjugate gradient (CG) method is a classical iterative solver for sparse symmetric positive definite (SPD) linear systems, but its convergence strongly depends on the spectral properties of the system matrix. Preconditioning can improve these properties; however, designing preconditioners that generalize across diverse and irregular sparsity patterns remains challenging. We propose BandPC (Band Preconditioner Combinations, where \"Band\" denotes residual-norm bands), a data-driven framework that leverages graph neural networks (GNNs) to predict multi-stage preconditioning strategies for the flexible conjugate gradient (FCG) method. BandPC partitions the FCG iteration into three residual-norm-based bands and defines a structured search space of 125 candidate combinations over five classical preconditioners. By exploiting FCG's ability to switch preconditioners across iterations, BandPC learns to map matrix structure directly to a promising preconditioner sequence. To improve training and generalization, we introduce a soft-labeling mechanism that retains near-optimal combinations and normalizes their scores into a label distribution, together with a hierarchical feature representation that captures node-level attributes, edge-level algebraic coupling strengths, and global matrix statistics. Experiments on a hybrid benchmark of synthetic SPD problems and diverse matrices from the SuiteSparse Collection show that BandPC achieves the best iteration count and solution time on 41.3% and 33.1% of test matrices, respectively, even when compared with each matrix's individually best traditional preconditioner. These results demonstrate that learned residual-band preconditioner scheduling can effectively accelerate flexible CG solvers."
+                            }
+                          ],
+                          "geoLocations": [],
+                          "fundingReferences": [],
+                          "url": "https://arxiv.org/abs/2609.37140",
+                          "contentUrl": null,
+                          "metadataVersion": 1,
+                          "schemaVersion": "http://datacite.org/schema/kernel-4",
+                          "source": "mds",
+                          "isActive": true,
+                          "state": "findable",
+                          "reason": null,
+                          "viewCount": 0,
+                          "downloadCount": 0,
+                          "referenceCount": 0,
+                          "citationCount": 0,
+                          "partCount": 0,
+                          "partOfCount": 0,
+                          "versionCount": 0,
+                          "versionOfCount": 0,
+                          "created": "2026-09-30T03:34:32Z",
+                          "registered": "2026-09-30T03:34:33Z",
+                          "published": null,
+                          "updated": "2026-10-14T08:49:59Z"
+                        },
+                        "relationships": {
+                          "client": {
+                            "data": {
+                              "id": "arxiv.content",
+                              "type": "clients"
+                            }
+                          }
+                        }
+                      },
+                      "venue": null,
+                      "volume": null,
+                      "issue": null,
+                      "pages": null,
+                      "page_count": null
+                    }
+                  },
+                  "urls": [
+                    "https://arxiv.org/abs/2609.37140"
+                  ],
+                  "missing_fields": [
+                    "venue",
+                    "volume",
+                    "issue",
+                    "pages",
+                    "page_count"
+                  ]
+                }
+              ],
+              "status": "complete"
+            },
+            "findings": [],
+            "matched_candidate_id": "candidate:datacite:0",
+            "doi_comparison": "not_available"
+          }
+        ],
+        "failure_event_ids": [],
+        "final_result": "accepted"
+      },
+      "card_8ba33651c1b41b8432c27c59": {
+        "status": "failed",
+        "sources": [
+          {
+            "source_index": 0,
+            "evidence_ids": [
+              "ev_26b14bd0927586ee69b347f8"
+            ],
+            "status": "failed",
+            "query_status": "complete",
+            "failure_event_ids": [
+              "failure_15bab77d71d47b6a947ddd24",
+              "failure_c45e4b1eb62176dd5bdb9915"
+            ],
+            "work_id": "wrk_a4bb8b2dd5bac985dbce70db",
+            "artifact_namespace": "research_reference",
+            "query": {
+              "doi": "10.1145/3746252.3761134",
+              "title": "EvoFormer: Learning Dynamic Graph-Level Representations with Structural and Temporal Bias Correction",
+              "authors": [
+                "Haodi Zhong",
+                "Liuxin Zou",
+                "Di Wang",
+                "Bo Wang",
+                "Zhenxing Niu",
+                "Quan Wang"
+              ],
+              "year": 2025,
+              "venue": null,
+              "citation": null,
+              "limit": 5,
+              "pages": null,
+              "page_count": null,
+              "publisher": null,
+              "volume": null,
+              "issue": null
+            },
+            "retrieval": {
+              "query": {
+                "doi": "10.1145/3746252.3761134",
+                "title": "EvoFormer: Learning Dynamic Graph-Level Representations with Structural and Temporal Bias Correction",
+                "authors": [
+                  "Haodi Zhong",
+                  "Liuxin Zou",
+                  "Di Wang",
+                  "Bo Wang",
+                  "Zhenxing Niu",
+                  "Quan Wang"
+                ],
+                "year": 2025,
+                "venue": null,
+                "citation": null,
+                "limit": 5,
+                "pages": null,
+                "page_count": null,
+                "publisher": null,
+                "volume": null,
+                "issue": null
+              },
+              "providers": [
+                {
+                  "source_id": "datacite",
+                  "query": {
+                    "doi": "10.1145/3746252.3761134",
+                    "title": "EvoFormer: Learning Dynamic Graph-Level Representations with Structural and Temporal Bias Correction",
+                    "authors": [
+                      "Haodi Zhong",
+                      "Liuxin Zou",
+                      "Di Wang",
+                      "Bo Wang",
+                      "Zhenxing Niu",
+                      "Quan Wang"
+                    ],
+                    "year": 2025,
+                    "venue": null,
+                    "citation": null,
+                    "limit": 5,
+                    "pages": null,
+                    "page_count": null,
+                    "publisher": null,
+                    "volume": null,
+                    "issue": null
+                  },
+                  "status": "found",
+                  "coverage": "datacite_findable",
+                  "records": [
+                    {
+                      "source_id": "datacite",
+                      "doi": "10.48550/arxiv.2508.15378",
+                      "record_kind": "bibliographic",
+                      "title": "EvoFormer: Learning Dynamic Graph-Level Representations with Structural and Temporal Bias Correction",
+                      "authors": [
+                        "Zhong, Haodi",
+                        "Zou, Liuxin",
+                        "Wang, Di",
+                        "Wang, Bo",
+                        "Niu, Zhenxing",
+                        "Wang, Quan"
+                      ],
+                      "year": 2025,
+                      "url": "https://arxiv.org/abs/2508.15378",
+                      "publisher": "arXiv",
+                      "resource_type": "Preprint",
+                      "abstract": "Dynamic graph-level embedding aims to capture structural evolution in networks, which is essential for modeling real-world scenarios. However, existing methods face two critical yet under-explored issues: Structural Visit Bias, where random walk sampling disproportionately emphasizes high-degree nodes, leading to redundant and noisy structural representations; and Abrupt Evolution Blindness, the failure to effectively detect sudden structural changes due to rigid or overly simplistic temporal modeling strategies, resulting in inconsistent temporal embeddings. To overcome these challenges, we propose EvoFormer, an evolution-aware Transformer framework tailored for dynamic graph-level representation learning. To mitigate Structural Visit Bias, EvoFormer introduces a Structure-Aware Transformer Module that incorporates positional encoding based on node structural roles, allowing the model to globally differentiate and accurately represent node structures. To overcome Abrupt Evolution Blindness, EvoFormer employs an Evolution-Sensitive Temporal Module, which explicitly models temporal evolution through a sequential three-step strategy: (I) Random Walk Timestamp Classification, generating initial timestamp-aware graph-level embeddings; (II) Graph-Level Temporal Segmentation, partitioning the graph stream into segments reflecting structurally coherent periods; and (III) Segment-Aware Temporal Self-Attention combined with an Edge Evolution Prediction task, enabling the model to precisely capture segment boundaries and perceive structural evolution trends, effectively adapting to rapid temporal shifts. Extensive evaluations on five benchmark datasets confirm that EvoFormer achieves state-of-the-art performance in graph similarity ranking, temporal anomaly detection, and temporal segmentation tasks, validating its effectiveness in correcting structural and temporal biases.",
+                      "raw_metadata": {
+                        "id": "10.48550/arxiv.2508.15378",
+                        "type": "dois",
+                        "attributes": {
+                          "doi": "10.48550/arxiv.2508.15378",
+                          "identifiers": [
+                            {
+                              "identifier": "2508.15378",
+                              "identifierType": "arXiv"
+                            }
+                          ],
+                          "creators": [
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Haodi",
+                              "familyName": "Zhong",
+                              "name": "Zhong, Haodi",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Liuxin",
+                              "familyName": "Zou",
+                              "name": "Zou, Liuxin",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Di",
+                              "familyName": "Wang",
+                              "name": "Wang, Di",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Bo",
+                              "familyName": "Wang",
+                              "name": "Wang, Bo",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Zhenxing",
+                              "familyName": "Niu",
+                              "name": "Niu, Zhenxing",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Quan",
+                              "familyName": "Wang",
+                              "name": "Wang, Quan",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            }
+                          ],
+                          "titles": [
+                            {
+                              "title": "EvoFormer: Learning Dynamic Graph-Level Representations with Structural and Temporal Bias Correction"
+                            }
+                          ],
+                          "publisher": "arXiv",
+                          "container": {},
+                          "publicationYear": 2025,
+                          "subjects": [
+                            {
+                              "subject": "Machine Learning (cs.LG)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "Artificial Intelligence (cs.AI)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            },
+                            {
+                              "schemeUri": "http://www.oecd.org/science/inno/38235147.pdf",
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            }
+                          ],
+                          "contributors": [],
+                          "dates": [
+                            {
+                              "date": "2025-08-21T09:19:54Z",
+                              "dateType": "Submitted",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2025-08-22T00:27:59Z",
+                              "dateType": "Updated",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2025-08",
+                              "dateType": "Available",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2025",
+                              "dateType": "Issued"
+                            }
+                          ],
+                          "language": null,
+                          "types": {
+                            "schemaOrg": "CreativeWork",
+                            "resourceTypeGeneral": "Preprint",
+                            "citeproc": "article",
+                            "bibtex": "misc",
+                            "ris": "GEN",
+                            "resourceType": "Article"
+                          },
+                          "relatedIdentifiers": [
+                            {
+                              "relationType": "IsVersionOf",
+                              "relatedIdentifier": "10.1145/3746252.3761134",
+                              "relatedIdentifierType": "DOI"
+                            }
+                          ],
+                          "relatedItems": [],
+                          "sizes": [],
+                          "formats": [],
+                          "version": "1",
+                          "rightsList": [
+                            {
+                              "rightsUri": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+                              "rights": "arXiv.org perpetual, non-exclusive license"
+                            }
+                          ],
+                          "descriptions": [
+                            {
+                              "descriptionType": "Abstract",
+                              "description": "Dynamic graph-level embedding aims to capture structural evolution in networks, which is essential for modeling real-world scenarios. However, existing methods face two critical yet under-explored issues: Structural Visit Bias, where random walk sampling disproportionately emphasizes high-degree nodes, leading to redundant and noisy structural representations; and Abrupt Evolution Blindness, the failure to effectively detect sudden structural changes due to rigid or overly simplistic temporal modeling strategies, resulting in inconsistent temporal embeddings. To overcome these challenges, we propose EvoFormer, an evolution-aware Transformer framework tailored for dynamic graph-level representation learning. To mitigate Structural Visit Bias, EvoFormer introduces a Structure-Aware Transformer Module that incorporates positional encoding based on node structural roles, allowing the model to globally differentiate and accurately represent node structures. To overcome Abrupt Evolution Blindness, EvoFormer employs an Evolution-Sensitive Temporal Module, which explicitly models temporal evolution through a sequential three-step strategy: (I) Random Walk Timestamp Classification, generating initial timestamp-aware graph-level embeddings; (II) Graph-Level Temporal Segmentation, partitioning the graph stream into segments reflecting structurally coherent periods; and (III) Segment-Aware Temporal Self-Attention combined with an Edge Evolution Prediction task, enabling the model to precisely capture segment boundaries and perceive structural evolution trends, effectively adapting to rapid temporal shifts. Extensive evaluations on five benchmark datasets confirm that EvoFormer achieves state-of-the-art performance in graph similarity ranking, temporal anomaly detection, and temporal segmentation tasks, validating its effectiveness in correcting structural and temporal biases."
+                            }
+                          ],
+                          "geoLocations": [],
+                          "fundingReferences": [],
+                          "url": "https://arxiv.org/abs/2508.15378",
+                          "contentUrl": null,
+                          "metadataVersion": 0,
+                          "schemaVersion": "http://datacite.org/schema/kernel-4",
+                          "source": "mds",
+                          "isActive": true,
+                          "state": "findable",
+                          "reason": null,
+                          "viewCount": 0,
+                          "downloadCount": 0,
+                          "referenceCount": 0,
+                          "citationCount": 0,
+                          "partCount": 0,
+                          "partOfCount": 0,
+                          "versionCount": 0,
+                          "versionOfCount": 1,
+                          "created": "2025-08-22T01:34:31Z",
+                          "registered": "2025-08-22T01:34:32Z",
+                          "published": null,
+                          "updated": "2025-08-22T01:34:32Z"
+                        },
+                        "relationships": {
+                          "client": {
+                            "data": {
+                              "id": "arxiv.content",
+                              "type": "clients"
+                            }
+                          }
+                        }
+                      },
+                      "venue": null,
+                      "volume": null,
+                      "issue": null,
+                      "pages": null,
+                      "page_count": null
+                    }
+                  ],
+                  "http_status": 200,
+                  "error_type": null,
+                  "truncated": false,
+                  "failure_code": null,
+                  "attempts": [
+                    {
+                      "query_kind": "doi",
+                      "status": "not_found",
+                      "http_status": 404
+                    },
+                    {
+                      "query_kind": "bibliographic",
+                      "status": "found",
+                      "http_status": 200
+                    }
+                  ]
+                }
+              ],
+              "cards": [
+                {
+                  "candidate_id": "candidate:datacite:0",
+                  "metadata": {
+                    "source_id": "merged",
+                    "doi": "10.48550/arxiv.2508.15378",
+                    "record_kind": "bibliographic",
+                    "title": "EvoFormer: Learning Dynamic Graph-Level Representations with Structural and Temporal Bias Correction",
+                    "authors": [
+                      "Zhong, Haodi",
+                      "Zou, Liuxin",
+                      "Wang, Di",
+                      "Wang, Bo",
+                      "Niu, Zhenxing",
+                      "Wang, Quan"
+                    ],
+                    "year": 2025,
+                    "url": "https://arxiv.org/abs/2508.15378",
+                    "publisher": "arXiv",
+                    "resource_type": "Preprint",
+                    "abstract": "Dynamic graph-level embedding aims to capture structural evolution in networks, which is essential for modeling real-world scenarios. However, existing methods face two critical yet under-explored issues: Structural Visit Bias, where random walk sampling disproportionately emphasizes high-degree nodes, leading to redundant and noisy structural representations; and Abrupt Evolution Blindness, the failure to effectively detect sudden structural changes due to rigid or overly simplistic temporal modeling strategies, resulting in inconsistent temporal embeddings. To overcome these challenges, we propose EvoFormer, an evolution-aware Transformer framework tailored for dynamic graph-level representation learning. To mitigate Structural Visit Bias, EvoFormer introduces a Structure-Aware Transformer Module that incorporates positional encoding based on node structural roles, allowing the model to globally differentiate and accurately represent node structures. To overcome Abrupt Evolution Blindness, EvoFormer employs an Evolution-Sensitive Temporal Module, which explicitly models temporal evolution through a sequential three-step strategy: (I) Random Walk Timestamp Classification, generating initial timestamp-aware graph-level embeddings; (II) Graph-Level Temporal Segmentation, partitioning the graph stream into segments reflecting structurally coherent periods; and (III) Segment-Aware Temporal Self-Attention combined with an Edge Evolution Prediction task, enabling the model to precisely capture segment boundaries and perceive structural evolution trends, effectively adapting to rapid temporal shifts. Extensive evaluations on five benchmark datasets confirm that EvoFormer achieves state-of-the-art performance in graph similarity ranking, temporal anomaly detection, and temporal segmentation tasks, validating its effectiveness in correcting structural and temporal biases.",
+                    "raw_metadata": {},
+                    "venue": null,
+                    "volume": null,
+                    "issue": null,
+                    "pages": null,
+                    "page_count": null
+                  },
+                  "field_sources": {
+                    "doi": [
+                      "datacite:0"
+                    ],
+                    "title": [
+                      "datacite:0"
+                    ],
+                    "authors": [
+                      "datacite:0"
+                    ],
+                    "year": [
+                      "datacite:0"
+                    ],
+                    "url": [
+                      "datacite:0"
+                    ],
+                    "publisher": [
+                      "datacite:0"
+                    ],
+                    "resource_type": [
+                      "datacite:0"
+                    ],
+                    "abstract": [
+                      "datacite:0"
+                    ]
+                  },
+                  "conflicts": {},
+                  "records": {
+                    "datacite:0": {
+                      "source_id": "datacite",
+                      "doi": "10.48550/arxiv.2508.15378",
+                      "record_kind": "bibliographic",
+                      "title": "EvoFormer: Learning Dynamic Graph-Level Representations with Structural and Temporal Bias Correction",
+                      "authors": [
+                        "Zhong, Haodi",
+                        "Zou, Liuxin",
+                        "Wang, Di",
+                        "Wang, Bo",
+                        "Niu, Zhenxing",
+                        "Wang, Quan"
+                      ],
+                      "year": 2025,
+                      "url": "https://arxiv.org/abs/2508.15378",
+                      "publisher": "arXiv",
+                      "resource_type": "Preprint",
+                      "abstract": "Dynamic graph-level embedding aims to capture structural evolution in networks, which is essential for modeling real-world scenarios. However, existing methods face two critical yet under-explored issues: Structural Visit Bias, where random walk sampling disproportionately emphasizes high-degree nodes, leading to redundant and noisy structural representations; and Abrupt Evolution Blindness, the failure to effectively detect sudden structural changes due to rigid or overly simplistic temporal modeling strategies, resulting in inconsistent temporal embeddings. To overcome these challenges, we propose EvoFormer, an evolution-aware Transformer framework tailored for dynamic graph-level representation learning. To mitigate Structural Visit Bias, EvoFormer introduces a Structure-Aware Transformer Module that incorporates positional encoding based on node structural roles, allowing the model to globally differentiate and accurately represent node structures. To overcome Abrupt Evolution Blindness, EvoFormer employs an Evolution-Sensitive Temporal Module, which explicitly models temporal evolution through a sequential three-step strategy: (I) Random Walk Timestamp Classification, generating initial timestamp-aware graph-level embeddings; (II) Graph-Level Temporal Segmentation, partitioning the graph stream into segments reflecting structurally coherent periods; and (III) Segment-Aware Temporal Self-Attention combined with an Edge Evolution Prediction task, enabling the model to precisely capture segment boundaries and perceive structural evolution trends, effectively adapting to rapid temporal shifts. Extensive evaluations on five benchmark datasets confirm that EvoFormer achieves state-of-the-art performance in graph similarity ranking, temporal anomaly detection, and temporal segmentation tasks, validating its effectiveness in correcting structural and temporal biases.",
+                      "raw_metadata": {
+                        "id": "10.48550/arxiv.2508.15378",
+                        "type": "dois",
+                        "attributes": {
+                          "doi": "10.48550/arxiv.2508.15378",
+                          "identifiers": [
+                            {
+                              "identifier": "2508.15378",
+                              "identifierType": "arXiv"
+                            }
+                          ],
+                          "creators": [
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Haodi",
+                              "familyName": "Zhong",
+                              "name": "Zhong, Haodi",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Liuxin",
+                              "familyName": "Zou",
+                              "name": "Zou, Liuxin",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Di",
+                              "familyName": "Wang",
+                              "name": "Wang, Di",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Bo",
+                              "familyName": "Wang",
+                              "name": "Wang, Bo",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Zhenxing",
+                              "familyName": "Niu",
+                              "name": "Niu, Zhenxing",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            },
+                            {
+                              "nameType": "Personal",
+                              "givenName": "Quan",
+                              "familyName": "Wang",
+                              "name": "Wang, Quan",
+                              "affiliation": [],
+                              "nameIdentifiers": []
+                            }
+                          ],
+                          "titles": [
+                            {
+                              "title": "EvoFormer: Learning Dynamic Graph-Level Representations with Structural and Temporal Bias Correction"
+                            }
+                          ],
+                          "publisher": "arXiv",
+                          "container": {},
+                          "publicationYear": 2025,
+                          "subjects": [
+                            {
+                              "subject": "Machine Learning (cs.LG)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "Artificial Intelligence (cs.AI)",
+                              "lang": "en",
+                              "subjectScheme": "arXiv"
+                            },
+                            {
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            },
+                            {
+                              "schemeUri": "http://www.oecd.org/science/inno/38235147.pdf",
+                              "subject": "FOS: Computer and information sciences",
+                              "subjectScheme": "Fields of Science and Technology (FOS)"
+                            }
+                          ],
+                          "contributors": [],
+                          "dates": [
+                            {
+                              "date": "2025-08-21T09:19:54Z",
+                              "dateType": "Submitted",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2025-08-22T00:27:59Z",
+                              "dateType": "Updated",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2025-08",
+                              "dateType": "Available",
+                              "dateInformation": "v1"
+                            },
+                            {
+                              "date": "2025",
+                              "dateType": "Issued"
+                            }
+                          ],
+                          "language": null,
+                          "types": {
+                            "schemaOrg": "CreativeWork",
+                            "resourceTypeGeneral": "Preprint",
+                            "citeproc": "article",
+                            "bibtex": "misc",
+                            "ris": "GEN",
+                            "resourceType": "Article"
+                          },
+                          "relatedIdentifiers": [
+                            {
+                              "relationType": "IsVersionOf",
+                              "relatedIdentifier": "10.1145/3746252.3761134",
+                              "relatedIdentifierType": "DOI"
+                            }
+                          ],
+                          "relatedItems": [],
+                          "sizes": [],
+                          "formats": [],
+                          "version": "1",
+                          "rightsList": [
+                            {
+                              "rightsUri": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+                              "rights": "arXiv.org perpetual, non-exclusive license"
+                            }
+                          ],
+                          "descriptions": [
+                            {
+                              "descriptionType": "Abstract",
+                              "description": "Dynamic graph-level embedding aims to capture structural evolution in networks, which is essential for modeling real-world scenarios. However, existing methods face two critical yet under-explored issues: Structural Visit Bias, where random walk sampling disproportionately emphasizes high-degree nodes, leading to redundant and noisy structural representations; and Abrupt Evolution Blindness, the failure to effectively detect sudden structural changes due to rigid or overly simplistic temporal modeling strategies, resulting in inconsistent temporal embeddings. To overcome these challenges, we propose EvoFormer, an evolution-aware Transformer framework tailored for dynamic graph-level representation learning. To mitigate Structural Visit Bias, EvoFormer introduces a Structure-Aware Transformer Module that incorporates positional encoding based on node structural roles, allowing the model to globally differentiate and accurately represent node structures. To overcome Abrupt Evolution Blindness, EvoFormer employs an Evolution-Sensitive Temporal Module, which explicitly models temporal evolution through a sequential three-step strategy: (I) Random Walk Timestamp Classification, generating initial timestamp-aware graph-level embeddings; (II) Graph-Level Temporal Segmentation, partitioning the graph stream into segments reflecting structurally coherent periods; and (III) Segment-Aware Temporal Self-Attention combined with an Edge Evolution Prediction task, enabling the model to precisely capture segment boundaries and perceive structural evolution trends, effectively adapting to rapid temporal shifts. Extensive evaluations on five benchmark datasets confirm that EvoFormer achieves state-of-the-art performance in graph similarity ranking, temporal anomaly detection, and temporal segmentation tasks, validating its effectiveness in correcting structural and temporal biases."
+                            }
+                          ],
+                          "geoLocations": [],
+                          "fundingReferences": [],
+                          "url": "https://arxiv.org/abs/2508.15378",
+                          "contentUrl": null,
+                          "metadataVersion": 0,
+                          "schemaVersion": "http://datacite.org/schema/kernel-4",
+                          "source": "mds",
+                          "isActive": true,
+                          "state": "findable",
+                          "reason": null,
+                          "viewCount": 0,
+                          "downloadCount": 0,
+                          "referenceCount": 0,
+                          "citationCount": 0,
+                          "partCount": 0,
+                          "partOfCount": 0,
+                          "versionCount": 0,
+                          "versionOfCount": 1,
+                          "created": "2025-08-22T01:34:31Z",
+                          "registered": "2025-08-22T01:34:32Z",
+                          "published": null,
+                          "updated": "2025-08-22T01:34:32Z"
+                        },
+                        "relationships": {
+                          "client": {
+                            "data": {
+                              "id": "arxiv.content",
+                              "type": "clients"
+                            }
+                          }
+                        }
+                      },
+                      "venue": null,
+                      "volume": null,
+                      "issue": null,
+                      "pages": null,
+                      "page_count": null
+                    }
+                  },
+                  "urls": [
+                    "https://arxiv.org/abs/2508.15378"
+                  ],
+                  "missing_fields": [
+                    "venue",
+                    "volume",
+                    "issue",
+                    "pages",
+                    "page_count"
+                  ]
+                }
+              ],
+              "status": "complete"
+            },
+            "findings": [
+              {
+                "code": "validator.metadata.identity_mismatch",
+                "reason": "返回 DOI 与待核对 DOI 不一致",
+                "candidate_id": "candidate:datacite:0",
+                "fields": [
+                  "doi"
+                ]
+              }
+            ]
+          }
+        ],
+        "failure_event_ids": [
+          "failure_15bab77d71d47b6a947ddd24",
+          "failure_c45e4b1eb62176dd5bdb9915"
+        ],
+        "final_result": "rejected"
+      }
+    },
+    "metadata_query_count": 3,
+    "failure_events": [
+      {
+        "schema_version": 1,
+        "event_id": "failure_15bab77d71d47b6a947ddd24",
+        "code": "validator.metadata.no_match",
+        "layer": "validator",
+        "category": "metadata",
+        "scope": {
+          "node": "validate_evidence",
+          "paper_id": "MF2033k6lC",
+          "run_id": null,
+          "point_id": "NP-3",
+          "task_id": "T-R2-1",
+          "attempt": 2,
+          "card_id": "card_8ba33651c1b41b8432c27c59",
+          "artifact_id": null,
+          "provider": "datacite",
+          "feature_ids": []
+        },
+        "execution_status": "incomplete",
+        "semantic_status": "not_adjudicated",
+        "retry": {
+          "allowed": false,
+          "max_additional_attempts": 0,
+          "requires_input_change": false,
+          "retry_after_seconds": null
+        },
+        "recovery": "manual",
+        "conclusion_effect": "blocks_card",
+        "evidence_refs": [
+          "ev_26b14bd0927586ee69b347f8",
+          "research_reference:work:wrk_a4bb8b2dd5bac985dbce70db"
+        ],
+        "cause_event_ids": [],
+        "message": "来源项 0：已返回的元数据候选中没有与本地文献匹配的记录；datacite: 当前元数据核验未找到该文献"
+      },
+      {
+        "schema_version": 1,
+        "event_id": "failure_c45e4b1eb62176dd5bdb9915",
+        "code": "validator.metadata.identity_mismatch",
+        "layer": "validator",
+        "category": "metadata",
+        "scope": {
+          "node": "validate_evidence",
+          "paper_id": "MF2033k6lC",
+          "run_id": null,
+          "point_id": "NP-3",
+          "task_id": "T-R2-1",
+          "attempt": 2,
+          "card_id": "card_8ba33651c1b41b8432c27c59",
+          "artifact_id": null,
+          "provider": null,
+          "feature_ids": []
+        },
+        "execution_status": "incomplete",
+        "semantic_status": "not_adjudicated",
+        "retry": {
+          "allowed": false,
+          "max_additional_attempts": 0,
+          "requires_input_change": false,
+          "retry_after_seconds": null
+        },
+        "recovery": "manual",
+        "conclusion_effect": "blocks_card",
+        "evidence_refs": [
+          "ev_26b14bd0927586ee69b347f8",
+          "research_reference:work:wrk_a4bb8b2dd5bac985dbce70db",
+          "candidate:datacite:0"
+        ],
+        "cause_event_ids": [],
+        "message": "来源项 0：外部元数据与绑定文献的身份字段不一致；返回 DOI 与待核对 DOI 不一致"
+      }
+    ]
+  },
+  "failure_events": [
+    {
+      "schema_version": 1,
+      "event_id": "failure_15bab77d71d47b6a947ddd24",
+      "code": "validator.metadata.no_match",
+      "layer": "validator",
+      "category": "metadata",
+      "scope": {
+        "node": "validate_evidence",
+        "paper_id": "MF2033k6lC",
+        "run_id": null,
+        "point_id": "NP-3",
+        "task_id": "T-R2-1",
+        "attempt": 2,
+        "card_id": "card_8ba33651c1b41b8432c27c59",
+        "artifact_id": null,
+        "provider": "datacite",
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": false,
+        "max_additional_attempts": 0,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "manual",
+      "conclusion_effect": "blocks_card",
+      "evidence_refs": [
+        "ev_26b14bd0927586ee69b347f8",
+        "research_reference:work:wrk_a4bb8b2dd5bac985dbce70db"
+      ],
+      "cause_event_ids": [],
+      "message": "来源项 0：已返回的元数据候选中没有与本地文献匹配的记录；datacite: 当前元数据核验未找到该文献"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "failure_c45e4b1eb62176dd5bdb9915",
+      "code": "validator.metadata.identity_mismatch",
+      "layer": "validator",
+      "category": "metadata",
+      "scope": {
+        "node": "validate_evidence",
+        "paper_id": "MF2033k6lC",
+        "run_id": null,
+        "point_id": "NP-3",
+        "task_id": "T-R2-1",
+        "attempt": 2,
+        "card_id": "card_8ba33651c1b41b8432c27c59",
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": false,
+        "max_additional_attempts": 0,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "manual",
+      "conclusion_effect": "blocks_card",
+      "evidence_refs": [
+        "ev_26b14bd0927586ee69b347f8",
+        "research_reference:work:wrk_a4bb8b2dd5bac985dbce70db",
+        "candidate:datacite:0"
+      ],
+      "cause_event_ids": [],
+      "message": "来源项 0：外部元数据与绑定文献的身份字段不一致；返回 DOI 与待核对 DOI 不一致"
+    }
+  ]
+}

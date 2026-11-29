@@ -1,0 +1,97 @@
+{
+  "card_ids": [
+    "card_5f340eac084149c20c484d9b"
+  ],
+  "failure": {
+    "category": "semantic",
+    "cause_event_ids": [],
+    "code": "review.missing_features",
+    "conclusion_effect": "blocks_point",
+    "event_id": "failure_9eefbc046b3412f30566a7a9",
+    "evidence_refs": [],
+    "execution_status": "incomplete",
+    "layer": "reviewer",
+    "message": "not_novel requires one Work with a unique supported, cited comparison for every declared feature",
+    "recovery": "read_artifact",
+    "retry": {
+      "allowed": false,
+      "max_additional_attempts": 0,
+      "requires_input_change": false,
+      "retry_after_seconds": null
+    },
+    "schema_version": 1,
+    "scope": {
+      "artifact_id": null,
+      "attempt": null,
+      "card_id": null,
+      "feature_ids": [
+        "F1",
+        "F2"
+      ],
+      "node": null,
+      "paper_id": "MF2033k6lC",
+      "point_id": "NP-2",
+      "provider": null,
+      "run_id": null,
+      "task_id": null
+    },
+    "semantic_status": "not_adjudicated"
+  },
+  "parent_stage_id": null,
+  "phase": "verdict_coverage_rejected",
+  "point_id": "NP-2",
+  "recorded_at": "2026-11-01T18:56:24.388578+00:00",
+  "required_feature_ids": [
+    "F1",
+    "F2"
+  ],
+  "review_before_guard": {
+    "confidence": 0.9,
+    "execution_issues": [],
+    "feature_comparisons": [
+      {
+        "basis_type": "insufficient",
+        "evidence_refs": [],
+        "feature_id": "F1",
+        "reason": "原文未提及可以在工作节点上对子图进行小批量样本的学习。",
+        "relation": "unknown",
+        "source_context": "unknown",
+        "work_id": "wrk_09214cbbc59fe401d9d390c5"
+      },
+      {
+        "basis_type": "insufficient",
+        "evidence_refs": [],
+        "feature_id": "F2",
+        "reason": "原文未提及使用图摘要技术生成的子图规模远远小于原图。",
+        "relation": "unknown",
+        "source_context": "unknown",
+        "work_id": "wrk_09214cbbc59fe401d9d390c5"
+      }
+    ],
+    "highly_relevant_works": [
+      {
+        "card_ids": [
+          "card_5f340eac084149c20c484d9b"
+        ],
+        "evidence_ids": [
+          "ev_c4ae13507cef2b8297d677e9"
+        ],
+        "relevance_reason": "该文献专注于多散射现象的模拟，与查新点提出的DSGNN框架在应用场景和技术细节上存在显著差异。",
+        "work_id": "wrk_09214cbbc59fe401d9d390c5"
+      }
+    ],
+    "incomplete_reason": null,
+    "novelty_point_id": "NP-2",
+    "read_citations": [],
+    "reader_observations": [],
+    "review_evidence": [],
+    "status": "reviewed",
+    "supplement_request": null,
+    "verdict": "not_novel",
+    "verdict_reason": "当前文献《ScaGNN: a Graph Neural Network for Multiple Scattering Simulations》虽然提出了基于图神经网络的方法来加速模拟计算，但并未涉及在分布式场景下的图表示学习，也没有提到可以在工作节点上对子图进行小批量样本的学习，而是专注于多散射现象的模拟。因此，该文献与查新点提出的DSGNN框架在应用场景和技术细节上存在显著差异。"
+  },
+  "reviewer_event_id": "reviewer_0002",
+  "run_id": "review-existing-0917",
+  "scope": {},
+  "semantic_relations_rejudged": false
+}

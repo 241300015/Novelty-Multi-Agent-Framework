@@ -365,7 +365,10 @@ class ArxivFullTextTool(FullTextTool):
         timeout: float = 30.0,
         max_chars: int = 100_000,
     ) -> None:
-        self._client = client or httpx.Client(timeout=timeout, follow_redirects=True)
+        self._client = client or httpx.Client(
+            transport=httpx.HTTPTransport(local_address="0.0.0.0", trust_env=False),
+            trust_env=False, timeout=timeout, follow_redirects=True,
+        )
         self._max_chars = max_chars
         self._cache: dict[str, FullText | None] = {}
 
@@ -514,7 +517,10 @@ def build_arxiv_source(config: Mapping[str, Any]) -> RetrievalSource:
             ),
         )
 
-    full_text_client = httpx.Client(timeout=timeout_seconds, follow_redirects=True)
+    full_text_client = httpx.Client(
+        transport=httpx.HTTPTransport(local_address="0.0.0.0", trust_env=False),
+        trust_env=False, timeout=timeout_seconds, follow_redirects=True,
+    )
     full_text_tool = ArxivFullTextTool(
         client=full_text_client, max_chars=int(config["full_text_max_chars"])
     )

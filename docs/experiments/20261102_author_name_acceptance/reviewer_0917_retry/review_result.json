@@ -1,0 +1,260 @@
+{
+  "stage": "actual workflow _review_evidence",
+  "accepted_input_cards": [
+    "card_e0f18431d0e8ab03ad5ce4a0",
+    "card_76436aaa84bd83613d169b2a",
+    "card_018e754c5aefa7a7078c1414",
+    "card_927caf724042beff967b2231",
+    "card_055dcd710a45194158c1d5ba"
+  ],
+  "model_calls": 7,
+  "reviews": [
+    {
+      "novelty_point_id": "NP-1",
+      "status": "insufficient_evidence",
+      "verdict": null,
+      "verdict_reason": null,
+      "confidence": null,
+      "highly_relevant_works": [],
+      "supplement_request": {
+        "reason": "全部单卡核验因运行错误或预算限制未完成；未调用模型汇总。",
+        "missing_aspects": [],
+        "suggested_focus": []
+      },
+      "read_citations": [],
+      "review_evidence": [],
+      "feature_comparisons": [],
+      "incomplete_reason": "technical_error",
+      "execution_issues": [],
+      "reader_observations": []
+    },
+    {
+      "novelty_point_id": "NP-2",
+      "status": "reviewed",
+      "verdict": "partially_novel",
+      "verdict_reason": "DSGNN 的领导-工作者模式和基于图摘要的小批量训练方法与 SDT-GNN 有所不同，但 SDT-GNN 使用了类似的分布式训练框架和图流划分算法。DSGNN 的注意力层返回机制和模型同步更新机制未在 SDT-GNN 中提及。",
+      "confidence": 0.8,
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "card_ids": [
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "evidence_ids": [
+            "ev_b17f39fbcfb12fe1d8214499",
+            "ev_9f5cb8a25f80ba9254fa833e"
+          ],
+          "relevance_reason": "SDT-GNN 提出了类似但不同的分布式图神经网络训练框架，具有相同的分布式训练目标，但在细节上存在差异。"
+        }
+      ],
+      "supplement_request": null,
+      "read_citations": [],
+      "review_evidence": [],
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_b17f39fbcfb12fe1d8214499"
+          ],
+          "reason": "SDT-GNN 采用了领导-工作者模式，与 DSGNN 类似。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "contradicted",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_b17f39fbcfb12fe1d8214499"
+          ],
+          "reason": "SDT-GNN 使用的是基于边分割的图流划分算法，而非 DSGNN 中提到的图摘要技术。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "SDT-GNN 没有提及工作节点基于图摘要技术进行小批量训练。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F4",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "SDT-GNN 没有提及通过注意力层返回训练结果。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F5",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "SDT-GNN 没有提及领导节点汇总结果并计算梯度，同步更新所有计算节点上的模型。",
+          "source_context": "related_work"
+        }
+      ],
+      "incomplete_reason": null,
+      "execution_issues": [
+        {
+          "schema_version": 1,
+          "event_id": "failure_77b3475aa7a85fdda6ba5ab5",
+          "code": "review.missing_features",
+          "layer": "reviewer",
+          "category": "semantic",
+          "scope": {
+            "node": null,
+            "paper_id": "MF2033k6lC",
+            "run_id": null,
+            "point_id": "NP-2",
+            "task_id": null,
+            "attempt": null,
+            "card_id": null,
+            "artifact_id": null,
+            "provider": null,
+            "feature_ids": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5"
+            ]
+          },
+          "execution_status": "incomplete",
+          "semantic_status": "not_adjudicated",
+          "retry": {
+            "allowed": false,
+            "max_additional_attempts": 0,
+            "requires_input_change": false,
+            "retry_after_seconds": null
+          },
+          "recovery": "read_artifact",
+          "conclusion_effect": "limits_coverage",
+          "evidence_refs": [],
+          "cause_event_ids": [],
+          "message": "not_novel requires one Work with a unique supported, cited comparison for every declared feature"
+        }
+      ],
+      "reader_observations": []
+    },
+    {
+      "novelty_point_id": "NP-3",
+      "status": "reviewed",
+      "verdict": "partially_novel",
+      "verdict_reason": "WStream 算法虽然实现了图流划分并保持负载均衡，但其使用的是窗口边切分策略而非边分割结合 Count-Min Sketch，且未使用最小堆维护高频节点信息，因此在某些技术细节上与 Sketch-DBH 算法存在差异。",
+      "confidence": 0.8,
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+          "card_ids": [
+            "card_927caf724042beff967b2231"
+          ],
+          "evidence_ids": [
+            "ev_6c078063949967ee95518dc2"
+          ],
+          "relevance_reason": "WStream 算法与 Sketch-DBH 算法在图流划分领域具有相似目标，但在具体实现细节上有显著区别。"
+        }
+      ],
+      "supplement_request": null,
+      "read_citations": [],
+      "review_evidence": [],
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+          "relation": "contradicted",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_6c078063949967ee95518dc2"
+          ],
+          "reason": "WStream 使用窗口边切分策略而非 Count-Min Sketch 存储节点度数信息。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+          "relation": "contradicted",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_6c078063949967ee95518dc2"
+          ],
+          "reason": "WStream 未使用最小堆维护高频节点信息。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "WStream 文献未明确提及是否在常数时间内返回查询结果。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F4",
+          "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "WStream 文献未明确提及是否根据节点度数信息生成子图编号。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F5",
+          "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_6c078063949967ee95518dc2"
+          ],
+          "reason": "WStream 文献明确指出算法能够高效地划分大规模图流数据并保持负载均衡。",
+          "source_context": "related_work"
+        }
+      ],
+      "incomplete_reason": null,
+      "execution_issues": [
+        {
+          "schema_version": 1,
+          "event_id": "failure_2c61da0ea46fe03d82b00650",
+          "code": "model.output_reference",
+          "layer": "reviewer",
+          "category": "integrity",
+          "scope": {
+            "node": "reviewer.reference",
+            "paper_id": "MF2033k6lC",
+            "run_id": null,
+            "point_id": "NP-3",
+            "task_id": null,
+            "attempt": null,
+            "card_id": null,
+            "artifact_id": null,
+            "provider": null,
+            "feature_ids": []
+          },
+          "execution_status": "incomplete",
+          "semantic_status": "not_adjudicated",
+          "retry": {
+            "allowed": true,
+            "max_additional_attempts": 1,
+            "requires_input_change": true,
+            "retry_after_seconds": null
+          },
+          "recovery": "repair_output",
+          "conclusion_effect": "limits_coverage",
+          "evidence_refs": [],
+          "cause_event_ids": [],
+          "message": "Reviewer execution incomplete"
+        }
+      ],
+      "reader_observations": []
+    }
+  ],
+  "issues": []
+}

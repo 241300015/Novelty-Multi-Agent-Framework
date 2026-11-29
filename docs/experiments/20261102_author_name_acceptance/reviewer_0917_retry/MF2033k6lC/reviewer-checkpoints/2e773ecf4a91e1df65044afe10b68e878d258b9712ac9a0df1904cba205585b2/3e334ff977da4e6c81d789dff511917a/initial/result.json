@@ -1,0 +1,390 @@
+{
+  "checkpoint_id": "3e334ff977da4e6c81d789dff511917a",
+  "attempt_id": "initial",
+  "status": "completed",
+  "durable": true,
+  "review": {
+    "novelty_point_id": "NP-2",
+    "status": "reviewed",
+    "verdict": "partially_novel",
+    "verdict_reason": "DSGNN 的领导-工作者模式和基于图摘要的小批量训练方法与 SDT-GNN 有所不同，但 SDT-GNN 使用了类似的分布式训练框架和图流划分算法。DSGNN 的注意力层返回机制和模型同步更新机制未在 SDT-GNN 中提及。",
+    "confidence": 0.8,
+    "highly_relevant_works": [
+      {
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "card_ids": [
+          "card_76436aaa84bd83613d169b2a"
+        ],
+        "evidence_ids": [
+          "ev_b17f39fbcfb12fe1d8214499",
+          "ev_9f5cb8a25f80ba9254fa833e"
+        ],
+        "relevance_reason": "SDT-GNN 提出了类似但不同的分布式图神经网络训练框架，具有相同的分布式训练目标，但在细节上存在差异。"
+      }
+    ],
+    "supplement_request": null,
+    "read_citations": [],
+    "review_evidence": [],
+    "feature_comparisons": [
+      {
+        "feature_id": "F1",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "relation": "supported",
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_b17f39fbcfb12fe1d8214499"
+        ],
+        "reason": "SDT-GNN 采用了领导-工作者模式，与 DSGNN 类似。",
+        "source_context": "author_method"
+      },
+      {
+        "feature_id": "F2",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "relation": "contradicted",
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_b17f39fbcfb12fe1d8214499"
+        ],
+        "reason": "SDT-GNN 使用的是基于边分割的图流划分算法，而非 DSGNN 中提到的图摘要技术。",
+        "source_context": "author_method"
+      },
+      {
+        "feature_id": "F3",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "relation": "unknown",
+        "basis_type": "insufficient",
+        "evidence_refs": [],
+        "reason": "SDT-GNN 没有提及工作节点基于图摘要技术进行小批量训练。",
+        "source_context": "related_work"
+      },
+      {
+        "feature_id": "F4",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "relation": "unknown",
+        "basis_type": "insufficient",
+        "evidence_refs": [],
+        "reason": "SDT-GNN 没有提及通过注意力层返回训练结果。",
+        "source_context": "related_work"
+      },
+      {
+        "feature_id": "F5",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "relation": "unknown",
+        "basis_type": "insufficient",
+        "evidence_refs": [],
+        "reason": "SDT-GNN 没有提及领导节点汇总结果并计算梯度，同步更新所有计算节点上的模型。",
+        "source_context": "related_work"
+      }
+    ],
+    "incomplete_reason": null,
+    "execution_issues": [
+      {
+        "schema_version": 1,
+        "event_id": "failure_77b3475aa7a85fdda6ba5ab5",
+        "code": "review.missing_features",
+        "layer": "reviewer",
+        "category": "semantic",
+        "scope": {
+          "node": null,
+          "paper_id": "MF2033k6lC",
+          "run_id": null,
+          "point_id": "NP-2",
+          "task_id": null,
+          "attempt": null,
+          "card_id": null,
+          "artifact_id": null,
+          "provider": null,
+          "feature_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ]
+        },
+        "execution_status": "incomplete",
+        "semantic_status": "not_adjudicated",
+        "retry": {
+          "allowed": false,
+          "max_additional_attempts": 0,
+          "requires_input_change": false,
+          "retry_after_seconds": null
+        },
+        "recovery": "read_artifact",
+        "conclusion_effect": "limits_coverage",
+        "evidence_refs": [],
+        "cause_event_ids": [],
+        "message": "not_novel requires one Work with a unique supported, cited comparison for every declared feature"
+      }
+    ],
+    "reader_observations": []
+  },
+  "partial_card_results": [
+    {
+      "card_id": "card_76436aaa84bd83613d169b2a",
+      "index": 2,
+      "novelty_point_id": "NP-2",
+      "review": {
+        "confidence": 0.8,
+        "execution_issues": [],
+        "feature_comparisons": [
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_b17f39fbcfb12fe1d8214499"
+            ],
+            "feature_id": "F1",
+            "reason": "SDT-GNN 采用了领导-工作者模式，与 DSGNN 类似。",
+            "relation": "supported",
+            "source_context": "author_method",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          },
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_b17f39fbcfb12fe1d8214499"
+            ],
+            "feature_id": "F2",
+            "reason": "SDT-GNN 使用的是基于边分割的图流划分算法，而非 DSGNN 中提到的图摘要技术。",
+            "relation": "contradicted",
+            "source_context": "author_method",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          },
+          {
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "feature_id": "F3",
+            "reason": "SDT-GNN 没有提及工作节点基于图摘要技术进行小批量训练。",
+            "relation": "unknown",
+            "source_context": "related_work",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          },
+          {
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "feature_id": "F4",
+            "reason": "SDT-GNN 没有提及通过注意力层返回训练结果。",
+            "relation": "unknown",
+            "source_context": "related_work",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          },
+          {
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "feature_id": "F5",
+            "reason": "SDT-GNN 没有提及领导节点汇总结果并计算梯度，同步更新所有计算节点上的模型。",
+            "relation": "unknown",
+            "source_context": "related_work",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          }
+        ],
+        "highly_relevant_works": [
+          {
+            "card_ids": [
+              "card_76436aaa84bd83613d169b2a"
+            ],
+            "evidence_ids": [
+              "ev_b17f39fbcfb12fe1d8214499",
+              "ev_9f5cb8a25f80ba9254fa833e"
+            ],
+            "relevance_reason": "SDT-GNN 提出了类似但不同的分布式图神经网络训练框架，具有相同的分布式训练目标，但在细节上存在差异。",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          }
+        ],
+        "incomplete_reason": null,
+        "novelty_point_id": "NP-2",
+        "read_citations": [],
+        "reader_observations": [],
+        "review_evidence": [],
+        "status": "reviewed",
+        "supplement_request": null,
+        "verdict": "partially_novel",
+        "verdict_reason": "DSGNN 的领导-工作者模式和基于图摘要的小批量训练方法与 SDT-GNN 有所不同，但 SDT-GNN 使用了类似的分布式训练框架和图流划分算法。DSGNN 的注意力层返回机制和模型同步更新机制未在 SDT-GNN 中提及。"
+      },
+      "status": "completed"
+    },
+    {
+      "card_id": "card_018e754c5aefa7a7078c1414",
+      "index": 3,
+      "novelty_point_id": "NP-2",
+      "review": {
+        "confidence": null,
+        "execution_issues": [
+          {
+            "category": "semantic",
+            "cause_event_ids": [],
+            "code": "review.missing_features",
+            "conclusion_effect": "blocks_point",
+            "event_id": "failure_77b3475aa7a85fdda6ba5ab5",
+            "evidence_refs": [],
+            "execution_status": "incomplete",
+            "layer": "reviewer",
+            "message": "not_novel requires one Work with a unique supported, cited comparison for every declared feature",
+            "recovery": "read_artifact",
+            "retry": {
+              "allowed": false,
+              "max_additional_attempts": 0,
+              "requires_input_change": false,
+              "retry_after_seconds": null
+            },
+            "schema_version": 1,
+            "scope": {
+              "artifact_id": null,
+              "attempt": null,
+              "card_id": null,
+              "feature_ids": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5"
+              ],
+              "node": null,
+              "paper_id": "MF2033k6lC",
+              "point_id": "NP-2",
+              "provider": null,
+              "run_id": null,
+              "task_id": null
+            },
+            "semantic_status": "not_adjudicated"
+          }
+        ],
+        "feature_comparisons": [
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_40694b239ddeb1f6c21387de",
+              "ev_671e333a9a019ec1d739bf1a"
+            ],
+            "feature_id": "F1",
+            "reason": "ABC 文献未提及领导-工作者模式，而是专注于通信减少。",
+            "relation": "contradicted",
+            "source_context": "related_work",
+            "work_id": "wrk_e5865fd0794a0b6b82d47144"
+          },
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_40694b239ddeb1f6c21387de",
+              "ev_671e333a9a019ec1d739bf1a"
+            ],
+            "feature_id": "F2",
+            "reason": "ABC 文献未提及基于边分割的图流划分算法，而是使用了顶点切分。",
+            "relation": "contradicted",
+            "source_context": "related_work",
+            "work_id": "wrk_e5865fd0794a0b6b82d47144"
+          },
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_40694b239ddeb1f6c21387de",
+              "ev_671e333a9a019ec1d739bf1a"
+            ],
+            "feature_id": "F3",
+            "reason": "ABC 文献未提及基于图摘要的小批量训练，而是使用了顶点切分。",
+            "relation": "contradicted",
+            "source_context": "related_work",
+            "work_id": "wrk_e5865fd0794a0b6b82d47144"
+          },
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_40694b239ddeb1f6c21387de",
+              "ev_671e333a9a019ec1d739bf1a"
+            ],
+            "feature_id": "F4",
+            "reason": "ABC 文献未提及通过注意力层返回结果。",
+            "relation": "contradicted",
+            "source_context": "related_work",
+            "work_id": "wrk_e5865fd0794a0b6b82d47144"
+          },
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_40694b239ddeb1f6c21387de",
+              "ev_671e333a9a019ec1d739bf1a"
+            ],
+            "feature_id": "F5",
+            "reason": "ABC 文献未提及领导节点汇总结果并计算梯度，同步更新所有计算节点上的模型。",
+            "relation": "contradicted",
+            "source_context": "related_work",
+            "work_id": "wrk_e5865fd0794a0b6b82d47144"
+          }
+        ],
+        "highly_relevant_works": [
+          {
+            "card_ids": [
+              "card_018e754c5aefa7a7078c1414"
+            ],
+            "evidence_ids": [
+              "ev_40694b239ddeb1f6c21387de",
+              "ev_671e333a9a019ec1d739bf1a"
+            ],
+            "relevance_reason": "ABC 文献详细描述了其通信减少方法，但并未涉及 DSGNN 的领导-工作者模式和图摘要技术。",
+            "work_id": "wrk_e5865fd0794a0b6b82d47144"
+          }
+        ],
+        "incomplete_reason": "semantic_evidence",
+        "novelty_point_id": "NP-2",
+        "read_citations": [],
+        "reader_observations": [],
+        "review_evidence": [],
+        "status": "insufficient_evidence",
+        "supplement_request": {
+          "missing_aspects": [
+            "采用“领导-工作者”工作模式",
+            "领导节点利用基于边分割的图流划分算法对原图进行划分并分配子图",
+            "工作节点执行基于图摘要技术的小批量训练",
+            "训练结果通过注意力层返回给领导节点",
+            "领导节点汇总结果并计算梯度，同步更新所有计算节点上的模型"
+          ],
+          "reason": "尚无单篇文献对全部明确技术特征的完整支持，不能形成 not_novel 裁定；已登记局部核验结果保留。",
+          "suggested_focus": []
+        },
+        "verdict": null,
+        "verdict_reason": null
+      },
+      "status": "completed"
+    }
+  ],
+  "execution_issues": [
+    {
+      "schema_version": 1,
+      "event_id": "failure_77b3475aa7a85fdda6ba5ab5",
+      "code": "review.missing_features",
+      "layer": "reviewer",
+      "category": "semantic",
+      "scope": {
+        "node": null,
+        "paper_id": "MF2033k6lC",
+        "run_id": null,
+        "point_id": "NP-2",
+        "task_id": null,
+        "attempt": null,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5"
+        ]
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": false,
+        "max_additional_attempts": 0,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "read_artifact",
+      "conclusion_effect": "limits_coverage",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "not_novel requires one Work with a unique supported, cited comparison for every declared feature"
+    }
+  ]
+}

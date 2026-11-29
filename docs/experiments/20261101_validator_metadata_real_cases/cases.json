@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "labeler": "AI agent, based on independently inspected publisher and PubMed/PMC sources; not human-reviewed",
+  "definition": "truth valid means the submitted material and bibliographic attributes agree with the independently sourced work; synthetic changes are disclosed; unavailable means the service outcome supplies no identity decision",
+  "templates": [
+    {
+      "name": "baseline",
+      "truth": "valid",
+      "expect": "accept",
+      "type": "real_excerpt_with_controlled_source",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "passed",
+        "reviewer_input": [
+          "card-1"
+        ],
+        "services_closed": true,
+        "expected_provider_status": "found",
+        "expected_query_doi": "work"
+      }
+    },
+    {
+      "name": "no_doi",
+      "truth": "valid",
+      "expect": "accept",
+      "type": "synthetic_removal",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "passed",
+        "reviewer_input": [
+          "card-1"
+        ],
+        "services_closed": true,
+        "expected_provider_status": "found",
+        "expected_query_doi": "none"
+      }
+    },
+    {
+      "name": "cloud_no_doi",
+      "truth": "valid",
+      "expect": "accept",
+      "type": "synthetic_provider_field_removal",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "passed",
+        "reviewer_input": [
+          "card-1"
+        ],
+        "services_closed": true,
+        "expected_provider_status": "found",
+        "expected_query_doi": "work",
+        "expected_doi_comparison": "not_available"
+      }
+    },
+    {
+      "name": "both_no_doi",
+      "truth": "valid",
+      "expect": "accept",
+      "type": "synthetic_field_removal",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "passed",
+        "reviewer_input": [
+          "card-1"
+        ],
+        "services_closed": true,
+        "expected_provider_status": "found",
+        "expected_query_doi": "none",
+        "expected_doi_comparison": "not_available"
+      }
+    },
+    {
+      "name": "wrong_doi",
+      "truth": "invalid",
+      "expect": "reject",
+      "type": "synthetic_metadata_change",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "failed",
+        "reviewer_input": [],
+        "services_closed": true,
+        "required_failure_codes": [
+          "validator.metadata.identity_mismatch"
+        ],
+        "expected_query_doi": "other_work"
+      }
+    },
+    {
+      "name": "wrong_author",
+      "truth": "invalid",
+      "expect": "reject",
+      "type": "synthetic_metadata_change",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "failed",
+        "reviewer_input": [],
+        "services_closed": true,
+        "required_failure_codes": [
+          "validator.metadata.identity_mismatch"
+        ],
+        "expected_query_doi": "work"
+      }
+    },
+    {
+      "name": "wrong_year",
+      "truth": "invalid",
+      "expect": "reject",
+      "type": "synthetic_metadata_change",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "failed",
+        "reviewer_input": [],
+        "services_closed": true,
+        "required_failure_codes": [
+          "validator.metadata.identity_mismatch"
+        ],
+        "expected_query_doi": "work"
+      }
+    },
+    {
+      "name": "wrong_page_count",
+      "truth": "invalid",
+      "expect": "reject",
+      "type": "synthetic_metadata_change",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "failed",
+        "reviewer_input": [],
+        "services_closed": true,
+        "required_failure_codes": [
+          "validator.metadata.identity_mismatch"
+        ],
+        "expected_query_doi": "none"
+      }
+    },
+    {
+      "name": "bad_quote",
+      "truth": "invalid",
+      "expect": "reject",
+      "type": "synthetic_quote_change",
+      "expected_behavior": {
+        "provider_query_count": 0,
+        "validator_status": "skipped",
+        "reviewer_input": [],
+        "services_closed": true,
+        "required_failure_codes": [
+          "validator.metadata.local_integrity"
+        ]
+      }
+    },
+    {
+      "name": "bad_location",
+      "truth": "invalid",
+      "expect": "reject",
+      "type": "synthetic_location_change",
+      "expected_behavior": {
+        "provider_query_count": 0,
+        "validator_status": "skipped",
+        "reviewer_input": [],
+        "services_closed": true,
+        "required_failure_codes": [
+          "validator.metadata.local_integrity"
+        ]
+      }
+    },
+    {
+      "name": "source_conflict_or",
+      "truth": "valid",
+      "expect": "accept",
+      "type": "synthetic_provider_conflict",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "passed",
+        "reviewer_input": [
+          "card-1"
+        ],
+        "services_closed": true,
+        "required_failure_codes": [
+          "validator.metadata.source_conflict"
+        ],
+        "minimum_candidates": 2,
+        "required_conflict_field": "year",
+        "expected_query_doi": "work"
+      }
+    },
+    {
+      "name": "unrelated_candidate_or",
+      "truth": "valid",
+      "expect": "accept",
+      "type": "synthetic_extra_candidate",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "passed",
+        "reviewer_input": [
+          "card-1"
+        ],
+        "services_closed": true,
+        "required_failure_codes": [
+          "validator.metadata.identity_mismatch"
+        ],
+        "minimum_candidates": 2,
+        "expected_query_doi": "work"
+      }
+    },
+    {
+      "name": "provider_timeout",
+      "truth": "unavailable",
+      "expect": "reject",
+      "type": "simulated_service_fault",
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "failed",
+        "reviewer_input": [],
+        "services_closed": true,
+        "required_failure_codes": [
+          "provider.request.timeout"
+        ],
+        "expected_provider_status": "error",
+        "expected_query_status": "failed",
+        "expected_query_doi": "work"
+      }
+    },
+    {
+      "name": "provider_not_found",
+      "truth": "valid",
+      "expect": "reject",
+      "type": "simulated_source_noncoverage",
+      "policy_conservative_rejection": true,
+      "expected_behavior": {
+        "provider_query_count": 2,
+        "validator_status": "failed",
+        "reviewer_input": [],
+        "services_closed": true,
+        "required_failure_codes": [
+          "validator.metadata.no_match"
+        ],
+        "expected_provider_status": "not_found",
+        "expected_query_status": "complete",
+        "expected_query_doi": "work"
+      }
+    }
+  ]
+}

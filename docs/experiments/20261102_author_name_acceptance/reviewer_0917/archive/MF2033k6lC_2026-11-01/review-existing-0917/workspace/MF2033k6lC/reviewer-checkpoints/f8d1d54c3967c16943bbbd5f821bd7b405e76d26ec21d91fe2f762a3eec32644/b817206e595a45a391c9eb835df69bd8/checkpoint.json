@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "b817206e595a45a391c9eb835df69bd8",
+  "request": {
+    "subject_paper_id": "MF2033k6lC",
+    "novelty_point": {
+      "point_id": "NP-3",
+      "claim": "提出一种基于边分割的图流划分算法Sketch-DBH，利用Count-Min Sketch存储节点度数信息，并使用最小堆维护高频节点信息，实现常数时间内返回查询结果并生成子图编号，确保负载均衡。",
+      "claim_en": "Propose an edge-segmentation-based graph stream partitioning algorithm Sketch-DBH, which uses Count-Min Sketch to store node degree information and a min-heap to maintain high-frequency node information, enabling constant-time query results and generating subgraph IDs to ensure load balancing.",
+      "technical_features": [
+        "使用Count-Min Sketch概率数据结构存储每个节点的度数信息",
+        "使用最小堆维护图流数据中的高频节点信息",
+        "在常数时间内返回查询结果",
+        "根据节点度数信息生成单条图流数据即将被分配到的子图编号",
+        "高效完成大规模图流数据的划分且确保负载均衡"
+      ],
+      "technical_features_en": [
+        "Use Count-Min Sketch probabilistic data structure to store degree information of each node",
+        "Use a min-heap to maintain high-frequency node information in graph stream data",
+        "Return query results in constant time",
+        "Generate the subgraph ID to which a single graph stream data item will be assigned based on node degree information",
+        "Efficiently partition large-scale graph stream data and ensure load balancing"
+      ],
+      "source_locations": [
+        "作者贡献段2：提出了一种新的基于边分割的图流划分算法——Sketch-DBH，用于处理大规模图流数据下的子图划分问题。该算法通过Count-Min Sketch 这一概率数据结构存储每个节点的度数信息，并使用一个最小堆维护图流数据中的高频节点信息，使其可以在常数时间内返回查询结果并以此根据节点度数信息生成单条图流数据即将被分配到的子图编号。Sketch-DBH 算法可以高效完成大规模图流数据的划分且确保负载均衡"
+      ]
+    },
+    "tasks": [
+      {
+        "task_id": "T-1",
+        "novelty_point_id": "NP-3",
+        "task_type": "literature_search",
+        "language": "en",
+        "description": "针对该查新点执行英文文献检索。",
+        "attempt": 1
+      }
+    ],
+    "cards": [
+      {
+        "card_id": "card_927caf724042beff967b2231",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-3",
+        "document_title": "Window-based Streaming Graph Partitioning Algorithm",
+        "main_contribution": "Proposes WStream, a window-based streaming graph partitioning algorithm (edge-cut partitioning) that partitions large graph data while keeping load balanced across partitions and minimizing communication.",
+        "overlaps": [
+          "Graph stream partitioning method domain (streaming one-pass graph partitioning)",
+          "Load balancing across partitions as a core objective",
+          "Assigning graph data items to partitions/subgraphs"
+        ],
+        "differences": [
+          "Uses a window-based edge-cut partitioning strategy rather than edge-segmentation with Count-Min Sketch",
+          "Does not use Count-Min Sketch probabilistic data structure for degree storage",
+          "Does not use a min-heap to maintain high-frequency node information",
+          "No constant-time query mechanism for subgraph ID generation is described"
+        ],
+        "sources": [
+          {
+            "title": "Window-based Streaming Graph Partitioning Algorithm",
+            "quote": "This paper proposes an efficient window-based streaming graph partitioning algorithm called WStream. The WStream algorithm is an edge-cut partitioning algorithm, which distributes a vertex among the partitions. Our results suggest that the WStream algorithm is able to partition large graph data efficiently while keeping the load balanced across different partitions, and communication to a minimum.",
+            "location": "artifact art_044b624240993e16c40f3537 chars:713-1113",
+            "doi": "10.1145/3290688.3290711",
+            "url": "https://arxiv.org/pdf/1902.01543"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.6,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "ev_6c078063949967ee95518dc2"
+        ]
+      },
+      {
+        "card_id": "card_055dcd710a45194158c1d5ba",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-3",
+        "document_title": "2PS: High-Quality Edge Partitioning with Two-Phase Streaming",
+        "main_contribution": "Proposes 2PS, a two-phase streaming edge partitioning algorithm that separates vertices into clusters in the first phase and performs edge partitioning in the second phase, achieving low replication factor with low memory overhead.",
+        "overlaps": [
+          "Graph stream/edge partitioning method domain",
+          "Streaming assignment of edges to partitions",
+          "Load balancing and replication minimization objectives"
+        ],
+        "differences": [
+          "Uses a two-phase streaming clustering approach rather than edge-segmentation with Count-Min Sketch",
+          "Does not use Count-Min Sketch probabilistic data structure for degree storage",
+          "Does not use a min-heap to maintain high-frequency node information",
+          "No constant-time query mechanism for subgraph ID generation is described"
+        ],
+        "sources": [
+          {
+            "title": "2PS: High-Quality Edge Partitioning with Two-Phase Streaming",
+            "quote": "In this paper, we propose 2PS, a novel two-phase streaming algorithm for high-quality edge partitioning. In the first phase, vertices are separated into clusters by a lightweight streaming clustering algorithm. In the second phase, the graph is re-streamed and edge partitioning is performed while taking into account the clustering of the vertices from the first phase.",
+            "location": "artifact art_082358a7cb0efe62d471f7fb chars:844-1214",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2001.07086"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.6,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "ev_c8d31bd880ce2c28d6c3e196"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev_c8d31bd880ce2c28d6c3e196",
+        "work_id": "wrk_b77f32398f578aa48e68b57c",
+        "artifact_id": "art_082358a7cb0efe62d471f7fb",
+        "novelty_point_id": "NP-3",
+        "task_id": "T-1",
+        "quote": "In this paper, we propose 2PS, a novel two-phase streaming algorithm for high-quality edge partitioning. In the first phase, vertices are separated into clusters by a lightweight streaming clustering algorithm. In the second phase, the graph is re-streamed and edge partitioning is performed while taking into account the clustering of the vertices from the first phase.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 844,
+          "char_end": 1214,
+          "selector": null
+        },
+        "interpretation": "2PS performs streaming edge partitioning using a two-phase clustering mechanism, overlapping with the general graph stream partitioning domain of NP-3, but it does not use Count-Min Sketch or a min-heap for degree-based constant-time subgraph assignment.",
+        "confidence": 0.9,
+        "provenance": {
+          "artifact_namespace": "research_reference",
+          "builder": "evidence_card_builder",
+          "evidence_type": "database_evidence",
+          "quote_char_end": 1214,
+          "quote_char_start": 844,
+          "read_char_end": 1397,
+          "read_char_start": 0,
+          "read_id": "read_18de94ed910d0cdaa2786d7f",
+          "source_kind": "structured_database",
+          "source_record_id": "src_185d339c2255a694e06b5cd3"
+        }
+      },
+      {
+        "evidence_id": "ev_6c078063949967ee95518dc2",
+        "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+        "artifact_id": "art_044b624240993e16c40f3537",
+        "novelty_point_id": "NP-3",
+        "task_id": "T-1",
+        "quote": "This paper proposes an efficient window-based streaming graph partitioning algorithm called WStream. The WStream algorithm is an edge-cut partitioning algorithm, which distributes a vertex among the partitions. Our results suggest that the WStream algorithm is able to partition large graph data efficiently while keeping the load balanced across different partitions, and communication to a minimum.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 713,
+          "char_end": 1113,
+          "selector": null
+        },
+        "interpretation": "WStream is a streaming graph partitioning algorithm that achieves load balancing across partitions, overlapping with the general method domain of NP-3 (graph stream partitioning with load balancing), but it uses a window-based edge-cut mechanism rather than Count-Min Sketch and min-heap.",
+        "confidence": 0.9,
+        "provenance": {
+          "artifact_namespace": "research_reference",
+          "builder": "evidence_card_builder",
+          "evidence_type": "database_evidence",
+          "quote_char_end": 1113,
+          "quote_char_start": 713,
+          "read_char_end": 1313,
+          "read_char_start": 0,
+          "read_id": "read_05e91970c34d3bb2ecf4dbdb",
+          "source_kind": "structured_database",
+          "source_record_id": "src_14307f6656b2a10b7a5ab99c"
+        }
+      }
+    ]
+  },
+  "run_id": "review-existing-0917",
+  "card_results": [
+    {
+      "card_id": "card_927caf724042beff967b2231",
+      "index": 4,
+      "novelty_point_id": "NP-3",
+      "review": {
+        "confidence": null,
+        "execution_issues": [
+          {
+            "category": "config",
+            "cause_event_ids": [],
+            "code": "model.config.credential_missing",
+            "conclusion_effect": "blocks_point",
+            "event_id": "failure_9069ffb722097a22e5300514",
+            "evidence_refs": [],
+            "execution_status": "incomplete",
+            "layer": "model",
+            "message": "Reviewer execution incomplete",
+            "recovery": "restore_checkpoint",
+            "retry": {
+              "allowed": true,
+              "max_additional_attempts": 1,
+              "requires_input_change": false,
+              "retry_after_seconds": null
+            },
+            "schema_version": 1,
+            "scope": {
+              "artifact_id": null,
+              "attempt": null,
+              "card_id": null,
+              "feature_ids": [],
+              "node": "reviewer.model",
+              "paper_id": "MF2033k6lC",
+              "point_id": "NP-3",
+              "provider": null,
+              "run_id": null,
+              "task_id": null
+            },
+            "semantic_status": "not_adjudicated"
+          }
+        ],
+        "feature_comparisons": [],
+        "highly_relevant_works": [],
+        "incomplete_reason": "technical_error",
+        "novelty_point_id": "NP-3",
+        "read_citations": [],
+        "reader_observations": [],
+        "review_evidence": [],
+        "status": "insufficient_evidence",
+        "supplement_request": {
+          "missing_aspects": [],
+          "reason": "Reviewer 无法完成可靠判定：ToolCallHarnessError: model call failed",
+          "suggested_focus": []
+        },
+        "verdict": null,
+        "verdict_reason": null
+      },
+      "status": "completed"
+    },
+    {
+      "card_id": "card_055dcd710a45194158c1d5ba",
+      "index": 5,
+      "novelty_point_id": "NP-3",
+      "review": {
+        "confidence": null,
+        "execution_issues": [
+          {
+            "category": "config",
+            "cause_event_ids": [],
+            "code": "model.config.credential_missing",
+            "conclusion_effect": "blocks_point",
+            "event_id": "failure_9069ffb722097a22e5300514",
+            "evidence_refs": [],
+            "execution_status": "incomplete",
+            "layer": "model",
+            "message": "Reviewer execution incomplete",
+            "recovery": "restore_checkpoint",
+            "retry": {
+              "allowed": true,
+              "max_additional_attempts": 1,
+              "requires_input_change": false,
+              "retry_after_seconds": null
+            },
+            "schema_version": 1,
+            "scope": {
+              "artifact_id": null,
+              "attempt": null,
+              "card_id": null,
+              "feature_ids": [],
+              "node": "reviewer.model",
+              "paper_id": "MF2033k6lC",
+              "point_id": "NP-3",
+              "provider": null,
+              "run_id": null,
+              "task_id": null
+            },
+            "semantic_status": "not_adjudicated"
+          }
+        ],
+        "feature_comparisons": [],
+        "highly_relevant_works": [],
+        "incomplete_reason": "technical_error",
+        "novelty_point_id": "NP-3",
+        "read_citations": [],
+        "reader_observations": [],
+        "review_evidence": [],
+        "status": "insufficient_evidence",
+        "supplement_request": {
+          "missing_aspects": [],
+          "reason": "Reviewer 无法完成可靠判定：ToolCallHarnessError: model call failed",
+          "suggested_focus": []
+        },
+        "verdict": null,
+        "verdict_reason": null
+      },
+      "status": "completed"
+    }
+  ],
+  "source_snapshot": {
+    "research_reference:art_082358a7cb0efe62d471f7fb": {
+      "artifact": {
+        "artifact_id": "art_082358a7cb0efe62d471f7fb",
+        "work_id": "wrk_b77f32398f578aa48e68b57c",
+        "source_record_id": "src_185d339c2255a694e06b5cd3",
+        "role": "abstract",
+        "media_type": "text/plain",
+        "relative_path": "documents/wrk_b77f32398f578aa48e68b57c/art_082358a7cb0efe62d471f7fb.txt",
+        "sha256": "649df801788d99ce4c549514e1cf6e624ba9cb64b4c62f455a1e490d8f77c82c",
+        "byte_size": 1397,
+        "language": null,
+        "version_label": null,
+        "content_extent": "full",
+        "derived_from_artifact_id": null,
+        "acquired_at": "2026-09-17T14:37:12.208607Z",
+        "extraction_warnings": [],
+        "provenance": {
+          "source": "search_hit.abstract"
+        }
+      },
+      "work": {
+        "work_id": "wrk_b77f32398f578aa48e68b57c",
+        "work_type": "article",
+        "title": "2PS: High-Quality Edge Partitioning with Two-Phase Streaming",
+        "authors": [
+          "Ruben Mayer",
+          "Kamil Orujzade",
+          "Hans-Arno Jacobsen"
+        ],
+        "publication_year": 2020,
+        "venue": null,
+        "publisher": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "page_count": null,
+        "language": null,
+        "identifiers": [
+          {
+            "namespace": "arxiv",
+            "value": "2001.07086"
+          }
+        ],
+        "canonical_source_record_id": null,
+        "publication_stage": "unknown",
+        "publication_stage_provenance": null
+      },
+      "source_record": {
+        "source_record_id": "src_185d339c2255a694e06b5cd3",
+        "work_id": "wrk_b77f32398f578aa48e68b57c",
+        "source_id": "arxiv",
+        "source_kind": "structured_database",
+        "external_id": "2001.07086v1",
+        "title": "2PS: High-Quality Edge Partitioning with Two-Phase Streaming",
+        "authors": [
+          "Ruben Mayer",
+          "Kamil Orujzade",
+          "Hans-Arno Jacobsen"
+        ],
+        "abstract": "Graph partitioning is an important preprocessing step to distributed graph processing. In edge partitioning, the edge set of a given graph is split into $k$ equally-sized partitions, such that the replication of vertices across partitions is minimized. Streaming is a viable approach to partition graphs that exceed the memory capacities of a single server. The graph is ingested as a stream of edges, and one edge at a time is immediately and irrevocably assigned to a partition based on a scoring function. However, streaming partitioning suffers from the uninformed assignment problem: At the time of partitioning early edges in the stream, there is no information available about the rest of the edges. As a consequence, edge assignments are often driven by balancing considerations, and the achieved replication factor is comparably high. In this paper, we propose 2PS, a novel two-phase streaming algorithm for high-quality edge partitioning. In the first phase, vertices are separated into clusters by a lightweight streaming clustering algorithm. In the second phase, the graph is re-streamed and edge partitioning is performed while taking into account the clustering of the vertices from the first phase. Our evaluations show that 2PS can achieve a replication factor that is comparable to heavy-weight random access partitioners while inducing orders of magnitude lower memory overhead.",
+        "publication_year": 2020,
+        "venue": null,
+        "publisher": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "page_count": null,
+        "identifiers": [
+          {
+            "namespace": "arxiv",
+            "value": "2001.07086"
+          }
+        ],
+        "landing_url": "https://arxiv.org/abs/2001.07086",
+        "full_text_url": "https://arxiv.org/pdf/2001.07086",
+        "access_status": "full_text_acquired",
+        "raw_metadata": {
+          "atom_id": "http://arxiv.org/abs/2001.07086v1",
+          "published": "2020-01-20T12:52:00Z"
+        },
+        "observed_at": "2026-09-17T14:37:12.196769Z",
+        "provenance": {
+          "adapter": "structured_retrieval",
+          "document_id": "2001.07086",
+          "identity_basis": "arxiv"
+        },
+        "publication_stage": "unknown",
+        "publication_stage_provenance": null
+      }
+    },
+    "research_reference:art_044b624240993e16c40f3537": {
+      "artifact": {
+        "artifact_id": "art_044b624240993e16c40f3537",
+        "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+        "source_record_id": "src_14307f6656b2a10b7a5ab99c",
+        "role": "abstract",
+        "media_type": "text/plain",
+        "relative_path": "documents/wrk_dd602dc2d2b07d7e69e6724c/art_044b624240993e16c40f3537.txt",
+        "sha256": "9d985bcceed6aa75968f58f3c30446f83206e732512037047482dbab84afef67",
+        "byte_size": 1313,
+        "language": null,
+        "version_label": null,
+        "content_extent": "full",
+        "derived_from_artifact_id": null,
+        "acquired_at": "2026-09-17T14:37:12.198932Z",
+        "extraction_warnings": [],
+        "provenance": {
+          "source": "search_hit.abstract"
+        }
+      },
+      "work": {
+        "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+        "work_type": "article",
+        "title": "Window-based Streaming Graph Partitioning Algorithm",
+        "authors": [
+          "Md Anwarul kaium Patwary",
+          "Saurabh Garg",
+          "Byeong Kang"
+        ],
+        "publication_year": 2019,
+        "venue": null,
+        "publisher": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "page_count": null,
+        "language": null,
+        "identifiers": [
+          {
+            "namespace": "doi",
+            "value": "10.1145/3290688.3290711"
+          }
+        ],
+        "canonical_source_record_id": null,
+        "publication_stage": "unknown",
+        "publication_stage_provenance": null
+      },
+      "source_record": {
+        "source_record_id": "src_14307f6656b2a10b7a5ab99c",
+        "work_id": "wrk_dd602dc2d2b07d7e69e6724c",
+        "source_id": "arxiv",
+        "source_kind": "structured_database",
+        "external_id": "1902.01543v1",
+        "title": "Window-based Streaming Graph Partitioning Algorithm",
+        "authors": [
+          "Md Anwarul kaium Patwary",
+          "Saurabh Garg",
+          "Byeong Kang"
+        ],
+        "abstract": "In the recent years, the scale of graph datasets has increased to such a degree that a single machine is not capable of efficiently processing large graphs. Thereby, efficient graph partitioning is necessary for those large graph applications. Traditional graph partitioning generally loads the whole graph data into the memory before performing partitioning; this is not only a time consuming task but it also creates memory bottlenecks. These issues of memory limitation and enormous time complexity can be resolved using stream-based graph partitioning. A streaming graph partitioning algorithm reads vertices once and assigns that vertex to a partition accordingly. This is also called an one-pass algorithm. This paper proposes an efficient window-based streaming graph partitioning algorithm called WStream. The WStream algorithm is an edge-cut partitioning algorithm, which distributes a vertex among the partitions. Our results suggest that the WStream algorithm is able to partition large graph data efficiently while keeping the load balanced across different partitions, and communication to a minimum. Evaluation results with real workloads also prove the effectiveness of our proposed algorithm, and it achieves a significant reduction in load imbalance and edge-cut with different ranges of dataset.",
+        "publication_year": 2019,
+        "venue": null,
+        "publisher": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "page_count": null,
+        "identifiers": [
+          {
+            "namespace": "doi",
+            "value": "10.1145/3290688.3290711"
+          }
+        ],
+        "landing_url": "https://arxiv.org/abs/1902.01543",
+        "full_text_url": "https://arxiv.org/pdf/1902.01543",
+        "access_status": "full_text_acquired",
+        "raw_metadata": {
+          "atom_id": "http://arxiv.org/abs/1902.01543v1",
+          "published": "2019-02-05T04:48:14Z"
+        },
+        "observed_at": "2026-09-17T14:37:12.196769Z",
+        "provenance": {
+          "adapter": "structured_retrieval",
+          "document_id": "1902.01543",
+          "identity_basis": "doi"
+        },
+        "publication_stage": "unknown",
+        "publication_stage_provenance": null
+      }
+    }
+  },
+  "configuration": {
+    "reviewer": {
+      "enabled": true,
+      "model_alias": "local-qwen2.5-7b",
+      "temperature": 0.0,
+      "max_cards_per_call": 8,
+      "fail_closed": true,
+      "max_steps": 4,
+      "max_tool_calls": 2,
+      "max_total_read_chars": 24000,
+      "prompt_name": "reviewer/review_evidence",
+      "card_timeout_seconds": 120.0,
+      "summary_timeout_seconds": 90.0,
+      "summary_input_date": null
+    },
+    "model_options": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "timeout_seconds": 90.0,
+      "response_format": null,
+      "tool_choice": null
+    },
+    "model_identity": {
+      "alias": "local-qwen2.5-7b",
+      "provider": "openai_compatible",
+      "model": "qwen2.5-7b-instruct",
+      "context_window": 32768,
+      "endpoint_sha256": "87459d11adee7bce23cb37e9d210800e77403ecd52229858300b9215af0ed0fd",
+      "defaults_sha256": "57bfec40eca91c99cd87083109861160ef140c1dda07c342c95bbf797ab42063"
+    },
+    "summary_prompt_sha256": "6f79f17972d6e1e7f232e06df77843ecdad48d215232e46f667ddeb627413f84"
+  },
+  "summary_input_date": "2026-11-01",
+  "max_recovery_attempts": 1,
+  "content_sha256": "81dd16ce5f8be0e2217340b4754084c2ddb67f84efc3da2e01cd7cb65a00449d"
+}

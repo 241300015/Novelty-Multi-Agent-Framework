@@ -1,0 +1,146 @@
+{
+  "card_ids": [
+    "card_018e754c5aefa7a7078c1414"
+  ],
+  "failure": {
+    "category": "semantic",
+    "cause_event_ids": [],
+    "code": "review.missing_features",
+    "conclusion_effect": "blocks_point",
+    "event_id": "failure_77b3475aa7a85fdda6ba5ab5",
+    "evidence_refs": [],
+    "execution_status": "incomplete",
+    "layer": "reviewer",
+    "message": "not_novel requires one Work with a unique supported, cited comparison for every declared feature",
+    "recovery": "read_artifact",
+    "retry": {
+      "allowed": false,
+      "max_additional_attempts": 0,
+      "requires_input_change": false,
+      "retry_after_seconds": null
+    },
+    "schema_version": 1,
+    "scope": {
+      "artifact_id": null,
+      "attempt": null,
+      "card_id": null,
+      "feature_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "node": null,
+      "paper_id": "MF2033k6lC",
+      "point_id": "NP-2",
+      "provider": null,
+      "run_id": null,
+      "task_id": null
+    },
+    "semantic_status": "not_adjudicated"
+  },
+  "parent_stage_id": null,
+  "phase": "verdict_coverage_rejected",
+  "point_id": "NP-2",
+  "recorded_at": "2026-11-01T18:55:05.696091+00:00",
+  "required_feature_ids": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+  ],
+  "review_before_guard": {
+    "confidence": 0.9,
+    "execution_issues": [],
+    "feature_comparisons": [
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_40694b239ddeb1f6c21387de",
+          "ev_671e333a9a019ec1d739bf1a"
+        ],
+        "feature_id": "F1",
+        "reason": "ABC 文献未提及领导-工作者模式，而是专注于通信减少。",
+        "relation": "contradicted",
+        "source_context": "related_work",
+        "work_id": "wrk_e5865fd0794a0b6b82d47144"
+      },
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_40694b239ddeb1f6c21387de",
+          "ev_671e333a9a019ec1d739bf1a"
+        ],
+        "feature_id": "F2",
+        "reason": "ABC 文献未提及基于边分割的图流划分算法，而是使用了顶点切分。",
+        "relation": "contradicted",
+        "source_context": "related_work",
+        "work_id": "wrk_e5865fd0794a0b6b82d47144"
+      },
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_40694b239ddeb1f6c21387de",
+          "ev_671e333a9a019ec1d739bf1a"
+        ],
+        "feature_id": "F3",
+        "reason": "ABC 文献未提及基于图摘要的小批量训练，而是使用了顶点切分。",
+        "relation": "contradicted",
+        "source_context": "related_work",
+        "work_id": "wrk_e5865fd0794a0b6b82d47144"
+      },
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_40694b239ddeb1f6c21387de",
+          "ev_671e333a9a019ec1d739bf1a"
+        ],
+        "feature_id": "F4",
+        "reason": "ABC 文献未提及通过注意力层返回结果。",
+        "relation": "contradicted",
+        "source_context": "related_work",
+        "work_id": "wrk_e5865fd0794a0b6b82d47144"
+      },
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_40694b239ddeb1f6c21387de",
+          "ev_671e333a9a019ec1d739bf1a"
+        ],
+        "feature_id": "F5",
+        "reason": "ABC 文献未提及领导节点汇总结果并计算梯度，同步更新所有计算节点上的模型。",
+        "relation": "contradicted",
+        "source_context": "related_work",
+        "work_id": "wrk_e5865fd0794a0b6b82d47144"
+      }
+    ],
+    "highly_relevant_works": [
+      {
+        "card_ids": [
+          "card_018e754c5aefa7a7078c1414"
+        ],
+        "evidence_ids": [
+          "ev_40694b239ddeb1f6c21387de",
+          "ev_671e333a9a019ec1d739bf1a"
+        ],
+        "relevance_reason": "ABC 文献详细描述了其通信减少方法，但并未涉及 DSGNN 的领导-工作者模式和图摘要技术。",
+        "work_id": "wrk_e5865fd0794a0b6b82d47144"
+      }
+    ],
+    "incomplete_reason": null,
+    "novelty_point_id": "NP-2",
+    "read_citations": [],
+    "reader_observations": [],
+    "review_evidence": [],
+    "status": "reviewed",
+    "supplement_request": null,
+    "verdict": "not_novel",
+    "verdict_reason": "DSGNN 的核心特征，如领导-工作者模式、基于边分割的图流划分算法、基于图摘要的小批量训练、注意力层返回结果以及模型同步更新等，与 ABC 文献中的方法存在显著差异。ABC 主要关注通信减少而非图摘要和领导-工作者模式。"
+  },
+  "reviewer_event_id": "reviewer_0006",
+  "run_id": "review-existing-0917",
+  "scope": {},
+  "semantic_relations_rejudged": false
+}

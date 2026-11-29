@@ -1,0 +1,15 @@
+{
+  "card_ids": [
+    "card_76436aaa84bd83613d169b2a",
+    "card_018e754c5aefa7a7078c1414"
+  ],
+  "parent_stage_id": null,
+  "payload_sha256": "1aad0ab7c3b23e9591f94ce6caeee1fa54baf912556c600f8091516d8f6a88c3",
+  "phase": "summary_response_received",
+  "point_id": "NP-2",
+  "raw_model_output": "```json\n{\n  \"novelty_point_id\": \"NP-2\",\n  \"status\": \"reviewed\",\n  \"verdict\": \"partially_novel\",\n  \"verdict_reason\": \"DSGNN 的领导-工作者模式和基于图摘要的小批量训练方法与 SDT-GNN 有所不同，但 SDT-GNN 使用了类似的分布式训练框架和图流划分算法。DSGNN 的注意力层返回机制和模型同步更新机制未在 SDT-GNN 中提及。\",\n  \"confidence\": 0.8,\n  \"highly_relevant_works\": [\n    {\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"card_ids\": [\"card_76436aaa84bd83613d169b2a\"],\n      \"evidence_ids\": [\"ev_b17f39fbcfb12fe1d8214499\", \"ev_9f5cb8a25f80ba9254fa833e\"],\n      \"relevance_reason\": \"SDT-GNN 提出了类似但不同的分布式图神经网络训练框架，具有相同的分布式训练目标，但在细节上存在差异。\"\n    }\n  ],\n  \"supplement_request\": null,\n  \"feature_comparisons\": [\n    {\n      \"feature_id\": \"F1\",\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"relation\": \"supported\",\n      \"basis_type\": \"direct_statement\",\n      \"evidence_refs\": [\"ev_b17f39fbcfb12fe1d8214499\"],\n      \"reason\": \"SDT-GNN 采用了领导-工作者模式，与 DSGNN 类似。\",\n      \"source_context\": \"author_method\"\n    },\n    {\n      \"feature_id\": \"F2\",\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"relation\": \"contradicted\",\n      \"basis_type\": \"direct_statement\",\n      \"evidence_refs\": [\"ev_b17f39fbcfb12fe1d8214499\"],\n      \"reason\": \"SDT-GNN 使用的是基于边分割的图流划分算法，而非 DSGNN 中提到的图摘要技术。\",\n      \"source_context\": \"author_method\"\n    },\n    {\n      \"feature_id\": \"F3\",\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"relation\": \"unknown\",\n      \"basis_type\": \"insufficient\",\n      \"evidence_refs\": [],\n      \"reason\": \"SDT-GNN 没有提及工作节点基于图摘要技术进行小批量训练。\",\n      \"source_context\": \"related_work\"\n    },\n    {\n      \"feature_id\": \"F4\",\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"relation\": \"unknown\",\n      \"basis_type\": \"insufficient\",\n      \"evidence_refs\": [],\n      \"reason\": \"SDT-GNN 没有提及通过注意力层返回训练结果。\",\n      \"source_context\": \"related_work\"\n    },\n    {\n      \"feature_id\": \"F5\",\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"relation\": \"unknown\",\n      \"basis_type\": \"insufficient\",\n      \"evidence_refs\": [],\n      \"reason\": \"SDT-GNN 没有提及领导节点汇总结果并计算梯度，同步更新所有计算节点上的模型。\",\n      \"source_context\": \"related_work\"\n    }\n  ]\n}\n```",
+  "recorded_at": "2026-11-01T18:56:06.293495+00:00",
+  "reviewer_event_id": "reviewer_0015",
+  "run_id": "review-existing-0917",
+  "scope": {}
+}

@@ -606,7 +606,10 @@ class ArxivWebSession:
             raise ValueError("timeout and retry budget must be positive")
         if max_consecutive_failures < 1 or circuit_cooldown_seconds < 0:
             raise ValueError("invalid circuit settings")
+        # Avoid sequential IPv6 connect timeouts on IPv4-only retrieval networks.
         self._client = client or httpx.Client(
+            transport=httpx.HTTPTransport(local_address="0.0.0.0", trust_env=False),
+            trust_env=False,
             timeout=timeout, follow_redirects=False, headers={"User-Agent": user_agent}
         )
         self._min_interval = min_interval

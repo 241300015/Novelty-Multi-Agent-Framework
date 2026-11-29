@@ -108,7 +108,10 @@ class ArxivRequestScheduler:
             raise ValueError("circuit breaker values are invalid")
         if metadata_batch_window_ms < 0 or metadata_batch_max_size < 1:
             raise ValueError("metadata batch values are invalid")
-        self._client = client or httpx.Client(timeout=timeout, follow_redirects=True)
+        self._client = client or httpx.Client(
+            transport=httpx.HTTPTransport(local_address="0.0.0.0", trust_env=False),
+            trust_env=False, timeout=timeout, follow_redirects=True,
+        )
         self._owns_client = client is None
         self._base_url = base_url
         self._min_interval = min_interval if scheduler_enabled else 0.0

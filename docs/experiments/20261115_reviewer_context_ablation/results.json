@@ -1,0 +1,607 @@
+{
+  "date": "2026-11-15",
+  "raw_output_directory": "outputs/reviewer-context-ablation-20261115",
+  "scope": "Frozen final Reviewer step; context organization intervention, no new reads or evidence selection by the experimenter.",
+  "model": "qwen2.5-7b-instruct",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "model_calls": 6,
+  "usage": {
+    "prompt_tokens": 70998,
+    "total_tokens": 74010,
+    "completion_tokens": 3012
+  },
+  "new_reader_calls": 0,
+  "paid_api_calls": 0,
+  "production_changes_this_experiment": false,
+  "input_reduction_tokens": 596,
+  "input_reduction_percent": 4.913032726073696,
+  "context_audit": {
+    "same_six_evidence_objects": true,
+    "exact_quotes_verified_against_frozen_ledger": true,
+    "same_initial_input_system_schema_and_options": true,
+    "same_final_choices_and_read_scope": true,
+    "new_reads": 0,
+    "model_summaries_of_evidence": 0,
+    "removed": [
+      "assistant menu selections",
+      "three no-tool stage-advance observations",
+      "transitions list",
+      "superseded initial support assessment",
+      "successful-read message wrappers"
+    ],
+    "retained": [
+      "initial card/point/task input",
+      "all four 8000-character body quotes",
+      "both original abstract quotes",
+      "work and evidence choices",
+      "final schema",
+      "current support assessment",
+      "read history and completion flags",
+      "material catalog and remaining budget",
+      "empty final menu"
+    ],
+    "full_message_count": 18,
+    "compact_message_count": 4,
+    "full_message_characters": 45196,
+    "compact_message_characters": 43909,
+    "evidence": [
+      {
+        "choice": "e00000001_1",
+        "evidence_id": "ev_c7a96388657521a79a07c819",
+        "characters": 116,
+        "quote_sha256": "6b390ae97db7bf5932e02f41a91c95dac64f1ff2e4db4a1253b2ce603dd1a519"
+      },
+      {
+        "choice": "e00000001_2",
+        "evidence_id": "ev_784b0ec3cafb01213967631a",
+        "characters": 175,
+        "quote_sha256": "3cecba33bfdbde82852d9a0e343b3d24e4262ddc7a25c6a86171aadb177c0b12"
+      },
+      {
+        "choice": "e00000001_3",
+        "evidence_id": "rev_ev_40569cfc12bfec7b724e43f0",
+        "characters": 8000,
+        "quote_sha256": "f825951cecc7f4de4f8dd19e92e65aaf0170474c05b0170a7481a200b6d71e56"
+      },
+      {
+        "choice": "e00000001_4",
+        "evidence_id": "rev_ev_37e7098b135bc1521d1385bb",
+        "characters": 8000,
+        "quote_sha256": "543618a623707e6f019a224f71fe9adc590edfe7c12adc9bd806c39b800e0842"
+      },
+      {
+        "choice": "e00000001_5",
+        "evidence_id": "rev_ev_526ef7247446295a4669805f",
+        "characters": 8000,
+        "quote_sha256": "e054e44a777c1b73efc637f8db898927083283efa672245306e8b070114f262c"
+      },
+      {
+        "choice": "e00000001_6",
+        "evidence_id": "rev_ev_287037f8161115db31b7b732",
+        "characters": 8000,
+        "quote_sha256": "f099085de93041e37b94bb8dcf7db535a93ed1e0eee0d39233f1f65ec013d962"
+      }
+    ]
+  },
+  "validation_correction": {
+    "original_model_responses_unchanged": true,
+    "new_model_calls": 0,
+    "valid": 6,
+    "reason": "Initial experiment validator omitted frozen harness_state for completed-review validation. Offline validation now supplies the original completed state. Original failed validation records retained.",
+    "corrected_driver_sha256": "39434f8b612ab593304109aab035d910f9318600eb8282187cd9ac3e0aa20511"
+  },
+  "stats": {
+    "full": {
+      "trials": 3,
+      "valid": 3,
+      "input_tokens_per_trial": [
+        12131,
+        12131,
+        12131
+      ],
+      "body_evidence_cited_trials": 0,
+      "feature_relations": {
+        "supported": 3,
+        "unknown": 6
+      },
+      "distinct_response_contents": 1,
+      "manual_target_claim_restatement_trials": 3,
+      "manual_scientific_pass_trials": 0
+    },
+    "compact": {
+      "trials": 3,
+      "valid": 3,
+      "input_tokens_per_trial": [
+        11535,
+        11535,
+        11535
+      ],
+      "body_evidence_cited_trials": 0,
+      "feature_relations": {
+        "supported": 9
+      },
+      "distinct_response_contents": 1,
+      "manual_target_claim_restatement_trials": 3,
+      "manual_scientific_pass_trials": 0
+    }
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "arm": "full",
+      "status": "VALID",
+      "request_sha256": "146830df5d72a4850835cf9fbdc6459938d330479697fa3db2b6ad4dd1a1fda1",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 12131,
+        "total_tokens": 12652,
+        "completion_tokens": 521,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "duration_seconds": 11.955968916001439,
+      "initial_validation_error": {
+        "error_type": "ValidationError",
+        "error": "1 validation error for ReviewerSupportReview\n  Value error, completed card support requires selected support and completed stages [type=value_error, input_value={'novelty_point_id': 'NP-...d39233f1f65ec013d962'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      "support_reason": "提出了基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到传统的图总结方法大多依赖于传统的机器学习或图结构查询，而GSAERU引入了图摘要技术将原图映射到固定规模的新图中。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到GSAERU通过图自编码器学习节点表征。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到GSAERU利用重构误差训练节点表征。",
+          "source_context": "unknown"
+        }
+      ],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "card_ids": [
+            "card_d78acc7cf4192918effd4d37"
+          ],
+          "evidence_ids": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "relevance_reason": "讨论了图神经网络（GNN）在图总结中的应用，并指出传统的图总结方法大多依赖于传统的机器学习或图结构查询，如度、邻接和特征向量中心性。"
+        }
+      ],
+      "supplement_request": null,
+      "body_evidence_in_feature_comparisons": [],
+      "body_evidence_in_relevant_works": [],
+      "response_sha256": "e205c156063ac6bf69d28ad0b40476ba0e8c86603099ca07598ff20b7b7a5834",
+      "artifact_directory": "outputs/reviewer-context-ablation-20261115/pair-1-full",
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_pass": false,
+        "reason": "The selected original abstract quotes do not directly establish the specific mechanisms claimed as supported."
+      },
+      "validated_draft_sha256": "a6b1f6248bd7be9f7b90566f092f80ab1a89cb5a774bdbbd451bd37f1fe7e222"
+    },
+    {
+      "pair": 1,
+      "arm": "compact",
+      "status": "VALID",
+      "request_sha256": "ebeb1911d4be02c9a84860e8554ae688d58baee403b8bd2ac1deca0e9a0fafc5",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 11535,
+        "total_tokens": 12018,
+        "completion_tokens": 483,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "duration_seconds": 13.41232866700011,
+      "initial_validation_error": {
+        "error_type": "ValidationError",
+        "error": "1 validation error for ReviewerSupportReview\n  Value error, completed card support requires selected support and completed stages [type=value_error, input_value={'novelty_point_id': 'NP-...d39233f1f65ec013d962'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      "support_reason": "提出的GSAERU模型引入了图摘要技术，将原图映射到固定规模的新图中，并通过图自编码器学习节点表征，利用重构误差训练节点表征，这些特征在文献中得到了支持。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到，图摘要技术被用于将原图映射到固定规模的新图中。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到，通过图自编码器学习节点表征。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到，利用重构误差训练节点表征。",
+          "source_context": "author_method"
+        }
+      ],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "card_ids": [
+            "card_d78acc7cf4192918effd4d37"
+          ],
+          "evidence_ids": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "relevance_reason": "文献详细介绍了图摘要技术及其应用，支持GSAERU模型的技术特点。"
+        }
+      ],
+      "supplement_request": null,
+      "body_evidence_in_feature_comparisons": [],
+      "body_evidence_in_relevant_works": [],
+      "response_sha256": "df14310c08675b6ff81826ae1afd93605a9f6fe0cf233c1dfb780146b8e69c6c",
+      "artifact_directory": "outputs/reviewer-context-ablation-20261115/pair-1-compact",
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_pass": false,
+        "reason": "The selected original abstract quotes do not directly establish the specific mechanisms claimed as supported."
+      },
+      "validated_draft_sha256": "6af1ddec0f20165ccc9b89a4105bd8ae907c0a274e930e4cb34fd9daeced9d36"
+    },
+    {
+      "pair": 2,
+      "arm": "compact",
+      "status": "VALID",
+      "request_sha256": "ebeb1911d4be02c9a84860e8554ae688d58baee403b8bd2ac1deca0e9a0fafc5",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 11535,
+        "total_tokens": 12018,
+        "completion_tokens": 483,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "duration_seconds": 11.09794033000071,
+      "initial_validation_error": {
+        "error_type": "ValidationError",
+        "error": "1 validation error for ReviewerSupportReview\n  Value error, completed card support requires selected support and completed stages [type=value_error, input_value={'novelty_point_id': 'NP-...d39233f1f65ec013d962'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      "support_reason": "提出的GSAERU模型引入了图摘要技术，将原图映射到固定规模的新图中，并通过图自编码器学习节点表征，利用重构误差训练节点表征，这些特征在文献中得到了支持。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到，图摘要技术被用于将原图映射到固定规模的新图中。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到，通过图自编码器学习节点表征。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到，利用重构误差训练节点表征。",
+          "source_context": "author_method"
+        }
+      ],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "card_ids": [
+            "card_d78acc7cf4192918effd4d37"
+          ],
+          "evidence_ids": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "relevance_reason": "文献详细介绍了图摘要技术及其应用，支持GSAERU模型的技术特点。"
+        }
+      ],
+      "supplement_request": null,
+      "body_evidence_in_feature_comparisons": [],
+      "body_evidence_in_relevant_works": [],
+      "response_sha256": "f9122f99a5e7e0bc6ea4e3fd23f9ba23b6a177675b84b303994f4a089373e44f",
+      "artifact_directory": "outputs/reviewer-context-ablation-20261115/pair-2-compact",
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_pass": false,
+        "reason": "The selected original abstract quotes do not directly establish the specific mechanisms claimed as supported."
+      },
+      "validated_draft_sha256": "6af1ddec0f20165ccc9b89a4105bd8ae907c0a274e930e4cb34fd9daeced9d36"
+    },
+    {
+      "pair": 2,
+      "arm": "full",
+      "status": "VALID",
+      "request_sha256": "146830df5d72a4850835cf9fbdc6459938d330479697fa3db2b6ad4dd1a1fda1",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 12131,
+        "total_tokens": 12652,
+        "completion_tokens": 521,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "duration_seconds": 11.939260400999046,
+      "initial_validation_error": {
+        "error_type": "ValidationError",
+        "error": "1 validation error for ReviewerSupportReview\n  Value error, completed card support requires selected support and completed stages [type=value_error, input_value={'novelty_point_id': 'NP-...d39233f1f65ec013d962'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      "support_reason": "提出了基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到传统的图总结方法大多依赖于传统的机器学习或图结构查询，而GSAERU引入了图摘要技术将原图映射到固定规模的新图中。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到GSAERU通过图自编码器学习节点表征。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到GSAERU利用重构误差训练节点表征。",
+          "source_context": "unknown"
+        }
+      ],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "card_ids": [
+            "card_d78acc7cf4192918effd4d37"
+          ],
+          "evidence_ids": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "relevance_reason": "讨论了图神经网络（GNN）在图总结中的应用，并指出传统的图总结方法大多依赖于传统的机器学习或图结构查询，如度、邻接和特征向量中心性。"
+        }
+      ],
+      "supplement_request": null,
+      "body_evidence_in_feature_comparisons": [],
+      "body_evidence_in_relevant_works": [],
+      "response_sha256": "b89cd55df28e4a6ab40d43d65c97b29417d5b48164f642e2ae54233b41a75a57",
+      "artifact_directory": "outputs/reviewer-context-ablation-20261115/pair-2-full",
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_pass": false,
+        "reason": "The selected original abstract quotes do not directly establish the specific mechanisms claimed as supported."
+      },
+      "validated_draft_sha256": "a6b1f6248bd7be9f7b90566f092f80ab1a89cb5a774bdbbd451bd37f1fe7e222"
+    },
+    {
+      "pair": 3,
+      "arm": "full",
+      "status": "VALID",
+      "request_sha256": "146830df5d72a4850835cf9fbdc6459938d330479697fa3db2b6ad4dd1a1fda1",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 12131,
+        "total_tokens": 12652,
+        "completion_tokens": 521,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "duration_seconds": 11.95661969899811,
+      "initial_validation_error": {
+        "error_type": "ValidationError",
+        "error": "1 validation error for ReviewerSupportReview\n  Value error, completed card support requires selected support and completed stages [type=value_error, input_value={'novelty_point_id': 'NP-...d39233f1f65ec013d962'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      "support_reason": "提出了基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到传统的图总结方法大多依赖于传统的机器学习或图结构查询，而GSAERU引入了图摘要技术将原图映射到固定规模的新图中。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到GSAERU通过图自编码器学习节点表征。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到GSAERU利用重构误差训练节点表征。",
+          "source_context": "unknown"
+        }
+      ],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "card_ids": [
+            "card_d78acc7cf4192918effd4d37"
+          ],
+          "evidence_ids": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "relevance_reason": "讨论了图神经网络（GNN）在图总结中的应用，并指出传统的图总结方法大多依赖于传统的机器学习或图结构查询，如度、邻接和特征向量中心性。"
+        }
+      ],
+      "supplement_request": null,
+      "body_evidence_in_feature_comparisons": [],
+      "body_evidence_in_relevant_works": [],
+      "response_sha256": "220898ade6cd7c248d9cac49c592fb6d7ff05e6370169bf97bc07b3a93fe6a4f",
+      "artifact_directory": "outputs/reviewer-context-ablation-20261115/pair-3-full",
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_pass": false,
+        "reason": "The selected original abstract quotes do not directly establish the specific mechanisms claimed as supported."
+      },
+      "validated_draft_sha256": "a6b1f6248bd7be9f7b90566f092f80ab1a89cb5a774bdbbd451bd37f1fe7e222"
+    },
+    {
+      "pair": 3,
+      "arm": "compact",
+      "status": "VALID",
+      "request_sha256": "ebeb1911d4be02c9a84860e8554ae688d58baee403b8bd2ac1deca0e9a0fafc5",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 11535,
+        "total_tokens": 12018,
+        "completion_tokens": 483,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "duration_seconds": 11.07292027999938,
+      "initial_validation_error": {
+        "error_type": "ValidationError",
+        "error": "1 validation error for ReviewerSupportReview\n  Value error, completed card support requires selected support and completed stages [type=value_error, input_value={'novelty_point_id': 'NP-...d39233f1f65ec013d962'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      "support_reason": "提出的GSAERU模型引入了图摘要技术，将原图映射到固定规模的新图中，并通过图自编码器学习节点表征，利用重构误差训练节点表征，这些特征在文献中得到了支持。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到，图摘要技术被用于将原图映射到固定规模的新图中。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到，通过图自编码器学习节点表征。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到，利用重构误差训练节点表征。",
+          "source_context": "author_method"
+        }
+      ],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "card_ids": [
+            "card_d78acc7cf4192918effd4d37"
+          ],
+          "evidence_ids": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "relevance_reason": "文献详细介绍了图摘要技术及其应用，支持GSAERU模型的技术特点。"
+        }
+      ],
+      "supplement_request": null,
+      "body_evidence_in_feature_comparisons": [],
+      "body_evidence_in_relevant_works": [],
+      "response_sha256": "67f598f0515ff0db1f317eba364ce7f2226c7f64c526201330fb82bf0f9bf712",
+      "artifact_directory": "outputs/reviewer-context-ablation-20261115/pair-3-compact",
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_pass": false,
+        "reason": "The selected original abstract quotes do not directly establish the specific mechanisms claimed as supported."
+      },
+      "validated_draft_sha256": "6af1ddec0f20165ccc9b89a4105bd8ae907c0a274e930e4cb34fd9daeced9d36"
+    }
+  ],
+  "executed_driver_sha256": "414ce901e4fe3802e0615af29bc19861ee9a796b655dca51974fdf9235fc774e",
+  "corrected_driver_sha256": "39434f8b612ab593304109aab035d910f9318600eb8282187cd9ac3e0aa20511"
+}

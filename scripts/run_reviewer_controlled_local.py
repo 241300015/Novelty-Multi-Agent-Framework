@@ -159,8 +159,9 @@ async def run(output, *, checkpoint_only=False):
             checks["persisted_read_integrity"] = False
         if not reading:
             checks["no_unexecuted_reads"] = not review.review_evidence and not review.reader_observations
-        if name == "fulltext":
-            checks["actual_body_read"] = any(e.artifact_id == "body-fulltext" for e in review.review_evidence)
+        coverage = {"actual_body_read": any(e.artifact_id == "body-" + name for e in review.review_evidence),
+                    "reader_calls": len(review.reader_observations),
+                    "stages": review.harness_state.get("transitions", [])}
         if missing:
             checks["missing_body_not_registered"] = all(e.artifact_id != "body-" + name for e in review.review_evidence)
         relations = {x.feature_id: x.relation for x in review.feature_comparisons}
@@ -168,6 +169,7 @@ async def run(output, *, checkpoint_only=False):
         if name == "unknown":
             expected = dict.fromkeys(("F1", "F2", "F3"), "unknown")
         row = {"case": name, "seconds": round(time.monotonic() - started, 3), "checks": checks,
+            "coverage": coverage,
             "semantic_expected": expected, "semantic_actual": relations,
             "semantic_match": relations == expected if expected else None,
             "review": review.model_dump(mode="json")}

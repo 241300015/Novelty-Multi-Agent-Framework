@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "b2f6ff79257f4891a046e6db82f58a74",
+  "request": {
+    "subject_paper_id": "MF2033k6lC",
+    "novelty_point": {
+      "point_id": "NP-1",
+      "claim": "提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络无法处理动态图的问题。",
+      "claim_en": "Proposed a graph representation learning model GSAERU based on graph summarization technology, solving the problem that existing GNN models cannot handle dynamic graphs.",
+      "technical_features": [
+        "引入图摘要技术将原图映射到固定规模的新图中",
+        "通过图自编码器学习节点表征",
+        "利用重构误差训练节点表征"
+      ],
+      "technical_features_en": [
+        "Introduced graph summarization technology to map the original graph to a fixed-size new graph",
+        "Learned node representations using a graph autoencoder",
+        "Trained node representations using reconstruction error"
+      ],
+      "source_locations": [
+        "paper:run-193d645d26c14718b23add2aae2065cb:060a9d0e2ca1e06cce37ea0cd0b273675daceffaacf792b745927c298a0c9745:abstract"
+      ]
+    },
+    "tasks": [
+      {
+        "task_id": "T-1",
+        "novelty_point_id": "NP-1",
+        "task_type": "literature_search",
+        "language": "en",
+        "description": "针对该查新点执行英文文献检索。",
+        "attempt": 1
+      }
+    ],
+    "cards": [
+      {
+        "card_id": "card_d78acc7cf4192918effd4d37",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-1",
+        "document_title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+        "main_contribution": "提出了基于图神经网络的图总结方法，并讨论了相关基准数据集和评估指标。",
+        "overlaps": [
+          "都涉及图神经网络在图总结中的应用。",
+          "都提到了图总结的重要性及其面临的挑战。",
+          "都讨论了图总结的评估方法和基准数据集。"
+        ],
+        "differences": [
+          "重点在于图神经网络在图总结中的应用，而其他工作可能侧重于不同的方法或应用场景。",
+          "没有具体提到引入图摘要技术将原图映射到固定规模的新图中，而是更多地讨论了图神经网络的方法。",
+          "没有提及通过图自编码器学习节点表征和利用重构误差训练节点表征。"
+        ],
+        "sources": [
+          {
+            "title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+            "quote": "In the past, most graph summarization techniques sought to capture the most important part of a graph statistically.",
+            "location": "artifact art_865984a202a99e3cffb02868 chars:290-406",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2302.06114"
+          },
+          {
+            "title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+            "quote": "Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks.",
+            "location": "artifact art_865984a202a99e3cffb02868 chars:680-855",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2302.06114"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.8,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "ev_c7a96388657521a79a07c819",
+          "ev_784b0ec3cafb01213967631a"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev_784b0ec3cafb01213967631a",
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "artifact_id": "art_865984a202a99e3cffb02868",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 680,
+          "char_end": 855,
+          "selector": null
+        },
+        "interpretation": "我们的调查包括对当前最先进的方法的回顾，包括循环图神经网络、卷积图神经网络、图自编码器和图注意力网络。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_287d8a0baf954f8a77401c5a",
+          "read_char_start": 0,
+          "read_char_end": 1403,
+          "quote_char_start": 680,
+          "quote_char_end": 855,
+          "source_record_id": "src_6b478053b2f23d3c1c2a282e"
+        }
+      },
+      {
+        "evidence_id": "ev_c7a96388657521a79a07c819",
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "artifact_id": "art_865984a202a99e3cffb02868",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "In the past, most graph summarization techniques sought to capture the most important part of a graph statistically.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 290,
+          "char_end": 406,
+          "selector": null
+        },
+        "interpretation": "过去的图总结技术主要通过统计方法捕捉图的重要部分。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_287d8a0baf954f8a77401c5a",
+          "read_char_start": 0,
+          "read_char_end": 1403,
+          "quote_char_start": 290,
+          "quote_char_end": 406,
+          "source_record_id": "src_6b478053b2f23d3c1c2a282e"
+        }
+      }
+    ]
+  },
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "card_results": [
+    {
+      "card_id": "card_d78acc7cf4192918effd4d37",
+      "index": 1,
+      "novelty_point_id": "NP-1",
+      "review": {
+        "confidence": 0.8,
+        "execution_issues": [],
+        "feature_comparisons": [
+          {
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "feature_id": "F1",
+            "reason": "原文未提及引入图摘要技术将原图映射到固定规模的新图中。",
+            "relation": "unknown",
+            "source_context": "unknown",
+            "work_id": "wrk_3341f9be3e3f75887b9da472"
+          },
+          {
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "feature_id": "F2",
+            "reason": "原文未提及通过图自编码器学习节点表征。",
+            "relation": "unknown",
+            "source_context": "unknown",
+            "work_id": "wrk_3341f9be3e3f75887b9da472"
+          },
+          {
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "feature_id": "F3",
+            "reason": "原文未提及利用重构误差训练节点表征。",
+            "relation": "unknown",
+            "source_context": "unknown",
+            "work_id": "wrk_3341f9be3e3f75887b9da472"
+          }
+        ],
+        "highly_relevant_works": [
+          {
+            "card_ids": [
+              "card_d78acc7cf4192918effd4d37"
+            ],
+            "evidence_ids": [
+              "ev_784b0ec3cafb01213967631a",
+              "ev_c7a96388657521a79a07c819"
+            ],
+            "relevance_reason": "该文献详细讨论了图神经网络在图总结中的应用，与查新点的技术方向一致。",
+            "work_id": "wrk_3341f9be3e3f75887b9da472"
+          }
+        ],
+        "incomplete_reason": null,
+        "novelty_point_id": "NP-1",
+        "read_citations": [],
+        "reader_observations": [],
+        "review_evidence": [],
+        "status": "reviewed",
+        "supplement_request": null,
+        "verdict": "partially_novel",
+        "verdict_reason": "文献主要讨论了图神经网络在图总结中的应用，但没有具体提到引入图摘要技术将原图映射到固定规模的新图中，也没有提及通过图自编码器学习节点表征和利用重构误差训练节点表征。"
+      },
+      "status": "completed"
+    }
+  ],
+  "source_snapshot": {
+    "research_reference:art_865984a202a99e3cffb02868": {
+      "artifact": {
+        "artifact_id": "art_865984a202a99e3cffb02868",
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "source_record_id": "src_6b478053b2f23d3c1c2a282e",
+        "role": "abstract",
+        "media_type": "text/plain",
+        "relative_path": "documents/wrk_3341f9be3e3f75887b9da472/art_865984a202a99e3cffb02868.txt",
+        "sha256": "14106264035409b8e51cfccc61e941536803d08a4d54ac238314d146e9592a66",
+        "byte_size": 1403,
+        "language": null,
+        "version_label": null,
+        "content_extent": "full",
+        "derived_from_artifact_id": null,
+        "acquired_at": "2026-11-08T15:00:48.516865Z",
+        "extraction_warnings": [],
+        "provenance": {
+          "source": "search_hit.abstract"
+        }
+      },
+      "work": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "work_type": "article",
+        "title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+        "authors": [
+          "Nasrin Shabani",
+          "Jia Wu",
+          "Amin Beheshti",
+          "Quan Z. Sheng",
+          "Jin Foo",
+          "Venus Haghighi",
+          "Ambreen Hanif",
+          "Maryam Shahabikargar"
+        ],
+        "publication_year": 2024,
+        "venue": null,
+        "publisher": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "page_count": null,
+        "language": null,
+        "identifiers": [
+          {
+            "namespace": "arxiv",
+            "value": "2302.06114"
+          }
+        ],
+        "canonical_source_record_id": null,
+        "publication_stage": "unknown",
+        "publication_stage_provenance": null
+      },
+      "source_record": {
+        "source_record_id": "src_6b478053b2f23d3c1c2a282e",
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "source_id": "arxiv",
+        "source_kind": "structured_database",
+        "external_id": "2302.06114v3",
+        "title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+        "authors": [
+          "Nasrin Shabani",
+          "Jia Wu",
+          "Amin Beheshti",
+          "Quan Z. Sheng",
+          "Jin Foo",
+          "Venus Haghighi",
+          "Ambreen Hanif",
+          "Maryam Shahabikargar"
+        ],
+        "abstract": "As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. In the past, most graph summarization techniques sought to capture the most important part of a graph statistically. However, today, the high dimensionality and complexity of modern graph data are making deep learning techniques more popular. Hence, this paper presents a comprehensive survey of progress in deep learning summarization techniques that rely on graph neural networks (GNNs). Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks. A new burgeoning line of research is also discussed where graph reinforcement learning is being used to evaluate and improve the quality of graph summaries. Additionally, the survey provides details of benchmark datasets, evaluation metrics, and open-source tools that are often employed in experimentation settings, along with a detailed comparison, discussion, and takeaways for the research community focused on graph summarization. Finally, the survey concludes with a number of open research challenges to motivate further study in this area.",
+        "publication_year": 2024,
+        "venue": null,
+        "publisher": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "page_count": null,
+        "identifiers": [
+          {
+            "namespace": "arxiv",
+            "value": "2302.06114"
+          }
+        ],
+        "landing_url": "https://arxiv.org/abs/2302.06114",
+        "full_text_url": "https://arxiv.org/pdf/2302.06114",
+        "access_status": "metadata_only",
+        "raw_metadata": {
+          "channel": "arxiv-web-search"
+        },
+        "observed_at": "2026-11-08T15:00:48.514547Z",
+        "provenance": {
+          "adapter": "structured_retrieval",
+          "document_id": "2302.06114",
+          "identity_basis": "arxiv"
+        },
+        "publication_stage": "unknown",
+        "publication_stage_provenance": null
+      }
+    }
+  },
+  "configuration": {
+    "reviewer": {
+      "enabled": true,
+      "model_alias": "local-qwen2.5-7b",
+      "temperature": 0.0,
+      "max_cards_per_call": 8,
+      "fail_closed": true,
+      "max_steps": 14,
+      "max_tool_calls": 12,
+      "max_total_read_chars": 96000,
+      "prompt_name": "reviewer/review_evidence",
+      "card_timeout_seconds": 240.0,
+      "summary_timeout_seconds": 180.0,
+      "summary_input_date": null
+    },
+    "model_options": {
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "timeout_seconds": 90.0,
+      "response_format": null,
+      "tool_choice": null
+    },
+    "model_identity": {
+      "alias": "local-qwen2.5-7b",
+      "provider": "openai_compatible",
+      "model": "qwen2.5-7b-instruct",
+      "context_window": 32768,
+      "endpoint_sha256": "87459d11adee7bce23cb37e9d210800e77403ecd52229858300b9215af0ed0fd",
+      "defaults_sha256": "57bfec40eca91c99cd87083109861160ef140c1dda07c342c95bbf797ab42063"
+    },
+    "summary_prompt_sha256": "6f79f17972d6e1e7f232e06df77843ecdad48d215232e46f667ddeb627413f84"
+  },
+  "summary_input_date": "2026-11-08",
+  "max_recovery_attempts": 1,
+  "content_sha256": "bc967ee0869ffde4ebfdf428f8b793802296b17d3322a01bcab1114a5f095cb8"
+}

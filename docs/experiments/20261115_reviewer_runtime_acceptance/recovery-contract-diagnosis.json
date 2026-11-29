@@ -1,0 +1,46 @@
+{
+  "case": "R1-summary-recovery-output-contract",
+  "initial_fault": "injected timeout before dispatch",
+  "checkpoint_loaded": true,
+  "original_card_results_unchanged": true,
+  "wire_model_accepts_reviewed_null": true,
+  "domain_model_rejects_reviewed_null": true,
+  "validation_error": "1 validation error for ReviewerSummaryDraft\n  Value error, reviewed result requires verdict, verdict_reason and confidence [type=value_error, input_value={'novelty_point_id': 'NP-...d': 'work-checkpoint'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+  "original_output": {
+    "status": "reviewed",
+    "verdict": null,
+    "verdict_reason": "已读材料明确披露了使用邻居测量值的中位数进行聚合的技术特征，但未提及异常检测阈值是否通过训练学习，也未讨论差分隐私机制的具体应用。因此，无法确认目标新颖性点的全部技术特征是否被披露。",
+    "confidence": 0.5,
+    "supplement_request": {
+      "reason": "现有材料不足以判断异常检测阈值是否通过训练学习，以及差分隐私机制的具体应用情况。",
+      "missing_aspects": [
+        "异常检测阈值是否通过训练学习",
+        "差分隐私机制的具体应用"
+      ],
+      "suggested_focus": [
+        "进一步查找相关文献以确认异常检测阈值的学习方式",
+        "寻找包含差分隐私机制应用的具体细节的文献"
+      ]
+    }
+  },
+  "repair_output": {
+    "status": "reviewed",
+    "verdict": null,
+    "verdict_reason": "已读材料明确披露了使用邻居测量值的中位数进行聚合的技术特征，但未提及异常检测阈值是否通过训练学习，也未讨论差分隐私机制的具体应用。因此，无法确认目标新颖性点的全部技术特征是否被披露。",
+    "confidence": 0.5,
+    "supplement_request": {
+      "reason": "现有材料不足以判断异常检测阈值是否通过训练学习，以及差分隐私机制的具体应用情况。",
+      "missing_aspects": [
+        "异常检测阈值是否通过训练学习",
+        "差分隐私机制的具体应用"
+      ],
+      "suggested_focus": [
+        "进一步查找相关文献以确认异常检测阈值的学习方式",
+        "寻找包含差分隐私机制应用的具体细节的文献"
+      ]
+    }
+  },
+  "repair_received_actual_error": true,
+  "all_backend_hashes_unchanged": true,
+  "new_model_calls_for_replay": 0
+}

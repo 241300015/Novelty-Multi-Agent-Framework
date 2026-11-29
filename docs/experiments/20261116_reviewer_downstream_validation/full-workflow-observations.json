@@ -1,0 +1,71 @@
+{
+  "run_status": "SUCCESS",
+  "duration_seconds": 432.630796,
+  "model_call_statuses": {
+    "SUCCESS": 96,
+    "FAILED": 1
+  },
+  "model_call_failures": [
+    {
+      "call_id": "llm_0088",
+      "stage": "run_research_task",
+      "scope": {
+        "attempt": 2,
+        "point_id": "NP-1",
+        "task_id": "T-R2-COUNT-1"
+      },
+      "error": {
+        "message": "模型 HTTP 调用失败: 400 {\"object\":\"error\",\"message\":\"This model's maximum context length is 32768 tokens. However, you requested 34580 tokens (30484 in the messages, 4096 in the completion). Please reduce the length of the messages or completion.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}",
+        "type": "ModelClientError"
+      }
+    }
+  ],
+  "reported_failure_codes": {
+    "validator.metadata.no_match": 3,
+    "validator.metadata.identity_mismatch": 12,
+    "evidence.missing": 4,
+    "coverage.no_match": 2,
+    "model.request.http_rejected": 1,
+    "review.missing_features": 2
+  },
+  "researcher_failure_preserved_in_report": true,
+  "physical_search_requests": 25,
+  "search_provider_counts": {
+    "arxiv": 25
+  },
+  "search_http_statuses": {
+    "200": 25
+  },
+  "known_token_usage": {
+    "input_tokens": 763659,
+    "output_tokens": 7755,
+    "total_tokens": 771414
+  },
+  "token_usage_available_calls": 96,
+  "scope_notes": [
+    "Only arXiv was used for literature search in this experiment; Springer disabled by explicit user choice.",
+    "Crossref and DataCite were used for metadata validation, not literature discovery; current Renderer combines these labels under search sources.",
+    "Final point NP-1/NP-3: material_unavailable; NP-2: semantic_evidence. All remain insufficient_evidence.",
+    "Final card Reader observed 8000 extracted_text characters and 1189 abstract characters; not a full-paper reading guarantee.",
+    "No autonomous discard or summary recheck occurred; those paths have offline coverage only.",
+    "Runtime SUCCESS means pipeline completed, not all upstream tasks succeeded or all conclusions adjudicated.",
+    "Gate B fault tests mutate captured reports in memory; production blocking path was not enabled."
+  ],
+  "followups": [
+    {
+      "area": "researcher_context",
+      "evidence": "llm_0088: 30484 input + 4096 requested output > 32768 model limit",
+      "recommendation": "Pre-dispatch context admission or bounded checkpoint compaction, preserving task failure evidence."
+    },
+    {
+      "area": "renderer_source_scope",
+      "evidence": "_search_source_names appends _validator_source_names; final Markdown lists arXiv, Crossref, DataCite together.",
+      "recommendation": "Distinguish literature search sources from metadata validation sources."
+    },
+    {
+      "area": "renderer_internal_context",
+      "evidence": "Full report task description includes supplement system context JSON.",
+      "recommendation": "Render human-facing task description separately from runtime supplement context."
+    }
+  ]
+}

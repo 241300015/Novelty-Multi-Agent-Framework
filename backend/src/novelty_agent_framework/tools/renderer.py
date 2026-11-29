@@ -199,13 +199,16 @@ def _build_markdown_context(
     paper_name: str,
     data: Mapping[str, Any],
 ) -> dict[str, str]:
+    from ..core.report_projection import report_view
+    data = report_view(data)
     paper = data["paper"]
     points = data["points"].get("novelty_points", [])
     plans = data["plans"].get("novelty_point_plans", [])
     evidence = data["evidence"]
     report = data["report"]
     references = data.get("references", {})
-    accepted = [card for card in evidence.get("accepted_evidence_cards", [])
+    source_cards = report["sources"]["cards"] if report.get("sources") is not None else evidence.get("accepted_evidence_cards", [])
+    accepted = [card for card in source_cards
                 if not _is_web_card(card, references)]
     rejected = evidence.get("rejected_evidence", [])
 
@@ -240,20 +243,25 @@ def _build_markdown_context(
         "search_scope": "检索范围围绕各查新点的中英文表述及技术特征展开。",
         "search_sources": "\n".join(f"- {source}" for source in sources)
         or "- 未记录实际检索来源",
+        "metadata_sources": "、".join(_validator_source_names(evidence))
+        or "未记录实际使用的元数据核验来源。",
         "search_terms": "\n".join(f"- {term}" for term in scope_terms)
         or "- 未提供关键词",
         "search_queries": _format_query_plans(plans),
         "search_summary": (
             f"记录 {data['plans'].get('rounds', 0)} 轮检索计划，"
             f"生成 {len(evidence.get('raw_evidence_cards', []))} 张原始证据卡；"
-            f"通过 {len(accepted)} 张，拒绝 {len(rejected)} 张。"
+            f"Validator 通过 {len(evidence.get('accepted_evidence_cards', []))} 张，"
+            f"报告采用 {len(accepted)} 张，拒绝 {len(rejected)} 张。"
         ),
         "evidence_list": _format_evidence(accepted),
         "final_evidence_counts": _format_final_evidence_counts(
-            points, accepted_by_point
+            points, {point.get("point_id"): [c for c in evidence.get("accepted_evidence_cards", [])
+                if c.get("novelty_point_id") == point.get("point_id") and not _is_web_card(c, references)]
+                for point in points}
         ),
         "novelty_conclusions": _format_conclusions(
-            report.get("conclusions", []), point_by_id, accepted_by_point
+            _conclusions_with_adoption(data), point_by_id, accepted_by_point
         ),
         "limitations": _format_list(_report_limitations(report.get("limitations", [])))
         + _web_advice(references, evidence.get("raw_evidence_cards", []),
@@ -396,11 +404,18 @@ def _format_final_evidence_counts(
     return "\n".join(rows) if points else "无查新点最终证据数据。"
 
 
+def _conclusions_with_adoption(data):
+    from ..core.report_adoption import report_adoption_state
+    return [{**c, "summary_harness_state": report_adoption_state(data, c)}
+            for c in data["report"].get("conclusions", [])]
+
+
 def _format_conclusions(
     conclusions: list[Mapping[str, Any]],
     point_by_id: Mapping[str, Mapping[str, Any]],
     accepted_by_point: Mapping[str, list[Mapping[str, Any]]] | None = None,
 ) -> str:
+    from ..core.report_adoption import card_available_for_report
     if not conclusions:
         return ((NO_EFFECTIVE_EVIDENCE + "。")
                 if accepted_by_point is not None and not accepted_by_point else "") + "未生成结构化查新结论。"
@@ -424,6 +439,7 @@ def _format_conclusions(
             f"{item.get('artifact_id', '—')} [{item.get('char_start', 0)}, "
             f"{item.get('char_end', 0)}): {item.get('exact_quote', '')}"
             for item in conclusion.get("review_evidence", [])
+            if card_available_for_report(item.get("origin_card_id"), conclusion.get("summary_harness_state", {}))
         ) or "  - 无"
         sections.append(
             f"### {point_id} · {label}\n\n"
@@ -435,6 +451,9 @@ def _format_conclusions(
             f"**未完成原因：** {incomplete_review_label(conclusion.get('incomplete_reason')) if conclusion.get('review_status') == 'insufficient_evidence' else '—'}  \n"
             f"**高度相关 Work：**\n{relevant_text}\n\n"
             f"**原文核验证据：**\n{verification_text}"
+            + ("\n\n未采用单卡：" + ", ".join(conclusion["summary_harness_state"]["discarded_card_ids"])
+               + "。原始单卡及读取记录仅留存审计，不作为本次结论依据。"
+               if conclusion.get("summary_harness_state", {}).get("discarded_card_ids") else "")
         )
     return "\n\n".join(sections)
 
@@ -468,6 +487,8 @@ def _build_concise_context(data: Mapping[str, Any], cards: list[Mapping[str, Any
     """按参考报告组织阅读内容；展示编号不改变落盘身份或裁定。"""
     points = data["points"].get("novelty_points", [])
     report = data["report"]
+    if report.get("sources") is not None:
+        cards = [c for c in report["sources"]["cards"] if not _is_web_card(c, data.get("references", {}))]
     conclusions = report.get("conclusions", [])
     point_labels = {point.get("point_id"): f"查新点 {i}" for i, point in enumerate(points, 1)}
     reasons = INCOMPLETE_REVIEW_LABELS
@@ -484,7 +505,9 @@ def _build_concise_context(data: Mapping[str, Any], cards: list[Mapping[str, Any
                             "文献评审尚未完成，需继续核验已有材料。")
         return text.replace("Reviewer", "评审").replace("Baseline", "对比方法")
 
-    card_works: dict[str, set[str]] = {}
+    card_works: dict[str, set[str]] = {
+        cid: set(works) for cid, works in (report.get("sources") or {}).get("card_work_ids", {}).items()
+    }
     for conclusion in conclusions:
         for work in conclusion.get("highly_relevant_works", []):
             for card_id in work.get("card_ids", []):
@@ -687,7 +710,6 @@ def _search_source_names(data: Mapping[str, Any]) -> list[str]:
         # Older snapshots may only retain evidence provenance.
         names.extend(_evidence_sources(data["evidence"].get("raw_evidence_cards", [])
                      or data["evidence"].get("accepted_evidence_cards", [])))
-    names.extend(_validator_source_names(data["evidence"]))
     labels = {"arxiv": "arXiv", "arxiv.org": "arXiv", "www.arxiv.org": "arXiv",
               "export.arxiv.org": "arXiv", "crossref": "Crossref", "datacite": "DataCite",
               "doi_org": "DOI.org"}

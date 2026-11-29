@@ -1,0 +1,559 @@
+{
+  "status": "VALIDATION_COMPLETED_WITH_RECORDED_LIMITATIONS",
+  "gate_b_default_changed": false,
+  "offline": {
+    "passed": 589,
+    "skipped": 3,
+    "skip_reason": "historical experiment source archives unavailable",
+    "log": "outputs/reviewer-downstream-validation-20261116/offline-r2.log"
+  },
+  "local_nine": {
+    "endpoint": "http://127.0.0.1:8000/v1",
+    "model": "qwen2.5-7b-instruct",
+    "paid_model_calls": 0,
+    "fixture_kind": "synthetic",
+    "human_gold": false,
+    "wall_seconds": 77.458,
+    "call_count": 38,
+    "prompt_tokens": 122639,
+    "completion_tokens": 4579,
+    "all_runtime_checks_passed": true,
+    "semantic_cases_matched": 1,
+    "semantic_cases_checked": 3
+  },
+  "local_recovery": {
+    "endpoint": "http://127.0.0.1:8000/v1",
+    "model": "qwen2.5-7b-instruct",
+    "paid_model_calls": 0,
+    "fixture_kind": "synthetic",
+    "human_gold": false,
+    "wall_seconds": 15.211,
+    "call_count": 5,
+    "prompt_tokens": 15149,
+    "completion_tokens": 588,
+    "all_runtime_checks_passed": true,
+    "semantic_cases_matched": 0,
+    "semantic_cases_checked": 1
+  },
+  "recovery_checks": {
+    "initial_failure_durable": true,
+    "recovery_completed": true,
+    "frozen_facts_unchanged": true,
+    "recovery_no_tools": true
+  },
+  "downstream": {
+    "run_directory": "outputs/reviewer-downstream-validation-20261116/downstream-live",
+    "workspace": "outputs/reviewer-downstream-validation-20261116/downstream-live/MF2033k6lC",
+    "checks": {
+      "sealed_version": true,
+      "pools_disjoint": true,
+      "candidate_pool_exact": true,
+      "discarded_pool_exact": true,
+      "raw_card_rows_retained": true,
+      "sources_exact_gate_passed_cards": true,
+      "sources_exclude_discards": true,
+      "card_calls_completed": true,
+      "normal_completed_card_path_present": true,
+      "no_unexpected_final_reviewer_failure": true,
+      "gate_a_passed": true,
+      "gate_a_formal_replay_identical": true,
+      "gate_b_passed": true,
+      "gate_b_binds_current_report": true,
+      "both_markdown_reports_exist": true,
+      "adopted_comparisons_unchanged": true,
+      "faults_detected": true,
+      "frozen_source_unchanged": true
+    },
+    "all_checks_passed": true,
+    "points": [
+      {
+        "point_id": "NP-1",
+        "status": "insufficient_evidence",
+        "verdict": null,
+        "incomplete_reason": "semantic_evidence",
+        "disposition": {
+          "selection_status": "complete",
+          "candidate_card_ids": [
+            "card_d78acc7cf4192918effd4d37",
+            "card_d72b23d0554a9f7706ff780e"
+          ],
+          "discarded_card_ids": [],
+          "gate_status": "passed"
+        },
+        "summary_stage": "complete",
+        "adopted_card_comparisons_unchanged": true,
+        "comparison_count": 6
+      },
+      {
+        "point_id": "NP-2",
+        "status": "insufficient_evidence",
+        "verdict": null,
+        "incomplete_reason": "semantic_evidence",
+        "disposition": {
+          "selection_status": "complete",
+          "candidate_card_ids": [
+            "card_76436aaa84bd83613d169b2a",
+            "card_661dd9770c7eb2d69e698403",
+            "card_018e754c5aefa7a7078c1414"
+          ],
+          "discarded_card_ids": [],
+          "gate_status": "passed"
+        },
+        "summary_stage": "complete",
+        "adopted_card_comparisons_unchanged": true,
+        "comparison_count": 9
+      },
+      {
+        "point_id": "NP-3",
+        "status": "insufficient_evidence",
+        "verdict": null,
+        "incomplete_reason": "material_unavailable",
+        "disposition": {
+          "selection_status": "unavailable",
+          "candidate_card_ids": [],
+          "discarded_card_ids": [],
+          "gate_status": "passed"
+        },
+        "summary_stage": null,
+        "adopted_card_comparisons_unchanged": true,
+        "comparison_count": 0
+      }
+    ],
+    "cards": 5,
+    "candidate_cards": 5,
+    "discarded_cards": 0,
+    "card_result_statuses": {
+      "completed": 5
+    },
+    "model_calls": 21,
+    "call_stages": {
+      "reviewer": 20,
+      "coordinator": 1
+    },
+    "model_call_statuses": {
+      "SUCCESS": 21
+    },
+    "reader_observations": 1,
+    "reader_characters": 1488,
+    "review_evidence_roles": {
+      "abstract": 1
+    },
+    "gate_a_replay": {
+      "validation_passed": true,
+      "checked_review_count": 3,
+      "output_review_count": 3,
+      "rejected_review_count": 0,
+      "rejected_reviews": []
+    },
+    "gate_b_replay": {
+      "validation_passed": true,
+      "checked_conclusion_count": 3,
+      "checked_partial_card_count": 0,
+      "referenced_card_count": 5,
+      "reference_occurrence_count": 5,
+      "review_count": 3,
+      "conclusion_count": 3,
+      "matched_count": 3,
+      "mismatch_count": 0,
+      "mismatched_point_ids": [],
+      "issues": []
+    },
+    "strict_gate_b_baseline_would_block": false,
+    "strict_gate_b_fault_probes": [
+      {
+        "fault": "authority_drift",
+        "injection_kind": "in-memory integrity fault on real captured report",
+        "rejected": true,
+        "issues": [
+          "review/conclusion mismatch: NP-1 fields=verdict_reason"
+        ],
+        "strict_policy_would_block_formal_outputs": true
+      },
+      {
+        "fault": "foreign_card_group",
+        "injection_kind": "in-memory integrity fault on real captured report",
+        "rejected": true,
+        "issues": [
+          "card not adopted by point Reviewer: NP-1 -> FAULT_FOREIGN_CARD",
+          "unknown card reference: FAULT_FOREIGN_CARD"
+        ],
+        "strict_policy_would_block_formal_outputs": true
+      },
+      {
+        "fault": "source_card_drift",
+        "injection_kind": "in-memory integrity fault on real captured report",
+        "rejected": true,
+        "issues": [
+          "report sources differ from Gate A authorized Cards"
+        ],
+        "strict_policy_would_block_formal_outputs": true
+      },
+      {
+        "fault": "source_work_drift",
+        "injection_kind": "in-memory integrity fault on real captured report",
+        "rejected": true,
+        "issues": [
+          "report source Work bindings differ from Evidence"
+        ],
+        "strict_policy_would_block_formal_outputs": true
+      }
+    ],
+    "source_changed_files": [],
+    "summary_decisions": [
+      {
+        "stage": "complete",
+        "transitions": [
+          "select_judgments",
+          "draft",
+          "complete"
+        ],
+        "adopted_card_ids": [
+          "card_d78acc7cf4192918effd4d37",
+          "card_d72b23d0554a9f7706ff780e"
+        ],
+        "remaining_card_ids": [
+          "card_d78acc7cf4192918effd4d37",
+          "card_d72b23d0554a9f7706ff780e"
+        ],
+        "discarded_card_ids": [],
+        "decisions": [
+          {
+            "stage": "select_judgments",
+            "option_id": "rs_8b26d355e55845f3ab70fe464882732c_1_0",
+            "action": "insufficient",
+            "target": null
+          }
+        ],
+        "force_insufficient": true,
+        "rechecks": []
+      },
+      {
+        "stage": "complete",
+        "transitions": [
+          "select_judgments",
+          "draft",
+          "complete"
+        ],
+        "adopted_card_ids": [
+          "card_76436aaa84bd83613d169b2a",
+          "card_661dd9770c7eb2d69e698403",
+          "card_018e754c5aefa7a7078c1414"
+        ],
+        "remaining_card_ids": [
+          "card_76436aaa84bd83613d169b2a",
+          "card_661dd9770c7eb2d69e698403",
+          "card_018e754c5aefa7a7078c1414"
+        ],
+        "discarded_card_ids": [],
+        "decisions": [
+          {
+            "stage": "select_judgments",
+            "option_id": "rs_637c851be87142fa935c1c81bfc5ba78_1_0",
+            "action": "insufficient",
+            "target": null
+          }
+        ],
+        "force_insufficient": true,
+        "rechecks": []
+      },
+      {}
+    ],
+    "final_report_sha256": "caf7097f477cc6e9d31443c11cf7987f0887fe27c298503929fcd4c78f69dd71",
+    "scope": "mechanical correctness; semantic quality and unobserved model choices remain separate"
+  },
+  "provider_adjustment": {
+    "reason": "Springer credentials absent in current environment; first preflight rejected before any model call",
+    "user_authorized": true,
+    "change": {
+      "researcher.tools.database_search.providers.springer.enabled": false
+    },
+    "remaining_sources": "all other previously enabled sources unchanged",
+    "production_config_changed": false,
+    "first_preflight": "full-preflight/0001",
+    "comparison_limit": "Retrieval scope differs from the 2026-11-15 full run; do not compare counts as a controlled experiment."
+  },
+  "full_workflow": {
+    "run_directory": "outputs/reviewer-downstream-validation-20261116/full-runs/0002",
+    "workspace": "outputs/reviewer-downstream-validation-20261116/full-runs/0002/MF2033k6lC",
+    "checks": {
+      "sealed_version": true,
+      "pools_disjoint": true,
+      "candidate_pool_exact": true,
+      "discarded_pool_exact": true,
+      "raw_card_rows_retained": true,
+      "sources_exact_gate_passed_cards": true,
+      "sources_exclude_discards": true,
+      "card_calls_completed": true,
+      "normal_completed_card_path_present": true,
+      "no_unexpected_final_reviewer_failure": true,
+      "gate_a_passed": true,
+      "gate_a_formal_replay_identical": true,
+      "gate_b_passed": true,
+      "gate_b_binds_current_report": true,
+      "both_markdown_reports_exist": true,
+      "adopted_comparisons_unchanged": true,
+      "faults_detected": true,
+      "frozen_source_unchanged": true
+    },
+    "all_checks_passed": true,
+    "points": [
+      {
+        "point_id": "NP-1",
+        "status": "insufficient_evidence",
+        "verdict": null,
+        "incomplete_reason": "material_unavailable",
+        "disposition": {
+          "selection_status": "unavailable",
+          "candidate_card_ids": [],
+          "discarded_card_ids": [],
+          "gate_status": "passed"
+        },
+        "summary_stage": null,
+        "adopted_card_comparisons_unchanged": true,
+        "comparison_count": 0
+      },
+      {
+        "point_id": "NP-2",
+        "status": "insufficient_evidence",
+        "verdict": null,
+        "incomplete_reason": "semantic_evidence",
+        "disposition": {
+          "selection_status": "complete",
+          "candidate_card_ids": [
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "discarded_card_ids": [],
+          "gate_status": "passed"
+        },
+        "summary_stage": "complete",
+        "adopted_card_comparisons_unchanged": true,
+        "comparison_count": 3
+      },
+      {
+        "point_id": "NP-3",
+        "status": "insufficient_evidence",
+        "verdict": null,
+        "incomplete_reason": "material_unavailable",
+        "disposition": {
+          "selection_status": "unavailable",
+          "candidate_card_ids": [],
+          "discarded_card_ids": [],
+          "gate_status": "passed"
+        },
+        "summary_stage": null,
+        "adopted_card_comparisons_unchanged": true,
+        "comparison_count": 0
+      }
+    ],
+    "cards": 1,
+    "candidate_cards": 1,
+    "discarded_cards": 0,
+    "card_result_statuses": {
+      "completed": 1
+    },
+    "model_calls": 97,
+    "call_stages": {
+      "extract_points": 3,
+      "plan_research_task": 6,
+      "run_research_task": 62,
+      "review_evidence": 21,
+      "plan_supplement": 4,
+      "synthesize_report": 1
+    },
+    "model_call_statuses": {
+      "SUCCESS": 96,
+      "FAILED": 1
+    },
+    "reader_observations": 2,
+    "reader_characters": 9189,
+    "review_evidence_roles": {
+      "extracted_text": 1,
+      "abstract": 1
+    },
+    "gate_a_replay": {
+      "validation_passed": true,
+      "checked_review_count": 3,
+      "output_review_count": 3,
+      "rejected_review_count": 0,
+      "rejected_reviews": []
+    },
+    "gate_b_replay": {
+      "validation_passed": true,
+      "checked_conclusion_count": 3,
+      "checked_partial_card_count": 0,
+      "referenced_card_count": 1,
+      "reference_occurrence_count": 1,
+      "review_count": 3,
+      "conclusion_count": 3,
+      "matched_count": 3,
+      "mismatch_count": 0,
+      "mismatched_point_ids": [],
+      "issues": []
+    },
+    "strict_gate_b_baseline_would_block": false,
+    "strict_gate_b_fault_probes": [
+      {
+        "fault": "authority_drift",
+        "injection_kind": "in-memory integrity fault on real captured report",
+        "rejected": true,
+        "issues": [
+          "review/conclusion mismatch: NP-1 fields=verdict_reason"
+        ],
+        "strict_policy_would_block_formal_outputs": true
+      },
+      {
+        "fault": "foreign_card_group",
+        "injection_kind": "in-memory integrity fault on real captured report",
+        "rejected": true,
+        "issues": [
+          "card not adopted by point Reviewer: NP-1 -> FAULT_FOREIGN_CARD",
+          "unknown card reference: FAULT_FOREIGN_CARD"
+        ],
+        "strict_policy_would_block_formal_outputs": true
+      },
+      {
+        "fault": "source_card_drift",
+        "injection_kind": "in-memory integrity fault on real captured report",
+        "rejected": true,
+        "issues": [
+          "report sources differ from Gate A authorized Cards"
+        ],
+        "strict_policy_would_block_formal_outputs": true
+      },
+      {
+        "fault": "source_work_drift",
+        "injection_kind": "in-memory integrity fault on real captured report",
+        "rejected": true,
+        "issues": [
+          "report source Work bindings differ from Evidence"
+        ],
+        "strict_policy_would_block_formal_outputs": true
+      }
+    ],
+    "source_changed_files": [],
+    "summary_decisions": [
+      {},
+      {
+        "stage": "complete",
+        "transitions": [
+          "select_judgments",
+          "draft",
+          "complete"
+        ],
+        "adopted_card_ids": [
+          "card_76436aaa84bd83613d169b2a"
+        ],
+        "remaining_card_ids": [
+          "card_76436aaa84bd83613d169b2a"
+        ],
+        "discarded_card_ids": [],
+        "decisions": [
+          {
+            "stage": "select_judgments",
+            "option_id": "rs_ef5785a6f0d84db6a41f24f58411bcc0_1_1",
+            "action": "finish",
+            "target": null
+          }
+        ],
+        "force_insufficient": false,
+        "rechecks": []
+      },
+      {}
+    ],
+    "final_report_sha256": "ff59b627a0db4227899db453afd29b714271f0f1c9f67741c24bf3b0a67e0b8d",
+    "scope": "mechanical correctness; semantic quality and unobserved model choices remain separate"
+  },
+  "full_workflow_observations": {
+    "run_status": "SUCCESS",
+    "duration_seconds": 432.630796,
+    "model_call_statuses": {
+      "SUCCESS": 96,
+      "FAILED": 1
+    },
+    "model_call_failures": [
+      {
+        "call_id": "llm_0088",
+        "stage": "run_research_task",
+        "scope": {
+          "attempt": 2,
+          "point_id": "NP-1",
+          "task_id": "T-R2-COUNT-1"
+        },
+        "error": {
+          "message": "模型 HTTP 调用失败: 400 {\"object\":\"error\",\"message\":\"This model's maximum context length is 32768 tokens. However, you requested 34580 tokens (30484 in the messages, 4096 in the completion). Please reduce the length of the messages or completion.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}",
+          "type": "ModelClientError"
+        }
+      }
+    ],
+    "reported_failure_codes": {
+      "validator.metadata.no_match": 3,
+      "validator.metadata.identity_mismatch": 12,
+      "evidence.missing": 4,
+      "coverage.no_match": 2,
+      "model.request.http_rejected": 1,
+      "review.missing_features": 2
+    },
+    "researcher_failure_preserved_in_report": true,
+    "physical_search_requests": 25,
+    "search_provider_counts": {
+      "arxiv": 25
+    },
+    "search_http_statuses": {
+      "200": 25
+    },
+    "known_token_usage": {
+      "input_tokens": 763659,
+      "output_tokens": 7755,
+      "total_tokens": 771414
+    },
+    "token_usage_available_calls": 96,
+    "scope_notes": [
+      "Only arXiv was used for literature search in this experiment; Springer disabled by explicit user choice.",
+      "Crossref and DataCite were used for metadata validation, not literature discovery; current Renderer combines these labels under search sources.",
+      "Final point NP-1/NP-3: material_unavailable; NP-2: semantic_evidence. All remain insufficient_evidence.",
+      "Final card Reader observed 8000 extracted_text characters and 1189 abstract characters; not a full-paper reading guarantee.",
+      "No autonomous discard or summary recheck occurred; those paths have offline coverage only.",
+      "Runtime SUCCESS means pipeline completed, not all upstream tasks succeeded or all conclusions adjudicated.",
+      "Gate B fault tests mutate captured reports in memory; production blocking path was not enabled."
+    ],
+    "followups": [
+      {
+        "area": "researcher_context",
+        "evidence": "llm_0088: 30484 input + 4096 requested output > 32768 model limit",
+        "recommendation": "Pre-dispatch context admission or bounded checkpoint compaction, preserving task failure evidence."
+      },
+      {
+        "area": "renderer_source_scope",
+        "evidence": "_search_source_names appends _validator_source_names; final Markdown lists arXiv, Crossref, DataCite together.",
+        "recommendation": "Distinguish literature search sources from metadata validation sources."
+      },
+      {
+        "area": "renderer_internal_context",
+        "evidence": "Full report task description includes supplement system context JSON.",
+        "recommendation": "Render human-facing task description separately from runtime supplement context."
+      }
+    ]
+  },
+  "entrypoint_correction": {
+    "failure": "standard entrypoint used editable framework package from another checkout",
+    "loaded_root": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework",
+    "expected_root": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/backend/src/novelty_agent_framework",
+    "invalid_full_run": "full-runs/0001",
+    "status": "INTERRUPTED",
+    "recorded_model_calls": 46,
+    "not_counted_as_current_implementation_validation": true,
+    "changed_files": [
+      "scripts/run_full_workflow_live.py",
+      "tests/test_run_full_workflow_live.py"
+    ],
+    "backend_unchanged": true,
+    "fix": "prioritize checkout backend/src; reject a preloaded foreign framework; record framework_source_root in run manifest",
+    "failing_test_log": "import-origin-before-fix.log",
+    "regression_log": "import-origin-after-fix.log",
+    "new_baseline": "baseline-r2"
+  },
+  "total_valid_run_recorded_model_calls": 161,
+  "interrupted_foreign_checkout_recorded_calls": 46,
+  "total_recorded_model_calls_including_interrupted_run": 207,
+  "production_gate_b_blocking_enabled": false
+}

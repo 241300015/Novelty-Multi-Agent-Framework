@@ -1,0 +1,17 @@
+s.ss.................................................................... [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 55%]
+.................F...................................................... [ 73%]
+........................................................................ [ 92%]
+..............................                                           [100%]
+=================================== FAILURES ===================================
+_______ test_review_card_and_summary_receive_evidence_boundary_templates _______
+tests/test_novelty_point_reviewer.py:262: in test_review_card_and_summary_receive_evidence_boundary_templates
+    assert "原文和阅读账本保留在数据面" in summary_system
+E   AssertionError: assert '原文和阅读账本保留在数据面' in '你是查新点级 Reviewer：综合已有单卡判断形成点级结论，发现具体疑问时才定向复核。\nnovelty_point 和 feature_catalog 是目标论文待查的主张，card_reviews 是参考文献的单卡评审；目标主张...使用任务指定的检索语言；文献题名、作者、专有名称、URL、DOI、原文引句和 exact_quote 保持原文，引用不得翻译或改写。JSON 字段名、枚举值、ID、工具名、选项标签及明确要求英文的 claim_en 等字段保持契约格式。'
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_reviewer_benchmark.py:20: 旧 Reviewer 实验原文归档未随仓库分发；需要恢复原始 backups 才能核验
+SKIPPED [1] tests/test_reviewer_benchmark.py:48: 旧 Reviewer 实验原文归档未随仓库分发；需要恢复原始 backups 才能核验
+SKIPPED [1] tests/test_reviewer_benchmark.py:56: 旧 Reviewer 实验原文归档未随仓库分发；需要恢复原始 backups 才能核验
+FAILED tests/test_novelty_point_reviewer.py::test_review_card_and_summary_receive_evidence_boundary_templates
+1 failed, 386 passed, 3 skipped in 6.30s

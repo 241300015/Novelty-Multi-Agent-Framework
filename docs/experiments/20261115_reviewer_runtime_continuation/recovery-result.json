@@ -1,0 +1,108 @@
+{
+  "checks": {
+    "initial_failure_durable": true,
+    "recovery_completed": true,
+    "frozen_facts_unchanged": true,
+    "recovery_no_tools": true
+  },
+  "calls": 5,
+  "prompt_tokens": 14647,
+  "completion_tokens": 711,
+  "review": {
+    "novelty_point_id": "NP-1",
+    "status": "insufficient_evidence",
+    "verdict": null,
+    "verdict_reason": "已读材料不足以判断中位数聚合、训练阈值与差分隐私的组合特征是否被采用。原文未提及具体的聚合方法、阈值学习过程和差分隐私机制的具体应用，无法确认这些技术是否被实现。",
+    "confidence": 0.5,
+    "highly_relevant_works": [
+      {
+        "work_id": "work-checkpoint",
+        "card_ids": [
+          "C-checkpoint"
+        ],
+        "evidence_ids": [
+          "E-checkpoint"
+        ],
+        "relevance_reason": "已读材料不足以判断特征 F1 是否使用邻居测量值的中位数进行聚合；未提及具体聚合方法。\nF1：原文未提及具体的聚合方法，不足以确认是否使用中位数聚合。\nF2：原文未提及异常检测阈值的学习过程，不足以确认是否通过训练学习。\nF3：原文未提及差分隐私机制的具体应用，不足以确认是否采用了差分隐私机制。"
+      }
+    ],
+    "supplement_request": {
+      "reason": "需要更多细节来确认具体的技术实现，包括聚合方法、阈值学习过程和差分隐私机制的应用。",
+      "missing_aspects": [
+        "具体聚合方法",
+        "阈值学习过程",
+        "差分隐私机制的具体应用"
+      ],
+      "suggested_focus": [
+        "聚合方法的详细描述",
+        "阈值学习过程的详细描述",
+        "差分隐私机制的具体应用"
+      ]
+    },
+    "read_citations": [],
+    "review_evidence": [],
+    "feature_comparisons": [
+      {
+        "feature_id": "F1",
+        "work_id": "work-checkpoint",
+        "relation": "unknown",
+        "basis_type": "insufficient",
+        "evidence_refs": [
+          "E-checkpoint"
+        ],
+        "reason": "原文未提及具体的聚合方法，不足以确认是否使用中位数聚合。",
+        "source_context": "author_method"
+      },
+      {
+        "feature_id": "F2",
+        "work_id": "work-checkpoint",
+        "relation": "unknown",
+        "basis_type": "insufficient",
+        "evidence_refs": [
+          "E-checkpoint"
+        ],
+        "reason": "原文未提及异常检测阈值的学习过程，不足以确认是否通过训练学习。",
+        "source_context": "author_method"
+      },
+      {
+        "feature_id": "F3",
+        "work_id": "work-checkpoint",
+        "relation": "unknown",
+        "basis_type": "insufficient",
+        "evidence_refs": [
+          "E-checkpoint"
+        ],
+        "reason": "原文未提及差分隐私机制的具体应用，不足以确认是否采用了差分隐私机制。",
+        "source_context": "author_method"
+      }
+    ],
+    "incomplete_reason": "semantic_evidence",
+    "execution_issues": [],
+    "reader_observations": [],
+    "summary_harness_state": {
+      "stage": "complete",
+      "transitions": [
+        "select_judgments",
+        "draft",
+        "complete"
+      ],
+      "adopted_card_ids": [
+        "C-checkpoint"
+      ],
+      "remaining_card_ids": [
+        "C-checkpoint"
+      ],
+      "discarded_card_ids": [],
+      "decisions": [
+        {
+          "stage": "select_judgments",
+          "option_id": "rs_7c66b411d7b149d582d1109804f2171f_1_0",
+          "action": "insufficient",
+          "target": null
+        }
+      ],
+      "force_insufficient": true,
+      "rechecks": []
+    }
+  }
+}

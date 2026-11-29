@@ -135,10 +135,11 @@ def _configuration(reviewer):
         identity['endpoint_sha256'] = hashlib.sha256(profile.base_url.encode()).hexdigest()
         identity['defaults_sha256'] = digest(profile.defaults)
     # New card-only controls do not affect recovery of already frozen card facts.
-    # Keep main's historical summary configuration fingerprint compatible.
+    # Outcome selection changes the summary wire even when prompts are frozen.
     summary_config = {key: value for key, value in asdict(reviewer.config).items()
                       if key not in {'controlled_reading', 'support_prompt_name'}}
     return {'reviewer': summary_config, 'model_options': selected, 'model_identity':identity,
+            'summary_contract_version': 'selected_outcome_v1',
             'summary_prompt_sha256': hashlib.sha256(reviewer._summary_checkpoint_prompt().encode()).hexdigest()}
 
 

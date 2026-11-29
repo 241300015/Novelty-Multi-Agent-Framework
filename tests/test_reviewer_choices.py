@@ -51,11 +51,11 @@ def test_single_card_new_reads_extend_final_enums_and_repair_keeps_binding():
     assert_strict_objects(schema)
     assert schema == client.repair_schema
     assert client.repair_options.response_format == client.calls[-1][1].response_format
-    refs = schema["$defs"]["RelevantWork"]["properties"]["evidence_choices"]["items"]["enum"]
+    refs = schema["properties"]["material_evidence_choices"]["items"]["enum"]
     assert len(refs) == 2  # original card quote and newly registered Reader result
     assert result.review_evidence[0].evidence_id not in json.dumps(schema)
     wire = json.loads(client.valid.content)
-    assert wire["highly_relevant_works"][0]["evidence_choices"] == [refs[-1]]
+    assert wire["material_evidence_choices"] == [refs[-1]]
 
 
 @pytest.mark.parametrize("raw", [False, True])
@@ -65,11 +65,10 @@ def test_single_card_rejects_typed_option_mistakes_and_raw_ids(raw):
             response = await super().acomplete(messages, options=options)
             if self.calls[-1][2]["state"]["stage"] == "draft":
                 value = json.loads(response.content)
-                work = value["highly_relevant_works"][0]
                 if raw:
-                    work["evidence_ids"] = work.pop("evidence_choices")
+                    value["material_evidence_choices"] = ["E-1"]
                 else:
-                    work["evidence_choices"] = [work["work_choice"]]
+                    value["material_evidence_choices"] = ["w00000000_1"]
                 return replace(response, content=json.dumps(value))
             return response
     client = Invalid(read=False)
@@ -90,12 +89,13 @@ def test_empty_source_has_no_citable_options_but_can_preserve_unknown():
             assert context["evidence_choices"] == {}
             schema = options.response_format["json_schema"]["schema"]
             assert_strict_objects(schema)
-            props = schema["$defs"]["FeatureComparison"]["anyOf"][0]["properties"]
-            assert props["evidence_selections"]["maxItems"] == 0
-            return ModelResponse(content=json.dumps({"novelty_point_id": "NP-1", "support_reason": "无可用原文",
-                "highly_relevant_works": [], "supplement_request": None,
-                "feature_comparisons": [{"feature_id": "F1", "work_choice": props["work_choice"]["enum"][0],
-                    "relation": "unknown", "basis_type": "insufficient", "evidence_selections": [],
-                    "reason": "无法确认", "source_context": "unknown"}]}))
+            props = schema["properties"]["feature_judgments"]["properties"]["comparison_1"]["anyOf"][0]["properties"]
+            assert props["evidence_choices"]["maxItems"] == 0
+            return ModelResponse(content=json.dumps({"material_assessment": "无可用原文",
+                "material_evidence_choices": [], "supplement_request": None,
+                "feature_judgments": {"comparison_1": {"judgment_choice": props["judgment_choice"]["enum"][0],
+                    "basis_choice": props["basis_choice"]["enum"][0],
+                    "attribution_choice": props["attribution_choice"]["enum"][-1],
+                    "evidence_choices": [], "reason": "无法确认"}}}))
     result = asyncio.run(reviewer(Empty(read=False)).review_card(request))
     assert result.status.value == "reviewed" and result.feature_comparisons[0].evidence_refs == []

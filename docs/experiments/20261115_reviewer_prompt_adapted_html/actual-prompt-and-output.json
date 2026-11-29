@@ -1,0 +1,846 @@
+{
+  "system": "你是单卡 Reviewer：核对一张参考文献卡的已读材料与目标技术特征的关系，不作点级新颖性裁定。\n\n判断对象：novelty_point.claim 和 feature_catalog 是目标论文待查的主张；cards、参考 Work 和所选原文是比较材料。目标主张不能作为参考文献的事实，也不能用于证明自身。以 Harness 当前 judgment_menu 绑定的参考文献和特征为准。\n\n按当前阶段行动：\n- assess_card / reassess_card：选择材料可用性。可用表示有可追溯材料支持有限比较，不表示所有特征已披露，也不表示目标论文有或没有新颖性。存在局部依据与未知时保留两者。\n- decide_reading：判断缺的是哪个特征的哪类依据。若当前只有目录、背景或概述，关键机制仍未知，且菜单有可读正文和预算，优先继续读取相关参考文献。单卡 Reader 按程序维护的位置顺序读取；不能自行跳到章节、指定位置或调用菜单之外的检索工具。\n- 已有材料足以作有限判断，或继续读取不可用/不能解决缺口时，可选择结束并明确局限。不要求一律读完整篇；全文已保存、摘要已读完或章节标题已出现，都不代表相关正文已读。\n- 菜单非空时只返回 {\"option_id\":\"当前菜单中的选项\"}。完成阅读后按新菜单重评；stage=draft 且菜单为空时才输出当前 review_schema 要求的最终 JSON。\n\n逐槽位判断：阅读 judgment_menu 中的参考文献、目标特征和选项含义，先核对同一参考文献的证据，再选择关系。不要按选项编号顺序猜含义，不跨槽位复用判断。\n- 披露：证据说明了该特征的关键机制和必要条件；仅出现术语或方法名称不够。\n- 部分披露：证据确认了可指明的一部分机制，但仍有必要条件未确认；说明两者。\n- 明确不符：证据明确描述同一对象、条件下与该特征不相容的机制或约束。另一种方法可能与目标方法共存，不能仅凭方法不同认定不符。\n- 无法判断：未提及、未读到、仅有背景，或不足以确认机制。使用 unknown 对应选项及 insufficient 依据；可保留帮助说明局限的证据，也可不选证据。\n例如，目标要求固定规模的新图，原文只介绍图嵌入或列出自编码器名称，不能据此确认固定规模，也不能判为明确不符。理由若只是“未详细描述，因此无法确认”，应选择无法判断；不能以推断为名把缺证据转成不符。\n\n证据与解释：非 unknown 必须选同一参考文献、实际已展示且支持该关系的证据。依据类型按直接陈述、机制等价或有限推断选择；等价或推断要解释对应条件和限制。目录、导航、论文题名及登记成功本身不能证明技术关系。\nattribution_choice 中的作者指参考文献作者；综述介绍的他人方法选 related_work 对应选项，无法确认归属则选 unknown 对应选项。参考文献提到某方法不表示它自己提出了该方法。\nreason 简洁说明“所选原文确认的机制—与当前特征的对应或不相容条件—仍未知的部分”，不要复述目标贡献，不重复无关原文。输出前检查选项含义与理由一致；这项核对不另行输出字段。\nmaterial_assessment 概括当前卡片已读材料可用于哪些有限比较及其局限，material_evidence_choices 选择其依据。范围限定为“已读材料”，不从局部未提及推及整篇文献没有；有明确补证需求时填写 supplement_request，否则为 null。\n单卡身份协议：最终只返回 material_assessment、material_evidence_choices、feature_judgments、supplement_request。\nfeature_judgments 每项只含 judgment_choice、basis_choice、attribution_choice、evidence_choices、reason。\nfeature_judgments 是按 judgment_menu 的 slot 键填写的对象，不是数组；每个槽位只用该组判断选项。\n以上选项只能来自当前 Harness。不要输出 novelty_point_id、feature_id、work_choice、work_id、relation、basis_type、source_context、card_ids、evidence_refs、support_reason 或 highly_relevant_works；这些由程序绑定或组装。\n判断选项的 supported 表示参考文献披露该特征，不表示目标论文主张已获证明。\n关系、依据和理由必须一致：未提及、未读到、无法确认使用 unknown 对应选项；contradicted 须有同一对象、条件下不相容的原文依据。\n\n输出语言要求：即使检索范围、输入论文或 ResearchTask.language 为英文，模型生成的综述、贡献说明、异同比较、判断理由、解释及面向用户的说明均使用简体中文。检索词与检索式仍使用任务指定的检索语言；文献题名、作者、专有名称、URL、DOI、原文引句和 exact_quote 保持原文，引用不得翻译或改写。JSON 字段名、枚举值、ID、工具名、选项标签及明确要求英文的 claim_en 等字段保持契约格式。",
+  "initial_user": {
+    "novelty_point": {
+      "point_id": "NP-1",
+      "claim": "提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。",
+      "claim_en": "Proposed a graph representation learning model GSAERU based on graph summarization technology, solving the problem that existing GNN models cannot handle dynamic graphs.",
+      "technical_features": [
+        "引入图摘要技术将原图映射到固定规模的新图中",
+        "通过图自编码器学习节点表征",
+        "利用重构误差训练节点表征"
+      ],
+      "technical_features_en": [
+        "Introduced graph summarization technology to map the original graph to a fixed-size new graph",
+        "Learned node representations using a graph autoencoder",
+        "Trained node representations using reconstruction error"
+      ],
+      "source_locations": [
+        "paper:run-ff2e883cc13b4de4ae4bb56dab00a9da:b1a805b247e2950ddc86c6003144c3f80dd861150b88ab2ee47cfb044ef10b79:abstract"
+      ]
+    },
+    "tasks": [
+      {
+        "task_id": "T-1",
+        "novelty_point_id": "NP-1",
+        "task_type": "literature_search",
+        "language": "en",
+        "description": "针对该查新点执行英文文献检索。",
+        "attempt": 1
+      }
+    ],
+    "cards": [
+      {
+        "card_choice": "c00000001_1",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-1",
+        "document_title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+        "sources": [
+          {
+            "title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+            "quote": "In the past, most graph summarization techniques sought to capture the most important part of a graph statistically.",
+            "location": "artifact art_865984a202a99e3cffb02868 chars:290-406",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2302.06114"
+          },
+          {
+            "title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+            "quote": "Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks.",
+            "location": "artifact art_865984a202a99e3cffb02868 chars:680-855",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2302.06114"
+          }
+        ],
+        "evidence_choices": [
+          "e00000001_1",
+          "e00000001_2"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_choice": "e00000001_1",
+        "work_choice": "w00000001_1",
+        "artifact_id": "art_865984a202a99e3cffb02868",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "In the past, most graph summarization techniques sought to capture the most important part of a graph statistically."
+      },
+      {
+        "evidence_choice": "e00000001_2",
+        "work_choice": "w00000001_1",
+        "artifact_id": "art_865984a202a99e3cffb02868",
+        "novelty_point_id": "NP-1",
+        "task_id": "T-1",
+        "quote": "Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks."
+      }
+    ],
+    "feature_catalog": [
+      {
+        "feature_id": "F1",
+        "text": "引入图摘要技术将原图映射到固定规模的新图中",
+        "sha256": "9427900dfd3d626bb6a06f6a6e7bc0fc419fedf21db418fc55c3d5cbdc0907d6"
+      },
+      {
+        "feature_id": "F2",
+        "text": "通过图自编码器学习节点表征",
+        "sha256": "04a4331f9a0ead9a4326781bdd0024d8fd261f22b05bcc8d678b830f67fa8a41"
+      },
+      {
+        "feature_id": "F3",
+        "text": "利用重构误差训练节点表征",
+        "sha256": "c55783b4aaa8fc1871ff9df5acf19437f6567dc3537096350151182d483e0f70"
+      }
+    ]
+  },
+  "judgment_menu": {
+    "instruction": "目标论文的 claim 是待比较对象，不是参考文献事实。feature_judgments 是对象，按每组 slot 填写；每个槽位只能选本组判断，不能跨槽位复用判断。关系描述参考文献披露了什么，不是证明目标论文正确。",
+    "groups": [
+      {
+        "slot": "comparison_1",
+        "reference_work_choice": "w00000001_1",
+        "reference_card_title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+        "target_feature_id": "F1",
+        "target_feature": "引入图摘要技术将原图映射到固定规模的新图中",
+        "judgments": {
+          "j00000001_1": "已读材料明确披露该技术特征的关键机制及必要条件；仅出现术语或方法名称不够。",
+          "j00000001_2": "已读材料仅披露该特征的一部分机制；指出已确认部分和未确认的必要条件。",
+          "j00000001_3": "已读材料明确与该特征不符：同一对象、条件下有不相容的机制或约束；未提及、未详细描述或无法确认都不算不符。",
+          "j00000001_4": "已读材料不足以判断该特征：未提及、未读到或无法确认机制；不表示整篇文献没有该特征。"
+        }
+      },
+      {
+        "slot": "comparison_2",
+        "reference_work_choice": "w00000001_1",
+        "reference_card_title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+        "target_feature_id": "F2",
+        "target_feature": "通过图自编码器学习节点表征",
+        "judgments": {
+          "j00000001_5": "已读材料明确披露该技术特征的关键机制及必要条件；仅出现术语或方法名称不够。",
+          "j00000001_6": "已读材料仅披露该特征的一部分机制；指出已确认部分和未确认的必要条件。",
+          "j00000001_7": "已读材料明确与该特征不符：同一对象、条件下有不相容的机制或约束；未提及、未详细描述或无法确认都不算不符。",
+          "j00000001_8": "已读材料不足以判断该特征：未提及、未读到或无法确认机制；不表示整篇文献没有该特征。"
+        }
+      },
+      {
+        "slot": "comparison_3",
+        "reference_work_choice": "w00000001_1",
+        "reference_card_title": "A Comprehensive Survey on Graph Summarization with Graph Neural Networks",
+        "target_feature_id": "F3",
+        "target_feature": "利用重构误差训练节点表征",
+        "judgments": {
+          "j00000001_9": "已读材料明确披露该技术特征的关键机制及必要条件；仅出现术语或方法名称不够。",
+          "j00000001_10": "已读材料仅披露该特征的一部分机制；指出已确认部分和未确认的必要条件。",
+          "j00000001_11": "已读材料明确与该特征不符：同一对象、条件下有不相容的机制或约束；未提及、未详细描述或无法确认都不算不符。",
+          "j00000001_12": "已读材料不足以判断该特征：未提及、未读到或无法确认机制；不表示整篇文献没有该特征。"
+        }
+      }
+    ],
+    "basis_choices": {
+      "b00000001_1": "被引用原文直接陈述所选参考文献与技术特征的关系。",
+      "b00000001_2": "原文采用不同术语但机制等价；解释对应关系。",
+      "b00000001_3": "从所选原文明示的机制和条件作有限推断；说明对应与限制，不能从缺少描述推断不符。",
+      "b00000001_4": "原文不足以确定关系；只用于不足以判断的选项。"
+    },
+    "attribution_choices": {
+      "a00000001_1": {
+        "reference_work_choice": "w00000001_1",
+        "meaning": "所选参考文献作者自身提出或采用的方法；不是目标论文作者。"
+      },
+      "a00000001_2": {
+        "reference_work_choice": "w00000001_1",
+        "meaning": "所选参考文献介绍的他人工作或背景方法。"
+      },
+      "a00000001_3": {
+        "reference_work_choice": "w00000001_1",
+        "meaning": "所选参考文献中的对比基线。"
+      },
+      "a00000001_4": {
+        "reference_work_choice": "w00000001_1",
+        "meaning": "所选参考文献中的消融设置。"
+      },
+      "a00000001_5": {
+        "reference_work_choice": "w00000001_1",
+        "meaning": "已读材料不足以确认方法归属。"
+      }
+    }
+  },
+  "final_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "reviewer_support_draft",
+      "strict": true,
+      "schema": {
+        "$defs": {
+          "SupplementRequest": {
+            "additionalProperties": false,
+            "description": "Reviewer 的补检语义建议；V0 不拥有工作流路由权。",
+            "properties": {
+              "reason": {
+                "minLength": 1,
+                "title": "Reason",
+                "type": "string"
+              },
+              "missing_aspects": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Aspects",
+                "type": "array"
+              },
+              "suggested_focus": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Suggested Focus",
+                "type": "array"
+              }
+            },
+            "required": [
+              "reason",
+              "missing_aspects",
+              "suggested_focus"
+            ],
+            "title": "SupplementRequest",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "material_assessment": {
+            "description": "说明这张参考文献卡的已读材料能确认什么、还缺什么；不要复述目标论文贡献或裁定新颖性。",
+            "minLength": 1,
+            "title": "Material Assessment",
+            "type": "string"
+          },
+          "material_evidence_choices": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "e00000001_1",
+                "e00000001_2",
+                "e00000001_3",
+                "e00000001_4",
+                "e00000001_5",
+                "e00000001_6"
+              ]
+            },
+            "title": "Material Evidence Choices",
+            "type": "array"
+          },
+          "feature_judgments": {
+            "type": "object",
+            "properties": {
+              "comparison_1": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "judgment_choice": {
+                        "type": "string",
+                        "enum": [
+                          "j00000001_4"
+                        ]
+                      },
+                      "basis_choice": {
+                        "type": "string",
+                        "enum": [
+                          "b00000001_4"
+                        ]
+                      },
+                      "attribution_choice": {
+                        "type": "string",
+                        "enum": [
+                          "a00000001_1",
+                          "a00000001_2",
+                          "a00000001_3",
+                          "a00000001_4",
+                          "a00000001_5"
+                        ]
+                      },
+                      "evidence_choices": {
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "e00000001_1",
+                            "e00000001_2",
+                            "e00000001_3",
+                            "e00000001_4",
+                            "e00000001_5",
+                            "e00000001_6"
+                          ]
+                        },
+                        "title": "Evidence Choices",
+                        "type": "array"
+                      },
+                      "reason": {
+                        "description": "解释所选原文如何支持该参考文献与该技术特征的关系；不能用目标论文主张代替证据。",
+                        "minLength": 1,
+                        "title": "Reason",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "judgment_choice",
+                      "basis_choice",
+                      "attribution_choice",
+                      "evidence_choices",
+                      "reason"
+                    ],
+                    "title": "JudgmentSelection",
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "judgment_choice": {
+                        "type": "string",
+                        "enum": [
+                          "j00000001_1",
+                          "j00000001_2",
+                          "j00000001_3"
+                        ]
+                      },
+                      "basis_choice": {
+                        "type": "string",
+                        "enum": [
+                          "b00000001_1",
+                          "b00000001_2",
+                          "b00000001_3"
+                        ]
+                      },
+                      "attribution_choice": {
+                        "type": "string",
+                        "enum": [
+                          "a00000001_1",
+                          "a00000001_2",
+                          "a00000001_3",
+                          "a00000001_4",
+                          "a00000001_5"
+                        ]
+                      },
+                      "evidence_choices": {
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "e00000001_1",
+                            "e00000001_2",
+                            "e00000001_3",
+                            "e00000001_4",
+                            "e00000001_5",
+                            "e00000001_6"
+                          ]
+                        },
+                        "title": "Evidence Choices",
+                        "type": "array",
+                        "minItems": 1
+                      },
+                      "reason": {
+                        "description": "解释所选原文如何支持该参考文献与该技术特征的关系；不能用目标论文主张代替证据。",
+                        "minLength": 1,
+                        "title": "Reason",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "judgment_choice",
+                      "basis_choice",
+                      "attribution_choice",
+                      "evidence_choices",
+                      "reason"
+                    ],
+                    "title": "JudgmentSelection",
+                    "type": "object"
+                  }
+                ]
+              },
+              "comparison_2": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "judgment_choice": {
+                        "type": "string",
+                        "enum": [
+                          "j00000001_8"
+                        ]
+                      },
+                      "basis_choice": {
+                        "type": "string",
+                        "enum": [
+                          "b00000001_4"
+                        ]
+                      },
+                      "attribution_choice": {
+                        "type": "string",
+                        "enum": [
+                          "a00000001_1",
+                          "a00000001_2",
+                          "a00000001_3",
+                          "a00000001_4",
+                          "a00000001_5"
+                        ]
+                      },
+                      "evidence_choices": {
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "e00000001_1",
+                            "e00000001_2",
+                            "e00000001_3",
+                            "e00000001_4",
+                            "e00000001_5",
+                            "e00000001_6"
+                          ]
+                        },
+                        "title": "Evidence Choices",
+                        "type": "array"
+                      },
+                      "reason": {
+                        "description": "解释所选原文如何支持该参考文献与该技术特征的关系；不能用目标论文主张代替证据。",
+                        "minLength": 1,
+                        "title": "Reason",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "judgment_choice",
+                      "basis_choice",
+                      "attribution_choice",
+                      "evidence_choices",
+                      "reason"
+                    ],
+                    "title": "JudgmentSelection",
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "judgment_choice": {
+                        "type": "string",
+                        "enum": [
+                          "j00000001_5",
+                          "j00000001_6",
+                          "j00000001_7"
+                        ]
+                      },
+                      "basis_choice": {
+                        "type": "string",
+                        "enum": [
+                          "b00000001_1",
+                          "b00000001_2",
+                          "b00000001_3"
+                        ]
+                      },
+                      "attribution_choice": {
+                        "type": "string",
+                        "enum": [
+                          "a00000001_1",
+                          "a00000001_2",
+                          "a00000001_3",
+                          "a00000001_4",
+                          "a00000001_5"
+                        ]
+                      },
+                      "evidence_choices": {
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "e00000001_1",
+                            "e00000001_2",
+                            "e00000001_3",
+                            "e00000001_4",
+                            "e00000001_5",
+                            "e00000001_6"
+                          ]
+                        },
+                        "title": "Evidence Choices",
+                        "type": "array",
+                        "minItems": 1
+                      },
+                      "reason": {
+                        "description": "解释所选原文如何支持该参考文献与该技术特征的关系；不能用目标论文主张代替证据。",
+                        "minLength": 1,
+                        "title": "Reason",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "judgment_choice",
+                      "basis_choice",
+                      "attribution_choice",
+                      "evidence_choices",
+                      "reason"
+                    ],
+                    "title": "JudgmentSelection",
+                    "type": "object"
+                  }
+                ]
+              },
+              "comparison_3": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "judgment_choice": {
+                        "type": "string",
+                        "enum": [
+                          "j00000001_12"
+                        ]
+                      },
+                      "basis_choice": {
+                        "type": "string",
+                        "enum": [
+                          "b00000001_4"
+                        ]
+                      },
+                      "attribution_choice": {
+                        "type": "string",
+                        "enum": [
+                          "a00000001_1",
+                          "a00000001_2",
+                          "a00000001_3",
+                          "a00000001_4",
+                          "a00000001_5"
+                        ]
+                      },
+                      "evidence_choices": {
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "e00000001_1",
+                            "e00000001_2",
+                            "e00000001_3",
+                            "e00000001_4",
+                            "e00000001_5",
+                            "e00000001_6"
+                          ]
+                        },
+                        "title": "Evidence Choices",
+                        "type": "array"
+                      },
+                      "reason": {
+                        "description": "解释所选原文如何支持该参考文献与该技术特征的关系；不能用目标论文主张代替证据。",
+                        "minLength": 1,
+                        "title": "Reason",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "judgment_choice",
+                      "basis_choice",
+                      "attribution_choice",
+                      "evidence_choices",
+                      "reason"
+                    ],
+                    "title": "JudgmentSelection",
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "judgment_choice": {
+                        "type": "string",
+                        "enum": [
+                          "j00000001_9",
+                          "j00000001_10",
+                          "j00000001_11"
+                        ]
+                      },
+                      "basis_choice": {
+                        "type": "string",
+                        "enum": [
+                          "b00000001_1",
+                          "b00000001_2",
+                          "b00000001_3"
+                        ]
+                      },
+                      "attribution_choice": {
+                        "type": "string",
+                        "enum": [
+                          "a00000001_1",
+                          "a00000001_2",
+                          "a00000001_3",
+                          "a00000001_4",
+                          "a00000001_5"
+                        ]
+                      },
+                      "evidence_choices": {
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "e00000001_1",
+                            "e00000001_2",
+                            "e00000001_3",
+                            "e00000001_4",
+                            "e00000001_5",
+                            "e00000001_6"
+                          ]
+                        },
+                        "title": "Evidence Choices",
+                        "type": "array",
+                        "minItems": 1
+                      },
+                      "reason": {
+                        "description": "解释所选原文如何支持该参考文献与该技术特征的关系；不能用目标论文主张代替证据。",
+                        "minLength": 1,
+                        "title": "Reason",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "judgment_choice",
+                      "basis_choice",
+                      "attribution_choice",
+                      "evidence_choices",
+                      "reason"
+                    ],
+                    "title": "JudgmentSelection",
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "comparison_1",
+              "comparison_2",
+              "comparison_3"
+            ],
+            "additionalProperties": false
+          },
+          "supplement_request": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SupplementRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "material_assessment",
+          "material_evidence_choices",
+          "feature_judgments",
+          "supplement_request"
+        ],
+        "title": "CardJudgmentDraft",
+        "type": "object"
+      }
+    }
+  },
+  "model_selection": {
+    "material_assessment": "已读材料不足以判断目标论文是否引入了图摘要技术将原图映射到固定规模的新图中。相关讨论集中在图神经网络（GNN）方法上，但未具体提及该技术特征。",
+    "material_evidence_choices": [
+      "e00000001_1",
+      "e00000001_2",
+      "e00000001_3",
+      "e00000001_4",
+      "e00000001_5",
+      "e00000001_6"
+    ],
+    "feature_judgments": {
+      "comparison_1": {
+        "judgment_choice": "j00000001_4",
+        "basis_choice": "b00000001_4",
+        "attribution_choice": "a00000001_1",
+        "evidence_choices": [
+          "e00000001_1",
+          "e00000001_2",
+          "e00000001_3",
+          "e00000001_4",
+          "e00000001_5",
+          "e00000001_6"
+        ],
+        "reason": "已读材料未提及或详细描述该技术特征的关键机制，不足以判断目标论文是否引入了图摘要技术将原图映射到固定规模的新图中。"
+      },
+      "comparison_2": {
+        "judgment_choice": "j00000001_8",
+        "basis_choice": "b00000001_4",
+        "attribution_choice": "a00000001_1",
+        "evidence_choices": [
+          "e00000001_1",
+          "e00000001_2",
+          "e00000001_3",
+          "e00000001_4",
+          "e00000001_5",
+          "e00000001_6"
+        ],
+        "reason": "已读材料未提及或详细描述该技术特征的关键机制，不足以判断目标论文是否通过图自编码器学习节点表征。"
+      },
+      "comparison_3": {
+        "judgment_choice": "j00000001_12",
+        "basis_choice": "b00000001_4",
+        "attribution_choice": "a00000001_1",
+        "evidence_choices": [
+          "e00000001_1",
+          "e00000001_2",
+          "e00000001_3",
+          "e00000001_4",
+          "e00000001_5",
+          "e00000001_6"
+        ],
+        "reason": "已读材料未提及或详细描述该技术特征的关键机制，不足以判断目标论文是否利用重构误差训练节点表征。"
+      }
+    },
+    "supplement_request": null
+  },
+  "choice_bindings": {
+    "e": {
+      "e00000001_1": "ev_c7a96388657521a79a07c819",
+      "e00000001_2": "ev_784b0ec3cafb01213967631a",
+      "e00000001_3": "rev_ev_40569cfc12bfec7b724e43f0",
+      "e00000001_4": "rev_ev_37e7098b135bc1521d1385bb",
+      "e00000001_5": "rev_ev_526ef7247446295a4669805f",
+      "e00000001_6": "rev_ev_287037f8161115db31b7b732"
+    },
+    "w": {
+      "w00000001_1": "wrk_3341f9be3e3f75887b9da472"
+    },
+    "c": {
+      "c00000001_1": "card_d78acc7cf4192918effd4d37"
+    },
+    "j": {
+      "j00000001_1": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F1",
+        "relation": "supported"
+      },
+      "j00000001_2": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F1",
+        "relation": "partially_supported"
+      },
+      "j00000001_3": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F1",
+        "relation": "contradicted"
+      },
+      "j00000001_4": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F1",
+        "relation": "unknown"
+      },
+      "j00000001_5": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F2",
+        "relation": "supported"
+      },
+      "j00000001_6": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F2",
+        "relation": "partially_supported"
+      },
+      "j00000001_7": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F2",
+        "relation": "contradicted"
+      },
+      "j00000001_8": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F2",
+        "relation": "unknown"
+      },
+      "j00000001_9": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F3",
+        "relation": "supported"
+      },
+      "j00000001_10": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F3",
+        "relation": "partially_supported"
+      },
+      "j00000001_11": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F3",
+        "relation": "contradicted"
+      },
+      "j00000001_12": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "feature_id": "F3",
+        "relation": "unknown"
+      }
+    },
+    "r": {},
+    "b": {
+      "b00000001_1": "direct_statement",
+      "b00000001_2": "semantic_equivalence",
+      "b00000001_3": "grounded_inference",
+      "b00000001_4": "insufficient"
+    },
+    "a": {
+      "a00000001_1": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "source_context": "author_method"
+      },
+      "a00000001_2": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "source_context": "related_work"
+      },
+      "a00000001_3": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "source_context": "baseline"
+      },
+      "a00000001_4": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "source_context": "ablation"
+      },
+      "a00000001_5": {
+        "work_id": "wrk_3341f9be3e3f75887b9da472",
+        "source_context": "unknown"
+      }
+    }
+  },
+  "compiled_feature_comparisons": [
+    {
+      "feature_id": "F1",
+      "work_id": "wrk_3341f9be3e3f75887b9da472",
+      "relation": "unknown",
+      "basis_type": "insufficient",
+      "evidence_refs": [
+        "ev_c7a96388657521a79a07c819",
+        "ev_784b0ec3cafb01213967631a",
+        "rev_ev_40569cfc12bfec7b724e43f0",
+        "rev_ev_37e7098b135bc1521d1385bb",
+        "rev_ev_526ef7247446295a4669805f",
+        "rev_ev_287037f8161115db31b7b732"
+      ],
+      "reason": "已读材料未提及或详细描述该技术特征的关键机制，不足以判断目标论文是否引入了图摘要技术将原图映射到固定规模的新图中。",
+      "source_context": "author_method"
+    },
+    {
+      "feature_id": "F2",
+      "work_id": "wrk_3341f9be3e3f75887b9da472",
+      "relation": "unknown",
+      "basis_type": "insufficient",
+      "evidence_refs": [
+        "ev_c7a96388657521a79a07c819",
+        "ev_784b0ec3cafb01213967631a",
+        "rev_ev_40569cfc12bfec7b724e43f0",
+        "rev_ev_37e7098b135bc1521d1385bb",
+        "rev_ev_526ef7247446295a4669805f",
+        "rev_ev_287037f8161115db31b7b732"
+      ],
+      "reason": "已读材料未提及或详细描述该技术特征的关键机制，不足以判断目标论文是否通过图自编码器学习节点表征。",
+      "source_context": "author_method"
+    },
+    {
+      "feature_id": "F3",
+      "work_id": "wrk_3341f9be3e3f75887b9da472",
+      "relation": "unknown",
+      "basis_type": "insufficient",
+      "evidence_refs": [
+        "ev_c7a96388657521a79a07c819",
+        "ev_784b0ec3cafb01213967631a",
+        "rev_ev_40569cfc12bfec7b724e43f0",
+        "rev_ev_37e7098b135bc1521d1385bb",
+        "rev_ev_526ef7247446295a4669805f",
+        "rev_ev_287037f8161115db31b7b732"
+      ],
+      "reason": "已读材料未提及或详细描述该技术特征的关键机制，不足以判断目标论文是否利用重构误差训练节点表征。",
+      "source_context": "author_method"
+    }
+  ]
+}

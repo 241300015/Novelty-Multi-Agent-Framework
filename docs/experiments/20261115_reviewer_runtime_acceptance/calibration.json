@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "single_card": {
+    "entry": "reviewer_card.review_controlled_card",
+    "stages": [
+      "assess_card",
+      "decide_reading",
+      "reading",
+      "reassess_card",
+      "draft",
+      "complete"
+    ],
+    "wire": "CardJudgmentDraft -> ReviewerJudgments.compile -> ReviewerSupportDraft",
+    "control": "ReviewerReadingPolicy",
+    "reads": "Reader exact quote -> invocation ledger"
+  },
+  "summary": {
+    "entry": "NoveltyEvidenceReviewer.summarize_reviews",
+    "control": "ReviewerSummaryPolicy",
+    "wire": "ReviewerSummaryNarrative -> Harness copies adopted card facts",
+    "recheck": "retained selected evidence only; no new source read"
+  },
+  "report": [
+    "NoveltyWorkflow._validate_synthesis_input",
+    "_synthesize_report",
+    "_validate_report_integrity",
+    "_persist_report",
+    "_render_report"
+  ],
+  "test_adaptations": [
+    "Old prompt wording assertion updated; no prompt change",
+    "actual_body_read separated into branch coverage, not mandatory model choice"
+  ],
+  "quality": "Q1-Q4 recorded only; production code and prompts frozen"
+}

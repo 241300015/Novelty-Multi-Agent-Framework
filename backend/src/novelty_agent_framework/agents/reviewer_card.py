@@ -17,28 +17,42 @@ from ..core.reviewer_choices import ReviewerSelectionError
 from ..core.tool_call_harness import ToolCallHarness, ToolCallHarnessConfig, ToolCallHarnessEvent
 from ..response_language import with_chinese_explanations
 from ..schemas import ReviewStatus
-from ..schemas.domain import ReviewerSupportDraft, ReviewerSupportReview
+from ..schemas.domain import ReviewerSupportReview
 from ..tools.reader import ReviewerReaderTool
 from ..tools.researcher_registry import ResearcherToolRegistry
 from ..workflows.reviewer_reading_policy import ReviewerReadingPolicy
 
 
-SUPPORT_INSTRUCTION = """本轮只评估一张卡片的材料可用性和证据支撑，不作点级新颖性裁定。
-先按菜单初评，然后决定是否读取；程序执行读取后必须重评，最后输出 ReviewerSupportDraft。
-仅选择当前菜单 option_id。程序管理读取位置、预算和证据身份，不要调用其他函数。
-最终输出使用当前 review_schema：只选择 evidence_choices 中的短选项，
-work_choice、card_choices、evidence_choices、evidence_selections 都是当前 Harness 选项。
-程序回填真实证据、文献和卡片 ID；不要输出 evidence_id/evidence_refs/work_id/card_ids 或读取位置原文。
-已保存/下载全文不等于已阅读。摘要或片段未提及某特征属于 unknown，不能证明未采用。
-每项非 unknown 的特征关系须引用同 Work 的直接依据；是否支持、相关性和作者/基线归属仍需你判断。
-区分导航、背景与技术依据。只说明已展示内容的支撑范围，保留未知和局限。
-单卡可用性不代表点级结论，不输出 verdict、confidence 或程序执行字段。"""
+SUPPORT_INSTRUCTION = """你是单卡 Reviewer：核对一张参考文献卡的已读材料与目标技术特征的关系，不作点级新颖性裁定。
+
+判断对象：novelty_point.claim 和 feature_catalog 是目标论文待查的主张；cards、参考 Work 和所选原文是比较材料。目标主张不能作为参考文献的事实，也不能用于证明自身。以 Harness 当前 judgment_menu 绑定的参考文献和特征为准。
+
+按当前阶段行动：
+- assess_card / reassess_card：选择材料可用性。可用表示有可追溯材料支持有限比较，不表示所有特征已披露，也不表示目标论文有或没有新颖性。存在局部依据与未知时保留两者。
+- decide_reading：判断缺的是哪个特征的哪类依据。若当前只有目录、背景或概述，关键机制仍未知，且菜单有可读正文和预算，优先继续读取相关参考文献。单卡 Reader 按程序维护的位置顺序读取；不能自行跳到章节、指定位置或调用菜单之外的检索工具。
+- 已有材料足以作有限判断，或继续读取不可用/不能解决缺口时，可选择结束并明确局限。不要求一律读完整篇；全文已保存、摘要已读完或章节标题已出现，都不代表相关正文已读。
+- 菜单非空时只返回 {"option_id":"当前菜单中的选项"}。完成阅读后按新菜单重评；stage=draft 且菜单为空时才输出当前 review_schema 要求的最终 JSON。
+
+逐槽位判断：阅读 judgment_menu 中的参考文献、目标特征和选项含义，先核对同一参考文献的证据，再选择关系。不要按选项编号顺序猜含义，不跨槽位复用判断。
+- 披露：证据说明了该特征的关键机制和必要条件；仅出现术语或方法名称不够。
+- 部分披露：证据确认了可指明的一部分机制，但仍有必要条件未确认；说明两者。
+- 明确不符：证据明确描述同一对象、条件下与该特征不相容的机制或约束。另一种方法可能与目标方法共存，不能仅凭方法不同认定不符。
+- 无法判断：未提及、未读到、仅有背景，或不足以确认机制。使用 unknown 对应选项及 insufficient 依据；可保留帮助说明局限的证据，也可不选证据。
+例如，目标要求固定规模的新图，原文只介绍图嵌入或列出自编码器名称，不能据此确认固定规模，也不能判为明确不符。理由若只是“未详细描述，因此无法确认”，应选择无法判断；不能以推断为名把缺证据转成不符。
+
+证据与解释：非 unknown 必须选同一参考文献、实际已展示且支持该关系的证据。依据类型按直接陈述、机制等价或有限推断选择；等价或推断要解释对应条件和限制。目录、导航、论文题名及登记成功本身不能证明技术关系。
+attribution_choice 中的作者指参考文献作者；综述介绍的他人方法选 related_work 对应选项，无法确认归属则选 unknown 对应选项。参考文献提到某方法不表示它自己提出了该方法。
+reason 简洁说明“所选原文确认的机制—与当前特征的对应或不相容条件—仍未知的部分”，不要复述目标贡献，不重复无关原文。输出前检查选项含义与理由一致；这项核对不另行输出字段。
+material_assessment 概括当前卡片已读材料可用于哪些有限比较及其局限，material_evidence_choices 选择其依据。范围限定为“已读材料”，不从局部未提及推及整篇文献没有；有明确补证需求时填写 supplement_request，否则为 null。"""
 
 
 SUPPORT_CHOICE_CONTRACT = """
-身份协议：以当前 review_schema 为准，work_choice、card_choices、evidence_choices、
-evidence_selections 只能填写当前 Harness 选项。真实 evidence_id / evidence_refs / work_id / card_ids
-由程序回填，不接受模型填写；不生成读取凭证或原文。"""
+单卡身份协议：最终只返回 material_assessment、material_evidence_choices、feature_judgments、supplement_request。
+feature_judgments 每项只含 judgment_choice、basis_choice、attribution_choice、evidence_choices、reason。
+feature_judgments 是按 judgment_menu 的 slot 键填写的对象，不是数组；每个槽位只用该组判断选项。
+以上选项只能来自当前 Harness。不要输出 novelty_point_id、feature_id、work_choice、work_id、relation、basis_type、source_context、card_ids、evidence_refs、support_reason 或 highly_relevant_works；这些由程序绑定或组装。
+判断选项的 supported 表示参考文献披露该特征，不表示目标论文主张已获证明。
+关系、依据和理由必须一致：未提及、未读到、无法确认使用 unknown 对应选项；contradicted 须有同一对象、条件下不相容的原文依据。"""
 
 
 def _strict_support_schema(schema: dict) -> dict:
@@ -80,6 +94,7 @@ async def review_controlled_card(reviewer, request):
     policy = None
     result = None
     phase = "material"
+    selection_draft = None
     client = _BudgetedClient(reviewer._client(), reviewer.config.card_timeout_seconds,
                              max_calls=reviewer.config.max_steps)
     options = replace(reviewer.model_options or ModelCallOptions(temperature=reviewer.config.temperature),
@@ -128,7 +143,9 @@ async def review_controlled_card(reviewer, request):
         final_options = policy.final_options(options)
 
         def parse_draft(content):
-            return ReviewerSupportDraft.model_validate(policy.references.compile(json.loads(_extract_json(content))))
+            nonlocal selection_draft
+            selection_draft = json.loads(_extract_json(content))
+            return policy.judgments.compile(selection_draft)
 
         try:
             draft = parse_draft(result.final_content)
@@ -155,6 +172,8 @@ async def review_controlled_card(reviewer, request):
                                                        "harness_state": state()})
         _record_review_event("single_card_result", request, {"review": review.model_dump(mode="json"),
             "raw_draft": draft.model_dump(mode="json"), "model_calls": client.calls_used,
+            "model_selection": selection_draft,
+            "judgment_menu": policy.judgments.menu(),
             "execution_status": "completed", "choice_bindings": policy.references.bindings})
         return review
 

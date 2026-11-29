@@ -37,7 +37,7 @@ class ScriptedClient:
         self.calls.append((messages, options))
         if self.delay:
             await asyncio.sleep(self.delay)
-        return summary_menu_response(messages) or summary_response(self, ModelResponse(content=self.content), messages)
+        return summary_menu_response(messages, self.content) or summary_response(self, ModelResponse(content=self.content), messages)
 
 
 def test_summary_does_not_start_first_call_after_assembly_deadline(monkeypatch):

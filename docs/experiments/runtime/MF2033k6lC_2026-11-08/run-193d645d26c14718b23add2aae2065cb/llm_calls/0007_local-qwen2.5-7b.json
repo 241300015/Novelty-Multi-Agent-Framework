@@ -1,0 +1,126 @@
+{
+  "alias": "local-qwen2.5-7b",
+  "billing": {
+    "amount": null,
+    "currency": "RMB",
+    "pricing_table": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/backend/src/novelty_agent_framework/config/llm_pricing.json",
+    "rate_name": null,
+    "rates_per_unit": null,
+    "status": "UNPRICED",
+    "unit_tokens": 1000000
+  },
+  "chat_transport_invoked": true,
+  "client_call_id": "94d7940a677145e29c191b2e2b0bd731",
+  "context_admission": null,
+  "context_measurement_requests": 0,
+  "context_measurement_verification": null,
+  "duration_ms": 1064,
+  "error": null,
+  "finish_reason": "stop",
+  "llm_call_id": "llm_0007",
+  "message_count": 3,
+  "model": "qwen2.5-7b-instruct",
+  "parent_stage_id": "stage_0008",
+  "provider": "openai_compatible",
+  "provider_usage": {
+    "completion_tokens": 10,
+    "prompt_tokens": 1989,
+    "prompt_tokens_details": null,
+    "total_tokens": 1999
+  },
+  "request_id": "chatcmpl-209ff072d85d4dccaa89e4197113f5c6",
+  "request_options": {
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "timeout_seconds": 300.0
+  },
+  "request_payload": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "You assess evidence for one fixed research task. The Harness controls retrieval,\nmaterial access, source identities and reading offsets. You decide which offered\naction is useful and structure the final evidence draft.\nAt each step, choose exactly one option_id from the CURRENT Harness choices by\nreturning one JSON object with only that field. Wait for the next observation.\nYou cannot invoke functions, create actions, supply execution arguments or change\nthe fixed search plan. Old option identifiers are invalid after the menu changes.\nThe Harness runs at most three discovery rounds using the original plan subsets:\nall strategies, then without strict, then without strict and medium. It never\nsends an empty plan. The retrieval engine retains its own compilation/fallbacks.\nRead each current candidate abstract, then decide whether to acquire its full text\nfor later reading or skip acquisition. Process all current abstracts before\ndeciding whether to search the next subset or stop. Candidate switching is local.\nAfter discovery stops, read all selected full texts to their end using the offered\ncontinuations. Only then submit the ResearchFinishDraft JSON below. If a runtime\nbudget forces early finalization, accurately state what remains unread.\nIf no choices remain, finish with the evidence observed so far; if unsupported,\nreturn cards=[] with a concrete no_evidence_reason. Never invent a search result.\nEvaluation responsibilities:\n- Compare the candidate's actual mechanism with the assigned novelty point.\n  Distinguish explicit overlap/difference from a feature the source did not discuss.\n  An unmentioned feature is unknown, not absent. Do not make a global novelty verdict.\n- Candidate titles, search snippets and metadata are discovery aids, not evidence.\n  Only successfully returned original-text reading observations support quotations.\n  Generated summaries do not count as source originals.\n- Read abstracts to decide whether a candidate is relevant. Choose full text when\n  a relevant unresolved feature could change the comparison. Do not acquire or\n  read full text merely to meet a quota; an abstract can support what it states.\n- At a round boundary, stop discovery when enough relevant candidates are selected.\n  Preserve uncertainty about unread or unavailable material; a failed read is not\n  evidence of irrelevance. Runtime budgets can stop the workflow before completion.\n- Copy every quote verbatim from the returned reading text. Never paraphrase,\n  translate, normalize punctuation, or reconstruct quotations. Use your own words\n  only in interpretation and assessment fields.\n- Keep at most one draft card per source work. Keep that work's own quotes and\n  interpretations together. Do not attribute one paper's claims to another.\n- Source identity and citation locations are bound by the runtime. Do not supply\n  provenance handles, document metadata, URLs or fabricated source information.\n- Do not treat supplementary web advice as paper evidence.\n- Return the final draft as a single JSON object, without Markdown. If cards is\n  nonempty, omit no_evidence_reason or set it to null. If cards is empty, provide\n  a nonempty, factual no_evidence_reason. Only claim actions actually observed.\n\n输出语言要求：即使检索范围、输入论文或 ResearchTask.language 为英文，模型生成的综述、贡献说明、异同比较、判断理由、解释及面向用户的说明均使用简体中文。检索词与检索式仍使用任务指定的检索语言；文献题名、作者、专有名称、URL、DOI、原文引句和 exact_quote 保持原文，引用不得翻译或改写。JSON 字段名、枚举值、ID、工具名、选项标签及明确要求英文的 claim_en 等字段保持契约格式。\nBudget context: {\"remaining_research_turns\": 144, \"remaining_exploration_turns\": 144, \"remaining_tool_calls\": 90, \"remaining_read_chars\": 576000, \"remaining_exploration_seconds\": null, \"finalization_reserved\": false, \"remaining_per_tool\": {}, \"remaining_per_tool_by_round\": {\"1\": {\"reference_search\": 8, \"database_search\": 4, \"web_search\": 5, \"browser\": 3, \"reader\": 26}, \"2\": {\"reference_search\": 8, \"database_search\": 4, \"web_search\": 5, \"browser\": 3, \"reader\": 26}, \"3\": {\"reference_search\": 8, \"database_search\": 4, \"web_search\": 5, \"browser\": 3, \"reader\": 26}}, \"instruction\": \"Finish within the remaining exploration budget; a reserved tool-free final turn follows if needed.\"}",
+        "role": "system"
+      },
+      {
+        "content": "NoveltyPoint:\n{\"point_id\": \"NP-1\", \"claim\": \"提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络无法处理动态图的问题。\", \"claim_en\": \"Proposed a graph representation learning model GSAERU based on graph summarization technology, solving the problem that existing GNN models cannot handle dynamic graphs.\", \"technical_features\": [\"引入图摘要技术将原图映射到固定规模的新图中\", \"通过图自编码器学习节点表征\", \"利用重构误差训练节点表征\"], \"technical_features_en\": [\"Introduced graph summarization technology to map the original graph to a fixed-size new graph\", \"Learned node representations using a graph autoencoder\", \"Trained node representations using reconstruction error\"]}\n\nResearchTask:\n{\"task_id\": \"T-1\", \"novelty_point_id\": \"NP-1\", \"task_type\": \"literature_search\", \"language\": \"en\", \"description\": \"针对该查新点执行英文文献检索。\", \"attempt\": 1}\n\nFixed SearchPlan (context only; execution is Harness-owned):\n{\"concepts\": [{\"terms\": [\"graph summarization\"], \"role\": \"object\", \"alias\": [\"graph condensation\", \"graph coarsening\"]}, {\"terms\": [\"graph autoencoder\"], \"role\": \"method\", \"alias\": [\"GAE\"]}, {\"terms\": [\"node representation learning\"], \"role\": \"feature\", \"alias\": [\"node embedding\"]}, {\"terms\": [\"reconstruction error\"], \"role\": \"feature\", \"alias\": [\"recon error\"]}, {\"terms\": [\"dynamic graph\"], \"role\": \"setting\", \"alias\": [\"evolving graph\"]}], \"strategies\": [{\"expression\": \"C1 AND C2\"}, {\"expression\": \"C1 AND C2\"}, {\"expression\": \"C1\"}]}\n\nRequired finish schema:\n{\"$defs\": {\"EvidenceCardDraft\": {\"additionalProperties\": false, \"description\": \"One model-authored semantic assessment to be bound by the runtime.\", \"properties\": {\"main_contribution\": {\"minLength\": 1, \"title\": \"Main Contribution\", \"type\": \"string\"}, \"overlaps\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Overlaps\", \"type\": \"array\"}, \"differences\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Differences\", \"type\": \"array\"}, \"quotes\": {\"items\": {\"$ref\": \"#/$defs/EvidenceQuoteDraft\"}, \"minItems\": 1, \"title\": \"Quotes\", \"type\": \"array\"}, \"possible_baseline\": {\"default\": false, \"title\": \"Possible Baseline\", \"type\": \"boolean\"}, \"relevance\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Relevance\", \"type\": \"number\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"main_contribution\", \"quotes\", \"relevance\", \"confidence\"], \"title\": \"EvidenceCardDraft\", \"type\": \"object\"}, \"EvidenceQuoteDraft\": {\"additionalProperties\": false, \"description\": \"A semantic quote selection without model-supplied provenance handles.\", \"properties\": {\"quote\": {\"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}, \"interpretation\": {\"minLength\": 1, \"title\": \"Interpretation\", \"type\": \"string\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"quote\", \"interpretation\", \"confidence\"], \"title\": \"EvidenceQuoteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"cards\": {\"items\": {\"$ref\": \"#/$defs/EvidenceCardDraft\"}, \"title\": \"Cards\", \"type\": \"array\"}, \"no_evidence_reason\": {\"anyOf\": [{\"minLength\": 1, \"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"No Evidence Reason\"}}, \"title\": \"ResearchFinishDraft\", \"type\": \"object\"}",
+        "role": "user"
+      },
+      {
+        "content": "Current Harness choices (only these option_id values are valid):\n{\"v1_0\": \"执行第 1 轮检索：arxiv（strict, medium, broad）\", \"v1_1\": \"停止检索，开始阅读已选全文\"}\nReturn {\"option_id\":\"...\"} to select one option, or return the required final draft JSON when the choices are empty. Do not call functions or supply execution arguments. If the choices are empty, finish with the evidence already observed.",
+        "role": "user"
+      }
+    ],
+    "model": "qwen2.5-7b-instruct",
+    "response_format": {
+      "json_schema": {
+        "name": "harness_decision",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "option_id": {
+              "enum": [
+                "v1_0",
+                "v1_1"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "option_id"
+          ],
+          "type": "object"
+        },
+        "strict": true
+      },
+      "type": "json_schema"
+    },
+    "temperature": 0.3,
+    "tool_choice": "none"
+  },
+  "response": {
+    "content": "{\"option_id\":\"v1_0\"}",
+    "tool_calls": []
+  },
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-1"
+  },
+  "stage_name": "run_research_task",
+  "started_at": "2026-11-08T14:59:58.055159+00:00",
+  "status": "SUCCESS",
+  "timeline": [
+    {
+      "at": "2026-11-08T14:59:58.057607+00:00",
+      "phase": "TRANSPORT_INVOKED",
+      "timeout_seconds": 300.0
+    },
+    {
+      "at": "2026-11-08T14:59:59.112018+00:00",
+      "http_status": 200,
+      "phase": "RESPONSE_HEADERS",
+      "provider_request_id": null
+    },
+    {
+      "at": "2026-11-08T14:59:59.115655+00:00",
+      "body_bytes": 445,
+      "phase": "RESPONSE_BODY_COMPLETE"
+    },
+    {
+      "at": "2026-11-08T14:59:59.117515+00:00",
+      "phase": "RESPONSE_PARSED",
+      "response_id": "chatcmpl-209ff072d85d4dccaa89e4197113f5c6",
+      "usage_available": true
+    }
+  ],
+  "tokens": {
+    "available": true,
+    "billable_breakdown_available": true,
+    "cached_input_tokens": 0,
+    "input_tokens": 1989,
+    "output_tokens": 10,
+    "reasoning_tokens": 0,
+    "total_tokens": 1999
+  },
+  "transport_inflight_unknown": false
+}

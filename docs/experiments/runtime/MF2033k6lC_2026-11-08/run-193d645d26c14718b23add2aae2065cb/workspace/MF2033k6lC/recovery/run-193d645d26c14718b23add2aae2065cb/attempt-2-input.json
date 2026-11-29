@@ -1,0 +1,408 @@
+{
+  "schema_version": 2,
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "paper": {
+    "paper_id": "MF2033k6lC",
+    "title": "面向大规模动态图的图神经网络优化机制研究",
+    "abstract": "由于现实世界中的大多数数据都可以用图表示，因此近年来针对图表示学\n习的研究越来越受到关注。通过将高维图数据转化成低维的表征向量，图表示\n学习可以有效地对图的信息进行存储并快捷地访问图中实体的关键知识。利用\n学习到的图表征数据可以为社交网络行为分析、节点分类、链路预测和聚类等\n下游任务提供帮助。随着深度学习的快速发展，研究人员提出了基于图神经网\n络的图表示学习方法，其使图中的节点能够同时学习图的结构信息以及邻域节\n点的特征信息，从而得到高质量的低维表征。针对图神经网络上的图表示学\n习，本文主要关注两个问题：大规模时序图场景下的图表示学习方法和分布式\n场景下的大规模图的图神经网络优化训练方法。\n真实世界中的图数据规模往往十分庞大且处于动态变化的状态，而现有的\n图神经网络要么无法处理动态时序图上的图表征学习，要么面对大规模图数据\n集时训练效率低下。为了解决大规模动态图上的图表征学习问题，本文提出了\n一种基于图摘要的大规模时序图表示学习方法——GSAERU 模型。GSAERU 模\n型由“图表征学习模块”和“时序学习模块”两部分构成。首先将动态时序图\n建模为各时刻上原图快照的序列，接着在单时间步上将图快照输入图表征学习\n模块。该模块通过图摘要技术对原图进行压缩，并将压缩后的新图输入图自编\n码器，利用和原图的重构误差训练原图节点的表征。在获得单时间步上的图表\n征后将其输入时序学习模块，并通过一个循环神经网络学习原图在时间维度上\n的特征信息与依赖关系，从而得到大规模时序图的高质量表征。基于在四个真\n实世界的大规模图数据集上的大量实验表明，GSAERU 模型能够高效生成时序\n图的表征。与传统的图神经网络算法相比，其平均内存消耗和平均训练时长只\n有其9.86% 与13.27%，且与性能最好的算法在大部分指标下的差距都不超过\n3.5%。\n\nii\n使用分布式技术加速神经网络训练也是如今热门的研究课题，因为在处理\n大规模数据时，单个设备（如CPU，GPU）有限的内存和计算资源往往会成为\n训练瓶颈。而分布式技术可以提供更多的计算资源来提高训练效率。然而由于\n图数据的不规则性，传统分布式机器学习方法中的子任务划分和模型训练方法\n难以直接应用于图神经网络。针对大规模图流数据场景下的分布式图神经网络\n训练优化问题，本文提出了基于图摘要的分布式图神经网络优化训练算法——\nDSGNN 模型。DSGNN 模型采用“领导——工作者”工作模式，首先由领导节\n点利用一个基于边分割的图流划分算法对原图进行划分并将划分子图分配给各\n个工作节点。工作节点随后执行一个基于图摘要技术的小批量训练并将训练结\n果通过一个注意力层返回给领导节点，最后由领导节点汇总结果并计算梯度，\n并根据梯度同步更新所有计算节点上的模型。基于四个真实世界的大规模图数\n据集上的大量实验，结果表明DSGNN 模型可以大大加速GNN 模型的训练，\n并且在链路预测任务上的F1 分数显著高于其它分布式图神经网络模型。"
+  },
+  "brief": {
+    "paper_summary": "由于现实世界中的大多数数据都可以用图表示，因此近年来针对图表示学\n习的研究越来越受到关注。通过将高维图数据转化成低维的表征向量，图表示\n学习可以有效地对图的信息进行存储并快捷地访问图中实体的关键知识。利用\n学习到的图表征数据可以为社交网络行为分析、节点分类、链路预测和聚类等\n下游任务提供帮助。随着深度学习的快速发展，研究人员提出了基于图神经网\n络的图表示学习方法，其使图中的节点能够同时学习图的结构信息以及邻域节\n点的特征信息，从而得到高质量的低维表征。针对图神经网络上的图表示学\n习，本文主要关注两个问题：大规模时序图场景下的图表示学习方法和分布式\n场景下的大规模图的图神经网络优化训练方法。\n真实世界中的图数据规模往往十分庞大且处于动态变化的状态，而现有的\n图神经网络要么无法处理动态时序图上的图表征学习，要么面对大规模图数据\n集时训练效率低下。为了解决大规模动态图上的图表征学习问题，本文提出了\n一种基于图摘要的大规模时序图表示学习方法——GSAERU 模型。GSAERU 模\n型由“图表征学习模块”和“时序学习模块”两部分构成。首先将动态时序图\n建模为各时刻上原图快照的序列，接着在单时间步上将图快照输入图表征学习\n模块。该模块通过图摘要技术对原图进行压缩，并将压缩后的新图输入图自编\n码器，利用和原图的重构误差训练原图节点的表征。在获得单时间步上的图表\n征后将其输入时序学习模块，并通过一个循环神经网络学习原图在时间维度上\n的特征信息与依赖关系，从而得到大规模时序图的高质量表征。基于在四个真\n实世界的大规模图数据集上的大量实验表明，GSAERU 模型能够高效生成时序\n图的表征。与传统的图神经网络算法相比，其平均内存消耗和平均训练时长只\n有其9.86% 与13.27%，且与性能最好的算法在大部分指标下的差距都不超过\n3.5%。\n\nii\n使用分布式技术加速神经网络训练也是如今热门的研究课题，因为在处理\n大规模数据时，单个设备（如CPU，GPU）有限的内存和计算资源往往会成为\n训练瓶颈。而分布式技术可以提供更多的计算资源来提高训练效率。然而由于\n图数据的不规则性，传统分布式机器学习方法中的子任务划分和模型训练方法\n难以直接应用于图神经网络。针对大规模图流数据场景下的分布式图神经网络\n训练优化问题，本文提出了基于图摘要的分布式图神经网络优化训练算法——\nDSGNN 模型。DSGNN 模型采用“领导——工作者”工作模式，首先由领导节\n点利用一个基于边分割的图流划分算法对原图进行划分并将划分子图分配给各\n个工作节点。工作节点随后执行一个基于图摘要技术的小批量训练并将训练结\n果通过一个注意力层返回给领导节点，最后由领导节点汇总结果并计算梯度，\n并根据梯度同步更新所有计算节点上的模型。基于四个真实世界的大规模图数\n据集上的大量实验，结果表明DSGNN 模型可以大大加速GNN 模型的训练，\n并且在链路预测任务上的F1 分数显著高于其它分布式图神经网络模型。",
+    "research_problem": "面向大规模动态图的图神经网络优化机制研究",
+    "keywords_zh": [
+      "图表示学习",
+      "深度学习",
+      "图神经网络",
+      "分布式技术"
+    ],
+    "keywords_en": [
+      "graph representation learning",
+      "deep learning",
+      "graph neural network",
+      "distributed"
+    ],
+    "novelty_points": [
+      {
+        "point_id": "NP-2",
+        "claim": "提出了一种基于图摘要的分布式图神经网络训练框架DSGNN，提高了大规模图神经网络的训练效率。",
+        "claim_en": "Proposed a distributed graph neural network training framework DSGNN based on graph summarization, improving the training efficiency of large-scale GNN models.",
+        "technical_features": [
+          "采用领导-工作者模式进行分布式训练",
+          "使用基于边分割的图流划分算法",
+          "通过图摘要技术进行小批量训练"
+        ],
+        "technical_features_en": [
+          "Used a leader-worker mode for distributed training",
+          "Applied an edge-segmentation-based graph flow partition algorithm",
+          "Performed mini-batch training based on graph summarization"
+        ],
+        "source_locations": [
+          "paper:run-193d645d26c14718b23add2aae2065cb:060a9d0e2ca1e06cce37ea0cd0b273675daceffaacf792b745927c298a0c9745:abstract"
+        ],
+        "feature_catalog": [
+          {
+            "feature_id": "F1",
+            "text": "采用领导-工作者模式进行分布式训练",
+            "sha256": "02914ac6d06b0b03aaf0ebea35f1c4cb893a790956bc4ff20b4b7b5f93c381cd"
+          },
+          {
+            "feature_id": "F2",
+            "text": "使用基于边分割的图流划分算法",
+            "sha256": "bdc7f4a37146b9d0f3ced76c336fe003f1679d0e8ce85aa90e981f30ac3a3403"
+          },
+          {
+            "feature_id": "F3",
+            "text": "通过图摘要技术进行小批量训练",
+            "sha256": "106e07a8035a40bb0b056f4355ac3f8e5440855405b9978e1f8388920b9c5d0a"
+          }
+        ]
+      },
+      {
+        "point_id": "NP-3",
+        "claim": "GSAERU模型在四个大规模图数据集上的实验表明，其训练速度和内存消耗优于现有方法，性能差距不超过3.5%。",
+        "claim_en": "Experiments on four large-scale graph datasets showed that the GSAERU model had faster training speed and lower memory consumption compared to existing methods, with performance gaps not exceeding 3.5%.",
+        "technical_features": [
+          "在四个大规模图数据集上进行了大量实验",
+          "与现有方法相比，训练速度更快",
+          "与现有方法相比，内存消耗更低"
+        ],
+        "technical_features_en": [
+          "Conducted extensive experiments on four large-scale graph datasets",
+          "Had faster training speed compared to existing methods",
+          "Had lower memory consumption compared to existing methods"
+        ],
+        "source_locations": [
+          "paper:run-193d645d26c14718b23add2aae2065cb:060a9d0e2ca1e06cce37ea0cd0b273675daceffaacf792b745927c298a0c9745:abstract"
+        ],
+        "feature_catalog": [
+          {
+            "feature_id": "F1",
+            "text": "在四个大规模图数据集上进行了大量实验",
+            "sha256": "8af7ca86c83ad764fb2edaa4187ceb9ed4524f5a9813dea0a2d9c0066b04f5e0"
+          },
+          {
+            "feature_id": "F2",
+            "text": "与现有方法相比，训练速度更快",
+            "sha256": "2fd4edd9f9e6f55c25cbb2fa1148eca7f35ec4de86624c9d4d15b6b25e4ecd6c"
+          },
+          {
+            "feature_id": "F3",
+            "text": "与现有方法相比，内存消耗更低",
+            "sha256": "34d783a0ba18828fa3d2660730ba67fbfe7785f67ec75d5131c9123265c719ad"
+          }
+        ]
+      }
+    ]
+  },
+  "recovery_decisions": [
+    {
+      "point_id": "NP-2",
+      "action": "research_gap",
+      "reason": "Final valid evidence remains below the configured threshold.",
+      "cause_event_ids": [
+        "failure_ef91d12a0ceda89db87e2bdf"
+      ],
+      "source_id": null,
+      "artifacts": [],
+      "source_record_ids": [],
+      "missing_feature_ids": [],
+      "missing_aspects": [],
+      "review_reason": null,
+      "suggested_focus": [],
+      "max_additional_attempts": 1,
+      "trigger_codes": [
+        "evidence.missing"
+      ],
+      "round_number": 1,
+      "coordinator_status": "not_requested",
+      "planned_task_ids": [],
+      "planning_origin": "runtime",
+      "planning_basis_read_ids": [],
+      "coordinator_guidance_ids": []
+    },
+    {
+      "point_id": "NP-3",
+      "action": "research_gap",
+      "reason": "Final valid evidence remains below the configured threshold.",
+      "cause_event_ids": [
+        "failure_dfffeacf054c11afa7270237"
+      ],
+      "source_id": null,
+      "artifacts": [],
+      "source_record_ids": [],
+      "missing_feature_ids": [],
+      "missing_aspects": [],
+      "review_reason": null,
+      "suggested_focus": [],
+      "max_additional_attempts": 1,
+      "trigger_codes": [
+        "evidence.missing"
+      ],
+      "round_number": 1,
+      "coordinator_status": "not_requested",
+      "planned_task_ids": [],
+      "planning_origin": "runtime",
+      "planning_basis_read_ids": [],
+      "coordinator_guidance_ids": []
+    },
+    {
+      "point_id": "NP-3",
+      "action": "replan_query",
+      "reason": "Successful queries returned zero candidates; a new search direction is needed.",
+      "cause_event_ids": [
+        "failure_d18f8aefc88fc382094dd180"
+      ],
+      "source_id": null,
+      "artifacts": [],
+      "source_record_ids": [],
+      "missing_feature_ids": [],
+      "missing_aspects": [],
+      "review_reason": null,
+      "suggested_focus": [],
+      "max_additional_attempts": 1,
+      "trigger_codes": [
+        "coverage.no_match"
+      ],
+      "round_number": 1,
+      "coordinator_status": "not_requested",
+      "planned_task_ids": [],
+      "planning_origin": "runtime",
+      "planning_basis_read_ids": [],
+      "coordinator_guidance_ids": []
+    }
+  ],
+  "existing_evidence": [],
+  "insufficient_final_evidence_points": [
+    {
+      "novelty_point_id": "NP-2",
+      "valid_card_count": 0,
+      "required_card_count": 1,
+      "reason": "insufficient_final_evidence",
+      "additional_cards_needed": 1
+    },
+    {
+      "novelty_point_id": "NP-3",
+      "valid_card_count": 0,
+      "required_card_count": 1,
+      "reason": "insufficient_final_evidence",
+      "additional_cards_needed": 1
+    }
+  ],
+  "research_languages": [
+    "en"
+  ],
+  "attempt": 2,
+  "research_history": [
+    {
+      "point_id": "NP-2",
+      "task_id": "T-1",
+      "attempt": 1,
+      "language": "en",
+      "task_type": "literature_search",
+      "description": "针对该查新点执行英文文献检索。",
+      "status": "completed",
+      "produced_card_count": 0,
+      "failure_codes": [],
+      "searches": [
+        {
+          "execution_id": "sex_9babf8e86e3d041202453a2b",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND abs:\"leader-worker mode\"",
+          "status": "succeeded",
+          "candidate_count": 0
+        },
+        {
+          "execution_id": "sex_b458276b438ec663625a4440",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND (abs:\"leader-worker mode\" OR abs:\"leader-follower mode\")",
+          "status": "succeeded",
+          "candidate_count": 0
+        },
+        {
+          "execution_id": "sex_c2686a1bf92028ac9af8db51",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+          "status": "succeeded",
+          "candidate_count": 2
+        },
+        {
+          "execution_id": "sex_b03180ff5448de422cc019c9",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+          "status": "succeeded",
+          "candidate_count": 2
+        },
+        {
+          "execution_id": "sex_091ab00d10989e0099610ba6",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+          "status": "succeeded",
+          "candidate_count": 2
+        }
+      ]
+    },
+    {
+      "point_id": "NP-3",
+      "task_id": "T-1",
+      "attempt": 1,
+      "language": "en",
+      "task_type": "literature_search",
+      "description": "针对该查新点执行英文文献检索。",
+      "status": "completed",
+      "produced_card_count": 0,
+      "failure_codes": [],
+      "searches": [
+        {
+          "execution_id": "sex_5a19c67874afde39f24316dd",
+          "source_id": "arxiv",
+          "query": "ti:\"GSAERU model\"",
+          "status": "succeeded",
+          "candidate_count": 0
+        },
+        {
+          "execution_id": "sex_e80846a4baa7cec2d61f3ac1",
+          "source_id": "arxiv",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAERU\")",
+          "status": "succeeded",
+          "candidate_count": 0
+        },
+        {
+          "execution_id": "sex_516121c3f59e124616560740",
+          "source_id": "arxiv",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAERU\")",
+          "status": "succeeded",
+          "candidate_count": 0
+        },
+        {
+          "execution_id": "sex_6f2ed3371953d3d3032d29f7",
+          "source_id": "arxiv",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAERU\")",
+          "status": "succeeded",
+          "candidate_count": 0
+        }
+      ]
+    }
+  ],
+  "material_index": [
+    {
+      "material_id": "M1",
+      "kind": "paper",
+      "point_id": null,
+      "task_id": null,
+      "card_id": null,
+      "trigger_code": null,
+      "attempt": null,
+      "path": "MF2033k6lC/paper-input/others/paper.json",
+      "json_pointer": "",
+      "sha256": "89fcc578efcc840daa9c4e0698943314f794e096e176c067dbbd6e603d42ea66"
+    },
+    {
+      "material_id": "M2",
+      "kind": "novelty_point",
+      "point_id": "NP-2",
+      "task_id": null,
+      "card_id": null,
+      "trigger_code": null,
+      "attempt": null,
+      "path": "MF2033k6lC/novelty-points.json",
+      "json_pointer": "/novelty_points/1",
+      "sha256": "c53d928f5b16046bcbd2e05335467f3c29644a654840009960832f2d40a33f80"
+    },
+    {
+      "material_id": "M3",
+      "kind": "novelty_point",
+      "point_id": "NP-3",
+      "task_id": null,
+      "card_id": null,
+      "trigger_code": null,
+      "attempt": null,
+      "path": "MF2033k6lC/novelty-points.json",
+      "json_pointer": "/novelty_points/2",
+      "sha256": "c53d928f5b16046bcbd2e05335467f3c29644a654840009960832f2d40a33f80"
+    },
+    {
+      "material_id": "M4",
+      "kind": "task_result",
+      "point_id": "NP-2",
+      "task_id": "T-1",
+      "card_id": null,
+      "trigger_code": null,
+      "attempt": 1,
+      "path": "MF2033k6lC/research-runs/NP-2/T-1/attempt-1.json",
+      "json_pointer": "",
+      "sha256": "788e50eeda03342f05b6241729636de0df38ce3702d4dc25c5a5ba9cb45f2cd1"
+    },
+    {
+      "material_id": "M5",
+      "kind": "task_result",
+      "point_id": "NP-3",
+      "task_id": "T-1",
+      "card_id": null,
+      "trigger_code": null,
+      "attempt": 1,
+      "path": "MF2033k6lC/research-runs/NP-3/T-1/attempt-1.json",
+      "json_pointer": "",
+      "sha256": "c08c8b2c8d72cd7b4b60197aa11ac2ffdca1ea6f0f272aef2ee92b13debd06a7"
+    },
+    {
+      "material_id": "M6",
+      "kind": "review",
+      "point_id": "NP-2",
+      "task_id": null,
+      "card_id": null,
+      "trigger_code": null,
+      "attempt": null,
+      "path": "MF2033k6lC/novelty-reviews.json",
+      "json_pointer": "/reviews/1",
+      "sha256": "c352d45837c9ba6b1d00db53f1567b32c6ee4794a54bbdb1d7669a8876a2d14f"
+    },
+    {
+      "material_id": "M7",
+      "kind": "review",
+      "point_id": "NP-3",
+      "task_id": null,
+      "card_id": null,
+      "trigger_code": null,
+      "attempt": null,
+      "path": "MF2033k6lC/novelty-reviews.json",
+      "json_pointer": "/reviews/2",
+      "sha256": "c352d45837c9ba6b1d00db53f1567b32c6ee4794a54bbdb1d7669a8876a2d14f"
+    },
+    {
+      "material_id": "M8",
+      "kind": "recovery_decision",
+      "point_id": "NP-2",
+      "task_id": null,
+      "card_id": null,
+      "trigger_code": "evidence.missing",
+      "attempt": null,
+      "path": "MF2033k6lC/recovery/run-193d645d26c14718b23add2aae2065cb/round-1-gate.json",
+      "json_pointer": "/decisions/0",
+      "sha256": "e77ddc99961ef0dc99bf0572e3d2ff5da407148a6ee90996f2bafce914435951"
+    },
+    {
+      "material_id": "M9",
+      "kind": "recovery_decision",
+      "point_id": "NP-3",
+      "task_id": null,
+      "card_id": null,
+      "trigger_code": "evidence.missing",
+      "attempt": null,
+      "path": "MF2033k6lC/recovery/run-193d645d26c14718b23add2aae2065cb/round-1-gate.json",
+      "json_pointer": "/decisions/1",
+      "sha256": "e77ddc99961ef0dc99bf0572e3d2ff5da407148a6ee90996f2bafce914435951"
+    },
+    {
+      "material_id": "M10",
+      "kind": "recovery_decision",
+      "point_id": "NP-3",
+      "task_id": null,
+      "card_id": null,
+      "trigger_code": "coverage.no_match",
+      "attempt": null,
+      "path": "MF2033k6lC/recovery/run-193d645d26c14718b23add2aae2065cb/round-1-gate.json",
+      "json_pointer": "/decisions/2",
+      "sha256": "e77ddc99961ef0dc99bf0572e3d2ff5da407148a6ee90996f2bafce914435951"
+    }
+  ]
+}

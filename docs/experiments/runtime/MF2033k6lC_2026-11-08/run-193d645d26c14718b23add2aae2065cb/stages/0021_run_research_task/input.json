@@ -1,0 +1,164 @@
+{
+  "current_point": {
+    "claim": "提出了一种基于图摘要的分布式图神经网络训练框架DSGNN，提高了大规模图神经网络的训练效率。",
+    "claim_en": "Proposed a distributed graph neural network training framework DSGNN based on graph summarization, improving the training efficiency of large-scale GNN models.",
+    "point_id": "NP-2",
+    "source_locations": [
+      "paper:run-193d645d26c14718b23add2aae2065cb:060a9d0e2ca1e06cce37ea0cd0b273675daceffaacf792b745927c298a0c9745:abstract"
+    ],
+    "technical_features": [
+      "采用领导-工作者模式进行分布式训练",
+      "使用基于边分割的图流划分算法",
+      "通过图摘要技术进行小批量训练"
+    ],
+    "technical_features_en": [
+      "Used a leader-worker mode for distributed training",
+      "Applied an edge-segmentation-based graph flow partition algorithm",
+      "Performed mini-batch training based on graph summarization"
+    ]
+  },
+  "current_recovery": {
+    "action": "research_gap",
+    "artifacts": [],
+    "cause_event_ids": [
+      "failure_ef91d12a0ceda89db87e2bdf"
+    ],
+    "coordinator_guidance_ids": [
+      "coordinator.policy/count_gap@1:e60090e2240cf06670d9b59f742905e2b8e13f661810e4b2c1731f5b7c667d2c"
+    ],
+    "coordinator_status": "planned",
+    "max_additional_attempts": 1,
+    "missing_aspects": [],
+    "missing_feature_ids": [],
+    "planned_task_ids": [
+      "T-R2-COUNT-1"
+    ],
+    "planning_basis_read_ids": [],
+    "planning_origin": "coordinator_llm",
+    "point_id": "NP-2",
+    "reason": "现有证据不足以支持该查新点的有效性，需进一步补充相关文献以增强证据基础。",
+    "review_reason": null,
+    "round_number": 1,
+    "source_id": null,
+    "source_record_ids": [],
+    "suggested_focus": [],
+    "trigger_codes": [
+      "evidence.missing"
+    ]
+  },
+  "current_search_plan": {
+    "concepts": [
+      {
+        "alias": [
+          "DGNNTF",
+          "DGNN framework"
+        ],
+        "concept_id": "C1",
+        "exclude": [],
+        "importance": 3,
+        "name": "distributed graph neural network training framework",
+        "role": "object",
+        "terms": [
+          "distributed graph neural network training framework"
+        ]
+      },
+      {
+        "alias": [
+          "leader-follower mode"
+        ],
+        "concept_id": "C2",
+        "exclude": [],
+        "importance": 3,
+        "name": "leader-worker mode",
+        "role": "method",
+        "terms": [
+          "leader-worker mode"
+        ]
+      },
+      {
+        "alias": [
+          "edge-segmentation partition"
+        ],
+        "concept_id": "C3",
+        "exclude": [],
+        "importance": 2,
+        "name": "edge-segmentation-based graph flow partition",
+        "role": "feature",
+        "terms": [
+          "edge-segmentation-based graph flow partition"
+        ]
+      },
+      {
+        "alias": [
+          "graph summarization mini-batch"
+        ],
+        "concept_id": "C4",
+        "exclude": [],
+        "importance": 2,
+        "name": "mini-batch training based on graph summarization",
+        "role": "feature",
+        "terms": [
+          "mini-batch training based on graph summarization"
+        ]
+      },
+      {
+        "alias": [
+          "large-scale GNN training"
+        ],
+        "concept_id": "C5",
+        "exclude": [],
+        "importance": 1,
+        "name": "large-scale graph neural network training",
+        "role": "setting",
+        "terms": [
+          "large-scale graph neural network training"
+        ]
+      }
+    ],
+    "novelty_point_id": "NP-2",
+    "protected_concept_ids": [],
+    "strategies": [
+      {
+        "description": "distributed graph neural network training framework AND leader-worker mode",
+        "expression": "C1 AND C2",
+        "level": "strict",
+        "strategy_id": "S1",
+        "use_alias": false,
+        "use_exclude": true
+      },
+      {
+        "description": "distributed graph neural network training framework AND leader-worker mode",
+        "expression": "C1 AND C2",
+        "level": "medium",
+        "strategy_id": "S2",
+        "use_alias": true,
+        "use_exclude": true
+      },
+      {
+        "description": "distributed graph neural network training framework",
+        "expression": "C1",
+        "level": "broad",
+        "strategy_id": "S3",
+        "use_alias": true,
+        "use_exclude": true
+      }
+    ],
+    "task_id": "T-R2-COUNT-1"
+  },
+  "current_task": {
+    "attempt": 2,
+    "description": "补充关于基于图摘要的分布式图神经网络训练框架DSGNN的相关文献，以支持该查新点的有效性。\n补检系统上下文：{\"decision\": {\"point_id\": \"NP-2\", \"action\": \"research_gap\", \"reason\": \"现有证据不足以支持该查新点的有效性，需进一步补充相关文献以增强证据基础。\", \"cause_event_ids\": [\"failure_ef91d12a0ceda89db87e2bdf\"], \"source_id\": null, \"artifacts\": [], \"source_record_ids\": [], \"missing_feature_ids\": [], \"missing_aspects\": [], \"review_reason\": null, \"suggested_focus\": [], \"max_additional_attempts\": 1, \"trigger_codes\": [\"evidence.missing\"], \"round_number\": 1, \"coordinator_status\": \"planned\", \"planned_task_ids\": [\"T-R2-COUNT-1\"], \"planning_origin\": \"coordinator_llm\", \"planning_basis_read_ids\": [], \"coordinator_guidance_ids\": [\"coordinator.policy/count_gap@1:e60090e2240cf06670d9b59f742905e2b8e13f661810e4b2c1731f5b7c667d2c\"]}, \"count_gaps\": [{\"novelty_point_id\": \"NP-2\", \"valid_card_count\": 0, \"required_card_count\": 1, \"reason\": \"insufficient_final_evidence\"}], \"previous_attempts\": [{\"point_id\": \"NP-2\", \"task_id\": \"T-1\", \"attempt\": 1, \"language\": \"en\", \"task_type\": \"literature_search\", \"description\": \"针对该查新点执行英文文献检索。\", \"status\": \"completed\", \"produced_card_count\": 0, \"failure_codes\": [], \"searches\": [{\"execution_id\": \"sex_9babf8e86e3d041202453a2b\", \"source_id\": \"arxiv\", \"query\": \"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND abs:\\\"leader-worker mode\\\"\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_b458276b438ec663625a4440\", \"source_id\": \"arxiv\", \"query\": \"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND (abs:\\\"leader-worker mode\\\" OR abs:\\\"leader-follower mode\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_c2686a1bf92028ac9af8db51\", \"source_id\": \"arxiv\", \"query\": \"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework\", \"status\": \"succeeded\", \"candidate_count\": 2}, {\"execution_id\": \"sex_b03180ff5448de422cc019c9\", \"source_id\": \"arxiv\", \"query\": \"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework\", \"status\": \"succeeded\", \"candidate_count\": 2}, {\"execution_id\": \"sex_091ab00d10989e0099610ba6\", \"source_id\": \"arxiv\", \"query\": \"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework\", \"status\": \"succeeded\", \"candidate_count\": 2}]}]}",
+    "language": "en",
+    "novelty_point_id": "NP-2",
+    "task_id": "T-R2-COUNT-1",
+    "task_type": "research_gap"
+  },
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "subject_paper_id": "MF2033k6lC",
+  "target_identity": {
+    "alternate_titles": [],
+    "authors": [],
+    "identifiers": [],
+    "title": "面向大规模动态图的图神经网络优化机制研究"
+  }
+}

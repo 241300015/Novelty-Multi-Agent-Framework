@@ -1,0 +1,861 @@
+RapidGNN: Communication Efficient Large-Scale Distributed Training of Graph Neural Networks
+
+Skip to main content
+
+      Report GitHub Issue
+      ×
+
+      Title:
+
+Content selection saved. Describe the issue below:
+
+      Description:
+
+      Submit without GitHub
+      Submit in GitHub
+
+    Why HTML?
+
+      Report Issue
+
+      Back to Abstract
+
+      Download PDF
+
+      Contents
+
+      Reading mode
+
+      Colour theme
+
+Abstract
+
+I Introduction
+
+II Background and Related Work
+
+II-A Graph Neural Networks
+
+II-B Mini-Batch Training and Sampling in GNNs
+
+II-C Feature Fetching in Distributed GNN Training
+
+II-D Related Works
+
+II-E Baseline GraphSAGE Model
+
+III RapidGNN
+
+IV Implementation
+
+V Evaluation
+
+V-A Experimental Setup
+
+V-B Training Time and Throughput
+
+Epoch Time Speedup
+
+Sampling + Data Copy Time
+
+V-C Communication Reduction and Feature Reuse
+
+V-D Resource Usage and Energy Efficiency
+
+V-E Convergence Evidence
+
+VI Conclusion
+
+References
+
+    License: CC BY 4.0
+
+arXiv:2505.10806v1 [cs.DC] 16 May 2025
+
+RapidGNN: Communication Efficient Large-Scale Distributed Training of Graph Neural Networks
+
+Arefin Niam, M S Q Zulkar Nine
+
+Affiliation: Department of Computer Science
+
+Tennessee Technological University
+
+Cookeville, TN, USA
+
+aniam42@tntech.edu, mnine@tntech.edu
+
+Abstract
+
+Graph Neural Networks (GNNs) have achieved state-of-the-art (SOTA) performance in diverse domains.
+However, training GNNs on large-scale graphs poses significant challenges due to high memory demands and significant communication overhead in distributed settings. Traditional sampling-based approaches mitigate computation load to some extent but often fail to address communication inefficiencies inherent in distributed environments. This paper presents RapidGNN that introduces a deterministic sampling strategy to precompute mini-batches.
+By leveraging the sampling strategy, RapidGNN accurately anticipates feature access patterns, enabling optimal cache construction and timely prefetching of remote features. This reduces the frequency and latency of remote data transfers without compromising the stochastic nature of training. Evaluations on Reddit and OGBN-Products datasets demonstrate that RapidGNN achieves significant reductions in training time and remote feature fetches, outperforming existing models in both communication efficiency and throughput. Our findings highlight RapidGNN’s potential for scalable, high-performance GNN training across large, real-world graph datasets along with improving energy efficiency. Our model improves end-to-end training throughput by 2.10×\times on average over SOTA model GraphSAGE-METIS (up to 2.45×\times in some settings), while cutting remote feature fetches by over 4×\times. It also reduces energy consumption up to 23%.
+
+Index Terms: Distributed Training, Graph Neural Network, Communication Optimization, Pipelining
+
+I Introduction
+
+Graph Neural Networks (GNNs) have achieved superior results in a multitude of impactful applications through the learning from data structured in a graph format where the relationship between the entities is used to train the models. Recently, GNNs have brought breakthrough results in many tasks in a wide range of scientific fields (e.g., molecular property prediction and drug discovery [1, 2, 3], protein structure prediction [4, 5, 6], material science and crystal structure prediction [7, 8], brain connectivity analysis in neuroscience [9, 10], particle physics [11], cybersecurity [12]). GNNs can learn representations based on not only individual entities’ features but also the graph dataset’s topological structure, enabling it to capture complex relationships among entities.
+Real-world graph datasets are extremely large, for example, the Facebook friendship graph at the time of study [13] consisted of 721 million users and 69 billion friendship links. As of the fourth quarter of 2024, the social network Meta has 3.35 billion Daily Active People (DAP) across all of its platforms [14], which also means an exponential increase (e.g., Trillion edges [15]) in links across these entities as well.
+
+Training GNNs in large graphs encounters several problems (e.g., scalability, communication overhead, and workload imbalance). The full batch training of the graph does not scale with memory limitations, necessitating mini-batch training with neighbor sampling. Instead of using the entire graph in one pass, this technique allows selecting a subset from the graph dataset as target nodes and sample nodes from their neighbors through multiple hops to construct smaller computation graphs or blocks. These smaller blocks are repeatedly sampled and passed through the model to update the parameters of the model. While this can reduce memory and computational overhead, it can also lead to new problems in distributed setup. The distributed training of graphs by partitioning the graph across multiple machines can cause communication overhead by frequently fetching large features from other workers. Cai et al. [16] shows that the communication overhead in distributed GNN training can take from 50% to 90% of the training time. The primary contributor to the communication overhead in distributed GNN training is feature communication during the aggregation phase [17]. Another problem is the imbalance of workload. Due to their skewed graph pattern, heterogeneous graph structures make it difficult to evenly distribute the load across workers [18] in multiple compute nodes.
+
+A variety of mini-batch sampling strategies have been proposed in the literature. For instance, GraphSAGE [19] introduced node-wise sampling to limit the number of neighbors aggregated per node. FastGCN [20] and LADIES [21] further refined this idea by employing layer-wise sampling and importance sampling techniques, respectively, to reduce computation while maintaining convergence properties.
+However, at the beginning of each iteration, models use these strategies to create computation graphs that require both local and remote node features.
+The training process stalls while samplers communicate with remote machines to extract remote features.
+
+Some works in the literature aim to specifically mitigate the communication overhead through system-level solutions and making sampling decisions to reduce overhead [22]. Distributed GNN training frameworks like DistDGL [23] caches one-hop halo (ghost) nodes (with node IDs) to avoid communication overhead while constructing the computation block. However, fetching large features from remote partitions significantly contributes to the bottleneck. The P3 system [24] implements pipelining of feature communication with computation to hide latency, DGCL [16] optimizes data transfer primitives (based on workload and network conditions). It introduces a communication planner that uses a storage hierarchy to schedule peer-to-peer transfers. These works are complementary as they use sampling decision biasing, scheduling, and dynamic caching to hide or mitigate communication delays. However, there remains room for a strategy that preemptively avoids as much as communication possible by using the graph computation block itself. Along with hiding communication through pipelining, it is important to reduce the actual communication to effectively reduce the overhead and speed up the training time without impacting the accuracy of the model.
+
+In this paper, we present RapidGNN, a novel distributed GNN training framework that aims to minimize the communication overhead at its source and introduce following innovations:
+
+•
+
+We introduce a deterministic sampling strategy using fixed seeds to generate the complete sequence of mini-batches ahead of the training process, enabling us to create efficient caching and prefetching strategies.
+
+•
+
+We design a novel two-stage feature caching approach using a deterministically precomputed data access pattern. We then use an efficient vector-fetch operation to cache nhotn_{\rm hot} “hot” features in bulk RPC operations. At training time, the majority of the remote nodes can accessed through the cache.
+
+•
+
+We also model a highly efficient asynchronous prefetcher that runs concurrently with the training iterations to prepare mini-batches for the next iteration. The prefetcher effectively pipelines communication with computation and hides communication latency, thus reducing the overall training time.
+
+By incorporating these innovations RapidGNN improves end-to-end training throughput by 2.10×\mathbf{2.10\times} on average over SOTA model GraphSAGE-METIS (up to 2.45×\mathbf{2.45\times} in some settings), cuts remote feature fetches by over
+𝟕𝟓%\mathbf{75\%} fewer, and reduces the sampling and data copy time by over 𝟖𝟐%\mathbf{82\%}, all while matching baseline final accuracy.
+
+We also observe an overall reduction of 𝟐𝟐−𝟐𝟑%\mathbf{22-23\%} in energy consumption during training.
+
+The rest of the paper is organized as follows: Section II provides background on the distributed GNN training, along with related work. Section III illustrates the design of our proposed GNN learning framework. Section IV presents the implementation details of the RapidGNN. The Section V presents extensive experimental evaluations of RapidGNN, and Section VI concludes the paper with insights and future research directions.
+
+II Background and Related Work
+
+II-A Graph Neural Networks
+
+A graph can be represented as G=(V,E)G=(V,E), where V={v1,v2,…,vn}V=\{v_{1},v_{2},\ldots,v_{n}\} is the set of nodes and E⊆V×VE\subseteq V\times V represents the set of edges. Each node viv_{i} contains feature vector xi∈ℝdx_{i}\in\mathbb{R}^{d}. The complete feature space is denoted by X∈ℝn×dX\in\mathbb{R}^{n\times d}. If the graph is labeled, each node viv_{i} has corresponding yiy_{i} from a label set YY.
+In GNN training, the node representation is learned by iterative transformation over aggregated neighboring node features. The computation in a GNN layer can be denoted by:
+
+hv(l+1)=COMB(l)​(hv(l),AGG(l)​({hu(l):u∈η⁡(v)}))h_{v}^{(l+1)}=\text{COMB}^{(l)}\left(h_{v}^{(l)},\text{AGG}^{(l)}\left(\{h_{u}^{(l)}:u\in\eta(v)\}\right)\right)
+
+(1)
+
+Where the feature vector of node vv at layer ll is denoted by hv(l)h_{v}^{(l)} and the set of its neighbors are η⁡(v)\eta(v). The Aggregation function, AGG(l)\text{AGG}^{(l)} gathers information from neighboring nodes. Then the combination function COMB(l)\text{COMB}^{(l)} merges the aggregated features with the features of node vv.
+
+The definition of these functions is arbitrary and dependent on specific GNN architectures (e.g., the weighted sum for aggregation in GCN [25], mean/max pooling with concatenation in GraphSAGE [19]).
+
+II-B Mini-Batch Training and Sampling in GNNs
+
+Full‑batch GNN training [25] quickly exceeds GPU memory on large graphs because each additional layer multiplies the number of reachable neighbors. Researchers, therefore, switch to Mini‑batch Sampling [19], which builds a much smaller computation graph for every iteration.
+
+In literature, various mini-batch sampling strategies have been proposed. Node-wise sampling, as in GraphSAGE [19], samples a fixed number of neighbors per node to reduce neighborhood explosion, where for each node vv at layer ll, a subset η~​(v)=SAMPLE​(η​(v),k)\widetilde{\eta}(v)=\text{SAMPLE}(\eta(v),k) is selected. While it is efficient, it can introduce variance as we mentioned earlier. VR-GCN [26] proposes historical activations as control variates: hv(l)=h~v(l)+hv,hist(l)−h~v,hist(l)h_{v}^{(l)}=\widetilde{h}_{v}^{(l)}+h_{v,\text{hist}}^{(l)}-\widetilde{h}_{v,\text{hist}}^{(l)}. Layer-wise sampling, such as FastGCN [20], samples nodes independently at each layer via importance sampling, while LADIES [21] improves it by enforcing inter-layer connectivity for ensuring meaningful contribution from the sampled nodes. In contrast, subgraph sampling strategies like ClusterGCN [27] and GraphSAINT [28] form mini-batches by extracting entire induced subgraphs. For instance, GraphSAINT uses random walks or edge-based sampling and then normalizes the sample-size and importance weight to ensure unbiased gradient estimation:
+
+∇θℒ​(θ)≈1|V~|​∑v∈V~λv​∇θℒv​(θ)\nabla_{\theta}\mathcal{L}(\theta)\;\approx\;\frac{1}{|\widetilde{V}|}\sum_{v\in\widetilde{V}}\lambda_{v}\,\nabla_{\theta}\mathcal{L}_{v}(\theta)
+
+(2)
+
+Here, we use θ\theta as the model parameters, ℒ⁡(θ)\mathcal{L}(\theta) as the overall loss, and ℒv​(θ)\mathcal{L}_{v}(\theta) as the per-node loss for node vv. Each mini-batch is formed by sampling an induced subgraph V~\widetilde{V} (via random walks or edge-based sampling) and assigning each v∈V~v\in\widetilde{V} an importance weight λv\lambda_{v} to counter the bias.
+
+However, this process can introduce sampling variance as only a subset of neighbors contribute per update and can lead to over-smoothing in deeper layers. As messages propagate through many GNN layers, node feature vectors tend to converge to similar values, effectively washing out local structural differences and hurting downstream discrimination. This issue is addressed by carefully designing the scope and depth of sampling.
+
+II-C Feature Fetching in Distributed GNN Training
+
+In distributed GNN training, the graph dataset is partitioned across multiple machines, with each machine storing a subset of nodes and their features. During training, mini-batches often require multi-hop neighbor features—many of which reside on remote partitions. These features are retrieved via Remote Procedure Calls (RPCs), often synchronously.
+
+Such synchronous remote fetching introduces a significant communication bottleneck. Message passing cannot proceed until all remote features have arrived, which stalls computation and leads to GPU under-utilization. Empirical findings show up to 80% of training time may be spent on communication and serialization [24].
+
+One of the most common ways to address this issue is to use a partitioning algorithm to minimize the number of cuts between the connections among the partitions (edge cuts). METIS [29] is the most widely used partitioning algorithm to minimize edge cuts and balance the edges. It attempts to group the mostly connected nodes (therefore, likely to be in the same mini-batch) together. However, having perfect locality for densely connected graphs is impossible. One way to reduce dependency is to truncate the edges. However, this can alter the performance and accuracy of the model. Frameworks like DistDGL [30] uses the DistGraph abstraction and a distributed key-value store (KVStore). However, feature fetching typically remains on-demand that keeps the stall time high. Moreover, existing models fetches same feature many times during iteration and epochs.
+
+II-D Related Works
+
+Sampling methods have been one of the key approaches to optimizing and scaling the GNN training frameworks. As discussed in Section II.B, the primary design objective of the sampling methods is to scale the GNN training. The more advanced sampling algorithms aim to reduce computational overhead but also indirectly reduce communication overhead in distributed training setups (mainly by reducing the subgraph size). Some sampling strategies aim to reduce communication overhead by limiting the number of remote nodes sampled through locality-aware sampling. Jiang et al. [22] skews the neighbor sampling to prioritize local nodes over remote nodes with careful adjustment and ensures that it does not affect convergence much. However, it still has an impact on overall accuracy, and the sampling probabilities are fixed, so it may not adapt well to various configurations. DGS [31] also follows a similar method but uses an explanation graph to guide the sampling. However, it requires the construction and maintenance of a separate computation graph online that adds to overheads and is subject to the performance of the explanation module.
+
+With graph data distributed across machines, there is very little these strategies can do to limit the communication bottleneck directly. The primary strategy used in these methods to limit communication is partitioning the data using partitioning algorithms like METIS to minimize edge cuts (used in DistDGL[23]) to reduce the dependency on remote partitions. However, limiting the communication between partitions through a partitioning algorithm is an NP-hard problem [32]. Quantization and compression of feature tensors are also used to reduce communication overhead in some works. Sylvie proposed in [33] uses one-bit quantization for gradient and features, AdaQP [34] stochastically quantizes features, embeddings, and gradients into low-precision integers, and in SC-GNN [35] explanation graph is used to prioritize semantically important features. These methods usually have an accuracy trade-off and are subject to rigorous experimental validation. For system-level optimization of communication overhead, the P3 [24] system introduces a pipelining system to hide the communication in the computation background. P3 improves the utilization of resources but does not reduce the total data transferred over the network. Dorlylus [36] is another strategy that offloads GNN training to the CPU and uses asynchronous process management for concurrent executions of the training steps. While using serverless computing for GNN training is innovative, it does not address redundant data transfer over the network.
+
+II-E Baseline GraphSAGE Model
+
+Distributed GNN training frameworks like Deep Graph Library (DGL)[37] usually fetch the features needed for an iteration of training by dispatching on-the-fly fetch requests for features of each node, which can result in frequent and redundant RPC calls that can dominate training time [24]. We aim to reduce the communication overhead by reducing the number of RPC calls by identifying exact data access patterns to cache the most used remote nodes’ features and minimizing epoch times by prefetching future batches, essentially pipelining the loading of the features with training. For our implementation, we use distributed GraphSAGE from DGL to learn a large graph by partitioning it over multiple machines and then using mini-batch training to update the model parameters. The graph is divided in GiG_{i} partitions using Random Partition method[23] or METIS[29]. Each partition is assigned to a training machine and is used by that machine as its local graph partition for running the training process of the GNN and updating the model parameters. The number of training workers and partition should be the same.
+
+After partitioning the partitioned dataset is referenced to the training workers so that each can load their assigned partition. The training device can be both CPU or GPU.
+
+Fig. 1: The working mechanism of baseline GraphSAGE [19] distributed training.
+
+The working mechanism of baseline GraphSAGE distributed training is detailed in Figure 1. In this example, we take two compute nodes for simplicity of execution and explanation. Each machine gets a part of the partitioned graph dataset and stores them in memory. From the partitioned graph, two objects are obtained: the DistGraph and the KV Store.
+
+DistGraph provides an abstraction of the graph partitioning so that the local processes can access the whole graph structure when needed using neighborhood sampler. Mainly, it is used to fetch the neighborhood information of the seed nodes to build the computation blocks. On the other hand, the KV Store stores the features of the local nodes and provides a backend mechanism through which the training process can fetch the features from the remote partition during the feature aggregation phase of the training. This fetching of the remote nodes’ features during training is one of the primary bottlenecks in communication efficiency as the size of the features is quite large and can stack up due to frequent and redundant access requests.
+
+The Reddit dataset provided by DGL comprises 232,965232{,}965 nodes, each represented by a 602602-dimensional feature vector of type float32 [38]. In our profiling run during experiment we found approximately 15,00015{,}000 nodes to be on remote partition per batch operation. To estimate the network footprint of the node feature tensor:
+
+•
+
+Node feature tensor size: 232,965×602×4​ B≈534.7​ MB232{,}965\times 602\times 4\text{ B}\approx 534.7\text{ MB}.
+
+•
+
+Per‐batch transfer (batch size = 1 000, 2‐partition setup, ≈\approx15 000 remote nodes/batch): 15,000×602×4​ B=36,120,000​ B≈34.45​ MiB15{,}000\times 602\times 4\text{ B}=36{,}120{,}000\text{ B}\approx\mathbf{34.45\text{ MiB}}.
+
+•
+
+Batches per epoch: ⌈153,431/1 000⌉=154\lceil 153{,}431/1\,000\rceil={154}
+
+•
+
+Total data per epoch: 154×36.12​ MB≈5.6​ GB154\times 36.12\text{ MB}\approx\mathbf{5.6\text{ GB}}.
+
+This can also increase exponentially when more machines are involved, the dataset is larger and batch size increases over a large number of epochs. This highlights the communication overhead in distributed GNN training, where feature data loading can become a significant bottleneck.
+
+Unlike the methods that have been discussed above which react to communication overhead by partitioning, limiting remote node numbers, and quantization/compression at the cost of accuracy and computation overhead, our novel approach proactively reduces communication volume and redundant data fetching operations by using precomputed feature access patterns. By fixing the seeds, we gain a priori which remote node features will be needed, when they will be needed, and how often they will be needed to design the caching of most used remote nodes in bulk operations and reuse them. The prefetching mechanism then pipelines the feeding of the features to the training process for upcoming batches. This transforms the system from being a reactive, on-demand process to a coordinated pipeline, yielding a reduction in the number of RPC calls over the network, substantial speedup in training, and reduced energy consumption with minimal changes to the GNN architectures.
+
+III RapidGNN
+
+We address the latency caused by the remote fetching of features at training time in Distributed GNN training by implementing RapidGNN, a novel approach that procomputes the remote nodes’ feature access pattern by seed assignment to a random neighbor sampler and uses the precomputed access pattern to preemptively cache the most frequently accessed remote nodes’ features without affecting the training time. It effectively reduces the number of RPC feature fetch calls. It also designs a prefetcher to rapidly supply the features to the training task, thus improving communication efficiency, training time, and energy efficiency.
+
+Algorithm 1  RapidGNN Training Procedure
+
+            1:
+
+          Input: graph GG; fan‑out FF; epochs ℰ\mathcal{E}; cache size nhotn_{\mathrm{hot}}; prefetch window QQ
+
+            2:
+
+          Output: trained parameters θ\theta; per‑epoch time {te}\{t_{e}\}; per‑epoch RPCs {r​p​ce}\{rpc_{e}\}
+
+            3:
+
+          Precompute {ℬe}e=1ℰ\{\mathcal{B}_{e}\}_{e=1}^{\mathcal{E}} with fan‑out FF
+
+            4:
+
+          N←⋃e,iNieN\leftarrow\bigcup_{e,i}N_{i}^{e}; Nremote←N∖NlocalN_{\mathrm{remote}}\leftarrow N\setminus N_{\mathrm{local}}
+
+            5:
+
+          Ncache←TopHot​(Nremote,nhot,freq)N_{\mathrm{cache}}\leftarrow\textit{TopHot}(N_{\mathrm{remote}},\,n_{\mathrm{hot}},\,\textit{freq})
+
+            6:
+
+          Cs←VectorPull​(Ncache)C_{s}\leftarrow\textit{VectorPull}(N_{\mathrm{cache}})
+
+            7:
+
+          for e=1e=1 to ℰ\mathcal{E} do
+
+            8:
+
+            r​p​ce←0rpc_{e}\leftarrow 0; tstart←Clock​()t_{\text{start}}\leftarrow\textit{Clock}()
+
+            9:
+
+            if e<ℰe<\mathcal{E} then
+
+            10:
+
+             Parallel: build CsecC_{\mathrm{sec}} from ℬe+1\mathcal{B}_{e+1}
+
+            11:
+
+            end if
+
+            12:
+
+            Parallel: prefetch next QQ batches
+
+            13:
+
+            for bie∈ℬeb_{i}^{e}\in\mathcal{B}_{e} do
+
+            14:
+
+             GetFeatureFromCache(NieN_{i}^{e})
+
+            15:
+
+             if miss then
+
+            16:
+
+               SyncPull(NieN_{i}^{e}); r​p​ce←r​p​ce+|Nie|rpc_{e}\leftarrow rpc_{e}+|N_{i}^{e}|
+
+            17:
+
+             end if
+
+            18:
+
+             θ←Train​(θ,bie)\theta\leftarrow\textit{Train}(\theta,\,b_{i}^{e})
+
+            19:
+
+            end for
+
+            20:
+
+            if CsecC_{\mathrm{sec}} ready then
+
+            21:
+
+             Cs←CsecC_{s}\leftarrow C_{\mathrm{sec}}
+
+            22:
+
+            end if
+
+            23:
+
+            te←Clock​()−tstartt_{e}\leftarrow\textit{Clock}()-t_{\text{start}}
+
+            24:
+
+          end for
+
+RapidGNN (as discussed in Algorithm 1) reduces epoch training time tet_{\mathrm{e}} and remote RPCs r​p​cerpc_{\mathrm{e}} by combining deterministic sampling with two-stage caching and asynchronous prefetching.
+Mini-batches {ℬe}e=1ℰ\{\mathcal{B}_{e}\}_{e=1}^{\mathcal{E}} are precomputed using fan-out FF, and the complete set of accessed nodes is collected (Line 1)
+
+N=⋃e=1ℰ⋃i=1BNieN=\bigcup_{e=1}^{\mathcal{E}}\bigcup_{i=1}^{B}N^{e}_{i}
+
+(3)
+
+(Line 2-3) Remote nodes are identified as Nremote=N∖NlocalN_{\mathrm{remote}}=N\setminus N_{\mathrm{local}}, and the most frequent nhotn_{\mathrm{hot}} nodes form the cache set
+
+Ncache={n∈Nremote∣freq​(n)​ ranks top-​nhot}.N_{\mathrm{cache}}=\{n\in N_{\mathrm{remote}}\mid\textit{freq}(n)\text{ ranks top-}n_{\mathrm{hot}}\}.
+
+Their features are bulk-fetched via vectorized RPC into a steady cache CsC_{s} (Line 4). The fetching of the features from the cache replaces the default on-the-fly fetching mechanism in DGL.
+
+During the training phase (Line 5-22), for each epoch, a background thread is concurrently launched to precompute a secondary cache CsecC_{\mathrm{sec}} using the mini-batches for the next epoch, ℬe+1\mathcal{B}_{e+1} (Line 8). In parallel, a prefetcher continuously populates a queue (of size QQ) with upcoming batch features (Line 10). For each batch bieb^{e}_{i}, the training loop waits for the prefetched features corresponding to the input nodes NieN^{e}_{i}, resorting to a synchronous pull only when necessary (Line 12-14). The combined features, assembled from the steady cache CsC_{s} and any missing entries, are then transferred to the GPU with the corresponding computational blocks, after which the standard forward and backward passes and parameter updates are executed (Line 16). At the end of each epoch, if the secondary cache CsecC_{\mathrm{sec}} has been successfully computed, it is swapped into CsC_{s}, ensuring that the cache remains adaptive to any changes in the sampling pattern (Line 19). As a result, RapidGNN minimizes the waiting time for RPC calls by serving the majority of feature requests from the cache and via asynchronous prefetching, thereby reducing both the epoch training time, tet_{\mathrm{e}}, and the overall number of redundant RPCs, r​p​cerpc_{\mathrm{e}}, compared with a baseline approach that does not incorporate these techniques.
+
+IV Implementation
+
+RapidGNN integrates remote nodes’ feature caching and asynchronous prefetching mechanism into a scalable distributed GNN training pipeline. We implement our design to augment the DGL framework for mini-batch distributed GNN training. The core operations of RapidGNN can be divided into two phases: (1) an offline precomputation stage that determines the feature access patterns of the training process in advance and (2) the online caching and prefetching mechanism that runs concurrently with the training iterations. They utilize the precomputed feature access pattern to preload remote nodes’ features and hide the feature loading time parallel to the training task.
+
+At the core of the overall architecture is the pre-computation stage, where all workers use a globally shared random seed for neighbor sampling that is fixed using torch.manual provided in the pytorch framework. The seed is systematically varied across epochs and batches using the configuration numbers so that they never repeat throughout the training while maintaining reproducibility. We preserve stochasticity across training by aligning seed generation with epoch and batch indices while maintaining consistency across distributed workers. This precomputation is done offline to the training and is later used in the training to guide the caching and prefetching mechanism. We also ensure that our deterministic sampling does not hurt the convergence of the training.
+
+Proposition 1.
+
+Let ℬe\mathcal{B}_{e} be the mini‑batch produced by running a uniform neighbor sampler on graph GG with fan‑out FF using a pseudorandom generator seeded by
+
+se:=s0+e,s_{e}:=s_{0}+e,
+
+where s0s_{0} is fixed and e=1,2,…,ℰe=1,2,\dots,\mathcal{E}. Assume the PRNG behaves as an ideal uniform source of randomness. Then:
+
+(a)
+
+Each ℬe\mathcal{B}_{e} has exactly the same marginal distribution as a truly random mini‑batch of fan‑out FF.
+
+(b)
+
+For any e≠e′e\neq e^{\prime}, the draws ℬe\mathcal{B}_{e} and ℬe′\mathcal{B}_{e^{\prime}} are independent.
+
+(c)
+
+The stochastic gradient
+
+g⁡(θ,ℬe)=∇θ1|ℬe|​∑v∈ℬeℒv​(θ)g(\theta;\mathcal{B}_{e})\;=\;\nabla_{\theta}\frac{1}{|\mathcal{B}_{e}|}\sum_{v\in\mathcal{B}_{e}}\mathcal{L}_{v}(\theta)
+
+(4)
+
+remains unbiased, i.e., 𝔼⁡[g⁡(θ,ℬe)]=∇θℒ​(θ)\mathbb{E}[\,g(\theta;\mathcal{B}_{e})\,]=\nabla_{\theta}\mathcal{L}(\theta), and has strictly positive variance.
+
+Proof.
+
+(a) A PRNG seeded by ses_{e} is statistically indistinguishable from true i.i.d. uniform bits, so sampling neighbors with it produces exactly the same distribution as on‑the‑fly uniform sampling.
+
+(b) Distinct seeds se≠se′s_{e}\neq s_{e^{\prime}} yield non‑overlapping PRNG streams, hence the bit sequences (and resulting batches) are independent.
+
+(c) Since each ℬe\mathcal{B}_{e} is marginally identical to an ideal random draw, standard mini‑batch SGD theory implies
+
+𝔼⁡[g⁡(θ,ℬe)]=∇θℒ​(θ),Var⁡[g⁡(θ,ℬe)]>0.\mathbb{E}\bigl[g(\theta;\mathcal{B}_{e})\bigr]=\nabla_{\theta}\mathcal{L}(\theta),\quad\mathrm{Var}\bigl[g(\theta;\mathcal{B}_{e})\bigr]>0.
+
+(5)
+
+Independence across epochs then guarantees the usual convergence properties of SGD remain unaltered. The evaluation section provides evidence for the convergence proof.
+∎
+
+We use this seed to run the precomputation offline. We can generate the complete computation block comprising the list of batches within each epoch and the order of the input nodes within them. We get the complete list of nodes per epoch from the precomputed block and identify the remote nodes using the partition book, which contains information on partition ownership. After aggregating the remote node IDs, we count the frequency of their occurrence, as many remote nodes are sampled more than once across the batches of computation blocks. This strategy is mainly the offline precomputation phase that gives us the information needed to guide the rest of the Caching and Prefetching process.
+
+Fig. 2: The working mechanism of RapidGNN
+
+In Figure 2, we provide a high-level schematic overview of the RapidGNN architecture. We show one participating machine in the distributed training as a self-contained unit independently generating a computation block with the sampler using the seed value (Step 1). The double buffer cache uses the generated computation block (Step 2) to cache n-hot remote nodes per epoch (Step 3) from remote machines. The prefetcher uses the precomputed block (Step 4) to fetch the features of the subsequent batches in parallel to the training process. The missing features are retrieved with a fallback mechanism by submitting pull requests to the KV Store (Step 5). The prefetcher prepares the features of future batches, and when requested by the training block, it readily supplies them (Step 6).
+
+Fig. 3: The working mechanism of RapidGNN (Cache Architecture)
+
+Figure 3 demonstrates the cache-building process. To build the cache, we retrieve the node IDs from the computation block (Step 2) and filter out the remote nodes (Step 3.a). Once the access frequencies of the remote nodes are calculated (Step 3.b), the top-nhotn_{\mathrm{hot}} remote nodes are identified as the primary candidates to be cached (Step 3.c). This selection process is critical in keeping the cache effective; rather than caching nodes based solely on static graph topology, we focus on nodes empirically proven to be accessed frequently across mini-batches.
+
+In the next phase, we build the steady cache CsC_{s} by issuing a single, vectorized RPC call to fetch all the feature vectors of all nodes in NcacheN_{\mathrm{cache}} from the remote KV Store (Step 3.d). This bulk feature fetching operation is drastically more efficient than individually identifying remote nodes and issuing separate calls for each. The fetched features are then stored in the primary slot of the double buffer. When the training begins, the sampler generates the batches for all the epochs (as generated in the precomputation), and we spawn the training process and the prefetching process.
+
+Fig. 4: The working mechanism of RapidGNN (Prefetcher)
+
+In parallel to the training process, we build a steady supply of per batch input node features using the prefetcher shown in Figure 4. The prefetcher fetches the features from the cache CsC_{s}. Any cache misses are fetched through the default KV Store (Step 5.b). We queue the prefetch requests for the upcoming batches in the prefetcher (Step 5.a) and get the features of the immediate next batch (Step 5.c). As we have already stored the most used remote node features in the cache, the number of remote calls is drastically reduced. The training loop instantly accesses the data, and the training proceeds as designed (Step 6).
+
+V Evaluation
+
+To evaluate the effectiveness of RapidGNN in reducing training time and communication overhead, we conduct extensive experiments on two benchmark datasets and compare them against the SOTA models. Our evaluation aims to quantify the improvements in training speed, communication reduction, and energy efficiency. We also provide validation of our Proposition 1, showing that the deterministic precomputation does not impact the accuracy of the models.
+
+((a)) OGBN‑Products, batch size 1000
+
+((b)) OGBN‑Products, batch size 2000
+
+((c)) OGBN‑Products, batch size 3000
+
+((d)) Reddit, batch size 1000
+
+((e)) Reddit, batch size 2000
+
+((f)) Reddit, batch size 3000
+
+Fig. 5: Epoch‑time comparison across batch sizes on OGBN‑Products (top) and Reddit (bottom)
+
+V-A Experimental Setup
+
+We perform the experiments on the Reddit (232K nodes, 114.8M edges) and OGBN-Products (2.4M nodes, 123.7M edges) graph datasets, two standard benchmarks for GNN model performance. The properties and statistics of the datasets are detailed in Table I.
+
+TABLE I: Graph and Partitioning Properties of Reddit and OGBN-Products
+
+Property
+Reddit
+OGBN-Products
+
+Graph Statistics
+
+Number of Nodes
+232,965
+2,449,029
+
+Number of Edges
+114,848,857
+123,718,280
+
+Average Degree
+∼\sim492
+∼\sim101
+
+Number of Classes
+50
+47
+
+Feature Dimension
+602
+100
+
+Partitioning Scheme
+
+METIS
+✓
+✓
+
+Random
+✓
+✓
+
+Both datasets are node-classification tasks (e.g., 50 classes for Reddit, 47 classes for OGBN-Products) with input feature dimensions of 602 and 100, respectively. The graphs are partitioned with a Random partition algorithm [19] and METIS that aims to optimize communication with a balanced edge-cut objective. These partition schemes allow for each machine to work with a partition. We allow one halo hop so that each partition’s storage can have the immediate neighbor of its owned node as a ghost node. This is a common practice to reduce communication overhead for one-hop neighborhoods. However, such approaches cannot account for hops and neighborhoods beyond that. The graph datasets used in this work are large enough to benefit from distributed training and have distinct structural properties, such as Reddit being more homogenous, while OGBN-Products have power-law degree distribution, providing a good test for our approach. Each node in these datasets has a high-dimensional feature vector (dense attributes), thus validating the costly feature fetching operation.
+
+We compare our method with three other models - DistDGL GCN [23], GraphSAGE-Random [19], and GraphSAGE METIS [19]. The GCN implementation requires the most expensive feature fetching operations as it does not use neighborhood sampling. GraphSAGE-Random does not use any optimization at the partition phase, while GraphSAGE-METIS optimizes communication overhead by balancing edges using METIS at the partition phase.
+
+We use Chameleon Cloud [39] GPU nodes to conduct the experiments which are specified in Table II.
+
+TABLE II: Compute Node specifications for RapidGNN training
+
+Component
+
+Specification
+
+Platform
+
+Chameleon Cloud
+
+Processor
+
+2× Intel Xeon E5-2670 v3 (12 cores each, 48 threads total)
+
+Memory
+
+128 GiB RAM
+
+GPU
+
+2× NVIDIA Tesla P100
+
+GPU Memory
+
+16 GiB per GPU
+
+Storage
+
+400–1000 GB local SSD
+
+Network
+
+10 Gbps Ethernet
+
+Operating System
+
+Ubuntu 22.04 LTS
+
+The RapidGNN and SOTA models run on identical hardware and software environments and use the exact sampling fan-out configuration and hyper-parameters. RapidGNN is implemented as described in Section IV, with the cache size tuned from nhot=25n_{\text{hot}}=25K nodes to nhot=200n_{\text{hot}}=200K, corresponding to roughly the top 15% of remote nodes in each case—determined via a short profiling run). For the prefetcher, we set queue length Q=3Q=3 batches to balance between latency hiding and memory footprint, which is subject to hardware capabilities and can be tuned according to the machine’s configuration.
+
+We train for multiple epochs in all experiments and report per-epoch performance metrics. We use the Nvidia NVML [40] and psutils [41] libraries to measure the CPU and GPU metrics during training.
+
+V-B Training Time and Throughput
+
+Epoch Time Speedup
+
+RapidGNN delivers substantial acceleration across the datasets and all batch sizes. Table III reports the speedup factors relative to GCN, GraphSAGE-METIS, and GraphSAGE-Random. Averaged over six configurations, RapidGNN is 1.84×\times faster than GCN and 2.10×\times faster than GraphSAGE-METIS. The most significant single gain—5.76×\times over GraphSAGE-Random—occurs on OGBN-Products at batch size 1000, while Reddits sees up to 5.18×\times over GraphSAGE-Random at batch size 2000. Figure 5 shows the detailed per-epoch time for these configurations. It shows RapidGNN consistently outperforms GCN, GraphSAGE-Random, and GraphSAGE-METIS throughout the whole training.
+The improvement comes from dramatically reducing the waiting time for on-demand feature fetching and using the prefetcher to feed the features to training. GraphSAGE-Random performs the worst as without any heuristic to guide the partitioning, almost every single edge can be a cross-partition edge, thus incurring massive communication. The initial spike consistently seen across all instances of RapidGNN is due to the initial warm-up phase when the prefetcher is empty and the dip at the tail is due to the absence of any more batches to prefetch.
+
+TABLE III: Speedup of RapidGNN over SOTA models
+
+Dataset
+Batch Size
+GCN
+GraphSAGE
+
+METIS
+Random
+
+OGBN-Products
+1000
+1.50
+1.74
+5.76
+
+2000
+1.56
+1.79
+5.72
+
+3000
+1.46
+2.11
+5.47
+
+Reddit
+1000
+2.23
+2.21
+5.14
+
+2000
+2.17
+2.36
+5.18
+
+3000
+2.16
+2.45
+4.80
+
+Average Speedup
+1.84×
+2.10×
+5.34×
+
+((a)) OGBN-Products
+
+((b)) Reddit
+
+Fig. 6: Sampling + data copy time distributions for GCN, RapidGNN, and GraphSAGE variants.
+
+Sampling + Data Copy Time
+
+To understand the results found in the previous observation, we measure the time spent to sample and copy the data required for training to the device. Figure 6 presents boxplots of the sampling + data copy phase for each method on OGBN-Products (panel a) and Reddit (panel b). RapidGNN consistently achieves the lowest median and tightest interquartile range: under 1s on OGBN-Products and below 1.4s on Reddit across all batch sizes. By contrast, GCN’s median exceeds 5s (OGBN-Products) and climbs from 8s to over 13s (Reddit), while GraphSAGE‐based methods remain in the 2–3s range with broader variance and frequent high‐latency outliers.
+
+On Reddit at batch size 1000, RapidGNN reduces mean copy time by 89.2% versus GCN and by 34.6% versus GraphSAGE-METIS; at batch size 3000 the reductions are 88.3 % and 51.3%, respectively. On OGBN-Products (batch size 1000), feature copy time drops by 83.2% versus GCN and 68% versus GraphSAGE-METIS. Averaged over all six cases, RapidGNN cuts sampling + data copy overhead by 82.3% against GCN and 52.2% against GraphSAGE-METIS, directly contributing to the epoch‐time gains above. The tight distribution observed in our implementation indicates that it has removed much of the randomness and spikes from the data loading phase by steadily supplying the features to the training process. Nearly every batch is ready when required, leading to consistently low latency.
+
+V-C Communication Reduction and Feature Reuse
+
+Then, we analyze RapidGNN’s communication efficiency in reducing the number of calls for remote feature fetching and the volume of data transferred over the network. We tally the frequency of access of remote nodes’ features and cache the most frequently used remote nodes in an epoch according to the frequency distribution. Figure 7 shows the distribution of how often each remote node’s feature is fetched during training (binned by midpoint frequency). Roughly 60,000 nodes are accessed with very low frequency (midpoint = 189), and fewer than 5,000 nodes exceed a frequency of 1400, demonstrating that a small fraction of “hot” nodes account for most remote requests.
+
+Figure 8 quantifies the impact of cache size on remote‐fetch volume. At a small cache of 25,000 nodes, large batches (3000) incur over 1.7 million remote fetches per epoch, whereas smaller batches (1000) still see roughly 1.2 million. As cache size grows to 200,000, fetch counts drop to  0.35 million (batch 1000),  0.45 million (batch 2000), and  0.80 million (batch 3000). This nearly linear decrease confirms that caching the top‐frequency nodes—identified in Figure 7—substantially reduces communication overhead, with larger caches yielding diminishing returns as the long tail thins out.
+
+Fig. 7: Frequency distribution of remote feature accesses per node (midpoint of range on the x-axis). Most nodes are fetched only a handful of times, indicating a long-tail reuse pattern.
+
+Fig. 8: Average number of remote feature fetches per epoch versus cache size
+
+Figure 9(a) confirms that a very small hot‐node cache captures the lion’s share of reuse: with only 25,000 entries (≈1%\approx 1\% of the graph), the reuse ratio exceeds 78% for batch size 1000 and 73% for batch size 3000. Increasing the cache to 50,000 or 100,000 nodes yields only marginal changes in reuse (±2%\pm 2\%), and even a 200,000-node cache—eight times larger—only shifts the reuse-ratio by another 7–8%. The decrease in reuse ratio reflects the long-tail distribution of feature requests: after caching the core “hot” set, each extra node contributes very little additional reuse.
+
+Despite these shifts in reuse, average epoch time (Fig. 9(b)) remains essentially flat across all cache sizes and batch configurations, varying by less than 5% in most cases. This stability indicates that further cache expansion does not translate into measurable runtime gains once the core hot-node set is stored. In practice, one can provision a cache of 50,000–100,000 nodes to achieve near-peak reuse while minimizing memory overhead without losing epoch throughput. However, that stability is mainly due to optimization at the prefetcher level, which hides the latency of fetching the features behind the training time. Therefore, the primary contribution of caching is in reducing the number of redundant feature fetching instead of directly reducing the epoch time, as shown in Figure 8.
+
+((a)) Reuse Ratio across Cache Sizes
+
+((b)) Average Epoch Time across Cache Sizes
+
+Fig. 9: Comparison of Reuse Ratio and Average Epoch Time for Different Cache Sizes
+
+We also instrument the system to count the number of RPC remote feature fetch calls and data transferred per batch. We mainly compare this against the GraphSAGE-METIS as it is the most superior out of the SOTA models from the previous evaluation of epoch time and throughput. RapidGNN demonstrates a significant reduction in the average number of RPC feature calls per batch and the amount of data transferred, which is averaged over multiple batch sizes over 40 epochs. Figure 10(a) and Figure 10(b) compare the Data transferred per batch and the Number of RPC feature calls per batch, respectively, for RapidGNN and GraphSAGE-METIS.
+
+RapidGNN reduces the volume of transferred data and the number of RPC calls by 4×\times. We can also see that the number of RPC feature calls for remote nodes directly correlates to the volume of data transferred from these two figures. Essentially, by reusing the remote nodes’ features and using the precomputed access pattern, the cache can reduce the number of dispatched feature calls to the remote feature store by 4×\times, thus reducing the data volume.
+
+V-D Resource Usage and Energy Efficiency
+
+Along with reducing communication overhead and training time, RapidGNN also improves energy efficiency. We measure the energy consumption for batch size 1000 for OGBN-Products dataset over 40 epochs and averaged it in Table IV.
+
+((a)) Data transferred
+
+((b)) RPC calls
+
+Fig. 10: Comparison of per‐batch data and RPC calls.
+
+TABLE IV: Performance comparison between RapidGNN and GraphSAGE-METIS.
+
+Metric
+RapidGNN
+GraphSAGE-METIS
+Difference
+
+RPC Calls
+522,230
+2,129,287
+∼\sim4×\times fewer
+
+Data Transferred
+199 MB
+812 MB
+∼\sim4×\times less
+
+CPU Memory
+5.15 GB
+2.68 GB
+∼\sim2×\times higher
+
+GPU Energy
+376 J
+487 J
+23% less
+
+Total Energy
+385 J
+491 J
+22% less
+
+Though the caching of the features increases the CPU memory usage, RapidGNN consumes about 376J of GPU energy per epoch compared to 487J in baseline (23% reduction). The total system energy (including CPU) showed a similar 22% improvement. This stems from two factors: Shorter execution time – the faster the training completes an epoch, the less time the hardware draws power; and Less active communication – network interfaces and CPU cores spend less time busy-waiting or handling RPCs, which lowers their energy usage. By cutting redundant work, RapidGNN speeds up training and translates those savings into lower energy consumption.
+
+V-E Convergence Evidence
+
+To verify that our fixed‐seed sampling, caching, and asynchronous prefetching preserve standard SGD convergence, we compare epoch‐wise training accuracy of RapidGNN against the baselines in Figure 11.
+
+((a)) OGBN‑Products, batch size 1000
+
+((b)) OGBN‑Products, batch size 2000
+
+((c)) OGBN‑Products, batch size 3000
+
+((d)) Reddit, batch size 1000
+
+((e)) Reddit, batch size 2000
+
+((f)) Reddit, batch size 3000
+
+Fig. 11: Training accuracy across batch sizes on OGBN‑Products (top three) and Reddit (bottom three).
+
+In all six configurations, RapidGNN’s accuracy curves rapidly rise and plateau at the same level as the baselines. We observe no signs of slowed convergence or increased variance due to deterministic sampling or cache‐guided prefetching. These results empirically confirm Proposition 1: fixing the PRNG seed and employing a hot‐node cache do not bias or destabilize the stochastic gradient estimates, preserving the convergence guarantees of standard mini-batch SGD.
+
+VI Conclusion
+
+We present RapidGNN, an access pattern-based cache optimization method and prefetching technique for distributed GNN training. It significantly improves communication overhead and training time without compromising the model’s accuracy by actively reducing communication and reusing features. Our implementation requires minimal changes within the DistDGL framework and uses existing modules to build the RapidGNN architecture while gaining substantial improvement. On two respective benchmark graphs, we demonstrate significantly better epoch time (reduction in overall training time) and reduction of communication overhead without affecting accuracy. In the future, we also plan to extend this model to other GNN architectures, as our method does not require any modification to existing architecture. We also plan to analyze the performance and energy consumption trade-offs further and design predictive system-level optimizations to increase communication efficiency with minimum memory footprint.
+
+References
+
+[1]
+
+J. Gilmer, S. S. Schoenholz, P. F. Riley, O. Vinyals, and G. E. Dahl, “Neural message passing for quantum chemistry,” in International conference on machine learning. PMLR, 2017, pp. 1263–1272.
+
+[2]
+
+J. Xiong, Z. Xiong, K. Chen, H. Jiang, and M. Zheng, “Graph neural networks for automated de novo drug design,” Drug discovery today, vol. 26, no. 6, pp. 1382–1393, 2021.
+
+[3]
+
+X.-S. Li, X. Liu, L. Lu, X.-S. Hua, Y. Chi, and K. Xia, “Multiphysical graph neural network (mp-gnn) for covid-19 drug design,” Briefings in bioinformatics, vol. 23, no. 4, p. bbac231, 2022.
+
+[4]
+
+J. Jumper, R. Evans, A. Pritzel, T. Green, M. Figurnov, O. Ronneberger, K. Tunyasuvunakool, R. Bates, A. Žídek, A. Potapenko et al., “Highly accurate protein structure prediction with alphafold,” nature, vol. 596, no. 7873, pp. 583–589, 2021.
+
+[5]
+
+K. Jha, S. Saha, and H. Singh, “Prediction of protein–protein interaction using graph neural networks,” Scientific Reports, vol. 12, no. 1, p. 8360, 2022.
+
+[6]
+
+M. Réau, N. Renaud, L. C. Xue, and A. M. Bonvin, “Deeprank-gnn: a graph neural network framework to learn patterns in protein–protein interfaces,” Bioinformatics, vol. 39, no. 1, p. btac759, 2023.
+
+[7]
+
+P. Reiser, M. Neubert, A. Eberhard, L. Torresi, C. Zhou, C. Shao, H. Metni, C. van Hoesel, H. Schopmans, T. Sommer et al., “Graph neural networks for materials science and chemistry,” Communications Materials, vol. 3, no. 1, p. 93, 2022.
+
+[8]
+
+S. Batzner, A. Musaelian, L. Sun, M. Geiger, J. P. Mailoa, M. Kornbluth, N. Molinari, T. E. Smidt, and B. Kozinsky, “E (3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials,” Nature communications, vol. 13, no. 1, p. 2453, 2022.
+
+[9]
+
+A. Bessadok, M. A. Mahjoub, and I. Rekik, “Graph neural networks in network neuroscience,” IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 45, no. 5, pp. 5833–5848, 2022.
+
+[10]
+
+X. Kan, H. Cui, J. Lukemire, Y. Guo, and C. Yang, “Fbnetgen: Task-aware gnn-based fmri analysis via functional brain network generation,” in International Conference on Medical Imaging with Deep Learning. PMLR, 2022, pp. 618–637.
+
+[11]
+
+J. Shlomi, P. Battaglia, and J.-R. Vlimant, “Graph neural networks in particle physics,” Machine Learning: Science and Technology, vol. 2, no. 2, p. 021001, 2020.
+
+[12]
+
+T. Bilot, N. El Madhoun, K. Al Agha, and A. Zouaoui, “Graph neural networks for intrusion detection: A survey,” IEEE Access, vol. 11, pp. 49 114–49 139, 2023.
+
+[13]
+
+L. Backstrom, P. Boldi, M. Rosa, J. Ugander, and S. Vigna, “Four degrees of separation,” in Proceedings of the 4th annual ACM Web science conference, 2012, pp. 33–42.
+
+[14]
+
+Meta Platforms, Inc., “Meta reports fourth quarter and full year 2024 results,” January 2025, accessed: 2025-04-29. [Online]. Available: https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx
+
+[15]
+
+A. Ching, S. Edunov, M. Kabiljo, D. Logothetis, and S. Muthukrishnan, “One trillion edges: Graph processing at facebook-scale,” Proceedings of the VLDB Endowment, vol. 8, no. 12, pp. 1804–1815, 2015.
+
+[16]
+
+Z. Cai, X. Yan, Y. Wu, K. Ma, J. Cheng, and F. Yu, “Dgcl: An efficient communication library for distributed gnn training,” in Proceedings of the Sixteenth European Conference on Computer Systems, 2021, pp. 130–144.
+
+[17]
+
+Y. Shao, H. Li, X. Gu, H. Yin, Y. Li, X. Miao, W. Zhang, B. Cui, and L. Chen, “Distributed graph neural network training: A survey,” ACM Computing Surveys, vol. 56, no. 8, pp. 1–39, 2024.
+
+[18]
+
+A. Raval, R. Nasre, V. Kumar, S. Vadhiyar, K. Pingali et al., “Dynamic load balancing strategies for graph applications on gpus,” arXiv preprint arXiv:1711.00231, 2017.
+
+[19]
+
+W. Hamilton, Z. Ying, and J. Leskovec, “Inductive representation learning on large graphs,” Advances in neural information processing systems, vol. 30, 2017.
+
+[20]
+
+J. Chen, T. Ma, and C. Xiao, “Fastgcn: fast learning with graph convolutional networks via importance sampling,” arXiv preprint arXiv:1801.10247, 2018.
+
+[21]
+
+D. Zou, Z. Hu, Y. Wang, S. Jiang, Y. Sun, and Q. Gu, “Layer-dependent importance sampling for training deep and large graph convolutional networks,” Advances in neural information processing systems, vol. 32, 2019.
+
+[22]
+
+P. Jiang and M. A. Rumi, “Communication-efficient sampling for distributed training of graph convolutional networks,” arXiv preprint arXiv:2101.07706, 2021.
+
+[23]
+
+D. Zheng, C. Ma, M. Wang, J. Zhou, Q. Su, X. Song, Q. Gan, Z. Zhang, and G. Karypis, “Distdgl: Distributed graph neural network training for billion-scale graphs,” in 2020 IEEE/ACM 10th Workshop on Irregular Applications: Architectures and Algorithms (IA3). IEEE, 2020, pp. 36–44.
+
+[24]
+
+S. Gandhi and A. P. Iyer, “P3: Distributed deep graph learning at scale,” in 15th {\{USENIX}\} Symposium on Operating Systems Design and Implementation ({\{OSDI}\} 21), 2021, pp. 551–568.
+
+[25]
+
+T. N. Kipf and M. Welling, “Semi-supervised classification with graph convolutional networks,” arXiv preprint arXiv:1609.02907, 2016.
+
+[26]
+
+J. Chen, J. Zhu, and L. Song, “Stochastic training of graph convolutional networks with variance reduction,” arXiv preprint arXiv:1710.10568, 2017.
+
+[27]
+
+W.-L. Chiang, X. Liu, S. Si, Y. Li, S. Bengio, and C.-J. Hsieh, “Cluster-gcn: An efficient algorithm for training deep and large graph convolutional networks,” in Proceedings of the 25th ACM SIGKDD international conference on knowledge discovery & data mining, 2019, pp. 257–266.
+
+[28]
+
+H. Zeng, H. Zhou, A. Srivastava, R. Kannan, and V. Prasanna, “Graphsaint: Graph sampling based inductive learning method,” arXiv preprint arXiv:1907.04931, 2019.
+
+[29]
+
+G. Karypis and V. Kumar, “A fast and high quality multilevel scheme for partitioning irregular graphs,” SIAM Journal on scientific Computing, vol. 20, no. 1, pp. 359–392, 1998.
+
+[30]
+
+Z. Zhang, Z. Luo, and C. Wu, “Two-level graph caching for expediting distributed gnn training,” in IEEE INFOCOM 2023-IEEE Conference on Computer Communications. IEEE, 2023, pp. 1–10.
+
+[31]
+
+X. Wan, K. Chen, and Y. Zhang, “Dgs: Communication-efficient graph sampling for distributed gnn training,” in 2022 IEEE 30th International Conference on Network Protocols (ICNP). IEEE, 2022, pp. 1–11.
+
+[32]
+
+C. Bazgan, K. Casel, and P. Cazals, “Dense graph partitioning on sparse and dense graphs,” Journal of Computer and System Sciences, p. 103619, 2025.
+
+[33]
+
+M. Zhang, Q. Hu, P. Sun, Y. Wen, and T. Zhang, “Boosting distributed full-graph gnn training with asynchronous one-bit communication,” arXiv preprint arXiv:2303.01277, 2023.
+
+[34]
+
+B. Wan, J. Zhao, and C. Wu, “Adaptive message quantization and parallelization for distributed full-graph gnn training,” Proceedings of Machine Learning and Systems, vol. 5, pp. 203–218, 2023.
+
+[35]
+
+J. Wang, Y. Wu, and D. Wang, “Sc-gnn: A communication-efficient semantic compression for distributed training of gnns,” in Proceedings of the 61st ACM/IEEE Design Automation Conference, 2024, pp. 1–6.
+
+[36]
+
+J. Thorpe, Y. Qiao, J. Eyolfson, S. Teng, G. Hu, Z. Jia, J. Wei, K. Vora, R. Netravali, M. Kim et al., “Dorylus: Affordable, scalable, and accurate {\{GNN}\} training with distributed {\{CPU}\} servers and serverless threads,” in 15th USENIX Symposium on Operating Systems Design and Implementation (OSDI 21), 2021, pp. 495–514.
+
+[37]
+
+M. Wang, D. Zheng, Z. Ye, Q. Gan, M. Li, X. Song, J. Zhou, C. Ma, L. Yu, Y. Gai et al., “Deep graph library: A graph-centric, highly-performant package for graph neural networks,” arXiv preprint arXiv:1909.01315, 2019.
+
+[38]
+
+DGL Team, “RedditDataset — DGL 2.5 documentation,” https://tinyurl.com/58u8tjsr, 2024, accessed: 2025-04-24.
+
+[39]
+
+K. Keahey, J. Anderson, Z. Zhen, P. Riteau, P. Ruth, D. Stanzione, M. Cevik, J. Colleran, H. S. Gunawi, C. Hammock, J. Mambretti, A. Barnes, F. Halbach, A. Rocha, and J. Stubbs, “Lessons learned from the chameleon testbed,” in Proceedings of the 2020 USENIX Annual Technical Conference (USENIX ATC ’20). USENIX Association, July 2020.
+
+[40]
+
+NVIDIA, “NVIDIA Management Library (NVML),” https://tinyurl.com/35x5pmzf, 2024, accessed: 2025-04-24.
+
+[41]
+
+psutil, “psutil 7.0.0,” https://tinyurl.com/35x5pmzf, 2024, accessed: 2025-04-24.
+
+    Experimental support, please
+    view the build logs
+    for errors. Generated by
+
+        L
+        A
+        T
+        E
+
+      xml
+
+    .
+
+Instructions for reporting errors
+
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+
+Click the "Report Issue" (
+
+          ) button, located in the page header.
+
+Tip: You can select the relevant text first, to include it in your report.
+
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+
+        We gratefully acknowledge support from our major funders,
+        member institutions, ,
+        and all contributors.
+
+        About ·
+        Help ·
+        Contact ·
+        Subscribe ·
+        Copyright ·
+        Privacy ·
+        Accessibility ·
+        Operational Status (opens in new tab)

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+from ..core.report_projection import report_card_rows
+from ..core.report_adoption import card_available_for_report, report_adoption_state
 
 from ..core.report_wording import (
     INCOMPLETE_REVIEW_LABELS, LEGACY_REVIEW_SUMMARIES, NO_EFFECTIVE_EVIDENCE,
@@ -18,13 +20,14 @@ def concise_conclusions(data, cards, card_numbers, card_works, *, readable, labe
     points = data["points"].get("novelty_points", [])
     report = data["report"]
     conclusions = {row.get("novelty_point_id"): row for row in report.get("conclusions", [])}
-    rows = [*(data.get("reviews", {}).get("card_reviews") or []),
-            *(report.get("partial_card_reviews") or [])]
+    rows = report_card_rows(data)
     overview, sections = [], []
     for index, point in enumerate(points, 1):
         pid = point.get("point_id")
         point_cards = {c["card_id"]: c for c in cards if c.get("novelty_point_id") == pid}
         conclusion = conclusions.get(pid, {})
+        adoption = report_adoption_state(data, conclusion or {"novelty_point_id": pid})
+        available = {cid for cid in point_cards if card_available_for_report(cid, adoption)}
         verdict = label(conclusion) if conclusion else "尚未形成结论"
         narrative = summary(conclusion, has_cards=bool(point_cards)) if conclusion else ""
         placeholders = {*LEGACY_REVIEW_SUMMARIES, NO_EFFECTIVE_EVIDENCE + "。",
@@ -44,24 +47,33 @@ def concise_conclusions(data, cards, card_numbers, card_works, *, readable, labe
 
         # Only current-point, accepted-card reviews may contribute prose. Legacy
         # point-shaped single-card results are read without promoting their verdict.
-        local = [r for r in rows if r.get("card_id") in point_cards
+        local = [r for r in rows if r.get("card_id") in available
                  and r.get("novelty_point_id") == pid
                  and (r.get("review") or {}).get("novelty_point_id") == pid]
         completed = [r for r in local if r.get("status", "completed") == "completed"
                      and r["review"].get("status") == "reviewed"]
-        sources = [conclusion, *(r["review"] for r in completed)]
+        # A completed point owns its comparisons. Only unfinished summaries may
+        # display validated partial comparisons, clearly below the point status.
+        if report.get("sources") is not None:
+            sources = ([r["review"] for r in completed]
+                       if conclusion.get("incomplete_reason") in {"technical_error", "budget_exhausted"}
+                       else [conclusion])
+        else:
+            sources = [conclusion, *(r["review"] for r in completed)]
         work_numbers = {}
         for cid in point_cards:
+            if cid not in available:
+                continue
             for wid in card_works.get(cid, set()) - {None, ""}:
                 work_numbers.setdefault(wid, set()).add(card_numbers[cid])
         for source in sources:
             for work in source.get("highly_relevant_works") or []:
                 for cid in work.get("card_ids") or []:
-                    if cid in point_cards:
+                    if cid in available:
                         work_numbers.setdefault(work.get("work_id"), set()).add(card_numbers[cid])
             for evidence in source.get("review_evidence") or []:
                 cid = evidence.get("origin_card_id")
-                if cid in point_cards:
+                if cid in available:
                     work_numbers.setdefault(evidence.get("work_id"), set()).add(card_numbers[cid])
 
         entries = {}
@@ -93,6 +105,15 @@ def concise_conclusions(data, cards, card_numbers, card_works, *, readable, labe
             else:
                 title = f"**未关联展示编号的文献（work_id: {key[1] or '未记录'}）**"
             lines = [title]
+            unadopted = ids - available
+            if unadopted:
+                lines.append("本次点级评审未采用" + ("该文献的部分单卡判断" if ids & available else "该文献的单卡判断")
+                             + "；原单卡记录保留供审计，不作为本次结论依据。")
+                if not ids & available:
+                    point_text.append("\n\n".join(lines))
+                    continue
+                group = [c for c in group if c["card_id"] in available]
+                ids &= available
             if not isinstance(key, int):
                 lines.append("文献身份与展示编号的关联缺失或不唯一；保留原始标识待核对。")
             contributions = _unique(readable(c.get("main_contribution") or "") for c in group)

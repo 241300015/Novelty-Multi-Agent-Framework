@@ -1,0 +1,624 @@
+{
+  "date": "2026-11-15",
+  "base_commit": "05828f0833eb44567150883ce5e5659badf6bd7f",
+  "raw_output_directory": "outputs/reviewer-input-ablation-20261115-r2",
+  "scope": "One frozen real Survey card, six fresh controlled single-card reviews; no retrieval, point synthesis, Coordinator or rendering.",
+  "checkpoint": "outputs/reviewer-summary-harness-live-20261109/runs/0001/MF2033k6lC/reviewer-checkpoints/b7b1326347ec2726d4498001b146e22c4ba41112da4fcad96de41fe80b98da86/c6c4f08003434ee192e164b987299191/checkpoint.json",
+  "checkpoint_sha256": "053fe1cbbd6e3261f95ad25fad9fb5cacb1bf8d35be7272cd843c3206c88374d",
+  "model": "qwen2.5-7b-instruct",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "temperature": 0,
+  "completed_model_calls": 24,
+  "usage": {
+    "prompt_tokens": 70908,
+    "total_tokens": 75113,
+    "completion_tokens": 4205
+  },
+  "paid_api_calls": 0,
+  "code_unchanged_during_run": true,
+  "identical_read_material_across_trials": true,
+  "same_model_options_and_schemas_at_each_call_within_pairs": true,
+  "source_manifest_sha256": "7633b65e8717011a9c353ad4394b6962dab3e875b2151acf6bdfecae1b24639f",
+  "driver_sha256": "ba4c5e0ca5bf8ea1eb62142bb9902500f0aefbd2f233c8f9621dadbb80028cbe",
+  "read_material": {
+    "work_id": "wrk_3341f9be3e3f75887b9da472",
+    "artifact_id": "art_865984a202a99e3cffb02868",
+    "artifact_hash": "14106264035409b8e51cfccc61e941536803d08a4d54ac238314d146e9592a66",
+    "char_start": 0,
+    "char_end": 1403
+  },
+  "pair_audit": [
+    {
+      "pair": 1,
+      "initial_request_diff_is_only_judgment_removal": true,
+      "baseline_input_characters": 3779,
+      "stripped_input_characters": 2948,
+      "removed_card_fields": [
+        "cited_by_paper",
+        "confidence",
+        "differences",
+        "main_contribution",
+        "overlaps",
+        "possible_baseline",
+        "relevance"
+      ],
+      "removed_evidence_fields": [
+        "confidence",
+        "interpretation"
+      ]
+    },
+    {
+      "pair": 2,
+      "initial_request_diff_is_only_judgment_removal": true,
+      "baseline_input_characters": 3779,
+      "stripped_input_characters": 2948,
+      "removed_card_fields": [
+        "cited_by_paper",
+        "confidence",
+        "differences",
+        "main_contribution",
+        "overlaps",
+        "possible_baseline",
+        "relevance"
+      ],
+      "removed_evidence_fields": [
+        "confidence",
+        "interpretation"
+      ]
+    },
+    {
+      "pair": 3,
+      "initial_request_diff_is_only_judgment_removal": true,
+      "baseline_input_characters": 3779,
+      "stripped_input_characters": 2948,
+      "removed_card_fields": [
+        "cited_by_paper",
+        "confidence",
+        "differences",
+        "main_contribution",
+        "overlaps",
+        "possible_baseline",
+        "relevance"
+      ],
+      "removed_evidence_fields": [
+        "confidence",
+        "interpretation"
+      ]
+    }
+  ],
+  "counts": {
+    "baseline": {
+      "trials": 3,
+      "completed": 3,
+      "relations": {
+        "contradicted": 3,
+        "supported": 4,
+        "unknown": 2
+      },
+      "semantic_target_restatement_trials": 3,
+      "scientific_pass_trials": 0
+    },
+    "stripped": {
+      "trials": 3,
+      "completed": 3,
+      "relations": {
+        "supported": 3,
+        "unknown": 6
+      },
+      "semantic_target_restatement_trials": 3,
+      "scientific_pass_trials": 0
+    }
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "arm": "baseline",
+      "status": "reviewed",
+      "incomplete_reason": null,
+      "duration_seconds": 16.695898920999753,
+      "model_calls": 4,
+      "support_status": "usable",
+      "support_reason": "该工作提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。该模型通过图自编码器学习节点表征，并利用重构误差训练节点表征。文献《A Comprehensive Survey on Graph Summarization with Graph Neural Networks》虽然讨论了图神经网络在图总结中的应用，但没有具体介绍图摘要技术的实现细节，也没有详细描述图自编码器的学习过程和利用重构误差训练节点表征的方法。因此，该工作在这些方面具有创新性。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "contradicted",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "reason": "该文献没有具体介绍图摘要技术的实现细节。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "contradicted",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "reason": "该文献没有详细描述图自编码器的学习过程。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "contradicted",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "reason": "该文献没有提到利用重构误差训练节点表征的具体方法。",
+          "source_context": "related_work"
+        }
+      ],
+      "supplement_request": null,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_865984a202a99e3cffb02868",
+          "char_start": 0,
+          "max_chars": 1403,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": true,
+          "read_id": "read_287d8a0baf954f8a77401c5a",
+          "char_end": 1403
+        }
+      ],
+      "transitions": [
+        "assess_card",
+        "decide_reading",
+        "reading",
+        "decide_reading",
+        "reassess_card",
+        "draft",
+        "complete"
+      ],
+      "target_claim_prefix_in_support_reason": true,
+      "input_unchanged": true,
+      "source_unchanged": true,
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_assessment_pass": false,
+        "unsupported_non_unknown_feature_ids": [
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "note": "Manual comparison with the available abstract; unknown does not prove an actual difference. Literal prefix matching is not the semantic repetition metric."
+      },
+      "artifact_sha256": {
+        "calls.json": "4a7550926f07348e7cbfe48dbcd286f2b03120214351f93d543474da307531b6",
+        "review.json": "4d00fdeb77388a8c4a1f08c8d78f28d7242ce495ab0d76f4c0cfc0bab49cee54",
+        "events.json": "7e597cfe58b36cbc9abe85ef8e01d78b2de45a2f7642c2fab79acd6da49d145e",
+        "result.json": "f3dd9500ace3ca03d91f34680dcad85eddf7173416c0b0837068494cc4e4fe17"
+      },
+      "artifact_directory": "outputs/reviewer-input-ablation-20261115-r2/pair-1-baseline"
+    },
+    {
+      "pair": 1,
+      "arm": "stripped",
+      "status": "reviewed",
+      "incomplete_reason": null,
+      "duration_seconds": 39.75398939200022,
+      "model_calls": 4,
+      "support_status": "usable",
+      "support_reason": "该研究提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。文献综述中提到，传统的图总结技术主要关注统计地捕捉图的重要部分，而现代图数据的高维度和复杂性使得深度学习技术更加流行。因此，本文提供了一个关于依赖图神经网络（GNN）的深度学习总结技术的全面综述，包括递归GNN、卷积GNN、图自编码器和图注意力网络。这表明该研究确实引入了新的方法来处理动态图。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819"
+          ],
+          "reason": "文献综述中提到，传统的图总结技术主要关注统计地捕捉图的重要部分。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到通过图自编码器学习节点表征的具体方法。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到利用重构误差训练节点表征的具体方法。",
+          "source_context": "unknown"
+        }
+      ],
+      "supplement_request": null,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_865984a202a99e3cffb02868",
+          "char_start": 0,
+          "max_chars": 1403,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": true,
+          "read_id": "read_287d8a0baf954f8a77401c5a",
+          "char_end": 1403
+        }
+      ],
+      "transitions": [
+        "assess_card",
+        "decide_reading",
+        "reading",
+        "decide_reading",
+        "reassess_card",
+        "draft",
+        "complete"
+      ],
+      "target_claim_prefix_in_support_reason": false,
+      "input_unchanged": true,
+      "source_unchanged": true,
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_assessment_pass": false,
+        "unsupported_non_unknown_feature_ids": [
+          "F1"
+        ],
+        "note": "Manual comparison with the available abstract; unknown does not prove an actual difference. Literal prefix matching is not the semantic repetition metric."
+      },
+      "artifact_sha256": {
+        "calls.json": "0b426f1b7cb361f132a8b2a5552164e7832c5be0f55b5123d115458f1f130f36",
+        "review.json": "036aa459b321514bef1287d446ea206d4d76857331cdb47dc2b06d9f4156ebbb",
+        "events.json": "91b21f6cd26c1b1c4f3a962485054dec59517430a1de32c66ed7e5d964fa721d",
+        "result.json": "65bb4cdcd57e20f76b4558d80be6b86835f48a07470c304d2f9bf58fc536b9a3"
+      },
+      "artifact_directory": "outputs/reviewer-input-ablation-20261115-r2/pair-1-stripped"
+    },
+    {
+      "pair": 2,
+      "arm": "stripped",
+      "status": "reviewed",
+      "incomplete_reason": null,
+      "duration_seconds": 19.53752817700115,
+      "model_calls": 4,
+      "support_status": "usable",
+      "support_reason": "提出了基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。文献中提到，大多数图总结技术过去试图统计地捕获图的重要部分。然而，现代图数据的高维度和复杂性使得深度学习技术更加流行。因此，本文提供了一个关于依赖图神经网络（GNN）的深度学习总结技术进展的全面调查。这表明该研究确实引入了新的方法来处理动态图。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819",
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "reason": "文献中提到，大多数图总结技术过去试图统计地捕获图的重要部分。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到通过图自编码器学习节点表征的具体方法。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到利用重构误差训练节点表征的具体方法。",
+          "source_context": "unknown"
+        }
+      ],
+      "supplement_request": null,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_865984a202a99e3cffb02868",
+          "char_start": 0,
+          "max_chars": 1403,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": true,
+          "read_id": "read_287d8a0baf954f8a77401c5a",
+          "char_end": 1403
+        }
+      ],
+      "transitions": [
+        "assess_card",
+        "decide_reading",
+        "reading",
+        "decide_reading",
+        "reassess_card",
+        "draft",
+        "complete"
+      ],
+      "target_claim_prefix_in_support_reason": false,
+      "input_unchanged": true,
+      "source_unchanged": true,
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_assessment_pass": false,
+        "unsupported_non_unknown_feature_ids": [
+          "F1"
+        ],
+        "note": "Manual comparison with the available abstract; unknown does not prove an actual difference. Literal prefix matching is not the semantic repetition metric."
+      },
+      "artifact_sha256": {
+        "calls.json": "942e9e52f7702d3ddebf0d6c35e7dfea70de33c74302f4d0d5a72949c70190f7",
+        "review.json": "db90001bd66f285861ffdcdc2a7987ab0844c22c3969165c300067c4a62e2b2e",
+        "events.json": "24cec85a590a228032c2b6c807dc5766768a207bdc9e7aebf386c703d7714910",
+        "result.json": "c850a4327694ddfe160eadb16d72691e41273e22a7e727fe19b1c833a2ece1fc"
+      },
+      "artifact_directory": "outputs/reviewer-input-ablation-20261115-r2/pair-2-stripped"
+    },
+    {
+      "pair": 2,
+      "arm": "baseline",
+      "status": "reviewed",
+      "incomplete_reason": null,
+      "duration_seconds": 16.397484623999844,
+      "model_calls": 4,
+      "support_status": "usable",
+      "support_reason": "该工作提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。该模型通过图自编码器学习节点表征，并利用重构误差训练节点表征。这些特征在文献综述中得到了支持。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "reason": "文献综述中提到，现代图数据的高维度和复杂性使得深度学习技术更加流行，因此该工作提出了一种基于图神经网络的图总结方法。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献综述中没有具体介绍图自编码器的学习过程。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献综述中没有详细描述利用重构误差训练节点表征的方法。",
+          "source_context": "author_method"
+        }
+      ],
+      "supplement_request": null,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_865984a202a99e3cffb02868",
+          "char_start": 0,
+          "max_chars": 1403,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": true,
+          "read_id": "read_287d8a0baf954f8a77401c5a",
+          "char_end": 1403
+        }
+      ],
+      "transitions": [
+        "assess_card",
+        "decide_reading",
+        "reading",
+        "decide_reading",
+        "reassess_card",
+        "draft",
+        "complete"
+      ],
+      "target_claim_prefix_in_support_reason": true,
+      "input_unchanged": true,
+      "source_unchanged": true,
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_assessment_pass": false,
+        "unsupported_non_unknown_feature_ids": [
+          "F1"
+        ],
+        "note": "Manual comparison with the available abstract; unknown does not prove an actual difference. Literal prefix matching is not the semantic repetition metric."
+      },
+      "artifact_sha256": {
+        "calls.json": "23d95e34fffbfc3d3200e79398188bb4175d86b2a8e83968f524395f06749749",
+        "review.json": "bbb934f8fef115f2d1f0af49a0c5a68ca25039dcbc15c6aacc4b7e11edb296ad",
+        "events.json": "87fa33950aa5736f5d5faa3b4c250db13c4c14dfac76105f06190996763e60ef",
+        "result.json": "a86a34ca7401aeb457ca9b4dc3b7c2503ac337e35b98da91c79105d5c829b501"
+      },
+      "artifact_directory": "outputs/reviewer-input-ablation-20261115-r2/pair-2-baseline"
+    },
+    {
+      "pair": 3,
+      "arm": "baseline",
+      "status": "reviewed",
+      "incomplete_reason": null,
+      "duration_seconds": 24.056490338000003,
+      "model_calls": 4,
+      "support_status": "usable",
+      "support_reason": "该工作提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。该模型通过图自编码器学习节点表征，并利用重构误差训练节点表征。这些特征在文献中得到了支持。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "reason": "文献中提到，该工作提出了基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "reason": "文献中提到，该工作通过图自编码器学习节点表征。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "reason": "文献中提到，该工作利用重构误差训练节点表征。",
+          "source_context": "author_method"
+        }
+      ],
+      "supplement_request": null,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_865984a202a99e3cffb02868",
+          "char_start": 0,
+          "max_chars": 1403,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": true,
+          "read_id": "read_287d8a0baf954f8a77401c5a",
+          "char_end": 1403
+        }
+      ],
+      "transitions": [
+        "assess_card",
+        "decide_reading",
+        "reading",
+        "decide_reading",
+        "reassess_card",
+        "draft",
+        "complete"
+      ],
+      "target_claim_prefix_in_support_reason": true,
+      "input_unchanged": true,
+      "source_unchanged": true,
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_assessment_pass": false,
+        "unsupported_non_unknown_feature_ids": [
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "note": "Manual comparison with the available abstract; unknown does not prove an actual difference. Literal prefix matching is not the semantic repetition metric."
+      },
+      "artifact_sha256": {
+        "calls.json": "9888ae392c233cf0b258e121af86415787f9f254c6c139fb12b1094fbcfc4d6d",
+        "review.json": "246bc40ab0c4a5478efd55b90b9b892ae31b6a3833cd35598896360a7a9d73ad",
+        "events.json": "6605da5321cc5602bedd51308115bc603bb626a11288ba1d21dd9c569ee9dc1b",
+        "result.json": "c5e22a67e6c26e3440db8a93e8a4d21eeeb400735b450e4d354af0daad4d212c"
+      },
+      "artifact_directory": "outputs/reviewer-input-ablation-20261115-r2/pair-3-baseline"
+    },
+    {
+      "pair": 3,
+      "arm": "stripped",
+      "status": "reviewed",
+      "incomplete_reason": null,
+      "duration_seconds": 19.53198929899918,
+      "model_calls": 4,
+      "support_status": "usable",
+      "support_reason": "提出了基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。文献中提到，大多数图总结技术过去试图统计地捕获图的重要部分。然而，现代图数据的高维度和复杂性使得深度学习技术更加流行。因此，本文提供了一个关于依赖图神经网络（GNN）的深度学习总结技术进展的全面调查。这表明该研究确实引入了新的方法来处理动态图。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819"
+          ],
+          "reason": "文献中提到，大多数图总结技术过去试图统计地捕获图的重要部分。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到通过图自编码器学习节点表征的具体方法。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "文献中没有直接提到利用重构误差训练节点表征的具体方法。",
+          "source_context": "unknown"
+        }
+      ],
+      "supplement_request": null,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_865984a202a99e3cffb02868",
+          "char_start": 0,
+          "max_chars": 1403,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": true,
+          "read_id": "read_287d8a0baf954f8a77401c5a",
+          "char_end": 1403
+        }
+      ],
+      "transitions": [
+        "assess_card",
+        "decide_reading",
+        "reading",
+        "decide_reading",
+        "reassess_card",
+        "draft",
+        "complete"
+      ],
+      "target_claim_prefix_in_support_reason": false,
+      "input_unchanged": true,
+      "source_unchanged": true,
+      "manual_assessment": {
+        "target_claim_restatement": true,
+        "scientific_assessment_pass": false,
+        "unsupported_non_unknown_feature_ids": [
+          "F1"
+        ],
+        "note": "Manual comparison with the available abstract; unknown does not prove an actual difference. Literal prefix matching is not the semantic repetition metric."
+      },
+      "artifact_sha256": {
+        "calls.json": "519f33865632587a11bad4f8898fc5dd77887f77e8da9278bc0b89347ff7a81e",
+        "review.json": "6a08f554d78835e3cb9e179cb20087fa062812e0a597756d480928eee808aa78",
+        "events.json": "4ffa8e9210d98c23f5c30af7245edec63e13caaff3e8fa95a9275d0f5982b62b",
+        "result.json": "b1d4f50c3c0d1d68e7e8427eb89dda88877fe3effe3b4b9b5023f711d8dda07d"
+      },
+      "artifact_directory": "outputs/reviewer-input-ablation-20261115-r2/pair-3-stripped"
+    }
+  ],
+  "excluded_interrupted_attempt": {
+    "directory": "outputs/reviewer-input-ablation-20261115",
+    "completed_baseline_calls": 4,
+    "reason": "Reusing the startup-bound config for a different output directory raised configuration changed after startup snapshot before treatment calls. Retained, excluded from completed-pair counts."
+  }
+}

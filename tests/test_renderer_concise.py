@@ -250,7 +250,7 @@ def test_concise_queries_use_planner_strategies_including_unexecuted_levels(tmp_
     path.write_text(json.dumps(plans))
     refresh_fixture_versions(workspace, 'retrieval-plans.json', 'evidence-cards.json')
     complete, concise = [p.read_text() for p in render_pair(tmp_path)]
-    section = concise.split('### （三）检索式\n\n')[1].split('\n\n## 六、')[0]
+    section = concise.split('### （三）检索式\n\n')[1].split('\n\n### ')[0]
     assert section.splitlines() == [
         '1. ("graph learning" AND NOT ("survey")) AND ("dynamic graph" OR "temporal graph")',
         '2. ("graph learning" OR "graph representation") AND ("dynamic graph" OR "temporal graph")',

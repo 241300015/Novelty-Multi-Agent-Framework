@@ -1,0 +1,393 @@
+{
+  "date": "2026-11-15",
+  "base_commit": "05828f0833eb44567150883ce5e5659badf6bd7f",
+  "raw_output_directory": "outputs/reviewer-fulltext-available-20261115",
+  "source_url": "https://arxiv.org/pdf/2302.06114v3",
+  "pdf_sha256": "22a23863f6ae32bc84a705a27a6d633a6d175fc9eb0a3ac2954c898ea8625966",
+  "text_sha256": "741a804d0179fd0f14140b5674bd9d54b477d3b0e864a516f916b66aa9ce5498",
+  "text_characters": 125091,
+  "pdf_pages": 21,
+  "page_ranges": [
+    {
+      "page": 1,
+      "char_start": 0,
+      "char_end": 6050
+    },
+    {
+      "page": 2,
+      "char_start": 6051,
+      "char_end": 11826
+    },
+    {
+      "page": 3,
+      "char_start": 11827,
+      "char_end": 17991
+    },
+    {
+      "page": 4,
+      "char_start": 17992,
+      "char_end": 21417
+    },
+    {
+      "page": 5,
+      "char_start": 21418,
+      "char_end": 26086
+    },
+    {
+      "page": 6,
+      "char_start": 26087,
+      "char_end": 31856
+    },
+    {
+      "page": 7,
+      "char_start": 31857,
+      "char_end": 37886
+    },
+    {
+      "page": 8,
+      "char_start": 37887,
+      "char_end": 43378
+    },
+    {
+      "page": 9,
+      "char_start": 43379,
+      "char_end": 49385
+    },
+    {
+      "page": 10,
+      "char_start": 49386,
+      "char_end": 55510
+    },
+    {
+      "page": 11,
+      "char_start": 55511,
+      "char_end": 61464
+    },
+    {
+      "page": 12,
+      "char_start": 61465,
+      "char_end": 67479
+    },
+    {
+      "page": 13,
+      "char_start": 67480,
+      "char_end": 72622
+    },
+    {
+      "page": 14,
+      "char_start": 72623,
+      "char_end": 79379
+    },
+    {
+      "page": 15,
+      "char_start": 79380,
+      "char_end": 84580
+    },
+    {
+      "page": 16,
+      "char_start": 84581,
+      "char_end": 89587
+    },
+    {
+      "page": 17,
+      "char_start": 89588,
+      "char_end": 94391
+    },
+    {
+      "page": 18,
+      "char_start": 94392,
+      "char_end": 99907
+    },
+    {
+      "page": 19,
+      "char_start": 99908,
+      "char_end": 108854
+    },
+    {
+      "page": 20,
+      "char_start": 108855,
+      "char_end": 117789
+    },
+    {
+      "page": 21,
+      "char_start": 117790,
+      "char_end": 125091
+    }
+  ],
+  "model": "qwen2.5-7b-instruct",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "model_calls": 14,
+  "usage": {
+    "prompt_tokens": 109682,
+    "total_tokens": 111184,
+    "completion_tokens": 1502
+  },
+  "audit": {
+    "identical_initial_card_input_and_system_prompt": true,
+    "identical_initial_options_and_schema": true,
+    "historical_source_unchanged": true,
+    "production_code_unchanged": true
+  },
+  "reader_slices_verified_against_pdf_extraction": true,
+  "manual_assessment": {
+    "fulltext_scientific_pass": false,
+    "reason": "All three supported features cite only the two original abstract quotes, which do not establish the claimed mechanisms. Novelty target is repeated and attributed to the Survey.",
+    "whole_paper_read": false,
+    "relevant_GAE_section_start_approx": 50920,
+    "relevant_GAE_section_page": 10
+  },
+  "researcher_executed": false,
+  "production_code_changed": false,
+  "paid_api_calls": 0,
+  "driver_sha256": "323137b5b81561d332c7523cfad6102491dd269fa1d02d6ab099095988f212d0",
+  "trials": [
+    {
+      "arm": "abstract",
+      "status": "reviewed",
+      "incomplete_reason": null,
+      "duration_seconds": 14.684223162001217,
+      "model_calls": 4,
+      "body_artifact_id": null,
+      "body_available_characters": 0,
+      "body_read_characters": 0,
+      "body_read_complete": false,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_865984a202a99e3cffb02868",
+          "char_start": 0,
+          "max_chars": 1403,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": true,
+          "read_id": "read_287d8a0baf954f8a77401c5a",
+          "char_end": 1403
+        }
+      ],
+      "support_status": "usable",
+      "support_reason": "提出的GSAERU模型确实引入了图摘要技术来映射原图到固定规模的新图，并通过图自编码器学习节点表征，利用重构误差进行训练。这些特征在文献中得到了支持。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819"
+          ],
+          "reason": "文献中提到过去大多数图总结技术试图统计地捕捉图的重要部分。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到了当前最先进的方法，包括递归GNNs、卷积GNNs、图自编码器和图注意力网络。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "reason": "文献中没有直接提到利用重构误差训练节点表征的具体细节。",
+          "source_context": "unknown"
+        }
+      ],
+      "input_unchanged": true,
+      "new_read_evidence_cited_by_features": [
+        "rev_ev_a27ebcabd64cc25522cbca2c"
+      ],
+      "feature_evidence_refs": [
+        "ev_784b0ec3cafb01213967631a",
+        "ev_c7a96388657521a79a07c819",
+        "rev_ev_a27ebcabd64cc25522cbca2c"
+      ],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "card_ids": [
+            "card_d78acc7cf4192918effd4d37"
+          ],
+          "evidence_ids": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a",
+            "rev_ev_a27ebcabd64cc25522cbca2c"
+          ],
+          "relevance_reason": "该文献全面回顾了基于图神经网络的图总结技术，包括GSAERU所依赖的技术背景。"
+        }
+      ],
+      "final_remaining_budget": {
+        "remaining_read_chars": 94597,
+        "remaining_tool_calls": 11,
+        "model_calls_used": 4,
+        "model_call_limit": 14
+      },
+      "artifact_directory": "outputs/reviewer-fulltext-available-20261115/abstract",
+      "artifact_sha256": {
+        "calls.json": "7aec08b3d73da864a751d44640dbdf03a472e6a52a36cf764dc3fa09f89fe778",
+        "review.json": "ee51ea276cef0ecca709ff502edd543ae45cad6b92d602a2096eb95df213f8b1",
+        "events.json": "a78b9c3a53b7efb83a11af7e8b977ba049286773ff6f9bbd57ee9f91d50e6d0d",
+        "catalog-before.json": "706d77563e1b15e2018edbddb79dd735a13f49d2e2a644bfced518342f6f905d",
+        "limits.json": "5a2bf912d1142f32275f7e0d6b801d0d8ad644a1d8a55a846c99844e0f6c5b84"
+      }
+    },
+    {
+      "arm": "fulltext",
+      "status": "reviewed",
+      "incomplete_reason": null,
+      "duration_seconds": 27.996583488000397,
+      "model_calls": 10,
+      "body_artifact_id": "art_2a8d112d71656ac6135b7023",
+      "body_available_characters": 125091,
+      "body_read_characters": 48000,
+      "body_read_complete": false,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_2a8d112d71656ac6135b7023",
+          "char_start": 0,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_8070fcda7d95be3bc4302135",
+          "char_end": 8000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_2a8d112d71656ac6135b7023",
+          "char_start": 8000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_a1e661573f00b0da14e1160a",
+          "char_end": 16000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_2a8d112d71656ac6135b7023",
+          "char_start": 16000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_1d354d1f51ecb82df393b5b3",
+          "char_end": 24000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_2a8d112d71656ac6135b7023",
+          "char_start": 24000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_d8b4fc89fd82a862565bb963",
+          "char_end": 32000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_2a8d112d71656ac6135b7023",
+          "char_start": 32000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_b460d58fda4e0e113af99960",
+          "char_end": 40000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_2a8d112d71656ac6135b7023",
+          "char_start": 40000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_222de66de899859d56273c90",
+          "char_end": 48000
+        }
+      ],
+      "support_status": "usable",
+      "support_reason": "提出了基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_c7a96388657521a79a07c819"
+          ],
+          "reason": "文献中提到引入图摘要技术将原图映射到固定规模的新图中。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到通过图自编码器学习节点表征。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "reason": "文献中提到利用重构误差训练节点表征。",
+          "source_context": "author_method"
+        }
+      ],
+      "input_unchanged": true,
+      "new_read_evidence_cited_by_features": [],
+      "feature_evidence_refs": [
+        "ev_784b0ec3cafb01213967631a",
+        "ev_c7a96388657521a79a07c819"
+      ],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "card_ids": [
+            "card_d78acc7cf4192918effd4d37"
+          ],
+          "evidence_ids": [
+            "ev_c7a96388657521a79a07c819",
+            "ev_784b0ec3cafb01213967631a"
+          ],
+          "relevance_reason": "介绍了图摘要技术在图神经网络中的应用，以及GSAERU模型的具体实现。"
+        }
+      ],
+      "final_remaining_budget": {
+        "remaining_read_chars": 48000,
+        "remaining_tool_calls": 6,
+        "model_calls_used": 10,
+        "model_call_limit": 14
+      },
+      "artifact_directory": "outputs/reviewer-fulltext-available-20261115/fulltext",
+      "artifact_sha256": {
+        "calls.json": "af5f804330d0c32d7a0c63eaf93ff9319806092e088f153d152132f0682ea217",
+        "review.json": "1ad15c56cf0ee1893e6329a1497c5ed57ea1a497c130a4053a9ff6f106e53483",
+        "events.json": "c24043a9da0c680c7abcf97089694cc56a0bb01e3a25f057a0221fe13a39e8d3",
+        "catalog-before.json": "5ab13b13ce52a6fc0b1650b215144260321d89f821ff1ca6222be7c29c830748",
+        "limits.json": "5a2bf912d1142f32275f7e0d6b801d0d8ad644a1d8a55a846c99844e0f6c5b84"
+      }
+    }
+  ]
+}

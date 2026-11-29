@@ -1,0 +1,433 @@
+{
+  "capture_boundary": "SearchTool.search",
+  "execution_id": "sex_cbba2b051757f9d14dc3ffd3",
+  "normalized_hits": [
+    {
+      "abstract": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. Many coarsening methods have been proposed in recent years, each with its own implementation, notation and evaluation. In this work, we introduce GraCo, a unified toolkit of graph coarsening methods. It relies on a single definition: a coarsening is fixed by a partition of the nodes and by the Laplacian the coarsened graph is consistent with. The coarsened graph, and the reduction and lifting matrices that map signals from the original graph to the coarsened one and back, follow from these two choices. We implement 17 methods from the literature and a random baseline, grouped into five families, with the same notation, inputs and outputs. We also build a collection of metrics from different papers, applicable to any coarsening. We check the implementations on a synthetic stochastic block model, then we report the runtime and peak memory of each method on Cora, PubMed, ogbn-arxiv and ogbn-products. GraCo is open-source and available at https://github.com/Antonin-J/graco.",
+      "authors": [
+        "Antonin Joly"
+      ],
+      "document_id": "2611.01200",
+      "doi": null,
+      "external_id": "2611.01200v1",
+      "full_text_url": "https://arxiv.org/pdf/2611.01200",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "GraCo: A Unified Toolkit of Graph Coarsening Algorithms and Metrics",
+      "url": "https://arxiv.org/abs/2611.01200",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. We warm-start PPR with Combinatorial Multigrid (CMG), a spectral graph-coarsening method that produces structure-aware initial solutions in near-linear time without training data. On \\texttt{t2g20} ($n=400$), benchmark instance with known exact optimum, the combined CMG+PPR pipeline reaches $97.5\\%$ of optimum on average and $98.4\\%$ on the best run. An extended variant with discrete local-search refinement reaches the published optimum on all sixty Biq Mac instances evaluated by a recent neural branch-and-bound method. Using a sparse CSR representation, the same approach scales to G-set instances with up to $20{,}000$ vertices reducing memory requirements by up to $3333\\times$ while maintaining a consistent improvement over the CMG warm start. Gains are largest on sparse weighted graphs; on dense graphs we complement the pipeline with spectral sparsification.",
+      "authors": [
+        "M. Harper Langston",
+        "Pierre-David Letourneau",
+        "Dalton Jones",
+        "Harris Teague",
+        "Peter Scott",
+        "Mingu Lee",
+        "Richard Lethin",
+        "Chris Lott",
+        "Roland Memisevic",
+        "Fatih Porikli"
+      ],
+      "document_id": "2610.19043",
+      "doi": null,
+      "external_id": "2610.19043v1",
+      "full_text_url": "https://arxiv.org/pdf/2610.19043",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "Graph Coarsening Enables Escaping Local Optima in Compute-Constrained Nonconvex MAX-CUT",
+      "url": "https://arxiv.org/abs/2610.19043",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. We address this problem through EDI-constrained graph summarization. User preferences are modeled as a weighted attributed bipartite graph, and a greedy coarsening algorithm iteratively merges user nodes while enforcing three structural EDI criteria: an equity gap constraint ($ΔE$), an intra-list diversity constraint (ILD), and a group inclusion constraint. Rather than correcting fairness after aggregation, our method embeds EDI preservation directly into the graph structure. We evaluate across five datasets spanning four domains: MovieLens 100k and 1M, libimseti.cz, Rate My Professors, and OpenAlex (2018-2023). Our method, AURORA, achieves the largest and most consistent diversity gains over classical voting rules, and on MovieLens 100k at $k = 20$ it simultaneously improves all three EDI criteria over both Borda and Condorcet. On Rate My Professors, it combines high diversity (ILD = 0.808) with the highest female item representation (60%), at a moderate equity cost, and it achieves the lowest equity gap ($ΔE = 0.031$) on OpenAlex, where Borda-based methods recommend zero female authors. On libimseti.cz, the only dataset where the sensitive attribute is present on both sides of the bipartite graph, our method does not reduce the equity gap, a limitation we connect to prior findings that demographic parity is not always an appropriate target. These results demonstrate that embedding EDI constraints into aggregation structure yields more robust fairness-diversity trade-offs than post-hoc approaches.",
+      "authors": [
+        "Adji Marieme Sita Cissé",
+        "Malek Mouhoub"
+      ],
+      "document_id": "2610.07128",
+      "doi": null,
+      "external_id": "2610.07128v1",
+      "full_text_url": "https://arxiv.org/pdf/2610.07128",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "Aggregating User Preferences while Ensuring Equity, Diversity, and Inclusion using Graph Summarization",
+      "url": "https://arxiv.org/abs/2610.07128",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of higher-order mutual connections among neighbors. In terms of message passing on graph, the ease of information passing on edges reflects the closeness between neighboring nodes, which significantly relies on the interconnectivity among neighbors. In this study, we address this gap by considering such local connection information and introducing a novel graph pooling method named RicciPool. We introduce discrete graph curvature, particularly Ollivier-Ricci curvature, as a measure of higher-order connectivity around an edge. Subsequently, we construct an Ollivier-Ricci flow formula to reweigh edge weights, leveraging the crucial information provided by Ricci curvature, particularly vital for extracting clusters in graphs. Building upon this foundation, we utilize the spectral clustering technique to learn a new cluster assignment matrix. Experimental results on multiple bioinformatics protein datasets and social networks underscore the effectiveness of our proposed method.",
+      "authors": [
+        "Chaoqun Fei",
+        "Guoxuan Li",
+        "Tinglve Zhou",
+        "Chuanqing Wang",
+        "Yangyang Li"
+      ],
+      "document_id": "2609.14962",
+      "doi": null,
+      "external_id": "2609.14962v1",
+      "full_text_url": "https://arxiv.org/pdf/2609.14962",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "Geometric Flow enhanced Graph Coarsening",
+      "url": "https://arxiv.org/abs/2609.14962",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. We propose HERALD (High-fidelity Exemplar Retrieval with Adaptive Landmark Distillation), a gradient-free graph condensation framework that adapts the node scoring and feature selection in the condensation pipeline to the graph's measured heterophily. HERALD selects features via a joint Fisher-discriminability and activation-density criterion that down-weights aggregated representations on heterophilic graphs, and scores nodes by a weighted combination of prototype representativeness, decision-boundary proximity, and Local Intrinsic Dimensionality (LID), where the weights are driven by a smooth sigmoid function of the heterophily ratio. Nodes are then assembled into a condensed subgraph through score-ordered BFS expansion, Personalised PageRank pruning, and class rebalancing, all at an identical storage budget to BONSAI, enabling direct comparison. Experiments on eight benchmark datasets spanning homophilic and heterophilic settings show that HERALD matches or outperforms state-of-the-art condensers on heterophilic graphs and remains competitive on homophilic ones across four GNN architectures.",
+      "authors": [
+        "Sujan Chakraborty",
+        "Priyanka Saha",
+        "Saptarshi Bej"
+      ],
+      "document_id": "2609.11123",
+      "doi": null,
+      "external_id": "2609.11123v1",
+      "full_text_url": "https://arxiv.org/pdf/2609.11123",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "HERALD: High-Fidelity Exemplar Retrieval with Adaptive Landmark Distillation for Heterophily-Aware Graph Condensation",
+      "url": "https://arxiv.org/abs/2609.11123",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. For the Capacitated Vehicle Routing Problem with Time Windows (CVRPTW), existing coarsening heuristics require family-specific tuning and remain unreliable on random instances. We address these limitations on the Solomon benchmark using simulated annealing and a D-Wave Advantage2 processor. We first introduce adaptive penalty calibration. Uniform penalty scaling has little effect, whereas controlling the internal coefficient range substantially improves raw samples. Removing non-binding constraints, normalising binding ones, and scaling the remaining penalties reduces mean raw constraint violations from 33.0 to 0.06 at the same solver budget (p=3.7e-11, n=56). A variable-count-preserving control attributes this gain to conditioning rather than problem size. Second, we replace the hand-tuned merge score with a graph neural network (GNN) using one configuration across all families. At N=10, it achieves 100% feasibility across all Solomon families, including R-type (100% vs. 80% for the tuned heuristic). Across N=10,...,100, feasibility is 83% vs. 69%, with the GNN better or tied on 85/90 instance-size pairs. At N=80,100, the difference is significant (p=0.002; 25/25 pairs), while the QUBO remains approximately 5-6 times smaller. Finally, hardware experiments reproduce the conditioning effect at fixed logical variable count: feasible samples increase from 0.02% to 39% across 13 instances. Classical repair with local search remains a reference bound for end-to-end solution cost.",
+      "authors": [
+        "Youssef Kamel Rezk",
+        "Paweł Gora"
+      ],
+      "document_id": "2609.04593",
+      "doi": null,
+      "external_id": "2609.04593v2",
+      "full_text_url": "https://arxiv.org/pdf/2609.04593",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "GNN-Guided Graph Coarsening and Adaptive QUBO Penalties for the Capacitated Vehicle Routing Problem with Time Windows on a Quantum Annealer",
+      "url": "https://arxiv.org/abs/2609.04593",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Graph-based recommendations are widely adopted in real-world industrial applications. However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. This requires techniques that can effectively balance predictive quality with computational cost. One promising approach is graph coarsening, an adaptive graph reduction technique that offers a way to systematically construct smaller, yet structurally representative, versions of the original large-scale graphs. In this work, we propose a flexible two-stage diffusion framework that combines graph coarsening with multi-step label propagation in the telecommunications domain. Domain-specific heuristics are applied to first aggregate nodes into meaningful communities, reducing graph size while preserving essential business-relevant relationships. An initial diffusion process done by a Label Propagation Algorithm (LPA) or a Graph Neural Network (GNN) propagates labels across the coarsened graph to produce coarse-grained predictions. Finally, a second LPA within subgraphs generates the final recommendations for individual users. On a real-world telecommunications dataset, when using LPA in both stages, our method achieves up to +24% NDCG@5 over the full-graph LPA baseline. Incorporating a lightweight GNN in the first stage further boosts NDCG@5 by more than 50%, but requires substantial training and inference time. Through extensive experiments and a detailed ablation, we quantify these trade-offs and demonstrate that our coarsening-driven approach delivers an optimal balance between scalability, latency, and recommendation quality.",
+      "authors": [
+        "Alessandro Sbandi",
+        "Federico Siciliano",
+        "Fabrizio Silvestri"
+      ],
+      "document_id": "2607.22287",
+      "doi": null,
+      "external_id": "2607.22287v1",
+      "full_text_url": "https://arxiv.org/pdf/2607.22287",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "Efficient Recommendations via Graph Coarsening and Label Propagation",
+      "url": "https://arxiv.org/abs/2607.22287",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Given a large graph, how to generate a compact summary graph that is configurable by the user and supports multiple graph queries with either no loss or with high accuracy? The ever growing size of graph datasets makes the above question on graph summarization very pertinent. Although, there are several approaches, there does not exist a configurable graph summarization method that offers high compression along with support for multiple graph queries on the summary graph with high accuracy, and allows the user to configure the summarization based on: (1) lossless or lossy summarization, (2) amount of tolerable neighborhood loss, (3) the type of loss it can tolerate, in terms of false positive edges (i.e., extra edges), false negative edges (i.e., missing edges), or neither, in both the (a) reconstructed graph and the (b) query answers. To overcome these limitations, we propose a novel graph summarization framework CGS (Configurable Graph Summarizer) that builds upon the idea of aggregating nodes with common neighborhoods. The CGS framework consists of three summarization variants, CGS-E, CGS-I and CGS-U. While CGS-E is a lossless scheme, CGS-I and CGS-U are lossy schemes that allow reconstruction of the input graph with no false positive edges and no false negative edges, respectively. To bound the graph reconstruction loss, we introduce a user-specified parameter neighborhood loss tolerance threshold, that limits the maximum loss allowed in the neighborhood of each node. This allows graph reconstruction and neighborhood query evaluation with either no loss or with bounded loss guarantees. Empirical evaluation on several synthetic and real-world graphs shows that CGS offers superior summarization than the state-of-the-art methods, and can answer graph queries with fairly high accuracy and efficiency.",
+      "authors": [
+        "Shubhadip Mitra",
+        "Sona Elza Simon",
+        "C Oswald",
+        "Arnab Bhattacharya",
+        "Arindam Pal"
+      ],
+      "document_id": "2607.10969",
+      "doi": null,
+      "external_id": "2607.10969v1",
+      "full_text_url": "https://arxiv.org/pdf/2607.10969",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "CGS: Configurable Graph Summarization with Bounded Neighborhood Loss and Query Support",
+      "url": "https://arxiv.org/abs/2607.10969",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    }
+  ],
+  "parent_stage_id": "stage_0008",
+  "phase": "provider_query",
+  "raw_result": [
+    {
+      "abstract": "Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. Many coarsening methods have been proposed in recent years, each with its own implementation, notation and evaluation. In this work, we introduce GraCo, a unified toolkit of graph coarsening methods. It relies on a single definition: a coarsening is fixed by a partition of the nodes and by the Laplacian the coarsened graph is consistent with. The coarsened graph, and the reduction and lifting matrices that map signals from the original graph to the coarsened one and back, follow from these two choices. We implement 17 methods from the literature and a random baseline, grouped into five families, with the same notation, inputs and outputs. We also build a collection of metrics from different papers, applicable to any coarsening. We check the implementations on a synthetic stochastic block model, then we report the runtime and peak memory of each method on Cora, PubMed, ogbn-arxiv and ogbn-products. GraCo is open-source and available at https://github.com/Antonin-J/graco.",
+      "authors": [
+        "Antonin Joly"
+      ],
+      "document_id": "2611.01200",
+      "doi": null,
+      "external_id": "2611.01200v1",
+      "full_text_url": "https://arxiv.org/pdf/2611.01200",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "GraCo: A Unified Toolkit of Graph Coarsening Algorithms and Metrics",
+      "url": "https://arxiv.org/abs/2611.01200",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. We warm-start PPR with Combinatorial Multigrid (CMG), a spectral graph-coarsening method that produces structure-aware initial solutions in near-linear time without training data. On \\texttt{t2g20} ($n=400$), benchmark instance with known exact optimum, the combined CMG+PPR pipeline reaches $97.5\\%$ of optimum on average and $98.4\\%$ on the best run. An extended variant with discrete local-search refinement reaches the published optimum on all sixty Biq Mac instances evaluated by a recent neural branch-and-bound method. Using a sparse CSR representation, the same approach scales to G-set instances with up to $20{,}000$ vertices reducing memory requirements by up to $3333\\times$ while maintaining a consistent improvement over the CMG warm start. Gains are largest on sparse weighted graphs; on dense graphs we complement the pipeline with spectral sparsification.",
+      "authors": [
+        "M. Harper Langston",
+        "Pierre-David Letourneau",
+        "Dalton Jones",
+        "Harris Teague",
+        "Peter Scott",
+        "Mingu Lee",
+        "Richard Lethin",
+        "Chris Lott",
+        "Roland Memisevic",
+        "Fatih Porikli"
+      ],
+      "document_id": "2610.19043",
+      "doi": null,
+      "external_id": "2610.19043v1",
+      "full_text_url": "https://arxiv.org/pdf/2610.19043",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "Graph Coarsening Enables Escaping Local Optima in Compute-Constrained Nonconvex MAX-CUT",
+      "url": "https://arxiv.org/abs/2610.19043",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. We address this problem through EDI-constrained graph summarization. User preferences are modeled as a weighted attributed bipartite graph, and a greedy coarsening algorithm iteratively merges user nodes while enforcing three structural EDI criteria: an equity gap constraint ($ΔE$), an intra-list diversity constraint (ILD), and a group inclusion constraint. Rather than correcting fairness after aggregation, our method embeds EDI preservation directly into the graph structure. We evaluate across five datasets spanning four domains: MovieLens 100k and 1M, libimseti.cz, Rate My Professors, and OpenAlex (2018-2023). Our method, AURORA, achieves the largest and most consistent diversity gains over classical voting rules, and on MovieLens 100k at $k = 20$ it simultaneously improves all three EDI criteria over both Borda and Condorcet. On Rate My Professors, it combines high diversity (ILD = 0.808) with the highest female item representation (60%), at a moderate equity cost, and it achieves the lowest equity gap ($ΔE = 0.031$) on OpenAlex, where Borda-based methods recommend zero female authors. On libimseti.cz, the only dataset where the sensitive attribute is present on both sides of the bipartite graph, our method does not reduce the equity gap, a limitation we connect to prior findings that demographic parity is not always an appropriate target. These results demonstrate that embedding EDI constraints into aggregation structure yields more robust fairness-diversity trade-offs than post-hoc approaches.",
+      "authors": [
+        "Adji Marieme Sita Cissé",
+        "Malek Mouhoub"
+      ],
+      "document_id": "2610.07128",
+      "doi": null,
+      "external_id": "2610.07128v1",
+      "full_text_url": "https://arxiv.org/pdf/2610.07128",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "Aggregating User Preferences while Ensuring Equity, Diversity, and Inclusion using Graph Summarization",
+      "url": "https://arxiv.org/abs/2610.07128",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of higher-order mutual connections among neighbors. In terms of message passing on graph, the ease of information passing on edges reflects the closeness between neighboring nodes, which significantly relies on the interconnectivity among neighbors. In this study, we address this gap by considering such local connection information and introducing a novel graph pooling method named RicciPool. We introduce discrete graph curvature, particularly Ollivier-Ricci curvature, as a measure of higher-order connectivity around an edge. Subsequently, we construct an Ollivier-Ricci flow formula to reweigh edge weights, leveraging the crucial information provided by Ricci curvature, particularly vital for extracting clusters in graphs. Building upon this foundation, we utilize the spectral clustering technique to learn a new cluster assignment matrix. Experimental results on multiple bioinformatics protein datasets and social networks underscore the effectiveness of our proposed method.",
+      "authors": [
+        "Chaoqun Fei",
+        "Guoxuan Li",
+        "Tinglve Zhou",
+        "Chuanqing Wang",
+        "Yangyang Li"
+      ],
+      "document_id": "2609.14962",
+      "doi": null,
+      "external_id": "2609.14962v1",
+      "full_text_url": "https://arxiv.org/pdf/2609.14962",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "Geometric Flow enhanced Graph Coarsening",
+      "url": "https://arxiv.org/abs/2609.14962",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. We propose HERALD (High-fidelity Exemplar Retrieval with Adaptive Landmark Distillation), a gradient-free graph condensation framework that adapts the node scoring and feature selection in the condensation pipeline to the graph's measured heterophily. HERALD selects features via a joint Fisher-discriminability and activation-density criterion that down-weights aggregated representations on heterophilic graphs, and scores nodes by a weighted combination of prototype representativeness, decision-boundary proximity, and Local Intrinsic Dimensionality (LID), where the weights are driven by a smooth sigmoid function of the heterophily ratio. Nodes are then assembled into a condensed subgraph through score-ordered BFS expansion, Personalised PageRank pruning, and class rebalancing, all at an identical storage budget to BONSAI, enabling direct comparison. Experiments on eight benchmark datasets spanning homophilic and heterophilic settings show that HERALD matches or outperforms state-of-the-art condensers on heterophilic graphs and remains competitive on homophilic ones across four GNN architectures.",
+      "authors": [
+        "Sujan Chakraborty",
+        "Priyanka Saha",
+        "Saptarshi Bej"
+      ],
+      "document_id": "2609.11123",
+      "doi": null,
+      "external_id": "2609.11123v1",
+      "full_text_url": "https://arxiv.org/pdf/2609.11123",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "HERALD: High-Fidelity Exemplar Retrieval with Adaptive Landmark Distillation for Heterophily-Aware Graph Condensation",
+      "url": "https://arxiv.org/abs/2609.11123",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. For the Capacitated Vehicle Routing Problem with Time Windows (CVRPTW), existing coarsening heuristics require family-specific tuning and remain unreliable on random instances. We address these limitations on the Solomon benchmark using simulated annealing and a D-Wave Advantage2 processor. We first introduce adaptive penalty calibration. Uniform penalty scaling has little effect, whereas controlling the internal coefficient range substantially improves raw samples. Removing non-binding constraints, normalising binding ones, and scaling the remaining penalties reduces mean raw constraint violations from 33.0 to 0.06 at the same solver budget (p=3.7e-11, n=56). A variable-count-preserving control attributes this gain to conditioning rather than problem size. Second, we replace the hand-tuned merge score with a graph neural network (GNN) using one configuration across all families. At N=10, it achieves 100% feasibility across all Solomon families, including R-type (100% vs. 80% for the tuned heuristic). Across N=10,...,100, feasibility is 83% vs. 69%, with the GNN better or tied on 85/90 instance-size pairs. At N=80,100, the difference is significant (p=0.002; 25/25 pairs), while the QUBO remains approximately 5-6 times smaller. Finally, hardware experiments reproduce the conditioning effect at fixed logical variable count: feasible samples increase from 0.02% to 39% across 13 instances. Classical repair with local search remains a reference bound for end-to-end solution cost.",
+      "authors": [
+        "Youssef Kamel Rezk",
+        "Paweł Gora"
+      ],
+      "document_id": "2609.04593",
+      "doi": null,
+      "external_id": "2609.04593v2",
+      "full_text_url": "https://arxiv.org/pdf/2609.04593",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "GNN-Guided Graph Coarsening and Adaptive QUBO Penalties for the Capacitated Vehicle Routing Problem with Time Windows on a Quantum Annealer",
+      "url": "https://arxiv.org/abs/2609.04593",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Graph-based recommendations are widely adopted in real-world industrial applications. However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. This requires techniques that can effectively balance predictive quality with computational cost. One promising approach is graph coarsening, an adaptive graph reduction technique that offers a way to systematically construct smaller, yet structurally representative, versions of the original large-scale graphs. In this work, we propose a flexible two-stage diffusion framework that combines graph coarsening with multi-step label propagation in the telecommunications domain. Domain-specific heuristics are applied to first aggregate nodes into meaningful communities, reducing graph size while preserving essential business-relevant relationships. An initial diffusion process done by a Label Propagation Algorithm (LPA) or a Graph Neural Network (GNN) propagates labels across the coarsened graph to produce coarse-grained predictions. Finally, a second LPA within subgraphs generates the final recommendations for individual users. On a real-world telecommunications dataset, when using LPA in both stages, our method achieves up to +24% NDCG@5 over the full-graph LPA baseline. Incorporating a lightweight GNN in the first stage further boosts NDCG@5 by more than 50%, but requires substantial training and inference time. Through extensive experiments and a detailed ablation, we quantify these trade-offs and demonstrate that our coarsening-driven approach delivers an optimal balance between scalability, latency, and recommendation quality.",
+      "authors": [
+        "Alessandro Sbandi",
+        "Federico Siciliano",
+        "Fabrizio Silvestri"
+      ],
+      "document_id": "2607.22287",
+      "doi": null,
+      "external_id": "2607.22287v1",
+      "full_text_url": "https://arxiv.org/pdf/2607.22287",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "Efficient Recommendations via Graph Coarsening and Label Propagation",
+      "url": "https://arxiv.org/abs/2607.22287",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    },
+    {
+      "abstract": "Given a large graph, how to generate a compact summary graph that is configurable by the user and supports multiple graph queries with either no loss or with high accuracy? The ever growing size of graph datasets makes the above question on graph summarization very pertinent. Although, there are several approaches, there does not exist a configurable graph summarization method that offers high compression along with support for multiple graph queries on the summary graph with high accuracy, and allows the user to configure the summarization based on: (1) lossless or lossy summarization, (2) amount of tolerable neighborhood loss, (3) the type of loss it can tolerate, in terms of false positive edges (i.e., extra edges), false negative edges (i.e., missing edges), or neither, in both the (a) reconstructed graph and the (b) query answers. To overcome these limitations, we propose a novel graph summarization framework CGS (Configurable Graph Summarizer) that builds upon the idea of aggregating nodes with common neighborhoods. The CGS framework consists of three summarization variants, CGS-E, CGS-I and CGS-U. While CGS-E is a lossless scheme, CGS-I and CGS-U are lossy schemes that allow reconstruction of the input graph with no false positive edges and no false negative edges, respectively. To bound the graph reconstruction loss, we introduce a user-specified parameter neighborhood loss tolerance threshold, that limits the maximum loss allowed in the neighborhood of each node. This allows graph reconstruction and neighborhood query evaluation with either no loss or with bounded loss guarantees. Empirical evaluation on several synthetic and real-world graphs shows that CGS offers superior summarization than the state-of-the-art methods, and can answer graph queries with fairly high accuracy and efficiency.",
+      "authors": [
+        "Shubhadip Mitra",
+        "Sona Elza Simon",
+        "C Oswald",
+        "Arnab Bhattacharya",
+        "Arindam Pal"
+      ],
+      "document_id": "2607.10969",
+      "doi": null,
+      "external_id": "2607.10969v1",
+      "full_text_url": "https://arxiv.org/pdf/2607.10969",
+      "issue": null,
+      "page_count": null,
+      "pages": null,
+      "publisher": null,
+      "raw_metadata": {
+        "channel": "arxiv-web-search"
+      },
+      "source_id": "arxiv",
+      "title": "CGS: Configurable Graph Summarization with Bounded Neighborhood Loss and Query Support",
+      "url": "https://arxiv.org/abs/2607.10969",
+      "venue": null,
+      "volume": null,
+      "year": 2026
+    }
+  ],
+  "recorded_at": "2026-11-08T15:00:48.508018+00:00",
+  "retrieval_event_id": "retrieval_0016",
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-1"
+  },
+  "status": "SUCCEEDED"
+}

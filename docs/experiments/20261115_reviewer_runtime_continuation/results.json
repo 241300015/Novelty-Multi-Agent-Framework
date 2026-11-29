@@ -1,0 +1,51 @@
+{
+  "offline": {
+    "passed": 397,
+    "skipped": 3,
+    "skip_reason": "Historical reviewer source archives unavailable"
+  },
+  "live_stages": [
+    {
+      "stage": "B recovery retry",
+      "calls": 5,
+      "runtime": "passed",
+      "material": "synthetic",
+      "record": "recovery-result.json"
+    },
+    {
+      "stage": "C frozen downstream",
+      "calls": 20,
+      "runtime": "passed",
+      "material": "frozen real research artifacts",
+      "record": "downstream-audit.json"
+    },
+    {
+      "stage": "D full workflow",
+      "calls": 139,
+      "runtime": "completed with retrieval and metadata limitations",
+      "material": "same PaperInput; fresh Researcher; bibliography initialization cache reused",
+      "record": "full-workflow-audit.json"
+    }
+  ],
+  "continuation_local_model_calls": 164,
+  "prior_campaign_local_model_calls": 44,
+  "campaign_local_model_calls": 208,
+  "paid_model_calls": 0,
+  "quality": "recorded only; not accepted as resolved",
+  "prompts_changed_during_continuation": false,
+  "production_files_changed": [
+    "backend/src/novelty_agent_framework/workflows/reviewer_summary_policy.py",
+    "backend/src/novelty_agent_framework/agents/reviewer_checkpoint.py"
+  ],
+  "reports": {
+    "default": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/outputs/reviewer-runtime-acceptance-20261115/full-runs/0002/MF2033k6lC/report/MF2033k6lC-report.md",
+    "concise": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/outputs/reviewer-runtime-acceptance-20261115/full-runs/0002/MF2033k6lC/report/MF2033k6lC-concise.md"
+  },
+  "coverage_limits": [
+    "No OCR or parsing rerun",
+    "No reference body reading in this full run",
+    "No point-level targeted verification or discard selected",
+    "Reviewed/not_novel selected in round 1 but rejected by semantic guard",
+    "Quality observations not fixed; no OpenAI backend verification"
+  ]
+}

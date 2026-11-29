@@ -74,7 +74,12 @@ class ReviewerSummaryPolicy:
 
     def _menu(self):
         conflict = bool(self._conflicts())
-        actions = [("finish", None, "采用剩余单卡判断，撰写点级结论")]
+        # The model selects the outcome before drafting. This binds the flat
+        # strict schema without unsupported root unions or automatic verdicts.
+        actions = [
+            ("insufficient", None, "采用剩余单卡判断，按证据不足收尾（insufficient_evidence；verdict 为 null）"),
+            ("finish", None, "采用剩余单卡判断，作出点级裁定（reviewed；须有裁定、理由和置信度）"),
+        ]
         if not self.active or conflict:
             actions = [("insufficient", None, "按证据不足收尾，保留现有判断及冲突局限")]
         for cid in self.active:
@@ -152,9 +157,14 @@ class ReviewerSummaryPolicy:
     def draft_schema(self):
         from ..agents.reviewer_card import _strict_support_schema
         schema = _strict_support_schema(ReviewerSummaryNarrative.model_json_schema())
+        status = "insufficient_evidence" if self.force_insufficient else "reviewed"
+        schema["properties"]["status"] = {"type": "string", "enum": [status]}
         if self.force_insufficient:
-            schema["properties"]["status"] = {"type": "string", "enum": ["insufficient_evidence"]}
             schema["properties"]["verdict"] = {"type": "null"}
+        else:
+            schema["properties"]["verdict"] = {"$ref": "#/$defs/NoveltyVerdict"}
+            schema["properties"]["verdict_reason"] = {"type": "string", "minLength": 1}
+            schema["properties"]["confidence"] = {"type": "number", "minimum": 0, "maximum": 1}
         return schema
 
     def final_options(self, options):
@@ -179,8 +189,9 @@ class ReviewerSummaryPolicy:
         if not self.can_finish:
             raise ValueError("cannot assemble before summary choices finish")
         narrative = ReviewerSummaryNarrative.model_validate(payload)
-        if self.force_insufficient and narrative.status is not ReviewStatus.INSUFFICIENT_EVIDENCE:
-            raise ValueError("no adopted cards or unresolved conflicts: return insufficient_evidence")
+        selected_status = ReviewStatus.INSUFFICIENT_EVIDENCE if self.force_insufficient else ReviewStatus.REVIEWED
+        if narrative.status is not selected_status:
+            raise ValueError(f"return the model-selected summary status: {selected_status.value}; do not change the selected outcome")
         facts = {}
         for field in ("feature_comparisons", "highly_relevant_works"):
             entries = [entry for cid in self.active for entry in self.cards[cid]["review"][field]]

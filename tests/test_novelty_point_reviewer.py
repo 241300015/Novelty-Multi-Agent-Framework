@@ -45,7 +45,7 @@ class ScriptedClient:
     async def acomplete(self, messages, *, options=None):
         self.calls.append((list(messages), options))
         from reviewer_wire_fixtures import summary_response, summary_menu_response
-        menu = summary_menu_response(messages)
+        menu = summary_menu_response(messages, self.responses[0] if self.responses else None)
         return menu or summary_response(self, self.responses.pop(0), messages)
 
 
@@ -259,7 +259,7 @@ def test_review_card_and_summary_receive_evidence_boundary_templates():
         assert "status=insufficient_evidence" in system
     assert "本轮只核验一张 Card" in card_system
     assert "card_choices_v3" in summary_system
-    assert "原文和阅读账本保留在数据面" in summary_system
+    assert "原文与阅读账本留在数据面" in summary_system
     assert "option_id" in client.calls[1][0][-1].content
     assert "review_schema" in client.calls[2][0][-2].content
     assert client.calls[1][1].tool_choice == "none"
@@ -358,7 +358,7 @@ def test_workflow_persists_point_reviews_without_filtering_or_routing(tmp_path, 
         )
     ]
     payload = json.loads(
-        (tmp_path / "outputs/paper-1/novelty-reviews.json").read_text(encoding="utf-8")
+        (tmp_path / "outputs/paper-1/reviewer/point-reviews.json").read_text(encoding="utf-8")
     )
     assert payload["reviews"][0]["novelty_point_id"] == "NP-1"
     assert asyncio.run(
@@ -478,8 +478,8 @@ def test_card_parallel_checkpoint_then_single_summary(tmp_path, monkeypatch, fai
                 self.summary_calls += 1
                 assert len(full.cards) == 2
                 assert full.evidence == request.evidence
-                saved = json.loads(Path("outputs/paper-1/novelty-reviews.json").read_text())
-                assert saved["reviews"] == []
+                saved = json.loads(Path("outputs/paper-1/reviewer/card-reviews.json").read_text())
+                assert not Path("outputs/paper-1/novelty-reviews.json").exists()
                 assert saved["phase"] == "card_review"
                 assert saved["card_reviews"] == rows
                 assert [row["index"] for row in rows] == [1, 2]
@@ -492,10 +492,11 @@ def test_card_parallel_checkpoint_then_single_summary(tmp_path, monkeypatch, fai
             "novelty_points": [request.novelty_point], "all_research_tasks": request.tasks,
             "raw_evidence": request.evidence, "validator_accepted_cards": cards,
         }), 5)
-        saved = json.loads(Path("outputs/paper-1/novelty-reviews.json").read_text())
+        saved = json.loads(Path("outputs/paper-1/reviewer/card-reviews.json").read_text())
         assert saved["phase"] == "complete"
         assert len(saved["card_reviews"]) == 2
-        assert len(saved["reviews"]) == reviewer.summary_calls == 1
+        points = json.loads(Path("outputs/paper-1/reviewer/point-reviews.json").read_text())
+        assert len(points["reviews"]) == reviewer.summary_calls == 1
         assert result["evidence_cards"] == cards
 
     asyncio.run(run())

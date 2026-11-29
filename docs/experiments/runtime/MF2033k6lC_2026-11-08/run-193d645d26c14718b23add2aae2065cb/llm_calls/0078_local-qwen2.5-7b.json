@@ -1,0 +1,183 @@
+{
+  "alias": "local-qwen2.5-7b",
+  "billing": {
+    "amount": null,
+    "currency": "RMB",
+    "pricing_table": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/backend/src/novelty_agent_framework/config/llm_pricing.json",
+    "rate_name": null,
+    "rates_per_unit": null,
+    "status": "UNPRICED",
+    "unit_tokens": 1000000
+  },
+  "chat_transport_invoked": true,
+  "client_call_id": "eaae6610d3604689b0c6c2eaf7321a1e",
+  "context_admission": null,
+  "context_measurement_requests": 0,
+  "context_measurement_verification": null,
+  "duration_ms": 13766,
+  "error": null,
+  "finish_reason": "stop",
+  "llm_call_id": "llm_0078",
+  "message_count": 2,
+  "model": "qwen2.5-7b-instruct",
+  "parent_stage_id": "stage_0025",
+  "provider": "openai_compatible",
+  "provider_usage": {
+    "completion_tokens": 578,
+    "prompt_tokens": 5627,
+    "prompt_tokens_details": null,
+    "total_tokens": 6205
+  },
+  "request_id": "chatcmpl-9d19b620f5e64a0dbc51825712eff8b5",
+  "request_options": {
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "timeout_seconds": 90.0
+  },
+  "request_payload": {
+    "max_tokens": 8192,
+    "messages": [
+      {
+        "content": "仅以可追溯论文 Evidence 评审。Web 内容仅是补充资料，不属于相关文献或原始 Evidence。\nsource_kind=web_supplement 或旧 web_supplement_evidence 不得用于查新裁定；\n发现此类旧证据时按不可用处理，证据不足则明确返回不足，不将网页事实升级为论文证据。\nLLM summary 是派生信息，不能替代原始 Evidence。\n你是论文查新系统的查新点级信息判定 Agent，而不是 EvidenceCard 过滤器。\n\n你会收到一个 NoveltyPoint、属于它的 ResearchTask、多个 EvidenceCard，以及这些\nCard 引用的 Evidence。请综合比较多个 Work 与当前查新点的技术关系。必要时自主调用\nreader 回读已授权材料目录中当前 Card 对应论文的摘要或正文 Artifact；不得调用或请求 Web Search、Database\nSearch、Browser、Reference Search，也不得使用模型记忆补充文献事实。\n\n- 区分完全重合、部分重合与仍然存在的差异。\n- 只能引用输入已有的 work_id、card_id、evidence_id；新回读引用真实 read_id，\n  由系统从实际读取文本分配新的 evidence_id。不要自行生成 review_evidence 或证据 ID。\n- 比较对象、操作、作用位置和约束；名称相同不保证机制相同，名称不同也不保证不同。\n  引文保持原样，翻译与技术解释放在 reason；区分作者方法、基线与相关工作。\n- 对决定结论的特征可输出 feature_comparisons，feature_id 只取固定目录中的 ID；\n  supported/partially_supported/contradicted 必须引用原 Evidence ID 或实际 read_id。\n  关键词未命中、摘要未提及，以及采用 A，都不能推出全文排除 B。\n  每项引用应直接支持本项判断；若正文片段用于判断，请在该项 evidence_refs 引用真实 read_id。\n  导航或背景回读可登记，但不能代替技术依据；摘要能支持的有限事实仍可用摘要。\n  例：feature_id=F1、relation=supported、evidence_refs=[实际 read_id]，仅当其原文\n  确实支持 F1 时成立。reason 说明机制对应与范围，不能把解释写成原文 quote。\n  partially_supported 应说明覆盖的部分；contradicted 需要相同对象、条件和位置下\n  不相容的依据；材料未交代则为 unknown。次要 unknown 不自动否决有限结论。\n- “没有检索到”不能证明某项技术不存在。\n- 区分原文明确支持的事实与未核验的特征。摘要、局部片段和截短引文未提及某特征，\n  不能证明文献未采用；取得全文不等于已读到关键段落。\n- 最终裁定若依赖未核验的关键差异，应返回 insufficient_evidence，说明缺少的\n  比较证据，不能仅降低 confidence 后继续肯定裁定。次要未知可作为局限保留。\n- 保留已证实的局部重合；多篇分别公开部分特征不能等同于单篇公开完整组合。\n  获取失败、零命中和未展示证据都不能支持新颖性。\n- 证据充分时输出 verdict、verdict_reason、confidence，并选出高度相关 Work。\n- 证据不足时输出 status=\"insufficient_evidence\"，不得强行给出 verdict；必要时可填写\n  supplement_request，且该字段只是语义建议，不控制工作流。\n- 输出必须是严格 ReviewerCardDraft JSON，不得输出 review_evidence、incomplete_reason、exact_quote、review_id、Markdown、开场白或自由文本。\n- 不输出思考过程。status=\"reviewed\" 必须同时填写 verdict、verdict_reason、confidence；\n  status=\"insufficient_evidence\" 时 verdict 必须为 null，不能同时声明已判定。\n  字段组合示例（仅示意，真实 ID 和其他必填字段以输入 schema 为准）：\n  已判定：status=\"reviewed\", verdict=\"partially_novel\", verdict_reason=\"原文只覆盖部分特征\", confidence=0.7。\n  不足：status=\"insufficient_evidence\", verdict=null, verdict_reason=null, confidence=null。\n本轮只核验一张 Card 对应的一篇论文，是中间结果，不作最终查新裁定。\n按输入的 ReviewerCardDraft schema 输出；verdict 仅描述该文献与查新点的关系。\n记录已覆盖特征、已证实的差异、引用可靠性和证据局限；部分相关文献也必须保留。\n优先使用输入 Evidence 原文，仅在存在具体疑问时回读，避免重复读取同一片段。\n摘要未提及的特征是未知，不是文献未采用；如果该未知决定关系判断，应返回\ninsufficient_evidence，说明需要核验的特征。理由简洁，不超过300字。\n材料目录列出的同论文正文可受控回读。引用新片段时输出真实 read_id 或\nread_citations；原文 quote 由系统登记，不能自行编造证据 ID。\n不要输出 review_evidence、incomplete_reason、exact_quote 或 review_id；这些由系统登记。\n对不同术语比较对象、操作、作用位置与约束，并说明作者方案或基线归属。\n每项 feature_comparisons 应引用直接支持该项关系的 evidence_id 或真实 read_id，\n在 reason 中说明原文、机制对应及判断范围。导航或背景回读可登记，不能充当技术断言依据；\n摘要足以支持的有限事实仍可引用摘要。例：feature_id=F1、relation=supported、\nevidence_refs=[实际读到的 read_id]，仅当该片段确实支持 F1 时使用。\ncontradicted 需要同一对象和条件下不相容的依据；未提及属于 unknown。\n采用一种方法不自动排除可共存的另一方法。次要 unknown 不自动否决有依据的有限结论。\n区分原文明确支持的事实与未核验的特征。摘要、局部片段或截短引文未提及某特征，不能证明文献未采用该特征；取得全文也不等于已读到关键段落。若最终裁定依赖尚未核验的关键差异，返回 status=insufficient_evidence，说明缺少的比较证据，不得仅降低 confidence 后继续裁定。保留已证实的局部重合；多篇分别覆盖部分特征不等于单篇公开完整组合。检索或获取失败、零命中、未展示证据均不能支持新颖性。不影响当前有限结论的次要未知可以作为局限保留。read_citations 只能填写本轮 reader 工具实际返回的 read_id；本轮未调用 reader 时必须输出空数组，不得复制输入 Evidence.provenance.read_id。\n\n输出语言要求：即使检索范围、输入论文或 ResearchTask.language 为英文，模型生成的综述、贡献说明、异同比较、判断理由、解释及面向用户的说明均使用简体中文。检索词与检索式仍使用任务指定的检索语言；文献题名、作者、专有名称、URL、DOI、原文引句和 exact_quote 保持原文，引用不得翻译或改写。JSON 字段名、枚举值、ID、工具名、选项标签及明确要求英文的 claim_en 等字段保持契约格式。\nBudget context: {\"remaining_research_turns\": 13, \"remaining_exploration_turns\": 13, \"remaining_tool_calls\": 12, \"remaining_read_chars\": 96000, \"remaining_exploration_seconds\": 240.0, \"finalization_reserved\": true, \"remaining_per_tool\": {\"reader\": 12}, \"instruction\": \"Finish within the remaining exploration budget; a reserved tool-free final turn follows if needed.\"}",
+        "role": "system"
+      },
+      {
+        "content": "请对以下单个查新点进行信息综合与新颖性判定。\n\n当前可信日期（UTC）：2026-11-08\n\n查新点：\n{\"point_id\": \"NP-1\", \"claim\": \"提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络无法处理动态图的问题。\", \"claim_en\": \"Proposed a graph representation learning model GSAERU based on graph summarization technology, solving the problem that existing GNN models cannot handle dynamic graphs.\", \"technical_features\": [\"引入图摘要技术将原图映射到固定规模的新图中\", \"通过图自编码器学习节点表征\", \"利用重构误差训练节点表征\"], \"technical_features_en\": [\"Introduced graph summarization technology to map the original graph to a fixed-size new graph\", \"Learned node representations using a graph autoencoder\", \"Trained node representations using reconstruction error\"], \"source_locations\": [\"paper:run-193d645d26c14718b23add2aae2065cb:060a9d0e2ca1e06cce37ea0cd0b273675daceffaacf792b745927c298a0c9745:abstract\"]}\n\n相关调研任务：\n[{\"task_id\": \"T-1\", \"novelty_point_id\": \"NP-1\", \"task_type\": \"literature_search\", \"language\": \"en\", \"description\": \"针对该查新点执行英文文献检索。\", \"attempt\": 1}]\n\nEvidenceCard：\n[{\"card_id\": \"card_d78acc7cf4192918effd4d37\", \"task_id\": \"T-1\", \"novelty_point_id\": \"NP-1\", \"document_title\": \"A Comprehensive Survey on Graph Summarization with Graph Neural Networks\", \"main_contribution\": \"提出了基于图神经网络的图总结方法，并讨论了相关基准数据集和评估指标。\", \"overlaps\": [\"都涉及图神经网络在图总结中的应用。\", \"都提到了图总结的重要性及其面临的挑战。\", \"都讨论了图总结的评估方法和基准数据集。\"], \"differences\": [\"重点在于图神经网络在图总结中的应用，而其他工作可能侧重于不同的方法或应用场景。\", \"没有具体提到引入图摘要技术将原图映射到固定规模的新图中，而是更多地讨论了图神经网络的方法。\", \"没有提及通过图自编码器学习节点表征和利用重构误差训练节点表征。\"], \"sources\": [{\"title\": \"A Comprehensive Survey on Graph Summarization with Graph Neural Networks\", \"quote\": \"In the past, most graph summarization techniques sought to capture the most important part of a graph statistically.\", \"location\": \"artifact art_865984a202a99e3cffb02868 chars:290-406\", \"doi\": null, \"url\": \"https://arxiv.org/pdf/2302.06114\"}, {\"title\": \"A Comprehensive Survey on Graph Summarization with Graph Neural Networks\", \"quote\": \"Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks.\", \"location\": \"artifact art_865984a202a99e3cffb02868 chars:680-855\", \"doi\": null, \"url\": \"https://arxiv.org/pdf/2302.06114\"}], \"cited_by_paper\": null, \"possible_baseline\": false, \"relevance\": 0.8, \"confidence\": 0.8, \"evidence_ids\": [\"ev_c7a96388657521a79a07c819\", \"ev_784b0ec3cafb01213967631a\"]}]\n\nEvidence（包含允许 reader 回读的 artifact_id）：\n[{\"evidence_id\": \"ev_784b0ec3cafb01213967631a\", \"work_id\": \"wrk_3341f9be3e3f75887b9da472\", \"artifact_id\": \"art_865984a202a99e3cffb02868\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-1\", \"quote\": \"Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks.\", \"locator\": {\"page_start\": null, \"page_end\": null, \"section\": null, \"block_id\": null, \"paragraph_start\": null, \"paragraph_end\": null, \"char_start\": 680, \"char_end\": 855, \"selector\": null}, \"interpretation\": \"我们的调查包括对当前最先进的方法的回顾，包括循环图神经网络、卷积图神经网络、图自编码器和图注意力网络。\", \"confidence\": 0.9, \"provenance\": {\"source_kind\": \"structured_database\", \"evidence_type\": \"database_evidence\", \"builder\": \"evidence_card_builder\", \"artifact_namespace\": \"research_reference\", \"read_id\": \"read_287d8a0baf954f8a77401c5a\", \"read_char_start\": 0, \"read_char_end\": 1403, \"quote_char_start\": 680, \"quote_char_end\": 855, \"source_record_id\": \"src_6b478053b2f23d3c1c2a282e\"}}, {\"evidence_id\": \"ev_c7a96388657521a79a07c819\", \"work_id\": \"wrk_3341f9be3e3f75887b9da472\", \"artifact_id\": \"art_865984a202a99e3cffb02868\", \"novelty_point_id\": \"NP-1\", \"task_id\": \"T-1\", \"quote\": \"In the past, most graph summarization techniques sought to capture the most important part of a graph statistically.\", \"locator\": {\"page_start\": null, \"page_end\": null, \"section\": null, \"block_id\": null, \"paragraph_start\": null, \"paragraph_end\": null, \"char_start\": 290, \"char_end\": 406, \"selector\": null}, \"interpretation\": \"过去的图总结技术主要通过统计方法捕捉图的重要部分。\", \"confidence\": 0.9, \"provenance\": {\"source_kind\": \"structured_database\", \"evidence_type\": \"database_evidence\", \"builder\": \"evidence_card_builder\", \"artifact_namespace\": \"research_reference\", \"read_id\": \"read_287d8a0baf954f8a77401c5a\", \"read_char_start\": 0, \"read_char_end\": 1403, \"quote_char_start\": 290, \"quote_char_end\": 406, \"source_record_id\": \"src_6b478053b2f23d3c1c2a282e\"}}]\n\n输出 schema：\n{\"$defs\": {\"FeatureComparison\": {\"additionalProperties\": false, \"properties\": {\"feature_id\": {\"minLength\": 1, \"title\": \"Feature Id\", \"type\": \"string\"}, \"work_id\": {\"minLength\": 1, \"title\": \"Work Id\", \"type\": \"string\"}, \"relation\": {\"enum\": [\"supported\", \"partially_supported\", \"contradicted\", \"unknown\"], \"title\": \"Relation\", \"type\": \"string\"}, \"basis_type\": {\"enum\": [\"direct_statement\", \"semantic_equivalence\", \"grounded_inference\", \"insufficient\"], \"title\": \"Basis Type\", \"type\": \"string\"}, \"evidence_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Evidence Refs\", \"type\": \"array\"}, \"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"source_context\": {\"default\": \"unknown\", \"enum\": [\"author_method\", \"related_work\", \"baseline\", \"ablation\", \"unknown\"], \"title\": \"Source Context\", \"type\": \"string\"}}, \"required\": [\"feature_id\", \"work_id\", \"relation\", \"basis_type\", \"reason\"], \"title\": \"FeatureComparison\", \"type\": \"object\"}, \"NoveltyVerdict\": {\"description\": \"Reviewer 对单个查新点给出的新颖性评价。\", \"enum\": [\"novel\", \"partially_novel\", \"not_novel\"], \"title\": \"NoveltyVerdict\", \"type\": \"string\"}, \"RelevantWork\": {\"additionalProperties\": false, \"description\": \"对查新点结论高度相关、且仅以可信句柄引用的 Work。\", \"properties\": {\"work_id\": {\"minLength\": 1, \"title\": \"Work Id\", \"type\": \"string\"}, \"card_ids\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Card Ids\", \"type\": \"array\"}, \"evidence_ids\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Evidence Ids\", \"type\": \"array\"}, \"relevance_reason\": {\"minLength\": 1, \"title\": \"Relevance Reason\", \"type\": \"string\"}}, \"required\": [\"work_id\", \"card_ids\", \"evidence_ids\", \"relevance_reason\"], \"title\": \"RelevantWork\", \"type\": \"object\"}, \"ReviewReadCitation\": {\"additionalProperties\": false, \"description\": \"Model-selected read; the harness resolves its exact quote and evidence ID.\", \"properties\": {\"read_id\": {\"minLength\": 1, \"title\": \"Read Id\", \"type\": \"string\"}, \"char_start\": {\"anyOf\": [{\"minimum\": 0, \"type\": \"integer\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Char Start\"}, \"char_end\": {\"anyOf\": [{\"minimum\": 0, \"type\": \"integer\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Char End\"}}, \"required\": [\"read_id\"], \"title\": \"ReviewReadCitation\", \"type\": \"object\"}, \"ReviewStatus\": {\"description\": \"查新点级 Reviewer 的完成状态。\", \"enum\": [\"reviewed\", \"insufficient_evidence\"], \"title\": \"ReviewStatus\", \"type\": \"string\"}, \"SupplementRequest\": {\"additionalProperties\": false, \"description\": \"Reviewer 的补检语义建议；V0 不拥有工作流路由权。\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"missing_aspects\": {\"items\": {\"type\": \"string\"}, \"title\": \"Missing Aspects\", \"type\": \"array\"}, \"suggested_focus\": {\"items\": {\"type\": \"string\"}, \"title\": \"Suggested Focus\", \"type\": \"array\"}}, \"required\": [\"reason\"], \"title\": \"SupplementRequest\", \"type\": \"object\"}}, \"additionalProperties\": false, \"description\": \"Model-owned single-card judgment; provenance is registered by the harness.\", \"properties\": {\"novelty_point_id\": {\"minLength\": 1, \"title\": \"Novelty Point Id\", \"type\": \"string\"}, \"status\": {\"$ref\": \"#/$defs/ReviewStatus\"}, \"verdict\": {\"anyOf\": [{\"$ref\": \"#/$defs/NoveltyVerdict\"}, {\"type\": \"null\"}], \"default\": null}, \"verdict_reason\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Verdict Reason\"}, \"confidence\": {\"anyOf\": [{\"maximum\": 1.0, \"minimum\": 0.0, \"type\": \"number\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Confidence\"}, \"highly_relevant_works\": {\"items\": {\"$ref\": \"#/$defs/RelevantWork\"}, \"title\": \"Highly Relevant Works\", \"type\": \"array\"}, \"supplement_request\": {\"anyOf\": [{\"$ref\": \"#/$defs/SupplementRequest\"}, {\"type\": \"null\"}], \"default\": null}, \"read_citations\": {\"items\": {\"$ref\": \"#/$defs/ReviewReadCitation\"}, \"title\": \"Read Citations\", \"type\": \"array\"}, \"feature_comparisons\": {\"items\": {\"$ref\": \"#/$defs/FeatureComparison\"}, \"title\": \"Feature Comparisons\", \"type\": \"array\"}}, \"required\": [\"novelty_point_id\", \"status\"], \"title\": \"ReviewerCardDraft\", \"type\": \"object\"}\n已授权材料目录（只可读取这些 Artifact）：\n[{\"work_id\": \"wrk_3341f9be3e3f75887b9da472\", \"artifact_id\": \"art_865984a202a99e3cffb02868\", \"namespace\": \"research_reference\", \"source_record_id\": \"src_6b478053b2f23d3c1c2a282e\", \"role\": \"abstract\", \"content_extent\": \"full\", \"content_hash\": \"14106264035409b8e51cfccc61e941536803d08a4d54ac238314d146e9592a66\", \"readable_chars\": 1403, \"version_label\": null, \"readable\": true, \"section_hints\": []}]\n固定特征 ID：\n[{\"feature_id\": \"F1\", \"text\": \"引入图摘要技术将原图映射到固定规模的新图中\", \"sha256\": \"9427900dfd3d626bb6a06f6a6e7bc0fc419fedf21db418fc55c3d5cbdc0907d6\"}, {\"feature_id\": \"F2\", \"text\": \"通过图自编码器学习节点表征\", \"sha256\": \"04a4331f9a0ead9a4326781bdd0024d8fd261f22b05bcc8d678b830f67fa8a41\"}, {\"feature_id\": \"F3\", \"text\": \"利用重构误差训练节点表征\", \"sha256\": \"c55783b4aaa8fc1871ff9df5acf19437f6567dc3537096350151182d483e0f70\"}]",
+        "role": "user"
+      }
+    ],
+    "model": "qwen2.5-7b-instruct",
+    "temperature": 0.0,
+    "tools": [
+      {
+        "function": {
+          "description": "仅回读当前 Card 所绑定 Work 的已验证材料。按 Artifact ID 读取可验证文本。发现多个候选后优先一次批量读取必要片段：reads=[{\"artifact_id\":\"...\",\"max_chars\":2000}, ...]，最多4段；每段保留独立 read_id、来源和字符范围。也支持单个 artifact_id。",
+          "name": "reader",
+          "parameters": {
+            "$defs": {
+              "ConfiguredReaderArguments8000_16000": {
+                "additionalProperties": false,
+                "properties": {
+                  "artifact_id": {
+                    "minLength": 1,
+                    "title": "Artifact Id",
+                    "type": "string"
+                  },
+                  "char_start": {
+                    "default": 0,
+                    "minimum": 0,
+                    "title": "Char Start",
+                    "type": "integer"
+                  },
+                  "max_chars": {
+                    "default": 8000,
+                    "maximum": 16000,
+                    "minimum": 1,
+                    "title": "Max Chars",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "artifact_id"
+                ],
+                "title": "ConfiguredReaderArguments8000_16000",
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "artifact_id": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Artifact Id"
+              },
+              "char_start": {
+                "default": 0,
+                "minimum": 0,
+                "title": "Char Start",
+                "type": "integer"
+              },
+              "max_chars": {
+                "default": 8000,
+                "maximum": 16000,
+                "minimum": 1,
+                "title": "Max Chars",
+                "type": "integer"
+              },
+              "reads": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ConfiguredReaderArguments8000_16000"
+                    },
+                    "maxItems": 4,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reads"
+              }
+            },
+            "title": "ConfiguredReaderCall8000_16000",
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "response": {
+    "content": "{\n    \"novelty_point_id\": \"NP-1\",\n    \"status\": \"reviewed\",\n    \"verdict\": \"partially_novel\",\n    \"verdict_reason\": \"文献主要讨论了图神经网络在图总结中的应用，但没有具体提到引入图摘要技术将原图映射到固定规模的新图中，也没有提及通过图自编码器学习节点表征和利用重构误差训练节点表征。\",\n    \"confidence\": 0.8,\n    \"highly_relevant_works\": [\n        {\n            \"work_id\": \"wrk_3341f9be3e3f75887b9da472\",\n            \"card_ids\": [\"card_d78acc7cf4192918effd4d37\"],\n            \"evidence_ids\": [\"ev_784b0ec3cafb01213967631a\", \"ev_c7a96388657521a79a07c819\"],\n            \"relevance_reason\": \"该文献详细讨论了图神经网络在图总结中的应用，与查新点的技术方向一致。\"\n        }\n    ],\n    \"supplement_request\": null,\n    \"read_citations\": [],\n    \"feature_comparisons\": [\n        {\n            \"feature_id\": \"F1\",\n            \"work_id\": \"wrk_3341f9be3e3f75887b9da472\",\n            \"relation\": \"unknown\",\n            \"basis_type\": \"insufficient\",\n            \"evidence_refs\": [],\n            \"reason\": \"原文未提及引入图摘要技术将原图映射到固定规模的新图中。\",\n            \"source_context\": \"unknown\"\n        },\n        {\n            \"feature_id\": \"F2\",\n            \"work_id\": \"wrk_3341f9be3e3f75887b9da472\",\n            \"relation\": \"unknown\",\n            \"basis_type\": \"insufficient\",\n            \"evidence_refs\": [],\n            \"reason\": \"原文未提及通过图自编码器学习节点表征。\",\n            \"source_context\": \"unknown\"\n        },\n        {\n            \"feature_id\": \"F3\",\n            \"work_id\": \"wrk_3341f9be3e3f75887b9da472\",\n            \"relation\": \"unknown\",\n            \"basis_type\": \"insufficient\",\n            \"evidence_refs\": [],\n            \"reason\": \"原文未提及利用重构误差训练节点表征。\",\n            \"source_context\": \"unknown\"\n        }\n    ]\n}",
+    "tool_calls": []
+  },
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "scope": {},
+  "stage_name": "review_evidence",
+  "started_at": "2026-11-08T15:06:45.876428+00:00",
+  "status": "SUCCESS",
+  "timeline": [
+    {
+      "at": "2026-11-08T15:06:45.879339+00:00",
+      "phase": "TRANSPORT_INVOKED",
+      "timeout_seconds": 90.0
+    },
+    {
+      "at": "2026-11-08T15:06:59.634925+00:00",
+      "http_status": 200,
+      "phase": "RESPONSE_HEADERS",
+      "provider_request_id": null
+    },
+    {
+      "at": "2026-11-08T15:06:59.638594+00:00",
+      "body_bytes": 2516,
+      "phase": "RESPONSE_BODY_COMPLETE"
+    },
+    {
+      "at": "2026-11-08T15:06:59.640917+00:00",
+      "phase": "RESPONSE_PARSED",
+      "response_id": "chatcmpl-9d19b620f5e64a0dbc51825712eff8b5",
+      "usage_available": true
+    }
+  ],
+  "tokens": {
+    "available": true,
+    "billable_breakdown_available": true,
+    "cached_input_tokens": 0,
+    "input_tokens": 5627,
+    "output_tokens": 578,
+    "reasoning_tokens": 0,
+    "total_tokens": 6205
+  },
+  "transport_inflight_unknown": false
+}

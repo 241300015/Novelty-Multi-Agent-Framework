@@ -1,0 +1,329 @@
+{
+  "status": "blocked_at_real_summary_recovery",
+  "production_and_prompts_unchanged": true,
+  "phases": {
+    "calibration": "completed",
+    "A_offline": {
+      "passed": 387,
+      "skipped": 3,
+      "initial_run": {
+        "passed": 386,
+        "failed": 1,
+        "cause": "stale prompt-text assertion; only test adapted"
+      }
+    },
+    "B_local_nine": {
+      "runtime_checks": "passed",
+      "calls": 38,
+      "cases": [
+        {
+          "case": "available_input",
+          "seconds": 12.246,
+          "checks": {
+            "no_point_verdict": true,
+            "model_budget": true,
+            "card_ownership": true,
+            "runtime_outcome": true,
+            "persisted_read_integrity": true,
+            "no_unexecuted_reads": true
+          },
+          "coverage": {
+            "actual_body_read": false,
+            "reader_calls": 0,
+            "stages": [
+              "assess_card",
+              "decide_reading",
+              "draft",
+              "complete"
+            ]
+          },
+          "semantic_expected": {
+            "F1": "supported",
+            "F2": "contradicted",
+            "F3": "unknown"
+          },
+          "semantic_actual": {
+            "F1": "supported",
+            "F2": "unknown",
+            "F3": "unknown"
+          },
+          "semantic_match": false
+        },
+        {
+          "case": "fulltext",
+          "seconds": 13.659,
+          "checks": {
+            "no_point_verdict": true,
+            "model_budget": true,
+            "card_ownership": true,
+            "runtime_outcome": true,
+            "persisted_read_integrity": true
+          },
+          "coverage": {
+            "actual_body_read": true,
+            "reader_calls": 1,
+            "stages": [
+              "assess_card",
+              "decide_reading",
+              "reading",
+              "decide_reading",
+              "reassess_card",
+              "draft",
+              "complete"
+            ]
+          },
+          "semantic_expected": {
+            "F1": "supported",
+            "F2": "contradicted",
+            "F3": "unknown"
+          },
+          "semantic_actual": {
+            "F1": "unknown",
+            "F2": "unknown",
+            "F3": "unknown"
+          },
+          "semantic_match": false
+        },
+        {
+          "case": "unknown",
+          "seconds": 12.416,
+          "checks": {
+            "no_point_verdict": true,
+            "model_budget": true,
+            "card_ownership": true,
+            "runtime_outcome": true,
+            "persisted_read_integrity": true,
+            "no_unexecuted_reads": true
+          },
+          "coverage": {
+            "actual_body_read": false,
+            "reader_calls": 0,
+            "stages": [
+              "assess_card",
+              "decide_reading",
+              "draft",
+              "complete"
+            ]
+          },
+          "semantic_expected": {
+            "F1": "unknown",
+            "F2": "unknown",
+            "F3": "unknown"
+          },
+          "semantic_actual": {
+            "F1": "unknown",
+            "F2": "unknown",
+            "F3": "unknown"
+          },
+          "semantic_match": true
+        },
+        {
+          "case": "missing",
+          "seconds": 14.273,
+          "checks": {
+            "no_point_verdict": true,
+            "model_budget": true,
+            "card_ownership": true,
+            "runtime_outcome": true,
+            "persisted_read_integrity": true,
+            "missing_body_not_registered": true
+          },
+          "coverage": {
+            "actual_body_read": false,
+            "reader_calls": 1,
+            "stages": [
+              "assess_card",
+              "decide_reading",
+              "reading",
+              "decide_reading",
+              "reassess_card",
+              "draft",
+              "complete"
+            ]
+          },
+          "semantic_expected": null,
+          "semantic_actual": {
+            "F1": "unknown",
+            "F2": "unknown",
+            "F3": "unknown"
+          },
+          "semantic_match": null
+        },
+        {
+          "case": "budget",
+          "seconds": 2.124,
+          "checks": {
+            "no_point_verdict": true,
+            "model_budget": true,
+            "card_ownership": true,
+            "runtime_outcome": true,
+            "persisted_read_integrity": true
+          },
+          "coverage": {
+            "actual_body_read": true,
+            "reader_calls": 1,
+            "stages": [
+              "assess_card",
+              "decide_reading",
+              "reading",
+              "decide_reading"
+            ]
+          },
+          "semantic_expected": null,
+          "semantic_actual": {},
+          "semantic_match": null
+        },
+        {
+          "case": "concurrent-2",
+          "seconds": 19.328,
+          "checks": {
+            "no_point_verdict": true,
+            "model_budget": true,
+            "card_ownership": true,
+            "runtime_outcome": true,
+            "persisted_read_integrity": true
+          },
+          "coverage": {
+            "actual_body_read": true,
+            "reader_calls": 1,
+            "stages": [
+              "assess_card",
+              "decide_reading",
+              "reading",
+              "decide_reading",
+              "reassess_card",
+              "draft",
+              "complete"
+            ]
+          },
+          "semantic_expected": null,
+          "semantic_actual": {
+            "F1": "unknown",
+            "F2": "unknown",
+            "F3": "unknown"
+          },
+          "semantic_match": null
+        },
+        {
+          "case": "concurrent-0",
+          "seconds": 20.022,
+          "checks": {
+            "no_point_verdict": true,
+            "model_budget": true,
+            "card_ownership": true,
+            "runtime_outcome": true,
+            "persisted_read_integrity": true
+          },
+          "coverage": {
+            "actual_body_read": true,
+            "reader_calls": 1,
+            "stages": [
+              "assess_card",
+              "decide_reading",
+              "reading",
+              "decide_reading",
+              "reassess_card",
+              "draft",
+              "complete"
+            ]
+          },
+          "semantic_expected": null,
+          "semantic_actual": {
+            "F1": "supported",
+            "F2": "unknown",
+            "F3": "unknown"
+          },
+          "semantic_match": null
+        },
+        {
+          "case": "concurrent-1",
+          "seconds": 21.209,
+          "checks": {
+            "no_point_verdict": true,
+            "model_budget": true,
+            "card_ownership": true,
+            "runtime_outcome": true,
+            "persisted_read_integrity": true
+          },
+          "coverage": {
+            "actual_body_read": true,
+            "reader_calls": 1,
+            "stages": [
+              "assess_card",
+              "decide_reading",
+              "reading",
+              "decide_reading",
+              "reassess_card",
+              "draft",
+              "complete"
+            ]
+          },
+          "semantic_expected": null,
+          "semantic_actual": {
+            "F1": "unknown",
+            "F2": "unknown",
+            "F3": "unknown"
+          },
+          "semantic_match": null
+        },
+        {
+          "case": "concurrent-3",
+          "seconds": 21.551,
+          "checks": {
+            "no_point_verdict": true,
+            "model_budget": true,
+            "card_ownership": true,
+            "runtime_outcome": true,
+            "persisted_read_integrity": true
+          },
+          "coverage": {
+            "actual_body_read": true,
+            "reader_calls": 1,
+            "stages": [
+              "assess_card",
+              "decide_reading",
+              "reading",
+              "decide_reading",
+              "reassess_card",
+              "draft",
+              "complete"
+            ]
+          },
+          "semantic_expected": null,
+          "semantic_actual": {
+            "F1": "unknown",
+            "F2": "unknown",
+            "F3": "unknown"
+          },
+          "semantic_match": null
+        }
+      ]
+    },
+    "B_recovery": {
+      "status": "failed",
+      "calls": 6,
+      "checks": {
+        "initial_failure_durable": true,
+        "recovery_completed": false,
+        "frozen_facts_unchanged": true,
+        "recovery_no_tools": true
+      },
+      "diagnosis": "R1: reviewed plus null verdict rejected after one unsuccessful format repair"
+    },
+    "C_downstream": {
+      "status": "preflight_only",
+      "cards": 5,
+      "points": 3,
+      "model_calls": 0
+    },
+    "D_full_workflow": {
+      "status": "not_started",
+      "reason": "real summary recovery runtime gate failed"
+    }
+  },
+  "total_local_calls": 44,
+  "total_prompt_tokens": 135110,
+  "total_completion_tokens": 5472,
+  "paid_calls": 0,
+  "quality_issues": "Q1-Q4 recorded only; synthetic expected relation matching is diagnostic, not acceptance gate"
+}

@@ -52,9 +52,8 @@ def test_format_repair_uses_same_strict_contract():
         async def acomplete(self, messages, *, options=None):
             if messages[0].content.startswith("Repair the format"):
                 self.repair = (messages, options)
-                return ModelResponse(content=json.dumps({"novelty_point_id": "NP-1",
-                    "support_reason": "证据有限", "highly_relevant_works": [],
-                    "feature_comparisons": [], "supplement_request": None}))
+                return ModelResponse(content=json.dumps({"material_assessment": "证据有限", "material_evidence_choices": [],
+                    "feature_judgments": {}, "supplement_request": None}))
             response = await super().acomplete(messages, options=options)
             return ModelResponse(content="{invalid") if self.calls[-1][2]["state"]["stage"] == "draft" else response
     client = RepairClient(read=False)
@@ -87,14 +86,13 @@ def test_evidence_contract_survives_strict_conversion(relation, refs, accepted):
     result = asyncio.run(reviewer(client).review_card(request))
     assert (result.status.value == "reviewed") is accepted
     schema = client.calls[-1][1].response_format["json_schema"]["schema"]
-    unknown, grounded = schema["$defs"]["FeatureComparison"]["anyOf"]
-    assert unknown["properties"]["relation"]["const"] == "unknown"
-    assert "minItems" not in unknown["properties"]["evidence_selections"]
-    assert grounded["properties"]["evidence_selections"]["minItems"] == 1
-    assert grounded["properties"]["relation"]["enum"] == ["supported", "partially_supported", "contradicted"]
+    unknown, grounded = schema["properties"]["feature_judgments"]["properties"]["comparison_1"]["anyOf"]
+    assert "minItems" not in unknown["properties"]["evidence_choices"]
+    assert grounded["properties"]["evidence_choices"]["minItems"] == 1
+    assert len(grounded["properties"]["judgment_choice"]["enum"]) == 3
     assert schema["properties"]["supplement_request"]["anyOf"] == [
         {"$ref": "#/$defs/SupplementRequest"}, {"type": "null"}]
-    assert schema["properties"]["feature_comparisons"]["type"] == "array"
+    assert schema["properties"]["feature_judgments"]["type"] == "object"
 
 
 def test_normalization_does_not_mutate_input_or_domain_defaults():

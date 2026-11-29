@@ -22,7 +22,7 @@ class Client:
         self.calls.append((messages, options))
         from reviewer_wire_fixtures import summary_menu_response
         if self.responses and not isinstance(self.responses[0], BaseException):
-            menu = summary_menu_response(messages)
+            menu = summary_menu_response(messages, self.responses[0] if self.responses else None)
             if menu:
                 return menu
         value = self.responses.pop(0)

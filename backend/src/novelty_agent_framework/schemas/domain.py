@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from enum import StrEnum
 from copy import deepcopy
+import json
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .failures import FailureEvent, RecoveryDecision
+from .task_context import split_task_description
 
 
 class StrictModel(BaseModel):
@@ -145,6 +147,28 @@ class ResearchTask(StrictModel):
     language: str = Field(min_length=1)
     description: str = ""
     attempt: int = Field(default=1, ge=1)
+    supplement_context: dict[str, Any] | None = Field(
+        default=None, description="Workflow-owned supplement facts; separate from the public task description.")
+
+    @model_validator(mode="before")
+    @classmethod
+    def read_legacy_context(cls, value: Any) -> Any:
+        if not isinstance(value, dict) or not isinstance(value.get("description"), str):
+            return value
+        description, raw = split_task_description(value["description"])
+        if raw is None:
+            return value
+        try:
+            context = json.loads(raw)
+        except ValueError:
+            context = None
+        if not isinstance(context, dict):
+            # Preserve malformed/older payloads verbatim for diagnostics and reuse.
+            context = {"legacy_raw_context": raw}
+        explicit = value.get("supplement_context")
+        if explicit is not None and explicit != context:
+            raise ValueError("conflicting inline and structured supplement context")
+        return {**value, "description": description, "supplement_context": context}
 
 
 class SearchConcept(StrictModel):
@@ -360,6 +384,15 @@ class ReviewerReadAudit(StrictModel):
     text_sha256: str
 
 
+class ReviewDisposition(StrictModel):
+    """Program-owned routing; selection and integrity are independent states."""
+
+    selection_status: Literal["unavailable", "pending", "complete"]
+    candidate_card_ids: list[str] = Field(default_factory=list)
+    discarded_card_ids: list[str] = Field(default_factory=list)
+    gate_status: Literal["pending", "passed", "rejected"] = "pending"
+
+
 class NoveltyPointReview(StrictModel):
     """一个 NoveltyPoint 的结构化信息判定结果。"""
 
@@ -378,6 +411,7 @@ class NoveltyPointReview(StrictModel):
     reader_observations: list[ReviewerReadAudit] = Field(default_factory=list)
 
     summary_harness_state: dict[str, Any] = Field(default_factory=dict)
+    report_disposition: ReviewDisposition | None = None
 
     @model_validator(mode="after")
     def validate_review_semantics(self) -> "NoveltyPointReview":
@@ -511,6 +545,8 @@ class NoveltyConclusion(StrictModel):
     verdict_reason: str | None = None
     confidence: float | None = Field(default=None, ge=0.0, le=1.0)
     summary: str
+    summary_harness_state: dict[str, Any] = Field(default_factory=dict)
+    report_disposition: ReviewDisposition | None = None
     supporting_card_ids: list[str] = Field(default_factory=list)
     counter_card_ids: list[str] = Field(default_factory=list)
     highly_relevant_works: list[RelevantWork] = Field(default_factory=list)
@@ -562,10 +598,28 @@ class PartialCardReview(StrictModel):
         return self
 
 
+class ReportCardReview(StrictModel):
+    """A card result selected by report assembly, never rediscovered by Renderer."""
+
+    card_id: str
+    novelty_point_id: str
+    status: Literal["pending", "running", "completed", "failed"]
+    review: ReviewerSupportReview | NoveltyPointReview | None = None
+    error: str | None = None
+
+
+class ReportSources(StrictModel):
+    schema_version: Literal[1] = 1
+    cards: list[EvidenceCard] = Field(default_factory=list)
+    card_reviews: list[ReportCardReview] = Field(default_factory=list)
+    card_work_ids: dict[str, list[str]] = Field(default_factory=dict)
+
+
 class NoveltyReport(StrictModel):
     """查新工作流输出给后续系统的报告。"""
 
     partial_card_reviews: list[PartialCardReview] = Field(default_factory=list)
+    sources: ReportSources | None = None
     execution_failures: list[FailureEvent] = Field(default_factory=list)
     recovery_decisions: list[RecoveryDecision] = Field(default_factory=list)
     point_coverage: dict = Field(default_factory=dict)

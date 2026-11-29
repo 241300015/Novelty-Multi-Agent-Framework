@@ -1,0 +1,245 @@
+{
+  "alias": "local-qwen2.5-7b",
+  "billing": {
+    "amount": null,
+    "currency": "RMB",
+    "pricing_table": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/backend/src/novelty_agent_framework/config/llm_pricing.json",
+    "rate_name": null,
+    "rates_per_unit": null,
+    "status": "UNPRICED",
+    "unit_tokens": 1000000
+  },
+  "chat_transport_invoked": true,
+  "client_call_id": "644eae7d45c345bba96b76903d906b6b",
+  "context_admission": null,
+  "context_measurement_requests": 0,
+  "context_measurement_verification": null,
+  "duration_ms": 2289,
+  "error": null,
+  "finish_reason": "stop",
+  "llm_call_id": "llm_0070",
+  "message_count": 33,
+  "model": "qwen2.5-7b-instruct",
+  "parent_stage_id": "stage_0021",
+  "provider": "openai_compatible",
+  "provider_usage": {
+    "completion_tokens": 11,
+    "prompt_tokens": 9294,
+    "prompt_tokens_details": null,
+    "total_tokens": 9305
+  },
+  "request_id": "chatcmpl-e63097c39926435eb0388fe1a36135a1",
+  "request_options": {
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "timeout_seconds": 300.0
+  },
+  "request_payload": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "You assess evidence for one fixed research task. The Harness controls retrieval,\nmaterial access, source identities and reading offsets. You decide which offered\naction is useful and structure the final evidence draft.\nAt each step, choose exactly one option_id from the CURRENT Harness choices by\nreturning one JSON object with only that field. Wait for the next observation.\nYou cannot invoke functions, create actions, supply execution arguments or change\nthe fixed search plan. Old option identifiers are invalid after the menu changes.\nThe Harness runs at most three discovery rounds using the original plan subsets:\nall strategies, then without strict, then without strict and medium. It never\nsends an empty plan. The retrieval engine retains its own compilation/fallbacks.\nRead each current candidate abstract, then decide whether to acquire its full text\nfor later reading or skip acquisition. Process all current abstracts before\ndeciding whether to search the next subset or stop. Candidate switching is local.\nAfter discovery stops, read all selected full texts to their end using the offered\ncontinuations. Only then submit the ResearchFinishDraft JSON below. If a runtime\nbudget forces early finalization, accurately state what remains unread.\nIf no choices remain, finish with the evidence observed so far; if unsupported,\nreturn cards=[] with a concrete no_evidence_reason. Never invent a search result.\nEvaluation responsibilities:\n- Compare the candidate's actual mechanism with the assigned novelty point.\n  Distinguish explicit overlap/difference from a feature the source did not discuss.\n  An unmentioned feature is unknown, not absent. Do not make a global novelty verdict.\n- Candidate titles, search snippets and metadata are discovery aids, not evidence.\n  Only successfully returned original-text reading observations support quotations.\n  Generated summaries do not count as source originals.\n- Read abstracts to decide whether a candidate is relevant. Choose full text when\n  a relevant unresolved feature could change the comparison. Do not acquire or\n  read full text merely to meet a quota; an abstract can support what it states.\n- At a round boundary, stop discovery when enough relevant candidates are selected.\n  Preserve uncertainty about unread or unavailable material; a failed read is not\n  evidence of irrelevance. Runtime budgets can stop the workflow before completion.\n- Copy every quote verbatim from the returned reading text. Never paraphrase,\n  translate, normalize punctuation, or reconstruct quotations. Use your own words\n  only in interpretation and assessment fields.\n- Keep at most one draft card per source work. Keep that work's own quotes and\n  interpretations together. Do not attribute one paper's claims to another.\n- Source identity and citation locations are bound by the runtime. Do not supply\n  provenance handles, document metadata, URLs or fabricated source information.\n- Do not treat supplementary web advice as paper evidence.\n- Return the final draft as a single JSON object, without Markdown. If cards is\n  nonempty, omit no_evidence_reason or set it to null. If cards is empty, provide\n  a nonempty, factual no_evidence_reason. Only claim actions actually observed.\n\n输出语言要求：即使检索范围、输入论文或 ResearchTask.language 为英文，模型生成的综述、贡献说明、异同比较、判断理由、解释及面向用户的说明均使用简体中文。检索词与检索式仍使用任务指定的检索语言；文献题名、作者、专有名称、URL、DOI、原文引句和 exact_quote 保持原文，引用不得翻译或改写。JSON 字段名、枚举值、ID、工具名、选项标签及明确要求英文的 claim_en 等字段保持契约格式。\nBudget context: {\"remaining_research_turns\": 33, \"remaining_exploration_turns\": 33, \"remaining_tool_calls\": 21, \"remaining_read_chars\": 181747, \"remaining_exploration_seconds\": null, \"finalization_reserved\": false, \"remaining_per_tool\": {}, \"remaining_per_tool_by_round\": {\"1\": {\"reference_search\": 8, \"database_search\": 2, \"web_search\": 5, \"browser\": 3, \"reader\": 19}}, \"instruction\": \"Finish within the remaining exploration budget; a reserved tool-free final turn follows if needed.\"}",
+        "role": "system"
+      },
+      {
+        "content": "NoveltyPoint:\n{\"point_id\": \"NP-2\", \"claim\": \"提出了一种基于图摘要的分布式图神经网络训练框架DSGNN，提高了大规模图神经网络的训练效率。\", \"claim_en\": \"Proposed a distributed graph neural network training framework DSGNN based on graph summarization, improving the training efficiency of large-scale GNN models.\", \"technical_features\": [\"采用领导-工作者模式进行分布式训练\", \"使用基于边分割的图流划分算法\", \"通过图摘要技术进行小批量训练\"], \"technical_features_en\": [\"Used a leader-worker mode for distributed training\", \"Applied an edge-segmentation-based graph flow partition algorithm\", \"Performed mini-batch training based on graph summarization\"]}\n\nResearchTask:\n{\"task_id\": \"T-R2-COUNT-1\", \"novelty_point_id\": \"NP-2\", \"task_type\": \"research_gap\", \"language\": \"en\", \"description\": \"补充关于基于图摘要的分布式图神经网络训练框架DSGNN的相关文献，以支持该查新点的有效性。\\n补检系统上下文：{\\\"decision\\\": {\\\"point_id\\\": \\\"NP-2\\\", \\\"action\\\": \\\"research_gap\\\", \\\"reason\\\": \\\"现有证据不足以支持该查新点的有效性，需进一步补充相关文献以增强证据基础。\\\", \\\"cause_event_ids\\\": [\\\"failure_ef91d12a0ceda89db87e2bdf\\\"], \\\"source_id\\\": null, \\\"artifacts\\\": [], \\\"source_record_ids\\\": [], \\\"missing_feature_ids\\\": [], \\\"missing_aspects\\\": [], \\\"review_reason\\\": null, \\\"suggested_focus\\\": [], \\\"max_additional_attempts\\\": 1, \\\"trigger_codes\\\": [\\\"evidence.missing\\\"], \\\"round_number\\\": 1, \\\"coordinator_status\\\": \\\"planned\\\", \\\"planned_task_ids\\\": [\\\"T-R2-COUNT-1\\\"], \\\"planning_origin\\\": \\\"coordinator_llm\\\", \\\"planning_basis_read_ids\\\": [], \\\"coordinator_guidance_ids\\\": [\\\"coordinator.policy/count_gap@1:e60090e2240cf06670d9b59f742905e2b8e13f661810e4b2c1731f5b7c667d2c\\\"]}, \\\"count_gaps\\\": [{\\\"novelty_point_id\\\": \\\"NP-2\\\", \\\"valid_card_count\\\": 0, \\\"required_card_count\\\": 1, \\\"reason\\\": \\\"insufficient_final_evidence\\\"}], \\\"previous_attempts\\\": [{\\\"point_id\\\": \\\"NP-2\\\", \\\"task_id\\\": \\\"T-1\\\", \\\"attempt\\\": 1, \\\"language\\\": \\\"en\\\", \\\"task_type\\\": \\\"literature_search\\\", \\\"description\\\": \\\"针对该查新点执行英文文献检索。\\\", \\\"status\\\": \\\"completed\\\", \\\"produced_card_count\\\": 0, \\\"failure_codes\\\": [], \\\"searches\\\": [{\\\"execution_id\\\": \\\"sex_9babf8e86e3d041202453a2b\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND abs:\\\\\\\"leader-worker mode\\\\\\\"\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_b458276b438ec663625a4440\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND (abs:\\\\\\\"leader-worker mode\\\\\\\" OR abs:\\\\\\\"leader-follower mode\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_c2686a1bf92028ac9af8db51\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 2}, {\\\"execution_id\\\": \\\"sex_b03180ff5448de422cc019c9\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 2}, {\\\"execution_id\\\": \\\"sex_091ab00d10989e0099610ba6\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 2}]}]}\", \"attempt\": 2}\n\nFixed SearchPlan (context only; execution is Harness-owned):\n{\"concepts\": [{\"terms\": [\"distributed graph neural network training framework\"], \"role\": \"object\", \"alias\": [\"DGNNTF\", \"DGNN framework\"]}, {\"terms\": [\"leader-worker mode\"], \"role\": \"method\", \"alias\": [\"leader-follower mode\"]}, {\"terms\": [\"edge-segmentation-based graph flow partition\"], \"role\": \"feature\", \"alias\": [\"edge-segmentation partition\"]}, {\"terms\": [\"mini-batch training based on graph summarization\"], \"role\": \"feature\", \"alias\": [\"graph summarization mini-batch\"]}, {\"terms\": [\"large-scale graph neural network training\"], \"role\": \"setting\", \"alias\": [\"large-scale GNN training\"]}], \"strategies\": [{\"expression\": \"C1 AND C2\"}, {\"expression\": \"C1 AND C2\"}, {\"expression\": \"C1\"}]}\n\nRequired finish schema:\n{\"$defs\": {\"EvidenceCardDraft\": {\"additionalProperties\": false, \"description\": \"One model-authored semantic assessment to be bound by the runtime.\", \"properties\": {\"main_contribution\": {\"minLength\": 1, \"title\": \"Main Contribution\", \"type\": \"string\"}, \"overlaps\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Overlaps\", \"type\": \"array\"}, \"differences\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Differences\", \"type\": \"array\"}, \"quotes\": {\"items\": {\"$ref\": \"#/$defs/EvidenceQuoteDraft\"}, \"minItems\": 1, \"title\": \"Quotes\", \"type\": \"array\"}, \"possible_baseline\": {\"default\": false, \"title\": \"Possible Baseline\", \"type\": \"boolean\"}, \"relevance\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Relevance\", \"type\": \"number\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"main_contribution\", \"quotes\", \"relevance\", \"confidence\"], \"title\": \"EvidenceCardDraft\", \"type\": \"object\"}, \"EvidenceQuoteDraft\": {\"additionalProperties\": false, \"description\": \"A semantic quote selection without model-supplied provenance handles.\", \"properties\": {\"quote\": {\"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}, \"interpretation\": {\"minLength\": 1, \"title\": \"Interpretation\", \"type\": \"string\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"quote\", \"interpretation\", \"confidence\"], \"title\": \"EvidenceQuoteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"cards\": {\"items\": {\"$ref\": \"#/$defs/EvidenceCardDraft\"}, \"title\": \"Cards\", \"type\": \"array\"}, \"no_evidence_reason\": {\"anyOf\": [{\"minLength\": 1, \"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"No Evidence Reason\"}}, \"title\": \"ResearchFinishDraft\", \"type\": \"object\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v1_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"error\": null, \"execution_issues\": [], \"execution_summary\": {\"all_failed\": false, \"degraded\": false, \"failed\": 0, \"no_execution\": false, \"not_run\": 0, \"partial\": 1, \"provider_failed\": false, \"requires_human\": 0, \"retrieval_incomplete_budget\": false, \"succeeded\": 4, \"total\": 5}, \"result_marker\": \"has_hits\", \"results\": [{\"abstract_preview\": \"In the past decade, unmanned aerial vehicles (UAVs) have been widely used in various civilian applications, most of which only require a single UAV. In the near future, it is expected that more and more applications will be enabled by the cooperation of multiple UAVs. To facilitate such applications, it is desirable to utilize a general control platform for cooperative UAVs. However, existing open-source control platforms cannot fulfill such a demand because (1) they only support the leader-foll\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_4bc3b4962a9627de23d107be\"], \"authors\": [\"Weiwei Wu\", \"Ziyao Huang\", \"Feng Shan\", \"Yuxin Bian\", \"Kejie Lu\", \"Zhengjiang Li\", \"Jianping Wang\"], \"full_text_artifact_ids\": [], \"publication_year\": 2019, \"source_id\": \"arxiv\", \"source_record_id\": \"src_b21c444f0ba83b5e9293ab70\", \"title\": \"CoUAV: A Cooperative UAV Fleet Control and Monitoring Platform\", \"work_id\": \"wrk_ace38045181d50a0ef2e220f\"}, {\"abstract_preview\": \"Graph Neural Networks (GNNs) have become popular across a diverse set of tasks in exploring structural relationships between entities. However, due to the highly connected structure of the datasets, distributed training of GNNs on large-scale graphs poses significant challenges. Traditional sampling-based approaches mitigate the computational loads, yet the communication overhead remains a challenge. This paper presents RapidGNN, a distributed GNN training framework with deterministic sampling-b\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_27dfb88fffff2af0fb620c59\"], \"authors\": [\"Arefin Niam\", \"Tevfik Kosar\", \"M S Q Zulkar Nine\"], \"full_text_artifact_ids\": [], \"publication_year\": 2025, \"source_id\": \"arxiv\", \"source_record_id\": \"src_91afaa7274b4e9e5e4c9e1bc\", \"title\": \"RapidGNN: Energy and Communication-Efficient Distributed Training on Large-Scale Graph Neural Networks\", \"work_id\": \"wrk_8425cd1c5fa18e5f0b810873\"}, {\"abstract_preview\": \"Graph neural networks (GNNs) are powerful tools for solving graph-related problems. Distributed GNN frameworks and systems enhance the scalability of GNNs and accelerate model training, yet most are optimized for node classification. Their performance on link prediction remains underexplored. This paper demystifies distributed training of GNNs for link prediction by investigating the issue of performance degradation when each worker trains a GNN on its assigned partitioned subgraph without havin\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_b54435ebe9238a13558f323d\"], \"authors\": [\"Xin Huang\", \"Chul-Ho Lee\"], \"full_text_artifact_ids\": [], \"publication_year\": 2025, \"source_id\": \"arxiv\", \"source_record_id\": \"src_9afd8044030337f135627dc2\", \"title\": \"Demystifying Distributed Training of Graph Neural Networks for Link Prediction\", \"work_id\": \"wrk_7185ca46ec489af0ed0ede7c\"}, {\"abstract_preview\": \"Graph Neural Networks (GNNs) have achieved state-of-the-art (SOTA) performance in diverse domains. However, training GNNs on large-scale graphs poses significant challenges due to high memory demands and significant communication overhead in distributed settings. Traditional sampling-based approaches mitigate computation load to some extent but often fail to address communication inefficiencies inherent in distributed environments. This paper presents RapidGNN that introduces a deterministic sam\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_9d467f523e2a6d0e9b5eb45d\"], \"authors\": [\"Arefin Niam\", \"M S Q Zulkar Nine\"], \"full_text_artifact_ids\": [], \"publication_year\": 2025, \"source_id\": \"arxiv\", \"source_record_id\": \"src_85114e1f3c7e31f9795e239e\", \"title\": \"RapidGNN: Communication Efficient Large-Scale Distributed Training of Graph Neural Networks\", \"work_id\": \"wrk_00e78c14dbbf2a5752126821\"}, {\"abstract_preview\": \"In this paper, we consider the distributed optimal control problem for discrete-time linear networked systems. In particular, we are interested in learning distributed optimal controllers using graph recurrent neural networks (GRNNs). Most of the existing approaches result in centralized optimal controllers with offline training processes. However, as the increasing demand of network resilience, the optimal controllers are further expected to be distributed, and are desirable to be trained in an\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_2b74d1be62363bad15e791bd\"], \"authors\": [\"Zihao Song\", \"Shirantha Welikala\", \"Panos J. Antsaklis\", \"Hai Lin\"], \"full_text_artifact_ids\": [], \"publication_year\": 2025, \"source_id\": \"arxiv\", \"source_record_id\": \"src_79bebde325c60758ba223827\", \"title\": \"Graph Neural Network-Based Distributed Optimal Control for Linear Networked Systems: An Online Distributed Training Approach\", \"work_id\": \"wrk_1292cb0a54b5869aa99323fa\"}, {\"abstract_preview\": \"Graph Neural Networks (GNNs) are a computationally efficient method to learn embeddings and classifications on graph data. However, GNN training has low computational intensity, making communication costs the bottleneck for scalability. Sparse-matrix dense-matrix multiplication (SpMM) is the core computational operation in full-graph training of GNNs. Previous work parallelizing this operation focused on sparsity-oblivious algorithms, where matrix elements are communicated regardless of the spar\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_43ac0defe64855a0ab055e42\"], \"authors\": [\"Ujjaini Mukhodopadhyay\", \"Alok Tripathy\", \"Oguz Selvitopi\", \"Katherine Yelick\", \"Aydin Buluc\"], \"full_text_artifact_ids\": [], \"publication_year\": 2025, \"source_id\": \"arxiv\", \"source_record_id\": \"src_a29ab49e323696accb0731cc\", \"title\": \"Sparsity-Aware Communication for Distributed Graph Neural Network Training\", \"work_id\": \"wrk_6f970989e80105a5c350bb39\"}, {\"abstract_preview\": \"We study distributed training of Graph Neural Networks (GNNs) on billion-scale graphs that are partitioned across machines. Efficient training in this setting relies on min-edge-cut partitioning algorithms, which minimize cross-machine communication due to GNN neighborhood sampling. Yet, min-edge-cut partitioning over large graphs remains a challenge: State-of-the-art (SoTA) offline methods (e.g., METIS) are effective, but they require orders of magnitude more memory and runtime than GNN trainin\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_c1aee4987514403a288ad1be\"], \"authors\": [\"Roger Waleffe\", \"Devesh Sarda\", \"Jason Mohoney\", \"Emmanouil-Vasileios Vlatakis-Gkaragkounis\", \"Theodoros Rekatsinas\", \"Shivaram Venkataraman\"], \"full_text_artifact_ids\": [], \"publication_year\": 2025, \"source_id\": \"arxiv\", \"source_record_id\": \"src_c54344f7b4c0a38b558d5367\", \"title\": \"Armada: Memory-Efficient Distributed Training of Large-Scale Graph Neural Networks\", \"work_id\": \"wrk_40522140b6cc151a515ec66f\"}, {\"abstract_preview\": \"Graph neural networks (GNNs) are powerful tools for developing scalable, decentralized artificial intelligence in large-scale networked systems, such as wireless networks, power grids, and transportation networks. Currently, GNNs in networked systems mostly follow a paradigm of `centralized training, distributed execution', which limits their adaptability and slows down their development cycles. In this work, we fill this gap for the first time by developing a communication-efficient, fully dist\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_ac24009def0ffbe1c20a43f3\"], \"authors\": [\"Rostyslav Olshevskyi\", \"Zhongyuan Zhao\", \"Kevin Chan\", \"Gunjan Verma\", \"Ananthram Swami\", \"Santiago Segarra\"], \"full_text_artifact_ids\": [], \"publication_year\": 2024, \"source_id\": \"arxiv\", \"source_record_id\": \"src_03d62a1f7f5d144553b1e940\", \"title\": \"Fully Distributed Online Training of Graph Neural Networks in Networked Systems\", \"work_id\": \"wrk_78a5ecc75c96debe09a64e16\"}], \"retrieval_status\": \"HAS_RESULTS\", \"source_id\": \"arxiv\", \"succeeded\": true, \"summary\": \"数据库检索召回 8 个候选作品\", \"warnings\": [\"S3-fb1: fallback_not_applicable; base strategy hit\"]}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v2_3\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_9d467f523e2a6d0e9b5eb45d\", \"char_end\": 1463, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_5c0a50638a114890d21129d7\", \"role\": \"abstract\", \"text\": \"Graph Neural Networks (GNNs) have achieved state-of-the-art (SOTA) performance in diverse domains. However, training GNNs on large-scale graphs poses significant challenges due to high memory demands and significant communication overhead in distributed settings. Traditional sampling-based approaches mitigate computation load to some extent but often fail to address communication inefficiencies inherent in distributed environments. This paper presents RapidGNN that introduces a deterministic sampling strategy to precompute mini-batches. By leveraging the sampling strategy, RapidGNN accurately anticipates feature access patterns, enabling optimal cache construction and timely prefetching of remote features. This reduces the frequency and latency of remote data transfers without compromising the stochastic nature of training. Evaluations on Reddit and OGBN-Products datasets demonstrate that RapidGNN achieves significant reductions in training time and remote feature fetches, outperforming existing models in both communication efficiency and throughput. Our findings highlight RapidGNN's potential for scalable, high-performance GNN training across large, real-world graph datasets along with improving energy efficiency. Our model improves end-to-end training throughput by 2.10x on average over SOTA model GraphSAGE-METIS (up to 2.45x in some settings), while cutting remote feature fetches by over 4x. It also reduces energy consumption up to 23%.\", \"work_id\": \"wrk_00e78c14dbbf2a5752126821\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_9d467f523e2a6d0e9b5eb45d 字符 [0, 1463)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v3_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"error\": null, \"execution_issues\": [], \"execution_summary\": {\"all_failed\": false, \"degraded\": false, \"failed\": 0, \"no_execution\": false, \"not_run\": 0, \"partial\": 0, \"provider_failed\": false, \"requires_human\": 0, \"retrieval_incomplete_budget\": false, \"succeeded\": 0, \"total\": 0}, \"result_marker\": \"has_hits\", \"results\": [{\"abstract_preview\": \"Graph Neural Networks (GNNs) have achieved state-of-the-art (SOTA) performance in diverse domains. However, training GNNs on large-scale graphs poses significant challenges due to high memory demands and significant communication overhead in distributed settings. Traditional sampling-based approaches mitigate computation load to some extent but often fail to address communication inefficiencies inherent in distributed environments. This paper presents RapidGNN that introduces a deterministic sam\", \"access_status\": \"full_text_acquired\", \"artifact_ids\": [\"art_88f0905c087c4cf9f8c5b8f7\", \"art_9d467f523e2a6d0e9b5eb45d\"], \"authors\": [\"Arefin Niam\", \"M S Q Zulkar Nine\"], \"full_text_artifact_ids\": [\"art_88f0905c087c4cf9f8c5b8f7\"], \"publication_year\": 2025, \"source_id\": \"arxiv\", \"source_record_id\": \"src_85114e1f3c7e31f9795e239e\", \"title\": \"RapidGNN: Communication Efficient Large-Scale Distributed Training of Graph Neural Networks\", \"work_id\": \"wrk_00e78c14dbbf2a5752126821\"}], \"retrieval_status\": \"HAS_RESULTS\", \"source_id\": \"arxiv\", \"succeeded\": true, \"summary\": \"按需全文获取完成，返回 1 篇文献的可用制品；全文不可用时保留摘要\", \"warnings\": []}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v4_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_27dfb88fffff2af0fb620c59\", \"char_end\": 1142, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_bb16a094437aa1ac57e7bcdd\", \"role\": \"abstract\", \"text\": \"Graph Neural Networks (GNNs) have become popular across a diverse set of tasks in exploring structural relationships between entities. However, due to the highly connected structure of the datasets, distributed training of GNNs on large-scale graphs poses significant challenges. Traditional sampling-based approaches mitigate the computational loads, yet the communication overhead remains a challenge. This paper presents RapidGNN, a distributed GNN training framework with deterministic sampling-based scheduling to enable efficient cache construction and prefetching of remote features. Evaluation on benchmark graph datasets demonstrates RapidGNN's effectiveness across different scales and topologies. RapidGNN improves end-to-end training throughput by 2.46x to 3.00x on average over baseline methods across the benchmark datasets, while cutting remote feature fetches by over 9.70x to 15.39x. RapidGNN further demonstrates near-linear scalability with an increasing number of computing units efficiently. Furthermore, it achieves increased energy efficiency over the baseline methods for both CPU and GPU by 44% and 32%, respectively.\", \"work_id\": \"wrk_8425cd1c5fa18e5f0b810873\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_27dfb88fffff2af0fb620c59 字符 [0, 1142)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v5_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v6_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_4bc3b4962a9627de23d107be\", \"char_end\": 1542, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_3183922940726f3243a037f6\", \"role\": \"abstract\", \"text\": \"In the past decade, unmanned aerial vehicles (UAVs) have been widely used in various civilian applications, most of which only require a single UAV. In the near future, it is expected that more and more applications will be enabled by the cooperation of multiple UAVs. To facilitate such applications, it is desirable to utilize a general control platform for cooperative UAVs. However, existing open-source control platforms cannot fulfill such a demand because (1) they only support the leader-follower mode, which limits the design options for fleet control, (2) existing platforms can support only certain UAVs and thus lack of compatibility, and (3) these platforms cannot accurately simulate a flight mission, which may cause a big gap between simulation and real flight. To address these issues, we propose a general control and monitoring platform for cooperative UAV fleet, namely, CoUAV, which provides a set of core cooperation services of UAVs, including synchronization, connectivity management, path planning, energy simulation, etc. To verify the applicability of CoUAV, we design and develop a prototype and we use the new system to perform an emergency search application that aims to complete a task with the minimum flying time. To achieve this goal, we design and implement a path planning service that takes both the UAV network connectivity and coverage into consideration so as to maximize the efficiency of a fleet. Experimental results by both simulation and field test demonstrate that the proposed system is viable.\", \"work_id\": \"wrk_ace38045181d50a0ef2e220f\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_4bc3b4962a9627de23d107be 字符 [0, 1542)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v7_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v8_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_b54435ebe9238a13558f323d\", \"char_end\": 1228, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_1677fbc0fe9d94f6e64a5467\", \"role\": \"abstract\", \"text\": \"Graph neural networks (GNNs) are powerful tools for solving graph-related problems. Distributed GNN frameworks and systems enhance the scalability of GNNs and accelerate model training, yet most are optimized for node classification. Their performance on link prediction remains underexplored. This paper demystifies distributed training of GNNs for link prediction by investigating the issue of performance degradation when each worker trains a GNN on its assigned partitioned subgraph without having access to the entire graph. We discover that the main sources of the issue come from not only the information loss caused by graph partitioning but also the ways of drawing negative samples during model training. While sharing the complete graph information with each worker resolves the issue and preserves link prediction accuracy, it incurs a high communication cost. We propose SpLPG, which effectively leverages graph sparsification to mitigate the issue of performance degradation at a reduced communication cost. Experiment results on several public real-world datasets demonstrate the effectiveness of SpLPG, which reduces the communication overhead by up to about 80% while mostly preserving link prediction accuracy.\", \"work_id\": \"wrk_7185ca46ec489af0ed0ede7c\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_b54435ebe9238a13558f323d 字符 [0, 1228)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v9_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v10_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_2b74d1be62363bad15e791bd\", \"char_end\": 1324, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_0c705c7f4a23b4c5b47cd7b1\", \"role\": \"abstract\", \"text\": \"In this paper, we consider the distributed optimal control problem for discrete-time linear networked systems. In particular, we are interested in learning distributed optimal controllers using graph recurrent neural networks (GRNNs). Most of the existing approaches result in centralized optimal controllers with offline training processes. However, as the increasing demand of network resilience, the optimal controllers are further expected to be distributed, and are desirable to be trained in an online distributed fashion, which are also the main contributions of our work. To solve this problem, we first propose a GRNN-based distributed optimal control method, and we cast the problem as a self-supervised learning problem. Then, the distributed online training is achieved via distributed gradient computation, and inspired by the (consensus-based) distributed optimization idea, a distributed online training optimizer is designed. Furthermore, the local closed-loop stability of the linear networked system under our proposed GRNN-based controller is provided by assuming that the nonlinear activation function of the GRNN-based controller is both local sector-bounded and slope-restricted. The effectiveness of our proposed method is illustrated by numerical simulations using a specifically developed simulator.\", \"work_id\": \"wrk_1292cb0a54b5869aa99323fa\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_2b74d1be62363bad15e791bd 字符 [0, 1324)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v11_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v12_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_43ac0defe64855a0ab055e42\", \"char_end\": 1699, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_e27b8e83358608dd34f1f223\", \"role\": \"abstract\", \"text\": \"Graph Neural Networks (GNNs) are a computationally efficient method to learn embeddings and classifications on graph data. However, GNN training has low computational intensity, making communication costs the bottleneck for scalability. Sparse-matrix dense-matrix multiplication (SpMM) is the core computational operation in full-graph training of GNNs. Previous work parallelizing this operation focused on sparsity-oblivious algorithms, where matrix elements are communicated regardless of the sparsity pattern. This leads to a predictable communication pattern that can be overlapped with computation and enables the use of collective communication operations at the expense of wasting significant bandwidth by communicating unnecessary data. We develop sparsity-aware algorithms that tackle the communication bottlenecks in GNN training with three novel approaches. First, we communicate only the necessary matrix elements. Second, we utilize a graph partitioning model to reorder the matrix and drastically reduce the amount of communicated elements. Finally, we address the high load imbalance in communication with a tailored partitioning model, which minimizes both the total communication volume and the maximum sending volume. We further couple these sparsity-exploiting approaches with a communication-avoiding approach (1.5D parallel SpMM) in which submatrices are replicated to reduce communication. We explore the tradeoffs of these combined optimizations and show up to 14X improvement on 256 GPUs and on some instances reducing communication to almost zero resulting in a communication-free parallel training relative to a popular GNN framework based on communication-oblivious SpMM.\", \"work_id\": \"wrk_6f970989e80105a5c350bb39\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_43ac0defe64855a0ab055e42 字符 [0, 1699)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v13_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v14_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_c1aee4987514403a288ad1be\", \"char_end\": 1855, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_b9c4415d654bf8deff5f2cb8\", \"role\": \"abstract\", \"text\": \"We study distributed training of Graph Neural Networks (GNNs) on billion-scale graphs that are partitioned across machines. Efficient training in this setting relies on min-edge-cut partitioning algorithms, which minimize cross-machine communication due to GNN neighborhood sampling. Yet, min-edge-cut partitioning over large graphs remains a challenge: State-of-the-art (SoTA) offline methods (e.g., METIS) are effective, but they require orders of magnitude more memory and runtime than GNN training itself, while computationally efficient algorithms (e.g., streaming greedy approaches) suffer from increased edge cuts. Thus, in this work we introduce Armada, a new end-to-end system for distributed GNN training whose key contribution is GREM, a novel min-edge-cut partitioning algorithm that can efficiently scale to large graphs. GREM builds on streaming greedy approaches with one key addition: prior vertex assignments are continuously refined during streaming, rather than frozen after an initial greedy selection. Our theoretical analysis and experimental results show that this refinement is critical to minimizing edge cuts and enables GREM to reach partition quality comparable to METIS but with 8-65x less memory and 8-46x faster. Given a partitioned graph, Armada leverages a new disaggregated architecture for distributed GNN training to further improve efficiency; we find that on common cloud machines, even with zero communication, GNN neighborhood sampling and feature loading bottleneck training. Disaggregation allows Armada to independently allocate resources for these operations and ensure that expensive GPUs remain saturated with computation. We evaluate Armada against SoTA systems for distributed GNN training and find that the disaggregated architecture leads to runtime improvements up to 4.5x and cost reductions up to 3.1x.\", \"work_id\": \"wrk_40522140b6cc151a515ec66f\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_c1aee4987514403a288ad1be 字符 [0, 1855)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v15_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "Current Harness choices (only these option_id values are valid):\n{\"v16_0\": \"读取摘要：Fully Distributed Online Training of Graph Neural Networks in Networked Systems\"}\nReturn {\"option_id\":\"...\"} to select one option, or return the required final draft JSON when the choices are empty. Do not call functions or supply execution arguments. If the choices are empty, finish with the evidence already observed.",
+        "role": "user"
+      }
+    ],
+    "model": "qwen2.5-7b-instruct",
+    "response_format": {
+      "json_schema": {
+        "name": "harness_decision",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "option_id": {
+              "enum": [
+                "v16_0"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "option_id"
+          ],
+          "type": "object"
+        },
+        "strict": true
+      },
+      "type": "json_schema"
+    },
+    "temperature": 0.3,
+    "tool_choice": "none"
+  },
+  "response": {
+    "content": "{\"option_id\":\"v16_0\"}",
+    "tool_calls": []
+  },
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "scope": {
+    "attempt": 2,
+    "point_id": "NP-2",
+    "task_id": "T-R2-COUNT-1"
+  },
+  "stage_name": "run_research_task",
+  "started_at": "2026-11-08T15:05:41.420960+00:00",
+  "status": "SUCCESS",
+  "timeline": [
+    {
+      "at": "2026-11-08T15:05:41.425057+00:00",
+      "phase": "TRANSPORT_INVOKED",
+      "timeout_seconds": 300.0
+    },
+    {
+      "at": "2026-11-08T15:05:43.698773+00:00",
+      "http_status": 200,
+      "phase": "RESPONSE_HEADERS",
+      "provider_request_id": null
+    },
+    {
+      "at": "2026-11-08T15:05:43.704029+00:00",
+      "body_bytes": 446,
+      "phase": "RESPONSE_BODY_COMPLETE"
+    },
+    {
+      "at": "2026-11-08T15:05:43.707203+00:00",
+      "phase": "RESPONSE_PARSED",
+      "response_id": "chatcmpl-e63097c39926435eb0388fe1a36135a1",
+      "usage_available": true
+    }
+  ],
+  "tokens": {
+    "available": true,
+    "billable_breakdown_available": true,
+    "cached_input_tokens": 0,
+    "input_tokens": 9294,
+    "output_tokens": 11,
+    "reasoning_tokens": 0,
+    "total_tokens": 9305
+  },
+  "transport_inflight_unknown": false
+}

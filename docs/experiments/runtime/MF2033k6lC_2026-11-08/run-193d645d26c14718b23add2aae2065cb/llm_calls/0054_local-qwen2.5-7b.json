@@ -1,0 +1,111 @@
+{
+  "alias": "local-qwen2.5-7b",
+  "billing": {
+    "amount": null,
+    "currency": "RMB",
+    "pricing_table": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework-reviewer-rebuild/backend/src/novelty_agent_framework/config/llm_pricing.json",
+    "rate_name": null,
+    "rates_per_unit": null,
+    "status": "UNPRICED",
+    "unit_tokens": 1000000
+  },
+  "chat_transport_invoked": true,
+  "client_call_id": "70cacdc8c5004fdf978da1b4a7b78b58",
+  "context_admission": null,
+  "context_measurement_requests": 0,
+  "context_measurement_verification": null,
+  "duration_ms": 1151,
+  "error": null,
+  "finish_reason": "stop",
+  "llm_call_id": "llm_0054",
+  "message_count": 5,
+  "model": "qwen2.5-7b-instruct",
+  "parent_stage_id": "stage_0022",
+  "provider": "openai_compatible",
+  "provider_usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 2762,
+    "prompt_tokens_details": null,
+    "total_tokens": 2794
+  },
+  "request_id": "chatcmpl-0685cbef1535496c8a9a2cac59108432",
+  "request_options": {
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "timeout_seconds": 300.0
+  },
+  "request_payload": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "You assess evidence for one fixed research task. The Harness controls retrieval,\nmaterial access, source identities and reading offsets. You decide which offered\naction is useful and structure the final evidence draft.\nAt each step, choose exactly one option_id from the CURRENT Harness choices by\nreturning one JSON object with only that field. Wait for the next observation.\nYou cannot invoke functions, create actions, supply execution arguments or change\nthe fixed search plan. Old option identifiers are invalid after the menu changes.\nThe Harness runs at most three discovery rounds using the original plan subsets:\nall strategies, then without strict, then without strict and medium. It never\nsends an empty plan. The retrieval engine retains its own compilation/fallbacks.\nRead each current candidate abstract, then decide whether to acquire its full text\nfor later reading or skip acquisition. Process all current abstracts before\ndeciding whether to search the next subset or stop. Candidate switching is local.\nAfter discovery stops, read all selected full texts to their end using the offered\ncontinuations. Only then submit the ResearchFinishDraft JSON below. If a runtime\nbudget forces early finalization, accurately state what remains unread.\nIf no choices remain, finish with the evidence observed so far; if unsupported,\nreturn cards=[] with a concrete no_evidence_reason. Never invent a search result.\nEvaluation responsibilities:\n- Compare the candidate's actual mechanism with the assigned novelty point.\n  Distinguish explicit overlap/difference from a feature the source did not discuss.\n  An unmentioned feature is unknown, not absent. Do not make a global novelty verdict.\n- Candidate titles, search snippets and metadata are discovery aids, not evidence.\n  Only successfully returned original-text reading observations support quotations.\n  Generated summaries do not count as source originals.\n- Read abstracts to decide whether a candidate is relevant. Choose full text when\n  a relevant unresolved feature could change the comparison. Do not acquire or\n  read full text merely to meet a quota; an abstract can support what it states.\n- At a round boundary, stop discovery when enough relevant candidates are selected.\n  Preserve uncertainty about unread or unavailable material; a failed read is not\n  evidence of irrelevance. Runtime budgets can stop the workflow before completion.\n- Copy every quote verbatim from the returned reading text. Never paraphrase,\n  translate, normalize punctuation, or reconstruct quotations. Use your own words\n  only in interpretation and assessment fields.\n- Keep at most one draft card per source work. Keep that work's own quotes and\n  interpretations together. Do not attribute one paper's claims to another.\n- Source identity and citation locations are bound by the runtime. Do not supply\n  provenance handles, document metadata, URLs or fabricated source information.\n- Do not treat supplementary web advice as paper evidence.\n- Return the final draft as a single JSON object, without Markdown. If cards is\n  nonempty, omit no_evidence_reason or set it to null. If cards is empty, provide\n  a nonempty, factual no_evidence_reason. Only claim actions actually observed.\n\n输出语言要求：即使检索范围、输入论文或 ResearchTask.language 为英文，模型生成的综述、贡献说明、异同比较、判断理由、解释及面向用户的说明均使用简体中文。检索词与检索式仍使用任务指定的检索语言；文献题名、作者、专有名称、URL、DOI、原文引句和 exact_quote 保持原文，引用不得翻译或改写。JSON 字段名、枚举值、ID、工具名、选项标签及明确要求英文的 claim_en 等字段保持契约格式。\nBudget context: {\"remaining_research_turns\": 47, \"remaining_exploration_turns\": 47, \"remaining_tool_calls\": 29, \"remaining_read_chars\": 192000, \"remaining_exploration_seconds\": null, \"finalization_reserved\": false, \"remaining_per_tool\": {}, \"remaining_per_tool_by_round\": {\"1\": {\"reference_search\": 8, \"database_search\": 3, \"web_search\": 5, \"browser\": 3, \"reader\": 26}}, \"instruction\": \"Finish within the remaining exploration budget; a reserved tool-free final turn follows if needed.\"}",
+        "role": "system"
+      },
+      {
+        "content": "NoveltyPoint:\n{\"point_id\": \"NP-3\", \"claim\": \"GSAERU模型在四个大规模图数据集上的实验表明，其训练速度和内存消耗优于现有方法，性能差距不超过3.5%。\", \"claim_en\": \"Experiments on four large-scale graph datasets showed that the GSAERU model had faster training speed and lower memory consumption compared to existing methods, with performance gaps not exceeding 3.5%.\", \"technical_features\": [\"在四个大规模图数据集上进行了大量实验\", \"与现有方法相比，训练速度更快\", \"与现有方法相比，内存消耗更低\"], \"technical_features_en\": [\"Conducted extensive experiments on four large-scale graph datasets\", \"Had faster training speed compared to existing methods\", \"Had lower memory consumption compared to existing methods\"]}\n\nResearchTask:\n{\"task_id\": \"T-R2-COUNT-1\", \"novelty_point_id\": \"NP-3\", \"task_type\": \"research_gap\", \"language\": \"en\", \"description\": \"补充关于GSAERU模型在大规模图数据集上实验结果的相关文献，以支持该查新点的有效性。\\n补检系统上下文：{\\\"decision\\\": {\\\"point_id\\\": \\\"NP-3\\\", \\\"action\\\": \\\"research_gap\\\", \\\"reason\\\": \\\"现有证据不足以支持该查新点的有效性，需进一步补充相关文献以增强证据基础。\\\", \\\"cause_event_ids\\\": [\\\"failure_dfffeacf054c11afa7270237\\\"], \\\"source_id\\\": null, \\\"artifacts\\\": [], \\\"source_record_ids\\\": [], \\\"missing_feature_ids\\\": [], \\\"missing_aspects\\\": [], \\\"review_reason\\\": null, \\\"suggested_focus\\\": [], \\\"max_additional_attempts\\\": 1, \\\"trigger_codes\\\": [\\\"evidence.missing\\\"], \\\"round_number\\\": 1, \\\"coordinator_status\\\": \\\"planned\\\", \\\"planned_task_ids\\\": [\\\"T-R2-COUNT-1\\\"], \\\"planning_origin\\\": \\\"coordinator_llm\\\", \\\"planning_basis_read_ids\\\": [], \\\"coordinator_guidance_ids\\\": [\\\"coordinator.policy/count_gap@1:e60090e2240cf06670d9b59f742905e2b8e13f661810e4b2c1731f5b7c667d2c\\\"]}, \\\"count_gaps\\\": [{\\\"novelty_point_id\\\": \\\"NP-3\\\", \\\"valid_card_count\\\": 0, \\\"required_card_count\\\": 1, \\\"reason\\\": \\\"insufficient_final_evidence\\\"}], \\\"previous_attempts\\\": [{\\\"point_id\\\": \\\"NP-3\\\", \\\"task_id\\\": \\\"T-1\\\", \\\"attempt\\\": 1, \\\"language\\\": \\\"en\\\", \\\"task_type\\\": \\\"literature_search\\\", \\\"description\\\": \\\"针对该查新点执行英文文献检索。\\\", \\\"status\\\": \\\"completed\\\", \\\"produced_card_count\\\": 0, \\\"failure_codes\\\": [], \\\"searches\\\": [{\\\"execution_id\\\": \\\"sex_5a19c67874afde39f24316dd\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"ti:\\\\\\\"GSAERU model\\\\\\\"\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_e80846a4baa7cec2d61f3ac1\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAERU\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_516121c3f59e124616560740\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAERU\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_6f2ed3371953d3d3032d29f7\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAERU\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}]}]}\", \"attempt\": 2}\n\nFixed SearchPlan (context only; execution is Harness-owned):\n{\"concepts\": [{\"terms\": [\"GSAERU model\"], \"role\": \"object\", \"alias\": [\"GSAERU\"]}, {\"terms\": [\"training speed\"], \"role\": \"feature\", \"alias\": [\"training efficiency\"]}, {\"terms\": [\"memory consumption\"], \"role\": \"feature\", \"alias\": [\"memory usage\"]}, {\"terms\": [\"large-scale graph dataset\"], \"role\": \"setting\", \"alias\": [\"big graph data\"]}], \"strategies\": [{\"expression\": \"C1\"}, {\"expression\": \"C1\"}, {\"expression\": \"C1\"}]}\n\nRequired finish schema:\n{\"$defs\": {\"EvidenceCardDraft\": {\"additionalProperties\": false, \"description\": \"One model-authored semantic assessment to be bound by the runtime.\", \"properties\": {\"main_contribution\": {\"minLength\": 1, \"title\": \"Main Contribution\", \"type\": \"string\"}, \"overlaps\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Overlaps\", \"type\": \"array\"}, \"differences\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Differences\", \"type\": \"array\"}, \"quotes\": {\"items\": {\"$ref\": \"#/$defs/EvidenceQuoteDraft\"}, \"minItems\": 1, \"title\": \"Quotes\", \"type\": \"array\"}, \"possible_baseline\": {\"default\": false, \"title\": \"Possible Baseline\", \"type\": \"boolean\"}, \"relevance\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Relevance\", \"type\": \"number\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"main_contribution\", \"quotes\", \"relevance\", \"confidence\"], \"title\": \"EvidenceCardDraft\", \"type\": \"object\"}, \"EvidenceQuoteDraft\": {\"additionalProperties\": false, \"description\": \"A semantic quote selection without model-supplied provenance handles.\", \"properties\": {\"quote\": {\"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}, \"interpretation\": {\"minLength\": 1, \"title\": \"Interpretation\", \"type\": \"string\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"quote\", \"interpretation\", \"confidence\"], \"title\": \"EvidenceQuoteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"cards\": {\"items\": {\"$ref\": \"#/$defs/EvidenceCardDraft\"}, \"title\": \"Cards\", \"type\": \"array\"}, \"no_evidence_reason\": {\"anyOf\": [{\"minLength\": 1, \"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"No Evidence Reason\"}}, \"title\": \"ResearchFinishDraft\", \"type\": \"object\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v1_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"error\": null, \"execution_issues\": [], \"execution_summary\": {\"all_failed\": false, \"degraded\": false, \"failed\": 0, \"no_execution\": false, \"not_run\": 0, \"partial\": 0, \"provider_failed\": false, \"requires_human\": 0, \"retrieval_incomplete_budget\": false, \"succeeded\": 4, \"total\": 4}, \"result_marker\": \"zero_hits\", \"results\": [], \"retrieval_status\": \"ZERO_RESULT\", \"source_id\": \"arxiv\", \"succeeded\": true, \"summary\": \"数据库检索召回 0 个候选作品\", \"warnings\": [\"S1: fallback_not_applicable; no safe removable concept\", \"S2: fallback_not_applicable; no safe removable concept\"]}",
+        "role": "user"
+      },
+      {
+        "content": "Current Harness choices (only these option_id values are valid):\n{}\nReturn {\"option_id\":\"...\"} to select one option, or return the required final draft JSON when the choices are empty. Do not call functions or supply execution arguments. If the choices are empty, finish with the evidence already observed.",
+        "role": "user"
+      }
+    ],
+    "model": "qwen2.5-7b-instruct",
+    "temperature": 0.3,
+    "tool_choice": "none"
+  },
+  "response": {
+    "content": "{\"no_evidence_reason\":\"在ArXiv上未找到关于GSAERU模型在大规模图数据集上实验结果的相关文献。\"}",
+    "tool_calls": []
+  },
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "scope": {
+    "attempt": 2,
+    "point_id": "NP-3",
+    "task_id": "T-R2-COUNT-1"
+  },
+  "stage_name": "run_research_task",
+  "started_at": "2026-11-08T15:04:56.649048+00:00",
+  "status": "SUCCESS",
+  "timeline": [
+    {
+      "at": "2026-11-08T15:04:56.651940+00:00",
+      "phase": "TRANSPORT_INVOKED",
+      "timeout_seconds": 300.0
+    },
+    {
+      "at": "2026-11-08T15:04:57.794535+00:00",
+      "http_status": 200,
+      "phase": "RESPONSE_HEADERS",
+      "provider_request_id": null
+    },
+    {
+      "at": "2026-11-08T15:04:57.797284+00:00",
+      "body_bytes": 545,
+      "phase": "RESPONSE_BODY_COMPLETE"
+    },
+    {
+      "at": "2026-11-08T15:04:57.799168+00:00",
+      "phase": "RESPONSE_PARSED",
+      "response_id": "chatcmpl-0685cbef1535496c8a9a2cac59108432",
+      "usage_available": true
+    }
+  ],
+  "tokens": {
+    "available": true,
+    "billable_breakdown_available": true,
+    "cached_input_tokens": 0,
+    "input_tokens": 2762,
+    "output_tokens": 32,
+    "reasoning_tokens": 0,
+    "total_tokens": 2794
+  },
+  "transport_inflight_unknown": false
+}

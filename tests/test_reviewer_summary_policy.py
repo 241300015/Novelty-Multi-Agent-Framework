@@ -149,7 +149,9 @@ def test_conflicting_cards_cannot_be_adopted_for_a_verdict_until_a_card_is_disca
     assert len(result.feature_comparisons) == 6  # Conflict remains visible, not silently merged.
     assert client.context["summary_state"]["conflicts"]
     assert result.summary_harness_state["force_insufficient"]
-    result, _ = run(WireClient(["放弃这张", "采用剩余"]), case=case)
+    result, _ = run(WireClient(["放弃这张", "作出点级裁定"], final=lambda c, r: {
+        "status": "reviewed", "verdict": "partially_novel", "verdict_reason": "有限比较",
+        "confidence": .5, "supplement_request": None}), case=case)
     assert result.summary_harness_state["adopted_card_ids"] == ["C-2"]
     assert not result.summary_harness_state["force_insufficient"]
 
@@ -177,7 +179,7 @@ def test_menu_rejects_early_finish_stale_and_model_authored_tool_arguments(bad):
     result, client = run(WireClient([invalid]))
     assert result.incomplete_reason == "semantic_evidence"
     assert len(client.calls) == 3
-    assert [d["action"] for d in result.summary_harness_state["decisions"]] == ["finish"]
+    assert [d["action"] for d in result.summary_harness_state["decisions"]] == ["insufficient"]
 
 
 def test_unknown_empty_refs_and_old_cards_remain_unchanged():
@@ -273,7 +275,8 @@ def test_workflow_uses_harness_adoption_and_persists_discard_without_changing_ca
     assert review.incomplete_reason == "semantic_evidence"
     assert review.summary_harness_state["discarded_card_ids"] == ["C-1"]
     assert review.highly_relevant_works[0].card_ids == ["C-2"]
-    saved = json.loads((tmp_path / "outputs/paper-1/novelty-reviews.json").read_text())
+    saved = json.loads((tmp_path / "outputs/paper-1/reviewer/point-reviews.json").read_text())
     assert saved["reviews"][0]["summary_harness_state"]["adopted_card_ids"] == ["C-2"]
-    assert [r["review"] for r in saved["card_reviews"]] == [r["review"] for r in before]
+    cards = json.loads((tmp_path / "outputs/paper-1/reviewer/card-reviews.json").read_text())
+    assert [r["review"] for r in cards["card_reviews"]] == [r["review"] for r in before]
     assert rows == before and len(client.calls) == 3

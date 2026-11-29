@@ -1,0 +1,220 @@
+{
+  "run_directory": "outputs/reviewer-downstream-validation-20261116/downstream-live",
+  "workspace": "outputs/reviewer-downstream-validation-20261116/downstream-live/MF2033k6lC",
+  "checks": {
+    "sealed_version": true,
+    "pools_disjoint": true,
+    "candidate_pool_exact": true,
+    "discarded_pool_exact": true,
+    "raw_card_rows_retained": true,
+    "sources_exact_gate_passed_cards": true,
+    "sources_exclude_discards": true,
+    "card_calls_completed": true,
+    "normal_completed_card_path_present": true,
+    "no_unexpected_final_reviewer_failure": true,
+    "gate_a_passed": true,
+    "gate_a_formal_replay_identical": true,
+    "gate_b_passed": true,
+    "gate_b_binds_current_report": true,
+    "both_markdown_reports_exist": true,
+    "adopted_comparisons_unchanged": true,
+    "faults_detected": true,
+    "frozen_source_unchanged": true
+  },
+  "all_checks_passed": true,
+  "points": [
+    {
+      "point_id": "NP-1",
+      "status": "insufficient_evidence",
+      "verdict": null,
+      "incomplete_reason": "semantic_evidence",
+      "disposition": {
+        "selection_status": "complete",
+        "candidate_card_ids": [
+          "card_d78acc7cf4192918effd4d37",
+          "card_d72b23d0554a9f7706ff780e"
+        ],
+        "discarded_card_ids": [],
+        "gate_status": "passed"
+      },
+      "summary_stage": "complete",
+      "adopted_card_comparisons_unchanged": true,
+      "comparison_count": 6
+    },
+    {
+      "point_id": "NP-2",
+      "status": "insufficient_evidence",
+      "verdict": null,
+      "incomplete_reason": "semantic_evidence",
+      "disposition": {
+        "selection_status": "complete",
+        "candidate_card_ids": [
+          "card_76436aaa84bd83613d169b2a",
+          "card_661dd9770c7eb2d69e698403",
+          "card_018e754c5aefa7a7078c1414"
+        ],
+        "discarded_card_ids": [],
+        "gate_status": "passed"
+      },
+      "summary_stage": "complete",
+      "adopted_card_comparisons_unchanged": true,
+      "comparison_count": 9
+    },
+    {
+      "point_id": "NP-3",
+      "status": "insufficient_evidence",
+      "verdict": null,
+      "incomplete_reason": "material_unavailable",
+      "disposition": {
+        "selection_status": "unavailable",
+        "candidate_card_ids": [],
+        "discarded_card_ids": [],
+        "gate_status": "passed"
+      },
+      "summary_stage": null,
+      "adopted_card_comparisons_unchanged": true,
+      "comparison_count": 0
+    }
+  ],
+  "cards": 5,
+  "candidate_cards": 5,
+  "discarded_cards": 0,
+  "card_result_statuses": {
+    "completed": 5
+  },
+  "model_calls": 21,
+  "call_stages": {
+    "reviewer": 20,
+    "coordinator": 1
+  },
+  "model_call_statuses": {
+    "SUCCESS": 21
+  },
+  "reader_observations": 1,
+  "reader_characters": 1488,
+  "review_evidence_roles": {
+    "abstract": 1
+  },
+  "gate_a_replay": {
+    "validation_passed": true,
+    "checked_review_count": 3,
+    "output_review_count": 3,
+    "rejected_review_count": 0,
+    "rejected_reviews": []
+  },
+  "gate_b_replay": {
+    "validation_passed": true,
+    "checked_conclusion_count": 3,
+    "checked_partial_card_count": 0,
+    "referenced_card_count": 5,
+    "reference_occurrence_count": 5,
+    "review_count": 3,
+    "conclusion_count": 3,
+    "matched_count": 3,
+    "mismatch_count": 0,
+    "mismatched_point_ids": [],
+    "issues": []
+  },
+  "strict_gate_b_baseline_would_block": false,
+  "strict_gate_b_fault_probes": [
+    {
+      "fault": "authority_drift",
+      "injection_kind": "in-memory integrity fault on real captured report",
+      "rejected": true,
+      "issues": [
+        "review/conclusion mismatch: NP-1 fields=verdict_reason"
+      ],
+      "strict_policy_would_block_formal_outputs": true
+    },
+    {
+      "fault": "foreign_card_group",
+      "injection_kind": "in-memory integrity fault on real captured report",
+      "rejected": true,
+      "issues": [
+        "card not adopted by point Reviewer: NP-1 -> FAULT_FOREIGN_CARD",
+        "unknown card reference: FAULT_FOREIGN_CARD"
+      ],
+      "strict_policy_would_block_formal_outputs": true
+    },
+    {
+      "fault": "source_card_drift",
+      "injection_kind": "in-memory integrity fault on real captured report",
+      "rejected": true,
+      "issues": [
+        "report sources differ from Gate A authorized Cards"
+      ],
+      "strict_policy_would_block_formal_outputs": true
+    },
+    {
+      "fault": "source_work_drift",
+      "injection_kind": "in-memory integrity fault on real captured report",
+      "rejected": true,
+      "issues": [
+        "report source Work bindings differ from Evidence"
+      ],
+      "strict_policy_would_block_formal_outputs": true
+    }
+  ],
+  "source_changed_files": [],
+  "summary_decisions": [
+    {
+      "stage": "complete",
+      "transitions": [
+        "select_judgments",
+        "draft",
+        "complete"
+      ],
+      "adopted_card_ids": [
+        "card_d78acc7cf4192918effd4d37",
+        "card_d72b23d0554a9f7706ff780e"
+      ],
+      "remaining_card_ids": [
+        "card_d78acc7cf4192918effd4d37",
+        "card_d72b23d0554a9f7706ff780e"
+      ],
+      "discarded_card_ids": [],
+      "decisions": [
+        {
+          "stage": "select_judgments",
+          "option_id": "rs_8b26d355e55845f3ab70fe464882732c_1_0",
+          "action": "insufficient",
+          "target": null
+        }
+      ],
+      "force_insufficient": true,
+      "rechecks": []
+    },
+    {
+      "stage": "complete",
+      "transitions": [
+        "select_judgments",
+        "draft",
+        "complete"
+      ],
+      "adopted_card_ids": [
+        "card_76436aaa84bd83613d169b2a",
+        "card_661dd9770c7eb2d69e698403",
+        "card_018e754c5aefa7a7078c1414"
+      ],
+      "remaining_card_ids": [
+        "card_76436aaa84bd83613d169b2a",
+        "card_661dd9770c7eb2d69e698403",
+        "card_018e754c5aefa7a7078c1414"
+      ],
+      "discarded_card_ids": [],
+      "decisions": [
+        {
+          "stage": "select_judgments",
+          "option_id": "rs_637c851be87142fa935c1c81bfc5ba78_1_0",
+          "action": "insufficient",
+          "target": null
+        }
+      ],
+      "force_insufficient": true,
+      "rechecks": []
+    },
+    {}
+  ],
+  "final_report_sha256": "caf7097f477cc6e9d31443c11cf7987f0887fe27c298503929fcd4c78f69dd71",
+  "scope": "mechanical correctness; semantic quality and unobserved model choices remain separate"
+}

@@ -194,7 +194,7 @@ def test_reviewer_execution_failure_remains_technical_in_report(failure_stage):
     review = result["novelty_reviews"][0]
     assert review.incomplete_reason == "technical_error"
     assert result["evidence_cards"] == [card]
-    persisted = json.loads(open("outputs/review/novelty-reviews.json", encoding="utf-8").read())
+    persisted = json.loads(open("outputs/review/reviewer/point-reviews.json", encoding="utf-8").read())
     assert persisted["reviews"][0]["incomplete_reason"] == "technical_error"
     report = assemble_report_from_draft(
         ReportNarrativeDraft.model_validate({"conclusions": [

@@ -7,6 +7,7 @@ from copy import deepcopy
 from dataclasses import replace
 
 from ..core.reviewer_choices import ReviewerChoices
+from ..core.reviewer_judgments import ReviewerJudgments
 
 from backend.env import ModelToolCall
 
@@ -27,6 +28,7 @@ class ReviewerReadingPolicy:
             if item.evidence_id in request.cards[0].evidence_ids:
                 self.references.register("w", item.work_id)
         self._sync_references()
+        self.judgments = ReviewerJudgments(request, self.references, self.ledger)
         self.remaining_chars, self.remaining_tools = max_read_chars, max_tool_calls
         self.prefix, self.version = uuid.uuid4().hex, 0
         self.stage = "assess_card"
@@ -161,8 +163,7 @@ class ReviewerReadingPolicy:
 
     def draft_schema(self):
         from ..agents.reviewer_card import _strict_support_schema
-        from ..schemas.domain import ReviewerSupportDraft
-        return _strict_support_schema(self.references.schema(ReviewerSupportDraft.model_json_schema()))
+        return _strict_support_schema(self.judgments.schema())
 
     def final_options(self, options):
         return replace(options, tools=(), tool_choice="none", response_format={
@@ -174,6 +175,7 @@ class ReviewerReadingPolicy:
                   "evidence_choices": {self.references.choice("e", eid): self.references.project(info)
                                        for eid, info in self.ledger.choices().items()}}
         if self.can_finish:
+            result["judgment_menu"] = self.judgments.menu()
             result["review_schema"] = self.draft_schema()
         return json.dumps(result, ensure_ascii=False)
 

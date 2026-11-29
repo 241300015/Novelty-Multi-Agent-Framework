@@ -46,14 +46,18 @@ class ChoosingClient:
         eid, info = next(reversed(context["evidence_choices"].items()))
         draft = {"novelty_point_id": point, "support_reason": "当前片段仅支持有限事实，其他特征待核验。",
             "highly_relevant_works": [{"work_choice": info["work_choice"], "card_choices": [card],
-                                       "evidence_choices": [eid], "relevance_reason": "有限事实"}]}
+                                       "evidence_choices": [eid], "relevance_reason": "有限事实"}],
+            "feature_comparisons": [{"work_choice": group["reference_work_choice"],
+                "feature_id": group["target_feature_id"], "relation": "unknown", "basis_type": "insufficient",
+                "evidence_selections": [], "reason": "尚缺该机制依据"} for group in context["judgment_menu"]["groups"]]}
         if self.draft:
             from reviewer_wire_fixtures import translate
             request = _request()
             original = {"cards": [c.model_dump(mode="json") for c in request.cards],
                         "evidence": [e.model_dump(mode="json") for e in request.evidence]}
             draft.update(translate(self.draft, original, source))
-        return ModelResponse(content=json.dumps(draft))
+        from reviewer_wire_fixtures import card_judgment_fixture
+        return ModelResponse(content=json.dumps(card_judgment_fixture(draft, context)))
 
 
 def reviewer(client, reader=None, **config):
@@ -78,7 +82,7 @@ def test_skip_is_three_calls_no_reads_and_no_point_verdict():
         "harness_decision", "harness_decision", "reviewer_support_draft"]
     final_schema = client.calls[-1][1].response_format["json_schema"]["schema"]
     assert "option_id" not in final_schema["properties"]
-    assert "support_reason" in final_schema["required"]
+    assert "material_assessment" in final_schema["required"]
     assert "verdict" not in result.model_dump() and "confidence" not in result.model_dump()
     assert parse_card_review(result.model_dump()) == result
     assert parse_card_review(json.loads(_review_json())).verdict.value == "partially_novel"
@@ -341,7 +345,8 @@ def test_format_repair_shares_card_call_budget(max_steps, completed, calls):
             if len(self.calls) == 3:
                 self.calls.append((messages, options, {}))
                 assert options.tools == () and options.tool_choice == "none"
-                return ModelResponse(content=json.dumps({"novelty_point_id": "NP-1", "support_reason": "修复后的说明"}))
+                return ModelResponse(content=json.dumps({"material_assessment": "修复后的说明",
+                    "material_evidence_choices": [], "feature_judgments": {}, "supplement_request": None}))
             result = await super().acomplete(messages, options=options)
             return ModelResponse(content="invalid") if len(self.calls) == 3 else result
     client = RepairClient(read=False)

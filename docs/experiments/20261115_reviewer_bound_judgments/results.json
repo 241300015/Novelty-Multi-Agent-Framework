@@ -1,0 +1,162 @@
+{
+  "first_attempt": [
+    {
+      "arm": "fulltext",
+      "status": "insufficient_evidence",
+      "incomplete_reason": "technical_error",
+      "duration_seconds": 25.702201607000006,
+      "model_calls": 8,
+      "body_artifact_id": "art_01bd8c23fefd7a38f57ba733",
+      "body_available_characters": 130510,
+      "body_read_characters": 32000,
+      "body_read_complete": false,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_01bd8c23fefd7a38f57ba733",
+          "char_start": 0,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_cd381ca92aa9de93641ec89d",
+          "char_end": 8000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_01bd8c23fefd7a38f57ba733",
+          "char_start": 8000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_9ec8ff49ee1e7f5ecd6ebeea",
+          "char_end": 16000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_01bd8c23fefd7a38f57ba733",
+          "char_start": 16000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_bf9ad4ca808048f94c48aaac",
+          "char_end": 24000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_01bd8c23fefd7a38f57ba733",
+          "char_start": 24000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_de69243b95c22f77dcdb0bcd",
+          "char_end": 32000
+        }
+      ],
+      "support_status": "usable",
+      "support_reason": "单卡核验未完成；保留实际读取账本，需恢复核验。",
+      "feature_comparisons": [],
+      "input_unchanged": true
+    }
+  ],
+  "fixed_slots_attempt": [
+    {
+      "arm": "fulltext",
+      "status": "reviewed",
+      "incomplete_reason": null,
+      "duration_seconds": 26.63792932499996,
+      "model_calls": 8,
+      "body_artifact_id": "art_01bd8c23fefd7a38f57ba733",
+      "body_available_characters": 130510,
+      "body_read_characters": 32000,
+      "body_read_complete": false,
+      "read_history": [
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_01bd8c23fefd7a38f57ba733",
+          "char_start": 0,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_cd381ca92aa9de93641ec89d",
+          "char_end": 8000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_01bd8c23fefd7a38f57ba733",
+          "char_start": 8000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_9ec8ff49ee1e7f5ecd6ebeea",
+          "char_end": 16000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_01bd8c23fefd7a38f57ba733",
+          "char_start": 16000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_bf9ad4ca808048f94c48aaac",
+          "char_end": 24000
+        },
+        {
+          "namespace": "research_reference",
+          "artifact_id": "art_01bd8c23fefd7a38f57ba733",
+          "char_start": 24000,
+          "max_chars": 8000,
+          "succeeded": true,
+          "registered": true,
+          "artifact_read_complete": false,
+          "read_id": "read_de69243b95c22f77dcdb0bcd",
+          "char_end": 32000
+        }
+      ],
+      "support_status": "usable",
+      "support_reason": "参考文献《A Comprehensive Survey on Graph Summarization with Graph Neural Networks》的已读材料表明，该文献主要综述了图神经网络（GNN）在图总结中的应用，并未详细描述如何引入图摘要技术将原图映射到固定规模的新图中。因此，该文献未能明确披露目标论文的技术特征F1。",
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "contradicted",
+          "basis_type": "grounded_inference",
+          "evidence_refs": [
+            "rev_ev_526ef7247446295a4669805f"
+          ],
+          "reason": "参考文献中未详细描述如何引入图摘要技术将原图映射到固定规模的新图中，因此无法确认该技术特征。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_526ef7247446295a4669805f"
+          ],
+          "reason": "参考文献中未详细描述如何通过图自编码器学习节点表征，因此无法确认该技术特征。",
+          "source_context": "related_work"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_3341f9be3e3f75887b9da472",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_526ef7247446295a4669805f"
+          ],
+          "reason": "参考文献中未详细描述如何利用重构误差训练节点表征，因此无法确认该技术特征。",
+          "source_context": "related_work"
+        }
+      ],
+      "input_unchanged": true
+    }
+  ]
+}

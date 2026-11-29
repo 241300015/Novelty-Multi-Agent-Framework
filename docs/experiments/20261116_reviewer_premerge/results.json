@@ -1,0 +1,84 @@
+{
+  "status": "FUNCTIONAL_PREMERGE_CHECKS_PASSED",
+  "scope": "current working tree including tracked and untracked changes, against main; not an already-published PR or immutable final commit",
+  "main": "7ff63dd061db0470cd15462e85d20ae3af40c180",
+  "head": "05828f0833eb44567150883ce5e5659badf6bd7f",
+  "remote_main_verified": true,
+  "main_is_head_ancestor": true,
+  "standards": {
+    "actionable_findings": 0,
+    "blocking_findings": 0
+  },
+  "spec": {
+    "actionable_findings": 0,
+    "blocking_findings": 0
+  },
+  "offline_full": {
+    "passed": 2189,
+    "skipped": 3,
+    "deselected_live": 8,
+    "seconds": 65.41,
+    "log": "outputs/reviewer-premerge-validation-20261116/offline-full-r2.log",
+    "initial_run": {
+      "passed": 2188,
+      "failed": 1,
+      "reason": "test_coordinator_choice_harness still expected reason in description; updated to assert structured supplement_context decision reason",
+      "log": "outputs/reviewer-premerge-validation-20261116/offline-full.log"
+    }
+  },
+  "production_code_changes_during_premerge_check": [],
+  "test_changes_during_premerge_check": [
+    "tests/test_coordinator_choice_harness.py"
+  ],
+  "source_changes_after_final_snapshot": [],
+  "source_snapshot": "outputs/reviewer-premerge-validation-20261116/current-source-hashes.json",
+  "reviewer_matches_previous_real_run": {
+    "baseline": "outputs/reviewer-downstream-validation-20261116/baseline-r2/source-hashes.json",
+    "checked_files": [
+      "backend/src/novelty_agent_framework/core/reviewer_evidence.py",
+      "backend/src/novelty_agent_framework/core/reviewer_choices.py",
+      "backend/src/novelty_agent_framework/core/reviewer_judgments.py",
+      "backend/src/novelty_agent_framework/core/reviewer_summary.py",
+      "backend/src/novelty_agent_framework/schemas/reviewer_handoff.py",
+      "backend/src/novelty_agent_framework/experiments/reviewer_benchmark.py",
+      "backend/src/novelty_agent_framework/agents/reviewer_checkpoint.py",
+      "backend/src/novelty_agent_framework/agents/reviewer_card.py",
+      "backend/src/novelty_agent_framework/agents/evidence_reviewer.py",
+      "backend/src/novelty_agent_framework/workflows/reviewer_summary_policy.py",
+      "backend/src/novelty_agent_framework/workflows/reviewer_reading_policy.py",
+      "backend/src/novelty_agent_framework/config/agents/reviewer.example.json",
+      "backend/src/novelty_agent_framework/prompts/reviewer/review_card.md",
+      "backend/src/novelty_agent_framework/prompts/reviewer/review_evidence.md",
+      "backend/src/novelty_agent_framework/prompts/reviewer/review_evidence_candidate.md",
+      "backend/src/novelty_agent_framework/prompts/reviewer/review_support.md",
+      "backend/src/novelty_agent_framework/prompts/reviewer/summarize_reviews.md",
+      "backend/src/novelty_agent_framework/skills/reviewer_information_adjudication/SKILL.md"
+    ],
+    "changed_reviewer_files_since_real_experiment": [],
+    "remote_main": "7ff63dd061db0470cd15462e85d20ae3af40c180",
+    "remote_checked_via": "git ls-remote origin refs/heads/main"
+  },
+  "artifact_rechecks": {
+    "full": {
+      "all_checks_passed": true,
+      "check_count": 18,
+      "original_model_calls": 97,
+      "original_card_count": 1
+    },
+    "downstream": {
+      "all_checks_passed": true,
+      "check_count": 18,
+      "original_model_calls": 21,
+      "original_card_count": 5
+    }
+  },
+  "new_model_calls_this_check": 0,
+  "gate_b_blocking_enabled": false,
+  "limits": [
+    "Scientific quality not accepted: previous synthetic semantic agreement 1/3.",
+    "Autonomous discard and directed recheck not observed in previous real runs; offline tested.",
+    "Previous full run has one Researcher context overflow; failure retained, report completion is not all-task success.",
+    "Reader context-management proposal is unimplemented by user instruction.",
+    "Critical new modules and tests remain untracked/uncommitted; final PR must include validated working tree."
+  ]
+}

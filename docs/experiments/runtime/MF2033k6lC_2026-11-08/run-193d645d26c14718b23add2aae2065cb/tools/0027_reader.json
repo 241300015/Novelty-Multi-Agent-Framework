@@ -1,0 +1,76 @@
+{
+  "agent_arguments": {
+    "option_id": "v8_0"
+  },
+  "agent_tool_call_id": "choice_8",
+  "business_status": "NORMAL",
+  "duration": 0.003719,
+  "duration_ms": 3,
+  "error": null,
+  "execution_status": "SUCCESS",
+  "failure_phase": null,
+  "finished_at": "2026-11-08T15:05:27.218712+00:00",
+  "normalized_result": {
+    "material_catalog": [],
+    "read_result": {
+      "artifact_id": "art_b54435ebe9238a13558f323d",
+      "char_end": 1228,
+      "char_start": 0,
+      "has_more": false,
+      "namespace": "research_reference",
+      "read_id": "read_1677fbc0fe9d94f6e64a5467",
+      "role": "abstract",
+      "text": "Graph neural networks (GNNs) are powerful tools for solving graph-related problems. Distributed GNN frameworks and systems enhance the scalability of GNNs and accelerate model training, yet most are optimized for node classification. Their performance on link prediction remains underexplored. This paper demystifies distributed training of GNNs for link prediction by investigating the issue of performance degradation when each worker trains a GNN on its assigned partitioned subgraph without having access to the entire graph. We discover that the main sources of the issue come from not only the information loss caused by graph partitioning but also the ways of drawing negative samples during model training. While sharing the complete graph information with each worker resolves the issue and preserves link prediction accuracy, it incurs a high communication cost. We propose SpLPG, which effectively leverages graph sparsification to mitigate the issue of performance degradation at a reduced communication cost. Experiment results on several public real-world datasets demonstrate the effectiveness of SpLPG, which reduces the communication overhead by up to about 80% while mostly preserving link prediction accuracy.",
+      "work_id": "wrk_7185ca46ec489af0ed0ede7c"
+    },
+    "read_status": "content",
+    "succeeded": true,
+    "summary": "读取 artifact art_b54435ebe9238a13558f323d 字符 [0, 1228)"
+  },
+  "parent_llm_call_id": null,
+  "parent_stage_id": "stage_0021",
+  "raw_result": {
+    "arguments": {
+      "artifact_id": "art_b54435ebe9238a13558f323d",
+      "char_start": 0,
+      "max_chars": 16000
+    },
+    "elapsed_ms": 1,
+    "error": null,
+    "payload": {
+      "read_result": {
+        "artifact_id": "art_b54435ebe9238a13558f323d",
+        "char_end": 1228,
+        "char_start": 0,
+        "has_more": false,
+        "namespace": "research_reference",
+        "read_id": "read_1677fbc0fe9d94f6e64a5467",
+        "role": "abstract",
+        "sha256": "f13340841abb0b5a651f521c0cfdf8b5ef818244eb6fe603ce81063a552361e0",
+        "text": "Graph neural networks (GNNs) are powerful tools for solving graph-related problems. Distributed GNN frameworks and systems enhance the scalability of GNNs and accelerate model training, yet most are optimized for node classification. Their performance on link prediction remains underexplored. This paper demystifies distributed training of GNNs for link prediction by investigating the issue of performance degradation when each worker trains a GNN on its assigned partitioned subgraph without having access to the entire graph. We discover that the main sources of the issue come from not only the information loss caused by graph partitioning but also the ways of drawing negative samples during model training. While sharing the complete graph information with each worker resolves the issue and preserves link prediction accuracy, it incurs a high communication cost. We propose SpLPG, which effectively leverages graph sparsification to mitigate the issue of performance degradation at a reduced communication cost. Experiment results on several public real-world datasets demonstrate the effectiveness of SpLPG, which reduces the communication overhead by up to about 80% while mostly preserving link prediction accuracy.",
+        "work_id": "wrk_7185ca46ec489af0ed0ede7c"
+      },
+      "read_status": "content"
+    },
+    "succeeded": true,
+    "summary": "读取 artifact art_b54435ebe9238a13558f323d 字符 [0, 1228)",
+    "tool_name": "reader"
+  },
+  "resolved_arguments": {
+    "artifact_id": "art_b54435ebe9238a13558f323d",
+    "char_start": 0,
+    "max_chars": 16000,
+    "reads": null
+  },
+  "result_count": 1,
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "scope": {
+    "attempt": 2,
+    "point_id": "NP-2",
+    "task_id": "T-R2-COUNT-1"
+  },
+  "stage_name": "run_research_task",
+  "started_at": "2026-11-08T15:05:27.213474+00:00",
+  "tool_call_id": "tool_0027",
+  "tool_name": "reader"
+}

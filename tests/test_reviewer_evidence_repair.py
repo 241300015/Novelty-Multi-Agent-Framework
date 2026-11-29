@@ -226,7 +226,7 @@ class _ScriptedClient:
     async def acomplete(self, messages, *, options=None):
         self.calls.append((list(messages), options))
         from reviewer_wire_fixtures import summary_response, summary_menu_response
-        menu = summary_menu_response(messages)
+        menu = summary_menu_response(messages, self.responses[0] if self.responses else None)
         return menu or summary_response(self, self.responses.pop(0), messages)
 
 

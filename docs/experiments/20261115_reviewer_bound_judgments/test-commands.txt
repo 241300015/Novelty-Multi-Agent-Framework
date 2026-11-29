@@ -1,0 +1,17 @@
+Python: /home/lya3106643285/miniconda3/envs/Novelty/bin/python
+
+Expanded regression (sandbox):
+python -m pytest tests/test_reviewer*.py tests/test_*reviewer.py tests/test_report*.py -m "not live" -k "not test_register_is_idempotent_and_serves_verified_bytes_without_workflow" -ra --tb=short
+306 passed, 3 skipped, 3 deselected.
+
+Report resources (outside sandbox, same code):
+python -m pytest tests/test_report_resources.py -vv -o faulthandler_timeout=20
+7 passed; 4 overlap the expanded regression. Unique total: 309 passed, 3 skipped.
+
+The initial expanded run and standalone report-resource run blocked in sandbox at TestClient.__enter__ (test_report_resources.py:111) and were interrupted. An --ignore retry still included explicitly supplied resource files and was also interrupted. No failure was hidden as a pass; all 7 resource cases subsequently passed outside sandbox.
+
+Local live run (outside sandbox to reach localhost):
+python scripts/run_reviewer_bound_judgments_live.py --output outputs/reviewer-bound-judgments-live-20261115-r2
+8 model calls; runtime completed; semantic review failed for F1.
+
+First flat-list attempt: outputs/reviewer-bound-judgments-live-20261115; 8 calls; correctly rejected duplicated F1 selection.

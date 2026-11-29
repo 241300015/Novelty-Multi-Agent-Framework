@@ -1,0 +1,150 @@
+{
+  "current_point": {
+    "claim": "GSAERU模型在四个大规模图数据集上的实验表明，其训练速度和内存消耗优于现有方法，性能差距不超过3.5%。",
+    "claim_en": "Experiments on four large-scale graph datasets showed that the GSAERU model had faster training speed and lower memory consumption compared to existing methods, with performance gaps not exceeding 3.5%.",
+    "point_id": "NP-3",
+    "source_locations": [
+      "paper:run-193d645d26c14718b23add2aae2065cb:060a9d0e2ca1e06cce37ea0cd0b273675daceffaacf792b745927c298a0c9745:abstract"
+    ],
+    "technical_features": [
+      "在四个大规模图数据集上进行了大量实验",
+      "与现有方法相比，训练速度更快",
+      "与现有方法相比，内存消耗更低"
+    ],
+    "technical_features_en": [
+      "Conducted extensive experiments on four large-scale graph datasets",
+      "Had faster training speed compared to existing methods",
+      "Had lower memory consumption compared to existing methods"
+    ]
+  },
+  "current_recovery": {
+    "action": "replan_query",
+    "artifacts": [],
+    "cause_event_ids": [
+      "failure_d18f8aefc88fc382094dd180"
+    ],
+    "coordinator_guidance_ids": [
+      "coordinator.policy/zero_candidates@1:e6e723906d13ba75cfb96316c148cadb38a21db8791dc1bf075f681e7475d51b"
+    ],
+    "coordinator_status": "planned",
+    "max_additional_attempts": 1,
+    "missing_aspects": [],
+    "missing_feature_ids": [],
+    "planned_task_ids": [
+      "T-R2-QUERY-1"
+    ],
+    "planning_basis_read_ids": [],
+    "planning_origin": "coordinator_llm",
+    "point_id": "NP-3",
+    "reason": "之前的查询未能找到相关文献，需要调整搜索方向以补充缺失的证据。",
+    "review_reason": null,
+    "round_number": 1,
+    "source_id": null,
+    "source_record_ids": [],
+    "suggested_focus": [],
+    "trigger_codes": [
+      "coverage.no_match"
+    ]
+  },
+  "current_search_plan": {
+    "concepts": [
+      {
+        "alias": [
+          "GSAERU"
+        ],
+        "concept_id": "C1",
+        "exclude": [],
+        "importance": 3,
+        "name": "GSAERU model",
+        "role": "object",
+        "terms": [
+          "GSAERU model"
+        ]
+      },
+      {
+        "alias": [
+          "training efficiency"
+        ],
+        "concept_id": "C2",
+        "exclude": [],
+        "importance": 2,
+        "name": "training speed",
+        "role": "feature",
+        "terms": [
+          "training speed"
+        ]
+      },
+      {
+        "alias": [
+          "memory usage"
+        ],
+        "concept_id": "C3",
+        "exclude": [],
+        "importance": 2,
+        "name": "memory consumption",
+        "role": "feature",
+        "terms": [
+          "memory consumption"
+        ]
+      },
+      {
+        "alias": [
+          "big graph data"
+        ],
+        "concept_id": "C4",
+        "exclude": [],
+        "importance": 1,
+        "name": "large-scale graph dataset",
+        "role": "setting",
+        "terms": [
+          "large-scale graph dataset"
+        ]
+      }
+    ],
+    "novelty_point_id": "NP-3",
+    "protected_concept_ids": [],
+    "strategies": [
+      {
+        "description": "GSAERU model",
+        "expression": "C1",
+        "level": "strict",
+        "strategy_id": "S1",
+        "use_alias": false,
+        "use_exclude": true
+      },
+      {
+        "description": "GSAERU model",
+        "expression": "C1",
+        "level": "medium",
+        "strategy_id": "S2",
+        "use_alias": true,
+        "use_exclude": true
+      },
+      {
+        "description": "GSAERU model",
+        "expression": "C1",
+        "level": "broad",
+        "strategy_id": "S3",
+        "use_alias": true,
+        "use_exclude": true
+      }
+    ],
+    "task_id": "T-R2-QUERY-1"
+  },
+  "current_task": {
+    "attempt": 2,
+    "description": "调整搜索方向，扩大搜索范围，寻找更多关于GSAERU模型在大规模图数据集上的实验结果和性能对比的相关文献。\n补检系统上下文：{\"decision\": {\"point_id\": \"NP-3\", \"action\": \"replan_query\", \"reason\": \"之前的查询未能找到相关文献，需要调整搜索方向以补充缺失的证据。\", \"cause_event_ids\": [\"failure_d18f8aefc88fc382094dd180\"], \"source_id\": null, \"artifacts\": [], \"source_record_ids\": [], \"missing_feature_ids\": [], \"missing_aspects\": [], \"review_reason\": null, \"suggested_focus\": [], \"max_additional_attempts\": 1, \"trigger_codes\": [\"coverage.no_match\"], \"round_number\": 1, \"coordinator_status\": \"planned\", \"planned_task_ids\": [\"T-R2-QUERY-1\"], \"planning_origin\": \"coordinator_llm\", \"planning_basis_read_ids\": [], \"coordinator_guidance_ids\": [\"coordinator.policy/zero_candidates@1:e6e723906d13ba75cfb96316c148cadb38a21db8791dc1bf075f681e7475d51b\"]}, \"count_gaps\": [{\"novelty_point_id\": \"NP-3\", \"valid_card_count\": 0, \"required_card_count\": 1, \"reason\": \"insufficient_final_evidence\"}], \"previous_attempts\": [{\"point_id\": \"NP-3\", \"task_id\": \"T-1\", \"attempt\": 1, \"language\": \"en\", \"task_type\": \"literature_search\", \"description\": \"针对该查新点执行英文文献检索。\", \"status\": \"completed\", \"produced_card_count\": 0, \"failure_codes\": [], \"searches\": [{\"execution_id\": \"sex_5a19c67874afde39f24316dd\", \"source_id\": \"arxiv\", \"query\": \"ti:\\\"GSAERU model\\\"\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_e80846a4baa7cec2d61f3ac1\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAERU\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_516121c3f59e124616560740\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAERU\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_6f2ed3371953d3d3032d29f7\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAERU\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}]}]}",
+    "language": "en",
+    "novelty_point_id": "NP-3",
+    "task_id": "T-R2-QUERY-1",
+    "task_type": "replan_query"
+  },
+  "run_id": "run-193d645d26c14718b23add2aae2065cb",
+  "subject_paper_id": "MF2033k6lC",
+  "target_identity": {
+    "alternate_titles": [],
+    "authors": [],
+    "identifiers": [],
+    "title": "面向大规模动态图的图神经网络优化机制研究"
+  }
+}

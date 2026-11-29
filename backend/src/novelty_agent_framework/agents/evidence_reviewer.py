@@ -1076,7 +1076,8 @@ def _register_review_reads(review, request, trace, catalog):
             work_id=raw["work_id"], source_record_id=entry["source_record_id"],
             artifact_id=raw["artifact_id"], namespace=raw["namespace"],
             artifact_hash=raw["sha256"], read_id=read_id, char_start=start, char_end=end,
-            exact_quote=quote, role=entry["role"], content_extent=entry["content_extent"],
+            exact_quote=quote, role=entry["role"],
+            content_extent=raw.get("content_extent") or entry["content_extent"],
             version_label=entry["version_label"],
         ))
     works = [work.model_copy(update={"evidence_ids": [id_map.get(eid, eid) for eid in work.evidence_ids]})

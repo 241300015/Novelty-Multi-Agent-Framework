@@ -6,6 +6,25 @@
   "updated_at": "2026-09-07",
   "source": "https://siliconflow.cn/pricing",
   "models": {
+    "gpt-6-luna": {
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-11-16",
+      "usd_to_rmb": 7.2,
+      "note": "Standard API rates converted at a fixed USD/CNY estimate, not a settlement rate. Cache reads/writes are subsets of input tokens.",
+      "default": {
+        "input": 0.72,
+        "cached_input": 0.072,
+        "cache_write_input": 0.9,
+        "output": 3.6
+      },
+      "long_context": {
+        "above_input_tokens": 272000,
+        "input": 1.44,
+        "cached_input": 0.144,
+        "cache_write_input": 1.8,
+        "output": 5.4
+      }
+    },
     "deepseek-ai/DeepSeek-V4-Flash": {
       "default": {
         "input": 3.0,

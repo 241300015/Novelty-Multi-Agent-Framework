@@ -1279,9 +1279,12 @@ class RuntimeArtifactManager:
     def _store_blob(self, payload: bytes) -> dict[str, Any]:
         digest = hashlib.sha256(payload).hexdigest()
         relative = Path("blobs") / digest
-        path = self.run_dir / relative
-        if not path.exists():
-            path.write_bytes(payload)
+        # A cancelled request can deliver a new, large response after archival.
+        for directory in (self.run_dir, self._archived_run_dir):
+            if directory is not None:
+                path = directory / relative
+                if not path.exists():
+                    path.write_bytes(payload)
         return {"type": "content_reference", "path": relative.as_posix(),
                 "size": len(payload), "sha256": digest}
 
@@ -1554,6 +1557,7 @@ def _summarize_llm_usage(records: list[dict[str, Any]]) -> dict[str, Any]:
             "context_pre_dispatch_rejections": 0,
             "input_tokens": 0,
             "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
             "output_tokens": 0,
             "reasoning_tokens": 0,
             "total_tokens": 0,
@@ -1592,6 +1596,7 @@ def _summarize_llm_usage(records: list[dict[str, Any]]) -> dict[str, Any]:
             for key in (
                 "input_tokens",
                 "cached_input_tokens",
+                "cache_write_input_tokens",
                 "output_tokens",
                 "reasoning_tokens",
                 "total_tokens",
@@ -2035,6 +2040,7 @@ def _render_summary(summary: Mapping[str, Any]) -> str:
             f"Calls: {llm_totals.get('calls', 0)}",
             f"Input tokens: {llm_totals.get('input_tokens', 0)}",
             f"Cached input tokens: {llm_totals.get('cached_input_tokens', 0)}",
+            f"Cache write input tokens: {llm_totals.get('cache_write_input_tokens', 0)}",
             f"Output tokens: {llm_totals.get('output_tokens', 0)}",
             f"Reasoning tokens: {llm_totals.get('reasoning_tokens', 0)}",
             f"Total tokens: {llm_totals.get('total_tokens', 0)}",

@@ -95,8 +95,31 @@ def client():
         base_url="http://fixture.invalid/v1", api_key="fixture"))
 
 
+@pytest.mark.parametrize("fields,expected", [
+    ({"reasoning_content": "检查 API_KEY=private-value"}, "检查 API_KEY=***REDACTED***"),
+    ({"reasoning": "review evidence"}, "review evidence"),
+    ({}, None),
+])
+def test_provider_reasoning_in_runtime_trace(monkeypatch, tmp_path, fields, expected):
+    raw = {"choices": [{"message": {"content": "answer", **fields}}], "usage": USAGE}
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: Response(raw))
+    manager = manager_at(tmp_path)
+    manager.activate()
+    try:
+        answer = client().complete([ChatMessage("user", "input")])
+    finally:
+        manager.deactivate()
+    record = records(manager)[0]
+    parsed = next(item for item in record["timeline"] if item["phase"] == "RESPONSE_PARSED")
+    if expected is None:
+        assert "reasoning_content" not in parsed
+    else:
+        assert parsed["reasoning_content"] == expected
+    assert answer.content == record["response"]["content"] == "answer"
+
+
 @pytest.mark.parametrize("choices", [[], [{"message": {"content": 17}}],
-    [{"message": {"content": None, "tool_calls": [{"id": "call", "type": "function",
+    [{"message": {"content": None, "reasoning_content": "select reader", "tool_calls": [{"id": "call", "type": "function",
         "function": {"name": "reader", "arguments": "{bad-json"}}]}}]])
 def test_response_parse_failure_keeps_provider_usage(monkeypatch, tmp_path, choices):
     raw = {"id": "malformed-response", "choices": choices, "usage": USAGE}
@@ -114,20 +137,25 @@ def test_response_parse_failure_keeps_provider_usage(monkeypatch, tmp_path, choi
     assert record["provider_usage"] == USAGE
     assert record["request_id"] == "malformed-response"
     assert record["error"]["type"] == "ModelClientError"
+    if choices and "tool_calls" in choices[0]["message"]:
+        assert record["timeline"][-1]["reasoning_content"] == "select reader"
     assert_consumption(summary(manager)["llm_usage"]["totals"])
 
 
 @pytest.mark.parametrize("malformed", [False, True])
 def test_cancelled_transport_completion_reconciles_late_usage(monkeypatch, tmp_path, malformed):
     entered, release = threading.Event(), threading.Event()
+    reasoning = "checking evidence " * 100
     class SlowMalformed(Response):
         def read(self):
             entered.set()
             assert release.wait(timeout=3)
             return super().read()
     monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: SlowMalformed(
-        {"id": "late-response", "choices": [] if malformed else [{"message": {"content": "ok"}}], "usage": USAGE}))
-    manager = manager_at(tmp_path)
+        {"id": "late-response", "choices": [] if malformed else [
+            {"message": {"content": "ok", "reasoning_content": reasoning}}], "usage": USAGE}))
+    manager = RuntimeArtifactManager("paper", config=RuntimeDebugConfig(
+        output_root=tmp_path / "output", archive_root=tmp_path / "archive", max_inline_bytes=1024))
     manager.activate()
     async def run():
         task = asyncio.create_task(client().acomplete([ChatMessage("user", "input")]))
@@ -139,7 +167,7 @@ def test_cancelled_transport_completion_reconciles_late_usage(monkeypatch, tmp_p
         task.cancel()
         with pytest.raises(asyncio.CancelledError):
             await task
-        manager.finish_run("FAILED")
+        _, archive = manager.finish_run("FAILED")
         original_run = summary(manager)["run"]
         release.set()
         for _ in range(100):
@@ -155,6 +183,9 @@ def test_cancelled_transport_completion_reconciles_late_usage(monkeypatch, tmp_p
         assert records(manager)[0]["status"] == "CANCELLED"
         assert records(manager)[0]["late_completion"]["status"] == ("FAILED" if malformed else "SUCCESS")
         assert records(manager)[0]["provider_usage"] == USAGE
+        if not malformed:
+            blob = records(manager)[0]["timeline"][-1]["reasoning_content"]["path"]
+            assert (archive / blob).read_text() == (manager.run_dir / blob).read_text() == reasoning
         assert summary(manager)["run"] == original_run
         assert_consumption(summary(manager)["llm_usage"]["totals"])
     try:

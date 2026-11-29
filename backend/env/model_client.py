@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any, Callable, Protocol
 
 from .model_switch import MODEL_ORDER, ModelSwitchSession, model_switch_session
+from .luna_chat import is_luna_chat, needs_result_wrapper, prepare_luna_payload, unwrap_luna_content
 
 from .context_admission import (ContextAdmissionConfig, ContextTokenMeasurement, ContextRecordingError, ContextMeasurementUnavailable,
     TokenCounter, count_vllm_tokens, diagnostic_endpoint, evaluate_context_admission)
@@ -489,7 +490,8 @@ class OpenAICompatibleChatClient:
                 provider_usage = raw.get("usage") if isinstance(raw, Mapping) else None
                 milestone("RESPONSE_PARSED", response_id=raw.get("id") if isinstance(raw, Mapping) else None,
                           usage_available=isinstance(provider_usage, Mapping) and bool(provider_usage),
-                          provider_usage=provider_usage if isinstance(provider_usage, Mapping) else None)
+                          provider_usage=provider_usage if isinstance(provider_usage, Mapping) else None,
+                          **_reasoning_trace(raw))
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
             raise ModelClientError(f"模型 HTTP 调用失败: {exc.code} {detail}", failure_reason='http_status') from exc
@@ -512,6 +514,9 @@ class OpenAICompatibleChatClient:
         content = message.get("content")
         if content is not None and not isinstance(content, str):
             raise ModelClientError("模型返回的 message.content 必须是字符串或 null", failure_reason='model.response.content_type_invalid')
+        if (is_luna_chat(self.profile.base_url, self.profile.model)
+                and needs_result_wrapper(call_options.response_format or self.profile.defaults.get("response_format"))):
+            content = unwrap_luna_content(content)
         tool_calls = _parse_tool_calls(message.get("tool_calls"))
 
         return ModelResponse(
@@ -579,6 +584,8 @@ class OpenAICompatibleChatClient:
                     payload["thinking"] = {"type": "enabled" if value else "disabled"}
                 else:
                     payload[key] = value
+        if is_luna_chat(profile.base_url, profile.model):
+            return prepare_luna_payload(payload)
         return payload
 
     async def acomplete(
@@ -632,6 +639,20 @@ class OpenAICompatibleChatClient:
         finally:
             _async_cancel_event.reset(cancel_token)
             _async_call_id.reset(token)
+
+
+def _reasoning_trace(raw: Any) -> dict[str, str]:
+    """Capture the selected choice before content and tool-call validation."""
+    choices = raw.get("choices") if isinstance(raw, Mapping) else None
+    if not isinstance(choices, list) or not choices or not isinstance(choices[0], Mapping):
+        return {}
+    message = choices[0].get("message")
+    if isinstance(message, Mapping):
+        for key in ("reasoning_content", "reasoning"):
+            value = message.get(key)
+            if isinstance(value, str) and value.strip():
+                return {"reasoning_content": value}
+    return {}
 
 
 def _serialize_message(message: ChatMessage) -> dict[str, Any]:

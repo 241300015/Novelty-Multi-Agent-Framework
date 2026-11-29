@@ -147,3 +147,61 @@ def test_candidate_full_text_returns_replayable_evidence(corpus):
     evidence = materials.references.read_document_slice("paper-1", artifact_id=read["artifact_id"],
                           char_start=read["char_start"], max_chars=read["char_end"] - read["char_start"])
     assert evidence.text == read["text"]
+
+
+def test_reviewer_registers_extent_from_the_verified_material(corpus, monkeypatch):
+    from types import SimpleNamespace
+    from backend.env import ModelToolCall
+    from novelty_agent_framework.agents.evidence_reviewer import _register_review_reads
+    from novelty_agent_framework.schemas import NoveltyPointReview
+    from novelty_agent_framework.core.integrity_gates import _validate_partial_review_reads
+    from novelty_agent_framework.core.reviewer_evidence import ReviewerEvidenceLedger
+    from novelty_agent_framework.tools import ReviewerReaderTool
+    from novelty_agent_framework.tools.full_text_reader import FullTextReader
+    from test_novelty_point_reviewer import _request
+
+    _, record, materials = corpus
+    store = materials.references
+    reader = ReferenceArtifactReaderTool(store)
+    researcher = ResearcherToolRegistry([ReaderTool(reader)])
+    scope = research_scope().model_copy(update={"subject_paper_id": "paper-1"})
+    abstract = asyncio.run(researcher.execute("reader", {
+        "candidate": {"source_record_id": record.source_record_id, "part": "abstract"},
+    }, scope=scope)).payload["read_result"]
+
+    request = _request()
+    request.evidence[0] = request.evidence[0].model_copy(update={
+        "work_id": record.work_id, "artifact_id": abstract["artifact_id"],
+    })
+    monkeypatch.setattr(FullTextReader, "max_output_chars", 15)
+    tool = ReviewerReaderTool(reader)
+    catalog = tool.material_catalog(request)
+    pending = next(entry for entry in catalog if entry["content_hash"] is None)
+    assert pending["content_extent"] == "unknown"
+
+    args = {"artifact_id": pending["artifact_id"], "char_start": 0, "max_chars": 15}
+    observed = asyncio.run(tool.ainvoke(tool.args_schema.model_validate(args), scope=request))
+    assert observed.succeeded, observed.error
+    ledger = ReviewerEvidenceLedger(request, catalog)
+    item = ledger.register(observed.payload["read_result"], ModelToolCall(
+        id="read", name="reader", arguments=args,
+    ))
+    review = NoveltyPointReview(
+        novelty_point_id=request.novelty_point.point_id,
+        status="insufficient_evidence",
+        reader_observations=list(ledger.audits.values()),
+        read_citations=[{"read_id": item.read_id}],
+    )
+    trace = [SimpleNamespace(kind="tool_result", observation=observed)]
+    citation_review = _register_review_reads(review, request, trace, catalog)
+    assert citation_review.review_evidence == [item]
+    assert item.content_extent == "partial"
+    _validate_partial_review_reads(citation_review, request.cards[0], request.evidence,
+                                   paper_id=request.subject_paper_id, reference_store=store)
+
+    stale = item.model_copy(update={"content_extent": pending["content_extent"]})
+    with pytest.raises(ValueError, match="registration/source binding mismatch"):
+        _validate_partial_review_reads(
+            review.model_copy(update={"review_evidence": [stale]}),
+            request.cards[0], request.evidence, paper_id=request.subject_paper_id, reference_store=store,
+        )

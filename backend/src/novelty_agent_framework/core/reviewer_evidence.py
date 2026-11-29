@@ -55,7 +55,8 @@ class ReviewerEvidenceLedger:
             work_id=raw["work_id"], source_record_id=entry["source_record_id"],
             artifact_id=raw["artifact_id"], namespace=raw["namespace"], artifact_hash=raw["sha256"],
             read_id=audit.read_id, char_start=start, char_end=end, exact_quote=raw["text"],
-            role=entry["role"], content_extent=entry["content_extent"], version_label=entry["version_label"])
+            role=entry["role"], content_extent=raw.get("content_extent") or entry["content_extent"],
+            version_label=entry["version_label"])
         self.evidence[item.evidence_id] = item
         return item
 

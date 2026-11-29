@@ -175,10 +175,26 @@ class SearchPlannerConfig(ConfigModel):
     version: int = Field(ge=1)
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)
+    strategy_mode: Literal["independent_routes", "legacy_tiers"] = "independent_routes"
+    routes_prompt: str = Field(default="search_planner/routes", min_length=1)
     max_attempts: int = Field(gt=0)
     limits: SearchPlannerLimitsConfig = Field(
         default_factory=SearchPlannerLimitsConfig
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def preserve_legacy_prompt(cls, data):
+        if (
+            isinstance(data, dict) and "strategy_mode" not in data
+            and data.get("prompt", "search_planner/plan") != "search_planner/plan"
+        ):
+            return {**data, "strategy_mode": "legacy_tiers"}
+        return data
+
+    @property
+    def active_prompt(self) -> str:
+        return self.routes_prompt if self.strategy_mode == "independent_routes" else self.prompt
 
 
 class ReviewerConfig(ConfigModel):

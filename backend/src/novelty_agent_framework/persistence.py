@@ -357,6 +357,7 @@ class ReferenceStore:
             return ReferenceReadResult(
                 namespace=artifact_namespace_for_reference_namespace(self.namespace), read_id=part.read_id,
                 work_id=part.work_id, artifact_id=part.parsed_ref.artifact_id, role=artifact.role,
+                content_extent=artifact.content_extent,
                 char_start=part.char_start, char_end=part.char_end, text=part.text,
                 has_more=part.has_more, sha256=part.parsed_ref.sha256)
         if artifact.media_type not in {
@@ -389,6 +390,7 @@ class ReferenceStore:
             work_id=artifact.work_id,
             artifact_id=artifact.artifact_id,
             role=artifact.role,
+            content_extent=artifact.content_extent,
             char_start=char_start,
             char_end=char_end,
             text=text[char_start:char_end],

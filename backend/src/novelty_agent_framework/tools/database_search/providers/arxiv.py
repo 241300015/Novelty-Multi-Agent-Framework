@@ -22,6 +22,7 @@ from ....schemas import (
     ExternalIdentifier,
     ParsedCitation,
     SearchConcept,
+    SearchPlan,
 )
 from ..adapter import QueryAdapter, QueryAdapterError
 from ..retrieval_sources import RetrievalSource
@@ -93,6 +94,11 @@ class ArxivQueryAdapter(QueryAdapter):
     def __init__(self, *, render_v2: bool = True, phrase_max_words: int = 3) -> None:
         self.render_v2 = render_v2
         self.phrase_max_words = phrase_max_words
+
+    def compile(self, plan: SearchPlan):
+        if self.render_v2 and plan.is_independent_routes:
+            return ArxivQueryAdapter(render_v2=False).compile(plan)
+        return super().compile(plan)
 
     def _render_concept(
         self,

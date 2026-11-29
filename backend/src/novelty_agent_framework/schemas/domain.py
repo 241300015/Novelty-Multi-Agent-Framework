@@ -187,6 +187,9 @@ class SearchConcept(StrictModel):
     importance: int = Field(default=2, ge=1, le=3)
 
 
+INDEPENDENT_ROUTE_LEVELS = ("direct_precedent", "similar_mechanism", "similar_effect")
+
+
 class SearchStrategy(StrictModel):
     """一条数据库无关的检索策略。
 
@@ -200,6 +203,7 @@ class SearchStrategy(StrictModel):
     description: str = ""
     use_alias: bool = False
     use_exclude: bool = True
+    verify_on_read: str | None = None
 
 
 class SearchPlan(StrictModel):
@@ -210,6 +214,12 @@ class SearchPlan(StrictModel):
     concepts: list[SearchConcept] = Field(min_length=1)
     strategies: list[SearchStrategy] = Field(min_length=1)
     protected_concept_ids: list[str] = Field(default_factory=list)
+
+    @property
+    def is_independent_routes(self) -> bool:
+        return bool(self.strategies) and all(
+            strategy.level in INDEPENDENT_ROUTE_LEVELS for strategy in self.strategies
+        )
 
 
 class NoveltyBrief(StrictModel):

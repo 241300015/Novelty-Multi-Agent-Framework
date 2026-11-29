@@ -191,7 +191,9 @@ def build_search_planner(
     search_planner_cfg = agents_cfg.get("search_planner", {})
     runtime = config.get("search_planner_runtime", {})
     invocation = runtime.get("model", {})
-    mode = runtime.get("strategy_mode", "independent_routes")
+    legacy_prompt = runtime.get("prompt", "search_planner/plan")
+    default_mode = "independent_routes" if legacy_prompt == "search_planner/plan" else "legacy_tiers"
+    mode = runtime.get("strategy_mode", default_mode)
     if mode not in {"independent_routes", "legacy_tiers"}:
         raise ValueError(f"Unsupported search planner strategy_mode: {mode!r}")
     independent = mode == "independent_routes"
@@ -210,7 +212,7 @@ def build_search_planner(
         max_attempts=int(runtime.get("max_attempts", 3)),
         semantic_limits=SemanticLimits(**(runtime.get("limits") or {})),
         prompt_name=str(runtime.get("routes_prompt", "search_planner/routes") if independent
-                        else runtime.get("prompt", "search_planner/plan")),
+                        else legacy_prompt),
     )
 
 

@@ -14,7 +14,7 @@
 
 正式默认配置启用本轮五部分机制：Extractor 持久化阅读与生成／审核 Harness、Researcher
 受控阅读与纯选项交互（`guided_reading=true`、`text_choices=true`、`research/choice_only`）、
-Planner 有界修复与派发门控、Coordinator 按触发码独立补检，以及 Renderer 输入版本门控。
+Planner 三路线规划与派发门控、Coordinator 按触发码独立补检，以及 Renderer 输入版本门控。
 Researcher 的分轮预算随受控阅读启用；运行级预算保持原上限。
 `load_config()` 的兼容配置转换也传递这两个开关。
 
@@ -55,9 +55,15 @@ PYTHONPATH=backend/src:. python scripts/inspect_config.py \
 
 arXiv 默认使用现有网页检索通道（`search_transport: "web"`），PaperInput/Web 启动时的参考文献初始化也读取同一份 Provider 配置。需要 API 时，显式设置 `researcher.tools.database_search.providers.arxiv.search_transport` 为 `"api"`。已有参考文献缓存继续复用。
 
+### Planner 三路线
+
+正式配置的 `search_planner.strategy_mode` 默认为 `independent_routes`。每个初始或补检任务用一次模型调用生成直接前作、相似机制和相似效果三条路线，英文任务在同一次调用中转换术语。编译器将每条路线的一个或两个概念组用 AND 连接，组内候选短语用 OR 连接。三条路线在同一检索轮次进入每个被选中的来源，受现有请求和候选预算约束。
+
+`routes_prompt` 设置三路线提示词。格式无效、返回语言无效和模型调用失败会进入工作流现有的规划失败处理。已持久化的三档 `SearchPlan` 继续可读。复跑主线历史配置可显式设置 `strategy_mode: "legacy_tiers"`，同时使用原 `prompt`、`max_attempts` 和 `limits`。配置了旧自定义 `prompt` 的 profile 默认沿用三档契约。实验分支中的版本化计划和成绩可在 `experiment/planner-independent-routes` 复核。
+
 ### Researcher 的分轮预算
 
-开启 `researcher.harness.guided_reading` 后，Harness 按 Planner 的原始策略依次执行最多三轮：保留全部策略、移除 strict、再移除 medium。每轮独立使用 `harness.per_tool_limits` 中各工具的调用额度。例如 `database_search: 8` 表示每轮最多 8 次调用，三轮合计最多 24 次，不再共用 8 次；Reader 等工具使用同样的分轮计数规则。没有有效策略的轮次不会创建，也不会领取额度。
+开启 `researcher.harness.guided_reading` 后，三路线使用一个轮次。选择旧三档规划时，Harness 按 Planner 的原始策略依次执行最多三轮：保留全部策略、移除 strict、再移除 medium。每轮独立使用 `harness.per_tool_limits` 中各工具的调用额度。例如 `database_search: 8` 表示每轮最多 8 次调用，三轮合计最多 24 次，不再共用 8 次；Reader 等工具使用同样的分轮计数规则。没有有效策略的轮次不会创建，也不会领取额度。
 
 摘要读取和全文获取计入文献所属的轮次。停止检索后集中阅读正文时，仍扣除各正文原轮次的 Reader 额度，不会把所有正文都算到第三轮。失败的工具执行也扣额度；同轮额度用尽后仍按既有机制结束探索并收尾，不能借用其他轮次的额度。
 

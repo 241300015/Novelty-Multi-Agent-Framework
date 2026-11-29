@@ -25,7 +25,7 @@ Coordinator.plan                   把查新点拆成中英文 ResearchTask
   ↓
 任务合法性门控                      核验任务与原始查新点绑定
   ↓
-SearchPlanner                      异步生成草稿、有限修复、确定性编译
+SearchPlanner                      单次模型调用生成三路线，校验后确定性编译
   ↓
 计划完整性屏障                      本批全部规划成功后才派发研究
   ↓
@@ -73,7 +73,7 @@ START
 ## 关键架构边界
 
 - Coordinator 只负责任务拆分、补检规划和全局汇总，不生成数据库查询；
-- SearchPlanner 的模型只生成概念词项与策略意图；编译器确定性填写任务绑定、编号与布尔表达式，不包含 `all:` 等数据库语法；
+- SearchPlanner 为每个任务生成直接前作、相似机制、相似效果三条路线。编译器填写任务绑定、编号与布尔表达式，QueryAdapter 负责生成数据源查询；
 - QueryAdapter 是无 LLM、无网络副作用的确定性编译器；
 - SearchTool 只执行已经编译的查询；
 - 每个 Researcher 只接收一个绑定的 `NoveltyPoint + ResearchTask`，通过模型原生
@@ -404,7 +404,7 @@ result = workflow.run(PaperInput.model_validate(paper_data))
 `NOVELTY_PROCESSING_LLM_MODEL` 显式覆盖。
 
 正式配置默认启用 Extractor 生成／审核 Harness、Researcher 受控阅读与纯选项交互、
-Planner 有界修复、Coordinator 分触发码补检及 Renderer 输入版本门控。
+Planner 单次调用及计划完整性门控、Coordinator 分触发码补检及 Renderer 输入版本门控。
 Researcher 默认使用 `research/choice_only`，分轮预算随受控阅读启用。
 历史实验 profile 的显式覆盖及 checkpoint 兼容边界见 [配置说明](config/README.md)。
 

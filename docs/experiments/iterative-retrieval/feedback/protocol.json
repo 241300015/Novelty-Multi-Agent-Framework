@@ -1,0 +1,43 @@
+{
+  "design": "2026-11-29, preregistered before novel simulations",
+  "prior_commit": "7892cacb7",
+  "production_base": "6bb4775b9",
+  "cases": [
+    "sketch-dbh",
+    "dsgnn",
+    "dev-01",
+    "dev-02"
+  ],
+  "models": [
+    "luna",
+    "qwen"
+  ],
+  "replicates": [
+    1,
+    2,
+    3
+  ],
+  "strategies": {
+    "FB0": "Archived native A; 1 primary per route.",
+    "FB1": "Native B; full query, no fallback.",
+    "FB2": "First two groups of triple; keep omitted group for verification.",
+    "FB3": "Full then fixed pairs [01,02,12] after a genuine zero, route-first.",
+    "FB4": "First pair, then targeted full triple only after a successful nonempty pair; route-first. Keep both results.",
+    "FB5": "Same zero rule/options as FB3, one opportunity per route, then rotate in fixed route order (old E).",
+    "FB6-original": "F drafts with their ordered pairs; confirmed zero, round-first, old F.",
+    "FB6-new": "Identical F draft and options, confirmed zero, route-first.",
+    "H1-strict-first": "Triple then pair 01; both unconditional, round-first. Pass through all <=2 routes.",
+    "H1-broad-first": "Pair 01 then triple; both unconditional, round-first. Same query set as H1-strict-first.",
+    "H2-fixed-all": "Full + all three pairs in same deterministic round order, no zero gating. Compare matched realized prefix costs to FB5.",
+    "LOW_ONLY": "Only nonempty hit count 1 or 2; round; no zero fallback.",
+    "DUP_ONLY": "Only nonempty (>=2 hits) and >=75% already observed in same startup before current query; round; no zero fallback.",
+    "DECLINE_ONLY": "Only nonempty and <=1 newly observed ID with strictly fewer additions than prior successful query in entire startup; round; no zero fallback."
+  },
+  "budgets": "All 1..12 plus natural. Every budget is a prefix of one budget-oblivious run. No forced repeats. Global duplicate within plan treated as same query budget event only if actually distinct route intention; log duplicates.",
+  "scheduling": "Round-first: pass through direct, mechanism, effect once in each round; route-first: finish current eligible route before next. All <3 routes have a single native query. No lookahead. Duplicate/marginal reason evaluated on completion of each query. No gold labels, known works, judge or full text informs trigger.",
+  "eligibility": "Fixed only valid native B; same source for all. System includes invalid planner starts; FB0 A, FB1-5 B, FB6 F. No cohort pooling.",
+  "quality": "Identical provider (arXiv), dates, query compilation, order, 25 page, top 8 per expression, round-robin across route with within-route priority of earlier queries, global case/ID unique top20. Blind historical grades direct|component positive, unclear/ungraded separate. Core via frozen judgments. Compare displacement with native FB1 and primary full query results. Report counts and actual denominators; old model decisions/attempts are archival costs.",
+  "machine": "trace / complete real receipts via immutable peer archive; original E/F natural and prefixes 4 are checked against prior executor. HTTP failure, syntax failure, unparsed page and rate/quota errors never trigger. New physical pages only if a prescribed query is absent and authorized; any missing is surfaced as missing, never converted to zero.",
+  "physical_budget_new": 0,
+  "scope": "No additional provider or model calls planned; no production edits."
+}

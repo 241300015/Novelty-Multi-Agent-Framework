@@ -3,10 +3,36 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 from typing import Any, Literal, Protocol
+from urllib.parse import urlsplit
 
 from .doi import DoiMetadataRecord
 from ..schemas.failures import FailureCode
+
+
+_ARXIV_ID = re.compile(r"((?:[0-9]{4}\.[0-9]{4,5}|[a-z][a-z.-]*/[0-9]{7}))(?:v([1-9][0-9]*))?")
+
+
+def parse_arxiv_identifier(value: str | None) -> tuple[str, int | None] | None:
+    """A bare arXiv work identifier and its explicit edition, if present."""
+    match = _ARXIV_ID.fullmatch(value or "")
+    if not match:
+        return None
+    return match[1], int(match[2]) if match[2] else None
+
+
+def arxiv_abs_identifier(value: str | None) -> tuple[str, int | None] | None:
+    """Interpret a first-party HTTPS abstract URL, without guessing redirects."""
+    try:
+        parts = urlsplit(value or "")
+    except ValueError:
+        return None
+    if parts.scheme != "https" or parts.netloc != "arxiv.org" or parts.query or parts.fragment:
+        return None
+    if not parts.path.startswith("/abs/"):
+        return None
+    return parse_arxiv_identifier(parts.path.removeprefix("/abs/"))
 
 
 @dataclass(frozen=True)
@@ -23,9 +49,11 @@ class MetadataQuery:
     publisher: str | None = None
     volume: str | None = None
     issue: str | None = None
+    arxiv_id: str | None = None
+    arxiv_version: int | None = None
 
     def __post_init__(self):
-        for name in ("doi", "title", "venue", "citation", "pages", "publisher", "volume", "issue"):
+        for name in ("doi", "title", "venue", "citation", "pages", "publisher", "volume", "issue", "arxiv_id"):
             value = getattr(self, name)
             if value is not None:
                 if not isinstance(value, str):
@@ -40,8 +68,14 @@ class MetadataQuery:
             raise ValueError("page_count must be a positive integer")
         if type(self.limit) is not int or not 1 <= self.limit <= 10:
             raise ValueError("limit must be between 1 and 10")
-        if not any((self.doi, self.title, self.authors, self.citation)):
-            raise ValueError("provide a DOI, title, authors, or citation")
+        if self.arxiv_id is not None and parse_arxiv_identifier(self.arxiv_id) != (self.arxiv_id, None):
+            raise ValueError("arxiv_id must be a bare work identifier")
+        if self.arxiv_version is not None and (
+            self.arxiv_id is None or type(self.arxiv_version) is not int or self.arxiv_version < 1
+        ):
+            raise ValueError("arxiv_version must be a positive integer for a bound arXiv work")
+        if not any((self.doi, self.title, self.authors, self.citation, self.arxiv_id)):
+            raise ValueError("provide a DOI, title, authors, citation, or arXiv identifier")
 
 
 @dataclass(frozen=True)

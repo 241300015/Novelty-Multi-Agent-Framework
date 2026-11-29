@@ -30,6 +30,7 @@ arXiv 官方 API（``export.arxiv.org/api/query``）按出口 IP 限流。本项
 from __future__ import annotations
 
 import html as html_module
+import hashlib
 import re
 import threading
 import time
@@ -42,8 +43,10 @@ from dataclasses import dataclass
 from typing import Any
 
 import httpx
+from lxml import html as lxml_html
 
-from ....ports import MetadataTool, SearchHit, SearchTool
+from ....ports import DoiMetadataRecord, MetadataTool, ProviderMetadataResult, SearchHit, SearchTool
+from ....ports.metadata import arxiv_abs_identifier, parse_arxiv_identifier
 from ....schemas import EvidenceSource, ExternalIdentifier, ParsedCitation
 
 ARXIV_WEB_ROOT = "https://arxiv.org"
@@ -1094,6 +1097,57 @@ class ArxivWebMetadataTool(MetadataTool):
         )
         self._cache[doc_id] = source
         return source
+
+
+class ArxivEditionMetadataTool:
+    """Resolve a bound preprint edition from its official abstract and revision history."""
+
+    source_id = "arxiv"
+    coverage = "arxiv_versioned_abstract"
+
+    def __init__(self, options=None, *, session: ArxivWebSession | None = None):
+        self._session = session or build_arxiv_web_session(options)
+        self._owns_session = session is None
+
+    def retrieve(self, query):
+        if query.arxiv_id is None or query.arxiv_version is None:
+            return ProviderMetadataResult(self.source_id, query, "unsupported", self.coverage)
+        target = f"{ARXIV_WEB_ABS_URL}{query.arxiv_id}v{query.arxiv_version}"
+        try:
+            response = self._session.get(target, max_bytes=2 * 1024 * 1024)
+        except ArxivWebNotFoundError:
+            return ProviderMetadataResult(self.source_id, query, "not_found", self.coverage, http_status=404)
+        page = lxml_html.fromstring(response.text)
+        meta = lambda name: page.xpath("//meta[@name=$name]/@content", name=name)
+        history_nodes = page.xpath("//div[@class='submission-history']")
+        selections = [part.text_content().strip() for node in history_nodes
+                      for part in node.xpath(".//strong[not(.//a)]")]
+        ids = [parse_arxiv_identifier(value) for value in meta("citation_arxiv_id")]
+        requested = (query.arxiv_id, query.arxiv_version)
+        if (arxiv_abs_identifier(str(response.url)) != requested or len(ids) != 1
+                or ids[0] not in {requested, (query.arxiv_id, None)}
+                or selections != [f"[v{query.arxiv_version}]"] or len(history_nodes) != 1):
+            raise ArxivWebChannelError("arXiv abstract did not bind the requested work and edition")
+        entries = re.findall(r"\[v([1-9]\d*)\]\s+\w{3},\s+(\d{1,2} \w{3} \d{4})\s+\d\d:\d\d:\d\d UTC",
+                             history_nodes[0].text_content())
+        history = tuple((int(version), datetime.strptime(value, "%d %b %Y").date().isoformat())
+                        for version, value in entries)
+        titles = meta("citation_title")
+        authors = tuple(meta("citation_author"))
+        if (not history or tuple(version for version, _ in history) != tuple(range(1, len(history) + 1))
+                or query.arxiv_version > len(history) or len(titles) != 1 or not authors):
+            raise ArxivWebChannelError("arXiv revision history or bibliographic metadata incomplete")
+        record = DoiMetadataRecord(
+            self.source_id, next(iter(meta("citation_doi")), None), "bibliographic",
+            title=titles[0], authors=authors, year=int(history[0][1][:4]), url=target,
+            arxiv_id=query.arxiv_id, arxiv_version=query.arxiv_version, arxiv_version_history=history,
+            arxiv_history_url=target, arxiv_history_sha256=hashlib.sha256(response.content).hexdigest(),
+        )
+        return ProviderMetadataResult(self.source_id, query, "found", self.coverage, records=(record,), http_status=200)
+
+    def close(self):
+        if self._owns_session:
+            self._session._client.close()
 
 
 def build_arxiv_web_session(

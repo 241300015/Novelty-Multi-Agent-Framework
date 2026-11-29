@@ -505,6 +505,10 @@ def build_arxiv_source(config: Mapping[str, Any]) -> RetrievalSource:
             source_id="arxiv",
             query_adapter=ArxivQueryAdapter(render_v2=render_v2),
         )
+    if config.get("metadata_only", False):
+        from .arxiv_web import ArxivEditionMetadataTool
+
+        return RetrievalSource(source_id="arxiv", metadata_retrieval_tool=ArxivEditionMetadataTool(config))
     timeout_seconds = float(config["timeout_seconds"])
     if search_transport_is_web(config):
         session = build_arxiv_web_session(config)

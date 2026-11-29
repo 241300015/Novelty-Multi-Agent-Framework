@@ -1,9 +1,12 @@
 """Validator-owned identity comparison with concrete, catalogued failure causes."""
 
 from dataclasses import asdict, dataclass, replace
+from datetime import date
 import json
+import re
 
 from ..ports import MetadataQuery, ValidationResult
+from ..ports.metadata import arxiv_abs_identifier, parse_arxiv_identifier
 from ..schemas import ArtifactNamespace
 from ..schemas.failures import (
     CodedFailure, FAILURE_DESCRIPTIONS, FailureCode as C, FailureScope, make_failure,
@@ -48,6 +51,76 @@ def _local_field(records, name):
     return next(iter(values.values()), None)
 
 
+def _bound_arxiv_record(work, index, evidence):
+    """Read identity from the artifact's stored source binding, never a drafted identifier."""
+    source_ids = {index.artifacts[item.artifact_id].source_record_id for item in evidence}
+    if len(source_ids) != 1:
+        return None, (None, None)
+    record = index.records.get(next(iter(source_ids)))
+    if record is None or record.source_id != "arxiv" or record.source_kind != "structured_database":
+        return None, (None, None)
+    identity = parse_arxiv_identifier(record.external_id)
+    landing = arxiv_abs_identifier(record.landing_url)
+    if identity is None or landing is None:
+        return None, (None, None)
+    work_id, version = identity
+    local_ids = {
+        parsed for obj in (record, work) for identifier in obj.identifiers if identifier.namespace == "arxiv"
+        if (parsed := parse_arxiv_identifier(identifier.value)) is not None
+    }
+    if (landing[0] != work_id or any(i != work_id for i, _ in local_ids)
+            or (landing[1] is not None and landing[1] != version)):
+        raise CodedFailure(C.VALIDATOR_METADATA_LOCAL_CONFLICT, "已绑定原件、馆藏链接与 arXiv 作品标识不一致")
+    for item in evidence:
+        label = index.artifacts[item.artifact_id].version_label
+        if version is not None and label and label != f"v{version}":
+            raise CodedFailure(C.VALIDATOR_METADATA_LOCAL_CONFLICT, "已读取原件与来源记录的 arXiv 版本不一致")
+    return record, identity
+
+
+_EDITION_FIELDS = {"title", "authors", "year"}
+
+
+def _arxiv_version_comparison(query, card):
+    """Use one authoritative provider record to establish both dated editions."""
+    candidate = card.metadata
+    if query.arxiv_id is None or query.arxiv_version is None or candidate.arxiv_version is None:
+        return None
+    ident = query.arxiv_id
+    if candidate.arxiv_id != ident or type(candidate.arxiv_version) is not int:
+        return None
+    proven_dates = set()
+    for record in card.records.values():
+        if (record.arxiv_id, record.arxiv_version) != (ident, candidate.arxiv_version):
+            continue
+        source = arxiv_abs_identifier(record.arxiv_history_url)
+        landing = arxiv_abs_identifier(record.url)
+        if (not source or source[0] != ident or not landing or landing[0] != ident
+                or landing[1] not in {None, candidate.arxiv_version}
+                or not re.fullmatch(r"[a-fA-F0-9]{64}", record.arxiv_history_sha256 or "")):
+            continue
+        try:
+            history = tuple((version, date.fromisoformat(day)) for version, day in record.arxiv_version_history)
+        except (ValueError, TypeError):
+            continue
+        versions = [version for version, _ in history]
+        dates = [day for _, day in history]
+        if (any(type(version) is not int for version in versions)
+                or versions != list(range(1, len(history) + 1)) or dates != sorted(dates)
+                or max(query.arxiv_version, candidate.arxiv_version) > len(history)):
+            continue
+        proven_dates.add((dates[0], dates[query.arxiv_version - 1], dates[candidate.arxiv_version - 1]))
+    if len(proven_dates) != 1:
+        return None
+    first, local, external = next(iter(proven_dates))
+    return {
+        "status": "same_version" if query.arxiv_version == candidate.arxiv_version else "same_work_cross_version",
+        "arxiv_id": ident, "first_public_date": first.isoformat(),
+        "material_version": query.arxiv_version, "material_version_date": local.isoformat(),
+        "external_version": candidate.arxiv_version, "external_version_date": external.isoformat(),
+    }
+
+
 def compare_metadata(query, result):
     """Return passed/failed plus all observed comparison failures, never a catch-all label.
 
@@ -55,6 +128,7 @@ def compare_metadata(query, result):
     identity. No-match only describes the returned candidate set, not all literature.
     """
     matched, findings = [], []
+    local_edition_conflict = False
     for card in result.cards:
         metadata = card.metadata
         def finding(code, reason, fields=()):
@@ -68,6 +142,20 @@ def compare_metadata(query, result):
         if query.doi and metadata.doi and normalize_doi(metadata.doi) != normalize_doi(query.doi):
             finding(C.VALIDATOR_METADATA_IDENTITY_MISMATCH, "返回 DOI 与待核对 DOI 不一致", ("doi",))
             continue
+        inferred_external_id = arxiv_abs_identifier(metadata.url)
+        external_arxiv_id = metadata.arxiv_id or (inferred_external_id[0] if inferred_external_id else None)
+        arxiv_comparison = None
+        if query.arxiv_id and external_arxiv_id and external_arxiv_id != query.arxiv_id:
+            finding(C.VALIDATOR_METADATA_IDENTITY_MISMATCH, "返回的 arXiv 标识与绑定作品不一致", ("arxiv_id",))
+            continue
+        if query.arxiv_id and metadata.arxiv_id:
+            arxiv_comparison = _arxiv_version_comparison(query, card)
+            if not arxiv_comparison:
+                finding(C.VALIDATOR_METADATA_FIELDS_MISSING, "无法核验 arXiv 来源和版本链", ("arxiv_version_history",))
+                continue
+            if card.conflicts:
+                local_edition_conflict |= arxiv_comparison["status"] == "same_version"
+                continue
         has_common_doi = bool(query.doi and metadata.doi)
         differences = []
         if metadata.title and query.title and _text(metadata.title) != _text(query.title):
@@ -80,9 +168,11 @@ def compare_metadata(query, result):
             local, external = getattr(query, field), getattr(metadata, field)
             if local is not None and external is not None and _value(local) != _value(external):
                 differences.append(field)
-        if differences:
+        cross_version = bool(arxiv_comparison and arxiv_comparison["status"] == "same_work_cross_version")
+        if differences and (not cross_version or not _EDITION_FIELDS.issuperset(differences)):
             finding(C.VALIDATOR_METADATA_IDENTITY_MISMATCH,
                     "外部题录与本地文献字段不一致：" + ", ".join(differences), differences)
+            local_edition_conflict |= bool(arxiv_comparison and arxiv_comparison["status"] == "same_version")
             continue
         required = ("title",) if has_common_doi else ("title", "authors", "year")
         missing = tuple(field for field in required if not getattr(query, field) or not getattr(metadata, field))
@@ -90,7 +180,7 @@ def compare_metadata(query, result):
             finding(C.VALIDATOR_METADATA_FIELDS_MISSING, "缺少比对所需字段：" + ", ".join(missing), missing)
             continue
         matched.append(card)
-    if matched:
+    if matched and not local_edition_conflict:
         return "passed", matched[0], tuple(findings)
     if not findings:
         if all(provider.status == "unsupported" for provider in result.providers):
@@ -173,14 +263,32 @@ def validate_with_external_metadata(validator, cards, *, tasks, evidence, novelt
                               for i in record.identifiers if i.namespace == "doi"}
                 if not source.doi and len(local_dois) > 1:
                     raise CodedFailure(C.VALIDATOR_METADATA_LOCAL_CONFLICT, "本地记录含多个 DOI，无法确定查询标识符")
+                edition, (arxiv_id, arxiv_version) = _bound_arxiv_record(
+                    work, indexes[key[0]], [by_id[eid] for eid in check["evidence_ids"]],
+                )
+                if edition and arxiv_version is not None and _text(source.title) != _text(edition.title):
+                    raise CodedFailure(C.VALIDATOR_METADATA_LOCAL_CONFLICT, "卡片题名与实际读取版本的题名不一致")
+                bibliographic = [work, *records]
+                if edition and arxiv_version is not None:
+                    # Bibliography for the actual cited edition excludes records
+                    # known to describe a different edition of the same Work.
+                    bibliographic = [
+                        record for record in records
+                        if record.source_id == "arxiv" and record.source_kind == "structured_database"
+                        and parse_arxiv_identifier(record.external_id) == (arxiv_id, arxiv_version)
+                        and arxiv_abs_identifier(record.landing_url) in {(arxiv_id, None), (arxiv_id, arxiv_version)}
+                    ]
+                    if any(_text(record.title) != _text(edition.title) for record in bibliographic):
+                        raise CodedFailure(C.VALIDATOR_METADATA_LOCAL_CONFLICT, "同一 arXiv 版本的本地题名存在冲突")
                 query = MetadataQuery(
                     doi=normalize_doi(source.doi) if source.doi else next(iter(local_dois), None),
-                    title=source.title, authors=tuple(_local_field([work, *records], "authors") or ()),
-                    year=_local_field([work, *records], "publication_year"), venue=_local_field([work, *records], "venue"),
-                    publisher=_local_field([work, *records], "publisher"),
-                    volume=_local_field([work, *records], "volume"), issue=_local_field([work, *records], "issue"),
-                    pages=_local_field([work, *records], "pages"),
-                    page_count=_local_field([work, *records], "page_count"),
+                    title=source.title, authors=tuple(_local_field(bibliographic, "authors") or ()),
+                    year=_local_field(bibliographic, "publication_year"), venue=_local_field(bibliographic, "venue"),
+                    publisher=_local_field(bibliographic, "publisher"),
+                    volume=_local_field(bibliographic, "volume"), issue=_local_field(bibliographic, "issue"),
+                    pages=_local_field(bibliographic, "pages"),
+                    page_count=_local_field(bibliographic, "page_count"),
+                    arxiv_id=arxiv_id, arxiv_version=arxiv_version,
                 )
             except CodedFailure as exc:
                 emit(card, exc.code, str(exc), check=check)
@@ -232,7 +340,19 @@ def validate_with_external_metadata(validator, cards, *, tasks, evidence, novelt
             if matched:
                 check["matched_candidate_id"] = matched.candidate_id
                 check["doi_comparison"] = "matched" if query.doi and matched.metadata.doi else "not_available"
-                overlays[key] = (*overlays.get(key, ()), *matched.records.values())
+                comparison = _arxiv_version_comparison(query, matched)
+                if comparison:
+                    edition = matched.metadata
+                    comparison["changed_fields"] = [
+                        field for field, local, remote in (
+                            ("title", _text(query.title), _text(edition.title)),
+                            ("authors", author_names_key(query.authors), author_names_key(edition.authors)),
+                            ("year", query.year, edition.year),
+                        ) if local and remote and local != remote
+                    ]
+                    check["arxiv_identity"] = comparison
+                if not comparison or comparison["status"] == "same_version":
+                    overlays[key] = (*overlays.get(key, ()), *matched.records.values())
         status = "passed" if checks and all(item["status"] == "passed" for item in checks) else "failed"
         observations[card.card_id] = {"status": status, "sources": checks,
             "failure_event_ids": [eid for item in checks for eid in item["failure_event_ids"]]}

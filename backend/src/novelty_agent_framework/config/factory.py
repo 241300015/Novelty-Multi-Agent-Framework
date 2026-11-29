@@ -25,6 +25,7 @@ from ..agents import (
     NoveltyResearchAgent,
     SearchPlannerAgent,
 )
+from ..agents.independent_search_planner import IndependentSearchPlannerAgent
 from ..agents.search_plan_compiler import SemanticLimits
 from ..core.runtime_artifacts import RuntimeDebugConfig
 from ..tools import (
@@ -190,7 +191,12 @@ def build_search_planner(
     search_planner_cfg = agents_cfg.get("search_planner", {})
     runtime = config.get("search_planner_runtime", {})
     invocation = runtime.get("model", {})
-    return SearchPlannerAgent(
+    mode = runtime.get("strategy_mode", "independent_routes")
+    if mode not in {"independent_routes", "legacy_tiers"}:
+        raise ValueError(f"Unsupported search planner strategy_mode: {mode!r}")
+    independent = mode == "independent_routes"
+    agent_type = IndependentSearchPlannerAgent if independent else SearchPlannerAgent
+    return agent_type(
         prompts=prompts,
         models=registry,
         model_alias=search_planner_cfg.get(
@@ -203,7 +209,8 @@ def build_search_planner(
         ),
         max_attempts=int(runtime.get("max_attempts", 3)),
         semantic_limits=SemanticLimits(**(runtime.get("limits") or {})),
-        prompt_name=str(runtime.get("prompt", "search_planner/plan")),
+        prompt_name=str(runtime.get("routes_prompt", "search_planner/routes") if independent
+                        else runtime.get("prompt", "search_planner/plan")),
     )
 
 
@@ -604,20 +611,21 @@ def _build_workflow_from_application_config(
             response_format={"type": "json_object"},
         ),
     )
-    search_planner = SearchPlannerAgent(
+    planner_config = config.search_planner
+    planner_type = (IndependentSearchPlannerAgent if planner_config.strategy_mode == "independent_routes"
+                    else SearchPlannerAgent)
+    search_planner = planner_type(
         prompts=prompts,
         models=registry,
-        model_alias=config.search_planner.model.alias,
-        temperature=config.search_planner.model.temperature,
+        model_alias=planner_config.model.alias,
+        temperature=planner_config.model.temperature,
         model_options=_typed_model_options(
-            config.search_planner.model,
+            planner_config.model,
             response_format={"type": "json_object"},
         ),
-        max_attempts=config.search_planner.max_attempts,
-        semantic_limits=SemanticLimits(
-            **config.search_planner.limits.model_dump()
-        ),
-        prompt_name=config.search_planner.prompt,
+        max_attempts=planner_config.max_attempts,
+        semantic_limits=SemanticLimits(**planner_config.limits.model_dump()),
+        prompt_name=planner_config.active_prompt,
     )
     database = config.researcher.tools.database_search
     retrieval = {

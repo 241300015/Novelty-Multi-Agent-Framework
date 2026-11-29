@@ -175,10 +175,16 @@ class SearchPlannerConfig(ConfigModel):
     version: int = Field(ge=1)
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)
+    strategy_mode: Literal["independent_routes", "legacy_tiers"] = "independent_routes"
+    routes_prompt: str = Field(default="search_planner/routes", min_length=1)
     max_attempts: int = Field(gt=0)
     limits: SearchPlannerLimitsConfig = Field(
         default_factory=SearchPlannerLimitsConfig
     )
+
+    @property
+    def active_prompt(self) -> str:
+        return self.routes_prompt if self.strategy_mode == "independent_routes" else self.prompt
 
 
 class ReviewerConfig(ConfigModel):

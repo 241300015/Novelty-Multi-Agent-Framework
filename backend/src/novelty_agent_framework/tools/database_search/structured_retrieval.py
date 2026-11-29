@@ -541,13 +541,15 @@ class StructuredSourceRetrievalTool:
         blocking_execution: SearchExecution | None = None
         physical_budget_exhausted = False
 
-        ordered = list(chain) if self.legacy_candidate_stop else [
+        independent = request.search_plan.is_independent_routes
+        legacy_candidate_stop = self.legacy_candidate_stop and not independent
+        ordered = list(chain) if legacy_candidate_stop else [
             v for v in chain if v.variant_id == v.base_strategy_id
         ] + [v for v in chain if v.variant_id != v.base_strategy_id]
         fallback_bases = {v.base_strategy_id for v in chain
                           if v.variant_id != v.base_strategy_id}
         for variant in ordered:
-            if (variant.variant_id == variant.base_strategy_id
+            if (not independent and variant.variant_id == variant.base_strategy_id
                     and variant.level != "broad"
                     and variant.base_strategy_id not in fallback_bases):
                 warnings.append(
@@ -558,7 +560,7 @@ class StructuredSourceRetrievalTool:
         legacy_unique: dict[str, SearchHit] = {}
         runtime = current_runtime_artifacts()
         for variant in ordered:
-            if self.legacy_candidate_stop and len(legacy_unique) >= self.candidate_limit:
+            if legacy_candidate_stop and len(legacy_unique) >= self.candidate_limit:
                 break
             if (
                 variant.variant_id != variant.base_strategy_id
@@ -728,7 +730,7 @@ class StructuredSourceRetrievalTool:
                     })
                 if hits:
                     base_hit[variant.base_strategy_id] = True
-                if self.legacy_candidate_stop:
+                if legacy_candidate_stop:
                     for hit in hits:
                         legacy_unique.setdefault(_candidate_key(hit), hit)
                     if len(legacy_unique) >= self.candidate_limit:
@@ -751,7 +753,7 @@ class StructuredSourceRetrievalTool:
             item.status == SearchExecutionStatus.NOT_RUN for item in failed
         ):
             warnings.append("retrieval_incomplete_budget")
-        if self.legacy_candidate_stop:
+        if legacy_candidate_stop:
             unique = dict(list(legacy_unique.items())[:self.candidate_limit])
 
         return (

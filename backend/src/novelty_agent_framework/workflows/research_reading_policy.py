@@ -35,7 +35,9 @@ class ResearchReadingPolicy:
         self.record_rounds = {}
         self.rounds = []
         plan = getattr(scope, "search_plan", None)
-        if plan is not None:
+        if plan is not None and plan.is_independent_routes:
+            self.rounds.append(plan)
+        elif plan is not None:
             # Keep Planner's strategies intact; only remove levels, never compile
             # or interpret provider results/fallbacks here. Skip duplicate/empty subsets.
             for removed in (set(), {"strict"}, {"strict", "medium"}):

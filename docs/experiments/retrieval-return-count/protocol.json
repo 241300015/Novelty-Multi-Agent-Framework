@@ -1,0 +1,169 @@
+{
+  "protocol_id": "return-count-20261129-v1",
+  "status": "fixed primary protocol before model runs",
+  "execution_base": "f02f2ac2f7cf3a0434756f43c8501133aa2264d8",
+  "archives": {
+    "feedback": "3461b17687d9fc4cb49ef7241456da2bd12ad730",
+    "queries": "7892cacb79f12e5cd9ba8f0471a7cafa9ac664a6",
+    "native_plans": "b1adb3197e8b86e81ab773a20d2124b503e982ae",
+    "pricing_reference": "b641669509dd7ed8535db611ad743bb358b32460",
+    "legacy_replay_reference": "5b27ab7b20819d459b0e36fdefc3b07f5eeb2254"
+  },
+  "freeze": {
+    "cohort": "system",
+    "planner_model": "luna",
+    "planner_rep": 1,
+    "cap": "natural",
+    "strategies": {
+      "A": "archive FB0; native A-1 discovery, one primary per route",
+      "FB4": "archive FB4, native B-1 draft; first pair then full triple only if the pair returned a positive number of works; preserve all original hits"
+    },
+    "historical_query_depth": 8,
+    "historical_merged_depth": 20,
+    "rank": "archived unversioned arXiv IDs, verified by stable route round-robin and deduplication",
+    "input_language": "retained from fixed task (English literature search)",
+    "historical_pool_files": "freeze/pools.json",
+    "historical_rank_prefixes": "freeze/prefixes.json",
+    "source_digests": "freeze/sources.json",
+    "prior_12_start_coverage": "freeze/historical-coverage.json"
+  },
+  "summary_input_date": "2026-11-29",
+  "summary_input_date_source": "taskbook date fixed before running; identical for all arms and repeats; unrelated to search end-date",
+  "cases": {
+    "dev-01": {
+      "last_day": "2020-10-21",
+      "last_day_source": "planner-group-ablation/inputs/fixed.json",
+      "summary_input_date": "2026-11-29",
+      "pool_size": {
+        "A": 16,
+        "FB4": 16
+      }
+    },
+    "sketch-dbh": {
+      "last_day": "2023-04-07",
+      "last_day_source": "planner-group-ablation/inputs/fixed.json",
+      "summary_input_date": "2026-11-29",
+      "pool_size": {
+        "A": 4,
+        "FB4": 15
+      }
+    },
+    "dsgnn": {
+      "last_day": "2023-04-07",
+      "last_day_source": "planner-group-ablation/inputs/fixed.json",
+      "summary_input_date": "2026-11-29",
+      "pool_size": {
+        "A": 5,
+        "FB4": 2
+      }
+    },
+    "dev-02": {
+      "last_day": "2021-06-16",
+      "last_day_source": "planner-group-ablation/inputs/fixed.json",
+      "summary_input_date": "2026-11-29",
+      "pool_size": {
+        "A": 2,
+        "FB4": 2
+      }
+    }
+  },
+  "requested_K": [
+    4,
+    8,
+    16
+  ],
+  "downstream_repeats": [
+    1,
+    2
+  ],
+  "nominal_cells": 48,
+  "nominal_to_physical": "within case, strategy, downstream_repeat only; actual_n=min(K,pool size); no replacement",
+  "batch_order": [
+    {
+      "batch": "pilot",
+      "downstream_repeat": 1,
+      "case_order": [
+        "dev-01"
+      ]
+    },
+    {
+      "batch": "remaining1",
+      "downstream_repeat": 1,
+      "case_order": [
+        "sketch-dbh",
+        "dsgnn",
+        "dev-02"
+      ]
+    },
+    {
+      "batch": "remaining2",
+      "downstream_repeat": 2,
+      "case_order": [
+        "dev-01",
+        "sketch-dbh",
+        "dsgnn",
+        "dev-02"
+      ]
+    }
+  ],
+  "within_case_order": {
+    "strategy": [
+      "A",
+      "FB4"
+    ],
+    "requested_K": [
+      4,
+      8,
+      16
+    ],
+    "iteration": "outer strategy, inner K; sequential; when inputs map to a single physical result, run on first encounter"
+  },
+  "equivalence": {
+    "base_view": "case, strategy, dates, target, point, task, plan, ordered observations/route memberships and sanitized query records; freeze/prefixes.json only establishes preliminary equality",
+    "physical": "same case/strategy/repeat, candidate order and IDs, historical abstracts, material versions, activated reader bytes/locations, frozen discovery after selection, allowed materials, resolved role parameters, prompts, schemas, budgets, deterministic options, initial scoped session state, complete effective code and tool definitions",
+    "ignored": "requested_K only as reporting metadata; operational IDs and timestamps only where documented as not altering agent-visible or operational behavior",
+    "empty_pool": "record no candidates with zero model attempts",
+    "independence": "never share model outputs or evidence cards between repeats"
+  },
+  "material": {
+    "decision": "pre-cache history-qualified material before pilot; identical per work across K; do not backfill unavailable records",
+    "retrospective_current_version": "exclude post-cutoff or unverified versions from evidence and expose unavailability distinctly",
+    "candidate_source": "historical arXiv retrieval only",
+    "online_discovery": false,
+    "citation_expansion": false,
+    "reader": "formal guided Reader and current card_full_text post-loop processing within same work allowlist"
+  },
+  "budget": {
+    "source": "budget_protocol.json, matching configured environmental caps; user_cap absent only when audited",
+    "role_config": "luna-profile.json, resolved role config and prompt hashes in run manifests",
+    "calibration": "Observe six ViT pilot physical runs. Predict remaining using maximum complete observed run cost and maximum reservation; report K-specific scenarios and apply 1.25 engineering margin. Preserve all attempts, stop if established limits insufficient.",
+    "retry": "retry is separately budgeted and identified. No semantic outcome reruns or replacement of failures. Changing a behavior-affecting limit or material contract requires versioning and calibration classification"
+  },
+  "primary_metrics": [
+    "number of distinct retained works with cutoff-qualified source support",
+    "target-feature and submechanism coverage",
+    "new or missing verified evidence per case",
+    "marginal attempts, observed token usage, unknown charges, USD estimates, and reservations"
+  ],
+  "support_level": [
+    "complete",
+    "component",
+    "topical",
+    "unknown",
+    "contradiction"
+  ],
+  "review_source": "agent-reviewed, masked where feasible, independent corpus support assessment frozen before reading outcomes",
+  "paired_comparisons": [
+    "within-strategy 4→8 and 8→16 when the input really changes",
+    "A vs FB4 at same K; distinct historical strategies/plans",
+    "two independent physical repeats of each frozen input"
+  ],
+  "additions": {
+    "third_repeat": "only if recommendation directions reverse or critical conflicting evidence changes the recommendation; register cause, cases and cost, existing cap, maximum total 72 nominal matrix cells",
+    "F": "supplement only if main leaves the direct-comparability decision open, one preselected K, four cases and two repeats; separate protocol and existing budget",
+    "deeper_pool": "requires new fixed deeper queries and a single shared ranked pool; current maximum 16 in chosen historical starts",
+    "online_rounds": "outside primary protocol"
+  },
+  "branch_scope": "experiment/retrieval-return-count; no production default changes",
+  "review_sample_protocol": "evaluation/rubric.json"
+}

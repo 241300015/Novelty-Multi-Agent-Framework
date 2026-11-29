@@ -1,0 +1,64 @@
+{
+  "protocol": "return-count-support-v1",
+  "source": {
+    "commit": "7892cacb79f12e5cd9ba8f0471a7cafa9ac664a6",
+    "filename": "docs/experiments/planner-group-ablation/inputs/fixed.json",
+    "input": "novelty_point.claim and technical_features only"
+  },
+  "sample": {
+    "bands": [
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        9,
+        16
+      ]
+    ],
+    "maximum_per_stratum": 2,
+    "ordering": "sha256(case_id + U+0000 + bare arXiv ID), ascending hex, unique case-work union across historical A/FB4, rep=1; all adopted key claims audited separately",
+    "frozen_before_run": true
+  },
+  "features": {
+    "sketch-dbh": {
+      "S1": "Use Count-Min Sketch to estimate stream-node degrees or frequencies.",
+      "S2": "Maintain high-frequency graph nodes with a min-heap.",
+      "S3": "Use degrees of streamed edge endpoints to assign edges to subgraphs.",
+      "S4": "Restore missing neighborhoods/edges around high-frequency nodes after partitioning.",
+      "S5": "Mitigate postpartition feature-transfer overhead or edge-load imbalance."
+    },
+    "dsgnn": {
+      "D1": "Leader partitions graph and assigns subgraphs to workers for distributed GNN training.",
+      "D2": "Multiple pairwise-independent SimHash graph sketches used as training mini-batches.",
+      "D3": "Learn attention weights over sketch-level losses to compensate for omitted topology.",
+      "D4": "Aggregate worker losses at leader, compute global gradient and synchronously update worker models."
+    },
+    "dev-01": {
+      "V1": "Take fixed-size patches directly from the input image.",
+      "V2": "Linearly project patch contents to input tokens.",
+      "V3": "Use Transformer global self-attention between image-patch tokens.",
+      "V4": "Classify the whole image with this representation."
+    },
+    "dev-02": {
+      "L1": "Freeze original pretrained language-model weight matrix.",
+      "L2": "Apply adaptation at Transformer linear projections.",
+      "L3": "Train two low-rank factors B and A.",
+      "L4": "Add BA to original W0, giving W0 + BA."
+    }
+  },
+  "grades": {
+    "full_support": "The paper proposes/implements all claim features as one mechanism, confirmed by dated primary text.",
+    "submechanism": "The authors implement a directly comparable feature or technical submechanism; list the exact relationship and limits. Similar topic/task alone is insufficient.",
+    "theme": "Inspected material supports only an adjacent topic or application; uninspected material remains unknown.",
+    "unknown": "Insufficient eligible material, unreadable version, unverified locator or ambiguity.",
+    "contradiction": "A verified passage explicitly contradicts the concrete attribution or claimed behavior; absence is insufficient."
+  },
+  "audit_method": "Mask strategy, K, repeats, model, target and known references during content assessment. Prefer methods, supplement with abstract; record own-method vs background/citation. Check actual per-run observations/passages for claims. Do not convert unavailable or partial passages to proof of absence. Independent omission denominator = sampled, source-supported works with material available; other candidates unknown. Report marks, limits and support for individual features separately from full point.",
+  "review_source": "agent-reviewed",
+  "extra_model_calls": 0
+}

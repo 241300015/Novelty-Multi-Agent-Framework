@@ -1,0 +1,152 @@
+{
+  "roles": {
+    "researcher": {
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "timeout_seconds": 300.0,
+        "tool_choice": "auto",
+        "enable_thinking": false,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "enabled_for_live_matrix": true
+    },
+    "reviewer": {
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.0,
+        "max_tokens": 8192,
+        "timeout_seconds": 90.0,
+        "tool_choice": null,
+        "enable_thinking": false,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "enabled_for_live_matrix": true
+    },
+    "coordinator": {
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.2,
+        "max_tokens": 4096,
+        "timeout_seconds": 300.0,
+        "tool_choice": null,
+        "enable_thinking": null,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "enabled_for_live_matrix": false
+    },
+    "search_planner": {
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.2,
+        "max_tokens": 2048,
+        "timeout_seconds": 180.0,
+        "tool_choice": null,
+        "enable_thinking": false,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "enabled_for_live_matrix": false
+    },
+    "point_extractor": {
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.0,
+        "max_tokens": 4096,
+        "timeout_seconds": 120.0,
+        "tool_choice": null,
+        "enable_thinking": false,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "enabled_for_live_matrix": false
+    }
+  },
+  "selected_model": {
+    "provider": "openai_compatible",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-6-luna",
+    "api_key_env": "OPENAI_API_KEY",
+    "service_tier": "default",
+    "context_window": 1050000,
+    "timeout_seconds": 120.0,
+    "capabilities": {
+      "tool_calling": true,
+      "json_object": true,
+      "vision": true,
+      "tool_choices": [
+        "auto",
+        "none"
+      ],
+      "evidence": {
+        "tools": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+        "json": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+        "vision": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+        "choice:auto": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+        "choice:none": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)"
+      }
+    },
+    "supported_params": [
+      "reasoning_effort",
+      "service_tier"
+    ],
+    "context_admission": {
+      "mode": "off",
+      "counter": "none",
+      "vllm_tools_mode": "native",
+      "on_unavailable": "reject",
+      "timeout_seconds": 5.0,
+      "tokenize_path": "/tokenize"
+    }
+  },
+  "effective_researcher_harness": {
+    "guided_reading": true,
+    "text_choices": true,
+    "runtime_state_projection": false,
+    "enable_evidence_checkpoint": false,
+    "reuse_reader_results": false,
+    "max_turns": 100,
+    "max_total_tool_calls": 65,
+    "per_tool_limits": {
+      "reference_search": 8,
+      "database_search": 17,
+      "web_search": 5,
+      "browser": 3,
+      "reader": 48
+    }
+  },
+  "effective_researcher_reader": {
+    "default_chars_per_read": 8000,
+    "max_chars_per_read": 16000,
+    "max_total_read_chars": 384000
+  },
+  "reviewer_limits": {
+    "max_cards_per_call": 8,
+    "max_steps": 14,
+    "max_tool_calls": 12,
+    "max_total_read_chars": 96000,
+    "card_timeout_seconds": 240.0,
+    "summary_timeout_seconds": 180.0,
+    "summary_max_calls": 6,
+    "summary_max_rechecks": 2,
+    "summary_max_recheck_chars": 32000
+  },
+  "budget": {
+    "enabled": true,
+    "output_root": "outputs",
+    "archive_root": "docs/experiments/runtime",
+    "max_inline_bytes": 256000,
+    "max_physical_provider_requests": 96,
+    "provider_request_limits_by_stage": {
+      "run_research_task": 16,
+      "validate_evidence": 40
+    },
+    "max_model_calls": 320,
+    "llm_pricing_path": "backend/src/novelty_agent_framework/config/llm_pricing.json"
+  },
+  "pricing_hash": "b16650facb486c5c32b7784dd8aace0258835d87bfccd268ed93141ff12b50cb"
+}

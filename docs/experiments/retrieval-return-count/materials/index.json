@@ -1,0 +1,2061 @@
+{
+  "archive": "3461b17687d9fc4cb49ef7241456da2bd12ad730",
+  "coordinate_system": "official LocalMaterialReader source map (HTML XPath or PDF page)",
+  "works": {
+    "1310.8211": {
+      "abstract": "Partitioning an input graph over a set of workers is a complex operation. Objectives are twofold: split the work evenly, so that every worker gets an equal share, and minimize edge cut to achieve a good work locality (i.e. workers can work independently). Partitioning a graph accessible from memory is a notorious NP-complete problem. Motivated by the regain of interest for the stream processing paradigm (where nodes and edges arrive as a flow to the datacenter), we propose in this paper a stream-enabled graph partitioning system that constantly seeks an optimum between those two objectives. We first expose the hardness of partitioning using classic and static methods; we then exhibit the cut versus load balancing tradeoff, from an application point of view. With this tradeoff in mind, our approach translates the online partitioning problem into a standard optimization problem. A greedy algorithm handles the stream of incoming graph updates while optimizations are triggered on demand to improve upon the greedy decisions. Using simulations, we show that this approach is very efficient, turning a basic optimization strategy such as hill climbing into an online partitioning solution that compares favorably to literature's recent stream partitioning solutions.",
+      "abstract_date": "2013-10-30",
+      "abstract_url": "https://arxiv.org/abs/1310.8211v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:40.502256+00:00",
+      "authors": [
+        "Erwan, Le Merrer",
+        "Yizhong, Liang",
+        "Gilles, TrÃ©dan"
+      ],
+      "body_date": "2013-10-30",
+      "body_receipt": "a2bb2108b5081986da60040240a3f7a59ef02b45df9f5725008a5e17cc57d31d",
+      "body_status": "available",
+      "byte_size": 199244,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2013-10-30",
+      "format": "html",
+      "id": "1310.8211",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "3599196b96e3e1c278824c1aa2e1edc0bced49ed7a5ea170c88a4e07f29b3de0",
+      "metadata_status": "available",
+      "receipts": [
+        "17437ebfd127d1422e3f540a93fe34bf50e790985366abeefd386b78b642df78",
+        "a2bb2108b5081986da60040240a3f7a59ef02b45df9f5725008a5e17cc57d31d"
+      ],
+      "sha256": "af3666e50f139410ad53349c6aa2858d060efc3481d1e9369b73415873b070d8",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "(Re)partitioning for stream-enabled computation",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1310.8211v1"
+    },
+    "1312.0285": {
+      "abstract": "With the widespread use of shared-nothing clusters of servers, there has been a proliferation of distributed object stores that offer high availability, reliability and enhanced performance for MapReduce-style workloads. However, relational workloads cannot always be evaluated efficiently using MapReduce without extensive data migrations, which cause network congestion and reduced query throughput. We study the problem of computing data placement strategies that minimize the data communication costs incurred by typical relational query workloads in a distributed setting. Our main contribution is a reduction of the data placement problem to the well-studied problem of {\\sc Graph Partitioning}, which is NP-Hard but for which efficient approximation algorithms exist. The novelty and significance of this result lie in representing the communication cost exactly and using standard graphs instead of hypergraphs, which were used in prior work on data placement that optimized for different objectives (not communication cost). We study several practical extensions of the problem: with load balancing, with replication, with materialized views, and with complex query plans consisting of sequences of intermediate operations that may be computed on different servers. We provide integer linear programs (IPs) that may be used with any IP solver to find an optimal data placement. For the no-replication case, we use publicly available graph partitioning libraries (e.g., METIS) to efficiently compute nearly-optimal solutions. For the versions with replication, we introduce two heuristics that utilize the {\\sc Graph Partitioning} solution of the no-replication case. Using the TPC-DS workload, it may take an IP solver weeks to compute an optimal data placement, whereas our reduction produces nearly-optimal solutions in seconds.",
+      "abstract_date": "2013-12-01",
+      "abstract_url": "https://arxiv.org/abs/1312.0285v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:47.909669+00:00",
+      "authors": [
+        "Golab, Lukasz",
+        "Hadjieleftheriou, Marios",
+        "Karloff, Howard",
+        "Saha, Barna"
+      ],
+      "body_date": "2013-12-01",
+      "body_receipt": "0727d0dbe121a00afb00d3aa531bde9156bafbe70593367ec96889ed7858844b",
+      "body_status": "available",
+      "byte_size": 373749,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2013-12-01",
+      "format": "html",
+      "id": "1312.0285",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "30c2f802c066e933b0e5d7d4e8485ec66a7d68d55dcfcdd4722ee94b401cd7e5",
+      "metadata_status": "available",
+      "receipts": [
+        "5054a0f4faf421b0bae06533be4fa0eea32a634a54221d76ec5f2ba5dff3e64b",
+        "0727d0dbe121a00afb00d3aa531bde9156bafbe70593367ec96889ed7858844b"
+      ],
+      "sha256": "dc078170252c760a14a20db2e5646bfc1b8c14cbea2549f0f54eeb7e79b5acbd",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Distributed Data Placement via Graph Partitioning",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1312.0285v1"
+    },
+    "1605.00698": {
+      "abstract": "Graph disaggregation is a technique used to address the high cost of computation for power law graphs on parallel processors. The few high-degree vertices are broken into multiple small-degree vertices, in order to allow for more efficient computation in parallel. In particular, we consider computations involving the graph Laplacian, which has significant applications, including diffusion mapping and graph partitioning, among others. We prove results regarding the spectral approximation of the Laplacian of the original graph by the Laplacian of the disaggregated graph. In addition, we construct an alternate disaggregation operator whose eigenvalues interlace those of the original Laplacian. Using this alternate operator, we construct a uniform preconditioner for the original graph Laplacian.",
+      "abstract_date": "2016-05-02",
+      "abstract_url": "https://arxiv.org/abs/1605.00698v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:53.049934+00:00",
+      "authors": [
+        "Hu, Xiaozhe",
+        "Urschel, John C.",
+        "Zikatanov, Ludmil T."
+      ],
+      "body_date": "2016-05-02",
+      "body_receipt": "b45a6ef5503615798c60cc06bb15639a28836c1c154c2b589305eb87225a1610",
+      "body_status": "available",
+      "byte_size": 447993,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2016-05-02",
+      "format": "html",
+      "id": "1605.00698",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "e861936e22e9075301c7bcefa9129c20513609699a4283d3e3f5ef819299e94b",
+      "metadata_status": "available",
+      "receipts": [
+        "7dc952f0fa05bea0bc14c1d4ce528bb4061ce2f0844884a17006a0c6390193a6",
+        "b45a6ef5503615798c60cc06bb15639a28836c1c154c2b589305eb87225a1610"
+      ],
+      "sha256": "2ba0e90939bdc596763908346d774971466ddfb318a9044d0149cd1dbcb02a4e",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "On the Approximation of Laplacian Eigenvalues in Graph Disaggregation",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1605.00698v1"
+    },
+    "1704.01740": {
+      "abstract": "Fine-grained image classification is to recognize hundreds of subcategories belonging to the same basic-level category, such as 200 subcategories belonging to bird, and highly challenging due to large variance in same subcategory and small variance among different subcategories. Existing methods generally find where the object or its parts are and then discriminate which subcategory the image belongs to. However, they mainly have two limitations: (1) Relying on object or parts annotations which are heavily labor consuming. (2) Ignoring the spatial relationship between the object and its parts as well as among these parts, both of which are significantly helpful for finding discriminative parts. Therefore, this paper proposes the object-part attention driven discriminative localization (OPADDL) approach for weakly supervised fine-grained image classification, and the main novelties are: (1) Object-part attention model integrates two level attentions: object-level attention localizes objects of images, and part-level attention selects discriminative parts of object. Both are jointly employed to learn multi-view and multi-scale features to enhance their mutual promotion. (2) Object-part spatial model combines two spatial constraints: object spatial constraint ensures selected parts highly representative, and part spatial constraint eliminates redundancy and enhances discrimination of selected parts. Both are jointly employed to exploit the subtle and local differences for distinguishing the subcategories. Importantly, neither objects nor parts annotations are used, which avoids the heavy labor consuming of labeling. Comparing with more than 10 state-of-the-art methods on 3 widely used datasets, our OPADDL approach achieves the best performance.",
+      "abstract_date": "2017-04-06",
+      "abstract_url": "https://arxiv.org/abs/1704.01740v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:12:22.592479+00:00",
+      "authors": [
+        "Peng, Yuxin",
+        "He, Xiangteng",
+        "Zhao, Junjie"
+      ],
+      "body_date": "2017-04-06",
+      "body_receipt": "194a52f6ad5b2b0fec8463e2c19141dbbe902eb689364bb48d2ba455619e7d2c",
+      "body_status": "available",
+      "byte_size": 265414,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2017-04-06",
+      "format": "html",
+      "id": "1704.01740",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "832234eaba2b4804c6244a81ce8c9d808a0dc6923ef448837f25fbab2a9b8fb7",
+      "metadata_status": "available",
+      "receipts": [
+        "3ea26bb90b4b8f4d4636108892165e9c8e6a5a912232e99e4cf3e639d5ea2d98",
+        "194a52f6ad5b2b0fec8463e2c19141dbbe902eb689364bb48d2ba455619e7d2c"
+      ],
+      "sha256": "d45494529fc1f714d17b0ca6f45bbe4f03a1164bf958f9eca8776e7ebcb1718d",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Object-Part Attention Driven Discriminative Localization for Fine-grained Image Classification",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1704.01740v1"
+    },
+    "1709.08563": {
+      "abstract": "Directed graphs are widely used to model data flow and execution dependencies in streaming applications. This enables the utilization of graph partitioning algorithms for the problem of parallelizing computation for multiprocessor architectures. However due to resource restrictions, an acyclicity constraint on the partition is necessary when mapping streaming applications to an embedded multiprocessor. Here, we contribute a multi-level algorithm for the acyclic graph partitioning problem. Based on this, we engineer an evolutionary algorithm to further reduce communication cost, as well as to improve load balancing and the scheduling makespan on embedded multiprocessor architectures.",
+      "abstract_date": "2017-09-25",
+      "abstract_url": "https://arxiv.org/abs/1709.08563v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:59.160638+00:00",
+      "authors": [
+        "Moreira, Orlando",
+        "Popp, Merten",
+        "Schulz, Christian"
+      ],
+      "body_date": "2017-09-25",
+      "body_receipt": "2bc53feb0c806e1a37de7be9781aa9be56edcd39d5b2d38a47ee0770c1be74d8",
+      "body_status": "available",
+      "byte_size": 347315,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2017-09-25",
+      "format": "html",
+      "id": "1709.08563",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "09b3dc37553c8a638df7d2a0a46faa9aeb60b6433ea991649b9dd4183382fb75",
+      "metadata_status": "available",
+      "receipts": [
+        "c1b366e41757f0a6a25048a19cde7af94ed93f31bfafcbceeadcaa177aefebaf",
+        "2bc53feb0c806e1a37de7be9781aa9be56edcd39d5b2d38a47ee0770c1be74d8"
+      ],
+      "sha256": "d45c1d1f2b1870f722ef913db92442044f30811025becffbd85e6eade9d9e8f2",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Evolutionary Acyclic Graph Partitioning",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1709.08563v1"
+    },
+    "1807.10552": {
+      "abstract": "Histology imaging is an essential diagnosis method to finalize the grade and stage of cancer of different tissues, especially for breast cancer diagnosis. Specialists often disagree on the final diagnosis on biopsy tissue due to the complex morphological variety. Although convolutional neural networks (CNN) have advantages in extracting discriminative features in image classification, directly training a CNN on high resolution histology images is computationally infeasible currently. Besides, inconsistent discriminative features often distribute over the whole histology image, which incurs challenges in patch-based CNN classification method. In this paper, we propose a novel architecture for automatic classification of high resolution histology images. First, an adapted residual network is employed to explore hierarchical features without attenuation. Second, we develop a robust deep fusion network to utilize the spatial relationship between patches and learn to correct the prediction bias generated from inconsistent discriminative feature distribution. The proposed method is evaluated using 10-fold cross-validation on 400 high resolution breast histology images with balanced labels and reports 95% accuracy on 4-class classification and 98.5% accuracy, 99.6% AUC on 2-class classification (carcinoma and non-carcinoma), which substantially outperforms previous methods and close to pathologist performance.",
+      "abstract_date": "2018-07-27",
+      "abstract_url": "https://arxiv.org/abs/1807.10552v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:12:27.066756+00:00",
+      "authors": [
+        "Huang, Yongxiang",
+        "Chung, Albert Chi-shing"
+      ],
+      "body_date": "2018-07-27",
+      "body_receipt": "8ac4e210623af3cfe9f31d0232e2430fb9f62b4d65a9c2bac195254fd3bc65ae",
+      "body_status": "available",
+      "byte_size": 66485,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": "10.1007/978-3-030-00949-6_3",
+      "first_public_date": "2018-07-27",
+      "format": "html",
+      "id": "1807.10552",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "af5c458cf12f9914c52f0e17c0860bff0bbf583d1a601b68e7187920092e63eb",
+      "metadata_status": "available",
+      "receipts": [
+        "c6637d8bea65ef7bbee83022134b7c6db7b6474522cd8124ab1a8d9145d2c660",
+        "8ac4e210623af3cfe9f31d0232e2430fb9f62b4d65a9c2bac195254fd3bc65ae"
+      ],
+      "sha256": "233040ac147ff00e6fd339cafe2711afd9323f753d3898b1f6f4543339fc2802",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Improving High Resolution Histology Image Classification with Deep Spatial Fusion Network",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1807.10552v1"
+    },
+    "1901.09878": {
+      "abstract": "Capsule Networks envision an innovative point of view about the representation of the objects in the brain and preserve the hierarchical spatial relationships between them. This type of networks exhibits a huge potential for several Machine Learning tasks like image classification, while outperforming Convolutional Neural Networks (CNNs). A large body of work has explored adversarial examples for CNNs, but their efficacy to Capsule Networks is not well explored. In our work, we study the vulnerabilities in Capsule Networks to adversarial attacks. These perturbations, added to the test inputs, are small and imperceptible to humans, but fool the network to mis-predict. We propose a greedy algorithm to automatically generate targeted imperceptible adversarial examples in a black-box attack scenario. We show that this kind of attacks, when applied to the German Traffic Sign Recognition Benchmark (GTSRB), mislead Capsule Networks. Moreover, we apply the same kind of adversarial attacks to a 9-layer CNN and analyze the outcome, compared to the Capsule Networks to study their differences / commonalities.",
+      "abstract_date": "2019-01-28",
+      "abstract_url": "https://arxiv.org/abs/1901.09878v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:12:33.472527+00:00",
+      "authors": [
+        "Marchisio, Alberto",
+        "Nanfa, Giorgio",
+        "Khalid, Faiq",
+        "Hanif, Muhammad Abdullah",
+        "Martina, Maurizio",
+        "Shafique, Muhammad"
+      ],
+      "body_date": "2019-01-28",
+      "body_receipt": "0c90787b9bd9df600cd0a84458007ef02ecba8b12a8d01da4ced37ae2c6aca53",
+      "body_status": "available",
+      "byte_size": 141523,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-01-28",
+      "format": "html",
+      "id": "1901.09878",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "fbe1b7d17ab0274874cf3af69ca4e221df6519e890f0d6e1c1317a9f042c721d",
+      "metadata_status": "available",
+      "receipts": [
+        "7311e885a35d6b7f0ca1c33054c52a55bcf7e7f19bad54f63fde781d319fe125",
+        "0c90787b9bd9df600cd0a84458007ef02ecba8b12a8d01da4ced37ae2c6aca53"
+      ],
+      "sha256": "3e0958ac80275b328d4aaeaa2e0c9ed07ee955c3783d5b4c49f2551097310a37",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "CapsAttacks: Robust and Imperceptible Adversarial Attacks on Capsule Networks",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1901.09878v1"
+    },
+    "1902.01543": {
+      "abstract": "In the recent years, the scale of graph datasets has increased to such a degree that a single machine is not capable of efficiently processing large graphs. Thereby, efficient graph partitioning is necessary for those large graph applications. Traditional graph partitioning generally loads the whole graph data into the memory before performing partitioning; this is not only a time consuming task but it also creates memory bottlenecks. These issues of memory limitation and enormous time complexity can be resolved using stream-based graph partitioning. A streaming graph partitioning algorithm reads vertices once and assigns that vertex to a partition accordingly. This is also called an one-pass algorithm. This paper proposes an efficient window-based streaming graph partitioning algorithm called WStream. The WStream algorithm is an edge-cut partitioning algorithm, which distributes a vertex among the partitions. Our results suggest that the WStream algorithm is able to partition large graph data efficiently while keeping the load balanced across different partitions, and communication to a minimum. Evaluation results with real workloads also prove the effectiveness of our proposed algorithm, and it achieves a significant reduction in load imbalance and edge-cut with different ranges of dataset.",
+      "abstract_date": "2019-02-05",
+      "abstract_url": "https://arxiv.org/abs/1902.01543v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T12:45:49.626914+00:00",
+      "authors": [
+        "Patwary, Md Anwarul kaium",
+        "Garg, Saurabh",
+        "Kang, Byeong"
+      ],
+      "body_date": "2019-02-05",
+      "body_receipt": "dbdb9a658e089c3fefe4c5029a6453552456df7526a9cae0fa8f7c09fbad5f9f",
+      "body_status": "available",
+      "byte_size": 214800,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": "10.1145/3290688.3290711",
+      "first_public_date": "2019-02-05",
+      "format": "html",
+      "id": "1902.01543",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "5062fdbdeb0389f12c18037174e90e562f480a6c55925efebbbbb80be7ac6377",
+      "metadata_status": "available",
+      "receipts": [
+        "1d0da949a24e78efa97ed3d342e4fed1d7cb2a5f08fe2a0b37804445c46ba010",
+        "dbdb9a658e089c3fefe4c5029a6453552456df7526a9cae0fa8f7c09fbad5f9f"
+      ],
+      "sha256": "6b3a902a302c25e7889a1be49e9ff7fa509d50fef2a4fb6960573ba25ca49d32",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Window-based Streaming Graph Partitioning Algorithm",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1902.01543v1"
+    },
+    "1902.11274": {
+      "abstract": "This paper presents a novel framework that jointly exploits Convolutional Neural Network (CNN) and Recurrent Neural Network (RNN) in the context of multi-label remote sensing (RS) image classification. The proposed framework consists of four main modules. The first module aims to extract preliminary local descriptors by considering that RS image bands can be associated with different spatial resolutions. To this end, we introduce a K-Branch CNN in which each branch aims at extracting descriptors of image bands that have the same spatial resolution. The second module aims to model spatial relationship among local descriptors. To this end, we propose a Bidirectional RNN architecture in which Long Short-Term Memory nodes enrich local descriptors by considering spatial relationships of local areas (image patches). The third module aims to define multiple attention scores for local descriptors. To this end, we introduce a novel patch-based multi-attention mechanism that takes into account the joint occurrence of multiple land-cover classes and provides the attention-based local descriptors. The last module aims to employ these descriptors for multi-label RS image classification. Experimental results obtained on our large-scale Sentinel-2 benchmark archive (called as BigEarthNet) show the effectiveness of the proposed framework compared to a state of the art method.",
+      "abstract_date": "2019-02-28",
+      "abstract_url": "https://arxiv.org/abs/1902.11274v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:12:39.562344+00:00",
+      "authors": [
+        "Sumbul, Gencer",
+        "Demir, BegÃ¼m"
+      ],
+      "body_date": "2019-02-28",
+      "body_receipt": "9bba598f335ef3f0b6a35a93149e0b7ceb0187673cb8c93225f6b2a88fa78db1",
+      "body_status": "available",
+      "byte_size": 107424,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-02-28",
+      "format": "html",
+      "id": "1902.11274",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "b07787a607fa65efa6ad29cb7a21c845973398fd5add14d63aed0fa472f7d05d",
+      "metadata_status": "available",
+      "receipts": [
+        "27615f8920462f24dabea1aa1d4c2a8d539bfe5ee31eaab7eba16e9643d5bd05",
+        "9bba598f335ef3f0b6a35a93149e0b7ceb0187673cb8c93225f6b2a88fa78db1"
+      ],
+      "sha256": "7d9c51c53368051bf7a13774018f0fe18a7e537003bd5fc6fea6e6d7dfb146ab",
+      "submission_versions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "title": "A CNN-RNN Framework with a Novel Patch-Based Multi-Attention Mechanism for Multi-Label Image Classification in Remote Sensing",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1902.11274v1"
+    },
+    "1905.02793": {
+      "abstract": "Objective: This work addresses two key problems of skin lesion classification. The first problem is the effective use of high-resolution images with pretrained standard architectures for image classification. The second problem is the high class imbalance encountered in real-world multi-class datasets. Methods: To use high-resolution images, we propose a novel patch-based attention architecture that provides global context between small, high-resolution patches. We modify three pretrained architectures and study the performance of patch-based attention. To counter class imbalance problems, we compare oversampling, balanced batch sampling, and class-specific loss weighting. Additionally, we propose a novel diagnosis-guided loss weighting method which takes the method used for ground-truth annotation into account. Results: Our patch-based attention mechanism outperforms previous methods and improves the mean sensitivity by 7%. Class balancing significantly improves the mean sensitivity and we show that our diagnosis-guided loss weighting method improves the mean sensitivity by 3% over normal loss balancing. Conclusion: The novel patch-based attention mechanism can be integrated into pretrained architectures and provides global context between local patches while outperforming other patch-based methods. Hence, pretrained architectures can be readily used with high-resolution images without downsampling. The new diagnosis-guided loss weighting method outperforms other methods and allows for effective training when facing class imbalance. Significance: The proposed methods improve automatic skin lesion classification. They can be extended to other clinical applications where high-resolution image data and class imbalance are relevant.",
+      "abstract_date": "2019-05-07",
+      "abstract_url": "https://arxiv.org/abs/1905.02793v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T12:46:59.884382+00:00",
+      "authors": [
+        "Gessert, Nils",
+        "Sentker, Thilo",
+        "Madesta, Frederic",
+        "Schmitz, RÃ¼diger",
+        "Kniep, Helge",
+        "Baltruschat, Ivo",
+        "Werner, RenÃ©"
+      ],
+      "body_date": "2019-05-07",
+      "body_receipt": "dc0d3e097d745441ef876deb6c35aadad840127fbb09cb4e15c6e015a3af7292",
+      "body_status": "available",
+      "byte_size": 246871,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-05-07",
+      "format": "html",
+      "id": "1905.02793",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "5a577d0b16377c0f52975759912b7bfecff003677fb0d6e06143834be9418f8a",
+      "metadata_status": "available",
+      "receipts": [
+        "38120cd929467518132ee4a07b486a4c49cc01ecce8233914a9cbc2c706299a2",
+        "dc0d3e097d745441ef876deb6c35aadad840127fbb09cb4e15c6e015a3af7292"
+      ],
+      "sha256": "2a2868dd4d8d672e62b0119b9236ee6809dc91054078d27ed61a1373e3737c0e",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Skin Lesion Classification Using CNNs with Patch-Based Attention and Diagnosis-Guided Loss Weighting",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1905.02793v1"
+    },
+    "1906.03607": {
+      "abstract": "Exploiting rich spatial and spectral features contributes to improve the classification accuracy of hyperspectral images (HSIs). In this paper, based on the mechanism of the population receptive field (pRF) in human visual cortex, we further utilize the spatial correlation of pixels in images and propose pixel directed acyclic graph recurrent neural network (Pixel DAG-RNN) to extract and apply spectral-spatial features for HSIs classification. In our model, an undirected cyclic graph (UCG) is used to represent the relevance connectivity of pixels in an image patch, and four DAGs are used to approximate the spatial relationship of UCGs. In order to avoid overfitting, weight sharing and dropout are adopted. The higher classification performance of our model on HSIs classification has been verified by experiments on three benchmark data sets.",
+      "abstract_date": "2019-06-09",
+      "abstract_url": "https://arxiv.org/abs/1906.03607v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:12:46.167164+00:00",
+      "authors": [
+        "Li, Xiufang",
+        "Sun, Qigong",
+        "Li, Lingling",
+        "Ren, Zhongle",
+        "Liu, Fang",
+        "Jiao, Licheng"
+      ],
+      "body_date": "2019-06-09",
+      "body_receipt": "65d3643a7a9317d0f5ac8d5ee9689998508b0ac02f054e2821ba20b2f0773578",
+      "body_status": "available",
+      "byte_size": 165255,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-06-09",
+      "format": "html",
+      "id": "1906.03607",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "42f1adfd9d893e7ad4117ef6297b57012386f76817a2960efaf7fc0e7ec81e3e",
+      "metadata_status": "available",
+      "receipts": [
+        "22a1868e2c2f4b5f463c731fcfe6e863638a89954144778c8d818277b1e845e8",
+        "65d3643a7a9317d0f5ac8d5ee9689998508b0ac02f054e2821ba20b2f0773578"
+      ],
+      "sha256": "17677515847ea79c0cbcdd5e1985249c47e136e56865fb7cd891de8607ba301c",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Pixel DAG-Recurrent Neural Network for Spectral-Spatial Hyperspectral Image Classification",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1906.03607v1"
+    },
+    "1907.11824": {
+      "abstract": "This paper provides a simple solution for reliably solving image classification tasks tied to spatial locations of salient objects in the scene. Unlike conventional image classification approaches that are designed to be invariant to translations of objects in the scene, we focus on tasks where the output classes vary with respect to where an object of interest is situated within an image. To handle this variant of the image classification task, we propose augmenting the standard cross-entropy (classification) loss with a domain dependent Forced Spatial Attention (FSA) loss, which in essence compels the network to attend to specific regions in the image associated with the desired output class. To demonstrate the utility of this loss function, we consider the task of driver foot activity classification - where each activity is strongly correlated with where the driver's foot is in the scene. Training with our proposed loss function results in significantly improved accuracies, better generalization, and robustness against noise, while obviating the need for very large datasets.",
+      "abstract_date": "2019-07-27",
+      "abstract_url": "https://arxiv.org/abs/1907.11824v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:12:51.954316+00:00",
+      "authors": [
+        "Rangesh, Akshay",
+        "Trivedi, Mohan M."
+      ],
+      "body_date": "2019-07-27",
+      "body_receipt": "46999c8a2ce08c73c09970facbc19fa86d0810dc8668ef2f2ffc4bbe1f857059",
+      "body_status": "available",
+      "byte_size": 124657,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-07-27",
+      "format": "html",
+      "id": "1907.11824",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "4fdf35868de31a55a43be4a9e886bea8c1ddc6141e022097c9ea87bea677efd4",
+      "metadata_status": "available",
+      "receipts": [
+        "47a0336cfcc1471c75cfdbcbb5cd521e89411bc3083bdb73c4e7df54c26e9c12",
+        "46999c8a2ce08c73c09970facbc19fa86d0810dc8668ef2f2ffc4bbe1f857059"
+      ],
+      "sha256": "865e487d850b409391925269f6defb79a3da79cb6a84cf7c338ff98fb8177b4f",
+      "submission_versions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "title": "Forced Spatial Attention for Driver Foot Activity Classification",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1907.11824v1"
+    },
+    "1909.03834": {
+      "abstract": "Squeeze-and-Excitation (SE) block presents a channel attention mechanism for modeling the global context via explicitly capturing dependencies between channels. However, we still poorly understand for SE block. In this work, we first revisit the SE block and present a detailed empirical study of the relationship between global context and attention distribution, based on which we further propose a simple yet effective module. We call this module Linear Context Transform (LCT) block, which implicitly captures dependencies between channels and linearly transforms the global context of each channel. LCT block is extremely lightweight with negligible parameters and computations. Extensive experiments show that LCT block outperforms SE block in image classification on ImageNet and object detection/segmentation on COCO across many models. Moreover, we also demonstrate that LCT block can yield consistent performance gains for existing state-of-the-art detection architectures. For examples, LCT block brings 1.5$\\sim$1.7% AP$^{bbox}$ and 1.0%$\\sim$1.2% AP$^{mask}$ gains independently of the detector strength on COCO benchmark. We hope our work will provide a new insight into the channel attention",
+      "abstract_date": "2019-09-06",
+      "abstract_url": "https://arxiv.org/abs/1909.03834v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:12:58.259994+00:00",
+      "authors": [
+        "Dongsheng, Ruan",
+        "Jun, Wen",
+        "Nenggan, Zheng"
+      ],
+      "body_date": "2019-09-06",
+      "body_receipt": "b03ae7d74f008a3539581bedf46c956c3c5c904a17b290ecb51bad70a48e1f87",
+      "body_status": "available",
+      "byte_size": 237563,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-09-06",
+      "format": "html",
+      "id": "1909.03834",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "84a7914c989fcf983b83abfd6e34045c7fab46e0242af6cda6a57dffc374dadb",
+      "metadata_status": "available",
+      "receipts": [
+        "2ec454bb8ae74961c4a0f4f1f5fc56d70a6e5dbad74693484669e22dc25d48e5",
+        "b03ae7d74f008a3539581bedf46c956c3c5c904a17b290ecb51bad70a48e1f87"
+      ],
+      "sha256": "8415066363d9a686c1c4479e4439ae6cb82fe258d826003fcfbc8adf426176e0",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Linear Context Transform Block",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1909.03834v1"
+    },
+    "1910.04473": {
+      "abstract": "Histopathological image analysis is an essential process for the discovery of diseases such as cancer. However, it is challenging to train CNN on whole slide images (WSIs) of gigapixel resolution considering the available memory capacity. Most of the previous works divide high resolution WSIs into small image patches and separately input them into the model to classify it as a tumor or a normal tissue. However, patch-based classification uses only patch-scale local information but ignores the relationship between neighboring patches. If we consider the relationship of neighboring patches and global features, we can improve the classification performance. In this paper, we propose a new model structure combining the patch-based classification model and whole slide-scale segmentation model in order to improve the prediction performance of automatic pathological diagnosis. We extract patch features from the classification model and input them into the segmentation model to obtain a whole slide tumor probability heatmap. The classification model considers patch-scale local features, and the segmentation model can take global information into account. We also propose a new optimization method that retains gradient information and trains the model partially for end-to-end learning with limited GPU memory capacity. We apply our method to the tumor/normal prediction on WSIs and the classification performance is improved compared with the conventional patch-based method.",
+      "abstract_date": "2019-10-10",
+      "abstract_url": "https://arxiv.org/abs/1910.04473v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:04.281847+00:00",
+      "authors": [
+        "Takahama, Shusuke",
+        "Kurose, Yusuke",
+        "Mukuta, Yusuke",
+        "Abe, Hiroyuki",
+        "Fukayama, Masashi",
+        "Yoshizawa, Akihiko",
+        "Kitagawa, Masanobu",
+        "Harada, Tatsuya"
+      ],
+      "body_date": "2019-10-10",
+      "body_receipt": "265009c690237a16a5e08aa858d5d26beda3bc0a884855ff7d263d21919713ba",
+      "body_status": "available",
+      "byte_size": 138102,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-10-10",
+      "format": "html",
+      "id": "1910.04473",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "6331d33b22fc91dd5b0049bcbc6893c744b72eb8e33070beccf00e1ea9faf8c7",
+      "metadata_status": "available",
+      "receipts": [
+        "6b1807f0e0e0139486dfc50a1e2715f73d828faf33670102017bf1ef88482fe8",
+        "265009c690237a16a5e08aa858d5d26beda3bc0a884855ff7d263d21919713ba"
+      ],
+      "sha256": "8f7fb174668cd966bcac934805479beeebaa6c24b1ae7deb44d55466dd665b88",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Multi-Stage Pathological Image Classification using Semantic Segmentation",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1910.04473v1"
+    },
+    "1910.05577": {
+      "abstract": "As the basic building block of Convolutional Neural Networks (CNNs), the convolutional layer is designed to extract local patterns and lacks the ability to model global context in its nature. Many efforts have been recently devoted to complementing CNNs with the global modeling ability, especially by a family of works on global feature interaction. In these works, the global context information is incorporated into local features before they are fed into convolutional layers. However, research on neuroscience reveals that, besides influences changing the inputs to our neurons, the neurons' ability of modifying their functions dynamically according to context is essential for perceptual tasks, which has been overlooked in most of CNNs. Motivated by this, we propose one novel Context-Gated Convolution (CGC) to explicitly modify the weights of convolutional layers adaptively under the guidance of global context. As such, being aware of the global context, the modulated convolution kernel of our proposed CGC can better extract representative local patterns and compose discriminative features. Moreover, our proposed CGC is lightweight, amenable to modern CNN architectures, and consistently improves the performance of CNNs according to extensive experiments on image classification, action recognition, and machine translation.",
+      "abstract_date": "2019-10-12",
+      "abstract_url": "https://arxiv.org/abs/1910.05577v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:10.548533+00:00",
+      "authors": [
+        "Lin, Xudong",
+        "Ma, Lin",
+        "Liu, Wei",
+        "Chang, Shih-Fu"
+      ],
+      "body_date": "2019-10-12",
+      "body_receipt": "5be0a5f0d20c6b8f6c92c026125f4933a5453a87c2e5ef769ddb5b206f5171f2",
+      "body_status": "available",
+      "byte_size": 171568,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-10-12",
+      "format": "html",
+      "id": "1910.05577",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "89b5cc311d0d1d380fe70020540a7f68d9030d501ec24916296ccea8e11ee10a",
+      "metadata_status": "available",
+      "receipts": [
+        "87a0a8527548ce6372b23e3a4ada2481c3bbdc1a0c6ac5db7b5f7c38a86a2490",
+        "5be0a5f0d20c6b8f6c92c026125f4933a5453a87c2e5ef769ddb5b206f5171f2"
+      ],
+      "sha256": "1ff7199da0a48fe1e1b8f92b8dfb70e1f8e7665c41d020c58eaaad3e1cddeebc",
+      "submission_versions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "title": "Context-Gated Convolution",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1910.05577v1"
+    },
+    "2002.10537": {
+      "abstract": "Recent advances in video processing utilizing deep learning primitives achieved breakthroughs in fundamental problems in video analysis such as frame classification and object detection enabling an array of new applications. In this paper we study the problem of interactive declarative query processing on video streams. In particular we introduce a set of approximate filters to speed up queries that involve objects of specific type (e.g., cars, trucks, etc.) on video frames with associated spatial relationships among them (e.g., car left of truck). The resulting filters are able to assess quickly if the query predicates are true to proceed with further analysis of the frame or otherwise not consider the frame further avoiding costly object detection operations. We propose two classes of filters $IC$ and $OD$, that adapt principles from deep image classification and object detection. The filters utilize extensible deep neural architectures and are easy to deploy and utilize. In addition, we propose statistical query processing techniques to process aggregate queries involving objects with spatial constraints on video streams and demonstrate experimentally the resulting increased accuracy on the resulting aggregate estimation. Combined these techniques constitute a robust set of video monitoring query processing techniques. We demonstrate that the application of the techniques proposed in conjunction with declarative queries on video streams can dramatically increase the frame processing rate and speed up query processing by at least two orders of magnitude. We present the results of a thorough experimental study utilizing benchmark video data sets at scale demonstrating the performance benefits and the practical relevance of our proposals.",
+      "abstract_date": "2020-02-24",
+      "abstract_url": "https://arxiv.org/abs/2002.10537v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:16.817862+00:00",
+      "authors": [
+        "Koudas, Nick",
+        "Li, Raymond",
+        "Xarchakos, Ioannis"
+      ],
+      "body_date": "2020-02-24",
+      "body_receipt": "39e6a67e1f705843793bf74d8ed9862135f3a63ce0ae8a1a6f63506de87f990e",
+      "body_status": "available",
+      "byte_size": 279457,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-02-24",
+      "format": "html",
+      "id": "2002.10537",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "79e52c545fc63fccbf17d949691d8778150204abe43d65a6f255bf95abb17b80",
+      "metadata_status": "available",
+      "receipts": [
+        "917a6195cdea4eab0eb18e929538c417052759a862bef3a168cf4b78045cb5f1",
+        "39e6a67e1f705843793bf74d8ed9862135f3a63ce0ae8a1a6f63506de87f990e"
+      ],
+      "sha256": "6bb1ff4d954cbad3698078a56f629137416cfa3b995b9e3a6608aec9b3c000a5",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Video Monitoring Queries",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2002.10537v1"
+    },
+    "2003.00824": {
+      "abstract": "Unsupervised text encoding models have recently fueled substantial progress in NLP. The key idea is to use neural networks to convert words in texts to vector space representations based on word positions in a sentence and their contexts, which are suitable for end-to-end training of downstream tasks. We see a strikingly similar situation in spatial analysis, which focuses on incorporating both absolute positions and spatial contexts of geographic objects such as POIs into models. A general-purpose representation model for space is valuable for a multitude of tasks. However, no such general model exists to date beyond simply applying discretization or feed-forward nets to coordinates, and little effort has been put into jointly modeling distributions with vastly different characteristics, which commonly emerges from GIS data. Meanwhile, Nobel Prize-winning Neuroscience research shows that grid cells in mammals provide a multi-scale periodic representation that functions as a metric for location encoding and is critical for recognizing places and for path-integration. Therefore, we propose a representation learning model called Space2Vec to encode the absolute positions and spatial relationships of places. We conduct experiments on two real-world geographic data for two different tasks: 1) predicting types of POIs given their positions and context, 2) image classification leveraging their geo-locations. Results show that because of its multi-scale representations, Space2Vec outperforms well-established ML approaches such as RBF kernels, multi-layer feed-forward nets, and tile embedding approaches for location modeling and image classification tasks. Detailed analysis shows that all baselines can at most well handle distribution at one scale but show poor performances in other scales. In contrast, Space2Vec's multi-scale representation can handle distributions at different scales.",
+      "abstract_date": "2020-02-16",
+      "abstract_url": "https://arxiv.org/abs/2003.00824v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:23.212785+00:00",
+      "authors": [
+        "Mai, Gengchen",
+        "Janowicz, Krzysztof",
+        "Yan, Bo",
+        "Zhu, Rui",
+        "Cai, Ling",
+        "Lao, Ni"
+      ],
+      "body_date": "2020-02-16",
+      "body_receipt": "76e25c98614c71b5b21d31bb664006579e43704750c120a380aaf43cf98cc199",
+      "body_status": "available",
+      "byte_size": 427797,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-02-16",
+      "format": "html",
+      "id": "2003.00824",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "424d6b821d468e3366e1627c2fe81b072069f5f72b528cf8d03c9e6c71a58a07",
+      "metadata_status": "available",
+      "receipts": [
+        "8e6a66b0bf034e0208a2606d4dbc598053a3cf37906d88b8f1f48be2496fe5d2",
+        "76e25c98614c71b5b21d31bb664006579e43704750c120a380aaf43cf98cc199"
+      ],
+      "sha256": "998617e7783bec7656315bf5595b5074b6b185ea68a830541fa0ac0db2225d97",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Multi-Scale Representation Learning for Spatial Feature Distributions using Grid Cells",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2003.00824v1"
+    },
+    "2004.02183": {
+      "abstract": "Existing defenses against adversarial attacks are typically tailored to a specific perturbation type. Using adversarial training to defend against multiple types of perturbation requires expensive adversarial examples from different perturbation types at each training step. In contrast, manifold-based defense incorporates a generative network to project an input sample onto the clean data manifold. This approach eliminates the need to generate expensive adversarial examples while achieving robustness against multiple perturbation types. However, the success of this approach relies on whether the generative network can capture the complete clean data manifold, which remains an open problem for complex input domain. In this work, we devise an approximate manifold defense mechanism, called RBF-CNN, for image classification. Instead of capturing the complete data manifold, we use an RBF layer to learn the density of small image patches. RBF-CNN also utilizes a reconstruction layer that mitigates any minor adversarial perturbations. Further, incorporating our proposed reconstruction process for training improves the adversarial robustness of our RBF-CNN models. Experiment results on MNIST and CIFAR-10 datasets indicate that RBF-CNN offers robustness for multiple perturbations without the need for expensive adversarial training.",
+      "abstract_date": "2020-04-05",
+      "abstract_url": "https://arxiv.org/abs/2004.02183v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:29.831986+00:00",
+      "authors": [
+        "Nandy, Jay",
+        "Hsu, Wynne",
+        "Lee, Mong Li"
+      ],
+      "body_date": "2020-04-05",
+      "body_receipt": "a5d0d7358d1a9b4f2df9d95c859bd0cdadfb1f20d66d07cf582dd17b330f78ca",
+      "body_status": "available",
+      "byte_size": 263491,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-04-05",
+      "format": "html",
+      "id": "2004.02183",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "96bd26b52dbb1e6bf31b00cee199d752e893a4c6da2dd1e2268330736370f083",
+      "metadata_status": "available",
+      "receipts": [
+        "5b868c430e3b43fab4085d807669efe983d396fe6619e7fd00391e104694cff0",
+        "a5d0d7358d1a9b4f2df9d95c859bd0cdadfb1f20d66d07cf582dd17b330f78ca"
+      ],
+      "sha256": "6b001d6bdbeb122f7db014e4722ff798f3386505960389e9c76c89f083058246",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Approximate Manifold Defense Against Multiple Adversarial Perturbations",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2004.02183v1"
+    },
+    "2004.07570": {
+      "abstract": "Most convolutional neural networks (CNNs) for image classification use a global average pooling (GAP) followed by a fully-connected (FC) layer for output logits. However, this spatial aggregation procedure inherently restricts the utilization of location-specific information at the output layer, although this spatial information can be beneficial for classification. In this paper, we propose a novel spatial output layer on top of the existing convolutional feature maps to explicitly exploit the location-specific output information. In specific, given the spatial feature maps, we replace the previous GAP-FC layer with a spatially attentive output layer (SAOL) by employing a attention mask on spatial logits. The proposed location-specific attention selectively aggregates spatial logits within a target region, which leads to not only the performance improvement but also spatially interpretable outputs. Moreover, the proposed SAOL also permits to fully exploit location-specific self-supervision as well as self-distillation to enhance the generalization ability during training. The proposed SAOL with self-supervision and self-distillation can be easily plugged into existing CNNs. Experimental results on various classification tasks with representative architectures show consistent performance improvements by SAOL at almost the same computational cost.",
+      "abstract_date": "2020-04-16",
+      "abstract_url": "https://arxiv.org/abs/2004.07570v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:35.868099+00:00",
+      "authors": [
+        "Kim, Ildoo",
+        "Baek, Woonhyuk",
+        "Kim, Sungwoong"
+      ],
+      "body_date": "2020-04-16",
+      "body_receipt": "361ecb6ddbd1c11856cc39f3442206896e654e07a6180453f229ffb15d41e33c",
+      "body_status": "available",
+      "byte_size": 198413,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-04-16",
+      "format": "html",
+      "id": "2004.07570",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "b0e4c859b6d33c604cd64a0a35517249a625faef8337bfe0463125354f02a5ee",
+      "metadata_status": "available",
+      "receipts": [
+        "cec830cc24fad369f04b212e6e14e13127bd1b4a83f76e5f7f1a77d80963f646",
+        "361ecb6ddbd1c11856cc39f3442206896e654e07a6180453f229ffb15d41e33c"
+      ],
+      "sha256": "988b1cdcecbab82744b250884413ea01003b5054b07f3c826cd67afd8e9a578d",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Spatially Attentive Output Layer for Image Classification",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2004.07570v1"
+    },
+    "2005.03868": {
+      "abstract": "Deep convolutional neural networks (CNNs) have been successful for a wide range of computer vision tasks including image classification. A specific area of application lies in digital pathology for pattern recognition in tissue-based diagnosis of gastrointestinal (GI) diseases. This domain can utilize CNNs to translate histopathological images into precise diagnostics. This is challenging since these complex biopsies are heterogeneous and require multiple levels of assessment. This is mainly due to structural similarities in different parts of the GI tract and shared features among different gut diseases. Addressing this problem with a flat model which assumes all classes (parts of the gut and their diseases) are equally difficult to distinguish leads to an inadequate assessment of each class. Since hierarchical model restricts classification error to each sub-class, it leads to a more informative model compared to a flat model. In this paper we propose to apply hierarchical classification of biopsy images from different parts of the GI tract and the receptive diseases within each. We embedded a class hierarchy into the plain VGGNet to take advantage of the hierarchical structure of its layers. The proposed model was evaluated using an independent set of image patches from 373 whole slide images. The results indicate that hierarchical model can achieve better results compared to the flat model for multi-category diagnosis of GI disorders using histopathological images.",
+      "abstract_date": "2020-05-08",
+      "abstract_url": "https://arxiv.org/abs/2005.03868v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:41.703900+00:00",
+      "authors": [
+        "Sali, Rasoul",
+        "Adewole, Sodiq",
+        "Ehsan, Lubaina",
+        "Denson, Lee A.",
+        "Kelly, Paul",
+        "Amadi, Beatrice C.",
+        "Holtz, Lori",
+        "Ali, Syed Asad",
+        "Moore, Sean R.",
+        "Syed, Sana",
+        "Brown, Donald E."
+      ],
+      "body_date": "2020-05-08",
+      "body_receipt": "a1621127baaeffedf73662ceb4f7804c27106415c8fe640d886247990229f01a",
+      "body_status": "available",
+      "byte_size": 379666,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-05-08",
+      "format": "html",
+      "id": "2005.03868",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "b8cb8389a51e629a0ed3bce999b19630e085d5b6b0b5f96e5ee72480461f7af3",
+      "metadata_status": "available",
+      "receipts": [
+        "429efe1af6d4991f4e1d8899c1f4a6561796ff42fc9e371d1a3e0192a6945520",
+        "a1621127baaeffedf73662ceb4f7804c27106415c8fe640d886247990229f01a"
+      ],
+      "sha256": "921a63bb888d534e48fa022699c102def46fec9dc4c2fed4f18817c621052a11",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Hierarchical Deep Convolutional Neural Networks for Multi-category Diagnosis of Gastrointestinal Disorders on Histopathological Images",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2005.03868v1"
+    },
+    "2005.11977": {
+      "abstract": "Convolutional neural networks (CNNs) have been widely used for hyperspectral image classification. As a common process, small cubes are firstly cropped from the hyperspectral image and then fed into CNNs to extract spectral and spatial features. It is well known that different spectral bands and spatial positions in the cubes have different discriminative abilities. If fully explored, this prior information will help improve the learning capacity of CNNs. Along this direction, we propose an attention aided CNN model for spectral-spatial classification of hyperspectral images. Specifically, a spectral attention sub-network and a spatial attention sub-network are proposed for spectral and spatial classification, respectively. Both of them are based on the traditional CNN model, and incorporate attention modules to aid networks focus on more discriminative channels or positions. In the final classification phase, the spectral classification result and the spatial classification result are combined together via an adaptively weighted summation method. To evaluate the effectiveness of the proposed model, we conduct experiments on three standard hyperspectral datasets. The experimental results show that the proposed model can achieve superior performance compared to several state-of-the-art CNN-related models.",
+      "abstract_date": "2020-05-25",
+      "abstract_url": "https://arxiv.org/abs/2005.11977v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:47.795401+00:00",
+      "authors": [
+        "Hang, Renlong",
+        "Li, Zhu",
+        "Liu, Qingshan",
+        "Ghamisi, Pedram",
+        "Bhattacharyya, Shuvra S."
+      ],
+      "body_date": "2020-05-25",
+      "body_receipt": "e41bdbdf398dd0c059edf5183ff6cbd65fa7666b8413bafac0d3a591cfd97788",
+      "body_status": "available",
+      "byte_size": 254489,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-05-25",
+      "format": "html",
+      "id": "2005.11977",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "ddf43055dad8e97f1bf0295759c1cea290850e6332c1fd94a0f4cc12c4f029de",
+      "metadata_status": "available",
+      "receipts": [
+        "eb94eb7b1106ec33699ec9857a27211b41432fdb18a442331f56fa341270ae56",
+        "e41bdbdf398dd0c059edf5183ff6cbd65fa7666b8413bafac0d3a591cfd97788"
+      ],
+      "sha256": "9597c59661e0921c06dbf60cd5ae2897c901af3b1f7584069c96fb72d499b8af",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Hyperspectral Image Classification with Attention Aided CNNs",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2005.11977v1"
+    },
+    "2005.12991": {
+      "abstract": "Multiple Instance Learning (MIL) is weakly supervised learning, which assumes that there is only one label provided for the entire bag of instances. As such, it appears in many problems of medical image analysis, like the whole-slide images classification of biopsy. Most recently, MIL was also applied to deep architectures by introducing the aggregation operator, which focuses on crucial instances of a bag. In this paper, we enrich this idea with the self-attention mechanism to take into account dependencies across the instances. We conduct several experiments and show that our method with various types of kernels increases the accuracy, especially in the case of non-standard MIL assumptions. This is of importance for real-word medical problems, which usually satisfy presence-based or threshold-based assumptions.",
+      "abstract_date": "2020-05-25",
+      "abstract_url": "https://arxiv.org/abs/2005.12991v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:50.913899+00:00",
+      "authors": [
+        "Rymarczyk, Dawid",
+        "Tabor, Jacek",
+        "ZieliÅski, Bartosz"
+      ],
+      "body_date": "2020-05-25",
+      "body_receipt": "a7a610d7081301bf52c972508dc4a09b29dc0b30e39cada727a7e40bb5dc6397",
+      "body_status": "available",
+      "byte_size": 192631,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-05-25",
+      "format": "html",
+      "id": "2005.12991",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "fbfbaa894b22206a73a0d2cd76fe726969cb473d6c44b9d2257b6695727b6809",
+      "metadata_status": "available",
+      "receipts": [
+        "de85eaea996c743896712d87775c1e94e872ce7c5908cf8d521e0b74f48eba62",
+        "a7a610d7081301bf52c972508dc4a09b29dc0b30e39cada727a7e40bb5dc6397"
+      ],
+      "sha256": "afb7fb27f2c0ead85b7fd8873a06c1c21620bf05d4624f8b4732bbdf93826f33",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Kernel Self-Attention in Deep Multiple Instance Learning",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2005.12991v1"
+    },
+    "2005.13298": {
+      "abstract": "We present a novel deep learning framework named Iteratively Optimized Patch Label Inference Network (IOPLIN) for automatically detecting various pavement diseases not just limited to the specific ones, such as crack and pothole. IOPLIN can be iteratively trained with only the image label via using Expectation-Maximization Inspired Patch Label Distillation (EMIPLD) strategy, and accomplishes this task well by inferring the labels of patches from the pavement images. IOPLIN enjoys many desirable properties over the state-of-the-art single branch CNN models such as GoogLeNet and EfficientNet. It is able to handle any resolution of image and sufficiently utilize image information particularly for the high-resolution ones. Moreover, it can roughly localize the pavement distress without using any prior localization information in training phase. In order to better evaluate the effectiveness of our method in practice, we construct a large-scale Bituminous Pavement Disease Detection dataset named CQU-BPDD consists of 60059 high-resolution pavement images, which are acquired from different areas at different time. Extensive results on this dataset demonstrate the superiority of IOPLIN over the state-of-the-art image classificaiton approaches in automatic pavement disease detection.",
+      "abstract_date": "2020-05-27",
+      "abstract_url": "https://arxiv.org/abs/2005.13298v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:53.903877+00:00",
+      "authors": [
+        "Tang, Wenhao",
+        "Zhao, Qiming",
+        "Huang, Sheng",
+        "Li, Ren",
+        "Huangfu, Luwen"
+      ],
+      "body_date": "2020-05-27",
+      "body_receipt": "c4d21dd7e21190c023d8fd88d5c743df9d66d4c46f1068b1d915fd59bcb47a9d",
+      "body_status": "available",
+      "byte_size": 130551,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-05-27",
+      "format": "html",
+      "id": "2005.13298",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "9975062a3dd64c530400a58666aff5d82830c058a4a9f996e0591288054c579e",
+      "metadata_status": "available",
+      "receipts": [
+        "51c01e09733439d4c09a33b988ef77d7c5ee9421f2589350172fc19eebe547c1",
+        "c4d21dd7e21190c023d8fd88d5c743df9d66d4c46f1068b1d915fd59bcb47a9d"
+      ],
+      "sha256": "ff12a648d18feb8941a46255f8207ea17bfe491d13c8ef9b9a7409f0f34c2326",
+      "submission_versions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "title": "Iteratively Optimized Patch Label Inference Network for Automatic Pavement Disease Detection",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2005.13298v1"
+    },
+    "2006.03267": {
+      "abstract": "Spatially consistent and up-to-date maps of human settlements are crucial for addressing policies related to urbanization and sustainability especially in the era of an increasingly urbanized world. The availability of open and free Sentinel-2 data of the Copernicus Earth Observation programme offers a new opportunity for wall-to-wall mapping of human settlements at a global scale. This paper presents a deep-learning-based framework for a fully automated extraction of built-up areas at a spatial resolution of 10 meters from a global composite of Sentinel-2 imagery. A multi-neuro modelling methodology, building on a simple Convolution Neural Networks architecture for pixel-wise image classification of built-up areas is developed. The deployment of the model on the global Sentinel-2 image composite provides the most detailed and complete map reporting about built-up areas for reference year 2018. The validation of the results with an independent reference dataset of building footprints covering 277 sites across the world, establishes the reliability of the built-up layer produced by the proposed framework and the model robustness. The results of this study contribute to cutting-edge research in the field of automated built-up areas mapping from remote sensing data and establish a new reference layer for the analysis of the spatial distribution of human settlements across the rural-urban continuum",
+      "abstract_date": "2020-06-05",
+      "abstract_url": "https://arxiv.org/abs/2006.03267v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "authors": [
+        "Corbane, Christina",
+        "Syrris, Vasileios",
+        "Sabo, Filip",
+        "Politis, Panagiotis",
+        "Melchiorri, Michele",
+        "Pesaresi, Martino",
+        "Soille, Pierre",
+        "Kemper, Thomas"
+      ],
+      "body_date": null,
+      "body_status": "unavailable",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-06-05",
+      "format": null,
+      "id": "2006.03267",
+      "identity_or_parse_failures": [
+        {
+          "exception": "PDF identity/version not confirmed",
+          "format": "pdf"
+        }
+      ],
+      "metadata_sha256": "517555da54f4d0be8fe05c437107a42f7597ea4279c2cb5300b43217502629e4",
+      "metadata_status": "available",
+      "receipts": [
+        "9f1fb7f7f0bb6441048e1c8991400a4d719861393c2de042403b32039b975840",
+        "4fb7028001f4954ee8e4c4670d8412832304183b8ad7858ef5e7913cfde9fe38",
+        "2e82e8cece569c9b8a2ea989799025ca07260f2eeff5764eb822c61d6f19d390"
+      ],
+      "sha256": null,
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Convolutional Neural Networks for Global Human Settlements Mapping from Sentinel-2 Satellite Imagery",
+      "version": "v1",
+      "version_url": null
+    },
+    "2006.11767": {
+      "abstract": "Pixel based algorithms including back propagation neural networks (NN) and support vector machines (SVM) have been widely used for remotely sensed image classifications. Within last few years, deep learning based image classifier like convolution neural networks (2D-CNN) are becoming popular alternatives to these classifiers. In this paper, we compare performance of patch based SVM and NN with that of a deep learning algorithms comprising of 2D-CNN and fully connected layers. Similar to CNN which utilise image patches to derive features for further classification, we propose to use patches as an input in place of individual pixel with both SVM and NN classifiers. Two datasets, one multispectral and other hyperspectral data was used to compare the performance of different classifiers. Results with both datasets suggest the effectiveness of patch based SVM and NN classifiers in comparison to state of art 2D-CNN classifier.",
+      "abstract_date": "2020-06-21",
+      "abstract_url": "https://arxiv.org/abs/2006.11767v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:10.265139+00:00",
+      "authors": [
+        "Pal, Mahesh",
+        "Akshay",
+        "Rohilla, Himanshu",
+        "Teja, B. Charan"
+      ],
+      "body_date": "2020-06-21",
+      "body_receipt": "dc9878f2869e9a77003a0784ec648acb7a290dde5fe31fd2a23693e70bf791cc",
+      "body_status": "available",
+      "byte_size": 1144565,
+      "content_type": "application/pdf",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-06-21",
+      "format": "pdf",
+      "id": "2006.11767",
+      "identity_proof": "only_one_version_and_matching_front_title",
+      "metadata_sha256": "a0c7b183e88c23833146e9335dc0cb442b84a43c144eb450db739ec33e413cd5",
+      "metadata_status": "available",
+      "receipts": [
+        "d762d1bf8426d513df3843d2b4a4dfb61c7025cb531b478232fb47e6ce657cb2",
+        "9aa60e7812785b9fab0637ee3355e39cc9d683331e9b3a5c9131614433f26339",
+        "dc9878f2869e9a77003a0784ec648acb7a290dde5fe31fd2a23693e70bf791cc"
+      ],
+      "sha256": "2757a0b8c81d007df8340667987806027542adfff912e2ea8dbba2272707e468",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Patch Based Classification of Remote Sensing Data: A Comparison of 2D-CNN, SVM and NN Classifiers",
+      "version": "v1",
+      "version_url": "https://arxiv.org/pdf/2006.11767v1"
+    },
+    "2007.15444": {
+      "abstract": "We propose $grid2vec$, a novel approach for image representation learning based on Graph Convolutional Network (GCN). Existing visual representation methods suffer from several issues, such as requiring high-computation, losing in-depth structures, and being restricted to specific objects. $grid2vec$ converts an image to a low-dimensional feature vector. A key component of $grid2vec$ is Flexible Grid-Graphs, a spatially-adaptive method based on the image key-points, as a flexible grid, to generate the graph representation. It represents each image with a graph of unique node locations and edge distances. Nodes, in Flexible Grid-Graphs, describe the most representative patches in the image. We develop a multi-channel Convolutional Neural Network architecture to learn local features of each patch. We implement a hybrid node-embedding method, i.e., having spectral and non-spectral components. It aggregates the products of neighbours' features and node's eigenvector centrality score. We compare the performance of $grid2vec$ with a set of state-of-the-art representation learning and visual recognition models. $grid2vec$ has only $512$ features in comparison to a range from VGG16 with $25,090$ to NASNet with $487,874$. We show the models' superior accuracy in both binary and multi-class image classification. Although we utilise imbalanced, low-size dataset, $grid2vec$ shows stable and superior results against the well-known base classifiers.",
+      "abstract_date": "2020-07-30",
+      "abstract_url": "https://arxiv.org/abs/2007.15444v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:12.543880+00:00",
+      "authors": [
+        "Hamdi, Ali",
+        "Kim, Du Yong",
+        "Salim, Flora D."
+      ],
+      "body_date": "2020-07-30",
+      "body_receipt": "0ca2a7757146cbac6dcd3184ab6b7789342ec326029eb8ba29e5c1ca4298dccc",
+      "body_status": "available",
+      "byte_size": 259616,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-07-30",
+      "format": "html",
+      "id": "2007.15444",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "f43e727d575b3dfd01b009c083ad2aeb3a83443072c495e94dabfeae663856ae",
+      "metadata_status": "available",
+      "receipts": [
+        "1cc7785ddfb431d56cc9e721396a42d7037c312c4d3ead36b64d520c13df70a2",
+        "0ca2a7757146cbac6dcd3184ab6b7789342ec326029eb8ba29e5c1ca4298dccc"
+      ],
+      "sha256": "fce965264edc1f6aa86d6ed1c2e81bd28695051f99b97e3c119762bfa582b1da",
+      "submission_versions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "title": "$grid2vec$: Learning Efficient Visual Representations via Flexible Grid-Graphs",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2007.15444v1"
+    },
+    "2007.15897": {
+      "abstract": "Spatial attention has been introduced to convolutional neural networks (CNNs) for improving both their performance and interpretability in visual tasks including image classification. The essence of the spatial attention is to learn a weight map which represents the relative importance of activations within the same layer or channel. All existing attention mechanisms are local attentions in the sense that weight maps are image-specific. However, in the medical field, there are cases that all the images should share the same weight map because the set of images record the same kind of symptom related to the same object and thereby share the same structural content. In this paper, we thus propose a novel global spatial attention mechanism in CNNs mainly for medical image classification. The global weight map is instantiated by a decision boundary between important pixels and unimportant pixels. And we propose to realize the decision boundary by a binary classifier in which the intensities of all images at a pixel are the features of the pixel. The binary classification is integrated into an image classification CNN and is to be optimized together with the CNN. Experiments on two medical image datasets and one facial expression dataset showed that with the proposed attention, not only the performance of four powerful CNNs which are GoogleNet, VGG, ResNet, and DenseNet can be improved, but also meaningful attended regions can be obtained, which is beneficial for understanding the content of images of a domain.",
+      "abstract_date": "2020-07-31",
+      "abstract_url": "https://arxiv.org/abs/2007.15897v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:19.355564+00:00",
+      "authors": [
+        "Xu, Linchuan",
+        "Huang, Jun",
+        "Nitanda, Atsushi",
+        "Asaoka, Ryo",
+        "Yamanishi, Kenji"
+      ],
+      "body_date": "2020-07-31",
+      "body_receipt": "fab698a7c242097389f005882479fca70b7fed01901cf7fc2150010b3a70fa56",
+      "body_status": "available",
+      "byte_size": 169050,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-07-31",
+      "format": "html",
+      "id": "2007.15897",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "5a3d41ae45755dcf7c3aa57c034a6ea7cf227a84562cb23c232c63dd581ddefe",
+      "metadata_status": "available",
+      "receipts": [
+        "ab9d0e5c51062f2cc72c771a04dfe05722f32b10802b1deee3085abfc8ba6e36",
+        "fab698a7c242097389f005882479fca70b7fed01901cf7fc2150010b3a70fa56"
+      ],
+      "sha256": "cf9cfa0f30e24a5946b0ae457da32e6a9a39a9df0c06ed2e698fa8bfaaae3444",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "A Novel Global Spatial Attention Mechanism in Convolutional Neural Network for Medical Image Classification",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2007.15897v1"
+    },
+    "2007.16192": {
+      "abstract": "We study partitioning to parallelize multiplication of one or more dense vectors by a sparse matrix (SpMV or SpMM). We consider contiguous partitions, where the rows (or columns) of the matrix are split into $K$ parts without reordering. We present exact and approximate contiguous partitioning algorithms that minimize the runtime of the longest-running processor under cost models that combine work factors and hypergraph communication factors. This differs from traditional graph or hypergraph partitioning models which minimize total communication under a work balance constraint. We address regimes where partitions of the row space and column space are expected to match (the symmetric case) or are allowed to differ (the nonsymmetric case). Our algorithms use linear space. Our exact algorithm runs in linear time when $K^2$ is sublinear. Our $(1 + \\epsilon)$-approximate algorithm runs in linear time when $K\\log(1/\\epsilon)$ is sublinear. We combine concepts from high-performance computing and computational geometry. Existing load balancing algorithms optimize a linear model of per-processor work. We make minor adaptations to optimize arbitrary nonuniform monotonic increasing or decreasing cost functions which may be expensive to evaluate. We then show that evaluating our model of communication is equivalent to planar dominance counting. We specialize Chazelle's dominance counting algorithm to points in the bounded integer plane and generalize it to trade reduced construction time for increased query time, since our partitioners make very few queries. Our algorithms split the original row (or column) ordering into parts to optimize diverse cost models. Combined with reordering or embedding techniques, our algorithms might be used to build more general heuristic partitioners, as they can optimally round one-dimensional embeddings of direct $K$-way noncontiguous partitioning problems.",
+      "abstract_date": "2020-07-31",
+      "abstract_url": "https://arxiv.org/abs/2007.16192v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:15:06.881294+00:00",
+      "authors": [
+        "Ahrens, Willow"
+      ],
+      "body_date": "2020-07-31",
+      "body_receipt": "07929b0eec129d28474024bd1e11a1f2f6a7a7b9761fb9e2ef3ee36cb1905d25",
+      "body_status": "available",
+      "byte_size": 766527,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2020-07-31",
+      "format": "html",
+      "id": "2007.16192",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "f5b93c9a47755d4729d4f4bb6a948a44f7c5b80076da39ef011990e12f9b6cb5",
+      "metadata_status": "available",
+      "receipts": [
+        "38fd4e45ed5371326ddfdf39634b3f5299c4dc4fbf1cb65f839dc178f46818bd",
+        "07929b0eec129d28474024bd1e11a1f2f6a7a7b9761fb9e2ef3ee36cb1905d25"
+      ],
+      "sha256": "545424b357bbde7d89d1dcf35c0288855fe2229226147b7643ffef4ed55891dc",
+      "submission_versions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "title": "Load Plus Communication Balancing in Contiguous Partitions for Distributed Sparse Matrices: Linear-Time Algorithms",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2007.16192v1"
+    },
+    "2008.00542": {
+      "abstract": "Deep learning based methods, such as Convolution Neural Network (CNN), have demonstrated their efficiency in hyperspectral image (HSI) classification. These methods can automatically learn spectral-spatial discriminative features within local patches. However, for each pixel in an HSI, it is not only related to its nearby pixels but also has connections to pixels far away from itself. Therefore, to incorporate the long-range contextual information, a deep fully convolutional network (FCN) with an efficient non-local module, named ENL-FCN, is proposed for HSI classification. In the proposed framework, a deep FCN considers an entire HSI as input and extracts spectral-spatial information in a local receptive field. The efficient non-local module is embedded in the network as a learning unit to capture the long-range contextual information. Different from the traditional non-local neural networks, the long-range contextual information is extracted in a specially designed criss-cross path for computation efficiency. Furthermore, by using a recurrent operation, each pixel's response is aggregated from all pixels of HSI. The benefits of our proposed ENL-FCN are threefold: 1) the long-range contextual information is incorporated effectively, 2) the efficient module can be freely embedded in a deep neural network in a plug-and-play fashion, and 3) it has much fewer learning parameters and requires less computational resources. The experiments conducted on three popular HSI datasets demonstrate that the proposed method achieves state-of-the-art classification performance with lower computational cost in comparison with several leading deep neural networks for HSI.",
+      "abstract_date": "2020-08-02",
+      "abstract_url": "https://arxiv.org/abs/2008.00542v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:25.178629+00:00",
+      "authors": [
+        "Shen, Yu",
+        "Zhu, Sijie",
+        "Chen, Chen",
+        "Du, Qian",
+        "Xiao, Liang",
+        "Chen, Jianyu",
+        "Pan, Delu"
+      ],
+      "body_date": "2020-08-02",
+      "body_receipt": "fb98a5173d2525a2071d25d4489fd528d7d5ce836e70658566148d8052e8df9b",
+      "body_status": "available",
+      "byte_size": 400446,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": "10.1109/TGRS.2020.3014286",
+      "first_public_date": "2020-08-02",
+      "format": "html",
+      "id": "2008.00542",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "58a1f7040ca24a99660033ceedc54a69bee26b0df0ff6a13439ff700f5dbb00a",
+      "metadata_status": "available",
+      "receipts": [
+        "e37a31e6831924098bdef9bee07e63f19226b6bc648b6b6dcb390c3c24843b3e",
+        "fb98a5173d2525a2071d25d4489fd528d7d5ce836e70658566148d8052e8df9b"
+      ],
+      "sha256": "ec1f79d744f94ceb1e80ad5feda1b9caed0dc908c0575973c7e636da1cbf771e",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Efficient Deep Learning of Non-local Features for Hyperspectral Image Classification",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2008.00542v1"
+    },
+    "2009.00726": {
+      "abstract": "We present a novel framework, Spatial Pyramid Attention Network (SPAN) for detection and localization of multiple types of image manipulations. The proposed architecture efficiently and effectively models the relationship between image patches at multiple scales by constructing a pyramid of local self-attention blocks. The design includes a novel position projection to encode the spatial positions of the patches. SPAN is trained on a generic, synthetic dataset but can also be fine tuned for specific datasets; The proposed method shows significant gains in performance on standard datasets over previous state-of-the-art methods.",
+      "abstract_date": "2020-09-01",
+      "abstract_url": "https://arxiv.org/abs/2009.00726v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:28.082746+00:00",
+      "authors": [
+        "Hu, Xuefeng",
+        "Zhang, Zhihan",
+        "Jiang, Zhenye",
+        "Chaudhuri, Syomantak",
+        "Yang, Zhenheng",
+        "Nevatia, Ram"
+      ],
+      "body_date": "2020-09-01",
+      "body_receipt": "67ef53ce1db08ef72fb9c96f8c70d79acc7047b75a001865df544c7832d9b0b5",
+      "body_status": "available",
+      "byte_size": 183616,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-09-01",
+      "format": "html",
+      "id": "2009.00726",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "4ef6ba57a27ecd4a1a39fa2eaf52cf58cb58711f739acab142f056f63f2b3569",
+      "metadata_status": "available",
+      "receipts": [
+        "8105803ea05783123ba8c2a2bed6719ba853e002d1db4404fbf7f39958652118",
+        "67ef53ce1db08ef72fb9c96f8c70d79acc7047b75a001865df544c7832d9b0b5"
+      ],
+      "sha256": "53970507ca62a8b55bebc83449a68461b6dbb2e9ecdf5a31d4e16df28c03ac9e",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "SPAN: Spatial Pyramid Attention Network forImage Manipulation Localization",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2009.00726v1"
+    },
+    "2010.05337": {
+      "abstract": "Graph neural networks (GNN) have shown great success in learning from graph-structured data. They are widely used in various applications, such as recommendation, fraud detection, and search. In these domains, the graphs are typically large, containing hundreds of millions of nodes and several billions of edges. To tackle this challenge, we develop DistDGL, a system for training GNNs in a mini-batch fashion on a cluster of machines. DistDGL is based on the Deep Graph Library (DGL), a popular GNN development framework. DistDGL distributes the graph and its associated data (initial features and embeddings) across the machines and uses this distribution to derive a computational decomposition by following an owner-compute rule. DistDGL follows a synchronous training approach and allows ego-networks forming the mini-batches to include non-local nodes. To minimize the overheads associated with distributed computations, DistDGL uses a high-quality and light-weight min-cut graph partitioning algorithm along with multiple balancing constraints. This allows it to reduce communication overheads and statically balance the computations. It further reduces the communication by replicating halo nodes and by using sparse embedding updates. The combination of these design choices allows DistDGL to train high-quality models while achieving high parallel efficiency and memory scalability. We demonstrate our optimizations on both inductive and transductive GNN models. Our results show that DistDGL achieves linear speedup without compromising model accuracy and requires only 13 seconds to complete a training epoch for a graph with 100 million nodes and 3 billion edges on a cluster with 16 machines.",
+      "abstract_date": "2020-10-11",
+      "abstract_url": "https://arxiv.org/abs/2010.05337v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T12:46:35.009387+00:00",
+      "authors": [
+        "Zheng, Da",
+        "Ma, Chao",
+        "Wang, Minjie",
+        "Zhou, Jinjing",
+        "Su, Qidong",
+        "Song, Xiang",
+        "Gan, Quan",
+        "Zhang, Zheng",
+        "Karypis, George"
+      ],
+      "body_date": "2020-10-11",
+      "body_receipt": "e520cc6f5457d120c7c4126fac0cadde4e29e7925513801ea6d7f87d6a7d3fc4",
+      "body_status": "available",
+      "byte_size": 125717,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dsgnn": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2020-10-11",
+      "format": "html",
+      "id": "2010.05337",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "f462ad3557403b7f98eb9f71260402538c6e05550a49f3c2c02e12a7b2b205c1",
+      "metadata_status": "available",
+      "receipts": [
+        "8b59025133e50e81db2541320f5b3dd4065be4ea4c1933180dcf4794cde963d3",
+        "e520cc6f5457d120c7c4126fac0cadde4e29e7925513801ea6d7f87d6a7d3fc4"
+      ],
+      "sha256": "7f47526a30a249ce0f3c3776182853666b9bcfb53b8792aa992d64c85d27f960",
+      "submission_versions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "title": "DistDGL: Distributed Graph Neural Network Training for Billion-Scale Graphs",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2010.05337v1"
+    },
+    "2010.06777": {
+      "abstract": "It has been challenging to identify ferrograph images with a small dataset and various scales of wear particle. A novel model is proposed in this study to cope with these challenging problems. For the problem of insufficient samples, we first proposed a data augmentation algorithm based on the permutation of image patches. Then, an auxiliary loss function of image patch permutation recognition was proposed to identify the image generated by the data augmentation algorithm. Moreover, we designed a feature extraction loss function to force the proposed model to extract more abundant features and to reduce redundant representations. As for the challenge of large change range of wear particle size, we proposed a multi-scale feature extraction block to obtain the multi-scale representations of wear particles. We carried out experiments on a ferrograph image dataset and a mini-CIFAR-10 dataset. Experimental results show that the proposed model can improve the accuracy of the two datasets by 9% and 20% respectively compared with the baseline.",
+      "abstract_date": "2020-10-14",
+      "abstract_url": "https://arxiv.org/abs/2010.06777v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T12:48:13.381382+00:00",
+      "authors": [
+        "Peng, Peng",
+        "Wang, Jiugen"
+      ],
+      "body_date": "2020-10-14",
+      "body_receipt": "164ee411a0a10344de0521499562c7316b21dc31e3d5558fabf96299fbd42cc7",
+      "body_status": "available",
+      "byte_size": 769397,
+      "content_type": "application/pdf",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-10-14",
+      "format": "pdf",
+      "id": "2010.06777",
+      "identity_proof": "only_one_version_and_matching_front_title",
+      "metadata_sha256": "0b2361572f8e3128b6b34d89280fbb8c8826648280df42151587454ebead1d5e",
+      "metadata_status": "available",
+      "receipts": [
+        "fca035269d49a32c047826338b8ef0d6077a9c52404d33f4258e1d31d09144ed",
+        "b47a5c685914d10685974a2c1cd2a9a3fd8696585f3352545b69af45d376078c",
+        "164ee411a0a10344de0521499562c7316b21dc31e3d5558fabf96299fbd42cc7"
+      ],
+      "sha256": "57f3b86a444f90152a4234fb7a25f43d1e9d051238e4750375dcd1489ae3b4b9",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Ferrograph image classification",
+      "version": "v1",
+      "version_url": "https://arxiv.org/pdf/2010.06777v1"
+    },
+    "2010.07230": {
+      "abstract": "Capsule network is a kind of neural network which uses spatial relationship between features to classify images. By capturing poses and relative positions between features, its ability to recognize affine transformation is improved and surpasses traditional convolutional neural networks (CNNs) when dealing with translation, rotation and scaling. Stacked Capsule Autoencoder (SCAE) is the state-of-the-art generation of capsule network. SCAE encodes the image as capsules, each of which contains poses of features and their correlations. The encoded contents are then input into downstream classifier to predict the categories of the images. Existed research mainly focuses on security of capsule networks with dynamic routing or EM routing, little attention has been paid to the security and robustness of SCAE. In this paper, we propose an evasion attack against SCAE. After perturbation is generated with an optimization algorithm, it is added to an image to reduce the output of capsules related to the original category of the image. As the contribution of these capsules to the original class is reduced, the perturbed image will be misclassified. We evaluate the attack with image classification experiment on the MNIST dataset. The experimental results indicate that our attack can achieve around 99% success rate.",
+      "abstract_date": "2020-10-14",
+      "abstract_url": "https://arxiv.org/abs/2010.07230v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "authors": [
+        "Dai, Jiazhu",
+        "Xiong, Siwei"
+      ],
+      "body_date": null,
+      "body_status": "unavailable",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-10-14",
+      "format": null,
+      "id": "2010.07230",
+      "identity_or_parse_failures": [
+        {
+          "exception": "PDF identity/version not confirmed",
+          "format": "pdf"
+        }
+      ],
+      "metadata_sha256": "617c91d982db40f447c5bffc45f176d7ade52495057977e9eab6fc46638632c1",
+      "metadata_status": "available",
+      "receipts": [
+        "81342f626391d193906fa217ad7c2f05f695ff9bbaeb2a70fac9b6a0c931e793",
+        "648074964e451b7ee1d639eadfd8ce3c78d6e165a13639423f568c7b04fb84da",
+        "97e40e6e570f3ad23135eefabf980e44fe3b0e15ac09f1153d9163f323d1ec3a"
+      ],
+      "sha256": null,
+      "submission_versions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "title": "An Adversarial Attack against Stacked Capsule Autoencoder",
+      "version": "v1",
+      "version_url": null
+    },
+    "2010.09007": {
+      "abstract": "The subgraph-centric programming model is a promising approach and has been applied in many state-of-the-art distributed graph computing frameworks. The graph partition algorithm plays an important role in the overall performance of subgraph-centric frameworks. However, traditional graph partition algorithms have significant difficulties in processing large-scale power-law graphs. The major problem is the communication bottleneck found in many subgraph-centric frameworks. Detailed analysis indicates that the communication bottleneck is caused by the huge communication volume or the extreme message imbalance among partitioned subgraphs. The traditional partition algorithms do not consider both factors at the same time, especially on power-law graphs. In this paper, we propose a novel efficient and balanced greedy graph partition algorithm (EBG) which grants appropriate weights to the overall communication cost reduction and communication balance. We observe that the number of replicated vertices and the balance of edge and vertex assignment have a great influence on communication patterns of distributed subgraph-centric frameworks, which further affect the overall performance. Based on this insight, we design an evaluation function that quantifies the proportion of replicated vertices and the balance of edges and vertices assignments as important parameters. Experiments show that EBG reduces replication factor and communication by 32.3% and 24.3% respectively than other balanced partition algorithms. When deployed in the subgraph-centric framework, it reduces the running time on power-law graphs by an average of 25.4% compared with the state-of-the-art partition algorithm. Our results indicate that EBG has a great potential in improving the performance of subgraph-centric frameworks for the parallel large-scale power-law graph processing.",
+      "abstract_date": "2020-10-18",
+      "abstract_url": "https://arxiv.org/abs/2010.09007v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:15:11.571260+00:00",
+      "authors": [
+        "Zhang, Shuai",
+        "Jiang, Zite",
+        "Hou, Xingzhong",
+        "Guan, Zhen",
+        "Yuan, Mengting",
+        "You, Haihang"
+      ],
+      "body_date": "2020-10-18",
+      "body_receipt": "758c16e409ced3265419a758c365ff07ebc96dc8ff7f9d56482904552fb4821f",
+      "body_status": "available",
+      "byte_size": 341399,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2020-10-18",
+      "format": "html",
+      "id": "2010.09007",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "983acb61dcf6f5c350878cbf5f6be87723cca9482a2d965a8e3b9c40bb379fc6",
+      "metadata_status": "available",
+      "receipts": [
+        "f90602aecf4b15b756f64e121c4acd36f5ce27687a047a3af16778c7536b812e",
+        "758c16e409ced3265419a758c365ff07ebc96dc8ff7f9d56482904552fb4821f"
+      ],
+      "sha256": "68d8d57dbc8005c438e4239502fc6db0aa3d76a6748dccbaf03952ef711b8ce9",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "An Efficient and Balanced Graph Partition Algorithm for the Subgraph-Centric Programming Model on Large-scale Power-law Graphs",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2010.09007v1"
+    },
+    "2104.04906": {
+      "abstract": "In this paper, we focus on the unsupervised multi-view feature selection which tries to handle high dimensional data in the field of multi-view learning. Although some graph-based methods have achieved satisfactory performance, they ignore the underlying data structure across different views. Besides, their pre-defined laplacian graphs are sensitive to the noises in the original data space, and fail to get the optimal neighbor assignment. To address the above problems, we propose a novel unsupervised multi-view feature selection model based on graph learning, and the contributions are threefold: (1) during the feature selection procedure, the consensus similarity graph shared by different views is learned. Therefore, the proposed model can reveal the data relationship from the feature subset. (2) a reasonable rank constraint is added to optimize the similarity matrix to obtain more accurate information; (3) an auto-weighted framework is presented to assign view weights adaptively, and an effective alternative iterative algorithm is proposed to optimize the problem. Experiments on various datasets demonstrate the superiority of the proposed method compared with the state-of-the-art methods.",
+      "abstract_date": "2021-04-11",
+      "abstract_url": "https://arxiv.org/abs/2104.04906v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:15:17.730978+00:00",
+      "authors": [
+        "Wang, Qi",
+        "Jiang, Xu",
+        "Chen, Mulin",
+        "Li, Xuelong"
+      ],
+      "body_date": "2021-04-11",
+      "body_receipt": "41fe031c82f6479a58939c004c1f07c43ce9c8686cf247beda927e614bba416b",
+      "body_status": "available",
+      "byte_size": 358691,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dsgnn": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2021-04-11",
+      "format": "html",
+      "id": "2104.04906",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "04c609452b1745cf73aeda536b7c34e31e871cfb43c6f51faaf12d7e759c0165",
+      "metadata_status": "available",
+      "receipts": [
+        "6f5c5e7eb656a4ca6089bbf1e3448ed6d55ad74c86d351317eaaa49078c88863",
+        "41fe031c82f6479a58939c004c1f07c43ce9c8686cf247beda927e614bba416b"
+      ],
+      "sha256": "68a65432801af78e9d236bf93db30dd8ba5ee494181e1ae7cdd31465829ba261",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Auto-weighted Multi-view Feature Selection with Graph Optimization",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2104.04906v1"
+    },
+    "2105.00578": {
+      "abstract": "Graph partitioning has been an important tool to partition the work among several processors to minimize the communication cost and balance the workload. While accelerator-based supercomputers are emerging to be the standard, the use of graph partitioning becomes even more important as applications are rapidly moving to these architectures. However, there is no distributed-memory parallel, multi-GPU graph partitioner available for applications. We developed a spectral graph partitioner, Sphynx, using the portable, accelerator-friendly stack of the Trilinos framework. In Sphynx, we allow using different preconditioners and exploit their unique advantages. We use Sphynx to systematically evaluate the various algorithmic choices in spectral partitioning with a focus on the GPU performance. We perform those evaluations on two distinct classes of graphs: regular (such as meshes, matrices from finite element methods) and irregular (such as social networks and web graphs), and show that different settings and preconditioners are needed for these graph classes. The experimental results on the Summit supercomputer show that Sphynx is the fastest alternative on irregular graphs in an application-friendly setting and obtains a partitioning quality close to ParMETIS on regular graphs. When compared to nvGRAPH on a single GPU, Sphynx is faster and obtains better balance and better quality partitions. Sphynx provides a good and robust partitioning method across a wide range of graphs for applications looking for a GPU-based partitioner.",
+      "abstract_date": "2021-05-02",
+      "abstract_url": "https://arxiv.org/abs/2105.00578v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:15:23.873607+00:00",
+      "authors": [
+        "Acer, Seher",
+        "Boman, Erik G",
+        "Glusa, Christian A",
+        "Rajamanickam, Sivasankaran"
+      ],
+      "body_date": "2021-05-02",
+      "body_receipt": "7c8039c976f0f92071559eaf8e9a505350bc9dc96bd42a050d74d72b6d9fbe56",
+      "body_status": "available",
+      "byte_size": 278438,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2021-05-02",
+      "format": "html",
+      "id": "2105.00578",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "186d338b425b5a39625144669304a00b95c35d2cd918b26ec85ed33e543bb8b0",
+      "metadata_status": "available",
+      "receipts": [
+        "8123ee670341524d857e8cc2724e119b8b3c4fa16cc3d7acb6a57cd35c915765",
+        "7c8039c976f0f92071559eaf8e9a505350bc9dc96bd42a050d74d72b6d9fbe56"
+      ],
+      "sha256": "1c86aaeb7d7a119cc986129bcf768183b15602c7ab84d022df8f89d934b531ba",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Sphynx: a parallel multi-GPU graph partitioner for distributed-memory systems",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2105.00578v1"
+    },
+    "2105.15187": {
+      "abstract": "The (non-uniform) sparsest cut problem is the following graph-partitioning problem: given a \"supply\" graph, and demands on pairs of vertices, delete some subset of supply edges to minimize the ratio of the supply edges cut to the total demand of the pairs separated by this deletion. Despite much effort, there are only a handful of nontrivial classes of supply graphs for which constant-factor approximations are known. We consider the problem for planar graphs, and give a $(2+\\varepsilon)$-approximation algorithm that runs in quasipolynomial time. Our approach defines a new structural decomposition of an optimal solution using a \"patching\" primitive. We combine this decomposition with a Sherali-Adams-style linear programming relaxation of the problem, which we then round. This should be compared with the polynomial-time approximation algorithm of Rao (1999), which uses the metric linear programming relaxation and $\\ell_1$-embeddings, and achieves an $O(\\sqrt{\\log n})$-approximation in polynomial time.",
+      "abstract_date": "2021-05-31",
+      "abstract_url": "https://arxiv.org/abs/2105.15187v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:15:30.418698+00:00",
+      "authors": [
+        "Cohen-Addad, Vincent",
+        "Gupta, Anupam",
+        "Klein, Philip N.",
+        "Li, Jason"
+      ],
+      "body_date": "2021-05-31",
+      "body_receipt": "f11ebe220d88f4c011bed610b94e64c22f29d91d3325e13536fbdfb05223801c",
+      "body_status": "available",
+      "byte_size": 816007,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2021-05-31",
+      "format": "html",
+      "id": "2105.15187",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "31c394eddfd5b416994f553594f7e64716749be31556860269b4654704c21f46",
+      "metadata_status": "available",
+      "receipts": [
+        "c8e796cf35c8459e3f51c0c41031b76c4255d1bda13fc3372fd9ff940b1137ac",
+        "f11ebe220d88f4c011bed610b94e64c22f29d91d3325e13536fbdfb05223801c"
+      ],
+      "sha256": "d6e401c47509fe9414440eab61d8d968fe8f2eb0f1a0eb3c58336199481df9a9",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "A Quasipolynomial $(2+\\varepsilon)$-Approximation for Planar Sparsest Cut",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2105.15187v1"
+    },
+    "2106.04489": {
+      "abstract": "State-of-the-art parameter-efficient fine-tuning methods rely on introducing adapter modules between the layers of a pretrained language model. However, such modules are trained separately for each task and thus do not enable sharing information across tasks. In this paper, we show that we can learn adapter parameters for all layers and tasks by generating them using shared hypernetworks, which condition on task, adapter position, and layer id in a transformer model. This parameter-efficient multi-task learning framework allows us to achieve the best of both worlds by sharing knowledge across tasks via hypernetworks while enabling the model to adapt to each individual task through task-specific adapters. Experiments on the well-known GLUE benchmark show improved performance in multi-task learning while adding only 0.29% parameters per task. We additionally demonstrate substantial performance improvements in few-shot domain generalization across a variety of tasks. Our code is publicly available in https://github.com/rabeehk/hyperformer.",
+      "abstract_date": "2021-06-08",
+      "abstract_url": "https://arxiv.org/abs/2106.04489v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T12:47:18.449427+00:00",
+      "authors": [
+        "Mahabadi, Rabeeh Karimi",
+        "Ruder, Sebastian",
+        "Dehghani, Mostafa",
+        "Henderson, James"
+      ],
+      "body_date": "2021-06-08",
+      "body_receipt": "67ca674f67f98a3d4dc854a3e1e78cfb588d5219cbbf0fa6a69b475a70befc1e",
+      "body_status": "available",
+      "byte_size": 285114,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-02": "2021-06-16"
+      },
+      "doi": null,
+      "first_public_date": "2021-06-08",
+      "format": "html",
+      "id": "2106.04489",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "21e7bb0c8b7c7ff62033281d55ddcc2c4242fe263512f3c8dca9661cdb32308d",
+      "metadata_status": "available",
+      "receipts": [
+        "678c3e39b75aea0bf5096c706fcab94f85b99de1c0f7ba5870bf68aff68d6db9",
+        "67ca674f67f98a3d4dc854a3e1e78cfb588d5219cbbf0fa6a69b475a70befc1e"
+      ],
+      "sha256": "fbfd745114f0ba1fbc8b2c57017b4ccff6fb892c5d93890cf5810210f3ed707c",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Parameter-efficient Multi-task Fine-tuning for Transformers via Shared Hypernetworks",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2106.04489v1"
+    },
+    "2106.04647": {
+      "abstract": "Adapting large-scale pretrained language models to downstream tasks via fine-tuning is the standard method for achieving state-of-the-art performance on NLP benchmarks. However, fine-tuning all weights of models with millions or billions of parameters is sample-inefficient, unstable in low-resource settings, and wasteful as it requires storing a separate copy of the model for each task. Recent work has developed parameter-efficient fine-tuning methods, but these approaches either still require a relatively large number of parameters or underperform standard fine-tuning. In this work, we propose Compacter, a method for fine-tuning large-scale language models with a better trade-off between task performance and the number of trainable parameters than prior work. Compacter accomplishes this by building on top of ideas from adapters, low-rank optimization, and parameterized hypercomplex multiplication layers. Specifically, Compacter inserts task-specific weight matrices into a pretrained model's weights, which are computed efficiently as a sum of Kronecker products between shared ``slow'' weights and ``fast'' rank-one matrices defined per Compacter layer. By only training 0.047% of a pretrained model's parameters, Compacter performs on par with standard fine-tuning on GLUE and outperforms fine-tuning in low-resource settings. Our code is publicly available in https://github.com/rabeehk/compacter/",
+      "abstract_date": "2021-06-08",
+      "abstract_url": "https://arxiv.org/abs/2106.04647v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T12:47:31.036145+00:00",
+      "authors": [
+        "Mahabadi, Rabeeh Karimi",
+        "Henderson, James",
+        "Ruder, Sebastian"
+      ],
+      "body_date": "2021-06-08",
+      "body_receipt": "37a08f58be951ff6ba6f07980b7f42e1c32e5e50376db62198921d1c6edb04cc",
+      "body_status": "available",
+      "byte_size": 310606,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-02": "2021-06-16"
+      },
+      "doi": null,
+      "first_public_date": "2021-06-08",
+      "format": "html",
+      "id": "2106.04647",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "f89aacac7a89734011774d627077e7e3caab50fc4215d97a925fb074dcc089f2",
+      "metadata_status": "available",
+      "receipts": [
+        "05ce391f55510012cfc1ab2acaa1ed42a2d18149acffd807a38af962747ffb49",
+        "37a08f58be951ff6ba6f07980b7f42e1c32e5e50376db62198921d1c6edb04cc"
+      ],
+      "sha256": "61f1c72f004f55a108b38f80e1e5b60b9bd8fa58432d313d66e1bd57ff4cabbd",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Compacter: Efficient Low-Rank Hypercomplex Adapter Layers",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2106.04647v1"
+    },
+    "2110.15669": {
+      "abstract": "Time-evolving large graph has received attention due to their participation in real-world applications such as social networks and PageRank calculation. It is necessary to partition a large-scale dynamic graph in a streaming manner to overcome the memory bottleneck while partitioning the computational load. Reducing network communication and balancing the load between the partitions are the criteria to achieve effective run-time performance in graph partitioning. Moreover, an optimal resource allocation is needed to utilise the resources while catering the graph streams into the partitions. A number of existing partitioning algorithms (ADP, LogGP and LEOPARD) have been proposed to address the above problem. However, these partitioning methods are incapable of scaling the resources and handling the stream of data in real-time. In this study, we propose a dynamic graph partitioning method called Scalable Dynamic Graph Partitioner (SDP) using the streaming partitioning technique. The SDP contributes a novel vertex assigning method, communication-aware balancing method, and a scaling technique to produce an efficient dynamic graph partitioner. Experiment results show that the proposed method achieves up to 90% reduction of communication cost and 60%-70% balancing the load dynamically, compared with previous algorithms. Moreover, the proposed algorithm significantly reduces the execution time during partitioning.",
+      "abstract_date": "2021-10-29",
+      "abstract_url": "https://arxiv.org/abs/2110.15669v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:15:37.131030+00:00",
+      "authors": [
+        "Patwary, Md Anwarul Kaium",
+        "Garg, Saurabh",
+        "Battula, Sudheer Kumar",
+        "Kang, Byeong"
+      ],
+      "body_date": "2021-10-29",
+      "body_receipt": "feca7038eaab655647853f5d1ff4b53535b10f1d831f03f49cf85351b8e35844",
+      "body_status": "available",
+      "byte_size": 268439,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2021-10-29",
+      "format": "html",
+      "id": "2110.15669",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "0fb05fc30e4a28931d80628b641f79d485f33b34190b326795efd46ab12cdcd0",
+      "metadata_status": "available",
+      "receipts": [
+        "4847637626c2cce21ebb56f942c1dbe4efef81c825af816b40e4b4978dcb596f",
+        "feca7038eaab655647853f5d1ff4b53535b10f1d831f03f49cf85351b8e35844"
+      ],
+      "sha256": "fdf2c4276c202fe0cb27f0b103c6140d92afd045fe4c13746bc0870e10dbbedd",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "SDP: Scalable Real-time Dynamic Graph Partitioner",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2110.15669v1"
+    },
+    "2111.02759": {
+      "abstract": "Demands are increasing to measure per-flow statistics in the data plane of high-speed switches. Measuring flows with exact counting is infeasible due to processing and memory constraints, but a sketch is a promising candidate for collecting approximately per-flow statistics in data plane in real-time. Among them, Count-Min sketch is a versatile tool to measure spectral density of high volume data using a small amount of memory and low processing overhead. Due to its simplicity and versatility, Count-Min sketch and its variants have been adopted in many works as a stand alone or even as a supporting measurement tool. However, Count-Min's estimation accuracy is limited owing to its data structure not fully accommodating Zipfian distribution and the indiscriminate update algorithm without considering a counter value. This in turn degrades the accuracy of heavy hitter, heavy changer, cardinality, and entropy. To enhance measurement accuracy of Count-Min, there have been many and various attempts. One of the most notable approaches is to cascade multiple sketches in a sequential manner so that either mouse or elephant flows should be filtered to separate elephants from mouse flows such as Elastic sketch (an elephant filter leveraging TCAM + Count-Min) and FCM sketch (Count-Min-based layered mouse filters). In this paper, we first show that these cascaded filtering approaches adopting a Pyramid-shaped data structure (allocating more counters for mouse flows) still suffer from under-utilization of memory, which gives us a room for better estimation. To this end, we are facing two challenges: one is (a) how to make Count-Min's data structure accommodate more effectively Zipfian distribution, and the other is (b) how to make update and query work without delaying packet processing in the switch's data plane. Count-Less adopts a different combination ...",
+      "abstract_date": "2021-11-04",
+      "abstract_url": "https://arxiv.org/abs/2111.02759v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:15:42.683847+00:00",
+      "authors": [
+        "Kim, SunYoung",
+        "Jung, Changhun",
+        "Jang, RhongHo",
+        "Mohaisen, David",
+        "Nyang, DaeHun"
+      ],
+      "body_date": "2021-11-04",
+      "body_receipt": "af8bd1880646a13cc60bdb10ddf03c34250980b4a11e83bed410eac959d39aa1",
+      "body_status": "available",
+      "byte_size": 322688,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2021-11-04",
+      "format": "html",
+      "id": "2111.02759",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "bae5841d2cebce4f7999b00961f0dec35833da77100866233f23e5f06159bd56",
+      "metadata_status": "available",
+      "receipts": [
+        "1a485dc01f2832d853e9a43ee7977542a87b841da163a8405de344299b1e42a1",
+        "af8bd1880646a13cc60bdb10ddf03c34250980b4a11e83bed410eac959d39aa1"
+      ],
+      "sha256": "f7be069d93c169c432b3cb4c3cf51432fa4858f529380cd3db671ecc4563f6d2",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Count-Less: A Counting Sketch for the Data Plane of High Speed Switches",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2111.02759v1"
+    },
+    "2112.08541": {
+      "abstract": "Graph neural networks (GNNs) have extended the success of deep neural networks (DNNs) to non-Euclidean graph data, achieving ground-breaking performance on various tasks such as node classification and graph property prediction. Nonetheless, existing systems are inefficient to train large graphs with billions of nodes and edges with GPUs. The main bottlenecks are the process of preparing data for GPUs - subgraph sampling and feature retrieving. This paper proposes BGL, a distributed GNN training system designed to address the bottlenecks with a few key ideas. First, we propose a dynamic cache engine to minimize feature retrieving traffic. By a co-design of caching policy and the order of sampling, we find a sweet spot of low overhead and high cache hit ratio. Second, we improve the graph partition algorithm to reduce cross-partition communication during subgraph sampling. Finally, careful resource isolation reduces contention between different data preprocessing stages. Extensive experiments on various GNN models and large graph datasets show that BGL significantly outperforms existing GNN training systems by 20.68x on average.",
+      "abstract_date": "2021-12-16",
+      "abstract_url": "https://arxiv.org/abs/2112.08541v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T12:46:47.464145+00:00",
+      "authors": [
+        "Liu, Tianfeng",
+        "Chen, Yangrui",
+        "Li, Dan",
+        "Wu, Chuan",
+        "Zhu, Yibo",
+        "He, Jun",
+        "Peng, Yanghua",
+        "Chen, Hongzheng",
+        "Chen, Hongzhi",
+        "Guo, Chuanxiong"
+      ],
+      "body_date": "2021-12-16",
+      "body_receipt": "0e04bb9e5cf9d3df3142afb01c5762574f48dcb7e961f0492e06cc138174dbea",
+      "body_status": "available",
+      "byte_size": 239988,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dsgnn": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2021-12-16",
+      "format": "html",
+      "id": "2112.08541",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "74b08c1ae7a5db965f2d0b8c7fbc75a5fad3fbb87d6062cee13e06bd54b8678f",
+      "metadata_status": "available",
+      "receipts": [
+        "9a16199bd64232cd3b003547a8c91801a075f16915fea4183e90e62248fb87ba",
+        "0e04bb9e5cf9d3df3142afb01c5762574f48dcb7e961f0492e06cc138174dbea"
+      ],
+      "sha256": "4821d8747e0f3c995b3466cac864da4f1b13116a9c5d4a88251c9def25a59126",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "BGL: GPU-Efficient GNN Training by Optimizing Graph Data I/O and Preprocessing",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2112.08541v1"
+    },
+    "2201.12876": {
+      "abstract": "As Android malware is growing and evolving, deep learning has been introduced into malware detection, resulting in great effectiveness. Recent work is considering hybrid models and multi-view learning. However, they use only simple features, limiting the accuracy of these approaches in practice. In this paper, we propose DeepCatra, a multi-view learning approach for Android malware detection, whose model consists of a bidirectional LSTM (BiLSTM) and a graph neural network (GNN) as subnets. The two subnets rely on features extracted from statically computed call traces leading to critical APIs derived from public vulnerabilities. For each Android app, DeepCatra first constructs its call graph and computes call traces reaching critical APIs. Then, temporal opcode features used by the BiLSTM subnet are extracted from the call traces, while flow graph features used by the GNN subnet are constructed from all the call traces and inter-component communications. We evaluate the effectiveness of DeepCatra by comparing it with several state-of-the-art detection approaches. Experimental results on over 18,000 real-world apps and prevalent malware show that DeepCatra achieves considerable improvement, e.g., 2.7% to 14.6% on F1-measure, which demonstrates the feasibility of DeepCatra in practice.",
+      "abstract_date": "2022-01-30",
+      "abstract_url": "https://arxiv.org/abs/2201.12876v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:15:48.835980+00:00",
+      "authors": [
+        "Wu, Yafei",
+        "Shi, Jian",
+        "Wang, Peicheng",
+        "Zeng, Dongrui",
+        "Sun, Cong"
+      ],
+      "body_date": "2022-01-30",
+      "body_receipt": "8c0ac6cf37c80661877e254c6cd0434fed1f2d6af2ff89b8badc47de4937771a",
+      "body_status": "available",
+      "byte_size": 297884,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dsgnn": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2022-01-30",
+      "format": "html",
+      "id": "2201.12876",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "c280519ce2d55db78288b6d38b2ae53d6b51befbcaf21a51b64e7e691e766827",
+      "metadata_status": "available",
+      "receipts": [
+        "ce38ff52abed5f4a21440892385d32df5b33cf0af303d641755e68e127faa6b6",
+        "8c0ac6cf37c80661877e254c6cd0434fed1f2d6af2ff89b8badc47de4937771a"
+      ],
+      "sha256": "6372cc9eef9465582f6c014fb4158e239700461613a9c4167b662e281445f22a",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "DeepCatra: Learning Flow- and Graph-based Behaviors for Android Malware Detection",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2201.12876v1"
+    },
+    "2202.00394": {
+      "abstract": "Partitioning a graph into balanced blocks such that few edges run between blocks is a key problem for large-scale distributed processing. A current trend for partitioning huge graphs are streaming algorithms, which use low computational resources. In this work, we present a shared-memory streaming multi-recursive partitioning scheme that performs recursive multi-sections on the fly without knowing the overall input graph. Our approach has a considerably lower running time complexity in comparison with state-of-the-art non-buffered one-pass partitioning algorithms for the standard graph partitioning case. Moreover, if the topology of a distributed system is known, it is possible to further optimize the communication costs by mapping partitions onto processing elements. Our experiments indicate that our algorithm is both faster and produces better process mappings than competing tools. In case of graph partitioning, our framework is up to two orders of magnitude faster at the cost of 5% more cut edges compared to Fennel.",
+      "abstract_date": "2022-02-01",
+      "abstract_url": "https://arxiv.org/abs/2202.00394v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:15:54.964535+00:00",
+      "authors": [
+        "Faraj, Marcelo Fonseca",
+        "Schulz, Christian"
+      ],
+      "body_date": "2022-02-01",
+      "body_receipt": "e094495ccb7220aeef03a7b450ae6fc3d7ef902562daf62652d480433abd38f0",
+      "body_status": "available",
+      "byte_size": 280513,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2022-02-01",
+      "format": "html",
+      "id": "2202.00394",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "1f59f91b3fb6145f8078c763619102d90fac8b2f262063053796baa254271a31",
+      "metadata_status": "available",
+      "receipts": [
+        "3f99fab559f3954ab0f659ec990a89860bac84c38b9bc94c3cdf8e27642eee12",
+        "e094495ccb7220aeef03a7b450ae6fc3d7ef902562daf62652d480433abd38f0"
+      ],
+      "sha256": "6fafc35f6d7951bcb8aeaa6d761a13df72a4b15ae6bcd06381d3ad9af97b36cd",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Recursive Multi-Section on the Fly: Shared-Memory Streaming Algorithms for Hierarchical Graph Partitioning and Process Mapping",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2202.00394v1"
+    },
+    "2203.10983": {
+      "abstract": "Graph Convolutional Networks (GCNs) have emerged as the state-of-the-art method for graph-based learning tasks. However, training GCNs at scale is still challenging, hindering both the exploration of more sophisticated GCN architectures and their applications to real-world large graphs. While it might be natural to consider graph partition and distributed training for tackling this challenge, this direction has only been slightly scratched the surface in the previous works due to the limitations of existing designs. In this work, we first analyze why distributed GCN training is ineffective and identify the underlying cause to be the excessive number of boundary nodes of each partitioned subgraph, which easily explodes the memory and communication costs for GCN training. Furthermore, we propose a simple yet effective method dubbed BNS-GCN that adopts random Boundary-Node-Sampling to enable efficient and scalable distributed GCN training. Experiments and ablation studies consistently validate the effectiveness of BNS-GCN, e.g., boosting the throughput by up to 16.2x and reducing the memory usage by up to 58%, while maintaining a full-graph accuracy. Furthermore, both theoretical and empirical analysis show that BNS-GCN enjoys a better convergence than existing sampling-based methods. We believe that our BNS-GCN has opened up a new paradigm for enabling GCN training at scale. The code is available at https://github.com/RICE-EIC/BNS-GCN.",
+      "abstract_date": "2022-03-21",
+      "abstract_url": "https://arxiv.org/abs/2203.10983v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:16:01.264027+00:00",
+      "authors": [
+        "Wan, Cheng",
+        "Li, Youjie",
+        "Li, Ang",
+        "Kim, Nam Sung",
+        "Lin, Yingyan"
+      ],
+      "body_date": "2022-03-21",
+      "body_receipt": "a01eb520aab786d3e5c1c203c30dd3d9a004e36d4a13e9398ec3582e4251be21",
+      "body_status": "available",
+      "byte_size": 354301,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2022-03-21",
+      "format": "html",
+      "id": "2203.10983",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "3067f0bd015703c25168c79e532c87b0a90850316b838f157883260c12c69faf",
+      "metadata_status": "available",
+      "receipts": [
+        "2f1ddaf1e86a41dbce2d475051f253112729ba1952abde8aa59fd79ff0f74611",
+        "a01eb520aab786d3e5c1c203c30dd3d9a004e36d4a13e9398ec3582e4251be21"
+      ],
+      "sha256": "02a99ee3c4422ec3f2ff80e2aa3b223829e6d326bcd246ff6413b11b41de65dd",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "BNS-GCN: Efficient Full-Graph Training of Graph Convolutional Networks with Boundary Node Sampling",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2203.10983v1"
+    },
+    "2203.14549": {
+      "abstract": "Count-Min Sketch with Conservative Updates (CMS-CU) is a popular algorithm to approximately count items' appearances in a data stream. Despite CMS-CU's widespread adoption, the theoretical analysis of its performance is still wanting because of its inherent difficulty. In this paper, we propose a novel approach to study CMS-CU and derive new upper bounds on the expected value and the CCDF of the estimation error under an i.i.d. request process. Our formulas can be successfully employed to derive improved estimates for the precision of heavy-hitter detection methods and improved configuration rules for CMS-CU. The bounds are evaluated both on synthetic and real traces.",
+      "abstract_date": "2022-03-28",
+      "abstract_url": "https://arxiv.org/abs/2203.14549v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:16:07.322607+00:00",
+      "authors": [
+        "Mazziane, Younes Ben",
+        "Alouf, Sara",
+        "Neglia, Giovanni"
+      ],
+      "body_date": "2022-03-28",
+      "body_receipt": "34c6b8d56a8554151d3c1c8228b620080923dda9bef62b9a5da0ca6cdd911065",
+      "body_status": "available",
+      "byte_size": 263709,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2022-03-28",
+      "format": "html",
+      "id": "2203.14549",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "7e2f3c597935344ab807ae08451aea17ee4ea179062d539e0504fb51666abec0",
+      "metadata_status": "available",
+      "receipts": [
+        "547ca6b2fe7662f23016545c84bb11185833d5d3772a2c3d831eb2732fb5cae9",
+        "34c6b8d56a8554151d3c1c8228b620080923dda9bef62b9a5da0ca6cdd911065"
+      ],
+      "sha256": "1d976de667a46c1fae51f821fed41a49814d668f797761aae41bead11ad0268b",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "A Formal Analysis of the Count-Min Sketch with Conservative Updates",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2203.14549v1"
+    },
+    "2204.00650": {
+      "abstract": "Frequency estimation of elements is an important task for summarizing data streams and machine learning applications. The problem is often addressed by using streaming algorithms with sublinear space data structures. These algorithms allow processing of large data while using limited data storage. Commonly used streaming algorithms, such as count-min sketch, have many advantages, but do not take into account properties of a data stream for performance optimization. In the present paper we introduce a novel double-hashing algorithm that provides flexibility to optimize streaming algorithms depending on the properties of a given stream. In the double-hashing approach, first a standard streaming algorithm is employed to obtain an estimate of the element frequencies. This estimate is derived using a fraction of the stream and allows identification of the heavy hitters. Next, it uses a modified hash table where the heavy hitters are mapped into individual buckets and other stream elements are mapped into the remaining buckets. Finally, the element frequencies are estimated based on the constructed hash table over the entire data stream with any streaming algorithm. We demonstrate on both synthetic data and an internet query log dataset that our approach is capable of improving frequency estimation due to removing heavy hitters from the hashing process and, thus, reducing collisions in the hash table. Our approach avoids employing additional machine learning models to identify heavy hitters and, thus, reduces algorithm complexity and streamlines implementation. Moreover, because it is not dependent on specific features of the stream elements for identifying heavy hitters, it is applicable to a large variety of streams. In addition, we propose a procedure on how to dynamically adjust the proposed double-hashing algorithm when frequencies of the elements in a stream are changing over time.",
+      "abstract_date": "2022-04-01",
+      "abstract_url": "https://arxiv.org/abs/2204.00650v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T12:48:00.996948+00:00",
+      "authors": [
+        "Seleznev, Nikita",
+        "Kumar, Senthil",
+        "Bruss, C. Bayan"
+      ],
+      "body_date": "2022-04-01",
+      "body_receipt": "a5601e924cbf2d8cbe9534cbaccf5a71d55d4b1b5a2e7f31696d37b0905e23c1",
+      "body_status": "available",
+      "byte_size": 1704960,
+      "content_type": "application/pdf",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2022-04-01",
+      "format": "pdf",
+      "id": "2204.00650",
+      "identity_proof": "only_one_version_and_matching_front_title",
+      "metadata_sha256": "418c6b80894949faf3eaf59f72c466e1c762441252d6e6c74135fadb15485a85",
+      "metadata_status": "available",
+      "receipts": [
+        "7959faad679893cd237c1ccc9707a0aa8cc4df7b75eb1b3b51c290453a7427f0",
+        "b35b5c0fa90a7f17d28090efb8319ef138e6b56d6e8dec03ab6dc6c7cc323bf4",
+        "a5601e924cbf2d8cbe9534cbaccf5a71d55d4b1b5a2e7f31696d37b0905e23c1"
+      ],
+      "sha256": "df25783eb7d0da4b15ec0d6029b20d7f65f9c3f587c6d53d9d7d4d73a427f8cb",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Double-Hashing Algorithm for Frequency Estimation in Data Streams",
+      "version": "v1",
+      "version_url": "https://arxiv.org/pdf/2204.00650v1"
+    },
+    "2204.05258": {
+      "abstract": "Many successful learning algorithms have been recently developed to represent graph-structured data. For example, Graph Neural Networks (GNNs) have achieved considerable successes in various tasks such as node classification, graph classification, and link prediction. However, these methods are highly dependent on the quality of the input graph structure. One used approach to alleviate this problem is to learn the graph structure instead of relying on a manually designed graph. In this paper, we introduce a new graph structure learning approach using multi-view learning, named MV-GSL (Multi-View Graph Structure Learning), in which we aggregate different graph structure learning methods using subspace merging on Grassmann manifold to improve the quality of the learned graph structures. Extensive experiments are performed to evaluate the effectiveness of the proposed method on two benchmark datasets, Cora and Citeseer. Our experiments show that the proposed method has promising performance compared to single and other combined graph structure learning methods.",
+      "abstract_date": "2022-04-11",
+      "abstract_url": "https://arxiv.org/abs/2204.05258v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:16:13.497704+00:00",
+      "authors": [
+        "Ghiasi, Razieh",
+        "Amirkhani, Hossein",
+        "Bosaghzadeh, Alireza"
+      ],
+      "body_date": "2022-04-11",
+      "body_receipt": "502de3aa21f26cde0e55035578ffb0a9389a1999d3fc1dda9dd968ba523eea55",
+      "body_status": "available",
+      "byte_size": 212566,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dsgnn": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2022-04-11",
+      "format": "html",
+      "id": "2204.05258",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "b3773c550bea2b7a7f1d7c05b7719dc191da1a854a8690063677dd2ba0f87a1e",
+      "metadata_status": "available",
+      "receipts": [
+        "2103b3f9a28e58275421763b32ba396110a7dbaf2e495d697b9292588c018aba",
+        "502de3aa21f26cde0e55035578ffb0a9389a1999d3fc1dda9dd968ba523eea55"
+      ],
+      "sha256": "3d88faa200870a8270507827df61f1802ace061d9dcc72f4b7cdbc5c551db911",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Multi-view graph structure learning using subspace merging on Grassmann manifold",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2204.05258v1"
+    },
+    "2208.13669": {
+      "abstract": "Multi-view learning has progressed rapidly in recent years. Although many previous studies assume that each instance appears in all views, it is common in real-world applications for instances to be missing from some views, resulting in incomplete multi-view data. To tackle this problem, we propose a novel Latent Heterogeneous Graph Network (LHGN) for incomplete multi-view learning, which aims to use multiple incomplete views as fully as possible in a flexible manner. By learning a unified latent representation, a trade-off between consistency and complementarity among different views is implicitly realized. To explore the complex relationship between samples and latent representations, a neighborhood constraint and a view-existence constraint are proposed, for the first time, to construct a heterogeneous graph. Finally, to avoid any inconsistencies between training and test phase, a transductive learning technique is applied based on graph learning for classification tasks. Extensive experimental results on real-world datasets demonstrate the effectiveness of our model over existing state-of-the-art approaches.",
+      "abstract_date": "2022-08-29",
+      "abstract_url": "https://arxiv.org/abs/2208.13669v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:16:19.924874+00:00",
+      "authors": [
+        "Zhu, Pengfei",
+        "Yao, Xinjie",
+        "Wang, Yu",
+        "Cao, Meng",
+        "Hui, Binyuan",
+        "Zhao, Shuai",
+        "Hu, Qinghua"
+      ],
+      "body_date": "2022-08-29",
+      "body_receipt": "1eb351ed52fe83b04d64327c45bf3568997dbfa175657626d7a708baf949bf16",
+      "body_status": "available",
+      "byte_size": 433823,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dsgnn": "2023-04-07"
+      },
+      "doi": "10.1109/TMM.2022.3154592",
+      "first_public_date": "2022-08-29",
+      "format": "html",
+      "id": "2208.13669",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "c0fac4950e049562eb5562225b063052fcb3371b796fb4062376dd093ea19517",
+      "metadata_status": "available",
+      "receipts": [
+        "e2083940140444f348de099adf607994020cafcd4d890d44be5789bcd9e46286",
+        "1eb351ed52fe83b04d64327c45bf3568997dbfa175657626d7a708baf949bf16"
+      ],
+      "sha256": "5fb08d1375149f5c8873fc0b3fb72743335122ccc5109f4fc743ea6b77ef839b",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "Latent Heterogeneous Graph Network for Incomplete Multi-View Learning",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2208.13669v1"
+    },
+    "2212.05009": {
+      "abstract": "Graph Convolutional Networks (GCNs) are extensively utilized for deep learning on graphs. The large data sizes of graphs and their vertex features make scalable training algorithms and distributed memory systems necessary. Since the convolution operation on graphs induces irregular memory access patterns, designing a memory- and communication-efficient parallel algorithm for GCN training poses unique challenges. We propose a highly parallel training algorithm that scales to large processor counts. In our solution, the large adjacency and vertex-feature matrices are partitioned among processors. We exploit the vertex-partitioning of the graph to use non-blocking point-to-point communication operations between processors for better scalability. To further minimize the parallelization overheads, we introduce a sparse matrix partitioning scheme based on a hypergraph partitioning model for full-batch training. We also propose a novel stochastic hypergraph model to encode the expected communication volume in mini-batch training. We show the merits of the hypergraph model, previously unexplored for GCN training, over the standard graph partitioning model which does not accurately encode the communication costs. Experiments performed on real-world graph datasets demonstrate that the proposed algorithms achieve considerable speedups over alternative solutions. The optimizations achieved on communication costs become even more pronounced at high scalability with many processors. The performance benefits are preserved in deeper GCNs having more layers as well as on billion-scale graphs.",
+      "abstract_date": "2022-12-09",
+      "abstract_url": "https://arxiv.org/abs/2212.05009v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:16:26.021856+00:00",
+      "authors": [
+        "Demirci, Gunduz Vehbi",
+        "Haldar, Aparajita",
+        "Ferhatosmanoglu, Hakan"
+      ],
+      "body_date": "2022-12-09",
+      "body_receipt": "03a7829ae4a3a35326b5deffa639ffc34c3d56f49f0af6fef2bada4c5dcad8ce",
+      "body_status": "available",
+      "byte_size": 463974,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2022-12-09",
+      "format": "html",
+      "id": "2212.05009",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "2b34dd40e361ebb1f0303b8ab0df8384b4064fb5569ec91633e54276a4a49181",
+      "metadata_status": "available",
+      "receipts": [
+        "191f9f14f9eea712bc50409e8e9914645b3514ccf6aeae9e983238c4dbb8b89b",
+        "03a7829ae4a3a35326b5deffa639ffc34c3d56f49f0af6fef2bada4c5dcad8ce"
+      ],
+      "sha256": "bb426995580e4ce963ee41ce04ab63ce9a4df5191e34c07ea941268877bb0e02",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Scalable Graph Convolutional Network Training on Distributed-Memory Systems",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2212.05009v1"
+    },
+    "2301.11608": {
+      "abstract": "Learning to represent free text is a core task in many clinical machine learning (ML) applications, as clinical text contains observations and plans not otherwise available for inference. State-of-the-art methods use large language models developed with immense computational resources and training data; however, applying these models is challenging because of the highly varying syntax and vocabulary in clinical free text. Structured information such as International Classification of Disease (ICD) codes often succinctly abstracts the most important facts of a clinical encounter and yields good performance, but is often not as available as clinical text in real-world scenarios. We propose a \\textbf{multi-view learning framework} that jointly learns from codes and text to combine the availability and forward-looking nature of text and better performance of ICD codes. The learned text embeddings can be used as inputs to predictive algorithms independent of the ICD codes during inference. Our approach uses a Graph Neural Network (GNN) to process ICD codes, and Bi-LSTM to process text. We apply Deep Canonical Correlation Analysis (DCCA) to enforce the two views to learn a similar representation of each patient. In experiments using planned surgical procedure text, our model outperforms BERT models fine-tuned to clinical data, and in experiments using diverse text in MIMIC-III, our model is competitive to a fine-tuned BERT at a tiny fraction of its computational effort.",
+      "abstract_date": "2023-01-27",
+      "abstract_url": "https://arxiv.org/abs/2301.11608v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:16:32.001268+00:00",
+      "authors": [
+        "Kong, Lecheng",
+        "King, Christopher",
+        "Fritz, Bradley",
+        "Chen, Yixin"
+      ],
+      "body_date": "2023-01-27",
+      "body_receipt": "79ada19871032c25c30720b2f5d9259aaec03d7d43d93c840d81f7bc7500b43a",
+      "body_status": "available",
+      "byte_size": 212737,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dsgnn": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2023-01-27",
+      "format": "html",
+      "id": "2301.11608",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "682c4483879bfec2e2775dba1a0673a56992ffb10c1e519afc74184ca5f9843c",
+      "metadata_status": "available",
+      "receipts": [
+        "493a528ea44b42cbd2f87d26911265d13debbdbb8be9e958aa6954b365a7cf32",
+        "79ada19871032c25c30720b2f5d9259aaec03d7d43d93c840d81f7bc7500b43a"
+      ],
+      "sha256": "ec24aa99a3d544fba1057cb3f4e6422f5f552c5da785eae1ad32816079049ddf",
+      "submission_versions": [
+        "1"
+      ],
+      "title": "A Multi-View Joint Learning Framework for Embedding Clinical Codes and Text Using Graph Neural Networks",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2301.11608v1"
+    }
+  }
+}

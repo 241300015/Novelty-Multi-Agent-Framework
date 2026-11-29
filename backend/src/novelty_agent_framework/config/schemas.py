@@ -44,6 +44,7 @@ class ModelProfileConfig(ConfigModel):
     base_url: str
     model: str
     api_key_env: str | None = None
+    service_tier: Literal["default"] | None = None
     context_window: int = Field(gt=0)
     timeout_seconds: float = Field(default=60.0, gt=0)
     capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)

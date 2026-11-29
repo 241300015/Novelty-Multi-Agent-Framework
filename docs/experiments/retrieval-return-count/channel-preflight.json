@@ -1,0 +1,39 @@
+{
+  "purpose": "Model availability and public price verification before the downstream pilot",
+  "checked_at_utc": "2026-11-29T15:11:34.009234+00:00",
+  "api_probe": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/models/gpt-6-luna",
+    "http_status": 200,
+    "requested_model": "gpt-6-luna",
+    "returned_id_matches": true,
+    "model_completion_requests": 0,
+    "document_payloads_sent": 0
+  },
+  "pricing": {
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "verified_on": "2026-11-29",
+    "currency": "USD",
+    "unit_tokens": 1000000,
+    "tier": "Standard",
+    "uncached_input": 0.1,
+    "cached_input": 0.01,
+    "cache_write_input": 0.125,
+    "output": 0.5,
+    "long_context": {
+      "input_tokens_strictly_above": 272000,
+      "uncached_input": 0.2,
+      "cached_input": 0.02,
+      "cache_write_input": 0.25,
+      "output": 0.75
+    },
+    "scope": "Official public Standard rates. Actual returned tier and actual usage must be recorded per generation."
+  },
+  "local_limit_check": {
+    "process_or_project_dotenv_monetary_cap": "absent",
+    "archived_main_validation_profile_monetary_cap": "absent",
+    "scope": "The existing workflow profile was inspected. Costs, amount or spending limits supplied in later experiment configuration must still be enforced.",
+    "account_balance": "not_queried",
+    "organization_dashboard_limit": "not_queried"
+  }
+}

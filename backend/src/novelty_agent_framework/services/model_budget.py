@@ -55,12 +55,15 @@ class RunModelBudget:
                               if isinstance(payload, dict) else None)
                 if type(max_output) is not int or max_output < 1:
                     raise ModelCallBudgetExceeded("run budget requires a bounded output token limit")
-                rates, _ = self.pricing._select_rates(self.pricing.models.get(event.model), event.started_at)
+                body = json.dumps(payload, ensure_ascii=False).encode()
+                rates, _ = self.pricing._select_rates(self.pricing.models.get(event.model), event.started_at,
+                                                     input_tokens=len(body))
                 if rates is None:
                     raise ModelCallBudgetExceeded("run budget has no price for this model")
-                body = json.dumps(payload, ensure_ascii=False).encode()
                 # UTF-8 byte count is a conservative input-token estimate for this model family.
-                reserve = (Decimal(len(body)) * Decimal(str(rates["input"]))
+                input_rate = max(Decimal(str(rates["input"])),
+                                 Decimal(str(rates.get("cache_write_input", rates["input"]))))
+                reserve = (Decimal(len(body)) * input_rate
                            + Decimal(max_output) * Decimal(str(rates["output"]))) \
                           / Decimal(self.pricing.unit_tokens)
                 if ((self.max_attempts is not None and len(self._attempts) >= self.max_attempts)

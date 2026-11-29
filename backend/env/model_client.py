@@ -93,6 +93,7 @@ class ModelCallEvent:
     details: Mapping[str, Any] = field(default_factory=dict)
     # Provider consumption can be known before choices/tool arguments validate.
     provider_usage: Mapping[str, Any] | None = None
+    provider_response: Mapping[str, Any] | None = None
 
 
 ModelCallObserver = Callable[[ModelCallEvent], None]
@@ -469,13 +470,14 @@ class OpenAICompatibleChatClient:
         )
 
         def milestone(phase: str, *, provider_usage: Mapping[str, Any] | None = None,
+                      provider_response: Mapping[str, Any] | None = None,
                       **details: Any) -> None:
             _emit_model_call(ModelCallEvent(
                 alias=self.profile.alias, provider=self.profile.provider,
                 model=self.profile.model, started_at=datetime.now(timezone.utc),
                 duration_ms=0, message_count=len(messages),
                 call_id=_async_call_id.get() or "", phase=phase, details=details,
-                provider_usage=provider_usage,
+                provider_usage=provider_usage, provider_response=provider_response,
             ))
 
         try:
@@ -489,6 +491,9 @@ class OpenAICompatibleChatClient:
                 raw = json.loads(body.decode("utf-8"))
                 provider_usage = raw.get("usage") if isinstance(raw, Mapping) else None
                 milestone("RESPONSE_PARSED", response_id=raw.get("id") if isinstance(raw, Mapping) else None,
+                          provider_response=raw if isinstance(raw, Mapping) else None,
+                          response_model=raw.get("model") if isinstance(raw, Mapping) else None,
+                          service_tier=raw.get("service_tier") if isinstance(raw, Mapping) else None,
                           usage_available=isinstance(provider_usage, Mapping) and bool(provider_usage),
                           provider_usage=provider_usage if isinstance(provider_usage, Mapping) else None)
         except urllib.error.HTTPError as exc:

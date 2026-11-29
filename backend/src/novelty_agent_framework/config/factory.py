@@ -100,7 +100,8 @@ def build_model_registry(
             context_window=int(raw.get("context_window", 128_000)),
             context_admission=ContextAdmissionConfig(**raw.get("context_admission", {})),
             supported_params=frozenset(raw.get("supported_params", [])),
-            defaults={"timeout_seconds": float(timeout) if timeout else 60.0},
+            defaults={"timeout_seconds": float(timeout) if timeout else 60.0,
+                      **({"service_tier": raw["service_tier"]} if raw.get("service_tier") else {})},
         )
     return ModelRegistry(profiles, fallback_order=MODEL_ORDER)
 

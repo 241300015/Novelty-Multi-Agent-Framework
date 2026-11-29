@@ -1,0 +1,99 @@
+{
+  "id": "evidence-loss-repair-20261130-v1",
+  "historical_base": "470da7c40117eaaa17e020bfbd9619af1c29b834",
+  "production_base": "f02f2ac2f7cf3a0434756f43c8501133aa2264d8",
+  "phase_order": [
+    "historical-diagnosis",
+    "offline-V0-V1-and-builder",
+    "terminal-R0-R1",
+    "conditional-task-pairs"
+  ],
+  "arms": {
+    "R0": "Original terminal Chat Completions body, verified from exact archive.",
+    "R1": "Add only level, description and verify_on_read from frozen planner strategies to the original plan projection. Keep prompt, read set, tool/menu, order, model and budgets."
+  },
+  "terminal": {
+    "max_physical_dispatches": 36,
+    "max_first_drafts": 12,
+    "max_format_repairs_per_replay": 1,
+    "max_quote_corrections_per_replay": 1,
+    "continuing_after_quote_correction_failure": false,
+    "automatic_retries": false,
+    "fallback": false,
+    "network": "Stop before further requests on a second consecutive run-level transport failure; preserve all attempts and unknown cost.",
+    "scenarios": [
+      "sketch",
+      "vit",
+      "dsgnn"
+    ],
+    "repeats": [
+      1,
+      2
+    ],
+    "order": [
+      [
+        "sketch",
+        1,
+        "R0",
+        "R1"
+      ],
+      [
+        "vit",
+        1,
+        "R1",
+        "R0"
+      ],
+      [
+        "dsgnn",
+        1,
+        "R0",
+        "R1"
+      ],
+      [
+        "sketch",
+        2,
+        "R1",
+        "R0"
+      ],
+      [
+        "vit",
+        2,
+        "R0",
+        "R1"
+      ],
+      [
+        "dsgnn",
+        2,
+        "R1",
+        "R0"
+      ]
+    ]
+  },
+  "evaluation": {
+    "rubric": "replay-rubric.json",
+    "labels_excluded_from_requests": true,
+    "verify_exact_source_ranges": true,
+    "independent_blind_first": true,
+    "same_evidence_builder": true,
+    "identity": "Both arms use V1 rerouted on same frozen metadata where applied. Bound verified cards and Validator/adoption are reported separately."
+  },
+  "conditional_gate": {
+    "required_terminal_status": "12 attempts with interpretable evidence or complete zero; technical errors cannot count as wins",
+    "decision": "A predefined positive scenario (Sketch or ViT) must exhibit a paired increase in valid bounded mechanism evidence without a compensating loss across repetitions. The corresponding increase needs confirmation in the second repetition; equivocal ties/reversals are not evidence of a stable change. Across all scenes allow no new unsupported technical assertion or coverage boundary break attributable to R1.",
+    "maximum_runs": 8,
+    "tasks": [
+      "sketch",
+      "vit"
+    ],
+    "repeats": [
+      1,
+      2
+    ],
+    "same_budgets": true
+  },
+  "historical_recovery": {
+    "sketch_FB4_k8": "Keep original truncated checkpoint",
+    "sketch_FB4_k16": "One bounded card continuation only if precise single-card checkpoint exists and remaining budgets are known"
+  },
+  "k_and_planner": "formal defaults out of scope"
+}

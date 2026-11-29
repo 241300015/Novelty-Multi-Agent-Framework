@@ -1,0 +1,163 @@
+{
+  "experiment_id": "evidence-loss-repair-20261130",
+  "base_commit": "470da7c40117eaaa17e020bfbd9619af1c29b834",
+  "currency": "RMB",
+  "usd_to_rmb": 7.2,
+  "paid_api": "OpenAI Chat Completions",
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "model": "gpt-6-luna",
+  "requested_service_tier": "default",
+  "reasoning_effort": "none",
+  "fallback": false,
+  "automatic_transport_retries": false,
+  "fee_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+  "fee_checked_date": "2026-11-30",
+  "pricing_hash": "b16650facb486c5c32b7784dd8aace0258835d87bfccd268ed93141ff12b50cb",
+  "prices_rmb_per_million": {
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-11-29",
+    "usd_to_rmb": 7.2,
+    "note": "Standard API rates converted at a fixed USD/CNY estimate, not a settlement rate. Cache reads/writes are subsets of input tokens.",
+    "default": {
+      "input": 0.72,
+      "cached_input": 0.072,
+      "cache_write_input": 0.9,
+      "output": 3.6
+    },
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 1.44,
+      "cached_input": 0.144,
+      "cache_write_input": 1.8,
+      "output": 5.4
+    }
+  },
+  "historical_calls": "docs/experiments/retrieval-return-count/calls.jsonl",
+  "historical_calls_sha256": "97bebe0001373f6fd636a09570959fbf4eef54f03c1f921ccfa26189cac5b833",
+  "historical_terminal_samples": [
+    {
+      "call_id": "f97810aae857464ca566e4fbd962fbdd",
+      "physical_run_id": "sketch-dbh-FB4-a16a64c18bda-r1",
+      "request_bytes": 22571,
+      "max_output_tokens": 4096,
+      "reserved_charge": 0.0350595,
+      "usage_estimated_charge": 0.00488826
+    },
+    {
+      "call_id": "dc7f59455269475ea6d609f066dbe990",
+      "physical_run_id": "sketch-dbh-FB4-a16a64c18bda-r2",
+      "request_bytes": 22571,
+      "max_output_tokens": 4096,
+      "reserved_charge": 0.0350595,
+      "usage_estimated_charge": 0.00624103
+    },
+    {
+      "call_id": "e4f6f764327e46be9be4c6432614f482",
+      "physical_run_id": "dev-01-A-28f070224ac2-r2",
+      "request_bytes": 33183,
+      "max_output_tokens": 4096,
+      "reserved_charge": 0.0446103,
+      "usage_estimated_charge": 0.00090727
+    },
+    {
+      "call_id": "4146b668e62f43f6bf7dbc42c0f84d08",
+      "physical_run_id": "dsgnn-A-f05325318566-r2",
+      "request_bytes": 21851,
+      "max_output_tokens": 4096,
+      "reserved_charge": 0.0344115,
+      "usage_estimated_charge": 0.00072648
+    }
+  ],
+  "historical_full_task_samples": {
+    "sketch-dbh-FB4-a16a64c18bda-r1": {
+      "attempts": 10,
+      "dispatched": 10,
+      "not_dispatched": 0,
+      "unknown_charge_calls": 0,
+      "known_charge": 0.0370332,
+      "unknown_charge_reserve": 0.0,
+      "reserved_charge": 0.3121956
+    },
+    "sketch-dbh-FB4-a16a64c18bda-r2": {
+      "attempts": 42,
+      "dispatched": 42,
+      "not_dispatched": 0,
+      "unknown_charge_calls": 0,
+      "known_charge": 0.33292716,
+      "unknown_charge_reserve": 0.0,
+      "reserved_charge": 2.5016427
+    },
+    "dev-01-A-28f070224ac2-r1": {
+      "attempts": 18,
+      "dispatched": 18,
+      "not_dispatched": 0,
+      "unknown_charge_calls": 0,
+      "known_charge": 0.09137992,
+      "unknown_charge_reserve": 0.0,
+      "reserved_charge": 0.67203
+    },
+    "dev-01-A-28f070224ac2-r2": {
+      "attempts": 18,
+      "dispatched": 18,
+      "not_dispatched": 0,
+      "unknown_charge_calls": 0,
+      "known_charge": 0.00883447,
+      "unknown_charge_reserve": 0.0,
+      "reserved_charge": 0.67203
+    }
+  },
+  "historical_costs_charged_to_this_experiment": false,
+  "user_cap": "absent",
+  "user_cap_sources": {},
+  "engineering_reservation_cap_rmb": "34.159023900",
+  "active_reservation_cap": "34.159023900",
+  "reservation_rule": "UTF-8 wire bytes at the worst applicable input/cache-write rate plus maximum output tokens. Price long context above 272000. Reservations are cumulative and remain on failed or unknown-usage requests. Usage estimates and actual bills are distinct.",
+  "transport_stop_rule": "Stop new dispatch after two consecutive comparable transport failures. Close an interrupted terminal unit without a format or quote call. No automatic retry or fallback.",
+  "stages": {
+    "terminal": {
+      "physical_runs": 12,
+      "calls_per_run": 3,
+      "physical_calls": 36,
+      "logical_calls": 36,
+      "steps": [
+        "draft",
+        "format_repair",
+        "quote_correction"
+      ],
+      "calls_per_step": 12,
+      "max_request_bytes": 65536,
+      "max_output_tokens": 4096,
+      "reservation_cap_rmb": "2.654208",
+      "estimate_known_rmb_upper_reference": "0.22467708",
+      "basis": "36 maximum-size sends; envelope covers the largest historical final request, restored route metadata, and bounded draft/correction context."
+    },
+    "task": {
+      "physical_runs": 8,
+      "calls_per_run": 320,
+      "physical_calls": 2560,
+      "max_request_bytes": 1050000,
+      "max_output_tokens": 8192,
+      "reservation_cap_rmb": "30.019712400",
+      "estimate_known_rmb_upper_reference": "3.9951259200",
+      "basis": "8 fixed tasks times the largest previous same-task reservation times 1.50. All task calls share the existing amount cap. No task begins without a positive, complete terminal decision."
+    },
+    "reviewer_recovery": {
+      "physical_runs": 1,
+      "calls_per_run": 13,
+      "physical_calls": 13,
+      "reviewer_calls_remaining": 7,
+      "reviewer_read_characters_remaining": 56000,
+      "point_summary_calls_maximum": 6,
+      "max_request_bytes": 1050000,
+      "max_output_tokens": 8192,
+      "reservation_cap_rmb": "1.485103500",
+      "prior_unknown_call_id": "4703876032be4299b092890e5b858397",
+      "prior_unknown_reservation_rmb": "0.0823788",
+      "basis": "(7 remaining card calls × maximum observed same-run card reserve + 6 necessary point-summary calls × observed maximum summary reserve) × 1.25. Requires the original checkpoint and same-code budget remainder."
+    }
+  },
+  "evaluation": {
+    "transport": "local human-style agent audit",
+    "billed_calls": 0
+  }
+}

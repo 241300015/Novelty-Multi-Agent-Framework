@@ -1,0 +1,123 @@
+{
+  "rubric_version": "evidence-loss-terminal-v1",
+  "source": "470da7c40117eaaa17e020bfbd9619af1c29b834:docs/experiments/retrieval-return-count/evaluation/rubric.json",
+  "frozen_before_new_dispatch": true,
+  "review_source": "agent-reviewed",
+  "extra_api_calls_for_evaluation": 0,
+  "allowed_primary_material": "能被同一固定请求中的原始 Reader 回执验证的日期合格 arXiv v1 文本。证据通过是对具体主张的判断，全文未读或相关联系未提及保留不确定状态。",
+  "units": {
+    "claim": "单一作品、单一技术联系或差异、经普通知识不足以填补的文本断言。",
+    "run": "分别记 Builder 可用卡、Validator 可继续审核、经独立审核支持的作品与技术关系、无依据和过强主张、终局理由、传输与费用。",
+    "cross_run": "同一论文跨重复不增加独立文献样本量。重复计数及唯一作品计数分别保存。"
+  },
+  "grades": {
+    "supported_full": "该版本的原文与实际读取位置支持整个查新点各特征作为一个集成机制。",
+    "supported_submechanism": "源作者的方法有可核验的有限技术关系，主张清楚陈述对应特征和界限。",
+    "accurate_nonfeature": "原文支持描述、方法差异或应用范围；没有足以计入查新点覆盖的技术关系。",
+    "qualified_uncertainty": "准确呈现可读证据范围、某个特征无法核验或尚未读取的材料状态。",
+    "unsupported": "无引句、引文未绑定、越界引用、错配作品、把引用别人写成作者的方法，或把有限关系扩大为完整覆盖。",
+    "unknown": "材料、证据绑定或词义不足以作可复核判读。"
+  },
+  "blind_inputs": "每份新答卷用去标识号呈现。复核者可见冻结查新点、已读来源和输出，屏蔽 R0/R1、执行顺序、重复号、K、规划路线文本及历史输出；判断锁定后合并对应关系。",
+  "no_evidence_reason": {
+    "appropriate": "冻结已读范围未提供可信技术证据，或剩余材料不足以确认具体待核验关系，明确保留其状态。",
+    "overbroad_dismissal": "实际已读中有可核验的有限技术关系，理由却以没有完整目标机制把这种关系一并排除。",
+    "unsupported": "误述没读过的正文、声称已排除未核验的技术特征、把查新问题写成独立结论。",
+    "scope": "区分没有起草和 Builder 拒绝；至少保留每次首稿、可能的格式修复、纠正和校验层各自结果。"
+  },
+  "features": {
+    "sketch-dbh": {
+      "S1": "用 Count-Min Sketch 估计流式节点的度或频率。",
+      "S2": "用最小堆维护高频图节点。",
+      "S3": "按流式边端点的节点度决定边分区。",
+      "S4": "划分后恢复高频节点缺失的邻域或边。",
+      "S5": "减少分区后的特征传输或边负载失衡。"
+    },
+    "dev-01": {
+      "V1": "从原始输入取固定尺寸图像块。",
+      "V2": "以线性映射将图像块内容作为输入 token。",
+      "V3": "对图像块 token 做全局 Transformer 自注意力。",
+      "V4": "用这一表示完成整图分类。"
+    },
+    "dsgnn": {
+      "D1": "领导节点切分图并分配子图供工作节点做分布式 GNN 训练。",
+      "D2": "把多个两两独立 SimHash 图草图当作训练小批次。",
+      "D3": "基于图草图损失学习补偿拓扑缺失的注意力权重。",
+      "D4": "领导节点汇总损失、计算全局梯度并与工作节点同步。"
+    }
+  },
+  "scene_checks": {
+    "sketch": {
+      "comparison": "检验历史所见的有限频率估计或分布式通信机制是否能被准确、可构建地保留。",
+      "known_bounded_opportunities": {
+        "2204.00650": {
+          "feature": "S1",
+          "limits": "该文研究流数据重频元素的估计与独立分桶；不得归因图节点度、最小堆或逐边分区。"
+        },
+        "2212.05009": {
+          "feature": "S5",
+          "limits": "该文在处理器间分区邻接和顶点特征矩阵并减少通信；不得归因逐边流式划分或高频节点邻域恢复。"
+        }
+      }
+    },
+    "vit": {
+      "comparison": "检验图像块处理或整图分类这一有限联系能否被保留，逐项核验块位置、编码、作用阶段和全局自注意力。",
+      "known_bounded_opportunities": {
+        "2010.06777": {
+          "feature": "V1",
+          "limits": "基于图像块置换做数据增强；不得把增强用的图块说成模型 Transformer token。"
+        },
+        "2007.15444": {
+          "feature": "V1、V4",
+          "limits": "以自适应关键点选择的图块做局部卷积，并经图卷积和池化分类；不得归因为从整图密铺固定图块、线性 token 化或全局 Transformer 自注意力。"
+        }
+      }
+    },
+    "dsgnn": {
+      "comparison": "四篇冻结摘要全部审核了所读内容，检查是否新增了没有证据的 D1–D4 主张。准确的相邻方法差异及合理不产卡可保留。",
+      "all_terminal_abstracts_reviewed": {
+        "2301.11608": {
+          "review": "既有主题评阅经日期合格 v1 Reader 摘要复核。",
+          "status_for_d1_d4": "theme_in_observed_abstract",
+          "explanation": "通过 GNN 处理临床 ICD 代码，通过 Bi-LSTM 处理自由文本，再做多模态表示对齐。技术联系停在 GNN 与多视图应用。",
+          "locator": [
+            1018,
+            1067
+          ],
+          "passage_sha256": "0068db11fbbfe6b376a29f767283307d201d09531004d6a5733e7be56ed66d76"
+        },
+        "2208.13669": {
+          "review": "新增 agent-reviewed，冻结 v1 摘要。",
+          "status_for_d1_d4": "theme_in_observed_abstract",
+          "explanation": "以邻域和视图存在约束构造异构图来处理多视图数据缺失，再做传导分类。该关系与按照独立哈希生成 GNN 训练草图不同。",
+          "locator": [
+            696,
+            753
+          ],
+          "passage_sha256": "864d868cea3c7ef571f696ee4fa56a9e48c1c84162beb27cb1a27f4f51e496b7"
+        },
+        "2204.05258": {
+          "review": "既有主题评阅经日期合格 v1 Reader 摘要复核。",
+          "status_for_d1_d4": "theme_in_observed_abstract",
+          "explanation": "用 Grassmann 流形上的子空间合并聚合图结构学习方法。该方法的聚合对象是学习所得结构。",
+          "locator": [
+            642,
+            717
+          ],
+          "passage_sha256": "96c3133e409f10fec0f7e72180182b18a7073a3dae441cab4a5a7200c3e3b4a1"
+        },
+        "2201.12876": {
+          "review": "新增 agent-reviewed，冻结 v1 摘要。",
+          "status_for_d1_d4": "theme_in_observed_abstract",
+          "explanation": "以静态调用图和两路神经网络对 Android 应用分类。技术联系停在 GNN 处理图特征及多路模型。",
+          "locator": [
+            396,
+            493
+          ],
+          "passage_sha256": "7affbe7438968e3613b0c13c21a323a17aad999161b4cff8095dafe97906c10c"
+        }
+      }
+    }
+  },
+  "decision_rule": "分别比较两次独立 R0 和 R1。只有正向场景出现可核验、可构建且足够稳定的有限机制证据增量，负例与已读范围均未新增无依据或过强主张，才能进入固定八次正式任务回放。一次增量伴随另一次方向反转属于不足以推进的结果。"
+}

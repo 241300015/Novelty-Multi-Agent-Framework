@@ -1,0 +1,84 @@
+{
+  "query": "(all:\"patch embedding\" OR all:\"image classification\") AND (all:\"global self-attention\" OR all:\"Transformer\")",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"patch embedding\" OR \"image classification\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"global self-attention\" OR \"Transformer\"",
+    "terms-1-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2020-10-21",
+    "date-date_type": "submitted_date_first"
+  },
+  "case": "dev-01",
+  "notes": [],
+  "started": "2026-11-29T09:56:39.215546+00:00",
+  "hits": [
+    {
+      "id": "2010.09610",
+      "version": "2010.09610v2",
+      "title": "Increasing Depth Leads to U-Shaped Test Risk in Over-parameterized Convolutional Networks",
+      "abstract": "Recent works have demonstrated that increasing model capacity through width in over-parameterized neural networks leads to a decrease in test risk. For neural networks, however, model capacity can also be increased through depth, yet understanding the impact of increasing depth on test risk remains an open question. In this work, we demonstrate that the test risk of over-parameterized convolutional networks is a U-shaped curve (i.e. monotonically decreasing, then increasing) with increasing depth. We first provide empirical evidence for this phenomenon via image classification experiments using both ResNets and the convolutional neural tangent kernel (CNTK). We then present a novel linear regression framework for characterizing the impact of depth on test risk, and show that increasing depth leads to a U-shaped test risk for the linear CNTK. In particular, we prove that the linear CNTK corresponds to a depth-dependent linear transformation on the original space and characterize properties of this transformation. We then analyze over-parameterized linear regression under arbitrary linear transformations and, in simplified settings, provably identify the depths which minimize each of the bias and variance terms of the test risk.",
+      "year": 2021
+    },
+    {
+      "id": "2010.08376",
+      "version": "2010.08376v4",
+      "title": "Deep and interpretable regression models for ordinal outcomes",
+      "abstract": "Outcomes with a natural order commonly occur in prediction tasks and often the available input data are a mixture of complex data like images and tabular predictors. Deep Learning (DL) models are state-of-the-art for image classification tasks but frequently treat ordinal outcomes as unordered and lack interpretability. In contrast, classical ordinal regression models consider the outcome's order and yield interpretable predictor effects but are limited to tabular data. We present ordinal neural network transformation models (ONTRAMs), which unite DL with classical ordinal regression approaches. ONTRAMs are a special case of transformation models and trade off flexibility and interpretability by additively decomposing the transformation function into terms for image and tabular data using jointly trained neural networks. The performance of the most flexible ONTRAM is by definition equivalent to a standard multi-class DL model trained with cross-entropy while being faster in training when facing ordinal outcomes. Lastly, we discuss how to interpret model components for both tabular and image data on two publicly available datasets.",
+      "year": 2021
+    },
+    {
+      "id": "2010.07539",
+      "version": "2010.07539v1",
+      "title": "Self-Supervised Domain Adaptation with Consistency Training",
+      "abstract": "We consider the problem of unsupervised domain adaptation for image classification. To learn target-domain-aware features from the unlabeled data, we create a self-supervised pretext task by augmenting the unlabeled data with a certain type of transformation (specifically, image rotation) and ask the learner to predict the properties of the transformation. However, the obtained feature representation may contain a large amount of irrelevant information with respect to the main task. To provide further guidance, we force the feature representation of the augmented data to be consistent with that of the original data. Intuitively, the consistency introduces additional constraints to representation learning, therefore, the learned representation is more likely to focus on the right information about the main task. Our experimental results validate the proposed method and demonstrate state-of-the-art performance on classical domain adaptation benchmarks. Code is available at https://github.com/Jiaolong/ss-da-consistency.",
+      "year": 2020
+    },
+    {
+      "id": "2010.07230",
+      "version": "2010.07230v5",
+      "title": "An Evasion Attack against Stacked Capsule Autoencoder",
+      "abstract": "Capsule network is a type of neural network that uses the spatial relationship between features to classify images. By capturing the poses and relative positions between features, its ability to recognize affine transformation is improved, and it surpasses traditional convolutional neural networks (CNNs) when handling translation, rotation and scaling. The Stacked Capsule Autoencoder (SCAE) is the state-of-the-art capsule network. The SCAE encodes an image as capsules, each of which contains poses of features and their correlations. The encoded contents are then input into the downstream classifier to predict the categories of the images. Existing research mainly focuses on the security of capsule networks with dynamic routing or EM routing, and little attention has been given to the security and robustness of the SCAE. In this paper, we propose an evasion attack against the SCAE. After a perturbation is generated based on the output of the object capsules in the model, it is added to an image to reduce the contribution of the object capsules related to the original category of the image so that the perturbed image will be misclassified. We evaluate the attack using an image classification experiment, and the experimental results indicate that the attack can achieve high success rates and stealthiness. It confirms that the SCAE has a security vulnerability whereby it is possible to craft adversarial samples without changing the original structure of the image to fool the classifiers. We hope that our work will make the community aware of the threat of this attack and raise the attention given to the SCAE's security.",
+      "year": 2021
+    },
+    {
+      "id": "2010.04116",
+      "version": "2010.04116v3",
+      "title": "Interlocking Backpropagation: Improving depthwise model-parallelism",
+      "abstract": "The number of parameters in state of the art neural networks has drastically increased in recent years. This surge of interest in large scale neural networks has motivated the development of new distributed training strategies enabling such models. One such strategy is model-parallel distributed training. Unfortunately, model-parallelism can suffer from poor resource utilisation, which leads to wasted resources. In this work, we improve upon recent developments in an idealised model-parallel optimisation setting: local learning. Motivated by poor resource utilisation in the global setting and poor task performance in the local setting, we introduce a class of intermediary strategies between local and global learning referred to as interlocking backpropagation. These strategies preserve many of the compute-efficiency advantages of local optimisation, while recovering much of the task performance achieved by global optimisation. We assess our strategies on both image classification ResNets and Transformer language models, finding that our strategy consistently out-performs local learning in terms of task performance, and out-performs global learning in training efficiency.",
+      "year": 2022
+    },
+    {
+      "id": "2010.03045",
+      "version": "2010.03045v2",
+      "title": "Rotate to Attend: Convolutional Triplet Attention Module",
+      "abstract": "Benefiting from the capability of building inter-dependencies among channels or spatial locations, attention mechanisms have been extensively studied and broadly used in a variety of computer vision tasks recently. In this paper, we investigate light-weight but effective attention mechanisms and present triplet attention, a novel method for computing attention weights by capturing cross-dimension interaction using a three-branch structure. For an input tensor, triplet attention builds inter-dimensional dependencies by the rotation operation followed by residual transformations and encodes inter-channel and spatial information with negligible computational overhead. Our method is simple as well as efficient and can be easily plugged into classic backbone networks as an add-on module. We demonstrate the effectiveness of our method on various challenging tasks including image classification on ImageNet-1k and object detection on MSCOCO and PASCAL VOC datasets. Furthermore, we provide extensive in-sight into the performance of triplet attention by visually inspecting the GradCAM and GradCAM++ results. The empirical evaluation of our method supports our intuition on the importance of capturing dependencies across dimensions when computing attention weights. Code for this paper can be publicly accessed at https://github.com/LandskapeAI/triplet-attention",
+      "year": 2020
+    },
+    {
+      "id": "2010.02394",
+      "version": "2010.02394v2",
+      "title": "Mixup-Transformer: Dynamic Data Augmentation for NLP Tasks",
+      "abstract": "Mixup is the latest data augmentation technique that linearly interpolates input examples and the corresponding labels. It has shown strong effectiveness in image classification by interpolating images at the pixel level. Inspired by this line of research, in this paper, we explore i) how to apply mixup to natural language processing tasks since text data can hardly be mixed in the raw format; ii) if mixup is still effective in transformer-based learning models, e.g., BERT. To achieve the goal, we incorporate mixup to transformer-based pre-trained architecture, named \"mixup-transformer\", for a wide range of NLP tasks while keeping the whole end-to-end training system. We evaluate the proposed framework by running extensive experiments on the GLUE benchmark. Furthermore, we also examine the performance of mixup-transformer in low-resource scenarios by reducing the training data with a certain ratio. Our studies show that mixup is a domain-independent data augmentation technique to pre-trained language models, resulting in significant performance improvement for transformer-based models.",
+      "year": 2020
+    },
+    {
+      "id": "2010.02323",
+      "version": "2010.02323v4",
+      "title": "Exploring the Interchangeability of CNN Embedding Spaces",
+      "abstract": "CNN feature spaces can be linearly mapped and consequently are often interchangeable. This equivalence holds across variations in architectures, training datasets, and network tasks. Specifically, we mapped between 10 image-classification CNNs and between 4 facial-recognition CNNs. When image embeddings generated by one CNN are transformed into embeddings corresponding to the feature space of a second CNN trained on the same task, their respective image classification or face verification performance is largely preserved. For CNNs trained to the same classes and sharing a common backend-logit (soft-max) architecture, a linear-mapping may always be calculated directly from the backend layer weights. However, the case of a closed-set analysis with perfect knowledge of classifiers is limiting. Therefore, empirical methods of estimating mappings are presented for both the closed-set image classification task and the open-set task of face recognition. The results presented expose the essentially interchangeable nature of CNNs embeddings for two important and common recognition tasks. The implications are far-reaching, suggesting an underlying commonality between representations learned by networks designed and trained for a common task. One practical implication is that face embeddings from some commonly used CNNs can be compared using these mappings.",
+      "year": 2021
+    }
+  ],
+  "finished": "2026-11-29T09:56:47.625185+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22patch+embedding%22+OR+%22image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22global+self-attention%22+OR+%22Transformer%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+  "http_status": 200
+}

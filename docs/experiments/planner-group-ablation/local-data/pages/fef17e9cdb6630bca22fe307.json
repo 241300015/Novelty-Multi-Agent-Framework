@@ -1,0 +1,56 @@
+{
+  "query": "(all:\"image patching\" OR all:\"fixed-size patches\") AND (all:\"tokenization\" OR all:\"linear mapping\")",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"image patching\" OR \"fixed-size patches\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"tokenization\" OR \"linear mapping\"",
+    "terms-1-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2020-10-21",
+    "date-date_type": "submitted_date_first"
+  },
+  "case": "dev-01",
+  "notes": [],
+  "started": "2026-11-29T10:49:09.852155+00:00",
+  "hits": [
+    {
+      "id": "2009.09926",
+      "version": "2009.09926v1",
+      "title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+      "abstract": "In this paper, we introduce Cross-modal Alignment with mixture experts Neural Network (CameNN) recommendation model for intral-city retail industry, which aims to provide fresh foods and groceries retailing within 5 hours delivery service arising for the outbreak of Coronavirus disease (COVID-19) pandemic around the world. We propose CameNN, which is a multi-task model with three tasks including Image to Text Alignment (ITA) task, Text to Image Alignment (TIA) task and CVR prediction task. We use pre-trained BERT to generate the text embedding and pre-trained InceptionV4 to generate image patch embedding (each image is split into small patches with the same pixels and treat each patch as an image token). Softmax gating networks follow to learn the weight of each transformer expert output and choose only a subset of experts conditioned on the input. Then transformer encoder is applied as the share-bottom layer to learn all input features' shared interaction. Next, mixture of transformer experts (MoE) layer is implemented to model different aspects of tasks. At top of the MoE layer, we deploy a transformer layer for each task as task tower to learn task-specific information. On the real word intra-city dataset, experiments demonstrate CameNN outperform baselines and achieve significant improvements on the image and text representation. In practice, we applied CameNN on CVR prediction in our intra-city recommender system which is one of the leading intra-city platforms operated in China.",
+      "year": 2020
+    },
+    {
+      "id": "1909.11856",
+      "version": "1909.11856v1",
+      "title": "Lightweight Image Super-Resolution with Information Multi-distillation Network",
+      "abstract": "In recent years, single image super-resolution (SISR) methods using deep convolution neural network (CNN) have achieved impressive results. Thanks to the powerful representation capabilities of the deep networks, numerous previous ways can learn the complex non-linear mapping between low-resolution (LR) image patches and their high-resolution (HR) versions. However, excessive convolutions will limit the application of super-resolution technology in low computing power devices. Besides, super-resolution of any arbitrary scale factor is a critical issue in practical applications, which has not been well solved in the previous approaches. To address these issues, we propose a lightweight information multi-distillation network (IMDN) by constructing the cascaded information multi-distillation blocks (IMDB), which contains distillation and selective fusion parts. Specifically, the distillation module extracts hierarchical features step-by-step, and fusion module aggregates them according to the importance of candidate features, which is evaluated by the proposed contrast-aware channel attention mechanism. To process real images with any sizes, we develop an adaptive cropping strategy (ACS) to super-resolve block-wise image patches using the same well-trained model. Extensive experiments suggest that the proposed method performs favorably against the state-of-the-art SR algorithms in term of visual quality, memory footprint, and inference time. Code is available at \\url{https://github.com/Zheng222/IMDN}.",
+      "year": 2019
+    },
+    {
+      "id": "1805.11123",
+      "version": "1805.11123v2",
+      "title": "Global Sum Pooling: A Generalization Trick for Object Counting with Small Datasets of Large Images",
+      "abstract": "In this paper, we explore the problem of training one-look regression models for counting objects in datasets comprising a small number of high-resolution, variable-shaped images. We illustrate that conventional global average pooling (GAP) based models are unreliable due to the patchwise cancellation of true overestimates and underestimates for patchwise inference. To overcome this limitation and reduce overfitting caused by the training on full-resolution images, we propose to employ global sum pooling (GSP) instead of GAP or fully connected (FC) layers at the backend of a convolutional network. Although computationally equivalent to GAP, we show through comprehensive experimentation that GSP allows convolutional networks to learn the counting task as a simple linear mapping problem generalized over the input shape and the number of objects present. This generalization capability allows GSP to avoid both patchwise cancellation and overfitting by training on small patches and inference on full-resolution images as a whole. We evaluate our approach on four different aerial image datasets - two car counting datasets (CARPK and COWC), one crowd counting dataset (ShanghaiTech; parts A and B) and one new challenging dataset for wheat spike counting. Our GSP models improve upon the state-of-the-art approaches on all four datasets with a simple architecture. Also, GSP architectures trained with smaller-sized image patches exhibit better localization property due to their focus on learning from smaller regions while training.",
+      "year": 2019
+    },
+    {
+      "id": "1802.05518",
+      "version": "1802.05518v1",
+      "title": "Learning from a Handful Volumes: MRI Resolution Enhancement with Volumetric Super-Resolution Forests",
+      "abstract": "Magnetic resonance imaging (MRI) enables 3-D imaging of anatomical structures. However, the acquisition of MR volumes with high spatial resolution leads to long scan times. To this end, we propose volumetric super-resolution forests (VSRF) to enhance MRI resolution retrospectively. Our method learns a locally linear mapping between low-resolution and high-resolution volumetric image patches by employing random forest regression. We customize features suitable for volumetric MRI to train the random forest and propose a median tree ensemble for robust regression. VSRF outperforms state-of-the-art example-based super-resolution in term of image quality and efficiency for model training and inference in different MRI datasets. It is also superior to unsupervised methods with just a handful or even a single volume to assemble training data.",
+      "year": 2018
+    }
+  ],
+  "finished": "2026-11-29T10:49:18.149497+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patching%22+OR+%22fixed-size+patches%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22tokenization%22+OR+%22linear+mapping%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+  "http_status": 200
+}

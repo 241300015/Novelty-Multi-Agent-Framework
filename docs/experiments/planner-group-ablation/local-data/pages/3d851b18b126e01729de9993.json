@@ -1,0 +1,35 @@
+{
+  "query": "all:\"whole-image classification\" AND all:\"convolutional neural networks\"",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"whole-image classification\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"convolutional neural networks\"",
+    "terms-1-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2020-10-21",
+    "date-date_type": "submitted_date_first"
+  },
+  "case": "dev-01",
+  "notes": [],
+  "started": "2026-11-29T09:57:58.931944+00:00",
+  "hits": [
+    {
+      "id": "1412.4526",
+      "version": "1412.4526v2",
+      "title": "Highly Efficient Forward and Backward Propagation of Convolutional Neural Networks for Pixelwise Classification",
+      "abstract": "We present highly efficient algorithms for performing forward and backward propagation of Convolutional Neural Network (CNN) for pixelwise classification on images. For pixelwise classification tasks, such as image segmentation and object detection, surrounding image patches are fed into CNN for predicting the classes of centered pixels via forward propagation and for updating CNN parameters via backward propagation. However, forward and backward propagation was originally designed for whole-image classification. Directly applying it to pixelwise classification in a patch-by-patch scanning manner is extremely inefficient, because surrounding patches of pixels have large overlaps, which lead to a lot of redundant computation. The proposed algorithms eliminate all the redundant computation in convolution and pooling on images by introducing novel d-regularly sparse kernels. It generates exactly the same results as those by patch-by-patch scanning. Convolution and pooling operations with such kernels are able to continuously access memory and can run efficiently on GPUs. A fraction of patches of interest can be chosen from each training image for backward propagation by applying a mask to the error map at the last CNN layer. Its computation complexity is constant with respect to the number of patches sampled from the image. Experiments have shown that our proposed algorithms speed up commonly used patch-by-patch scanning over 1500 times in both forward and backward propagation. The speedup increases with the sizes of images and patches.",
+      "year": 2014
+    }
+  ],
+  "finished": "2026-11-29T09:58:06.981542+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22whole-image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22convolutional+neural+networks%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+  "http_status": 200
+}

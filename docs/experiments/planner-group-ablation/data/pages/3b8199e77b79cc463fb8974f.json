@@ -1,0 +1,42 @@
+{
+  "query": "(all:\"sampled subgraphs\" OR all:\"graph sampling\") AND (all:\"topology preservation\" OR all:\"structural information\")",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"sampled subgraphs\" OR \"graph sampling\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"topology preservation\" OR \"structural information\"",
+    "terms-1-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2023-04-07",
+    "date-date_type": "submitted_date_first"
+  },
+  "case": "dsgnn",
+  "notes": [],
+  "started": "2026-11-29T09:43:19.679110+00:00",
+  "hits": [
+    {
+      "id": "2009.10273",
+      "version": "2009.10273v3",
+      "title": "Sub-graph Contrast for Scalable Self-Supervised Graph Representation Learning",
+      "abstract": "Graph representation learning has attracted lots of attention recently. Existing graph neural networks fed with the complete graph data are not scalable due to limited computation and memory costs. Thus, it remains a great challenge to capture rich information in large-scale graph data. Besides, these methods mainly focus on supervised learning and highly depend on node label information, which is expensive to obtain in the real world. As to unsupervised network embedding approaches, they overemphasize node proximity instead, whose learned representations can hardly be used in downstream application tasks directly. In recent years, emerging self-supervised learning provides a potential solution to address the aforementioned problems. However, existing self-supervised works also operate on the complete graph data and are biased to fit either global or very local (1-hop neighborhood) graph structures in defining the mutual information based loss terms. In this paper, a novel self-supervised representation learning method via Subgraph Contrast, namely \\textsc{Subg-Con}, is proposed by utilizing the strong correlation between central nodes and their sampled subgraphs to capture regional structure information. Instead of learning on the complete input graph data, with a novel data augmentation strategy, \\textsc{Subg-Con} learns node representations through a contrastive loss defined based on subgraphs sampled from the original graph instead. Compared with existing graph representation learning approaches, \\textsc{Subg-Con} has prominent performance advantages in weaker supervision requirements, model learning scalability, and parallelization. Extensive experiments verify both the effectiveness and the efficiency of our work compared with both classic and state-of-the-art graph representation learning approaches on multiple real-world large-scale benchmark datasets from different domains.",
+      "year": 2020
+    },
+    {
+      "id": "1311.3037",
+      "version": "1311.3037v1",
+      "title": "Practical Characterization of Large Networks Using Neighborhood Information",
+      "abstract": "Characterizing large online social networks (OSNs) through node querying is a challenging task. OSNs often impose severe constraints on the query rate, hence limiting the sample size to a small fraction of the total network. Various ad-hoc subgraph sampling methods have been proposed, but many of them give biased estimates and no theoretical basis on the accuracy. In this work, we focus on developing sampling methods for OSNs where querying a node also reveals partial structural information about its neighbors. Our methods are optimized for NoSQL graph databases (if the database can be accessed directly), or utilize Web API available on most major OSNs for graph sampling. We show that our sampling method has provable convergence guarantees on being an unbiased estimator, and it is more accurate than current state-of-the-art methods. We characterize metrics such as node label density estimation and edge label density estimation, two of the most fundamental network characteristics from which other network characteristics can be derived. We evaluate our methods on-the-fly over several live networks using their native APIs. Our simulation studies over a variety of offline datasets show that by including neighborhood information, our method drastically (4-fold) reduces the number of samples required to achieve the same estimation accuracy of state-of-the-art methods.",
+      "year": 2013
+    }
+  ],
+  "finished": "2026-11-29T09:43:26.725413+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22sampled+subgraphs%22+OR+%22graph+sampling%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22topology+preservation%22+OR+%22structural+information%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+  "http_status": 200
+}

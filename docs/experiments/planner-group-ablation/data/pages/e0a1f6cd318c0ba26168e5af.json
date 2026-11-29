@@ -1,0 +1,35 @@
+{
+  "query": "(all:\"graph mini-batch training\" OR all:\"subgraph sampling\") AND (all:\"graph neural network training\" OR all:\"topology preservation\")",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"graph mini-batch training\" OR \"subgraph sampling\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"graph neural network training\" OR \"topology preservation\"",
+    "terms-1-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2023-04-07",
+    "date-date_type": "submitted_date_first"
+  },
+  "case": "dsgnn",
+  "notes": [],
+  "started": "2026-11-29T09:51:13.454569+00:00",
+  "hits": [
+    {
+      "id": "2303.13775",
+      "version": "2303.13775v3",
+      "title": "GSplit: Scaling Graph Neural Network Training on Large Graphs via Split-Parallelism",
+      "abstract": "Graph neural networks (GNNs), an emerging class of machine learning models for graphs, have gained popularity for their superior performance in various graph analytical tasks. Mini-batch training is commonly used to train GNNs on large graphs, and data parallelism is the standard approach to scale mini-batch training across multiple GPUs. Data parallel approaches contain redundant work as subgraphs sampled by different GPUs contain significant overlap. To address this issue, we introduce a hybrid parallel mini-batch training paradigm called split parallelism. Split parallelism avoids redundant work by splitting the sampling, loading, and training of each mini-batch across multiple GPUs. Split parallelism, however, introduces communication overheads that can be more than the savings from removing redundant work. We further present a lightweight partitioning algorithm that probabilistically minimizes these overheads. We implement split parallelism in GSplit and show that it outperforms state-of-the-art mini-batch training systems like DGL, Quiver, and $P^3$.",
+      "year": 2025
+    }
+  ],
+  "finished": "2026-11-29T09:51:19.865697+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+mini-batch+training%22+OR+%22subgraph+sampling%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+neural+network+training%22+OR+%22topology+preservation%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+  "http_status": 200
+}

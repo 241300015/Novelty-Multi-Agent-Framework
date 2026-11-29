@@ -66,6 +66,7 @@ def summarize(data):
             tokens=row.get("usage",{}),groups=groups,malformed_routes=len(raw_routes)-len(groups),queries=len(receipts),ok=len(successful),
             zero=sum(not p["hits"] for p in successful),raw_hits=sum(len(p["hits"]) for p in successful),
             unique_hits=len(seen),ranking=ranking,known=scores,
+            unclear=sum(labels.get(c,{}).get(i,{}).get("grade")=="unclear" for i in ranking),
             screened=sum(judged(c,i) for i in ranking),positive=sum(positive(c,i) for i in ranking)))
     by_arm={}
     pools={}
@@ -75,7 +76,7 @@ def summarize(data):
         by_arm[arm]=dict(valid=sum(r["valid"] for r in arm_runs),total=len(arm_runs),
             group_distribution=dict(Counter(n for r in arm_runs for n in r["groups"])),
             tokens={k:sum(r["tokens"].get(k,0) for r in arm_runs) for k in ("prompt_tokens","completion_tokens","total_tokens")},
-            **{k:sum(r[k] for r in arm_runs) for k in ("queries","ok","zero","raw_hits","unique_hits","screened","positive")})
+            **{k:sum(r[k] for r in arm_runs) for k in ("queries","ok","zero","raw_hits","unique_hits","screened","unclear","positive")})
         by_arm[arm]["known"]={c:{k:sum(r["known"][k] for r in arm_runs if r["case"]==c)
               for k in ("core_hits","partial_hits")} for c in known}
     additions={}

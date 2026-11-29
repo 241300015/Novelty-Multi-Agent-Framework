@@ -1,0 +1,1018 @@
+{
+  "sketch-dbh": {
+    "1406.7570": {
+      "key": "1406.7570",
+      "grade": "component",
+      "reason": "It assigns streamed graph partitions using degree-based criteria, matching degree-informed streaming partitioning.",
+      "quote": "using degree-based criteria",
+      "quote_verified": true
+    },
+    "1511.02586": {
+      "key": "1511.02586",
+      "grade": "component",
+      "reason": "It partitions natural graphs online by vertex-cut, a streaming edge-placement strategy motivated by skewed vertex degrees.",
+      "quote": "for SGP of natural graphs by vertex-cut",
+      "quote_verified": true
+    },
+    "1708.07481": {
+      "key": "1708.07481",
+      "grade": "incidental",
+      "reason": "It applies spectral clustering to streaming partition challenges, but the abstract does not describe degree/heavy-hitter-guided edge placement.",
+      "quote": "For streaming graph partitioning, LOBPCG is initiated with approximate eigenvectors",
+      "quote_verified": true
+    },
+    "1708.07883": {
+      "key": "1708.07883",
+      "grade": "incidental",
+      "reason": "It describes a streaming graph-partition challenge and Bayesian baseline, without a matching degree-based edge-placement operation.",
+      "quote": "The algorithm employs rigorous Bayesian inferential methods",
+      "quote_verified": true
+    },
+    "1711.06608": {
+      "key": "1711.06608",
+      "grade": "component",
+      "reason": "It incrementally assigns streamed graph edges to partitions to reduce inter-partition edges for frequent query patterns.",
+      "quote": "continuously allocates the new vertices and edges to partitions",
+      "quote_verified": true
+    },
+    "1902.01543": {
+      "key": "1902.01543",
+      "grade": "component",
+      "reason": "It is an edge-cut streaming partitioner that aims to balance load and reduce communication, matching the partitioning objective.",
+      "quote": "keeping the load balanced across different partitions, and communication to a minimum",
+      "quote_verified": true
+    },
+    "2102.09384": {
+      "key": "2102.09384",
+      "grade": "component",
+      "reason": "It assigns streamed node batches to blocks and optimizes partition quality, a concrete streaming graph-partitioning mechanism.",
+      "quote": "a processing element can store a buffer, or batch, of nodes before making assignment decisions",
+      "quote_verified": true
+    },
+    "2110.15669": {
+      "key": "2110.15669",
+      "grade": "component",
+      "reason": "It uses streaming vertex assignment with communication-aware balancing to partition dynamic graph streams.",
+      "quote": "a novel vertex assigning method, communication-aware balancing method",
+      "quote_verified": true
+    },
+    "1912.03526": {
+      "key": "1912.03526",
+      "grade": "incidental",
+      "reason": "It estimates sliding-window counts and mentions heavy hitters only as a downstream use, not graph-edge placement or node-degree tracking.",
+      "quote": "Its solution can be used as building blocks to solve numerous more complex problems such as heavy hitter, frequency estimation, distinct counting, etc.",
+      "quote_verified": true
+    },
+    "2010.05337": {
+      "key": "2010.05337",
+      "grade": "component",
+      "reason": "It partitions a graph with balancing constraints and reduces training communication, matching the partition-balance and training-overhead aspects, though not streaming degree-based placement.",
+      "quote": "DistDGL uses a high-quality and light-weight min-cut graph partitioning algorithm along with multiple balancing constraints.",
+      "quote_verified": true
+    },
+    "2106.04486": {
+      "key": "2106.04486",
+      "grade": "incidental",
+      "reason": "It applies a Count-Min-derived sketch to streaming graph edges, but for anomaly detection rather than degree-guided edge partitioning or heavy-node tracking.",
+      "quote": "we first extend the count-min sketch data structure to a higher-order sketch.",
+      "quote_verified": true
+    },
+    "2111.02759": {
+      "key": "2111.02759",
+      "grade": "incidental",
+      "reason": "It discusses Count-Min variants and heavy-hitter measurement for network flows, not graph nodes or edge partitioning.",
+      "quote": "This in turn degrades the accuracy of heavy hitter, heavy changer, cardinality, and entropy.",
+      "quote_verified": true
+    },
+    "2111.05894": {
+      "key": "2111.05894",
+      "grade": "component",
+      "reason": "It identifies frequently accessed graph data and changes placement to reduce CPU-GPU transfer overhead during GNN training, matching a training-overhead feature but not edge restoration or partitioning.",
+      "quote": "Our data tiering method not only utilizes the structure of input graph, but also an insight gained from actual GNN training process to achieve a higher prediction result.",
+      "quote_verified": true
+    },
+    "2203.14549": {
+      "key": "2203.14549",
+      "grade": "incidental",
+      "reason": "It analyzes Count-Min heavy-hitter estimation accuracy, but does not apply sketches to graph partitioning or streamed edge assignment.",
+      "quote": "The bounds are evaluated both on synthetic and real traces.",
+      "quote_verified": true
+    },
+    "2204.00650": {
+      "key": "2204.00650",
+      "grade": "incidental",
+      "reason": "It identifies heavy hitters in general data streams and assigns them hash buckets, but does not partition graph edges or track node degrees.",
+      "quote": "the heavy hitters are mapped into individual buckets and other stream elements are mapped into the remaining buckets.",
+      "quote_verified": true
+    },
+    "2206.00057": {
+      "key": "2206.00057",
+      "grade": "component",
+      "reason": "It addresses information loss from dropped edges and communication overhead in distributed subgraph training, matching the missing-neighborhood and training-cost concerns, but not streaming edge placement.",
+      "quote": "This way, our method preserves global graph information from neighbors to avoid information loss and reduce communication costs.",
+      "quote_verified": true
+    },
+    "2011.07471": {
+      "key": "2011.07471",
+      "grade": "incidental",
+      "reason": "Studies streaming heavy-hitter estimation, but not graph-edge placement or partitioning.",
+      "quote": "Our class of streaming problems includes the most well-studied problems such as the $L_2$-heavy hitters problem",
+      "quote_verified": true
+    },
+    "2105.11338": {
+      "key": "2105.11338",
+      "grade": "incidental",
+      "reason": "Analyzes heavy-hitter detection in data streams, without assigning graph edges to subgraphs.",
+      "quote": "for $\\ell_2$-Heavy Hitters, any $O(1)$-pass streaming algorithm",
+      "quote_verified": true
+    },
+    "2109.01635": {
+      "key": "2109.01635",
+      "grade": "incidental",
+      "reason": "Uses a streaming heavy-hitter algorithm for frequency estimation, not graph partitioning or edge placement.",
+      "quote": "We introduce a heavy-hitter algorithm that gives a $(1+ε)$-approximation to each of the reported frequencies",
+      "quote_verified": true
+    },
+    "2204.09136": {
+      "key": "2204.09136",
+      "grade": "incidental",
+      "reason": "Includes streaming heavy-hitter algorithms, but the abstract does not connect them to graph-edge partitioning.",
+      "quote": "We first give a randomized algorithm for the $L_1$-heavy hitters problem",
+      "quote_verified": true
+    },
+    "2207.08075": {
+      "key": "2207.08075",
+      "grade": "incidental",
+      "reason": "Studies streaming heavy hitters and sketches, but not graph partitioning or streamed-edge assignment.",
+      "quote": "For the $\\ell_2$-heavy hitters problem, we show that the known lower bound",
+      "quote_verified": true
+    },
+    "2211.01726": {
+      "key": "2211.01726",
+      "grade": "incidental",
+      "reason": "Presents a weighted heavy-hitters structure for stream analytics, not graph-edge placement.",
+      "quote": "we design a novel weighted heavy hitters data structure",
+      "quote_verified": true
+    },
+    "2301.05605": {
+      "key": "2301.05605",
+      "grade": "incidental",
+      "reason": "Includes heavy hitters as a frequency-estimation primitive, without graph partitioning or edge placement.",
+      "quote": "we first reduce several primitives under the differentially private continual release model, such as counting distinct elements, heavy hitters and counting low frequency elements",
+      "quote_verified": true
+    },
+    "2303.13775": {
+      "key": "2303.13775",
+      "grade": "component",
+      "reason": "Partitions graph workloads to reduce training communication overhead, matching the claim’s post-partitioning training-overhead concern, though not its streaming degree-based edge placement.",
+      "quote": "We further present a lightweight partitioning algorithm that probabilistically minimizes these overheads.",
+      "quote_verified": true
+    },
+    "1806.06576": {
+      "key": "1806.06576",
+      "grade": "component",
+      "reason": "Balances edge counts and unique destinations to improve graph-processing load balance, a concrete edge-partitioning operation related to the claim.",
+      "quote": "balance the number of edges and the number of unique destinations of those edges",
+      "quote_verified": true
+    },
+    "2112.08541": {
+      "key": "2112.08541",
+      "grade": "component",
+      "reason": "Improves graph partitioning to reduce cross-partition communication during GNN sampling, matching the partitioning/training-overhead aspect but not the streaming degree-sketch mechanism.",
+      "quote": "we improve the graph partition algorithm to reduce cross-partition communication during subgraph sampling",
+      "quote_verified": true
+    },
+    "2112.15345": {
+      "key": "2112.15345",
+      "grade": "component",
+      "reason": "Partitions graphs with balancing constraints to support data locality and load balancing, a concrete related partitioning mechanism, though not streaming edge placement.",
+      "quote": "partitions heterogeneous graphs by using a multi-level partitioning algorithm with min-edge cut and multiple balancing constraints",
+      "quote_verified": true
+    },
+    "2202.00075": {
+      "key": "2202.00075",
+      "grade": "incidental",
+      "reason": "Uses graph partitioning for subgraph-level training, but the abstract gives no matching streaming, degree-based placement, or load-balancing operation.",
+      "quote": "SUGAR first partitions the initial graph into a set of disjoint subgraphs",
+      "quote_verified": true
+    },
+    "2205.14105": {
+      "key": "2205.14105",
+      "grade": "incidental",
+      "reason": "Addresses combinatorial graph partitioning through reinforcement learning, not streamed edge assignment or degree/heavy-hitter tracking.",
+      "quote": "We introduce ECORD; a novel RL algorithm",
+      "quote_verified": true
+    },
+    "2206.00383": {
+      "key": "2206.00383",
+      "grade": "incidental",
+      "reason": "Includes graph partitioning only as an optimization problem for recommending neighborhood operations, not as a graph-stream partitioning mechanism.",
+      "quote": "We also extend the proposal to two well-known problems: the Traveling Salesman Problem and the Graph Partitioning Problem",
+      "quote_verified": true
+    },
+    "2206.10581": {
+      "key": "2206.10581",
+      "grade": "component",
+      "reason": "Uses hierarchical graph partitioning to reduce node-embedding communication, concretely addressing a training data-transfer cost related to the claim.",
+      "quote": "hierarchical graph partitioning, this approach can reduce the size of node embedding vectors",
+      "quote_verified": true
+    },
+    "2210.17457": {
+      "key": "2210.17457",
+      "grade": "incidental",
+      "reason": "Partitions a mesh connectivity graph using clustering and GNNs, but does not describe streamed edge placement or degree-based balancing.",
+      "quote": "we employ the k-means clustering algorithm and Graph Neural Networks (GNNs) to partition the connectivity graph of a computational mesh",
+      "quote_verified": true
+    }
+  },
+  "dsgnn": {
+    "1311.3037": {
+      "key": "1311.3037",
+      "grade": "incidental",
+      "reason": "Samples network subgraphs to estimate network characteristics, not to train a GNN on mini-batches.",
+      "quote": "Our methods are optimized for NoSQL graph databases",
+      "quote_verified": true
+    },
+    "2009.10273": {
+      "key": "2009.10273",
+      "grade": "component",
+      "reason": "Trains graph representations using sampled subgraphs and a contrastive loss, matching subgraph-based training but not distributed coordination.",
+      "quote": "learns node representations through a contrastive loss defined based on subgraphs sampled from the original graph instead.",
+      "quote_verified": true
+    },
+    "2010.05337": {
+      "key": "2010.05337",
+      "grade": "direct",
+      "reason": "A distributed system trains GNNs synchronously in mini-batches on partitioned graphs, including ego-networks with non-local nodes.",
+      "quote": "DistDGL, a system for training GNNs in a mini-batch fashion on a cluster of machines.",
+      "quote_verified": true
+    },
+    "2101.08747": {
+      "key": "2101.08747",
+      "grade": "component",
+      "reason": "Uses mini-batch subgraph sampling for scalable GNN training, but the abstract does not describe distributed workers or coordinated updates.",
+      "quote": "KPGNN adopts a mini-batch subgraph sampling strategy for scalable training",
+      "quote_verified": true
+    },
+    "2103.13225": {
+      "key": "2103.13225",
+      "grade": "component",
+      "reason": "Uses structure-preserved subgraph sampling to scale graph training, but the task is face clustering rather than distributed GNN training.",
+      "quote": "we design a structure-preserved subgraph sampling strategy to explore the power of large-scale training data",
+      "quote_verified": true
+    },
+    "2110.14363": {
+      "key": "2110.14363",
+      "grade": "component",
+      "reason": "Scales GNN mini-batches by preserving messages through quantized global representations, an alternative mechanism for retaining graph context.",
+      "quote": "effectively preserve all the messages passed to a mini-batch of nodes",
+      "quote_verified": true
+    },
+    "2112.08541": {
+      "key": "2112.08541",
+      "grade": "direct",
+      "reason": "Describes distributed GNN training with subgraph sampling and graph partitioning to reduce cross-partition communication.",
+      "quote": "we improve the graph partition algorithm to reduce cross-partition communication during subgraph sampling.",
+      "quote_verified": true
+    },
+    "2112.15015": {
+      "key": "2112.15015",
+      "grade": "component",
+      "reason": "Guides subgraph sampling and mini-batch GNN training using structural information, but does not describe distributed coordination.",
+      "quote": "MeGuide employs two novel metrics: Feature Smoothness and Connection Failure Distance to guide the subgraph sampling and mini-batch based training.",
+      "quote_verified": true
+    },
+    "2205.14105": {
+      "key": "2205.14105",
+      "grade": "incidental",
+      "reason": "Uses a GNN for graph-partitioning optimization, not distributed GNN training on assigned subgraphs.",
+      "quote": "restricting the GNN to a single pre-processing step",
+      "quote_verified": true
+    },
+    "2206.00383": {
+      "key": "2206.00383",
+      "grade": "incidental",
+      "reason": "The graph partitioning is an optimization task; the abstract does not describe partitioned-subgraph GNN training or coordinated updates.",
+      "quote": "We also extend the proposal to two well-known problems: the Traveling Salesman Problem and the Graph Partitioning Problem",
+      "quote_verified": true
+    },
+    "2206.10581": {
+      "key": "2206.10581",
+      "grade": "component",
+      "reason": "Uses hierarchical graph partitioning and multi-GPU systems for GNN training, but focuses on compact embeddings rather than worker-based subgraph training.",
+      "quote": "hierarchical graph partitioning",
+      "quote_verified": true
+    },
+    "2210.16906": {
+      "key": "2210.16906",
+      "grade": "component",
+      "reason": "Uses window-based subgraph sampling for GNN representation learning, but does not describe distributed training or coordinated updates.",
+      "quote": "window-based subgraph sampling",
+      "quote_verified": true
+    },
+    "2210.17457": {
+      "key": "2210.17457",
+      "grade": "unclear",
+      "reason": "Partitions a mesh connectivity graph using GNNs; it does not train GNNs on distributed subgraphs.",
+      "quote": "use the k-means clustering algorithm and Graph Neural Networks (GNNs) to partition the connectivity graph",
+      "quote_verified": false
+    },
+    "2211.09813": {
+      "key": "2211.09813",
+      "grade": "component",
+      "reason": "Specifically develops subgraph sampling for scalable GNN estimation, but does not describe distributed workers or synchronized model updates.",
+      "quote": "a feature based simulation for subgraph sampling",
+      "quote_verified": true
+    },
+    "2302.00924": {
+      "key": "2302.00924",
+      "grade": "component",
+      "reason": "Uses subgraph-wise mini-batch sampling and compensates for discarded messages to improve gradient accuracy, but not through distributed worker aggregation.",
+      "quote": "efficient and effective compensations for the discarded messages in both forward and backward passes",
+      "quote_verified": true
+    },
+    "2303.13775": {
+      "key": "2303.13775",
+      "grade": "direct",
+      "reason": "Directly addresses multi-GPU mini-batch GNN training by splitting sampling, loading, and training across GPUs, with partitioning to reduce communication.",
+      "quote": "splitting the sampling, loading, and training of each mini-batch across multiple GPUs",
+      "quote_verified": true
+    }
+  },
+  "dev-01": {
+    "1511.06394": {
+      "key": "1511.06394",
+      "grade": "incidental",
+      "reason": "Studies invariances of image-classification representations, not patch-based global attention.",
+      "quote": "We use this method to assess the invariance properties of a state-of-the-art image classification network",
+      "quote_verified": true
+    },
+    "1704.05072": {
+      "key": "1704.05072",
+      "grade": "incidental",
+      "reason": "Classifies image maps using handcrafted features and weighted-neighbour distance, without patch attention.",
+      "quote": "we achieve more than 60% single-image classification success rate",
+      "quote_verified": true
+    },
+    "1711.00117": {
+      "key": "1711.00117",
+      "grade": "incidental",
+      "reason": "Applies input transformations to defend a convolutional classifier; it does not model relationships between image patches.",
+      "quote": "before feeding the image to a convolutional network classifier",
+      "quote_verified": true
+    },
+    "1804.01552": {
+      "key": "1804.01552",
+      "grade": "incidental",
+      "reason": "Learns stable visual descriptors for matching and part detection, not patch-based image classification.",
+      "quote": "we aim at extending it to geometry-oriented tasks such as semantic matching and part detection",
+      "quote_verified": true
+    },
+    "1902.00236": {
+      "key": "1902.00236",
+      "grade": "incidental",
+      "reason": "Detects classification errors by checking consistency under image transformations, rather than modeling patch relationships.",
+      "quote": "correctly classified images tend to exhibit robust and consistent classifications under certain image transformations",
+      "quote_verified": true
+    },
+    "1902.00378": {
+      "key": "1902.00378",
+      "grade": "incidental",
+      "reason": "Uses a CNN for cross-modal retrieval representations; the abstract does not describe patch-level attention or aggregation.",
+      "quote": "Our method consists in training a CNN to predict",
+      "quote_verified": true
+    },
+    "1905.02793": {
+      "key": "1905.02793",
+      "grade": "component",
+      "reason": "Uses patch-based attention to provide global context between local image patches for skin-lesion classification.",
+      "quote": "provides global context between small, high-resolution patches",
+      "quote_verified": true
+    },
+    "1905.03577": {
+      "key": "1905.03577",
+      "grade": "component",
+      "reason": "Models long-range dependencies across spectral bands from local image patches for hyperspectral classification, a related patch-based contextual operation.",
+      "quote": "By taking the data patch in a local sliding window as the input of each memory cell band by band",
+      "quote_verified": true
+    },
+    "1909.03834": {
+      "key": "1909.03834",
+      "grade": "component",
+      "reason": "Models global channel context through attention, but operates on channels rather than image patches.",
+      "quote": "modeling global context via explicitly capturing dependencies across channels",
+      "quote_verified": true
+    },
+    "1910.02785": {
+      "key": "1910.02785",
+      "grade": "incidental",
+      "reason": "Addresses adversarial defense for image classification, not interactions among image regions.",
+      "quote": "We propose a novel defense against all existing gradient based adversarial attacks",
+      "quote_verified": true
+    },
+    "1910.05577": {
+      "key": "1910.05577",
+      "grade": "component",
+      "reason": "Uses global context to adapt convolution weights for image classification, rather than patch-token self-attention.",
+      "quote": "modify the weights of convolutional layers adaptively under the guidance of global context",
+      "quote_verified": true
+    },
+    "1911.01059": {
+      "key": "1911.01059",
+      "grade": "component",
+      "reason": "Models long-range dependencies between spatial pixels for image classification, though it does not describe patch tokens.",
+      "quote": "catch the long-range dependencies between spatial pixels or temporal frames",
+      "quote_verified": true
+    },
+    "2004.06193": {
+      "key": "2004.06193",
+      "grade": "unclear",
+      "reason": "Uses Transformer self-attention for node-to-node visual interaction, but for scene-graph relation prediction rather than whole-image classification.",
+      "quote": "We model the node-to-node interaction with the self-attention of the transformer encoder",
+      "quote_verified": false
+    },
+    "2004.09144": {
+      "key": "2004.09144",
+      "grade": "incidental",
+      "reason": "Uses Transformer reasoning for image-text retrieval, not image-region interaction for whole-image classification.",
+      "quote": "accurate image-text matching for the task of multi-modal large-scale information retrieval",
+      "quote_verified": true
+    },
+    "2006.01342": {
+      "key": "2006.01342",
+      "grade": "incidental",
+      "reason": "Applies GAN-transformed images to classification but does not describe global interaction among image regions.",
+      "quote": "visually-protected images are directly applied to DNNs for privacy-preserving image classification",
+      "quote_verified": true
+    },
+    "2006.15102": {
+      "key": "2006.15102",
+      "grade": "component",
+      "reason": "Uses self-attention to model global dependencies for image classification, but as a CNN subspace module rather than patch-token Transformer attention.",
+      "quote": "self-attention offers infinite receptive field and enables compute-efficient modeling of global dependencies",
+      "quote_verified": true
+    },
+    "2007.09033": {
+      "key": "2007.09033",
+      "grade": "component",
+      "reason": "For video classification, its self-attention aggregates information across regions to capture long-range dependencies, matching global interaction between image regions but not the claimed patch-token classifier.",
+      "quote": "recalibrates the feature at a position by aggregating the information from the neighboring regions of all positions",
+      "quote_verified": true
+    },
+    "2007.13004": {
+      "key": "2007.13004",
+      "grade": "incidental",
+      "reason": "Its temporal self-attention models dependencies in dynamic graphs, not image patches or image classification.",
+      "quote": "It has a temporal self-attention mechanism to model long-range dependencies in the evolution.",
+      "quote_verified": true
+    },
+    "2008.03143": {
+      "key": "2008.03143",
+      "grade": "incidental",
+      "reason": "It concerns image transformation for privacy-preserving classification, with no patch projection or global attention operation described.",
+      "quote": "We propose a transformation network for generating visually-protected images for privacy-preserving DNNs.",
+      "quote_verified": true
+    },
+    "2008.04659": {
+      "key": "2008.04659",
+      "grade": "incidental",
+      "reason": "It uses global self-attention for speaker classification over utterance features, not image patches or image classification.",
+      "quote": "Self-attention, on which Transformer's encoder is built, attends to all the features over the entire utterance",
+      "quote_verified": true
+    },
+    "2008.04738": {
+      "key": "2008.04738",
+      "grade": "component",
+      "reason": "For image-based 3D reconstruction, it applies self-attention in an image-feature encoder to leverage complementary features and extract global information, but does not describe patch-token image classification.",
+      "quote": "we apply the concept of self-attention within the network's encoder in order to leverage complementary input features rather than those based on local regions, helping the encoder to extract global information.",
+      "quote_verified": true
+    },
+    "2009.06097": {
+      "key": "2009.06097",
+      "grade": "incidental",
+      "reason": "Its global contextual attention operates on chunked sequences for question answering, not image regions or image classification.",
+      "quote": "This new design allows information integration beyond local windows, which is especially beneficial for question answering (QA) tasks",
+      "quote_verified": true
+    },
+    "2009.09127": {
+      "key": "2009.09127",
+      "grade": "incidental",
+      "reason": "It studies long-short-term self-attention for document-level translation, not image patches or image classification.",
+      "quote": "we propose a surprisingly simple long-short term masking self-attention on top of the standard transformer",
+      "quote_verified": true
+    },
+    "2009.09196": {
+      "key": "2009.09196",
+      "grade": "component",
+      "reason": "For hyperspectral image classification, it models long-range dependencies among image regions and fuses the resulting global context, matching region-level interaction for classification without the claimed patch-token Transformer.",
+      "quote": "our MGCN-AGL encodes the long range dependencies among image regions based on the expressive representations that have been produced at local level.",
+      "quote_verified": true
+    },
+    "2009.09926": {
+      "key": "2009.09926",
+      "grade": "component",
+      "reason": "Splits images into patch tokens and applies Transformer interaction, but uses them for multimodal recommendation rather than whole-image classification.",
+      "quote": "each image is split into small patches with the same pixels and treat each patch as an image token",
+      "quote_verified": true
+    },
+    "2010.03009": {
+      "key": "2010.03009",
+      "grade": "unclear",
+      "reason": "Models global interactions among image pixels for image recognition, though it describes attention modules rather than projected fixed-size patch tokens.",
+      "quote": "model pixel interactions",
+      "quote_verified": false
+    },
+    "2010.03019": {
+      "key": "2010.03019",
+      "grade": "incidental",
+      "reason": "Uses self-attention for image recognition, but the described operation is pixel-based global attention rather than patch-token classification.",
+      "quote": "global extent of the proposed GSA module",
+      "quote_verified": true
+    },
+    "2010.04897": {
+      "key": "2010.04897",
+      "grade": "incidental",
+      "reason": "Applies Transformer self-attention to Swedish medical text information extraction, not image patches or image classification.",
+      "quote": "Experiments on a new Swedish prescription data",
+      "quote_verified": true
+    },
+    "2010.04922": {
+      "key": "2010.04922",
+      "grade": "incidental",
+      "reason": "Analyzes self-attention in language models for sentiment tasks, with no image-region operation.",
+      "quote": "sentiment analysis tasks",
+      "quote_verified": true
+    },
+    "2010.04962": {
+      "key": "2010.04962",
+      "grade": "component",
+      "reason": "Aggregates pixel and region context to model global visual dependencies, but for semantic segmentation rather than image classification.",
+      "quote": "the region context module is proposed to model sparse region-level dependencies",
+      "quote_verified": true
+    },
+    "2010.05404": {
+      "key": "2010.05404",
+      "grade": "incidental",
+      "reason": "Uses self-attention to aggregate graph-layer representations for graph classification, not image patches or visual regions.",
+      "quote": "a self-attention module is introduced to aggregate layer-wise representations",
+      "quote_verified": true
+    },
+    "2010.05406": {
+      "key": "2010.05406",
+      "grade": "component",
+      "reason": "Uses self-attention to model local video semantics and global text-video relationships, but not patch-based whole-image classification.",
+      "quote": "a global-attention mechanism that handles the semantic relationship between news text and video",
+      "quote_verified": true
+    },
+    "2010.10266": {
+      "key": "2010.10266",
+      "grade": "incidental",
+      "reason": "Focuses on synthesizing chest X-rays and using them to improve detection, not patch-based global attention.",
+      "quote": "we build the first-of-its-kind open dataset of synthetic COVID-19 chest X-ray images",
+      "quote_verified": true
+    },
+    "2010.10593": {
+      "key": "2010.10593",
+      "grade": "incidental",
+      "reason": "Studies cross-modal representation learning for medical imaging, without describing interactions among image patches.",
+      "quote": "By maximizing cross-modal information at train time",
+      "quote_verified": true
+    },
+    "2010.10712": {
+      "key": "2010.10712",
+      "grade": "incidental",
+      "reason": "Addresses gradient-based adversarial attacks on neural networks, not image-region attention for classification.",
+      "quote": "we propose a universal adversarial example generation method, called ADV-ReLU",
+      "quote_verified": true
+    },
+    "2010.11682": {
+      "key": "2010.11682",
+      "grade": "incidental",
+      "reason": "Uses 3D CNNs and radiomic features for nodule classification, with no patch-level global attention described.",
+      "quote": "Our algorithm employs a 3D Convolutional Neural Network (CNN) as well as a Random Forest",
+      "quote_verified": true
+    },
+    "2010.11686": {
+      "key": "2010.11686",
+      "grade": "incidental",
+      "reason": "Concerns efficient hardware implementation of CNNs, not attention or aggregation across image patches.",
+      "quote": "we propose a very compact embedded CNN processor design",
+      "quote_verified": true
+    },
+    "2010.11692": {
+      "key": "2010.11692",
+      "grade": "incidental",
+      "reason": "Evaluates CNN classifiers for diabetic retinopathy, without describing patch interactions or global self-attention.",
+      "quote": "Five CNN classifiers, namely Inception-V3, VGG19, VGG16, ResNet50, and InceptionResNetV2, are evaluated",
+      "quote_verified": true
+    },
+    "2010.12575": {
+      "key": "2010.12575",
+      "grade": "incidental",
+      "reason": "Studies Bayesian CNN uncertainty and dimensionality reduction for histopathology, not patch-based attention.",
+      "quote": "We show that Bayesian-CNN can overcome these limitations by regularizing automatically and by quantifying the uncertainty.",
+      "quote_verified": true
+    },
+    "2010.14617": {
+      "key": "2010.14617",
+      "grade": "incidental",
+      "reason": "Proposes brain-inspired learning and memory algorithms for image classification, without describing patch-level global attention.",
+      "quote": "could be implemented with virtual neurons to complete image classification task",
+      "quote_verified": true
+    },
+    "1910.04473": {
+      "key": "1910.04473",
+      "grade": "component",
+      "reason": "Classifies image patches and models global relationships through a whole-slide segmentation stage, though not with Transformer self-attention.",
+      "quote": "the segmentation model can take global information into account",
+      "quote_verified": true
+    },
+    "2004.02183": {
+      "key": "2004.02183",
+      "grade": "incidental",
+      "reason": "Uses small image patches to learn density for adversarial defense, not to aggregate patch tokens for image classification.",
+      "quote": "we use an RBF layer to learn the density of small image patches",
+      "quote_verified": true
+    },
+    "2005.03868": {
+      "key": "2005.03868",
+      "grade": "incidental",
+      "reason": "Classifies image patches with a hierarchical CNN, but does not describe global interaction among patches.",
+      "quote": "The proposed model was evaluated using an independent set of image patches",
+      "quote_verified": true
+    },
+    "2005.13298": {
+      "key": "2005.13298",
+      "grade": "component",
+      "reason": "Infers patch labels from whole images and uses them for image-level distress detection, matching patch-instance aggregation for classification.",
+      "quote": "accomplish this task well by inferring the labels of patches from the pavement images",
+      "quote_verified": true
+    },
+    "2006.03267": {
+      "key": "2006.03267",
+      "grade": "incidental",
+      "reason": "Uses image patches as input to a CNN for pixel-wise mapping, not global patch interaction for whole-image classification.",
+      "quote": "for pixel-wise image classification of built-up areas",
+      "quote_verified": true
+    },
+    "2006.11767": {
+      "key": "2006.11767",
+      "grade": "incidental",
+      "reason": "Compares patch-based classifiers, but does not describe global attention or aggregation of patch instances for image classification.",
+      "quote": "we propose to use patches as an input in place of individual pixel with both SVM and NN classifiers",
+      "quote_verified": true
+    },
+    "2007.15444": {
+      "key": "2007.15444",
+      "grade": "component",
+      "reason": "Learns representative image-patch features through graph node aggregation for image classification, providing a non-Transformer mechanism for patch-level interaction.",
+      "quote": "a multi-channel GCN that learns features of the most representative image patches",
+      "quote_verified": true
+    },
+    "2010.06777": {
+      "key": "2010.06777",
+      "grade": "incidental",
+      "reason": "Uses patch permutation for augmentation and recognition, not global patch interaction for image classification.",
+      "quote": "an auxiliary loss function of image patch permutation recognition was proposed",
+      "quote_verified": true
+    },
+    "2010.07523": {
+      "key": "2010.07523",
+      "grade": "incidental",
+      "reason": "Uses context-guided self-attention for language sentiment analysis, not image patches or image classification.",
+      "quote": "adding context to self-attention models improves performance on (T)ABSA",
+      "quote_verified": true
+    },
+    "2010.08242": {
+      "key": "2010.08242",
+      "grade": "incidental",
+      "reason": "Uses sentence-level self-attention to rank sentences for document summarization, not image regions for classification.",
+      "quote": "rank sentences using sentence-level self-attentions and pre-training objectives",
+      "quote_verified": true
+    },
+    "2010.09254": {
+      "key": "2010.09254",
+      "grade": "incidental",
+      "reason": "Applies Transformer self-attention to query-aware text generation, not image-patch classification.",
+      "quote": "the query impact is incorporated into the self-attention computation of both the encoder and the decoder",
+      "quote_verified": true
+    },
+    "2010.09517": {
+      "key": "2010.09517",
+      "grade": "incidental",
+      "reason": "Analyzes language-model attention heads to produce constituency parses, not image-region interactions for classification.",
+      "quote": "extracts constituency trees from PLM attention heads",
+      "quote_verified": true
+    },
+    "2010.09697": {
+      "key": "2010.09697",
+      "grade": "incidental",
+      "reason": "Studies Transformer training dynamics and attention behavior in language models, not image classification.",
+      "quote": "we study the tendency for transformer parameters to grow in magnitude",
+      "quote_verified": true
+    },
+    "2010.10759": {
+      "key": "2010.10759",
+      "grade": "incidental",
+      "reason": "Uses a memory Transformer for streaming speech recognition, not image-patch classification.",
+      "quote": "for low latency streaming speech recognition",
+      "quote_verified": true
+    },
+    "2010.11272": {
+      "key": "2010.11272",
+      "grade": "unclear",
+      "reason": "Uses self-attention on SMILES molecular representations for chemical-property prediction, not image patches or image classification.",
+      "quote": "using SMILES representation as input",
+      "quote_verified": false
+    },
+    "2010.12042": {
+      "key": "2010.12042",
+      "grade": "incidental",
+      "reason": "Uses self-attention over exercise and response embeddings for knowledge tracing, not image-region classification.",
+      "quote": "a Transformer based knowledge tracing model",
+      "quote_verified": true
+    },
+    "1808.09892": {
+      "key": "1808.09892",
+      "grade": "component",
+      "reason": "Uses spatial attention to weight video appearance features before aggregation, a related region-weighting operation, but for video action recognition rather than patch-token image classification.",
+      "quote": "using class specific activation maps obtained from a deep CNN pre-trained for image classification, to weight appearance features before encoding them",
+      "quote_verified": true
+    },
+    "1903.04104": {
+      "key": "1903.04104",
+      "grade": "component",
+      "reason": "The SANL block captures global dependencies through spatial attention, matching global interaction between image regions, though the main task is landmark detection.",
+      "quote": "capturing global dependency",
+      "quote_verified": true
+    },
+    "1906.03607": {
+      "key": "1906.03607",
+      "grade": "component",
+      "reason": "Models spatial relationships among pixels in image patches for classification, but uses graph recurrent networks rather than projected patches and Transformer attention.",
+      "quote": "four DAGs are used to approximate the spatial relationship of UCGs",
+      "quote_verified": true
+    },
+    "1907.11824": {
+      "key": "1907.11824",
+      "grade": "component",
+      "reason": "For image classification, its loss explicitly directs attention to salient image regions, but it does not describe global self-attention or patch tokens.",
+      "quote": "compels the network to attend to specific regions in the image",
+      "quote_verified": true
+    },
+    "2002.10537": {
+      "key": "2002.10537",
+      "grade": "incidental",
+      "reason": "Uses deep image-classification architectures as query filters, but the work focuses on video query processing rather than region interaction for image classification.",
+      "quote": "The filters utilize extensible deep neural architectures",
+      "quote_verified": true
+    },
+    "2003.00824": {
+      "key": "2003.00824",
+      "grade": "incidental",
+      "reason": "Uses spatial representations for geographic objects and image classification, but does not describe image patches or attention between image regions.",
+      "quote": "image classification leveraging their geo-locations",
+      "quote_verified": true
+    },
+    "2004.07570": {
+      "key": "2004.07570",
+      "grade": "component",
+      "reason": "Its spatial attention selectively aggregates location-specific logits for image classification, a related region-aggregation operation, though it is a CNN output layer.",
+      "quote": "The proposed location-specific attention selectively aggregates spatial logits within a target region",
+      "quote_verified": true
+    },
+    "2005.11977": {
+      "key": "2005.11977",
+      "grade": "component",
+      "reason": "Applies spatial attention to positions in image cubes for classification, but uses CNN attention rather than Transformer self-attention over projected patches.",
+      "quote": "a spatial attention sub-network are proposed for spectral and spatial classification",
+      "quote_verified": true
+    },
+    "2007.09668": {
+      "key": "2007.09668",
+      "grade": "incidental",
+      "reason": "研究多关系图上的长程依赖建模，不涉及图像块或整图分类。",
+      "quote": "handling multi-relational graphs",
+      "quote_verified": true
+    },
+    "2007.15488": {
+      "key": "2007.15488",
+      "grade": "incidental",
+      "reason": "在点云分割中聚合全局非局部特征，但对象是点云且任务不是图像分类。",
+      "quote": "the global-level block aggregates the non-local features of the superpoints for semantic segmentation",
+      "quote_verified": true
+    },
+    "2007.15897": {
+      "key": "2007.15897",
+      "grade": "component",
+      "reason": "针对医学图像分类学习全局空间权重图，匹配图像区域重要性建模，但不是块 token 自注意力。",
+      "quote": "we thus propose a novel global spatial attention mechanism in CNNs mainly for medical image classification",
+      "quote_verified": true
+    },
+    "2008.00542": {
+      "key": "2008.00542",
+      "grade": "component",
+      "reason": "高光谱图像分类中用非局部模块聚合所有像素的响应，以建模远距离上下文。",
+      "quote": "each pixel's response is aggregated from all pixels of HSI",
+      "quote_verified": true
+    },
+    "2008.05202": {
+      "key": "2008.05202",
+      "grade": "component",
+      "reason": "视觉架构中的图层以代表性节点间的信息传播建模非局部关系，但摘要所述任务是分割和检测。",
+      "quote": "Instead of propagating the messages from all positions, our RepGraph layer computes the response of one node merely with a few representative nodes.",
+      "quote_verified": true
+    },
+    "2009.01599": {
+      "key": "2009.01599",
+      "grade": "component",
+      "reason": "从图像学习长程像素依赖并传播上下文，属于图像区域全局交互，但用于语义分割。",
+      "quote": "learns a long-range dependency graph directly from the image and uses it to propagate contextual information efficiently",
+      "quote_verified": true
+    },
+    "2009.06211": {
+      "key": "2009.06211",
+      "grade": "incidental",
+      "reason": "讨论图结构数据上的长程依赖与隐式 GNN，不涉及图像块分类。",
+      "quote": "learn meaningful representations from graph-structured data",
+      "quote_verified": true
+    },
+    "2009.11746": {
+      "key": "2009.11746",
+      "grade": "incidental",
+      "reason": "研究图神经网络的归一化策略，而非图像区域交互或图像分类。",
+      "quote": "we propose to learn graph normalization by optimizing a weighted combination of normalization techniques",
+      "quote_verified": true
+    },
+    "2004.02331": {
+      "key": "2004.02331",
+      "grade": "component",
+      "reason": "Studies image transformations and global image statistics for learned features used in image classification, but not patch-token self-attention.",
+      "quote": "The larger the required neighborhood size and the more global the image statistics that the feature can describe.",
+      "quote_verified": true
+    },
+    "2009.12473": {
+      "key": "2009.12473",
+      "grade": "incidental",
+      "reason": "Propagates information between graph nodes for hand-pose estimation, not image-patch aggregation for classification.",
+      "quote": "propagate them through graph convolution",
+      "quote_verified": true
+    },
+    "2010.07230": {
+      "key": "2010.07230",
+      "grade": "component",
+      "reason": "Uses spatial relationships between image features to classify images, though via capsules rather than projected patches and global self-attention.",
+      "quote": "uses the spatial relationship between features to classify images",
+      "quote_verified": true
+    },
+    "2010.07468": {
+      "key": "2010.07468",
+      "grade": "incidental",
+      "reason": "Evaluates an optimizer on image classification, but does not describe patch-based image modeling or region interaction.",
+      "quote": "outperforms other methods with fast convergence and high accuracy on image classification",
+      "quote_verified": true
+    },
+    "2010.07621": {
+      "key": "2010.07621",
+      "grade": "incidental",
+      "reason": "Describes a hierarchical CNN block for image classification, without a matching patch aggregation or global attention operation.",
+      "quote": "Hierarchical-Split Block contains many hierarchical split and concatenate connections within one single residual block.",
+      "quote_verified": true
+    },
+    "2010.08031": {
+      "key": "2010.08031",
+      "grade": "incidental",
+      "reason": "Focuses on activation functions in CNN image classification, not patch tokens or interactions between image regions.",
+      "quote": "The two novel AFs were evaluated in a two-layered CNN",
+      "quote_verified": true
+    },
+    "2010.08515": {
+      "key": "2010.08515",
+      "grade": "incidental",
+      "reason": "Analyzes sample efficiency of convolutional versus fully connected networks, not patch-based global self-attention.",
+      "quote": "Convolutional neural networks often dominate fully-connected counterparts in generalization performance, especially on image classification tasks.",
+      "quote_verified": true
+    },
+    "2010.09593": {
+      "key": "2010.09593",
+      "grade": "component",
+      "reason": "Combines patch-wise and image-wise classifier scores for wound-image classification, matching patch-instance aggregation but not global self-attention.",
+      "quote": "The output classification scores of two classifiers (patch-wise and image-wise) are fed into a Multi-Layer Perceptron",
+      "quote_verified": true
+    }
+  },
+  "dev-02": {
+    "1612.03217": {
+      "key": "1612.03217",
+      "grade": "incidental",
+      "reason": "研究的是病理图像检测网络及其微调，没有涉及冻结预训练权重或低秩加性更新。",
+      "quote": "naturally supports efficient fine-tuning",
+      "quote_verified": true
+    },
+    "1710.00617": {
+      "key": "1710.00617",
+      "grade": "incidental",
+      "reason": "低秩方法用于无线网络中的分布式参数估计与通信降维，而非适配冻结的预训练模型。",
+      "quote": "reduced-dimension parameter estimation",
+      "quote_verified": true
+    },
+    "1712.08221": {
+      "key": "1712.08221",
+      "grade": "incidental",
+      "reason": "论文讨论 LoRa 网关的协作与负载均衡，不涉及语言模型权重适配。",
+      "quote": "consensus-driven load balancing",
+      "quote_verified": true
+    },
+    "1902.08077": {
+      "key": "1902.08077",
+      "grade": "component",
+      "reason": "针对语言模型输出层提出可学习的单调非线性变换，以提升秩表达能力；但不是冻结权重上的低秩加性更新。",
+      "quote": "we propose to learn parametric monotonic functions on top of the logits",
+      "quote_verified": true
+    },
+    "1904.11303": {
+      "key": "1904.11303",
+      "grade": "incidental",
+      "reason": "低复杂度匹配算法用于 LoRa 的扩频因子分配，与预训练模型权重更新无关。",
+      "quote": "we propose a low-complexity many-to-one matching algorithm between SFs and end-devices",
+      "quote_verified": true
+    },
+    "2008.11931": {
+      "key": "2008.11931",
+      "grade": "incidental",
+      "reason": "研究 LoRa 网络干扰与功率分配建模，不涉及模型参数适配。",
+      "quote": "we analyse the Laplace transforms of intra-cluster and inter-cluster interference",
+      "quote_verified": true
+    },
+    "2010.04290": {
+      "key": "2010.04290",
+      "grade": "component",
+      "reason": "对 NLP 网络嵌入矩阵做低秩分解并替换原层，匹配低秩因子化与语言模型对象，但属于压缩而非冻结骨干上的加性适配。",
+      "quote": "factor $A_j$ into a pair of matrices that correspond to smaller fully-connected layers to replace the original embedding layer",
+      "quote_verified": true
+    },
+    "2012.03619": {
+      "key": "2012.03619",
+      "grade": "component",
+      "reason": "在 Transformer 上进行任务特定微调，涉及预训练模型适配这一过程，但未说明冻结权重或低秩更新。",
+      "quote": "performing a series of independent classifications that allow for efficient fine-tuning on task-specific data",
+      "quote_verified": true
+    },
+    "2004.13336": {
+      "key": "2004.13336",
+      "grade": "incidental",
+      "reason": "Shards ordinary weight-update computation across replicas; it does not describe frozen-weight adaptation or low-rank additive updates.",
+      "quote": "automatically shard the weight update computation across replicas",
+      "quote_verified": true
+    },
+    "2005.02970": {
+      "key": "2005.02970",
+      "grade": "incidental",
+      "reason": "Studies robust clustering of statistical mixtures, not adapting pretrained model weights.",
+      "quote": "algorithm for clustering a mixture of $k$ statistically separated d-dimensional Gaussians",
+      "quote_verified": true
+    },
+    "2006.05681": {
+      "key": "2006.05681",
+      "grade": "incidental",
+      "reason": "Updates a critic network for control, with no pretrained frozen backbone or low-rank weight adaptation described.",
+      "quote": "off-policy weight update law of the critic artificial neural network",
+      "quote_verified": true
+    },
+    "2007.07459": {
+      "key": "2007.07459",
+      "grade": "incidental",
+      "reason": "Transforms deep networks into equivalent kernel machines and analyzes sparsity; it does not adapt frozen pretrained weights.",
+      "quote": "convert it to an equivalent (indefinite) kernel machine",
+      "quote_verified": true
+    },
+    "2009.09139": {
+      "key": "2009.09139",
+      "grade": "component",
+      "reason": "Adapts a pretrained Transformer while keeping half its weights fixed, a concrete frozen-backbone adaptation mechanism, though no low-rank additive update is stated.",
+      "quote": "mitigate forgetting by keeping half of the weights of a pretrained model fixed",
+      "quote_verified": true
+    },
+    "2011.08661": {
+      "key": "2011.08661",
+      "grade": "incidental",
+      "reason": "Concerns propensity-score weighting for treatment-effect estimation, not pretrained-model adaptation.",
+      "quote": "we introduce a debiased inverse propensity score weighting (DIPW) scheme",
+      "quote_verified": true
+    },
+    "2012.06460": {
+      "key": "2012.06460",
+      "grade": "component",
+      "reason": "Uses additional trainable adapter parameters to fine-tune pretrained Transformers, a parameter-efficient alternative to adapting the backbone weights.",
+      "quote": "additional trainable parameters that enable efficient fine-tuning of pretrained transformers",
+      "quote_verified": true
+    },
+    "2104.08500": {
+      "key": "2104.08500",
+      "grade": "incidental",
+      "reason": "Prunes dimensions of vision-transformer projections for compression, rather than adapting frozen pretrained weights with trainable low-rank updates.",
+      "quote": "A great number of dimensions with small importance scores can be discarded",
+      "quote_verified": true
+    }
+  }
+}

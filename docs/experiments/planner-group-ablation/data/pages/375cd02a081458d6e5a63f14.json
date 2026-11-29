@@ -1,0 +1,35 @@
+{
+  "query": "all:\"pretrained language models\" AND (all:\"prompt tuning\" OR all:\"adapter tuning\" OR all:\"prefix tuning\")",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"pretrained language models\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"prompt tuning\" OR \"adapter tuning\" OR \"prefix tuning\"",
+    "terms-1-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2021-06-16",
+    "date-date_type": "submitted_date_first"
+  },
+  "case": "dev-02",
+  "notes": [],
+  "started": "2026-11-29T10:02:23.650881+00:00",
+  "hits": [
+    {
+      "id": "2101.00190",
+      "version": "2101.00190v1",
+      "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+      "abstract": "Fine-tuning is the de facto way to leverage large pretrained language models to perform downstream tasks. However, it modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix). Prefix-tuning draws inspiration from prompting, allowing subsequent tokens to attend to this prefix as if it were \"virtual tokens\". We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We find that by learning only 0.1\\% of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics unseen during training.",
+      "year": 2021
+    }
+  ],
+  "finished": "2026-11-29T10:02:31.160392+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22pretrained+language+models%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22prompt+tuning%22+OR+%22adapter+tuning%22+OR+%22prefix+tuning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+  "http_status": 200
+}

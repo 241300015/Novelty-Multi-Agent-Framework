@@ -30,6 +30,17 @@ def tables(model,d):
     out=f"## {model}\n\n"
     out+=write("规划",["组","首次合法","最终成功","修复","原始可辨认分组数","结构无法计数的路线","输入 tokens","输出 tokens"],plan_rows)
     out+="\n"+write("成功规划的实际检索",["组","零命中/成功查询","失败请求¹","返回条目","各计划去重数之和","跨重复唯一候选²","初筛相关/已筛排名项³","较 A 新增中相关/新增"],search_rows)
+    labels=load(d/"screening.json")
+    case_rows=[]
+    for case in dict.fromkeys(r["case"] for r in rows):
+        for arm in "ABCD":
+            block=[r for r in rows if r["case"]==case and r["arm"]==arm]
+            ids={work for r in block for work in r["ranking"]}
+            grades=Counter(labels[case][work]["grade"] for work in ids)
+            case_rows.append([case,arm,sum(r["valid"] for r in block),
+                sum(r["positive"]>0 for r in block),len(ids),grades["direct"],grades["component"],grades["unclear"]])
+    out+="\n"+write("每题三次运行及去重候选初筛",["案例","组","合法次数","找到相关候选次数","唯一候选",
+         "直接可比","技术部件相关","证据不清"],case_rows)
     qualities=[]
     for a in "ABCD":
         for c in ("dev-01","dev-02"):

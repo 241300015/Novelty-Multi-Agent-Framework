@@ -337,6 +337,18 @@ def test_each_task_is_isolated_and_fan_out_runs_concurrently():
         for call in researcher.calls
     )
     assert len(result.evidence_cards) == 4
+    assert {
+        (call.novelty_point.point_id, call.research_task.task_id)
+        for call in researcher.calls
+    } == {("NP-1", "T-1"), ("NP-1", "T-2"), ("NP-2", "T-1"), ("NP-2", "T-2")}
+    assert {
+        (card.novelty_point_id, card.task_id, card.card_id, tuple(card.evidence_ids))
+        for card in result.evidence_cards
+    } == {
+        (point, task, f"CARD-{point}-{task}", (f"evidence-{point}-{task}",))
+        for point in ("NP-1", "NP-2")
+        for task in ("T-1", "T-2")
+    }
     assert len(planner.calls) == 4
     assert all(
         call.search_plan.task_id == call.research_task.task_id

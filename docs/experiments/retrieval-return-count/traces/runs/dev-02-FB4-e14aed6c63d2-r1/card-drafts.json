@@ -1,0 +1,114 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "Compacter 提出一种面向预训练语言模型的参数高效适配方法：在 Transformer 中插入适配器，并以共享矩阵与适配器专属低秩矩阵的 Kronecker 积之和构造适配器投影权重。它与查新点都涉及预训练语言模型适配、低秩参数化和减少可训练参数，但所读内容描述的是适配器内部投影权重的构造，并未说明将两个可训练矩阵的乘积作为加性更新并加到冻结的原权重上形成 W₀+BA。",
+        "overlaps": [
+          "面向预训练语言模型的下游任务适配，并在 Transformer 的适配器层中使用低秩参数化。",
+          "论文说明适配时预训练模型参数保持固定，训练适配器及层归一化参数。"
+        ],
+        "differences": [
+          "论文将低秩分解用于适配器投影权重：低秩因子构成 B_i，再与共享 A_i 作 Kronecker 积并求和；这不同于所述直接以 BA 作为原线性投影权重的加性更新。",
+          "所读内容没有说明将该低秩乘积加到冻结的原权重矩阵上形成 W₀+BA；因此这一具体机制在该文中属于未见说明，不能据此断言全文不存在。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "fe831d8d9988b4b1505bb7ab39740033c04c54763d7d2a391888a524810bc01b",
+              "utf8_bytes": 124,
+              "characters": 124
+            },
+            "interpretation": "明确说明适配器方案冻结预训练模型其余参数，支持与查新点“冻结原有权重”的部分重合；但未单独说明以 W₀+BA 更新原投影矩阵。",
+            "confidence": 0.97
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "79ae77797a0ed9c119aebbefff542b66234fd35a34f6647b349bf783cdcae114",
+              "utf8_bytes": 141,
+              "characters": 141
+            },
+            "interpretation": "说明 Compacter 将共享参数与适配器专属参数分开；其参数角色与查新点中两个可训练因子直接构成加性权重更新的描述不同。",
+            "confidence": 0.94
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "450ff48f8f13f348b925f33c55c389c56d09a8f0971731f60f973192720367cd",
+              "utf8_bytes": 123,
+              "characters": 123
+            },
+            "interpretation": "给出 Compacter 的低秩参数化形式：低秩因子乘积嵌入 Kronecker 积并求和，用于构造适配器权重；不是所述 W₀+BA 形式。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "262e26bcb8e83636ddee7aeb5f353b76ca03094f433872958f85f8a8d619852d",
+              "utf8_bytes": 100,
+              "characters": 100
+            },
+            "interpretation": "表明该方法替换的是适配器的下投影和上投影层，而非明确将原 Transformer 线性投影权重改写为冻结权重加低秩增量。",
+            "confidence": 0.95
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.88,
+        "confidence": 0.96
+      }
+    ],
+    "no_evidence_reason": null
+  },
+  {
+    "cards": [
+      {
+        "main_contribution": "Compacter 是一种面向大型预训练语言模型的参数高效适配方法。它在预训练模型中插入任务专属权重矩阵，并以共享矩阵与适配器专属秩一矩阵的 Kronecker 积之和构造这些权重；适配时仅训练适配器和层归一化参数。",
+        "overlaps": [
+          "面向预训练语言模型的下游任务适配。",
+          "采用低秩参数化，并在适配时保持预训练模型其余参数固定。"
+        ],
+        "differences": [
+          "Compacter 将低秩因子用于构造适配器投影权重，并通过 Kronecker 积求和；这不同于直接以两个可训练矩阵的乘积作为原线性投影权重的加性更新。",
+          "所读内容未说明将低秩乘积加到冻结的原权重矩阵上形成 W₀+BA，因此不能据此确认该具体机制。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "fe831d8d9988b4b1505bb7ab39740033c04c54763d7d2a391888a524810bc01b",
+              "utf8_bytes": 124,
+              "characters": 124
+            },
+            "interpretation": "说明适配器训练时预训练模型其余参数保持固定，支持与查新点在冻结预训练参数方面的重合；但未说明以 W₀+BA 更新原投影矩阵。",
+            "confidence": 0.97
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "450ff48f8f13f348b925f33c55c389c56d09a8f0971731f60f973192720367cd",
+              "utf8_bytes": 123,
+              "characters": 123
+            },
+            "interpretation": "给出 Compacter 的低秩参数化形式：低秩因子乘积用于构造 Kronecker 积项并求和，而非所述 W₀+BA 形式。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "262e26bcb8e83636ddee7aeb5f353b76ca03094f433872958f85f8a8d619852d",
+              "utf8_bytes": 100,
+              "characters": 100
+            },
+            "interpretation": "说明 Compacter 替换的是适配器的下投影和上投影层；该引句未表明它将原 Transformer 线性投影权重改写为冻结权重加低秩增量。",
+            "confidence": 0.95
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.88,
+        "confidence": 0.96
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

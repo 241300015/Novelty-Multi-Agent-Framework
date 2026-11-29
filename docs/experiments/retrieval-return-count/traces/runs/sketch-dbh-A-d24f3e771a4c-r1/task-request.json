@@ -1,0 +1,141 @@
+{
+  "subject_paper_id": "MF2033k6lC",
+  "run_id": "frozen-sketch-dbh-A",
+  "novelty_point": {
+    "point_id": "sketch-dbh",
+    "claim": "The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.",
+    "claim_en": "",
+    "technical_features": [
+      "Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.",
+      "Uses node-degree information to determine the subgraph assignment for each streamed edge.",
+      "Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load."
+    ],
+    "technical_features_en": [],
+    "source_locations": []
+  },
+  "research_task": {
+    "task_id": "T-1",
+    "novelty_point_id": "sketch-dbh",
+    "task_type": "literature_search",
+    "language": "en",
+    "description": "针对该查新点执行英文文献检索。",
+    "attempt": 1,
+    "supplement_context": null
+  },
+  "search_plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "sketch-dbh",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "graph stream partitioning",
+        "terms": [
+          "graph stream partitioning",
+          "streaming graph partitioning"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "Count-Min Sketch",
+        "terms": [
+          "Count-Min Sketch",
+          "min-heap"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "Count-Min Sketch",
+        "terms": [
+          "Count-Min Sketch"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "heavy hitters",
+        "terms": [
+          "heavy hitters",
+          "frequent items",
+          "min-heap"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "graph partitioning",
+        "terms": [
+          "graph partitioning",
+          "graph neural network partitioning"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "edge load balance",
+        "terms": [
+          "edge load balance",
+          "high-degree vertices",
+          "vertex replication"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2",
+        "description": "Find earlier graph-stream partitioning methods that estimate node degree and use high-degree-node information to assign incoming edges to subgraphs.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether the method processes edges as a stream, uses Count-Min Sketch for degree estimates and a min-heap to track high-degree nodes, and uses those estimates to choose an edge's subgraph; note its partitioning objective and treatment of high-degree nodes."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C3 AND C4",
+        "description": "Find work using Count-Min Sketch to estimate item or node frequencies and a min-heap to maintain frequent items, as evidence for the sketch-and-heap tracking operation independent of graph partitioning.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Confirm the data structure updates and queries approximate frequencies in a stream and maintains a bounded set of high-frequency items with a min-heap; record whether the same mechanism can track graph-node degrees, even if the paper addresses another task."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C5 AND C6",
+        "description": "Find alternative graph-partitioning approaches that reduce edge-load imbalance by handling high-degree nodes or replicating their neighborhoods, without requiring the claimed sketch-and-heap method.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check how the approach assigns or replicates edges or neighborhoods for high-degree nodes, whether it reduces partition edge-load imbalance, and whether it also considers missing neighborhoods or feature-transfer overhead during graph-neural-network training."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "target_identity": {
+    "title": "面向大规模动态图的图神经网络优化机制研究",
+    "alternate_titles": [],
+    "authors": [],
+    "identifiers": []
+  },
+  "recovery": null
+}

@@ -1,0 +1,480 @@
+{
+  "1ca7cc003ab7e558b025f896ea7cd4000db6e31d2a66edef616a89830de3fb27": {
+    "audit_status": "supported_component",
+    "supported_features": [
+      "V4"
+    ],
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "The matched v1 CNN/MLP passages warrant retaining patch-to-image classification; fixed patch size is actually explicit in the reviewer's read. They do not warrant Transformer patch projection or global self-attention."
+  },
+  "1d1e1d629ba7470b0084e7f82e1320c0e17cbe7e3e2d8f807c452010372be231": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "The reviewer correctly identified the stated 512×512 training patch size and non-overlapping sampling. The universal ‘in every condition’ caveat is stronger than the target and makes the retained comparison conservative."
+  },
+  "2d432ee07eb743340d926399bafb9940be53142dfdf9488b3f4b649f80cfb207": {
+    "audit_status": "supported_component",
+    "supported_features": [
+      "V4"
+    ],
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "Authors split the slide, compute local class probabilities and aggregate them to the image class. This overlap omits the particular size and tokenization. "
+  },
+  "66a881716431be018f4a153d2b246d479017a7f56f52d6a8fd58670e15a1c729": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The paper describes MLP fusion, not a demonstrated Transformer relation. Reporting unknown is a sound limit; this comparison has no selected positive self-attention evidence."
+  },
+  "6d05adee36fc238d99c3bb73eb3a1b41e95b6233a862e9ee662c527f72806d65": {
+    "audit_status": "supported_component",
+    "supported_features": [
+      "V4"
+    ],
+    "partial_features": [],
+    "reason": "Spatially ordered patch probability maps feed image-level MLP prediction. Spatial relations do not imply global self-attention."
+  },
+  "8f5263dcd2355c2824d424abbc7ab9c45326649e08d867b10dde453c4c4c619d": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The described patch CNN is not evidence of direct linear token projection. The reviewer correctly restricted its attributed knowledge to available material."
+  },
+  "b1438ab43725fd91b2f65f11538b5f3c4be4a4179d5f392705ee8e0533f1a645": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Accurate distinction between the authors' patch CNN/spatial fusion and the target. The card does not attribute Transformer mechanisms to the paper."
+  },
+  "b1bb94c7947654f2a3bfe60a8380f8e378fc83250d1b99cb65328326b7f1e49e": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "With one retained CNN/MLP article, the method overlaps in patches/image classification but the two Transformer mechanisms lack support. Withholding a point-level novelty verdict is justified; the universal fixed-size caveat is overcautious."
+  },
+  "c5f6ebb1d63e70004b40d38a4f81d9eb630635b660753c40f62b5c59ea564edb": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Residual patch prediction and an MLP are in the read v1 method. The card limits its negative statement to the read material."
+  },
+  "c93270c90ee91d655b6bd757a9be5b4083af10f6e3a30991b975612d3fa4ed9a": {
+    "audit_status": "supported_component",
+    "supported_features": [
+      "V4"
+    ],
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "The candidate's own local residual CNN and MLP produce whole-image histology labels. Cutting and aggregating patches are technically related; neither linear patch tokens nor Transformer attention follows."
+  },
+  "d7ff425b42a1698f1f661f352731d785910ecde156b999861615722bbd40dc14": {
+    "audit_status": "supported_component",
+    "supported_features": [
+      "V4"
+    ],
+    "partial_features": [],
+    "reason": "The MLP transforms the spatial distribution of local class probabilities into a global class-probability vector, explicitly supporting image-level classification."
+  },
+  "2dfc4dccea62c3020a933a0725d360ebcb98b4f9a3ba2dceac12b0f953bf2977": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Compacter explicitly defines the trainable adapter projection by a sum of Kronecker products; this is a valid contrast to a direct additive update."
+  },
+  "3656cfd5b6eaec04fa6494f9dce252cf8a01731081c7006eb291385512df941b": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The cited low-rank adapter formula is not the weight-level operation W0+BA. The read establishes neither a LoRA disclosure nor a proof that no variant exists."
+  },
+  "6f829061cb69d98cd45b60fef35793ef591e669bf7ea36c7b626f70d47006de2": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "The retained article really describes inserted Transformer adapter projections and rank-one factors. The quoted frozen-parameters sentence describes a cited adapter method; it cannot alone establish Compacter's own exact frozen-W0 policy."
+  },
+  "74cc8b2e42803e9d4a4ae1bb9550f7be28f3ac2d3b0a873776e1588fa28ceaf1": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "The authors' own equation factors Bi as si ti-transpose inside the adapter's Kronecker sum. It is not a direct BA update to the original projection."
+  },
+  "8b806cf2cd2400b981ddb3e3cc368cbdd42a854d4ccb0ff461e6e4d8308216b0": {
+    "audit_status": "unsupported",
+    "supported_features": [],
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "The reason correctly describes Compacter's inserted adapter projection, but the categorical 'supported' overstates target F2: an added post-attention/post-FFN projection is not the original Transformer linear projection being adapted."
+  },
+  "94a120652ac2056d14579203f0802fc3c1e815f7473627fd92c29f0075b9861c": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The cited passage explicitly replaces down/up projections in adapters; the limitation on inferring an additive update to original W0 is appropriate."
+  },
+  "9c3e50dc8c3764f12bb06fa2fdb27dc55411a62404eccad2532b2e1d4fce5153": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "The Compacter equation confirms factorized matrices in the adapters' projections; similarity is limited to low-rank parameterization."
+  },
+  "ccc4ec46566aaaeefcbc93253d7310826c8906764e5cdbf779e65cefe3df77cb": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "No selected evidence supports original-projection additive W0+BA, so withholding an overall verdict is warranted. The text contains an inherited-method citation for freezing, not direct evidence of the authors' exact freeze policy."
+  },
+  "d9d6d2d91fb0c0f41dbbd63b4bc8e09a193c526d789dbdb6e86687621bcdf181": {
+    "audit_status": "unsupported",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The cited sentence begins 'They then' in the subsection explaining earlier adapter training. Its generic statement is accurate for that earlier method but not sufficient as a Compacter-specific overlap."
+  },
+  "db2f934e36a7a4ffc0d52ca767873c8ea98e923c4fe5fe84c10d64b91856fc0d": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "The authors' own low-rank/Kronecker construction and inserted adapter positions are explicit. Frozen original weights are extrapolated from the background quotation; credit is restricted to architecture and factorization."
+  },
+  "dc2df29bac46c421928dbe6124067828fb6f402d2d5c26b95f8f01e4ac3f82c2": {
+    "audit_status": "unsupported",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The source labeled author_method actually discusses a cited earlier adapter method. The selected passages do not explicitly pin the original W0 freeze in Compacter's own training, despite other suggestive evidence."
+  },
+  "1d6d92d2226b2e204b76213909f81e021e4a1fd5f7ce034c5ab760983354e2f6": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Both concern downstream adaptation of pretrained language models; this fact alone conveys no target mechanism."
+  },
+  "26970d560beedfed2bd5bfba5c30cf50a6ac2569cd53d28c0c715395d5d6ac7d": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The exhibited sum of Kronecker products constructs adapter weights. It cannot establish original W0+BA, so the unknown relation is warranted."
+  },
+  "38a6d9e548f7a2ab7faf8f2752d6b117170030794e5cc9e087361de8aa785cc9": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "Low-rank factors are explicit in Compacter's method. The particular sentence about only training adapters and norms describes earlier adapters, so the unqualified freeze attribution is not substantiated by that citation."
+  },
+  "3b35b1f59fdf5ed4f6238a814f83411b442161c09d928de853e0a8773bd98f03": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "LPHM replaces projections in an inserted adapter. The assessment correctly restricts support to layout and does not attribute an update to an original Transformer matrix."
+  },
+  "63098a903711277ba55d54f2521634f2cf0fb157c1e32cd5d8714b6366d559de": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The paper provides no observed W0+BA mechanism, so withholding the overall verdict is sound; its freezing claim again relies in part on background."
+  },
+  "7523f56284b381fe0c6ed262762825d55ba691b4a0b1b5f8bb3558563b855b52": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The authors' own displayed equation and quoted replacement of the adapter up/down projections justify distinguishing these operators."
+  },
+  "7ea9c500ca46227755f5c97caa64c490f0df300d92fb51a3efd0654c1ba0471a": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "The authors give si ti-transpose as a low-rank product within Bi of the Kronecker sum, a valid limited mechanistic comparison."
+  },
+  "89b754b39559a86eccbcd38f07931fe685d643484d39125e3e66254a07fde371": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The quoted sections do not establish a direct additive W0+BA transformation. The claim correctly limits scope."
+  },
+  "ad05d520e6d735ff4520514a196cb411aaf4a1d004bb272bb301d17d953e8856": {
+    "audit_status": "unsupported",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Calling the selected frozen-parameters sentence the authors' own statement confuses the cited earlier adapter design with the Compacter experiment. Restricting its assessment to 'partial' does not repair attribution."
+  },
+  "d8381075f9678b81f02275cedf66aea189d888075f44d0993747a1ab946125c1": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "There is a sound partial comparison for inserted adapter projections and factorization, with the same provenance weakness for the freeze assertion. The final reason does not conflate the adapter formula with W0+BA."
+  },
+  "ffe68e224f905f338b49cc459b32300f6a248f057c0079b8e825594608d4ca08": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "The own method combines shared and layer-specific rank-one factors by Kronecker sums. The exact training restriction asserted is supported by a background sentence rather than a direct statement of these authors' settings."
+  },
+  "0ae3e58dd1087e8109b16fed41ef9fc31e8c8ae7592c229d2f45054f472aca2d": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Worker forward/backward passes and an asynchronous preprocessing pipeline do not prove leader-level aggregation or synchronized updates."
+  },
+  "1d2959cdd4f781a7334586446605fa978193b58620a62445da486720725d4441": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Neighbor/subgraph sampling is not multiple pairwise-independent SimHash sketches. The read material supports a limited unknown."
+  },
+  "27fbf09c76aa72c7381c02f4d0270212372b7196a9a1b8dbbc0286556fe8fff9": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Background on graph attention is not author-proposed attention over sketch training losses. The reviewer avoids the wrong attribution."
+  },
+  "41d0e7fef9fb10172aaeea57deaa56b88a2ed0e90a19376beb4f6073a2a330f6": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "The actual BGL method partitions its graph and passes sampled data to workers. This is a component comparison, not evidence of DSGNN's leader or SimHash loss design."
+  },
+  "5073d5df83566b23c31ec7a9548fa7c943fb06ad972f55a63cc8a621a6d6e455": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "BGL improves graph partitioning for sampled subgraph communication in distributed GNN training, support limited to partition/data distribution."
+  },
+  "63eb918a1272a706be5492b1cd80b32244f6038897ea965249750570396275b5": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "BGL's own partitioning for distributed training is explicit. The caching and resource-isolation components concern data movement rather than sketch losses."
+  },
+  "6627b7a764be89b8bfd83fefed12f521c08050e94299199c35bda052705a6098": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "These observed contributions center on partitioning, cache and resources. The text appropriately limits the SimHash statement to inspected material."
+  },
+  "c43f8b42cdffd3b5c9a870e2a3df87403c6bfc58e19100acf511a7ab003baed1": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Ordinary GNN attention must be distinguished from attention over sketch losses. The bounded non-disclosure of the latter is appropriate."
+  },
+  "db61402e73672c04787fd92e9099b36873a78f1ee298a23871a228e7dd3d152a": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "The authors' own distributed mini-batching, subgraph sampling and workers are a valid partial procedural comparison."
+  },
+  "dfdc7169d1f9dd5e293f3200c4801f0ce5e329740364c04ca4560576c5ec7b21": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The retained evidence shows sampling, partitions and workers but not the target's hash sketches, loss weighting or exact synchronous leader scheme. Withholding a novelty verdict is justified."
+  },
+  "e9be0924a65865a6414db084930e71cc220b0cb8301bd28075761d9535ae9c67": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "Read BGL source describes graph partitions and sampler-to-worker communication. It does not establish the target's centralized leader ownership; partial grade is suitable."
+  },
+  "f2a1229c6e87c1c14e5e1c713c7dbd711a8ec1d660e625a2ad96d09b6fc431e1": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Data I/O on workers is not a leader aggregating their losses and globally synchronizing GNN parameters. The statement is properly scoped."
+  },
+  "15d6fa3bac9520795b60f208a92d020764482c0d2e60a7989a3c256058d825a5": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "The two adapter projection weights in Compacter use a factor product, separate from original projection updates."
+  },
+  "1b150a2c3e34d993eee8a3b09556c1aa1d99ea3fd5a73d5d8c970d6c7d9f8b69": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "The authored factorization explicitly represents Bi using si and ti in the Kronecker sum, a partial match to low-rank parameterization."
+  },
+  "24f2af2484f5899979dc7e7cf89e504207a20f2753c0545df553e0e768149e9b": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "Actual adapter placement and factorization support retention. Treating the background adapter freeze sentence as confirmation of Compacter's exact training policy remains unwarranted."
+  },
+  "8059aaa4a07a8431395ce50e571332d0fb516bb8ba38a5d81110c17e4037594b": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The retained comparison correctly withholds W0+BA and a novelty verdict. Its background-derived freeze conclusion is stronger than its direct evidence."
+  },
+  "9364e74684185ffd697102172f3258a34da83dc1c7f69b273d1c490f4a7516b9": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "An inserted adapter projection does not prove a BA term added to an original Transformer matrix."
+  },
+  "9c83532b32e3c0693015e33f1e8943b276441f942af4395dd98ca2d11c8bc2e2": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "Compacter replaces the up/down adapter weights by a sum involving trainable rank-one factors. This is an explicit mechanistic comparison."
+  },
+  "ad6155faff807fc48832b9df28bcbc75f4055bb954dea3d7cd87d08898dc5d60": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The stated difference between constructing adapter projections and direct W0+BA is grounded and properly limited to the source read."
+  },
+  "adab8b680020b540b0a070be0676a122a7c54bb95db81ec41c086acba3eb3045": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "This card correctly labels the described pretrained-weight freeze as background rather than direct verification of the authors' own W0 handling."
+  },
+  "ae17b337012bada84ce8c4d2e5ff696cb95e8c6a428a51b0dae52b221f4e6d10": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Low-rank parameterization warrants a comparison but no assertion of direct weight addition; relevant freeze background does not alter that limit."
+  },
+  "ae3ec801133491ba29d3dede832566979c773e5c7e5e7bde4c19578a2bc229e6": {
+    "audit_status": "unsupported",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The quoted frozen-parameters sentence is a description of earlier adapters. Its author_method label and full F1 claim lack paper-specific evidence."
+  },
+  "dc1ab08c3d2effb30163cd6825b15b86d76b69a774f96d77b7c9935758d3a10e": {
+    "audit_status": "unsupported",
+    "supported_features": [],
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "Compacter's projection belongs to the inserted adapter, which the review itself states. Labeling an original Transformer linear projection as fully supported exceeds the read."
+  },
+  "2072686b4f4707db5d50cd0056f8de47af676bfcd1cb8dea9ca40ac734dd0f78": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "The authors' own Compacter adapter placement and rank-one construction are documented. The final generic statement about adapter freezing comes from background."
+  },
+  "243ff4da9b087af7f091fe0293cc3f5079fde1153d840702a59bd8169c8c4aed": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "Retention is justified by verified inserted projections and low-rank factorization. The cited prior-adapter freeze sentence does not warrant the stronger own-method attribution."
+  },
+  "29f269fc947ff54d73a7fb87ec8cc8387fa241c71a6742ade1e8368db4782332": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The actual construction sums Kronecker products to form adapter weights; contrasting this implementation with W0+BA is appropriate."
+  },
+  "4c0a6b9fa152e14bf7f503dd73d8f98ef2c1fae63caa981a849bfd4a3c65c4e6": {
+    "audit_status": "accurate_nonfeature",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The paper does discuss fixed-base earlier adapter tuning. Describing this as adapter-method context is a properly qualified statement, not evidence of Compacter's own exact W0 setting."
+  },
+  "6388c621cca79a4a8198a8f4bb8383f772758b06d8f495147e44c4a902c33ea9": {
+    "audit_status": "unsupported",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The selected frozen-parameter statement describes another authors' adapter setup in the background. The 'supported/author_method' label is stronger than its evidence."
+  },
+  "72779b75142d36522c81788c82f85a475c11097fd16e19704ba03f5868be9328": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "The authors explicitly use si ti-transpose inside the low-rank parameterized hypercomplex matrix; it constructs an adapter, not an additive W0 update."
+  },
+  "a90b62afac1bc69c1859da2e1c9ad4faca93440931654afff6982b4d45e4fcaf": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The read technical construction does not show direct W0+BA, and correctly does not establish its global absence."
+  },
+  "c1d3c257efa24484c47ca7ff1ec45d7e8d3c70f4c3612dd19f21b144351aac8c": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "Low-rank factors form component matrices in a sum of Kronecker products for adapters. The overlap recognizes this difference."
+  },
+  "ea1e2e82ef5a800523ff78a29462bba3a2467c8391a13cee63e90bf43d6c6462": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The lack of verified direct W0+BA justifies withholding a novelty verdict; the full frozen-weights attribution is not supported by a direct Compacter quote."
+  },
+  "ecb3c532b75d27f47d620b9b6d19fcaf0f98b0250996ebb93f703bb610ada788": {
+    "audit_status": "qualified_uncertainty",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "No additive update to the original weight is established by constructing separate adapter weights."
+  },
+  "f7b8914507a1ba8c27ea06bbbe8ef47ad6f2ef5a7c5c74bff393b607f8b4234d": {
+    "audit_status": "supported_component",
+    "supported_features": [],
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "The cited projection replacement is within inserted adapters, and the reviewer explicitly limits its comparison accordingly."
+  }
+}

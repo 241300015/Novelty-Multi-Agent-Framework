@@ -1,0 +1,142 @@
+{
+  "subject_paper_id": "MF2033k6lC",
+  "run_id": "frozen-dsgnn-A",
+  "novelty_point": {
+    "point_id": "dsgnn",
+    "claim": "DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.",
+    "claim_en": "",
+    "technical_features": [
+      "The leader partitions the input graph into subgraphs and assigns them to workers.",
+      "Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.",
+      "Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.",
+      "The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers."
+    ],
+    "technical_features_en": [],
+    "source_locations": []
+  },
+  "research_task": {
+    "task_id": "T-1",
+    "novelty_point_id": "dsgnn",
+    "task_type": "literature_search",
+    "language": "en",
+    "description": "针对该查新点执行英文文献检索。",
+    "attempt": 1,
+    "supplement_context": null
+  },
+  "search_plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dsgnn",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "distributed GNN training",
+        "terms": [
+          "distributed GNN training",
+          "distributed graph neural network"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "graph sketch",
+        "terms": [
+          "graph sketch",
+          "graph summarization",
+          "SimHash"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "SimHash",
+        "terms": [
+          "SimHash",
+          "pairwise independent hash"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "graph sketch",
+        "terms": [
+          "graph sketch",
+          "graph sampling"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "graph neural network",
+        "terms": [
+          "graph neural network",
+          "graph learning"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "attention weighted loss",
+        "terms": [
+          "attention weighted loss",
+          "multi-view learning"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2",
+        "description": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and combine sketch-level losses to address topology omitted from each sketch.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are sampled or formed using pairwise-independent SimHash, whether an attention layer learns weights from per-sketch losses, and whether the weighted losses compensate for missing original-graph topology."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C3 AND C4",
+        "description": "Find work on graph neural networks or other learning tasks that uses SimHash-based graph sketching to create training samples, regardless of the task label or distributed architecture.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check how graph sketches are generated from the input graph, whether pairwise-independent hash functions or SimHash are used, and how the resulting sketches serve as mini-batches or training samples."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C5 AND C6",
+        "description": "Find alternative methods that use attention to weight losses from multiple graph views, subgraphs, or samples, producing a combined training objective that accounts for their differing information or quality.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether attention weights are learned from per-view or per-sample losses, how those losses are aggregated, and whether the aggregation compensates for information or topology missing from individual views or samples."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "target_identity": {
+    "title": "面向大规模动态图的图神经网络优化机制研究",
+    "alternate_titles": [],
+    "authors": [],
+    "identifiers": []
+  },
+  "recovery": null
+}

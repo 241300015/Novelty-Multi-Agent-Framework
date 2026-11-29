@@ -1,0 +1,145 @@
+{
+  "subject_paper_id": "dev-01",
+  "run_id": "frozen-dev-01-A",
+  "novelty_point": {
+    "point_id": "dev-01",
+    "claim": "将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。",
+    "claim_en": "",
+    "technical_features": [
+      "将原始图像直接切成固定大小的块。",
+      "将各块线性映射成 token。",
+      "用 Transformer 的全局自注意力建模图像块之间的关系。",
+      "完成整图分类。"
+    ],
+    "technical_features_en": [],
+    "source_locations": []
+  },
+  "research_task": {
+    "task_id": "T-1",
+    "novelty_point_id": "dev-01",
+    "task_type": "literature_search",
+    "language": "en",
+    "description": "针对该查新点执行英文文献检索。",
+    "attempt": 1,
+    "supplement_context": null
+  },
+  "search_plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dev-01",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "vision transformer",
+        "terms": [
+          "vision transformer",
+          "image patches"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "image classification",
+        "terms": [
+          "image classification",
+          "self-attention"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "visual tokens",
+        "terms": [
+          "visual tokens",
+          "image patches"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "Transformer self-attention",
+        "terms": [
+          "Transformer self-attention"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "image classification",
+        "terms": [
+          "image classification"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "non-local neural networks",
+        "terms": [
+          "non-local neural networks",
+          "spatial attention",
+          "global context"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2",
+        "description": "Find earlier image-classification work that directly represents an image as fixed-size patches, linearly embeds the patches as tokens, and uses a Transformer to model their global relationships.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check that the method starts from raw images, divides them into fixed-size patches, linearly projects each patch into a token embedding, applies Transformer self-attention across patch tokens, and predicts an image-level class."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C3 AND C4",
+        "description": "Find work using Transformer self-attention to model relationships among image patches or visual tokens, providing evidence for the global relation-modeling operation even if the task or method name differs.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check that visual regions, patches, or tokens are jointly processed by Transformer self-attention and that attention relates information across the image; note the input representation and whether attention is global rather than restricted to local neighborhoods."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C5 AND C6",
+        "description": "Find alternative image-classification approaches that capture relationships across spatial regions to produce a whole-image prediction, offering a comparable effect without requiring patch-token Transformers.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check that the approach aggregates information across multiple image regions or locations to model spatial or contextual relationships, then produces an image-level class prediction; record how its mechanism differs from patch embedding and global Transformer attention."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "target_identity": {
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "alternate_titles": [],
+    "authors": [],
+    "identifiers": [
+      {
+        "namespace": "arxiv",
+        "value": "2010.11929v1"
+      }
+    ]
+  },
+  "recovery": null
+}

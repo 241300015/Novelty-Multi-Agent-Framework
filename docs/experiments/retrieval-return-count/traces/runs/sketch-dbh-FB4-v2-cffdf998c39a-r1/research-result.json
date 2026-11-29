@@ -1,0 +1,86 @@
+{
+  "task_id": "T-1",
+  "novelty_point_id": "sketch-dbh",
+  "status": "partial",
+  "research_bundles": [],
+  "read_results": [],
+  "evidence": [],
+  "evidence_cards": [],
+  "search_executions": [],
+  "candidate_audit": [],
+  "card_build_rejections": [],
+  "card_correction_rejections": [],
+  "card_correction_failure": null,
+  "harness_diagnostics": [
+    {
+      "schema_version": 1,
+      "event_id": "failure_dc0cf45dd8c5534f9afab7ab",
+      "code": "model.transport",
+      "layer": "model",
+      "category": "network",
+      "scope": {
+        "node": "harness.execute",
+        "paper_id": "MF2033k6lC",
+        "run_id": "frozen-sketch-dbh-FB4",
+        "point_id": "sketch-dbh",
+        "task_id": "T-1",
+        "attempt": null,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": true,
+        "max_additional_attempts": 1,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "restore_checkpoint",
+      "conclusion_effect": "blocks_point",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "Harness recorded a rejected decision or execution boundary."
+    }
+  ],
+  "execution_failures": [
+    {
+      "schema_version": 1,
+      "event_id": "failure_0d2c22957f2e354293ddb5c9",
+      "code": "model.transport",
+      "layer": "model",
+      "category": "network",
+      "scope": {
+        "node": "researcher.execute",
+        "paper_id": "MF2033k6lC",
+        "run_id": "frozen-sketch-dbh-FB4",
+        "point_id": "sketch-dbh",
+        "task_id": "T-1",
+        "attempt": null,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": true,
+        "max_additional_attempts": 1,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "restore_checkpoint",
+      "conclusion_effect": "blocks_point",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "Task execution did not complete; preserved observations do not establish a scientific conclusion."
+    }
+  ],
+  "warnings": [
+    "native tool harness failed: ToolCallHarnessError: model call failed; caused by ModelClientError: 模型网络调用失败: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>"
+  ],
+  "steps_used": 0
+}

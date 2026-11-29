@@ -1,0 +1,106 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "该研究提出面向皮肤病灶高分辨率分类的 patch-based attention：从整图提取多个局部裁剪块，经共享的预训练 CNN 提取特征，再以全连接注意力层学习块间权重并重加权特征，最终平均各裁剪块的预测。它与查新点在“图像块之间建模关系并用于整图分类”上有明确功能重叠，但其机制是 CNN 特征上的块级重加权，而非原始图像块线性映射为 token 后由 Transformer 全局自注意力处理；论文未讨论该 token 化及 Transformer 机制，不能据此断言其不存在。",
+        "overlaps": [
+          "将高分辨率图像分成多个局部裁剪块，并在分类过程中利用块间关系及整图信息。",
+          "以图像级标签完成皮肤病灶分类。"
+        ],
+        "differences": [
+          "论文采用预训练 CNN 共享处理各裁剪块，在网络中间或末端通过全连接层变换块权重并重加权 CNN 特征；查新点所述则是将原始图像块线性映射为 token，并以 Transformer 全局自注意力建模。",
+          "论文描述的是固定位置的多裁剪策略及块级注意力，不是原始图像直接切分后形成 token 序列的 Transformer 分类架构。",
+          "该文还研究类别不平衡处理及诊断方式引导的损失加权，这些不是查新点所述机制。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "62f99002affe986bb46ee17dfd7bed72d2881f858fecb914ab900ec376316d97",
+              "utf8_bytes": 170,
+              "characters": 170
+            },
+            "interpretation": "作者明确提出在 patch 之间学习全局上下文，支持其与查新点存在块间关系建模的功能重叠；此句本身没有说明 Transformer 或 token 化。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "41c236a15aca4b642f6fe724d63cee0435765daaf401eb8ea9311962c672ae88",
+              "utf8_bytes": 131,
+              "characters": 129
+            },
+            "interpretation": "全文方法部分说明其注意力通过全连接层变换 patch 权重，表明所述机制是块权重交互；与 Transformer 对 token 表示执行全局自注意力的具体实现不同。",
+            "confidence": 0.97
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "b699838074f364904dfe016b7724408081ff75fad8281863f075f7f1a7f813b0",
+              "utf8_bytes": 56,
+              "characters": 54
+            },
+            "interpretation": "说明分类输出由各裁剪块预测平均得到，支持其最终执行图像级分类，但与查新点的 Transformer 整图分类架构并不相同。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.88,
+        "confidence": 0.96
+      }
+    ],
+    "no_evidence_reason": null
+  },
+  {
+    "cards": [
+      {
+        "main_contribution": "该研究提出用于皮肤病灶高分辨率分类的 patch-based attention 方法：将图像裁剪为多个局部块，由预训练 CNN 处理，并通过块间注意力恢复全局上下文，最终汇总各裁剪块的预测。它与查新点在利用图像块间关系进行图像分类方面存在功能重叠；但现有证据描述的是 CNN 特征上的块权重交互，并未支持原始图像块线性映射为 token 或使用 Transformer 全局自注意力。",
+        "overlaps": [
+          "将高分辨率图像裁剪为多个局部块，并建模块之间的关系以利用全局上下文。",
+          "将多个裁剪块的预测汇总，用于皮肤病灶图像分类。"
+        ],
+        "differences": [
+          "该研究使用预训练 CNN 处理裁剪块，并在 CNN 特征上通过全连接注意力层变换块权重；查新点则描述原始图像块线性映射为 token 后由 Transformer 全局自注意力建模。",
+          "该研究采用预设位置的多裁剪策略，最终平均各裁剪块的预测；现有证据未表明其采用查新点所述的 token 序列 Transformer 分类架构。",
+          "该研究还涉及类别不平衡处理和诊断方式引导的损失加权，这些内容不属于查新点所述机制。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "62f99002affe986bb46ee17dfd7bed72d2881f858fecb914ab900ec376316d97",
+              "utf8_bytes": 170,
+              "characters": 170
+            },
+            "interpretation": "作者明确说明该方法通过注意力机制学习 patch 之间的全局上下文，支持其与查新点在块间关系建模方面存在功能重叠；该句未说明 Transformer 或 token 化。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "4977e65c32a2f87831a77de585011df63885c87f244471e11e7f935259be238d",
+              "utf8_bytes": 152,
+              "characters": 152
+            },
+            "interpretation": "方法部分说明注意力层对 patch 权重进行变换，支持其采用块级权重交互机制；这与查新点所述将图像块映射为 token 并使用 Transformer 全局自注意力的机制不同。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "b699838074f364904dfe016b7724408081ff75fad8281863f075f7f1a7f813b0",
+              "utf8_bytes": 56,
+              "characters": 54
+            },
+            "interpretation": "该句说明模型通过平均各裁剪块的预测得到输出，支持其用于图像级分类，但不能据此认定其采用查新点所述的 Transformer 架构。",
+            "confidence": 0.99
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.88,
+        "confidence": 0.97
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

@@ -1,0 +1,155 @@
+{
+  "subject_paper_id": "dev-02",
+  "run_id": "frozen-dev-02-FB4",
+  "novelty_point": {
+    "point_id": "dev-02",
+    "claim": "适配预训练语言模型时冻结原有权重矩阵 W₀，在 Transformer 的线性投影中，用两个可训练矩阵的乘积 BA 表示低秩加性权重更新，使有效权重变为 W₀ + BA。",
+    "claim_en": "",
+    "technical_features": [
+      "适配预训练语言模型时冻结原有权重矩阵 W₀。",
+      "在 Transformer 的线性投影中实施更新。",
+      "用两个可训练矩阵的乘积 BA 表示低秩更新。",
+      "将更新加到原权重上，使有效权重变为 W₀ + BA。"
+    ],
+    "technical_features_en": [],
+    "source_locations": []
+  },
+  "research_task": {
+    "task_id": "T-1",
+    "novelty_point_id": "dev-02",
+    "task_type": "literature_search",
+    "language": "en",
+    "description": "针对该查新点执行英文文献检索。",
+    "attempt": 1,
+    "supplement_context": null
+  },
+  "search_plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dev-02",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "low-rank adaptation",
+        "terms": [
+          "low-rank adaptation",
+          "LoRA"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "pretrained language models",
+        "terms": [
+          "pretrained language models"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "frozen weights",
+        "terms": [
+          "frozen weights",
+          "weight update"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "low-rank matrix factorization",
+        "terms": [
+          "low-rank matrix factorization"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "matrix update",
+        "terms": [
+          "matrix update",
+          "weight update"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "parameter-efficient fine-tuning",
+        "terms": [
+          "parameter-efficient fine-tuning",
+          "efficient fine-tuning"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C7",
+        "name": "pretrained language models",
+        "terms": [
+          "pretrained language models"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2 AND C3",
+        "description": "Find earlier work applying low-rank additive updates to pretrained language models, where the original weights are frozen and the update is learned through a product of two trainable matrices.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check that the method freezes the pretrained weight matrix W₀, trains matrices A and B whose product BA is a low-rank update, and uses W₀ + BA as the effective weight in Transformer linear projections."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C4 AND C5",
+        "description": "Find work on the building block of representing a matrix update as a product of trainable low-rank factors, regardless of the task or model in which it is used.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether a matrix is parameterized or updated using two lower-dimensional factors whose product gives a rank-constrained additive change; note whether the base matrix is fixed or also trained."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C6 AND C7",
+        "description": "Find alternative parameter-efficient fine-tuning methods that reduce the number of trainable parameters while adapting a pretrained language model, providing a comparable efficiency effect through a different operation.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check which parameters are trained and which are frozen, how the method changes model behavior, and whether it reduces trainable parameters without using a low-rank additive matrix product in linear projections."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "target_identity": {
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "alternate_titles": [],
+    "authors": [],
+    "identifiers": [
+      {
+        "namespace": "arxiv",
+        "value": "2106.09685v1"
+      }
+    ]
+  },
+  "recovery": null
+}

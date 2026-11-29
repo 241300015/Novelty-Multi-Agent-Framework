@@ -1,0 +1,53 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "Compacter 提出一种用于预训练语言模型的参数高效适配方法：在 Transformer 适配器中以低秩参数化的超复数乘法层替换上下投影，并通过共享矩阵与适配器专属矩阵的 Kronecker 积之和生成权重。",
+        "overlaps": [
+          "该文明确讨论冻结预训练模型参数、仅训练适配器等参数高效微调背景。",
+          "该文在 Transformer 适配器投影中使用低秩矩阵因子乘积；其低秩因子用于构造适配器权重。"
+        ],
+        "differences": [
+          "该文的更新机制是以 Kronecker 积之和构造适配器投影权重，并将适配器模块插入 Transformer；所读内容没有表明其将两个可训练矩阵的乘积 BA 直接加到冻结的原权重矩阵 W₀ 上形成 W₀+BA。",
+          "因此，该文与低秩参数化及冻结预训练参数有相关性，但不能据此认定其披露了查新点所述的直接加性权重更新。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "c5eb4b1eafecd929d40ab3a129ba36dfae3e9fffb1cc268044f3f52df58b6dbb",
+              "utf8_bytes": 256,
+              "characters": 246
+            },
+            "interpretation": "说明 Compacter 将任务专属权重矩阵插入预训练模型，并以共享慢权重与层专属秩一矩阵的 Kronecker 积之和计算；这与直接将 BA 加到 W₀ 的表述不同。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "251d782b630c6a833cd42c358dab007e7570d19ff34376424790a20bc97cf08d",
+              "utf8_bytes": 301,
+              "characters": 301
+            },
+            "interpretation": "明确披露以两个因子相乘参数化低秩矩阵，但该矩阵是 Compacter 的 Kronecker 构造部分；引文没有说该乘积作为加性更新并入原权重。",
+            "confidence": 0.97
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "fe831d8d9988b4b1505bb7ab39740033c04c54763d7d2a391888a524810bc01b",
+              "utf8_bytes": 124,
+              "characters": 124
+            },
+            "interpretation": "该句明确说明适配器方法冻结预训练模型其余参数，但语境描述的是适配器方法，不能单独证明 W₀+BA 机制。",
+            "confidence": 0.96
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.86,
+        "confidence": 0.96
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

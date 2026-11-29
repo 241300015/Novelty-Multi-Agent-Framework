@@ -1,0 +1,16 @@
+{
+  "snapshot": {
+    "physical_attempts": 51,
+    "call_rows": 910
+  },
+  "basis": "48 final nominal assignments mapped to 30 frozen inputs, 28 normally completed. Keep the two technically partial final-input outcomes and the cost of all 51 attempts separately.",
+  "decisions": [
+    "建议保留正式示例配置的返回上限 K=8。缩到 4 会漏掉本批已验证的有效前作；统一提高至 16 缺少足够收益依据。这里的 K 是每个查新点可交给下游的去重作品上限。四题各两次重复不足以估计其他领域的最优值。",
+    "Sketch-DBH 的 FB4 第二次重复中，K 从 4 升到 8，有效采用由 3 篇增至 6 篇。新增的 SDP、Count-Less、Recursive Multi-Section on the Fly 全都首次出现在第 5–8 位，分别提供划分或计数机制证据；该配对已知估价从 0.3329 元增至 0.7777 元。首次重复 K=8 的 Reviewer 达到单卡预算上限，部分结果仍保住 4 篇，而同次 K=4 为零。",
+    "ViT 的 A 与 FB4 在 K=4、8、16 两次重复均未形成最终有效证据。四个 K=16 运行各自实际读了 16 篇摘要和 1 篇正文，各构建 1 张卡，均未通过 Validator。K 从 8 升至 16 的这四对均正常完成，已知估价合计增加 1.7228 元。池里有独立审阅确认的相关部件，工作出现在 Reader 可见范围内并不保证进入终审。",
+    "Sketch-DBH 的 K=16 实际有 15 篇。第一次重复只读摘要并主动以零卡结束；对应 K=8 因 Reviewer 预算截断保留 4 篇。第二次重复在 K=16 保留 5 篇，一张关于 WStream 的卡在 Reviewer 调用时遇到 TLS 中断，采用与否未知。相较该次正常完成的 K=8（6 篇），第 15 位 (Re)partitioning for stream-enabled computation 新增了对 S3 的部分支持，涉及用贪心规则放置图流更新；Count-Less 与 Count-Min Conservative Updates 未再采用。该次没有新增得到完整覆盖的技术特征。两个对照各有一端技术截断，均不能据此估计正常完成时的 8→16 因果收益。",
+    "保留 A 为正式 Planner 基线，FB4 继续作为候选方案。Sketch-DBH 的 A 池只有 4 篇，两次均未获得有效采用；FB4 提供了可定位的新增前作。DSGNN 的 FB4 池虽只有 2 篇，第二次获得一篇、第一次为零；LoRA 的 A 和 FB4 每次都是同一篇 Compacter 通过，三个 K 档实际各只有 2 篇。现有样本支持保留 FB4 的具体用例，还不足以用它统一替换 A。",
+    "暂不增加第三次语义重复，也不单设 F 或扩展到 16 以上。目前完整配对未出现一次明显增加、另一次明显减少的有效作品数反转。两次 Sketch-DBH 的 8→16 分别含一个技术截断端点，应分别查看保留下来的证据。ViT、LoRA 的冻结核心前作本来就不在选定池内；改变返回数无法找回它们。若后续明确以扩大直接可比前作为目标，F 应以独立原始规划接受同预算检验。",
+    "正式流程应先核对独立评阅确认的相关段落为何读过仍未形成卡片，并检验 Validator 对同一 arXiv 作品的题名、作者版本差异的处理。优先用本实验的具体遗漏作为回归样例，再讨论调整 Planner 默认策略、Reader 或 Reviewer 预算。"
+  ]
+}

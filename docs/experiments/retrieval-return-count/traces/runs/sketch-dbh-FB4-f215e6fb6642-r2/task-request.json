@@ -1,0 +1,175 @@
+{
+  "subject_paper_id": "MF2033k6lC",
+  "run_id": "frozen-sketch-dbh-FB4",
+  "novelty_point": {
+    "point_id": "sketch-dbh",
+    "claim": "The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.",
+    "claim_en": "",
+    "technical_features": [
+      "Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.",
+      "Uses node-degree information to determine the subgraph assignment for each streamed edge.",
+      "Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load."
+    ],
+    "technical_features_en": [],
+    "source_locations": []
+  },
+  "research_task": {
+    "task_id": "T-1",
+    "novelty_point_id": "sketch-dbh",
+    "task_type": "literature_search",
+    "language": "en",
+    "description": "针对该查新点执行英文文献检索。",
+    "attempt": 1,
+    "supplement_context": null
+  },
+  "search_plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "sketch-dbh",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "graph stream partitioning",
+        "terms": [
+          "graph stream partitioning",
+          "streaming graph partitioning"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "Count-Min Sketch",
+        "terms": [
+          "Count-Min Sketch",
+          "degree estimation"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "min-heap",
+        "terms": [
+          "min-heap",
+          "high-degree vertices"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "Count-Min Sketch",
+        "terms": [
+          "Count-Min Sketch"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "heavy hitters",
+        "terms": [
+          "heavy hitters",
+          "frequent items"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "streaming graph",
+        "terms": [
+          "streaming graph",
+          "graph stream"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C7",
+        "name": "graph partitioning",
+        "terms": [
+          "graph partitioning",
+          "graph partition"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C8",
+        "name": "edge cut",
+        "terms": [
+          "edge cut",
+          "communication cost"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C9",
+        "name": "load balancing",
+        "terms": [
+          "load balancing",
+          "distributed graph training"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2 AND C3",
+        "description": "Find earlier graph-stream partitioning methods that use estimated node degree and high-degree-node tracking to decide which subgraph receives each arriving edge.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether the method maintains degree estimates and a high-degree-node structure such as a min-heap, how it assigns each streamed edge, and whether it also handles missing neighborhoods or edge-load imbalance."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C4 AND C5 AND C6",
+        "description": "Find reusable streaming-graph building blocks for estimating vertex frequencies or degrees and identifying heavy hitters, even when the work does not partition graphs.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check the data structure and update procedure used on arriving edges or vertices, how degree or frequency estimates are queried, and how high-frequency vertices are selected or maintained; note whether the method could supply these operations independently of its original task."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C7 AND C8 AND C9",
+        "description": "Find alternative graph-partitioning approaches that reduce cross-partition edges or communication and improve balance, thereby limiting missing neighborhoods and feature-transfer overhead during distributed training.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check how the approach assigns vertices or edges to partitions, whether it reduces edge cut, communication, or feature movement, and how it measures partition or edge-load balance and training impact."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "target_identity": {
+    "title": "面向大规模动态图的图神经网络优化机制研究",
+    "alternate_titles": [],
+    "authors": [],
+    "identifiers": []
+  },
+  "recovery": null
+}

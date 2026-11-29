@@ -1,0 +1,53 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "该研究提出用于高分辨率乳腺组织学图像分类的深度空间融合网络：先以适配的残差网络对图像块提取特征并产生块级类别概率，再将按空间顺序组织的概率图输入多层全连接网络，利用块间空间关系修正块级预测偏差，得到整图分类结果。",
+        "overlaps": [
+          "将图像划分为多个图像块，并利用块级信息完成整幅图像分类。",
+          "显式利用图像块之间的空间关系进行整图级预测。"
+        ],
+        "differences": [
+          "文中所述块级特征提取器是残差卷积网络，融合模块是多层感知机；已读内容未描述将原始图像块线性映射为 token，也未描述 Transformer 或全局自注意力，因此这些特征与查新点的对应关系不能据此认定。",
+          "该方法面向高分辨率组织学图像，采用分阶段的块级预测与空间融合；查新点描述的是直接将固定大小图像块 token 化并以 Transformer 自注意力建模关系。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "aaee22cef36180d7651503391b83e2e5d53487f96de11fe5a9e63554836b1978",
+              "utf8_bytes": 91,
+              "characters": 91
+            },
+            "interpretation": "原文明确说明高分辨率图像被划分为不重叠图像块，支持其与查新点在图像块处理方面存在重合；但该句没有说明线性 token 映射。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "457a96aa1ac9e184c485a4c02edeb85e74908c612d321d21bfc934125f6ef354",
+              "utf8_bytes": 174,
+              "characters": 174
+            },
+            "interpretation": "原文说明通过 MLP 将局部概率图的空间分布转换为整图类别概率，表明其整图关系建模与分类机制是 MLP 融合，而非文中明确描述的 Transformer 全局自注意力。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "ffe8919f8fe01aa6e170526aa53353db50c0a32d81b606a3a4d1493261514787",
+              "utf8_bytes": 117,
+              "characters": 117
+            },
+            "interpretation": "作者明确将块间空间关系建模作为其相对既有块级 CNN 方法的特点；这与查新点的关系建模目标有重合，但不能据此推断其采用自注意力。",
+            "confidence": 0.99
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.82,
+        "confidence": 0.96
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

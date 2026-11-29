@@ -1,0 +1,53 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "DistDGL 提出面向超大规模图的分布式 GNN mini-batch 训练系统，采用图分区与 owner-compute 部署、分布式采样和同步 SGD，以降低数据访问与通信开销。",
+        "overlaps": [
+          "与查新点一样，DistDGL 将输入图划分到多台机器，并在分布式环境中执行 GNN mini-batch 训练。",
+          "DistDGL 明确采用同步训练，并对稠密模型参数执行同步 SGD；训练器在各自 mini-batch 上计算梯度并同步。"
+        ],
+        "differences": [
+          "DistDGL 的摘要及已读正文描述的是 METIS 最小边割分区、邻居采样形成的 ego-network mini-batch，以及 owner-compute 和梯度同步；这些机制与查新点所述基于 pairwise-independent SimHash 生成多个 graph sketches 的方案不同。",
+          "已读内容未提及以各 graph sketch 的损失学习 attention 权重并加权聚合来补偿拓扑缺失，也未描述 leader 汇总 worker losses 后计算全局梯度的 leader-worker 流程；这些特征在该文中应视为未见讨论，而非据此断言不存在。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "738ad9089fd1618877be5236c07b5c2271222d6d621d4c45b10237decc8b4382",
+              "utf8_bytes": 124,
+              "characters": 124
+            },
+            "interpretation": "摘要明确说明其同步训练及 mini-batch 的 ego-network 形式，可支持其与查新点在分布式同步 mini-batch 训练上的重合；该句没有提及 SimHash sketches 或注意力损失聚合。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "24570986a1db2a0bb8a7edcc7edf84055677452cdb7976569d364b861aa961a2",
+              "utf8_bytes": 114,
+              "characters": 114
+            },
+            "interpretation": "正文说明其图分区采用 METIS 最小边割并将数据与计算放置在一起，表明其已读到的分区机制不同于查新点所述 SimHash 图摘要采样。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "e5313df4668120ff069684028129f9ce1ed0aff25835123b2f737e985c8940ec",
+              "utf8_bytes": 95,
+              "characters": 95
+            },
+            "interpretation": "正文明确支持 DistDGL 对稠密模型参数采用同步 SGD；这与查新点的同步更新有功能层面的重合，但不等同于查新点所述 leader 汇总 worker losses 并计算全局梯度的具体架构。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.82,
+        "confidence": 0.95
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

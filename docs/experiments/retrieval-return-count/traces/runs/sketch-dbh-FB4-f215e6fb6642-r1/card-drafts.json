@@ -1,0 +1,217 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "该文提出共享内存下的流式多递归图划分方法，可在未知完整输入图的情况下在线递归划分，并可在已知分布式系统拓扑时将分区映射到处理单元以优化通信。摘要未提及 Count-Min Sketch、最小堆或按节点度数分配流式边，也未讨论训练阶段的缺失邻域恢复或节点特征传输开销。",
+        "overlaps": [
+          "与查新点同属流式图划分，关注平衡分块及减少跨块边或通信成本。"
+        ],
+        "differences": [
+          "摘要所述核心机制是在线递归多分割及面向处理单元的分区映射；没有证据表明其使用 Count-Min Sketch 估计节点度、维护高频节点最小堆或据此分配边。",
+          "摘要未讨论图神经网络训练中的缺失邻域、高频节点缺失边恢复或节点特征传输开销；这些特征应视为未说明，而非已证明不存在。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "f562a3e243a7e1a55b82c8d8f9cd9e2e2f2f09576608953273f7263681649761",
+              "utf8_bytes": 177,
+              "characters": 177
+            },
+            "interpretation": "摘要明确说明其流式图划分机制为无需预知完整输入图的共享内存在线递归多分割；可与查新点的流式边分配主题比较，但未说明查新点所述 sketch 与堆机制。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "329922c0683e8d355ba76d22029bf8e06ce8a42b193b6bd62ca224b20ad2bb8e",
+              "utf8_bytes": 166,
+              "characters": 166
+            },
+            "interpretation": "该文还通过将分区映射到处理单元来优化通信成本，与查新点关注负载及通信相关开销有目标层面的交集；摘要未涉及训练时节点特征传输或缺失边恢复。",
+            "confidence": 0.97
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.61,
+        "confidence": 0.94
+      },
+      {
+        "main_contribution": "该文提出 Scalable Dynamic Graph Partitioner（SDP），针对动态大图流式划分提出顶点分配、通信感知负载均衡及资源扩展方法。它与查新点在流式图划分、负载均衡和通信成本目标上相关；摘要没有说明使用 Count-Min Sketch、最小堆或训练阶段的缺失邻域与特征传输优化。",
+        "overlaps": [
+          "面向动态大图流式划分，并以降低通信成本、平衡分区负载为目标，与查新点的图流分区及边负载均衡问题相关。"
+        ],
+        "differences": [
+          "摘要将方法概括为顶点分配、通信感知均衡和扩展技术，没有提及 Count-Min Sketch 度估计、维护高频节点最小堆或按节点度决定每条流式边的子图归属。",
+          "摘要未涉及 GNN 训练中的缺失邻域、高频节点缺失边恢复或节点特征传输开销；这些内容在该摘要中未说明。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "aa72bf94db410d5c20d797b5e0e6b74d64e2d752f762c681a2439bb2bbcb475a",
+              "utf8_bytes": 165,
+              "characters": 165
+            },
+            "interpretation": "摘要明确列出的 SDP 机制是顶点分配、通信感知均衡和扩展技术，支持其与查新点在流式图划分及均衡目标上的相关比较，但不支持将 sketch、堆或训练后处理机制归于该文。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "6c1c959b17f5bca08391e3f06a7b46d6f78b5159c6b4fdff097a7eff18d2a2bb",
+              "utf8_bytes": 178,
+              "characters": 178
+            },
+            "interpretation": "该结果表明 SDP 关注通信成本与动态负载均衡，与查新点所述边负载不均衡问题存在目标层面的重叠；摘要未说明其具体采用查新点的机制。",
+            "confidence": 0.97
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.72,
+        "confidence": 0.95
+      },
+      {
+        "main_contribution": "该文提出面向分布式内存系统的可扩展 GCN 训练算法，通过划分邻接矩阵和顶点特征矩阵、非阻塞点对点通信，以及基于超图的稀疏矩阵划分来降低并行训练开销。与查新点的训练通信优化目标有一定关联，但摘要未提及流式边分区、Count-Min Sketch、最小堆或缺失邻域恢复。",
+        "overlaps": [
+          "关注图神经网络训练中的通信与并行化开销，和查新点所述训练阶段节点特征传输开销优化存在目标层面的关联。"
+        ],
+        "differences": [
+          "该文摘要描述的是分布式 GCN 训练中的矩阵划分、非阻塞通信和超图模型；没有说明以 Count-Min Sketch 估计节点度、用最小堆维护高频节点或据节点度分配流式边。",
+          "摘要未提及恢复高频节点的缺失边或优化缺失邻域；不能据此判断该文是否处理这些问题。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "ccdc125caa7cd13c9275a9d3b50dc16febee074454823021543eb54bad490e65",
+              "utf8_bytes": 249,
+              "characters": 249
+            },
+            "interpretation": "该文明确将邻接矩阵和顶点特征矩阵分配到处理器，并利用非阻塞点对点通信提升可扩展性；这与查新点的训练通信开销主题相关，但机制并非摘要所述的流式 sketch/堆分区。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "c2fa38ac433fb2e4e9f1e4512e155e17b9edd60378f57538cfdab76ef2f7e00d",
+              "utf8_bytes": 165,
+              "characters": 165
+            },
+            "interpretation": "摘要说明其通过超图模型进行稀疏矩阵划分以降低全批训练并行开销；未说明查新点所述缺失邻域恢复或高频节点边补全。",
+            "confidence": 0.97
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.66,
+        "confidence": 0.94
+      },
+      {
+        "main_contribution": "BNS-GCN 分析分布式 GCN 训练中边界节点过多造成的内存和通信成本，并提出随机边界节点采样以支持可扩展训练。它与查新点的训练阶段邻域及通信开销问题相关，但摘要未说明流式图划分、sketch 度估计、高频节点堆或缺失边恢复。",
+        "overlaps": [
+          "同样涉及分区后图神经网络训练中的边界/邻域相关成本及通信、内存开销，和查新点后处理训练开销的目标有一定关联。"
+        ],
+        "differences": [
+          "BNS-GCN 的摘要机制是随机边界节点采样；没有提及 Count-Min Sketch、最小堆、高频节点识别或按节点度分配流式边。",
+          "摘要未说明恢复高频节点缺失边；其边界节点采样不能据摘要等同于查新点的缺失邻域优化。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "5d7e065d56b5e583c3bd03b99aed82bd8a2ef16628add4a016a498e493c23575",
+              "utf8_bytes": 258,
+              "characters": 258
+            },
+            "interpretation": "该文明确指出分区子图边界节点过多会增加 GCN 训练的内存和通信成本，与查新点关注分区后训练开销存在问题层面的交集。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "33988b5cc3faf0ac0dd3a939d9fac2c29e4d10b5062cd3a7a297b0ddecc708b1",
+              "utf8_bytes": 169,
+              "characters": 169
+            },
+            "interpretation": "摘要将其解决机制明确为随机边界节点采样；这与查新点所述 sketch/最小堆驱动的流式边分配及缺失边恢复机制不同。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.68,
+        "confidence": 0.95
+      },
+      {
+        "main_contribution": "该文提出用于数据流频率估计的 double-hashing 方法：先用流式算法估计频率并识别重频项，再将重频项映射到独立桶、其他元素映射到剩余桶，以改善频率估计。它与查新点都涉及流数据中的频率/高频项识别，但研究对象和用途不同；摘要没有涉及图划分或训练。",
+        "overlaps": [
+          "在一般数据流场景中识别 heavy hitters，并使用流式频率估计；这与查新点维护高频图节点信息的概念有有限交集。"
+        ],
+        "differences": [
+          "该文将重频项映射到哈希表独立桶以减少频率估计碰撞；摘要没有涉及图节点度估计、图流边分区、子图分配或最小堆。",
+          "摘要未涉及 GNN 训练、缺失邻域/边恢复或节点特征传输开销。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "4da465b7eaf1fcfb0a394c9331ed1ba74e3b5f8e27cb8f16a8f362eb463d4919",
+              "utf8_bytes": 234,
+              "characters": 234
+            },
+            "interpretation": "该文确实在数据流中估计元素频率并识别重频项，但其对象是一般流元素而非图节点度；摘要未说明 Count-Min Sketch 与最小堆组合。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "98aa75cd4ea46ae72b041f69e84d6b52f7f4091d3f32047a7eadf0b14cee3f4f",
+              "utf8_bytes": 159,
+              "characters": 159
+            },
+            "interpretation": "其后续机制是将重频项映射到独立哈希桶，目的在于改善频率估计；这与查新点按节点度为流式边选择子图的机制不同。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": false,
+        "relevance": 0.43,
+        "confidence": 0.96
+      },
+      {
+        "main_contribution": "该文对带保守更新的 Count-Min Sketch（CMS-CU）进行理论分析，推导估计误差的期望值和 CCDF 上界，并讨论其对重频项检测精度估计及配置规则的用途。它与查新点共享 Count-Min Sketch 和重频项这一技术背景，但摘要没有涉及图流分区、节点度、最小堆或训练后处理。",
+        "overlaps": [
+          "明确研究 Count-Min Sketch，并提及其分析结果可用于改进重频项检测方法的精度估计，与查新点使用 sketch 处理高频节点信息有算法组件层面的关联。"
+        ],
+        "differences": [
+          "该文贡献是 CMS-CU 误差理论界及配置分析；摘要没有说明将 sketch 用于图节点度估计、维护高频节点最小堆或决定流式边的子图归属。",
+          "摘要未涉及图划分、缺失邻域恢复、边负载均衡或 GNN 节点特征传输开销。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "7fe096e44dd76344818428fd48910e47e9f6795fcecba5693ede737ba73e03bb",
+              "utf8_bytes": 178,
+              "characters": 178
+            },
+            "interpretation": "该文明确研究 CMS-CU 的估计误差理论界，支持其与查新点共享 Count-Min Sketch 技术背景，但不表明其提出图划分机制。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "267519363ac67cde0654ab58f2d58b12231d0fae1e3d408afbb1c7c26017df57",
+              "utf8_bytes": 167,
+              "characters": 167
+            },
+            "interpretation": "摘要提到重频项检测精度估计，但属于 sketch 理论分析用途；没有说明图节点高频信息的堆维护或边分配。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": false,
+        "relevance": 0.39,
+        "confidence": 0.96
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

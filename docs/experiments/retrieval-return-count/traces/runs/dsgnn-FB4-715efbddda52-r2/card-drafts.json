@@ -1,0 +1,133 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "DistDGL提出面向超大规模图的分布式GNN小批量训练系统，采用图分区、数据局部化和同步SGD来降低通信开销并扩展训练规模。",
+        "overlaps": [
+          "与查新点一样，DistDGL将输入图分区并在多台机器上分布式训练GNN；其训练样本来自分区上的小批量图结构。",
+          "DistDGL明确采用同步训练，并在机器间同步梯度、更新本地模型副本，与查新点的跨节点同步模型更新存在机制层面的重合。"
+        ],
+        "differences": [
+          "DistDGL描述的是基于METIS最小割分区及邻居采样形成ego-network小批量的方案；所读文本未见以pairwise-independent SimHash生成多个图sketch作为训练样本的机制。",
+          "DistDGL的同步SGD通过梯度同步和本地模型副本更新实现；所读文本未见由leader汇总worker损失、计算全局梯度并广播更新的leader-worker流程。",
+          "所读文本未见学习注意力权重来聚合各图sketch损失、补偿sketch缺失原图拓扑的机制。上述未提及内容仅表示当前阅读文本未提供证据，不能据此断言全文不存在这些特征。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "0b3d8439b45b2c57f97d3f7aff71fa08ec8fe888183a2db516cfc8142590987c",
+              "utf8_bytes": 221,
+              "characters": 221
+            },
+            "interpretation": "明确支持DistDGL采用各机器基于本地小批量计算梯度、跨机器同步梯度并更新本地模型副本；可与查新点的同步更新机制比较，但该句没有描述leader汇总损失或全局梯度。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "64f8c784e558dacc0696cfeb5d183e28df956b10fdf0a1d7ac64a16b2580aaa5",
+              "utf8_bytes": 98,
+              "characters": 98
+            },
+            "interpretation": "表明DistDGL确实对输入图进行分区，支持其与查新点图分区这一一般性特征重合；该句未说明SimHash或图sketch。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.82,
+        "confidence": 0.94
+      },
+      {
+        "main_contribution": "BGL提出面向大规模图GNN训练的数据I/O与预处理优化系统，重点通过动态缓存、适配采样的图分区和资源隔离提升训练效率。",
+        "overlaps": [
+          "BGL面向分布式图上的小批量GNN训练，涉及子图采样、图分区及worker上的模型计算，与查新点的分布式GNN训练和子图处理存在宽泛重合。",
+          "BGL提出改进图分区以减少跨分区采样通信，但其摘要和已读正文主要聚焦数据准备效率。"
+        ],
+        "differences": [
+          "已读正文将BGL的主要贡献定位于动态特征缓存、维持分区内多跳连通性的分区算法及预处理资源隔离；未见以SimHash生成多个图sketch作为mini-batch样本的描述。",
+          "已读文本未见注意力学习或按各sketch损失加权聚合以补偿原图拓扑缺失的机制。",
+          "已读文本未见查新点所述leader汇总worker损失、计算全局梯度并同步模型参数的具体架构；BGL描述的worker计算及数据I/O流程不能据此等同于该架构。未提及特征应视为未知，而非确认不存在。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "8bf9f0c55496fa8b69e27f163916826a5ef9f13e61ef19abc132f0246cf85240",
+              "utf8_bytes": 203,
+              "characters": 203
+            },
+            "interpretation": "该句说明BGL的首要设计重点是缓存策略与采样顺序协同以减少特征读取流量，体现其与查新点图sketch训练及损失注意力聚合的关注机制不同。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "6fd6620caba5bc2940372894a665b06ccbbb0141492b6b754051d98a79d50845",
+              "utf8_bytes": 114,
+              "characters": 114
+            },
+            "interpretation": "该句支持BGL涉及图分区和子图采样，但其明确目标是降低跨分区通信；不能据此推断其采用SimHash图sketch或查新点的leader-worker损失聚合。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.68,
+        "confidence": 0.91
+      }
+    ],
+    "no_evidence_reason": null
+  },
+  {
+    "cards": [
+      {
+        "main_contribution": "DistDGL是面向超大规模图的分布式GNN小批量训练系统，将图及相关数据分布到集群机器，并通过图分区、数据局部化和同步训练支持扩展训练。",
+        "overlaps": [
+          "DistDGL与查新点都涉及将输入图分区并在多台机器上进行GNN小批量训练。",
+          "DistDGL采用同步训练；其训练器基于各自的小批量计算梯度，并通过同步机制更新模型，与查新点的跨节点同步更新有一般性机制重合。"
+        ],
+        "differences": [
+          "DistDGL采用轻量级最小割图分区，并允许形成小批量的ego-network包含非本地节点；所读文本未提供使用pairwise-independent SimHash生成多个图sketch作为训练样本的证据。",
+          "DistDGL描述的是训练器计算梯度并由dense model update component聚合dense GNN参数以执行同步SGD；所读文本未提供leader汇总worker损失并计算全局梯度的证据。",
+          "所读文本未提供学习注意力权重以聚合各图sketch损失、补偿sketch缺失原图拓扑的证据。未提及仅表示当前阅读文本未提供证据，不能据此断言全文不存在这些特征。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "0b3d8439b45b2c57f97d3f7aff71fa08ec8fe888183a2db516cfc8142590987c",
+              "utf8_bytes": 221,
+              "characters": 221
+            },
+            "interpretation": "说明DistDGL各机器基于本地小批量计算梯度、跨机器同步梯度并更新本地模型副本，支持与查新点同步更新机制的比较；该句未描述leader汇总损失或全局梯度。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "64f8c784e558dacc0696cfeb5d183e28df956b10fdf0a1d7ac64a16b2580aaa5",
+              "utf8_bytes": 98,
+              "characters": 98
+            },
+            "interpretation": "说明DistDGL对输入图进行分区，支持其与查新点在图分区这一一般性特征上的重合；该句未说明SimHash或图sketch。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "9a22e1e5bebc8616b4fddb217817e21746fc4de0c12edb2ab83e10f32ad6aedc",
+              "utf8_bytes": 95,
+              "characters": 95
+            },
+            "interpretation": "说明DistDGL设有聚合dense GNN参数以执行同步SGD的组件；该句未说明由leader汇总worker损失并计算全局梯度。",
+            "confidence": 0.96
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.82,
+        "confidence": 0.97
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

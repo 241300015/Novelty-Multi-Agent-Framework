@@ -1,0 +1,409 @@
+{
+  "dev-01/1807.10552": {
+    "grade": "submechanism",
+    "supported_features": [
+      "V1",
+      "V4"
+    ],
+    "partial_features": [],
+    "reason": "Fixed patches retain their spatial order and a second CNN fuses patch class probabilities for the image label; the patch encoder is a residual CNN.",
+    "anchors": [
+      [
+        "body",
+        "each high resolution image is divide into 12 non-overlapping patches"
+      ],
+      [
+        "body",
+        "encodes all the patch-wise discriminative features and the image-wise spatial context-aware features"
+      ]
+    ]
+  },
+  "dev-01/1905.02793": {
+    "grade": "submechanism",
+    "supported_features": [
+      "V4"
+    ],
+    "partial_features": [
+      "V1",
+      "V3"
+    ],
+    "reason": "Small crops and learned patch weights provide global context for skin-lesion image classification. The pretrained CNN and fully connected attention weighting differ from globally self-attending linear patch tokens.",
+    "anchors": [
+      [
+        "abstract",
+        "patch-based attention architecture that provides global context"
+      ],
+      [
+        "body",
+        "with global average pooling over the last three dimensions of the feature tensor"
+      ]
+    ]
+  },
+  "dev-01/1906.03607": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The authors classify central hyperspectral pixels with neighborhood DAG recurrent networks; the prediction unit and relation operator differ from an image-level patch Transformer.",
+    "anchors": [
+      [
+        "body",
+        "we used UCGs and DAGs to connect pixels and design Pixel DAG-RNN"
+      ]
+    ]
+  },
+  "dev-01/1910.04473": {
+    "grade": "submechanism",
+    "supported_features": [
+      "V1"
+    ],
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "The pipeline crops equal non-overlapping pathology patches, arranges their CNN features and predicts a whole-slide tumor map. It does not establish a self-attending image classifier.",
+    "anchors": [
+      [
+        "body",
+        "pixels without overlap and select those with over"
+      ],
+      [
+        "body",
+        "the output is the tumor prediction score map of the WSI"
+      ]
+    ]
+  },
+  "dev-01/2002.10537": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Approximate filters speed object/spatial video queries; image classification is a component of filtering, with no demonstrated patch-token image classifier.",
+    "anchors": [
+      [
+        "abstract",
+        "approximate filters to speed up queries that involve objects of specific type"
+      ]
+    ]
+  },
+  "dev-01/2005.11977": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Channel and spatial attention in a convolutional hyperspectral pixel classifier operate on local cubes; the compared work does not supply a global sequence of linearly projected patches.",
+    "anchors": [
+      [
+        "body",
+        "an attention aided spectral-spatial CNN model"
+      ],
+      [
+        "abstract",
+        "focus on more discriminative channels or positions"
+      ]
+    ]
+  },
+  "dev-01/2005.12991": {
+    "grade": "submechanism",
+    "supported_features": [
+      "V1",
+      "V4"
+    ],
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "This directly comparable multiple-instance classifier uses fixed pathology patches and kernel self-attention between instances, then weighted pooling to a bag label. It does not establish a Transformer stack with raw linear patch projections.",
+    "anchors": [
+      [
+        "body",
+        "Each image is divided into patches of resolution"
+      ],
+      [
+        "body",
+        "combines the multi-level dependencies across image regions with the trainable operator of weighted average pooling"
+      ]
+    ]
+  },
+  "dev-01/2007.15444": {
+    "grade": "submechanism",
+    "supported_features": [
+      "V4"
+    ],
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "Local CNNs encode patches selected around adaptive keypoints; graph convolution and pooling support image classification. This differs from exhaustive fixed patch inputs and global Transformer attention.",
+    "anchors": [
+      [
+        "body",
+        "We then extract convolution features for each patch"
+      ],
+      [
+        "abstract",
+        "both binary and multi-class image classification"
+      ]
+    ]
+  },
+  "dev-01/2009.00726": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "The authors relate patches with local multi-scale self-attention. The pyramid propagates neighboring information for manipulation localization, rather than using globally attending raw image tokens for classification.",
+    "anchors": [
+      [
+        "body",
+        "the local information is propagated through a pyramid hierarchy"
+      ]
+    ]
+  },
+  "dev-01/2010.06777": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "The original image is split into four and permuted for training augmentation, but patches do not become Transformer tokens; whole-image iron-particle classification is the task, not evidence for the claimed token representation.",
+    "anchors": [
+      [
+        "body",
+        "we first divide the original image into four patches"
+      ],
+      [
+        "abstract",
+        "data augmentation algorithm based on the permutation of image patches"
+      ]
+    ]
+  },
+  "dev-01/2010.07230": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The dated abstract describes evaluation of perturbation robustness for a capsule classifier. It supplies no original patch tokenization or Transformer mechanism. No verified historical body was available in this freeze.",
+    "anchors": [
+      [
+        "abstract",
+        "We evaluate the attack with image classification experiment on the MNIST dataset"
+      ]
+    ]
+  },
+  "dsgnn/2010.05337": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "partial_features": [
+      "D1",
+      "D4"
+    ],
+    "reason": "DistDGL partitions a graph among machines for owner-compute GNN mini-batches with synchronous distributed training. The evidence does not specifically establish a leader aggregating sketch losses or computing gradients.",
+    "anchors": [
+      [
+        "abstract",
+        "uses this distribution to derive a computational decomposition by following an owner-compute rule"
+      ],
+      [
+        "abstract",
+        "DistDGL follows a synchronous training approach"
+      ]
+    ]
+  },
+  "dsgnn/2104.04906": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The optimized weights belong to views of a consensus similarity graph for feature selection; they do not represent worker/sketch training losses in a distributed GNN.",
+    "anchors": [
+      [
+        "abstract",
+        "an auto-weighted framework is presented to assign view weights adaptively"
+      ]
+    ]
+  },
+  "dev-02/2106.04489": {
+    "grade": "submechanism",
+    "supported_features": [
+      "L1"
+    ],
+    "partial_features": [],
+    "reason": "The pretrained model outside layer normalization stays frozen while a shared hypernetwork produces task adapters. This is a different parameterization from directly adding BA to Transformer projection weights.",
+    "anchors": [
+      [
+        "body",
+        "During training, we only train hypernetwork parameters"
+      ],
+      [
+        "abstract",
+        "generating them using shared hypernetworks"
+      ]
+    ]
+  },
+  "dev-02/2106.04647": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "partial_features": [
+      "L1",
+      "L3"
+    ],
+    "reason": "Compacter learns adapter layers with shared hypercomplex factors and rank-one components. Its adapter matrices are not the target's two-factor additive updates to original linear projections; training a small subset and frozen output layer only partly evidence the frozen-base condition.",
+    "anchors": [
+      [
+        "body",
+        "We learn adapter weights using LPHM layers"
+      ],
+      [
+        "abstract",
+        "rank-one matrices defined per Compacter layer"
+      ]
+    ]
+  },
+  "dsgnn/2112.08541": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "BGL partitions the graph to reduce cross-machine sampling traffic in distributed GNN training. Its sampling and cached features do not establish leader/worker loss aggregation or multiple SimHash sketches.",
+    "anchors": [
+      [
+        "abstract",
+        "we improve the graph partition algorithm to reduce cross-partition communication during subgraph sampling"
+      ]
+    ]
+  },
+  "sketch-dbh/1312.0285": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "This work partitions a workload graph to place relational data and minimize communication cost. It does not show estimated stream-node degrees, assignment of arriving graph edges, or training-specific restoration.",
+    "anchors": [
+      [
+        "abstract",
+        "reduction of the data placement problem to the well-studied problem"
+      ]
+    ]
+  },
+  "sketch-dbh/1605.00698": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Splitting a high-degree vertex into smaller ones enables spectral approximation of a graph Laplacian. This differs from sketch-based streaming edge assignment, despite the shared concern with skew.",
+    "anchors": [
+      [
+        "abstract",
+        "spectral approximation of the Laplacian of the original graph"
+      ]
+    ]
+  },
+  "dsgnn/2204.05258": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "The authors merge graphs learned by alternative structure-learning algorithms; no independently hashed mini-batch training sketches or distributed worker gradients are demonstrated.",
+    "anchors": [
+      [
+        "abstract",
+        "aggregate different graph structure learning methods using subspace merging"
+      ]
+    ]
+  },
+  "dsgnn/2301.11608": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Different clinical modalities are aligned using DCCA. The GNN encodes clinical codes; these views are not graph sketches trained on different workers.",
+    "anchors": [
+      [
+        "abstract",
+        "a Graph Neural Network (GNN) to process ICD codes, and Bi-LSTM to process text"
+      ]
+    ]
+  },
+  "sketch-dbh/1709.08563": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "Acyclic partitioning balances scheduling and communication on processors running streaming applications. This is a computed partition of an application graph, not an assignment of arrival-stream edges.",
+    "anchors": [
+      [
+        "abstract",
+        "we contribute a multi-level algorithm for the acyclic graph partitioning problem"
+      ]
+    ]
+  },
+  "sketch-dbh/2105.15187": {
+    "grade": "theme",
+    "supported_features": [],
+    "partial_features": [],
+    "reason": "This offline planar sparsest-cut approximation uses LP/patching, with no reported corresponding stream-degree or training submechanism.",
+    "anchors": [
+      [
+        "abstract",
+        "a new structural decomposition of an optimal solution"
+      ]
+    ]
+  },
+  "sketch-dbh/2202.00394": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "One-pass hierarchical stream assignment without a view of the whole graph is a partial comparison for online partitioning. The selected passage does not establish degree-based edge assignment or a Count-Min/min-heap.",
+    "anchors": [
+      [
+        "abstract",
+        "recursive multi-sections on the fly without knowing the overall input graph"
+      ]
+    ]
+  },
+  "sketch-dbh/2203.10983": {
+    "grade": "submechanism",
+    "supported_features": [
+      "S5"
+    ],
+    "partial_features": [],
+    "reason": "BNS-GCN samples features of partition-boundary nodes at each training iteration to reduce cross-subgraph communication. It does not recover missing high-frequency edges or assign streamed edges.",
+    "anchors": [
+      [
+        "body",
+        "randomly samples features of boundary nodes at each training iteration"
+      ],
+      [
+        "body",
+        "shrinking the communication and memory requirements"
+      ]
+    ]
+  },
+  "sketch-dbh/2204.00650": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "A Count-Min estimator identifies frequent stream elements before rehashing heavy hitters. These are general frequencies, not graph-node degrees, and the cited method does not prove min-heap graph partitioning.",
+    "anchors": [
+      [
+        "body",
+        "such as count-min sketch [1], is employed to obtain an estimate"
+      ],
+      [
+        "abstract",
+        "the heavy hitters are mapped into individual buckets"
+      ]
+    ]
+  },
+  "sketch-dbh/2212.05009": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "Partitioning adjacency and vertex-feature matrices reduces GCN communication; it is relevant to feature-transfer costs but uses a vertex/hypergraph model, not the target's streaming edge method.",
+    "anchors": [
+      [
+        "abstract",
+        "the large adjacency and vertex-feature matrices are partitioned among processors"
+      ],
+      [
+        "abstract",
+        "non-blocking point-to-point communication operations between processors"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "works": {
+    "1310.8211": {
+      "abstract": "Partitioning an input graph over a set of workers is a complex operation. Objectives are twofold: split the work evenly, so that every worker gets an equal share, and minimize edge cut to achieve a good work locality (i.e. workers can work independently). Partitioning a graph accessible from memory is a notorious NP-complete problem. Motivated by the regain of interest for the stream processing paradigm (where nodes and edges arrive as a flow to the datacenter), we propose in this paper a stream-enabled graph partitioning system that constantly seeks an optimum between those two objectives. We first expose the hardness of partitioning using classic and static methods; we then exhibit the cut versus load balancing tradeoff, from an application point of view. With this tradeoff in mind, our approach translates the online partitioning problem into a standard optimization problem. A greedy algorithm handles the stream of incoming graph updates while optimizations are triggered on demand to improve upon the greedy decisions. Using simulations, we show that this approach is very efficient, turning a basic optimization strategy such as hill climbing into an online partitioning solution that compares favorably to literature's recent stream partitioning solutions.",
+      "abstract_date": "2013-10-30",
+      "abstract_url": "https://arxiv.org/abs/1310.8211v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:14:40.502256+00:00",
+      "authors": [
+        "Erwan, Le Merrer",
+        "Yizhong, Liang",
+        "Gilles, Trédan"
+      ],
+      "body_date": "2013-10-30",
+      "body_receipt": "a2bb2108b5081986da60040240a3f7a59ef02b45df9f5725008a5e17cc57d31d",
+      "body_status": "available",
+      "byte_size": 199244,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "sketch-dbh": "2023-04-07"
+      },
+      "doi": null,
+      "first_public_date": "2013-10-30",
+      "format": "html",
+      "id": "1310.8211",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "3599196b96e3e1c278824c1aa2e1edc0bced49ed7a5ea170c88a4e07f29b3de0",
+      "metadata_status": "available",
+      "receipts": [
+        "17437ebfd127d1422e3f540a93fe34bf50e790985366abeefd386b78b642df78",
+        "a2bb2108b5081986da60040240a3f7a59ef02b45df9f5725008a5e17cc57d31d"
+      ],
+      "sha256": "af3666e50f139410ad53349c6aa2858d060efc3481d1e9369b73415873b070d8",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "(Re)partitioning for stream-enabled computation",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1310.8211v1"
+    },
+    "1902.11274": {
+      "abstract": "This paper presents a novel framework that jointly exploits Convolutional Neural Network (CNN) and Recurrent Neural Network (RNN) in the context of multi-label remote sensing (RS) image classification. The proposed framework consists of four main modules. The first module aims to extract preliminary local descriptors by considering that RS image bands can be associated with different spatial resolutions. To this end, we introduce a K-Branch CNN in which each branch aims at extracting descriptors of image bands that have the same spatial resolution. The second module aims to model spatial relationship among local descriptors. To this end, we propose a Bidirectional RNN architecture in which Long Short-Term Memory nodes enrich local descriptors by considering spatial relationships of local areas (image patches). The third module aims to define multiple attention scores for local descriptors. To this end, we introduce a novel patch-based multi-attention mechanism that takes into account the joint occurrence of multiple land-cover classes and provides the attention-based local descriptors. The last module aims to employ these descriptors for multi-label RS image classification. Experimental results obtained on our large-scale Sentinel-2 benchmark archive (called as BigEarthNet) show the effectiveness of the proposed framework compared to a state of the art method.",
+      "abstract_date": "2019-02-28",
+      "abstract_url": "https://arxiv.org/abs/1902.11274v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:12:39.562344+00:00",
+      "authors": [
+        "Sumbul, Gencer",
+        "Demir, Begüm"
+      ],
+      "body_date": "2019-02-28",
+      "body_receipt": "9bba598f335ef3f0b6a35a93149e0b7ceb0187673cb8c93225f6b2a88fa78db1",
+      "body_status": "available",
+      "byte_size": 107424,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-02-28",
+      "format": "html",
+      "id": "1902.11274",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "b07787a607fa65efa6ad29cb7a21c845973398fd5add14d63aed0fa472f7d05d",
+      "metadata_status": "available",
+      "receipts": [
+        "27615f8920462f24dabea1aa1d4c2a8d539bfe5ee31eaab7eba16e9643d5bd05",
+        "9bba598f335ef3f0b6a35a93149e0b7ceb0187673cb8c93225f6b2a88fa78db1"
+      ],
+      "sha256": "7d9c51c53368051bf7a13774018f0fe18a7e537003bd5fc6fea6e6d7dfb146ab",
+      "submission_versions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "title": "A CNN-RNN Framework with a Novel Patch-Based Multi-Attention Mechanism for Multi-Label Image Classification in Remote Sensing",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1902.11274v1"
+    },
+    "1905.02793": {
+      "abstract": "Objective: This work addresses two key problems of skin lesion classification. The first problem is the effective use of high-resolution images with pretrained standard architectures for image classification. The second problem is the high class imbalance encountered in real-world multi-class datasets. Methods: To use high-resolution images, we propose a novel patch-based attention architecture that provides global context between small, high-resolution patches. We modify three pretrained architectures and study the performance of patch-based attention. To counter class imbalance problems, we compare oversampling, balanced batch sampling, and class-specific loss weighting. Additionally, we propose a novel diagnosis-guided loss weighting method which takes the method used for ground-truth annotation into account. Results: Our patch-based attention mechanism outperforms previous methods and improves the mean sensitivity by 7%. Class balancing significantly improves the mean sensitivity and we show that our diagnosis-guided loss weighting method improves the mean sensitivity by 3% over normal loss balancing. Conclusion: The novel patch-based attention mechanism can be integrated into pretrained architectures and provides global context between local patches while outperforming other patch-based methods. Hence, pretrained architectures can be readily used with high-resolution images without downsampling. The new diagnosis-guided loss weighting method outperforms other methods and allows for effective training when facing class imbalance. Significance: The proposed methods improve automatic skin lesion classification. They can be extended to other clinical applications where high-resolution image data and class imbalance are relevant.",
+      "abstract_date": "2019-05-07",
+      "abstract_url": "https://arxiv.org/abs/1905.02793v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T12:46:59.884382+00:00",
+      "authors": [
+        "Gessert, Nils",
+        "Sentker, Thilo",
+        "Madesta, Frederic",
+        "Schmitz, Rüdiger",
+        "Kniep, Helge",
+        "Baltruschat, Ivo",
+        "Werner, René"
+      ],
+      "body_date": "2019-05-07",
+      "body_receipt": "dc0d3e097d745441ef876deb6c35aadad840127fbb09cb4e15c6e015a3af7292",
+      "body_status": "available",
+      "byte_size": 246871,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2019-05-07",
+      "format": "html",
+      "id": "1905.02793",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "5a577d0b16377c0f52975759912b7bfecff003677fb0d6e06143834be9418f8a",
+      "metadata_status": "available",
+      "receipts": [
+        "38120cd929467518132ee4a07b486a4c49cc01ecce8233914a9cbc2c706299a2",
+        "dc0d3e097d745441ef876deb6c35aadad840127fbb09cb4e15c6e015a3af7292"
+      ],
+      "sha256": "2a2868dd4d8d672e62b0119b9236ee6809dc91054078d27ed61a1373e3737c0e",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Skin Lesion Classification Using CNNs with Patch-Based Attention and Diagnosis-Guided Loss Weighting",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/1905.02793v1"
+    },
+    "2005.12991": {
+      "abstract": "Multiple Instance Learning (MIL) is weakly supervised learning, which assumes that there is only one label provided for the entire bag of instances. As such, it appears in many problems of medical image analysis, like the whole-slide images classification of biopsy. Most recently, MIL was also applied to deep architectures by introducing the aggregation operator, which focuses on crucial instances of a bag. In this paper, we enrich this idea with the self-attention mechanism to take into account dependencies across the instances. We conduct several experiments and show that our method with various types of kernels increases the accuracy, especially in the case of non-standard MIL assumptions. This is of importance for real-word medical problems, which usually satisfy presence-based or threshold-based assumptions.",
+      "abstract_date": "2020-05-25",
+      "abstract_url": "https://arxiv.org/abs/2005.12991v1",
+      "abstract_version_proof": "selected_v1_history_and_versioned_pdf_link",
+      "acquired_at": "2026-11-29T15:13:50.913899+00:00",
+      "authors": [
+        "Rymarczyk, Dawid",
+        "Tabor, Jacek",
+        "Zieliński, Bartosz"
+      ],
+      "body_date": "2020-05-25",
+      "body_receipt": "a7a610d7081301bf52c972508dc4a09b29dc0b30e39cada727a7e40bb5dc6397",
+      "body_status": "available",
+      "byte_size": 192631,
+      "content_type": "text/html; charset=utf-8",
+      "cutoffs": {
+        "dev-01": "2020-10-21"
+      },
+      "doi": null,
+      "first_public_date": "2020-05-25",
+      "format": "html",
+      "id": "2005.12991",
+      "identity_proof": "versioned_article_navigation",
+      "metadata_sha256": "fbfbaa894b22206a73a0d2cd76fe726969cb473d6c44b9d2257b6695727b6809",
+      "metadata_status": "available",
+      "receipts": [
+        "de85eaea996c743896712d87775c1e94e872ce7c5908cf8d521e0b74f48eba62",
+        "a7a610d7081301bf52c972508dc4a09b29dc0b30e39cada727a7e40bb5dc6397"
+      ],
+      "sha256": "afb7fb27f2c0ead85b7fd8873a06c1c21620bf05d4624f8b4732bbdf93826f33",
+      "submission_versions": [
+        "1",
+        "2"
+      ],
+      "title": "Kernel Self-Attention in Deep Multiple Instance Learning",
+      "version": "v1",
+      "version_url": "https://arxiv.org/html/2005.12991v1"
+    }
+  }
+}

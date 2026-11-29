@@ -1,0 +1,54 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "该文提出面向遥感多标签图像分类的 CNN-RNN 框架：先将图像划分为非重叠局部块，由按光谱分辨率分支的 CNN 提取局部描述，再用双向 LSTM 建模块间空间关系，并通过多注意力机制完成整幅图像的多标签分类。它与查新点在图像分块、局部表示、跨块关系建模及整图分类方面存在明确重合；但其关系建模采用循环网络而非 Transformer 全局自注意力，局部表示由卷积网络及全连接层产生，文中未说明将原始图像块直接线性映射为 token。因此它是相关的技术先例，但不能据此认定查新点的全部机制已被披露。",
+        "overlaps": [
+          "明确将每幅图像划分为多个非重叠局部块，并从这些块提取局部描述。",
+          "对局部块之间的空间关系进行建模，随后利用所得描述完成整幅遥感图像的多标签分类。"
+        ],
+        "differences": [
+          "文中以 K-Branch CNN 提取局部描述，并以双向 LSTM 顺序更新描述；与查新点所述 Transformer 全局自注意力机制不同。",
+          "所读正文描述的是卷积层和全连接层生成局部描述，没有说明将原始图像块直接线性映射为 token。",
+          "该文针对多标签遥感图像分类，采用分辨率特定的 CNN 分支及 patch-based multi-attention；查新点则概括为固定大小图像块、token 化和 Transformer 全局注意力。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "90bb1d9a62eaa2c067a44252125fbd78c8680897a49f24a51db71d207097b1de",
+              "utf8_bytes": 156,
+              "characters": 156
+            },
+            "interpretation": "正文明确说明先将图像划分为非重叠局部块，支持其与查新点在图像分块这一环节的重合；该句本身没有说明块被线性映射为 token。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "248c33b4c2da4f0b116ee66e2954247aaa63a23950301fff84a5884afb129493",
+              "utf8_bytes": 189,
+              "characters": 189
+            },
+            "interpretation": "该文确实建模图像块之间的空间关系，但明确采用 RNN 架构，因而与查新点所述 Transformer 全局自注意力在机制上不同。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "3bcdea43bf32f863f3ee4a230ff9dda51a2c5bea4a801ce5c8a6e2319b4775cb",
+              "utf8_bytes": 409,
+              "characters": 409
+            },
+            "interpretation": "结论段概括了该文的 CNN 局部特征提取、双向 RNN 跨块关系建模、多注意力和整图多标签分类。它支持若干功能层面的重合，但不支持将其等同于 Transformer token 自注意力方案。",
+            "confidence": 0.99
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.82,
+        "confidence": 0.98
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

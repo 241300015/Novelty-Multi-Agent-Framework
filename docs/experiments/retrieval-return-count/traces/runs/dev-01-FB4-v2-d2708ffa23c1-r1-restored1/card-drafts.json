@@ -1,0 +1,64 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "该研究提出用于遥感图像多标签分类的 CNN-RNN 框架：先将图像划分为不重叠局部块，以 CNN 提取局部描述符，再以双向 LSTM 建模块间空间关系，并通过多注意力机制汇聚描述符进行整图多标签分类。它与查新点在“图像分块、利用块间关系、整图分类”方面有明确交集；但其特征提取依赖卷积网络，关系建模依赖顺序式双向 RNN/LSTM，而非将原始固定大小图像块线性映射为 token 并由 Transformer 全局自注意力建模。因此，该文献支持相关技术要素已有先例，但不能据此认定查新点所述完整机制已被披露。",
+        "overlaps": [
+          "将输入图像划分为不重叠的局部图像块，并以这些局部块作为后续特征提取和关系建模的单位。",
+          "显式建模图像块之间的空间关系，并将局部信息用于整幅遥感图像的分类。"
+        ],
+        "differences": [
+          "文中以 K-Branch CNN 对各块提取局部描述符，再用双向 RNN/LSTM 更新描述符；不是将原始图像块直接线性映射为 token。",
+          "关系建模采用沿图像块序列的双向 LSTM，而非 Transformer 的全局自注意力。",
+          "任务是遥感图像多标签分类；摘要及所读正文未显示其采用 Transformer 或查新点所述的完整 token 化机制。未提及不等于证明不存在。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "90bb1d9a62eaa2c067a44252125fbd78c8680897a49f24a51db71d207097b1de",
+              "utf8_bytes": 156,
+              "characters": 156
+            },
+            "interpretation": "原文明确说明先将图像划分为不重叠的局部块，支持与查新点“图像分块”这一要素的重合；该句没有说明固定大小的原始块被线性映射为 token。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "4550ebdca8df8623a03de809fb09f77b6639711ac78cac41c52b78fc700fe894",
+              "utf8_bytes": 104,
+              "characters": 104
+            },
+            "interpretation": "该文献明确以双向 RNN 建模局部块关系，显示其关系建模机制与查新点所述 Transformer 全局自注意力不同。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "65a3de63cb3562559f83f11dadcc1fe44b9228faf89e91fdf2c70334852bdcae",
+              "utf8_bytes": 150,
+              "characters": 150
+            },
+            "interpretation": "正文将块描述符通过两个方向的 LSTM 输出进行更新，进一步表明其采用序列式循环网络，而非所述 Transformer 自注意力机制。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "92d35a7a3b84efeaa9198a36357a9cf5ef7d4b2c003424aeca3cc0bc234c0a76",
+              "utf8_bytes": 96,
+              "characters": 96
+            },
+            "interpretation": "作者将贡献概括为 CNN-RNN 遥感图像多标签分类框架，支持其整图分类用途；不能据此推断其使用查新点中的 Transformer 架构。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.88,
+        "confidence": 0.98
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

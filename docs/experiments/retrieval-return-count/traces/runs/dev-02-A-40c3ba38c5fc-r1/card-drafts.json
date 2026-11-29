@@ -1,0 +1,114 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "Compacter 提出一种用于预训练语言模型的参数高效适配方法：以适配器替换投影层，并通过共享矩阵与适配器专属低秩因子的 Kronecker 积之和构造权重。论文明确说明适配器训练时预训练模型其余参数保持固定，但其更新机制不是直接将两个可训练矩阵的乘积 BA 加到原有线性投影权重 W₀ 上。因此，它与查新点在冻结预训练参数、利用低秩参数化进行适配方面相关，但不构成所述 W₀+BA 机制的明确重合。",
+        "overlaps": [
+          "论文描述适配器方法仅训练适配器和层归一化，预训练模型其余参数保持固定。",
+          "Compacter 将低秩参数化用于适配器投影权重，并将适配器插入 Transformer 层中。"
+        ],
+        "differences": [
+          "Compacter 的低秩权重采用共享矩阵与低秩因子的 Kronecker 积之和构造；文中所述机制并非直接以 BA 作为加到原权重上的更新。",
+          "论文将 Compacter 层用于替换适配器的下投影和上投影，并通过适配器模块进行适配；没有在已读文本中描述将 Transformer 原有线性投影权重改写为 W₀+BA。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "fe831d8d9988b4b1505bb7ab39740033c04c54763d7d2a391888a524810bc01b",
+              "utf8_bytes": 124,
+              "characters": 124
+            },
+            "interpretation": "明确支持适配器训练期间预训练模型其余参数保持固定，与查新点冻结原有权重的特征相关；但该句本身没有说明以 BA 更新原权重。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "79ae77797a0ed9c119aebbefff542b66234fd35a34f6647b349bf783cdcae114",
+              "utf8_bytes": 141,
+              "characters": 141
+            },
+            "interpretation": "说明 Compacter 将适配器权重分为跨层共享参数与适配器专属参数，体现其参数组织方式不同于单一 BA 加性更新的表述。",
+            "confidence": 0.96
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "450ff48f8f13f348b925f33c55c389c56d09a8f0971731f60f973192720367cd",
+              "utf8_bytes": 123,
+              "characters": 123
+            },
+            "interpretation": "给出 Compacter 的低秩超复权重构造：多个 Kronecker 积之和，其中因子由低秩矩阵乘积形成；这与直接将 BA 加到冻结原权重 W₀ 上的形式不同。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "57d7005cf269a21e8c46837dba96e7ca9c49038de9593bcf2cbd1c0c6b625e86",
+              "utf8_bytes": 145,
+              "characters": 145
+            },
+            "interpretation": "表明该方法将其构造用于适配器的上下投影层，而不是明确描述对 Transformer 原有线性投影权重实施 W₀+BA 更新。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": false,
+        "relevance": 0.82,
+        "confidence": 0.97
+      }
+    ],
+    "no_evidence_reason": null
+  },
+  {
+    "cards": [
+      {
+        "main_contribution": "Compacter 是一种面向大型预训练语言模型的参数高效适配方法。它在适配器的上下投影层中使用低秩参数化超复乘法层，以共享矩阵与适配器专属低秩矩阵的 Kronecker 积之和构造权重；适配时冻结预训练模型其余参数。该方法与查新点在冻结预训练参数、使用低秩参数化方面相关，但其权重构造和应用位置不同于将两个可训练矩阵的乘积 BA 直接加到原有线性投影权重 W₀ 上的机制。",
+        "overlaps": [
+          "适配器训练时，预训练模型其余参数保持固定。",
+          "Compacter 在适配器投影层中采用低秩参数化。"
+        ],
+        "differences": [
+          "Compacter 的权重由共享矩阵与低秩矩阵的 Kronecker 积之和构成，而非直接以 BA 作为加到原权重上的更新。",
+          "Compacter 将其构造用于适配器的下投影和上投影；所给文本未描述将 Transformer 原有线性投影权重改写为 W₀+BA。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "fe831d8d9988b4b1505bb7ab39740033c04c54763d7d2a391888a524810bc01b",
+              "utf8_bytes": 124,
+              "characters": 124
+            },
+            "interpretation": "说明适配器训练时预训练模型其余参数保持固定，与查新点冻结原有权重的特征相关；但该句未说明以 BA 更新原权重。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "450ff48f8f13f348b925f33c55c389c56d09a8f0971731f60f973192720367cd",
+              "utf8_bytes": 123,
+              "characters": 123
+            },
+            "interpretation": "给出 Compacter 的低秩参数化权重构造：多个 Kronecker 积之和，因子包含低秩矩阵乘积；这不同于直接将 BA 加到冻结的原权重 W₀ 上。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "57d7005cf269a21e8c46837dba96e7ca9c49038de9593bcf2cbd1c0c6b625e86",
+              "utf8_bytes": 145,
+              "characters": 145
+            },
+            "interpretation": "说明 Compacter 将其构造用于适配器的上下投影层，而非明确描述对 Transformer 原有线性投影权重实施 W₀+BA 更新。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": false,
+        "relevance": 0.82,
+        "confidence": 0.97
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

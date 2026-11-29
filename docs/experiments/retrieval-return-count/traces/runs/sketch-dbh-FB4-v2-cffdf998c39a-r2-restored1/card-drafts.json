@@ -1,0 +1,289 @@
+[
+  {
+    "cards": [
+      {
+        "main_contribution": "该研究提出 SDP，一种面向动态大图的流式分区方法，重点在于顶点分配、通信感知的负载均衡及资源扩缩；摘要报告了通信成本和动态负载均衡方面的实验结果。",
+        "overlaps": [
+          "与查新点同属流式图分区，关注分区间通信成本和负载均衡。"
+        ],
+        "differences": [
+          "摘要未提及 Count-Min Sketch、最小堆或基于节点度数的流边分配机制；这些具体机制在该摘要中属于未说明，而非可据此断定不存在。",
+          "摘要未说明分区后恢复高频节点缺失边邻域或降低训练阶段节点特征传输开销。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "aa72bf94db410d5c20d797b5e0e6b74d64e2d752f762c681a2439bb2bbcb475a",
+              "utf8_bytes": 165,
+              "characters": 165
+            },
+            "interpretation": "摘要明确列出的机制是顶点分配、通信感知均衡和扩缩技术；未交代查新点所述的 sketch、堆或训练后处理机制。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "6c1c959b17f5bca08391e3f06a7b46d6f78b5159c6b4fdff097a7eff18d2a2bb",
+              "utf8_bytes": 178,
+              "characters": 178
+            },
+            "interpretation": "表明该工作也以通信成本和动态负载均衡为目标，与查新点的总体问题方向有重合，但不能据此推断其采用相同技术。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.68,
+        "confidence": 0.96
+      },
+      {
+        "main_contribution": "WStream 是一种窗口式流式边切分图分区算法，摘要称其可在大图上维持分区负载均衡并减少通信和边切割。",
+        "overlaps": [
+          "与查新点同样研究流式图分区，并关注负载均衡及分区间通信或边切割。"
+        ],
+        "differences": [
+          "摘要将方法描述为窗口式边切分，并未提及 Count-Min Sketch、最小堆、高频节点识别或按节点度数分配流边。",
+          "摘要未说明分区后恢复高频节点缺失邻域或减少训练阶段特征传输开销；这些细节在摘要中未知。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "09ef0e7900d0be68dc6c956d2d4063ae0a7f3d6498d086b198417a84617be101",
+              "utf8_bytes": 210,
+              "characters": 210
+            },
+            "interpretation": "该引文支持其流式分区及边切分机制，与查新点的流式边分区主题相关，但没有给出查新点所述的 sketch 与堆机制。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "b9b77f284b5ad8f5250293dbd429afa4956c0633a6cd9e824cd84a5c11a1b7ff",
+              "utf8_bytes": 189,
+              "characters": 189
+            },
+            "interpretation": "该工作与查新点在负载均衡和通信优化目标上重合；摘要未说明其是否处理训练时的邻域恢复或特征传输。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.7,
+        "confidence": 0.96
+      },
+      {
+        "main_contribution": "该研究提出共享内存下的在线递归多分割方案，无需预先知道完整输入图，并可将分区映射到处理单元以优化通信成本。",
+        "overlaps": [
+          "与查新点涉及流式图分区，并关注分区切边或通信成本。"
+        ],
+        "differences": [
+          "摘要描述的是递归多分割及处理单元映射，未提及 Count-Min Sketch、最小堆、高频节点或基于度数的逐边分配。",
+          "摘要未涉及训练阶段的缺失邻域恢复或节点特征传输开销；相关特征在摘要中未说明。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "f562a3e243a7e1a55b82c8d8f9cd9e2e2f2f09576608953273f7263681649761",
+              "utf8_bytes": 177,
+              "characters": 177
+            },
+            "interpretation": "引文表明其核心是无需完整图的在线递归多分割，支持与查新点在流式分区范畴上的相关性，但不是查新点具体机制的证据。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "329922c0683e8d355ba76d22029bf8e06ce8a42b193b6bd62ca224b20ad2bb8e",
+              "utf8_bytes": 166,
+              "characters": 166
+            },
+            "interpretation": "该工作也考虑通信成本优化，但摘要所述方式是分区到处理单元的映射。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.62,
+        "confidence": 0.96
+      },
+      {
+        "main_contribution": "EBG 面向子图中心式分布式图计算，提出贪心分区算法，通过权衡总体通信成本与通信均衡，并将复制顶点数及边、顶点分配均衡纳入评价。",
+        "overlaps": [
+          "与查新点关注图分区中的通信开销和负载不均衡问题相重合。",
+          "摘要指出其面向大规模幂律图，讨论了通信量及分区间消息不均衡。"
+        ],
+        "differences": [
+          "摘要未说明该算法采用流式输入、Count-Min Sketch、最小堆或高频节点度数估计来分配边。",
+          "摘要未提及训练后恢复高频节点缺失边邻域或降低节点特征传输开销；这些内容在摘要中未知。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "c1f293691743e5da35b3676234b9759697b66cfe07a3668a5b298c4ec6e9e9eb",
+              "utf8_bytes": 199,
+              "characters": 199
+            },
+            "interpretation": "引文支持其以通信成本降低和通信均衡为核心目标，与查新点的优化目标有交集，但未表明采用相同的数据结构或边分配策略。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "9eead105cf23586a89f5320f4db6fd4eda9c570a206510a41010f6ed9b259e19",
+              "utf8_bytes": 184,
+              "characters": 184
+            },
+            "interpretation": "该算法的摘要所述评价因素是复制顶点比例及边、顶点分配均衡；查新点的高频节点邻域恢复与特征传输处理在此摘要中未说明。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.72,
+        "confidence": 0.96
+      },
+      {
+        "main_contribution": "该研究提出面向流式图更新的在线分区系统，以贪心算法处理到达的更新，并按需触发优化，在边切割与负载均衡之间权衡。",
+        "overlaps": [
+          "与查新点同属在线或流式图分区，并明确关注切边与负载均衡的权衡。"
+        ],
+        "differences": [
+          "摘要未提及 Count-Min Sketch、最小堆、高频节点识别或基于节点度数的流边分配。",
+          "摘要未说明分区后恢复高频节点缺失邻域或降低训练时节点特征传输开销。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "d0727b99c7ab1bb7a8b7c39231f5a3c22c3092070f481c7b99ba49696d88c7fb",
+              "utf8_bytes": 261,
+              "characters": 261
+            },
+            "interpretation": "该引文明确其处理节点和边流，并在切边与均衡目标间寻优，构成与查新点的主题层面重合。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "1caea2d773649b1b7320d1cf62e8282668980d1960c70c9ea26c634bb7086ca0",
+              "utf8_bytes": 145,
+              "characters": 145
+            },
+            "interpretation": "摘要描述的是贪心处理更新并按需优化；没有说明查新点所述 sketch、堆或训练后邻域处理机制。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": true,
+        "relevance": 0.67,
+        "confidence": 0.96
+      },
+      {
+        "main_contribution": "Double-Hashing Algorithm 先用流式算法估计频率并识别重频项，再将重频项映射到独立桶，以减少哈希冲突并改善频率估计。",
+        "overlaps": [
+          "与查新点都涉及流数据中的频率或高频项识别；摘要明确提到使用 Count-Min Sketch 等流式算法作为频率估计背景。"
+        ],
+        "differences": [
+          "该工作解决的是一般数据流频率估计及哈希冲突问题，而非图流边分区；摘要未描述节点度数估计、子图分配或图训练优化。",
+          "摘要所述重频项处理是将其映射到独立哈希桶，并未提及用于维护高频图节点信息的最小堆。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "4da465b7eaf1fcfb0a394c9331ed1ba74e3b5f8e27cb8f16a8f362eb463d4919",
+              "utf8_bytes": 234,
+              "characters": 234
+            },
+            "interpretation": "该工作确实涉及流式频率估计和重频项识别，可作为高频项处理的相关背景，但对象不是图节点分区。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "98aa75cd4ea46ae72b041f69e84d6b52f7f4091d3f32047a7eadf0b14cee3f4f",
+              "utf8_bytes": 159,
+              "characters": 159
+            },
+            "interpretation": "其重频项维护方式是哈希桶映射；与查新点的最小堆及流边子图分配机制不同。",
+            "confidence": 0.99
+          }
+        ],
+        "possible_baseline": false,
+        "relevance": 0.47,
+        "confidence": 0.98
+      },
+      {
+        "main_contribution": "该研究提出面向分布式 GCN 训练的并行算法，将邻接矩阵和顶点特征矩阵分配到处理器，并使用超图模型优化通信。",
+        "overlaps": [
+          "与查新点的训练阶段优化部分相关，均涉及分布式图神经网络训练中的通信或特征数据处理成本。"
+        ],
+        "differences": [
+          "摘要描述的是矩阵分区、点对点通信及超图分区模型，未提及流式图分区、Count-Min Sketch、最小堆或高频节点边分配。",
+          "摘要未说明恢复高频节点缺失边邻域；其训练通信优化机制与查新点所述处理方式不同或至少未建立对应关系。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "0d29f2cb14e9cf4d5af0fb4a8e0f8efec3fe29ee72f0654c5ef69b2fda9026c3",
+              "utf8_bytes": 98,
+              "characters": 98
+            },
+            "interpretation": "该工作明确涉及训练数据中的邻接矩阵和顶点特征矩阵分配，与查新点的训练阶段特征传输问题存在宽泛关联。",
+            "confidence": 0.98
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "3c99b033cdfe44d823caaf0ece771ab758dacf12ba951206c659e7bd84eeed48",
+              "utf8_bytes": 119,
+              "characters": 119
+            },
+            "interpretation": "摘要所述训练通信优化依赖随机超图模型，而非查新点所述的高频节点缺失邻域恢复机制。",
+            "confidence": 0.98
+          }
+        ],
+        "possible_baseline": false,
+        "relevance": 0.56,
+        "confidence": 0.96
+      },
+      {
+        "main_contribution": "BNS-GCN 通过随机边界节点采样减少分布式 GCN 训练中边界节点造成的内存与通信负担，并报告了吞吐量和内存方面的收益。",
+        "overlaps": [
+          "与查新点的训练优化部分都关注分区后图神经网络训练中的通信和内存开销。",
+          "摘要指出分区子图的边界节点数量会导致训练内存和通信成本增加，与查新点关注缺失邻域及特征传输开销的问题相邻。"
+        ],
+        "differences": [
+          "该工作提出随机边界节点采样以控制边界节点开销；摘要未提及 Count-Min Sketch、最小堆或流式边分区。",
+          "摘要未说明恢复高频节点缺失边；其处理重点是采样边界节点，而不是查新点所述的高频节点邻域补边。"
+        ],
+        "quotes": [
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "5d7e065d56b5e583c3bd03b99aed82bd8a2ef16628add4a016a498e493c23575",
+              "utf8_bytes": 258,
+              "characters": 258
+            },
+            "interpretation": "该引文支持其与查新点训练阶段通信开销问题的相关性，但所述成因是边界节点过多。",
+            "confidence": 0.99
+          },
+          {
+            "quote": {
+              "_omitted": "source_text",
+              "sha256": "33988b5cc3faf0ac0dd3a939d9fac2c29e4d10b5062cd3a7a297b0ddecc708b1",
+              "utf8_bytes": 169,
+              "characters": 169
+            },
+            "interpretation": "其明确机制为随机边界节点采样，与查新点的高频节点缺失边恢复及特征传输处理不同。",
+            "confidence": 0.99
+          }
+        ],
+        "possible_baseline": false,
+        "relevance": 0.62,
+        "confidence": 0.98
+      }
+    ],
+    "no_evidence_reason": null
+  }
+]

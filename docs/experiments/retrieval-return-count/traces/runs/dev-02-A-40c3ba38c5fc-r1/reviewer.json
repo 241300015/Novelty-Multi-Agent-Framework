@@ -1,0 +1,920 @@
+{
+  "review_card_results": [
+    {
+      "index": 1,
+      "card_id": "card_f89e828ec9f21265c56a7360",
+      "novelty_point_id": "dev-02",
+      "status": "completed",
+      "review": {
+        "novelty_point_id": "dev-02",
+        "support_reason": "已读摘要、引言、背景及方法部分，足以有限比较 Compacter 的冻结策略、Transformer 中适配器的位置及其低秩权重构造：材料说明预训练模型参数保持固定，适配器插入 Transformer 注意力和前馈模块之后，并以共享矩阵与适配器专属秩一因子的 Kronecker 积之和构造投影权重。已读内容未确认其将两个可训练矩阵的乘积作为低秩更新加到原有投影权重上；该方法的适配器投影构造与原权重加性更新应区分。",
+        "highly_relevant_works": [
+          {
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "card_ids": [
+              "card_f89e828ec9f21265c56a7360"
+            ],
+            "evidence_ids": [
+              "ev_9cc0ffa4d6fb8296bf98bcb9",
+              "ev_74edd19b1c0d33683253697d",
+              "ev_e4844aaceaed099bc4059898",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "relevance_reason": "已读摘要、引言、背景及方法部分，足以有限比较 Compacter 的冻结策略、Transformer 中适配器的位置及其低秩权重构造：材料说明预训练模型参数保持固定，适配器插入 Transformer 注意力和前馈模块之后，并以共享矩阵与适配器专属秩一因子的 Kronecker 积之和构造投影权重。已读内容未确认其将两个可训练矩阵的乘积作为低秩更新加到原有投影权重上；该方法的适配器投影构造与原权重加性更新应区分。\nF1：原文明确称训练时仅更新适配器和层归一化，预训练模型其余参数保持固定；这确认了冻结预训练参数的机制，但未具体说明原有线性投影矩阵 W₀ 的处理细节。\nF2：原文说明 Compacter 用其层替换 Transformer 适配器的下投影和上投影，并将适配器置于注意力及前馈模块之后；因此确认了 Transformer 内投影层中的适配器变换，但未说明对原有 Transformer 线性投影权重实施更新。\nF3：原文明确将适配器专属矩阵 B_i 参数化为两个低秩因子 s_i 与 t_i 的乘积，确认了低秩因子乘积机制；但该乘积用于构造 Kronecker 积之和中的适配器权重，并非已确认作为加到原权重上的 BA 更新。\nF4：已读方法将低秩因子用于构造适配器投影权重，并说明适配器输出含输入残差；这些内容没有确认把低秩更新加到原有投影权重上形成 W₀+BA，因此该权重加性关系仍无法判断。"
+          }
+        ],
+        "supplement_request": {
+          "reason": "已读材料足以比较 Compacter 的适配器投影与低秩参数化，但尚未确认其是否在其他部分描述原有 Transformer 投影权重的加性更新机制。",
+          "missing_aspects": [
+            "是否存在将低秩因子乘积直接加到预训练模型原有线性投影权重上的机制",
+            "适配器投影权重与原有 Transformer 投影权重之间的具体关系"
+          ],
+          "suggested_focus": [
+            "核对全文方法及实现细节中关于预训练权重、投影权重更新和权重合并的描述"
+          ]
+        },
+        "feature_comparisons": [
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "relation": "supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_9cc0ffa4d6fb8296bf98bcb9",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "reason": "原文明确称训练时仅更新适配器和层归一化，预训练模型其余参数保持固定；这确认了冻结预训练参数的机制，但未具体说明原有线性投影矩阵 W₀ 的处理细节。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "relation": "supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_74edd19b1c0d33683253697d",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "reason": "原文说明 Compacter 用其层替换 Transformer 适配器的下投影和上投影，并将适配器置于注意力及前馈模块之后；因此确认了 Transformer 内投影层中的适配器变换，但未说明对原有 Transformer 线性投影权重实施更新。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "relation": "partially_supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_e4844aaceaed099bc4059898",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "reason": "原文明确将适配器专属矩阵 B_i 参数化为两个低秩因子 s_i 与 t_i 的乘积，确认了低秩因子乘积机制；但该乘积用于构造 Kronecker 积之和中的适配器权重，并非已确认作为加到原权重上的 BA 更新。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F4",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "ev_e4844aaceaed099bc4059898",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "reason": "已读方法将低秩因子用于构造适配器投影权重，并说明适配器输出含输入残差；这些内容没有确认把低秩更新加到原有投影权重上形成 W₀+BA，因此该权重加性关系仍无法判断。",
+            "source_context": "author_method"
+          }
+        ],
+        "kind": "card_support",
+        "status": "reviewed",
+        "support_status": "partially_usable",
+        "harness_state": {
+          "stage": "complete",
+          "transitions": [
+            "assess_card",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reassess_card",
+            "draft",
+            "complete"
+          ],
+          "support_history": [
+            {
+              "stage": "assess_card",
+              "status": "partially_usable"
+            },
+            {
+              "stage": "reassess_card",
+              "status": "partially_usable"
+            }
+          ],
+          "reading_decision": "read",
+          "read_history": [
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+              "char_start": 0,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_1924d44ab7b5d64d236894c7",
+              "char_end": 8000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+              "char_start": 8000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_a21842c1757d92cb96344b1c",
+              "char_end": 16000
+            }
+          ],
+          "remaining_read_chars": 80000,
+          "remaining_tool_calls": 10,
+          "material_catalog": [
+            {
+              "work_id": "wrk_1571dc262406b90bfe00f0c2",
+              "artifact_id": "abs_4906c78db9b5c07e55d8b71e",
+              "namespace": "research_reference",
+              "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+              "role": "abstract",
+              "content_extent": "full",
+              "content_hash": "c4842f619710e9de0c9a9ea611c10773ee1888adc9d999923163403748b4a750",
+              "readable_chars": 1415,
+              "version_label": null,
+              "readable": true,
+              "section_hints": []
+            },
+            {
+              "work_id": "wrk_1571dc262406b90bfe00f0c2",
+              "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+              "namespace": "research_reference",
+              "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+              "role": "extracted_text",
+              "content_extent": "partial",
+              "content_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+              "readable_chars": 60827,
+              "version_label": "v1",
+              "readable": true,
+              "section_hints": [
+                {
+                  "char_start": 9180,
+                  "heading": "3 Method"
+                },
+                {
+                  "char_start": 24186,
+                  "heading": "5.2 Our Methods"
+                },
+                {
+                  "char_start": 26772,
+                  "heading": "Our Proposed Methods"
+                },
+                {
+                  "char_start": 35448,
+                  "heading": "6 Related Work"
+                },
+                {
+                  "char_start": 43574,
+                  "heading": "BatchEnsemble: An Alternative Approach to Efficient Ensemble and"
+                },
+                {
+                  "char_start": 52347,
+                  "heading": "Table 3: Selected learning rates for all methods."
+                },
+                {
+                  "char_start": 59846,
+                  "heading": "Our Proposed Methods"
+                }
+              ]
+            }
+          ],
+          "model_calls_used": 6,
+          "model_call_limit": 14
+        },
+        "review_evidence": [
+          {
+            "evidence_id": "rev_ev_deb665fcf8fc9b0b63ade8cb",
+            "review_id": "review_204f820669038bbef219",
+            "origin_card_id": "card_f89e828ec9f21265c56a7360",
+            "novelty_point_id": "dev-02",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+            "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+            "namespace": "research_reference",
+            "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+            "read_id": "read_1924d44ab7b5d64d236894c7",
+            "char_start": 0,
+            "char_end": 8000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "2810b392e8217c435ab78cef06ef6d3b443dee46e5d25fe3bf7d4187d0640bf5",
+              "utf8_bytes": 8052,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_af9a87585c726897d1628322",
+            "review_id": "review_204f820669038bbef219",
+            "origin_card_id": "card_f89e828ec9f21265c56a7360",
+            "novelty_point_id": "dev-02",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+            "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+            "namespace": "research_reference",
+            "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+            "read_id": "read_a21842c1757d92cb96344b1c",
+            "char_start": 8000,
+            "char_end": 16000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "b464ff8b5e11928cf850a46c39ea66617fe4758912b66f93c4b0565bb6206505",
+              "utf8_bytes": 8034,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          }
+        ],
+        "reader_observations": [
+          {
+            "read_id": "read_1924d44ab7b5d64d236894c7",
+            "namespace": "research_reference",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+            "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+            "char_start": 0,
+            "char_end": 8000,
+            "text_sha256": "2810b392e8217c435ab78cef06ef6d3b443dee46e5d25fe3bf7d4187d0640bf5"
+          },
+          {
+            "read_id": "read_a21842c1757d92cb96344b1c",
+            "namespace": "research_reference",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+            "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+            "char_start": 8000,
+            "char_end": 16000,
+            "text_sha256": "b464ff8b5e11928cf850a46c39ea66617fe4758912b66f93c4b0565bb6206505"
+          }
+        ],
+        "execution_issues": [],
+        "incomplete_reason": null
+      }
+    }
+  ],
+  "point_reviews_before_gate": [
+    {
+      "novelty_point_id": "dev-02",
+      "status": "insufficient_evidence",
+      "verdict": null,
+      "verdict_reason": "现有保留判断仅来自 Compacter。该文献支持预训练模型参数保持固定，并在 Transformer 适配器投影中使用低秩因子乘积；但其低秩构造属于适配器权重，未确认是加到原有投影权重上的 BA 更新。尤其是 F4 的关系为 unknown，不能据此认定该文献与目标机制存在已证实差异。由于现有证据未能核实目标所述 W₀+BA 组合是否已由该文献披露，也没有其他保留文献可供综合比较，无法据此作出新颖性裁定。",
+      "confidence": 0.28,
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_1571dc262406b90bfe00f0c2",
+          "card_ids": [
+            "card_f89e828ec9f21265c56a7360"
+          ],
+          "evidence_ids": [
+            "ev_9cc0ffa4d6fb8296bf98bcb9",
+            "ev_74edd19b1c0d33683253697d",
+            "ev_e4844aaceaed099bc4059898",
+            "rev_ev_af9a87585c726897d1628322"
+          ],
+          "relevance_reason": "已读摘要、引言、背景及方法部分，足以有限比较 Compacter 的冻结策略、Transformer 中适配器的位置及其低秩权重构造：材料说明预训练模型参数保持固定，适配器插入 Transformer 注意力和前馈模块之后，并以共享矩阵与适配器专属秩一因子的 Kronecker 积之和构造投影权重。已读内容未确认其将两个可训练矩阵的乘积作为低秩更新加到原有投影权重上；该方法的适配器投影构造与原权重加性更新应区分。\nF1：原文明确称训练时仅更新适配器和层归一化，预训练模型其余参数保持固定；这确认了冻结预训练参数的机制，但未具体说明原有线性投影矩阵 W₀ 的处理细节。\nF2：原文说明 Compacter 用其层替换 Transformer 适配器的下投影和上投影，并将适配器置于注意力及前馈模块之后；因此确认了 Transformer 内投影层中的适配器变换，但未说明对原有 Transformer 线性投影权重实施更新。\nF3：原文明确将适配器专属矩阵 B_i 参数化为两个低秩因子 s_i 与 t_i 的乘积，确认了低秩因子乘积机制；但该乘积用于构造 Kronecker 积之和中的适配器权重，并非已确认作为加到原权重上的 BA 更新。\nF4：已读方法将低秩因子用于构造适配器投影权重，并说明适配器输出含输入残差；这些内容没有确认把低秩更新加到原有投影权重上形成 W₀+BA，因此该权重加性关系仍无法判断。"
+        }
+      ],
+      "supplement_request": {
+        "reason": "需要核实相关文献是否明确将两个可训练低秩矩阵的乘积直接加到冻结的预训练 Transformer 线性投影权重上；当前材料未能确认这一关键关系。",
+        "missing_aspects": [
+          "Compacter 全文或实现中原有 Transformer 投影权重与适配器投影权重的关系",
+          "是否存在将低秩因子乘积直接合并到冻结原权重、形成 W₀+BA 的描述"
+        ],
+        "suggested_focus": [
+          "核对方法、权重更新或合并公式及实现细节，确认低秩乘积作用于适配器自身还是作为原有投影权重的加性更新"
+        ]
+      },
+      "read_citations": [],
+      "review_evidence": [
+        {
+          "evidence_id": "rev_ev_deb665fcf8fc9b0b63ade8cb",
+          "review_id": "review_204f820669038bbef219",
+          "origin_card_id": "card_f89e828ec9f21265c56a7360",
+          "novelty_point_id": "dev-02",
+          "work_id": "wrk_1571dc262406b90bfe00f0c2",
+          "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+          "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+          "namespace": "research_reference",
+          "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+          "read_id": "read_1924d44ab7b5d64d236894c7",
+          "char_start": 0,
+          "char_end": 8000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "2810b392e8217c435ab78cef06ef6d3b443dee46e5d25fe3bf7d4187d0640bf5",
+            "utf8_bytes": 8052,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_af9a87585c726897d1628322",
+          "review_id": "review_204f820669038bbef219",
+          "origin_card_id": "card_f89e828ec9f21265c56a7360",
+          "novelty_point_id": "dev-02",
+          "work_id": "wrk_1571dc262406b90bfe00f0c2",
+          "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+          "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+          "namespace": "research_reference",
+          "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+          "read_id": "read_a21842c1757d92cb96344b1c",
+          "char_start": 8000,
+          "char_end": 16000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "b464ff8b5e11928cf850a46c39ea66617fe4758912b66f93c4b0565bb6206505",
+            "utf8_bytes": 8034,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        }
+      ],
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_1571dc262406b90bfe00f0c2",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_9cc0ffa4d6fb8296bf98bcb9",
+            "rev_ev_af9a87585c726897d1628322"
+          ],
+          "reason": "原文明确称训练时仅更新适配器和层归一化，预训练模型其余参数保持固定；这确认了冻结预训练参数的机制，但未具体说明原有线性投影矩阵 W₀ 的处理细节。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_1571dc262406b90bfe00f0c2",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_74edd19b1c0d33683253697d",
+            "rev_ev_af9a87585c726897d1628322"
+          ],
+          "reason": "原文说明 Compacter 用其层替换 Transformer 适配器的下投影和上投影，并将适配器置于注意力及前馈模块之后；因此确认了 Transformer 内投影层中的适配器变换，但未说明对原有 Transformer 线性投影权重实施更新。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_1571dc262406b90bfe00f0c2",
+          "relation": "partially_supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_e4844aaceaed099bc4059898",
+            "rev_ev_af9a87585c726897d1628322"
+          ],
+          "reason": "原文明确将适配器专属矩阵 B_i 参数化为两个低秩因子 s_i 与 t_i 的乘积，确认了低秩因子乘积机制；但该乘积用于构造 Kronecker 积之和中的适配器权重，并非已确认作为加到原权重上的 BA 更新。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F4",
+          "work_id": "wrk_1571dc262406b90bfe00f0c2",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "ev_e4844aaceaed099bc4059898",
+            "rev_ev_af9a87585c726897d1628322"
+          ],
+          "reason": "已读方法将低秩因子用于构造适配器投影权重，并说明适配器输出含输入残差；这些内容没有确认把低秩更新加到原有投影权重上形成 W₀+BA，因此该权重加性关系仍无法判断。",
+          "source_context": "author_method"
+        }
+      ],
+      "incomplete_reason": "semantic_evidence",
+      "execution_issues": [],
+      "reader_observations": [
+        {
+          "read_id": "read_1924d44ab7b5d64d236894c7",
+          "namespace": "research_reference",
+          "work_id": "wrk_1571dc262406b90bfe00f0c2",
+          "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+          "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+          "char_start": 0,
+          "char_end": 8000,
+          "text_sha256": "2810b392e8217c435ab78cef06ef6d3b443dee46e5d25fe3bf7d4187d0640bf5"
+        },
+        {
+          "read_id": "read_a21842c1757d92cb96344b1c",
+          "namespace": "research_reference",
+          "work_id": "wrk_1571dc262406b90bfe00f0c2",
+          "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+          "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+          "char_start": 8000,
+          "char_end": 16000,
+          "text_sha256": "b464ff8b5e11928cf850a46c39ea66617fe4758912b66f93c4b0565bb6206505"
+        }
+      ],
+      "summary_harness_state": {
+        "stage": "complete",
+        "transitions": [
+          "select_judgments",
+          "draft",
+          "complete"
+        ],
+        "adopted_card_ids": [
+          "card_f89e828ec9f21265c56a7360"
+        ],
+        "remaining_card_ids": [
+          "card_f89e828ec9f21265c56a7360"
+        ],
+        "discarded_card_ids": [],
+        "decisions": [
+          {
+            "stage": "select_judgments",
+            "option_id": "rs_d509c1e087c74c46bf3f1d6405f1ea62_1_0",
+            "action": "insufficient",
+            "target": null
+          }
+        ],
+        "force_insufficient": true,
+        "rechecks": []
+      },
+      "report_disposition": null
+    }
+  ],
+  "summary_attempts": [
+    {
+      "point_id": "dev-02",
+      "checkpoint_id": "1894ea516adc4718a13c5c87664a4e32",
+      "attempt_id": "initial",
+      "status": "completed",
+      "durable": true,
+      "review": {
+        "novelty_point_id": "dev-02",
+        "status": "insufficient_evidence",
+        "verdict": null,
+        "verdict_reason": "现有保留判断仅来自 Compacter。该文献支持预训练模型参数保持固定，并在 Transformer 适配器投影中使用低秩因子乘积；但其低秩构造属于适配器权重，未确认是加到原有投影权重上的 BA 更新。尤其是 F4 的关系为 unknown，不能据此认定该文献与目标机制存在已证实差异。由于现有证据未能核实目标所述 W₀+BA 组合是否已由该文献披露，也没有其他保留文献可供综合比较，无法据此作出新颖性裁定。",
+        "confidence": 0.28,
+        "highly_relevant_works": [
+          {
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "card_ids": [
+              "card_f89e828ec9f21265c56a7360"
+            ],
+            "evidence_ids": [
+              "ev_9cc0ffa4d6fb8296bf98bcb9",
+              "ev_74edd19b1c0d33683253697d",
+              "ev_e4844aaceaed099bc4059898",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "relevance_reason": "已读摘要、引言、背景及方法部分，足以有限比较 Compacter 的冻结策略、Transformer 中适配器的位置及其低秩权重构造：材料说明预训练模型参数保持固定，适配器插入 Transformer 注意力和前馈模块之后，并以共享矩阵与适配器专属秩一因子的 Kronecker 积之和构造投影权重。已读内容未确认其将两个可训练矩阵的乘积作为低秩更新加到原有投影权重上；该方法的适配器投影构造与原权重加性更新应区分。\nF1：原文明确称训练时仅更新适配器和层归一化，预训练模型其余参数保持固定；这确认了冻结预训练参数的机制，但未具体说明原有线性投影矩阵 W₀ 的处理细节。\nF2：原文说明 Compacter 用其层替换 Transformer 适配器的下投影和上投影，并将适配器置于注意力及前馈模块之后；因此确认了 Transformer 内投影层中的适配器变换，但未说明对原有 Transformer 线性投影权重实施更新。\nF3：原文明确将适配器专属矩阵 B_i 参数化为两个低秩因子 s_i 与 t_i 的乘积，确认了低秩因子乘积机制；但该乘积用于构造 Kronecker 积之和中的适配器权重，并非已确认作为加到原权重上的 BA 更新。\nF4：已读方法将低秩因子用于构造适配器投影权重，并说明适配器输出含输入残差；这些内容没有确认把低秩更新加到原有投影权重上形成 W₀+BA，因此该权重加性关系仍无法判断。"
+          }
+        ],
+        "supplement_request": {
+          "reason": "需要核实相关文献是否明确将两个可训练低秩矩阵的乘积直接加到冻结的预训练 Transformer 线性投影权重上；当前材料未能确认这一关键关系。",
+          "missing_aspects": [
+            "Compacter 全文或实现中原有 Transformer 投影权重与适配器投影权重的关系",
+            "是否存在将低秩因子乘积直接合并到冻结原权重、形成 W₀+BA 的描述"
+          ],
+          "suggested_focus": [
+            "核对方法、权重更新或合并公式及实现细节，确认低秩乘积作用于适配器自身还是作为原有投影权重的加性更新"
+          ]
+        },
+        "read_citations": [],
+        "review_evidence": [
+          {
+            "evidence_id": "rev_ev_deb665fcf8fc9b0b63ade8cb",
+            "review_id": "review_204f820669038bbef219",
+            "origin_card_id": "card_f89e828ec9f21265c56a7360",
+            "novelty_point_id": "dev-02",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+            "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+            "namespace": "research_reference",
+            "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+            "read_id": "read_1924d44ab7b5d64d236894c7",
+            "char_start": 0,
+            "char_end": 8000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "2810b392e8217c435ab78cef06ef6d3b443dee46e5d25fe3bf7d4187d0640bf5",
+              "utf8_bytes": 8052,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_af9a87585c726897d1628322",
+            "review_id": "review_204f820669038bbef219",
+            "origin_card_id": "card_f89e828ec9f21265c56a7360",
+            "novelty_point_id": "dev-02",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+            "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+            "namespace": "research_reference",
+            "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+            "read_id": "read_a21842c1757d92cb96344b1c",
+            "char_start": 8000,
+            "char_end": 16000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "b464ff8b5e11928cf850a46c39ea66617fe4758912b66f93c4b0565bb6206505",
+              "utf8_bytes": 8034,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          }
+        ],
+        "feature_comparisons": [
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "relation": "supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_9cc0ffa4d6fb8296bf98bcb9",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "reason": "原文明确称训练时仅更新适配器和层归一化，预训练模型其余参数保持固定；这确认了冻结预训练参数的机制，但未具体说明原有线性投影矩阵 W₀ 的处理细节。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "relation": "supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_74edd19b1c0d33683253697d",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "reason": "原文说明 Compacter 用其层替换 Transformer 适配器的下投影和上投影，并将适配器置于注意力及前馈模块之后；因此确认了 Transformer 内投影层中的适配器变换，但未说明对原有 Transformer 线性投影权重实施更新。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "relation": "partially_supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_e4844aaceaed099bc4059898",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "reason": "原文明确将适配器专属矩阵 B_i 参数化为两个低秩因子 s_i 与 t_i 的乘积，确认了低秩因子乘积机制；但该乘积用于构造 Kronecker 积之和中的适配器权重，并非已确认作为加到原权重上的 BA 更新。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F4",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "ev_e4844aaceaed099bc4059898",
+              "rev_ev_af9a87585c726897d1628322"
+            ],
+            "reason": "已读方法将低秩因子用于构造适配器投影权重，并说明适配器输出含输入残差；这些内容没有确认把低秩更新加到原有投影权重上形成 W₀+BA，因此该权重加性关系仍无法判断。",
+            "source_context": "author_method"
+          }
+        ],
+        "incomplete_reason": "semantic_evidence",
+        "execution_issues": [],
+        "reader_observations": [
+          {
+            "read_id": "read_1924d44ab7b5d64d236894c7",
+            "namespace": "research_reference",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+            "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+            "char_start": 0,
+            "char_end": 8000,
+            "text_sha256": "2810b392e8217c435ab78cef06ef6d3b443dee46e5d25fe3bf7d4187d0640bf5"
+          },
+          {
+            "read_id": "read_a21842c1757d92cb96344b1c",
+            "namespace": "research_reference",
+            "work_id": "wrk_1571dc262406b90bfe00f0c2",
+            "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+            "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+            "char_start": 8000,
+            "char_end": 16000,
+            "text_sha256": "b464ff8b5e11928cf850a46c39ea66617fe4758912b66f93c4b0565bb6206505"
+          }
+        ],
+        "summary_harness_state": {
+          "stage": "complete",
+          "transitions": [
+            "select_judgments",
+            "draft",
+            "complete"
+          ],
+          "adopted_card_ids": [
+            "card_f89e828ec9f21265c56a7360"
+          ],
+          "remaining_card_ids": [
+            "card_f89e828ec9f21265c56a7360"
+          ],
+          "discarded_card_ids": [],
+          "decisions": [
+            {
+              "stage": "select_judgments",
+              "option_id": "rs_d509c1e087c74c46bf3f1d6405f1ea62_1_0",
+              "action": "insufficient",
+              "target": null
+            }
+          ],
+          "force_insufficient": true,
+          "rechecks": []
+        },
+        "report_disposition": null
+      },
+      "partial_card_results": [
+        {
+          "card_id": "card_f89e828ec9f21265c56a7360",
+          "index": 1,
+          "novelty_point_id": "dev-02",
+          "review": {
+            "execution_issues": [],
+            "feature_comparisons": [
+              {
+                "basis_type": "direct_statement",
+                "evidence_refs": [
+                  "ev_9cc0ffa4d6fb8296bf98bcb9",
+                  "rev_ev_af9a87585c726897d1628322"
+                ],
+                "feature_id": "F1",
+                "reason": "原文明确称训练时仅更新适配器和层归一化，预训练模型其余参数保持固定；这确认了冻结预训练参数的机制，但未具体说明原有线性投影矩阵 W₀ 的处理细节。",
+                "relation": "supported",
+                "source_context": "author_method",
+                "work_id": "wrk_1571dc262406b90bfe00f0c2"
+              },
+              {
+                "basis_type": "direct_statement",
+                "evidence_refs": [
+                  "ev_74edd19b1c0d33683253697d",
+                  "rev_ev_af9a87585c726897d1628322"
+                ],
+                "feature_id": "F2",
+                "reason": "原文说明 Compacter 用其层替换 Transformer 适配器的下投影和上投影，并将适配器置于注意力及前馈模块之后；因此确认了 Transformer 内投影层中的适配器变换，但未说明对原有 Transformer 线性投影权重实施更新。",
+                "relation": "supported",
+                "source_context": "author_method",
+                "work_id": "wrk_1571dc262406b90bfe00f0c2"
+              },
+              {
+                "basis_type": "direct_statement",
+                "evidence_refs": [
+                  "ev_e4844aaceaed099bc4059898",
+                  "rev_ev_af9a87585c726897d1628322"
+                ],
+                "feature_id": "F3",
+                "reason": "原文明确将适配器专属矩阵 B_i 参数化为两个低秩因子 s_i 与 t_i 的乘积，确认了低秩因子乘积机制；但该乘积用于构造 Kronecker 积之和中的适配器权重，并非已确认作为加到原权重上的 BA 更新。",
+                "relation": "partially_supported",
+                "source_context": "author_method",
+                "work_id": "wrk_1571dc262406b90bfe00f0c2"
+              },
+              {
+                "basis_type": "insufficient",
+                "evidence_refs": [
+                  "ev_e4844aaceaed099bc4059898",
+                  "rev_ev_af9a87585c726897d1628322"
+                ],
+                "feature_id": "F4",
+                "reason": "已读方法将低秩因子用于构造适配器投影权重，并说明适配器输出含输入残差；这些内容没有确认把低秩更新加到原有投影权重上形成 W₀+BA，因此该权重加性关系仍无法判断。",
+                "relation": "unknown",
+                "source_context": "author_method",
+                "work_id": "wrk_1571dc262406b90bfe00f0c2"
+              }
+            ],
+            "harness_state": {
+              "material_catalog": [
+                {
+                  "artifact_id": "abs_4906c78db9b5c07e55d8b71e",
+                  "content_extent": "full",
+                  "content_hash": "c4842f619710e9de0c9a9ea611c10773ee1888adc9d999923163403748b4a750",
+                  "namespace": "research_reference",
+                  "readable": true,
+                  "readable_chars": 1415,
+                  "role": "abstract",
+                  "section_hints": [],
+                  "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+                  "version_label": null,
+                  "work_id": "wrk_1571dc262406b90bfe00f0c2"
+                },
+                {
+                  "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+                  "content_extent": "partial",
+                  "content_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+                  "namespace": "research_reference",
+                  "readable": true,
+                  "readable_chars": 60827,
+                  "role": "extracted_text",
+                  "section_hints": [
+                    {
+                      "char_start": 9180,
+                      "heading": "3 Method"
+                    },
+                    {
+                      "char_start": 24186,
+                      "heading": "5.2 Our Methods"
+                    },
+                    {
+                      "char_start": 26772,
+                      "heading": "Our Proposed Methods"
+                    },
+                    {
+                      "char_start": 35448,
+                      "heading": "6 Related Work"
+                    },
+                    {
+                      "char_start": 43574,
+                      "heading": "BatchEnsemble: An Alternative Approach to Efficient Ensemble and"
+                    },
+                    {
+                      "char_start": 52347,
+                      "heading": "Table 3: Selected learning rates for all methods."
+                    },
+                    {
+                      "char_start": 59846,
+                      "heading": "Our Proposed Methods"
+                    }
+                  ],
+                  "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+                  "version_label": "v1",
+                  "work_id": "wrk_1571dc262406b90bfe00f0c2"
+                }
+              ],
+              "model_call_limit": 14,
+              "model_calls_used": 6,
+              "read_history": [
+                {
+                  "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+                  "artifact_read_complete": false,
+                  "char_end": 8000,
+                  "char_start": 0,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_1924d44ab7b5d64d236894c7",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+                  "artifact_read_complete": false,
+                  "char_end": 16000,
+                  "char_start": 8000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_a21842c1757d92cb96344b1c",
+                  "registered": true,
+                  "succeeded": true
+                }
+              ],
+              "reading_decision": "read",
+              "remaining_read_chars": 80000,
+              "remaining_tool_calls": 10,
+              "stage": "complete",
+              "support_history": [
+                {
+                  "stage": "assess_card",
+                  "status": "partially_usable"
+                },
+                {
+                  "stage": "reassess_card",
+                  "status": "partially_usable"
+                }
+              ],
+              "transitions": [
+                "assess_card",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reassess_card",
+                "draft",
+                "complete"
+              ]
+            },
+            "highly_relevant_works": [
+              {
+                "card_ids": [
+                  "card_f89e828ec9f21265c56a7360"
+                ],
+                "evidence_ids": [
+                  "ev_9cc0ffa4d6fb8296bf98bcb9",
+                  "ev_74edd19b1c0d33683253697d",
+                  "ev_e4844aaceaed099bc4059898",
+                  "rev_ev_af9a87585c726897d1628322"
+                ],
+                "relevance_reason": "已读摘要、引言、背景及方法部分，足以有限比较 Compacter 的冻结策略、Transformer 中适配器的位置及其低秩权重构造：材料说明预训练模型参数保持固定，适配器插入 Transformer 注意力和前馈模块之后，并以共享矩阵与适配器专属秩一因子的 Kronecker 积之和构造投影权重。已读内容未确认其将两个可训练矩阵的乘积作为低秩更新加到原有投影权重上；该方法的适配器投影构造与原权重加性更新应区分。\nF1：原文明确称训练时仅更新适配器和层归一化，预训练模型其余参数保持固定；这确认了冻结预训练参数的机制，但未具体说明原有线性投影矩阵 W₀ 的处理细节。\nF2：原文说明 Compacter 用其层替换 Transformer 适配器的下投影和上投影，并将适配器置于注意力及前馈模块之后；因此确认了 Transformer 内投影层中的适配器变换，但未说明对原有 Transformer 线性投影权重实施更新。\nF3：原文明确将适配器专属矩阵 B_i 参数化为两个低秩因子 s_i 与 t_i 的乘积，确认了低秩因子乘积机制；但该乘积用于构造 Kronecker 积之和中的适配器权重，并非已确认作为加到原权重上的 BA 更新。\nF4：已读方法将低秩因子用于构造适配器投影权重，并说明适配器输出含输入残差；这些内容没有确认把低秩更新加到原有投影权重上形成 W₀+BA，因此该权重加性关系仍无法判断。",
+                "work_id": "wrk_1571dc262406b90bfe00f0c2"
+              }
+            ],
+            "incomplete_reason": null,
+            "kind": "card_support",
+            "novelty_point_id": "dev-02",
+            "reader_observations": [
+              {
+                "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+                "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+                "char_end": 8000,
+                "char_start": 0,
+                "namespace": "research_reference",
+                "read_id": "read_1924d44ab7b5d64d236894c7",
+                "text_sha256": "2810b392e8217c435ab78cef06ef6d3b443dee46e5d25fe3bf7d4187d0640bf5",
+                "work_id": "wrk_1571dc262406b90bfe00f0c2"
+              },
+              {
+                "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+                "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+                "char_end": 16000,
+                "char_start": 8000,
+                "namespace": "research_reference",
+                "read_id": "read_a21842c1757d92cb96344b1c",
+                "text_sha256": "b464ff8b5e11928cf850a46c39ea66617fe4758912b66f93c4b0565bb6206505",
+                "work_id": "wrk_1571dc262406b90bfe00f0c2"
+              }
+            ],
+            "review_evidence": [
+              {
+                "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+                "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+                "char_end": 8000,
+                "char_start": 0,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_deb665fcf8fc9b0b63ade8cb",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "2810b392e8217c435ab78cef06ef6d3b443dee46e5d25fe3bf7d4187d0640bf5",
+                  "utf8_bytes": 8052,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "dev-02",
+                "origin_card_id": "card_f89e828ec9f21265c56a7360",
+                "read_id": "read_1924d44ab7b5d64d236894c7",
+                "review_id": "review_204f820669038bbef219",
+                "role": "extracted_text",
+                "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+                "version_label": "v1",
+                "work_id": "wrk_1571dc262406b90bfe00f0c2"
+              },
+              {
+                "artifact_hash": "5b63520b922f1274d7f23bdb99bbccc874e226ed178f0ec60abbe42693c6012f",
+                "artifact_id": "parsed_1c51af3eb607a68fbf6dedbf",
+                "char_end": 16000,
+                "char_start": 8000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_af9a87585c726897d1628322",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "b464ff8b5e11928cf850a46c39ea66617fe4758912b66f93c4b0565bb6206505",
+                  "utf8_bytes": 8034,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "dev-02",
+                "origin_card_id": "card_f89e828ec9f21265c56a7360",
+                "read_id": "read_a21842c1757d92cb96344b1c",
+                "review_id": "review_204f820669038bbef219",
+                "role": "extracted_text",
+                "source_record_id": "src_f16e8a55bda8bd4fd4707af2",
+                "version_label": "v1",
+                "work_id": "wrk_1571dc262406b90bfe00f0c2"
+              }
+            ],
+            "status": "reviewed",
+            "supplement_request": {
+              "missing_aspects": [
+                "是否存在将低秩因子乘积直接加到预训练模型原有线性投影权重上的机制",
+                "适配器投影权重与原有 Transformer 投影权重之间的具体关系"
+              ],
+              "reason": "已读材料足以比较 Compacter 的适配器投影与低秩参数化，但尚未确认其是否在其他部分描述原有 Transformer 投影权重的加性更新机制。",
+              "suggested_focus": [
+                "核对全文方法及实现细节中关于预训练权重、投影权重更新和权重合并的描述"
+              ]
+            },
+            "support_reason": "已读摘要、引言、背景及方法部分，足以有限比较 Compacter 的冻结策略、Transformer 中适配器的位置及其低秩权重构造：材料说明预训练模型参数保持固定，适配器插入 Transformer 注意力和前馈模块之后，并以共享矩阵与适配器专属秩一因子的 Kronecker 积之和构造投影权重。已读内容未确认其将两个可训练矩阵的乘积作为低秩更新加到原有投影权重上；该方法的适配器投影构造与原权重加性更新应区分。",
+            "support_status": "partially_usable"
+          },
+          "status": "completed"
+        }
+      ],
+      "execution_issues": []
+    }
+  ]
+}

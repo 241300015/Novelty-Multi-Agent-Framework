@@ -1,0 +1,85 @@
+{
+  "physical_run_id": "sketch-dbh-FB4-v2-cffdf998c39a-r2-restored1",
+  "case_id": "sketch-dbh",
+  "work_id": "1902.01543",
+  "rank": 12,
+  "card_id": "card_4b1bbec98f510aee317f15f1",
+  "title": "Window-based Streaming Graph Partitioning Algorithm",
+  "abstract_url": "https://arxiv.org/abs/1902.01543v1",
+  "version_date": "2019-02-05",
+  "validator_accepted": true,
+  "review_issues": [
+    {
+      "schema_version": 1,
+      "event_id": "failure_5619c1b4b4aabec7e0ec1207",
+      "code": "model.transport",
+      "layer": "model",
+      "category": "network",
+      "scope": {
+        "node": "reviewer.model",
+        "paper_id": "MF2033k6lC",
+        "run_id": null,
+        "point_id": "sketch-dbh",
+        "task_id": null,
+        "attempt": null,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": true,
+        "max_additional_attempts": 1,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "restore_checkpoint",
+      "conclusion_effect": "blocks_point",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "Reviewer execution incomplete"
+    }
+  ],
+  "reviewer_status": "partially_usable",
+  "reviewer_reason": "单卡核验未完成；保留实际读取账本，需恢复核验。",
+  "gate_adopted": false,
+  "source_bindings": [
+    {
+      "evidence_id": "ev_783086155ab4822cbef71f3e",
+      "work_handle": "wrk_4fe2f0e5e3d3cfa56c7a5784",
+      "artifact_id": "abs_863a7ce62007999a42530ccb",
+      "artifact_sha256": "9d985bcceed6aa75968f58f3c30446f83206e732512037047482dbab84afef67",
+      "read_id": "read_4e7f819ff22c6730e9e7f76a",
+      "char_start": 713,
+      "char_end": 923,
+      "verified": true,
+      "match": "exact",
+      "version": "v1",
+      "source_date": "2019-02-05",
+      "extent": "abstract",
+      "quote_sha256": "09ef0e7900d0be68dc6c956d2d4063ae0a7f3d6498d086b198417a84617be101",
+      "excerpt": "This paper proposes an efficient window-based streaming graph partitioning algorithm called WStream."
+    },
+    {
+      "evidence_id": "ev_0308cb24f5e0a0d7ac67d177",
+      "work_handle": "wrk_4fe2f0e5e3d3cfa56c7a5784",
+      "artifact_id": "abs_863a7ce62007999a42530ccb",
+      "artifact_sha256": "9d985bcceed6aa75968f58f3c30446f83206e732512037047482dbab84afef67",
+      "read_id": "read_4e7f819ff22c6730e9e7f76a",
+      "char_start": 924,
+      "char_end": 1113,
+      "verified": true,
+      "match": "exact",
+      "version": "v1",
+      "source_date": "2019-02-05",
+      "extent": "abstract",
+      "quote_sha256": "b9b77f284b5ad8f5250293dbd429afa4956c0633a6cd9e824cd84a5c11a1b7ff",
+      "excerpt": "Our results suggest that the WStream algorithm is able to partition large"
+    }
+  ],
+  "source_assessment": "WStream allocates streamed vertices using a window and reports balancing while lowering edge cut. This gives a bounded comparison on online graph partitioning and balancing, not degree-based placement of incoming edges, Count-Min, a heap, or missing-edge recovery.",
+  "inference": "Potential additional component-level retained work if review had finished; the counterfactual adoption decision is unknown.",
+  "review_source": "agent-reviewed after observed failure; outside the preregistered omission sample, not counted as an adopted work or added to its denominator"
+}

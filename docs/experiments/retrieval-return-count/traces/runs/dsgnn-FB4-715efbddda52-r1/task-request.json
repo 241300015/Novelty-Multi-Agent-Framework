@@ -1,0 +1,178 @@
+{
+  "subject_paper_id": "MF2033k6lC",
+  "run_id": "frozen-dsgnn-FB4",
+  "novelty_point": {
+    "point_id": "dsgnn",
+    "claim": "DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.",
+    "claim_en": "",
+    "technical_features": [
+      "The leader partitions the input graph into subgraphs and assigns them to workers.",
+      "Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.",
+      "Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.",
+      "The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers."
+    ],
+    "technical_features_en": [],
+    "source_locations": []
+  },
+  "research_task": {
+    "task_id": "T-1",
+    "novelty_point_id": "dsgnn",
+    "task_type": "literature_search",
+    "language": "en",
+    "description": "针对该查新点执行英文文献检索。",
+    "attempt": 1,
+    "supplement_context": null
+  },
+  "search_plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dsgnn",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "distributed graph neural network training",
+        "terms": [
+          "distributed graph neural network training",
+          "distributed GNN training"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "graph partitioning",
+        "terms": [
+          "graph partitioning",
+          "subgraph sampling"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "synchronous parameter update",
+        "terms": [
+          "synchronous parameter update",
+          "gradient aggregation"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "graph sketching",
+        "terms": [
+          "graph sketching",
+          "graph sketches",
+          "graph summarization"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "SimHash",
+        "terms": [
+          "SimHash",
+          "locality-sensitive hashing"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "mini-batch training",
+        "terms": [
+          "mini-batch training",
+          "graph neural network"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C7",
+        "name": "attention-based loss aggregation",
+        "terms": [
+          "attention-based loss aggregation",
+          "loss weighting"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C8",
+        "name": "sampled subgraphs",
+        "terms": [
+          "sampled subgraphs",
+          "graph sampling"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C9",
+        "name": "topology preservation",
+        "terms": [
+          "topology preservation",
+          "structural information"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2 AND C3",
+        "description": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph-derived mini-batches, and synchronize model updates across workers.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether the method assigns graph partitions or subgraphs to workers, how workers form training batches, and whether a coordinator aggregates gradients or losses and synchronously updates or broadcasts model parameters."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C4 AND C5 AND C6",
+        "description": "Find work using graph sketching or SimHash to turn graph structure into multiple sampled representations for mini-batch learning, regardless of the downstream task.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check how sketches are constructed from graph structure, whether SimHash or another locality-sensitive hashing method is used, and whether multiple sketches serve as training samples or mini-batches."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C7 AND C8 AND C9",
+        "description": "Find alternative methods that compensate for information or topology lost in graph samples by weighting or combining sample-specific training losses.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether the method learns attention or other adaptive weights from per-sample losses, combines those losses into an objective, and shows that this improves training when sampled subgraphs omit original-graph context."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "target_identity": {
+    "title": "面向大规模动态图的图神经网络优化机制研究",
+    "alternate_titles": [],
+    "authors": [],
+    "identifiers": []
+  },
+  "recovery": null
+}

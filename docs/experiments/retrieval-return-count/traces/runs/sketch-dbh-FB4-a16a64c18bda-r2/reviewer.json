@@ -1,0 +1,4094 @@
+{
+  "review_card_results": [
+    {
+      "index": 1,
+      "card_id": "card_8e5ab731704a8fa06ebeae0b",
+      "novelty_point_id": "sketch-dbh",
+      "status": "completed",
+      "review": {
+        "novelty_point_id": "sketch-dbh",
+        "support_reason": "已读材料可用于有限比较：论文正文说明其以 Count-Min Sketch 估计数据流元素频率、识别重频元素，并将这些元素分配到独立哈希桶以减少频率估计中的冲突；还描述了随数据流变化持续更新重频元素的做法。材料讨论的是一般数据流元素频率估计，未确认图节点度数与最小堆的联合维护、流式边到子图的分配，或分区后的邻域恢复及图训练特征传输优化。",
+        "highly_relevant_works": [
+          {
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "card_ids": [
+              "card_8e5ab731704a8fa06ebeae0b"
+            ],
+            "evidence_ids": [
+              "rev_ev_cf993d50d8abd8341d5e65fd",
+              "rev_ev_5e89a21d47a15f779612f79b",
+              "rev_ev_b5eefb7104497b5c8e847932",
+              "rev_ev_659c2a75ea2a33636e488b25",
+              "rev_ev_b0d257a207cef173f310df34",
+              "rev_ev_9cc5108df958525590a4f0e1"
+            ],
+            "relevance_reason": "已读材料可用于有限比较：论文正文说明其以 Count-Min Sketch 估计数据流元素频率、识别重频元素，并将这些元素分配到独立哈希桶以减少频率估计中的冲突；还描述了随数据流变化持续更新重频元素的做法。材料讨论的是一般数据流元素频率估计，未确认图节点度数与最小堆的联合维护、流式边到子图的分配，或分区后的邻域恢复及图训练特征传输优化。\nF1：原文直接说明以 Count-Min Sketch 估计数据流元素频率并识别 heavy hitters，确认了 sketch 频率估计及高频项识别这一部分；但对象是一般流元素，未说明图节点度数估计，也未披露用最小堆维护高频节点，因此必要机制未完整确认。\nF2：已读正文描述将重频元素映射到独立哈希桶、其余元素映射到剩余桶，以减少频率估计冲突；没有说明依据节点度数将图流边分配到子图，故不足以判断该特征。\nF3：已读材料将方法及实验效果限定为数据流频率估计，并未讨论图分区后的缺失邻域或边恢复、节点特征传输开销及边负载均衡；现有内容不足以判断这些机制。"
+          }
+        ],
+        "supplement_request": {
+          "reason": "若需进一步比较图流分区及训练阶段优化，应补充与图数据、边分配和分区后训练开销相关的参考材料；当前已读正文聚焦频率估计，继续阅读该文难以补足这些机制依据。",
+          "missing_aspects": [
+            "图节点度数估计及最小堆维护机制",
+            "按节点度数将流式边分配至子图的规则",
+            "分区后缺失邻域或高频节点缺失边恢复机制",
+            "节点特征传输开销与边负载不均衡优化"
+          ],
+          "suggested_focus": [
+            "检索图流分区算法中 Count-Min Sketch 与高频节点管理的具体实现",
+            "检索分区后图训练中的邻域恢复、特征传输和边负载均衡机制"
+          ]
+        },
+        "feature_comparisons": [
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "relation": "partially_supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "rev_ev_cf993d50d8abd8341d5e65fd",
+              "rev_ev_5e89a21d47a15f779612f79b",
+              "rev_ev_b5eefb7104497b5c8e847932"
+            ],
+            "reason": "原文直接说明以 Count-Min Sketch 估计数据流元素频率并识别 heavy hitters，确认了 sketch 频率估计及高频项识别这一部分；但对象是一般流元素，未说明图节点度数估计，也未披露用最小堆维护高频节点，因此必要机制未完整确认。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "rev_ev_b5eefb7104497b5c8e847932"
+            ],
+            "reason": "已读正文描述将重频元素映射到独立哈希桶、其余元素映射到剩余桶，以减少频率估计冲突；没有说明依据节点度数将图流边分配到子图，故不足以判断该特征。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "rev_ev_9cc5108df958525590a4f0e1",
+              "rev_ev_b0d257a207cef173f310df34"
+            ],
+            "reason": "已读材料将方法及实验效果限定为数据流频率估计，并未讨论图分区后的缺失邻域或边恢复、节点特征传输开销及边负载均衡；现有内容不足以判断这些机制。",
+            "source_context": "author_method"
+          }
+        ],
+        "kind": "card_support",
+        "status": "reviewed",
+        "support_status": "partially_usable",
+        "harness_state": {
+          "stage": "complete",
+          "transitions": [
+            "assess_card",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reassess_card",
+            "draft",
+            "complete"
+          ],
+          "support_history": [
+            {
+              "stage": "assess_card",
+              "status": "partially_usable"
+            },
+            {
+              "stage": "reassess_card",
+              "status": "partially_usable"
+            }
+          ],
+          "reading_decision": "read",
+          "read_history": [
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_65f30845995d474611b6ff60",
+              "char_start": 0,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_94906549c09efdc06d43c388",
+              "char_end": 8000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_65f30845995d474611b6ff60",
+              "char_start": 8000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_f4441d191c2fa9571e943383",
+              "char_end": 16000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_65f30845995d474611b6ff60",
+              "char_start": 16000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_425128692183bde24b59afe3",
+              "char_end": 24000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_65f30845995d474611b6ff60",
+              "char_start": 24000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_c7052a92359ea27d2bcb4cb8",
+              "char_end": 32000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_65f30845995d474611b6ff60",
+              "char_start": 32000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_34ef1c1ba923ff143f013491",
+              "char_end": 40000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_65f30845995d474611b6ff60",
+              "char_start": 40000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_58b3f02bffa894f079012b18",
+              "char_end": 48000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_65f30845995d474611b6ff60",
+              "char_start": 48000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_d3ddf3657efda33f79f37358",
+              "char_end": 48046
+            }
+          ],
+          "remaining_read_chars": 40000,
+          "remaining_tool_calls": 5,
+          "material_catalog": [
+            {
+              "work_id": "wrk_4d51f3c8e0617e817d35794c",
+              "artifact_id": "abs_a2d0db43bea1d3682b501b54",
+              "namespace": "research_reference",
+              "source_record_id": "src_4649c173c21912f14650f93d",
+              "role": "abstract",
+              "content_extent": "full",
+              "content_hash": "4ccb72bb964ccb35f9066bac93b6c66ad29318f79ccefd77448148d596cb1d34",
+              "readable_chars": 1914,
+              "version_label": null,
+              "readable": true,
+              "section_hints": []
+            },
+            {
+              "work_id": "wrk_4d51f3c8e0617e817d35794c",
+              "artifact_id": "parsed_65f30845995d474611b6ff60",
+              "namespace": "research_reference",
+              "source_record_id": "src_4649c173c21912f14650f93d",
+              "role": "extracted_text",
+              "content_extent": "unknown",
+              "content_hash": null,
+              "readable_chars": null,
+              "version_label": "v1",
+              "readable": true
+            }
+          ],
+          "model_calls_used": 11,
+          "model_call_limit": 14
+        },
+        "review_evidence": [
+          {
+            "evidence_id": "rev_ev_cf993d50d8abd8341d5e65fd",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_94906549c09efdc06d43c388",
+            "char_start": 0,
+            "char_end": 8000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "0892ea07e053035180b1e9f0057f1ba66ecdc45d5dcba813aaaf29e4edfd78e1",
+              "utf8_bytes": 8057,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_5e89a21d47a15f779612f79b",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_f4441d191c2fa9571e943383",
+            "char_start": 8000,
+            "char_end": 16000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "d44ccfdbe1ad5cdebcdb9e6c28fd118f76f85e03ae8046d82097cd4f1ad8406a",
+              "utf8_bytes": 8239,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_b5eefb7104497b5c8e847932",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_425128692183bde24b59afe3",
+            "char_start": 16000,
+            "char_end": 24000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "c9d236073644522ae986efda5dd6aaf0bbbc59955c97f34cc9f7dc64cd5be7b2",
+              "utf8_bytes": 8383,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_9cc5108df958525590a4f0e1",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_c7052a92359ea27d2bcb4cb8",
+            "char_start": 24000,
+            "char_end": 32000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "ff01334fed3cf51d88e0cd56bc2c6b5055a957c05c600ffd8da60d98d332cfac",
+              "utf8_bytes": 8028,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_659c2a75ea2a33636e488b25",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_34ef1c1ba923ff143f013491",
+            "char_start": 32000,
+            "char_end": 40000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "185e4b562d78f6fac4cc4fbc9ff96b584d1667f4d4a128117dba975a59b8c64f",
+              "utf8_bytes": 8000,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_b0d257a207cef173f310df34",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_58b3f02bffa894f079012b18",
+            "char_start": 40000,
+            "char_end": 48000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "a1accfc32ef32481b8ac9b07ed2ea8419e75ec78a5775cf4f3bbab6cf8fa03af",
+              "utf8_bytes": 8013,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_dfdfbc99ba34c97361d4f443",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_d3ddf3657efda33f79f37358",
+            "char_start": 48000,
+            "char_end": 48046,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "695d8fc242ce88ec8292c6e8d745b3006505b095f0114e66114b32989e256db6",
+              "utf8_bytes": 46,
+              "characters": 46
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          }
+        ],
+        "reader_observations": [
+          {
+            "read_id": "read_94906549c09efdc06d43c388",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 0,
+            "char_end": 8000,
+            "text_sha256": "0892ea07e053035180b1e9f0057f1ba66ecdc45d5dcba813aaaf29e4edfd78e1"
+          },
+          {
+            "read_id": "read_f4441d191c2fa9571e943383",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 8000,
+            "char_end": 16000,
+            "text_sha256": "d44ccfdbe1ad5cdebcdb9e6c28fd118f76f85e03ae8046d82097cd4f1ad8406a"
+          },
+          {
+            "read_id": "read_425128692183bde24b59afe3",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 16000,
+            "char_end": 24000,
+            "text_sha256": "c9d236073644522ae986efda5dd6aaf0bbbc59955c97f34cc9f7dc64cd5be7b2"
+          },
+          {
+            "read_id": "read_c7052a92359ea27d2bcb4cb8",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 24000,
+            "char_end": 32000,
+            "text_sha256": "ff01334fed3cf51d88e0cd56bc2c6b5055a957c05c600ffd8da60d98d332cfac"
+          },
+          {
+            "read_id": "read_34ef1c1ba923ff143f013491",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 32000,
+            "char_end": 40000,
+            "text_sha256": "185e4b562d78f6fac4cc4fbc9ff96b584d1667f4d4a128117dba975a59b8c64f"
+          },
+          {
+            "read_id": "read_58b3f02bffa894f079012b18",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 40000,
+            "char_end": 48000,
+            "text_sha256": "a1accfc32ef32481b8ac9b07ed2ea8419e75ec78a5775cf4f3bbab6cf8fa03af"
+          },
+          {
+            "read_id": "read_d3ddf3657efda33f79f37358",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 48000,
+            "char_end": 48046,
+            "text_sha256": "695d8fc242ce88ec8292c6e8d745b3006505b095f0114e66114b32989e256db6"
+          }
+        ],
+        "execution_issues": [],
+        "incomplete_reason": null
+      }
+    },
+    {
+      "index": 2,
+      "card_id": "card_ccde62c3a893e16bfc434cd1",
+      "novelty_point_id": "sketch-dbh",
+      "status": "completed",
+      "review": {
+        "novelty_point_id": "sketch-dbh",
+        "support_reason": "已读摘要及正文片段可用于有限比较：该文明确描述分布式 GCN 训练中的顶点/矩阵分区、超图通信建模、按行非零数平衡计算负载，以及处理器间传输所需特征行的机制。已读材料未确认 Count-Min Sketch、最小堆或流式边按节点度数分配；也未确认分区后恢复高频节点缺失邻域或针对该类缺边的优化。正文仅部分读取，不能据此推断整篇文献未披露这些机制。",
+        "highly_relevant_works": [
+          {
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "card_ids": [
+              "card_ccde62c3a893e16bfc434cd1"
+            ],
+            "evidence_ids": [
+              "rev_ev_b210429301c02c50f5535dce",
+              "rev_ev_736a105778944256c46e8f28",
+              "rev_ev_306166fdc7dcabec85c5fc34",
+              "rev_ev_e836e96052302413f9fd135b",
+              "rev_ev_25e6df8afe21cad661b661b7"
+            ],
+            "relevance_reason": "已读摘要及正文片段可用于有限比较：该文明确描述分布式 GCN 训练中的顶点/矩阵分区、超图通信建模、按行非零数平衡计算负载，以及处理器间传输所需特征行的机制。已读材料未确认 Count-Min Sketch、最小堆或流式边按节点度数分配；也未确认分区后恢复高频节点缺失邻域或针对该类缺边的优化。正文仅部分读取，不能据此推断整篇文献未披露这些机制。\nF2：原文说明按邻接矩阵行分区，并依据非零列索引传输计算所需的特征行；超图模型以行非零数表示计算负载并平衡分区。但这些机制未说明依据节点度数为流式边决定子图归属，故该特征无法判断。\nF3：原文确认通过非阻塞点对点通信传输计算所需的特征行，并以超图连通割和分区权重处理通信量与计算负载平衡；但未确认分区后恢复缺失邻域或高频节点缺失边的机制，故无法判断该特征。"
+          }
+        ],
+        "supplement_request": {
+          "reason": "当前正文仅部分读取；若需进一步比较，应核对后续正文是否讨论流式边分区、度数估计及分区后邻域修复。",
+          "missing_aspects": [
+            "Count-Min Sketch 与最小堆的节点度数/高频节点维护机制",
+            "按节点度数为每条流式边分配子图的规则",
+            "分区后缺失邻域或高频节点缺失边的恢复机制"
+          ],
+          "suggested_focus": [
+            "继续读取正文中与图分区算法、负载均衡及邻域/边处理相关的后续部分"
+          ]
+        },
+        "feature_comparisons": [
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "reason": "已读摘要和正文片段讨论矩阵分区、超图模型及通信，没有提及 Count-Min Sketch 或维护高频节点的最小堆；因此无法确认该特征，且局部未提及不能说明全文没有。",
+            "source_context": "unknown"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "rev_ev_306166fdc7dcabec85c5fc34",
+              "rev_ev_e836e96052302413f9fd135b"
+            ],
+            "reason": "原文说明按邻接矩阵行分区，并依据非零列索引传输计算所需的特征行；超图模型以行非零数表示计算负载并平衡分区。但这些机制未说明依据节点度数为流式边决定子图归属，故该特征无法判断。",
+            "source_context": "unknown"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "rev_ev_25e6df8afe21cad661b661b7",
+              "rev_ev_e836e96052302413f9fd135b"
+            ],
+            "reason": "原文确认通过非阻塞点对点通信传输计算所需的特征行，并以超图连通割和分区权重处理通信量与计算负载平衡；但未确认分区后恢复缺失邻域或高频节点缺失边的机制，故无法判断该特征。",
+            "source_context": "unknown"
+          }
+        ],
+        "kind": "card_support",
+        "status": "reviewed",
+        "support_status": "partially_usable",
+        "harness_state": {
+          "stage": "complete",
+          "transitions": [
+            "assess_card",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reassess_card",
+            "draft",
+            "complete"
+          ],
+          "support_history": [
+            {
+              "stage": "assess_card",
+              "status": "partially_usable"
+            },
+            {
+              "stage": "reassess_card",
+              "status": "partially_usable"
+            }
+          ],
+          "reading_decision": "read",
+          "read_history": [
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_18c846269b63d95234227740",
+              "char_start": 0,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_7ea2ede61c3848d948eaca6d",
+              "char_end": 8000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_18c846269b63d95234227740",
+              "char_start": 8000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_bc0249f9f4111030628c8292",
+              "char_end": 16000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_18c846269b63d95234227740",
+              "char_start": 16000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_dfe72695efb4366fccb04ad0",
+              "char_end": 24000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_18c846269b63d95234227740",
+              "char_start": 24000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_f51e8dacaa6f421dc9e98172",
+              "char_end": 32000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_18c846269b63d95234227740",
+              "char_start": 32000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_17a22c87b69b4fc64a2064f1",
+              "char_end": 40000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_18c846269b63d95234227740",
+              "char_start": 40000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_4ba34507b855ad7b6b1c4f14",
+              "char_end": 48000
+            }
+          ],
+          "remaining_read_chars": 48000,
+          "remaining_tool_calls": 6,
+          "material_catalog": [
+            {
+              "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+              "artifact_id": "abs_6a2e0e0f6e9698aeeb8994f4",
+              "namespace": "research_reference",
+              "source_record_id": "src_f0999e26c6200635c3a76b8b",
+              "role": "abstract",
+              "content_extent": "full",
+              "content_hash": "21f3e1e41ab26767c3832246a982c3875aa0e24770380a6e71c16a731029c4b2",
+              "readable_chars": 1602,
+              "version_label": null,
+              "readable": true,
+              "section_hints": []
+            },
+            {
+              "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+              "artifact_id": "parsed_18c846269b63d95234227740",
+              "namespace": "research_reference",
+              "source_record_id": "src_f0999e26c6200635c3a76b8b",
+              "role": "extracted_text",
+              "content_extent": "unknown",
+              "content_hash": null,
+              "readable_chars": null,
+              "version_label": "v1",
+              "readable": true
+            }
+          ],
+          "model_calls_used": 10,
+          "model_call_limit": 14
+        },
+        "review_evidence": [
+          {
+            "evidence_id": "rev_ev_b210429301c02c50f5535dce",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_7ea2ede61c3848d948eaca6d",
+            "char_start": 0,
+            "char_end": 8000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "16693176c81f7711e9dcb39097c238368c2af592b0780fbf0f1809072996d5e0",
+              "utf8_bytes": 8044,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_736a105778944256c46e8f28",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_bc0249f9f4111030628c8292",
+            "char_start": 8000,
+            "char_end": 16000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "1120d8bad2cad45a0b1b553c95e20b7044f2e2e950b4cdcc8c7963ce2067f810",
+              "utf8_bytes": 8087,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_e34c127bdd49e0c8ed328213",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_dfe72695efb4366fccb04ad0",
+            "char_start": 16000,
+            "char_end": 24000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "7fa45e81f1951481e1611a49ed49bfe9da3b2ae4db004075e923a72ed988eb00",
+              "utf8_bytes": 8016,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_306166fdc7dcabec85c5fc34",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_f51e8dacaa6f421dc9e98172",
+            "char_start": 24000,
+            "char_end": 32000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "66639615ed647abb61ded1097d10afa6db73ae2fc46e05f723dba47bc3e9e00d",
+              "utf8_bytes": 8012,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_25e6df8afe21cad661b661b7",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_17a22c87b69b4fc64a2064f1",
+            "char_start": 32000,
+            "char_end": 40000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "0a16d943e4e7499c8d65f2f279b2ea4bd5c2a34499154eca7c0a83893123d206",
+              "utf8_bytes": 8263,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_e836e96052302413f9fd135b",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_4ba34507b855ad7b6b1c4f14",
+            "char_start": 40000,
+            "char_end": 48000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "c1a64359a9a4766768d08fd2fbb19d76718dfaa75a5388053cc679fce31778e8",
+              "utf8_bytes": 8007,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          }
+        ],
+        "reader_observations": [
+          {
+            "read_id": "read_7ea2ede61c3848d948eaca6d",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 0,
+            "char_end": 8000,
+            "text_sha256": "16693176c81f7711e9dcb39097c238368c2af592b0780fbf0f1809072996d5e0"
+          },
+          {
+            "read_id": "read_bc0249f9f4111030628c8292",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 8000,
+            "char_end": 16000,
+            "text_sha256": "1120d8bad2cad45a0b1b553c95e20b7044f2e2e950b4cdcc8c7963ce2067f810"
+          },
+          {
+            "read_id": "read_dfe72695efb4366fccb04ad0",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 16000,
+            "char_end": 24000,
+            "text_sha256": "7fa45e81f1951481e1611a49ed49bfe9da3b2ae4db004075e923a72ed988eb00"
+          },
+          {
+            "read_id": "read_f51e8dacaa6f421dc9e98172",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 24000,
+            "char_end": 32000,
+            "text_sha256": "66639615ed647abb61ded1097d10afa6db73ae2fc46e05f723dba47bc3e9e00d"
+          },
+          {
+            "read_id": "read_17a22c87b69b4fc64a2064f1",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 32000,
+            "char_end": 40000,
+            "text_sha256": "0a16d943e4e7499c8d65f2f279b2ea4bd5c2a34499154eca7c0a83893123d206"
+          },
+          {
+            "read_id": "read_4ba34507b855ad7b6b1c4f14",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 40000,
+            "char_end": 48000,
+            "text_sha256": "c1a64359a9a4766768d08fd2fbb19d76718dfaa75a5388053cc679fce31778e8"
+          }
+        ],
+        "execution_issues": [],
+        "incomplete_reason": null
+      }
+    },
+    {
+      "index": 3,
+      "card_id": "card_3ede435b1ac4a1e4d6ac64da",
+      "novelty_point_id": "sketch-dbh",
+      "status": "completed",
+      "review": {
+        "novelty_point_id": "sketch-dbh",
+        "support_reason": "已读摘要及正文片段可用于有限比较：该文明确分析 Count-Min Sketch 及其保守更新机制，并讨论其用于数据流重频项检测的误差估计；但已读材料未确认图节点度数与最小堆维护、按节点度数分配流式边至子图，或分区后的邻域恢复与特征传输优化机制。",
+        "highly_relevant_works": [
+          {
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "card_ids": [
+              "card_3ede435b1ac4a1e4d6ac64da"
+            ],
+            "evidence_ids": [
+              "ev_931a17acd145533871a6a702",
+              "rev_ev_a76d775569114fc4550cfa4d",
+              "rev_ev_d4880d32438de6b3a68f5e50",
+              "rev_ev_5e56ebbee2577dd61bff3905",
+              "rev_ev_0a57ec050a674c2e91479ec3",
+              "rev_ev_ddf7fe2dea49c2488a1ddc6b"
+            ],
+            "relevance_reason": "已读摘要及正文片段可用于有限比较：该文明确分析 Count-Min Sketch 及其保守更新机制，并讨论其用于数据流重频项检测的误差估计；但已读材料未确认图节点度数与最小堆维护、按节点度数分配流式边至子图，或分区后的邻域恢复与特征传输优化机制。\nF1：正文说明 CMS/CMS-CU 用于近似计数数据流项目，并以 sketch 估计重频项；这确认了 sketch 计数及重频检测这一部分关联。但已读内容没有确认对象是图节点度数，也未说明维护高频节点的最小堆，因此该特征的必要机制仍未完整确认。"
+          }
+        ],
+        "supplement_request": {
+          "reason": "当前已读正文片段主要涉及 Count-Min Sketch 的计数与误差分析，图流分区及分布式图训练机制仍缺少可比较依据。",
+          "missing_aspects": [
+            "是否以 Count-Min Sketch 估计图节点度数并维护高频节点最小堆",
+            "是否依据节点度数决定流式边的子图归属",
+            "分区后如何恢复高频节点缺失边或邻域，以及如何降低特征传输开销并改善边负载不均"
+          ],
+          "suggested_focus": [
+            "查阅该参考文献中是否存在图流、图分区或分布式图训练的相关正文；若全文确无相关内容，再以其他直接讨论这些机制的文献补充比较"
+          ]
+        },
+        "feature_comparisons": [
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "relation": "partially_supported",
+            "basis_type": "grounded_inference",
+            "evidence_refs": [
+              "rev_ev_a76d775569114fc4550cfa4d",
+              "rev_ev_d4880d32438de6b3a68f5e50",
+              "rev_ev_5e56ebbee2577dd61bff3905"
+            ],
+            "reason": "正文说明 CMS/CMS-CU 用于近似计数数据流项目，并以 sketch 估计重频项；这确认了 sketch 计数及重频检测这一部分关联。但已读内容没有确认对象是图节点度数，也未说明维护高频节点的最小堆，因此该特征的必要机制仍未完整确认。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "reason": "已读正文讨论数据流项目计数及重频检测误差，没有说明依据节点度数将每条流式边分配到子图；现有材料不足以判断该分配机制。",
+            "source_context": "unknown"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "reason": "已读材料聚焦 sketch 计数误差、重频检测及其配置，没有涉及图分区后的缺失邻域恢复、特征传输开销或边负载均衡机制，故无法判断该特征。",
+            "source_context": "unknown"
+          }
+        ],
+        "kind": "card_support",
+        "status": "reviewed",
+        "support_status": "partially_usable",
+        "harness_state": {
+          "stage": "complete",
+          "transitions": [
+            "assess_card",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reading",
+            "decide_reading",
+            "reassess_card",
+            "draft",
+            "complete"
+          ],
+          "support_history": [
+            {
+              "stage": "assess_card",
+              "status": "partially_usable"
+            },
+            {
+              "stage": "reassess_card",
+              "status": "partially_usable"
+            }
+          ],
+          "reading_decision": "read",
+          "read_history": [
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+              "char_start": 0,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_814fe69420173fd54256720c",
+              "char_end": 8000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+              "char_start": 8000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_59a5ec52bf468900e7cc7419",
+              "char_end": 16000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+              "char_start": 16000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_59357945911c36bbb909ce90",
+              "char_end": 24000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+              "char_start": 24000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_7ebed2f37803ef780a6141d4",
+              "char_end": 32000
+            },
+            {
+              "namespace": "research_reference",
+              "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+              "char_start": 32000,
+              "max_chars": 8000,
+              "succeeded": true,
+              "registered": true,
+              "artifact_read_complete": false,
+              "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+              "char_end": 37183
+            }
+          ],
+          "remaining_read_chars": 56000,
+          "remaining_tool_calls": 7,
+          "material_catalog": [
+            {
+              "work_id": "wrk_30adda59f96a4373d56bf0e8",
+              "artifact_id": "abs_8dcf683f102ced82856f139b",
+              "namespace": "research_reference",
+              "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+              "role": "abstract",
+              "content_extent": "full",
+              "content_hash": "9fade336e0879ec1a45a6eb67ac6e8057f7f2bd324149e4692d84e75bbbffc84",
+              "readable_chars": 676,
+              "version_label": null,
+              "readable": true,
+              "section_hints": []
+            },
+            {
+              "work_id": "wrk_30adda59f96a4373d56bf0e8",
+              "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+              "namespace": "research_reference",
+              "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+              "role": "extracted_text",
+              "content_extent": "unknown",
+              "content_hash": null,
+              "readable_chars": null,
+              "version_label": "v1",
+              "readable": true
+            }
+          ],
+          "model_calls_used": 9,
+          "model_call_limit": 14
+        },
+        "review_evidence": [
+          {
+            "evidence_id": "rev_ev_a76d775569114fc4550cfa4d",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_814fe69420173fd54256720c",
+            "char_start": 0,
+            "char_end": 8000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "a258741b26b8bf6d5ec33d44192bc651c4af2d6d6dd24006d722b870c350eb2f",
+              "utf8_bytes": 8032,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_d4880d32438de6b3a68f5e50",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_59a5ec52bf468900e7cc7419",
+            "char_start": 8000,
+            "char_end": 16000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "4b391f1a5c1e2dbcacd9796450c23d3e1bb3cbb0f85b2bec9e59fbaab29f7949",
+              "utf8_bytes": 8004,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_5e56ebbee2577dd61bff3905",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_59357945911c36bbb909ce90",
+            "char_start": 16000,
+            "char_end": 24000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "0ab97cdb7133f374a350e8d60af15e094d5cac9e0822af03f9aabd76975ee642",
+              "utf8_bytes": 8022,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_0a57ec050a674c2e91479ec3",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_7ebed2f37803ef780a6141d4",
+            "char_start": 24000,
+            "char_end": 32000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "e4b749c77607b10c56aeaa626ded137c7aefebc2faf5f58effcdd3f471b493be",
+              "utf8_bytes": 8020,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_ddf7fe2dea49c2488a1ddc6b",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+            "char_start": 32000,
+            "char_end": 37183,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "f3ee87a5720fee382bf4194db6886029e79f9f27403759c0a2a19f37bbd29262",
+              "utf8_bytes": 5220,
+              "characters": 5183
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          }
+        ],
+        "reader_observations": [
+          {
+            "read_id": "read_814fe69420173fd54256720c",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 0,
+            "char_end": 8000,
+            "text_sha256": "a258741b26b8bf6d5ec33d44192bc651c4af2d6d6dd24006d722b870c350eb2f"
+          },
+          {
+            "read_id": "read_59a5ec52bf468900e7cc7419",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 8000,
+            "char_end": 16000,
+            "text_sha256": "4b391f1a5c1e2dbcacd9796450c23d3e1bb3cbb0f85b2bec9e59fbaab29f7949"
+          },
+          {
+            "read_id": "read_59357945911c36bbb909ce90",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 16000,
+            "char_end": 24000,
+            "text_sha256": "0ab97cdb7133f374a350e8d60af15e094d5cac9e0822af03f9aabd76975ee642"
+          },
+          {
+            "read_id": "read_7ebed2f37803ef780a6141d4",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 24000,
+            "char_end": 32000,
+            "text_sha256": "e4b749c77607b10c56aeaa626ded137c7aefebc2faf5f58effcdd3f471b493be"
+          },
+          {
+            "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 32000,
+            "char_end": 37183,
+            "text_sha256": "f3ee87a5720fee382bf4194db6886029e79f9f27403759c0a2a19f37bbd29262"
+          }
+        ],
+        "execution_issues": [],
+        "incomplete_reason": null
+      }
+    }
+  ],
+  "point_reviews_before_gate": [
+    {
+      "novelty_point_id": "sketch-dbh",
+      "status": "insufficient_evidence",
+      "verdict": null,
+      "verdict_reason": "现有卡片仅支持有限比较：两篇数据流研究涉及 Count-Min Sketch 计数或重频项识别，但没有确认图节点度数与最小堆的联合维护；另一篇分布式 GCN 研究涉及分区、特征行通信及负载平衡，但未确认按节点度数分配流式边。没有一篇已审文献披露目标主张的完整特征组合。关键机制在这些文献中未被确认，且部分材料仅为摘要或正文片段；未提及不能视为已证实差异，因此不足以据此判定该查新点的新颖性。",
+      "confidence": 0.34,
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "card_ids": [
+            "card_8e5ab731704a8fa06ebeae0b"
+          ],
+          "evidence_ids": [
+            "rev_ev_cf993d50d8abd8341d5e65fd",
+            "rev_ev_5e89a21d47a15f779612f79b",
+            "rev_ev_b5eefb7104497b5c8e847932",
+            "rev_ev_659c2a75ea2a33636e488b25",
+            "rev_ev_b0d257a207cef173f310df34",
+            "rev_ev_9cc5108df958525590a4f0e1"
+          ],
+          "relevance_reason": "已读材料可用于有限比较：论文正文说明其以 Count-Min Sketch 估计数据流元素频率、识别重频元素，并将这些元素分配到独立哈希桶以减少频率估计中的冲突；还描述了随数据流变化持续更新重频元素的做法。材料讨论的是一般数据流元素频率估计，未确认图节点度数与最小堆的联合维护、流式边到子图的分配，或分区后的邻域恢复及图训练特征传输优化。\nF1：原文直接说明以 Count-Min Sketch 估计数据流元素频率并识别 heavy hitters，确认了 sketch 频率估计及高频项识别这一部分；但对象是一般流元素，未说明图节点度数估计，也未披露用最小堆维护高频节点，因此必要机制未完整确认。\nF2：已读正文描述将重频元素映射到独立哈希桶、其余元素映射到剩余桶，以减少频率估计冲突；没有说明依据节点度数将图流边分配到子图，故不足以判断该特征。\nF3：已读材料将方法及实验效果限定为数据流频率估计，并未讨论图分区后的缺失邻域或边恢复、节点特征传输开销及边负载均衡；现有内容不足以判断这些机制。"
+        },
+        {
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "card_ids": [
+            "card_ccde62c3a893e16bfc434cd1"
+          ],
+          "evidence_ids": [
+            "rev_ev_b210429301c02c50f5535dce",
+            "rev_ev_736a105778944256c46e8f28",
+            "rev_ev_306166fdc7dcabec85c5fc34",
+            "rev_ev_e836e96052302413f9fd135b",
+            "rev_ev_25e6df8afe21cad661b661b7"
+          ],
+          "relevance_reason": "已读摘要及正文片段可用于有限比较：该文明确描述分布式 GCN 训练中的顶点/矩阵分区、超图通信建模、按行非零数平衡计算负载，以及处理器间传输所需特征行的机制。已读材料未确认 Count-Min Sketch、最小堆或流式边按节点度数分配；也未确认分区后恢复高频节点缺失邻域或针对该类缺边的优化。正文仅部分读取，不能据此推断整篇文献未披露这些机制。\nF2：原文说明按邻接矩阵行分区，并依据非零列索引传输计算所需的特征行；超图模型以行非零数表示计算负载并平衡分区。但这些机制未说明依据节点度数为流式边决定子图归属，故该特征无法判断。\nF3：原文确认通过非阻塞点对点通信传输计算所需的特征行，并以超图连通割和分区权重处理通信量与计算负载平衡；但未确认分区后恢复缺失邻域或高频节点缺失边的机制，故无法判断该特征。"
+        },
+        {
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "card_ids": [
+            "card_3ede435b1ac4a1e4d6ac64da"
+          ],
+          "evidence_ids": [
+            "ev_931a17acd145533871a6a702",
+            "rev_ev_a76d775569114fc4550cfa4d",
+            "rev_ev_d4880d32438de6b3a68f5e50",
+            "rev_ev_5e56ebbee2577dd61bff3905",
+            "rev_ev_0a57ec050a674c2e91479ec3",
+            "rev_ev_ddf7fe2dea49c2488a1ddc6b"
+          ],
+          "relevance_reason": "已读摘要及正文片段可用于有限比较：该文明确分析 Count-Min Sketch 及其保守更新机制，并讨论其用于数据流重频项检测的误差估计；但已读材料未确认图节点度数与最小堆维护、按节点度数分配流式边至子图，或分区后的邻域恢复与特征传输优化机制。\nF1：正文说明 CMS/CMS-CU 用于近似计数数据流项目，并以 sketch 估计重频项；这确认了 sketch 计数及重频检测这一部分关联。但已读内容没有确认对象是图节点度数，也未说明维护高频节点的最小堆，因此该特征的必要机制仍未完整确认。"
+        }
+      ],
+      "supplement_request": {
+        "reason": "需要直接针对图流边分区及分区后图训练优化的文献证据，才能核实目标机制是否已有披露并判断完整组合的新颖性。",
+        "missing_aspects": [
+          "以 Count-Min Sketch 估计图节点度数并用最小堆维护高频节点的机制",
+          "依据节点度数决定流式边子图归属的规则",
+          "分区后恢复高频节点缺失边或邻域，以及降低特征传输开销、改善边负载不均衡的机制",
+          "是否有单篇文献披露上述机制的完整组合"
+        ],
+        "suggested_focus": [
+          "检索并核对直接讨论图流分区、节点度数估计及高频节点管理的研究",
+          "检索并核对分区后邻域或缺边恢复、特征传输优化和边负载均衡的研究",
+          "对可能相关文献核查全文方法部分，确认各机制是否在同一方法中组合披露"
+        ]
+      },
+      "read_citations": [],
+      "review_evidence": [
+        {
+          "evidence_id": "rev_ev_cf993d50d8abd8341d5e65fd",
+          "review_id": "review_32bb1d01a2485f7791b4",
+          "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "source_record_id": "src_4649c173c21912f14650f93d",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "namespace": "research_reference",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "read_id": "read_94906549c09efdc06d43c388",
+          "char_start": 0,
+          "char_end": 8000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "0892ea07e053035180b1e9f0057f1ba66ecdc45d5dcba813aaaf29e4edfd78e1",
+            "utf8_bytes": 8057,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_5e89a21d47a15f779612f79b",
+          "review_id": "review_32bb1d01a2485f7791b4",
+          "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "source_record_id": "src_4649c173c21912f14650f93d",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "namespace": "research_reference",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "read_id": "read_f4441d191c2fa9571e943383",
+          "char_start": 8000,
+          "char_end": 16000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "d44ccfdbe1ad5cdebcdb9e6c28fd118f76f85e03ae8046d82097cd4f1ad8406a",
+            "utf8_bytes": 8239,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_b5eefb7104497b5c8e847932",
+          "review_id": "review_32bb1d01a2485f7791b4",
+          "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "source_record_id": "src_4649c173c21912f14650f93d",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "namespace": "research_reference",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "read_id": "read_425128692183bde24b59afe3",
+          "char_start": 16000,
+          "char_end": 24000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "c9d236073644522ae986efda5dd6aaf0bbbc59955c97f34cc9f7dc64cd5be7b2",
+            "utf8_bytes": 8383,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_9cc5108df958525590a4f0e1",
+          "review_id": "review_32bb1d01a2485f7791b4",
+          "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "source_record_id": "src_4649c173c21912f14650f93d",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "namespace": "research_reference",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "read_id": "read_c7052a92359ea27d2bcb4cb8",
+          "char_start": 24000,
+          "char_end": 32000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "ff01334fed3cf51d88e0cd56bc2c6b5055a957c05c600ffd8da60d98d332cfac",
+            "utf8_bytes": 8028,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_659c2a75ea2a33636e488b25",
+          "review_id": "review_32bb1d01a2485f7791b4",
+          "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "source_record_id": "src_4649c173c21912f14650f93d",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "namespace": "research_reference",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "read_id": "read_34ef1c1ba923ff143f013491",
+          "char_start": 32000,
+          "char_end": 40000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "185e4b562d78f6fac4cc4fbc9ff96b584d1667f4d4a128117dba975a59b8c64f",
+            "utf8_bytes": 8000,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_b0d257a207cef173f310df34",
+          "review_id": "review_32bb1d01a2485f7791b4",
+          "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "source_record_id": "src_4649c173c21912f14650f93d",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "namespace": "research_reference",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "read_id": "read_58b3f02bffa894f079012b18",
+          "char_start": 40000,
+          "char_end": 48000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "a1accfc32ef32481b8ac9b07ed2ea8419e75ec78a5775cf4f3bbab6cf8fa03af",
+            "utf8_bytes": 8013,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_dfdfbc99ba34c97361d4f443",
+          "review_id": "review_32bb1d01a2485f7791b4",
+          "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "source_record_id": "src_4649c173c21912f14650f93d",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "namespace": "research_reference",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "read_id": "read_d3ddf3657efda33f79f37358",
+          "char_start": 48000,
+          "char_end": 48046,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "695d8fc242ce88ec8292c6e8d745b3006505b095f0114e66114b32989e256db6",
+            "utf8_bytes": 46,
+            "characters": 46
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_b210429301c02c50f5535dce",
+          "review_id": "review_6f585a16868aa57b2096",
+          "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "source_record_id": "src_f0999e26c6200635c3a76b8b",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "namespace": "research_reference",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "read_id": "read_7ea2ede61c3848d948eaca6d",
+          "char_start": 0,
+          "char_end": 8000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "16693176c81f7711e9dcb39097c238368c2af592b0780fbf0f1809072996d5e0",
+            "utf8_bytes": 8044,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_736a105778944256c46e8f28",
+          "review_id": "review_6f585a16868aa57b2096",
+          "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "source_record_id": "src_f0999e26c6200635c3a76b8b",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "namespace": "research_reference",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "read_id": "read_bc0249f9f4111030628c8292",
+          "char_start": 8000,
+          "char_end": 16000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "1120d8bad2cad45a0b1b553c95e20b7044f2e2e950b4cdcc8c7963ce2067f810",
+            "utf8_bytes": 8087,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_e34c127bdd49e0c8ed328213",
+          "review_id": "review_6f585a16868aa57b2096",
+          "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "source_record_id": "src_f0999e26c6200635c3a76b8b",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "namespace": "research_reference",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "read_id": "read_dfe72695efb4366fccb04ad0",
+          "char_start": 16000,
+          "char_end": 24000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "7fa45e81f1951481e1611a49ed49bfe9da3b2ae4db004075e923a72ed988eb00",
+            "utf8_bytes": 8016,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_306166fdc7dcabec85c5fc34",
+          "review_id": "review_6f585a16868aa57b2096",
+          "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "source_record_id": "src_f0999e26c6200635c3a76b8b",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "namespace": "research_reference",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "read_id": "read_f51e8dacaa6f421dc9e98172",
+          "char_start": 24000,
+          "char_end": 32000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "66639615ed647abb61ded1097d10afa6db73ae2fc46e05f723dba47bc3e9e00d",
+            "utf8_bytes": 8012,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_25e6df8afe21cad661b661b7",
+          "review_id": "review_6f585a16868aa57b2096",
+          "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "source_record_id": "src_f0999e26c6200635c3a76b8b",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "namespace": "research_reference",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "read_id": "read_17a22c87b69b4fc64a2064f1",
+          "char_start": 32000,
+          "char_end": 40000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "0a16d943e4e7499c8d65f2f279b2ea4bd5c2a34499154eca7c0a83893123d206",
+            "utf8_bytes": 8263,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_e836e96052302413f9fd135b",
+          "review_id": "review_6f585a16868aa57b2096",
+          "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "source_record_id": "src_f0999e26c6200635c3a76b8b",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "namespace": "research_reference",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "read_id": "read_4ba34507b855ad7b6b1c4f14",
+          "char_start": 40000,
+          "char_end": 48000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "c1a64359a9a4766768d08fd2fbb19d76718dfaa75a5388053cc679fce31778e8",
+            "utf8_bytes": 8007,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_a76d775569114fc4550cfa4d",
+          "review_id": "review_5f308b22bedaad2e6221",
+          "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "namespace": "research_reference",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "read_id": "read_814fe69420173fd54256720c",
+          "char_start": 0,
+          "char_end": 8000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "a258741b26b8bf6d5ec33d44192bc651c4af2d6d6dd24006d722b870c350eb2f",
+            "utf8_bytes": 8032,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_d4880d32438de6b3a68f5e50",
+          "review_id": "review_5f308b22bedaad2e6221",
+          "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "namespace": "research_reference",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "read_id": "read_59a5ec52bf468900e7cc7419",
+          "char_start": 8000,
+          "char_end": 16000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "4b391f1a5c1e2dbcacd9796450c23d3e1bb3cbb0f85b2bec9e59fbaab29f7949",
+            "utf8_bytes": 8004,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_5e56ebbee2577dd61bff3905",
+          "review_id": "review_5f308b22bedaad2e6221",
+          "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "namespace": "research_reference",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "read_id": "read_59357945911c36bbb909ce90",
+          "char_start": 16000,
+          "char_end": 24000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "0ab97cdb7133f374a350e8d60af15e094d5cac9e0822af03f9aabd76975ee642",
+            "utf8_bytes": 8022,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_0a57ec050a674c2e91479ec3",
+          "review_id": "review_5f308b22bedaad2e6221",
+          "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "namespace": "research_reference",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "read_id": "read_7ebed2f37803ef780a6141d4",
+          "char_start": 24000,
+          "char_end": 32000,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "e4b749c77607b10c56aeaa626ded137c7aefebc2faf5f58effcdd3f471b493be",
+            "utf8_bytes": 8020,
+            "characters": 8000
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        },
+        {
+          "evidence_id": "rev_ev_ddf7fe2dea49c2488a1ddc6b",
+          "review_id": "review_5f308b22bedaad2e6221",
+          "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+          "novelty_point_id": "sketch-dbh",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "namespace": "research_reference",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+          "char_start": 32000,
+          "char_end": 37183,
+          "exact_quote": {
+            "_omitted": "source_text",
+            "sha256": "f3ee87a5720fee382bf4194db6886029e79f9f27403759c0a2a19f37bbd29262",
+            "utf8_bytes": 5220,
+            "characters": 5183
+          },
+          "role": "extracted_text",
+          "content_extent": "partial",
+          "version_label": "v1"
+        }
+      ],
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "relation": "partially_supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "rev_ev_cf993d50d8abd8341d5e65fd",
+            "rev_ev_5e89a21d47a15f779612f79b",
+            "rev_ev_b5eefb7104497b5c8e847932"
+          ],
+          "reason": "原文直接说明以 Count-Min Sketch 估计数据流元素频率并识别 heavy hitters，确认了 sketch 频率估计及高频项识别这一部分；但对象是一般流元素，未说明图节点度数估计，也未披露用最小堆维护高频节点，因此必要机制未完整确认。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_b5eefb7104497b5c8e847932"
+          ],
+          "reason": "已读正文描述将重频元素映射到独立哈希桶、其余元素映射到剩余桶，以减少频率估计冲突；没有说明依据节点度数将图流边分配到子图，故不足以判断该特征。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_9cc5108df958525590a4f0e1",
+            "rev_ev_b0d257a207cef173f310df34"
+          ],
+          "reason": "已读材料将方法及实验效果限定为数据流频率估计，并未讨论图分区后的缺失邻域或边恢复、节点特征传输开销及边负载均衡；现有内容不足以判断这些机制。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "已读摘要和正文片段讨论矩阵分区、超图模型及通信，没有提及 Count-Min Sketch 或维护高频节点的最小堆；因此无法确认该特征，且局部未提及不能说明全文没有。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_306166fdc7dcabec85c5fc34",
+            "rev_ev_e836e96052302413f9fd135b"
+          ],
+          "reason": "原文说明按邻接矩阵行分区，并依据非零列索引传输计算所需的特征行；超图模型以行非零数表示计算负载并平衡分区。但这些机制未说明依据节点度数为流式边决定子图归属，故该特征无法判断。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "rev_ev_25e6df8afe21cad661b661b7",
+            "rev_ev_e836e96052302413f9fd135b"
+          ],
+          "reason": "原文确认通过非阻塞点对点通信传输计算所需的特征行，并以超图连通割和分区权重处理通信量与计算负载平衡；但未确认分区后恢复缺失邻域或高频节点缺失边的机制，故无法判断该特征。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "relation": "partially_supported",
+          "basis_type": "grounded_inference",
+          "evidence_refs": [
+            "rev_ev_a76d775569114fc4550cfa4d",
+            "rev_ev_d4880d32438de6b3a68f5e50",
+            "rev_ev_5e56ebbee2577dd61bff3905"
+          ],
+          "reason": "正文说明 CMS/CMS-CU 用于近似计数数据流项目，并以 sketch 估计重频项；这确认了 sketch 计数及重频检测这一部分关联。但已读内容没有确认对象是图节点度数，也未说明维护高频节点的最小堆，因此该特征的必要机制仍未完整确认。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "已读正文讨论数据流项目计数及重频检测误差，没有说明依据节点度数将每条流式边分配到子图；现有材料不足以判断该分配机制。",
+          "source_context": "unknown"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "已读材料聚焦 sketch 计数误差、重频检测及其配置，没有涉及图分区后的缺失邻域恢复、特征传输开销或边负载均衡机制，故无法判断该特征。",
+          "source_context": "unknown"
+        }
+      ],
+      "incomplete_reason": "semantic_evidence",
+      "execution_issues": [],
+      "reader_observations": [
+        {
+          "read_id": "read_94906549c09efdc06d43c388",
+          "namespace": "research_reference",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "char_start": 0,
+          "char_end": 8000,
+          "text_sha256": "0892ea07e053035180b1e9f0057f1ba66ecdc45d5dcba813aaaf29e4edfd78e1"
+        },
+        {
+          "read_id": "read_f4441d191c2fa9571e943383",
+          "namespace": "research_reference",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "char_start": 8000,
+          "char_end": 16000,
+          "text_sha256": "d44ccfdbe1ad5cdebcdb9e6c28fd118f76f85e03ae8046d82097cd4f1ad8406a"
+        },
+        {
+          "read_id": "read_425128692183bde24b59afe3",
+          "namespace": "research_reference",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "char_start": 16000,
+          "char_end": 24000,
+          "text_sha256": "c9d236073644522ae986efda5dd6aaf0bbbc59955c97f34cc9f7dc64cd5be7b2"
+        },
+        {
+          "read_id": "read_c7052a92359ea27d2bcb4cb8",
+          "namespace": "research_reference",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "char_start": 24000,
+          "char_end": 32000,
+          "text_sha256": "ff01334fed3cf51d88e0cd56bc2c6b5055a957c05c600ffd8da60d98d332cfac"
+        },
+        {
+          "read_id": "read_34ef1c1ba923ff143f013491",
+          "namespace": "research_reference",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "char_start": 32000,
+          "char_end": 40000,
+          "text_sha256": "185e4b562d78f6fac4cc4fbc9ff96b584d1667f4d4a128117dba975a59b8c64f"
+        },
+        {
+          "read_id": "read_58b3f02bffa894f079012b18",
+          "namespace": "research_reference",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "char_start": 40000,
+          "char_end": 48000,
+          "text_sha256": "a1accfc32ef32481b8ac9b07ed2ea8419e75ec78a5775cf4f3bbab6cf8fa03af"
+        },
+        {
+          "read_id": "read_d3ddf3657efda33f79f37358",
+          "namespace": "research_reference",
+          "work_id": "wrk_4d51f3c8e0617e817d35794c",
+          "artifact_id": "parsed_65f30845995d474611b6ff60",
+          "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+          "char_start": 48000,
+          "char_end": 48046,
+          "text_sha256": "695d8fc242ce88ec8292c6e8d745b3006505b095f0114e66114b32989e256db6"
+        },
+        {
+          "read_id": "read_7ea2ede61c3848d948eaca6d",
+          "namespace": "research_reference",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "char_start": 0,
+          "char_end": 8000,
+          "text_sha256": "16693176c81f7711e9dcb39097c238368c2af592b0780fbf0f1809072996d5e0"
+        },
+        {
+          "read_id": "read_bc0249f9f4111030628c8292",
+          "namespace": "research_reference",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "char_start": 8000,
+          "char_end": 16000,
+          "text_sha256": "1120d8bad2cad45a0b1b553c95e20b7044f2e2e950b4cdcc8c7963ce2067f810"
+        },
+        {
+          "read_id": "read_dfe72695efb4366fccb04ad0",
+          "namespace": "research_reference",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "char_start": 16000,
+          "char_end": 24000,
+          "text_sha256": "7fa45e81f1951481e1611a49ed49bfe9da3b2ae4db004075e923a72ed988eb00"
+        },
+        {
+          "read_id": "read_f51e8dacaa6f421dc9e98172",
+          "namespace": "research_reference",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "char_start": 24000,
+          "char_end": 32000,
+          "text_sha256": "66639615ed647abb61ded1097d10afa6db73ae2fc46e05f723dba47bc3e9e00d"
+        },
+        {
+          "read_id": "read_17a22c87b69b4fc64a2064f1",
+          "namespace": "research_reference",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "char_start": 32000,
+          "char_end": 40000,
+          "text_sha256": "0a16d943e4e7499c8d65f2f279b2ea4bd5c2a34499154eca7c0a83893123d206"
+        },
+        {
+          "read_id": "read_4ba34507b855ad7b6b1c4f14",
+          "namespace": "research_reference",
+          "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+          "artifact_id": "parsed_18c846269b63d95234227740",
+          "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+          "char_start": 40000,
+          "char_end": 48000,
+          "text_sha256": "c1a64359a9a4766768d08fd2fbb19d76718dfaa75a5388053cc679fce31778e8"
+        },
+        {
+          "read_id": "read_814fe69420173fd54256720c",
+          "namespace": "research_reference",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "char_start": 0,
+          "char_end": 8000,
+          "text_sha256": "a258741b26b8bf6d5ec33d44192bc651c4af2d6d6dd24006d722b870c350eb2f"
+        },
+        {
+          "read_id": "read_59a5ec52bf468900e7cc7419",
+          "namespace": "research_reference",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "char_start": 8000,
+          "char_end": 16000,
+          "text_sha256": "4b391f1a5c1e2dbcacd9796450c23d3e1bb3cbb0f85b2bec9e59fbaab29f7949"
+        },
+        {
+          "read_id": "read_59357945911c36bbb909ce90",
+          "namespace": "research_reference",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "char_start": 16000,
+          "char_end": 24000,
+          "text_sha256": "0ab97cdb7133f374a350e8d60af15e094d5cac9e0822af03f9aabd76975ee642"
+        },
+        {
+          "read_id": "read_7ebed2f37803ef780a6141d4",
+          "namespace": "research_reference",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "char_start": 24000,
+          "char_end": 32000,
+          "text_sha256": "e4b749c77607b10c56aeaa626ded137c7aefebc2faf5f58effcdd3f471b493be"
+        },
+        {
+          "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+          "namespace": "research_reference",
+          "work_id": "wrk_30adda59f96a4373d56bf0e8",
+          "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+          "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+          "char_start": 32000,
+          "char_end": 37183,
+          "text_sha256": "f3ee87a5720fee382bf4194db6886029e79f9f27403759c0a2a19f37bbd29262"
+        }
+      ],
+      "summary_harness_state": {
+        "stage": "complete",
+        "transitions": [
+          "select_judgments",
+          "draft",
+          "complete"
+        ],
+        "adopted_card_ids": [
+          "card_8e5ab731704a8fa06ebeae0b",
+          "card_ccde62c3a893e16bfc434cd1",
+          "card_3ede435b1ac4a1e4d6ac64da"
+        ],
+        "remaining_card_ids": [
+          "card_8e5ab731704a8fa06ebeae0b",
+          "card_ccde62c3a893e16bfc434cd1",
+          "card_3ede435b1ac4a1e4d6ac64da"
+        ],
+        "discarded_card_ids": [],
+        "decisions": [
+          {
+            "stage": "select_judgments",
+            "option_id": "rs_4b42b2885e3649598fccf0be372c861b_1_0",
+            "action": "insufficient",
+            "target": null
+          }
+        ],
+        "force_insufficient": true,
+        "rechecks": []
+      },
+      "report_disposition": null
+    }
+  ],
+  "summary_attempts": [
+    {
+      "point_id": "sketch-dbh",
+      "checkpoint_id": "4563cb9e6b5840fc8d4dc9dc68f06c68",
+      "attempt_id": "initial",
+      "status": "completed",
+      "durable": true,
+      "review": {
+        "novelty_point_id": "sketch-dbh",
+        "status": "insufficient_evidence",
+        "verdict": null,
+        "verdict_reason": "现有卡片仅支持有限比较：两篇数据流研究涉及 Count-Min Sketch 计数或重频项识别，但没有确认图节点度数与最小堆的联合维护；另一篇分布式 GCN 研究涉及分区、特征行通信及负载平衡，但未确认按节点度数分配流式边。没有一篇已审文献披露目标主张的完整特征组合。关键机制在这些文献中未被确认，且部分材料仅为摘要或正文片段；未提及不能视为已证实差异，因此不足以据此判定该查新点的新颖性。",
+        "confidence": 0.34,
+        "highly_relevant_works": [
+          {
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "card_ids": [
+              "card_8e5ab731704a8fa06ebeae0b"
+            ],
+            "evidence_ids": [
+              "rev_ev_cf993d50d8abd8341d5e65fd",
+              "rev_ev_5e89a21d47a15f779612f79b",
+              "rev_ev_b5eefb7104497b5c8e847932",
+              "rev_ev_659c2a75ea2a33636e488b25",
+              "rev_ev_b0d257a207cef173f310df34",
+              "rev_ev_9cc5108df958525590a4f0e1"
+            ],
+            "relevance_reason": "已读材料可用于有限比较：论文正文说明其以 Count-Min Sketch 估计数据流元素频率、识别重频元素，并将这些元素分配到独立哈希桶以减少频率估计中的冲突；还描述了随数据流变化持续更新重频元素的做法。材料讨论的是一般数据流元素频率估计，未确认图节点度数与最小堆的联合维护、流式边到子图的分配，或分区后的邻域恢复及图训练特征传输优化。\nF1：原文直接说明以 Count-Min Sketch 估计数据流元素频率并识别 heavy hitters，确认了 sketch 频率估计及高频项识别这一部分；但对象是一般流元素，未说明图节点度数估计，也未披露用最小堆维护高频节点，因此必要机制未完整确认。\nF2：已读正文描述将重频元素映射到独立哈希桶、其余元素映射到剩余桶，以减少频率估计冲突；没有说明依据节点度数将图流边分配到子图，故不足以判断该特征。\nF3：已读材料将方法及实验效果限定为数据流频率估计，并未讨论图分区后的缺失邻域或边恢复、节点特征传输开销及边负载均衡；现有内容不足以判断这些机制。"
+          },
+          {
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "card_ids": [
+              "card_ccde62c3a893e16bfc434cd1"
+            ],
+            "evidence_ids": [
+              "rev_ev_b210429301c02c50f5535dce",
+              "rev_ev_736a105778944256c46e8f28",
+              "rev_ev_306166fdc7dcabec85c5fc34",
+              "rev_ev_e836e96052302413f9fd135b",
+              "rev_ev_25e6df8afe21cad661b661b7"
+            ],
+            "relevance_reason": "已读摘要及正文片段可用于有限比较：该文明确描述分布式 GCN 训练中的顶点/矩阵分区、超图通信建模、按行非零数平衡计算负载，以及处理器间传输所需特征行的机制。已读材料未确认 Count-Min Sketch、最小堆或流式边按节点度数分配；也未确认分区后恢复高频节点缺失邻域或针对该类缺边的优化。正文仅部分读取，不能据此推断整篇文献未披露这些机制。\nF2：原文说明按邻接矩阵行分区，并依据非零列索引传输计算所需的特征行；超图模型以行非零数表示计算负载并平衡分区。但这些机制未说明依据节点度数为流式边决定子图归属，故该特征无法判断。\nF3：原文确认通过非阻塞点对点通信传输计算所需的特征行，并以超图连通割和分区权重处理通信量与计算负载平衡；但未确认分区后恢复缺失邻域或高频节点缺失边的机制，故无法判断该特征。"
+          },
+          {
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "card_ids": [
+              "card_3ede435b1ac4a1e4d6ac64da"
+            ],
+            "evidence_ids": [
+              "ev_931a17acd145533871a6a702",
+              "rev_ev_a76d775569114fc4550cfa4d",
+              "rev_ev_d4880d32438de6b3a68f5e50",
+              "rev_ev_5e56ebbee2577dd61bff3905",
+              "rev_ev_0a57ec050a674c2e91479ec3",
+              "rev_ev_ddf7fe2dea49c2488a1ddc6b"
+            ],
+            "relevance_reason": "已读摘要及正文片段可用于有限比较：该文明确分析 Count-Min Sketch 及其保守更新机制，并讨论其用于数据流重频项检测的误差估计；但已读材料未确认图节点度数与最小堆维护、按节点度数分配流式边至子图，或分区后的邻域恢复与特征传输优化机制。\nF1：正文说明 CMS/CMS-CU 用于近似计数数据流项目，并以 sketch 估计重频项；这确认了 sketch 计数及重频检测这一部分关联。但已读内容没有确认对象是图节点度数，也未说明维护高频节点的最小堆，因此该特征的必要机制仍未完整确认。"
+          }
+        ],
+        "supplement_request": {
+          "reason": "需要直接针对图流边分区及分区后图训练优化的文献证据，才能核实目标机制是否已有披露并判断完整组合的新颖性。",
+          "missing_aspects": [
+            "以 Count-Min Sketch 估计图节点度数并用最小堆维护高频节点的机制",
+            "依据节点度数决定流式边子图归属的规则",
+            "分区后恢复高频节点缺失边或邻域，以及降低特征传输开销、改善边负载不均衡的机制",
+            "是否有单篇文献披露上述机制的完整组合"
+          ],
+          "suggested_focus": [
+            "检索并核对直接讨论图流分区、节点度数估计及高频节点管理的研究",
+            "检索并核对分区后邻域或缺边恢复、特征传输优化和边负载均衡的研究",
+            "对可能相关文献核查全文方法部分，确认各机制是否在同一方法中组合披露"
+          ]
+        },
+        "read_citations": [],
+        "review_evidence": [
+          {
+            "evidence_id": "rev_ev_cf993d50d8abd8341d5e65fd",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_94906549c09efdc06d43c388",
+            "char_start": 0,
+            "char_end": 8000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "0892ea07e053035180b1e9f0057f1ba66ecdc45d5dcba813aaaf29e4edfd78e1",
+              "utf8_bytes": 8057,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_5e89a21d47a15f779612f79b",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_f4441d191c2fa9571e943383",
+            "char_start": 8000,
+            "char_end": 16000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "d44ccfdbe1ad5cdebcdb9e6c28fd118f76f85e03ae8046d82097cd4f1ad8406a",
+              "utf8_bytes": 8239,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_b5eefb7104497b5c8e847932",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_425128692183bde24b59afe3",
+            "char_start": 16000,
+            "char_end": 24000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "c9d236073644522ae986efda5dd6aaf0bbbc59955c97f34cc9f7dc64cd5be7b2",
+              "utf8_bytes": 8383,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_9cc5108df958525590a4f0e1",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_c7052a92359ea27d2bcb4cb8",
+            "char_start": 24000,
+            "char_end": 32000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "ff01334fed3cf51d88e0cd56bc2c6b5055a957c05c600ffd8da60d98d332cfac",
+              "utf8_bytes": 8028,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_659c2a75ea2a33636e488b25",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_34ef1c1ba923ff143f013491",
+            "char_start": 32000,
+            "char_end": 40000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "185e4b562d78f6fac4cc4fbc9ff96b584d1667f4d4a128117dba975a59b8c64f",
+              "utf8_bytes": 8000,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_b0d257a207cef173f310df34",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_58b3f02bffa894f079012b18",
+            "char_start": 40000,
+            "char_end": 48000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "a1accfc32ef32481b8ac9b07ed2ea8419e75ec78a5775cf4f3bbab6cf8fa03af",
+              "utf8_bytes": 8013,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_dfdfbc99ba34c97361d4f443",
+            "review_id": "review_32bb1d01a2485f7791b4",
+            "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "source_record_id": "src_4649c173c21912f14650f93d",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "namespace": "research_reference",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "read_id": "read_d3ddf3657efda33f79f37358",
+            "char_start": 48000,
+            "char_end": 48046,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "695d8fc242ce88ec8292c6e8d745b3006505b095f0114e66114b32989e256db6",
+              "utf8_bytes": 46,
+              "characters": 46
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_b210429301c02c50f5535dce",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_7ea2ede61c3848d948eaca6d",
+            "char_start": 0,
+            "char_end": 8000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "16693176c81f7711e9dcb39097c238368c2af592b0780fbf0f1809072996d5e0",
+              "utf8_bytes": 8044,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_736a105778944256c46e8f28",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_bc0249f9f4111030628c8292",
+            "char_start": 8000,
+            "char_end": 16000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "1120d8bad2cad45a0b1b553c95e20b7044f2e2e950b4cdcc8c7963ce2067f810",
+              "utf8_bytes": 8087,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_e34c127bdd49e0c8ed328213",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_dfe72695efb4366fccb04ad0",
+            "char_start": 16000,
+            "char_end": 24000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "7fa45e81f1951481e1611a49ed49bfe9da3b2ae4db004075e923a72ed988eb00",
+              "utf8_bytes": 8016,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_306166fdc7dcabec85c5fc34",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_f51e8dacaa6f421dc9e98172",
+            "char_start": 24000,
+            "char_end": 32000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "66639615ed647abb61ded1097d10afa6db73ae2fc46e05f723dba47bc3e9e00d",
+              "utf8_bytes": 8012,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_25e6df8afe21cad661b661b7",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_17a22c87b69b4fc64a2064f1",
+            "char_start": 32000,
+            "char_end": 40000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "0a16d943e4e7499c8d65f2f279b2ea4bd5c2a34499154eca7c0a83893123d206",
+              "utf8_bytes": 8263,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_e836e96052302413f9fd135b",
+            "review_id": "review_6f585a16868aa57b2096",
+            "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "source_record_id": "src_f0999e26c6200635c3a76b8b",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "namespace": "research_reference",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "read_id": "read_4ba34507b855ad7b6b1c4f14",
+            "char_start": 40000,
+            "char_end": 48000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "c1a64359a9a4766768d08fd2fbb19d76718dfaa75a5388053cc679fce31778e8",
+              "utf8_bytes": 8007,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_a76d775569114fc4550cfa4d",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_814fe69420173fd54256720c",
+            "char_start": 0,
+            "char_end": 8000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "a258741b26b8bf6d5ec33d44192bc651c4af2d6d6dd24006d722b870c350eb2f",
+              "utf8_bytes": 8032,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_d4880d32438de6b3a68f5e50",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_59a5ec52bf468900e7cc7419",
+            "char_start": 8000,
+            "char_end": 16000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "4b391f1a5c1e2dbcacd9796450c23d3e1bb3cbb0f85b2bec9e59fbaab29f7949",
+              "utf8_bytes": 8004,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_5e56ebbee2577dd61bff3905",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_59357945911c36bbb909ce90",
+            "char_start": 16000,
+            "char_end": 24000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "0ab97cdb7133f374a350e8d60af15e094d5cac9e0822af03f9aabd76975ee642",
+              "utf8_bytes": 8022,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_0a57ec050a674c2e91479ec3",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_7ebed2f37803ef780a6141d4",
+            "char_start": 24000,
+            "char_end": 32000,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "e4b749c77607b10c56aeaa626ded137c7aefebc2faf5f58effcdd3f471b493be",
+              "utf8_bytes": 8020,
+              "characters": 8000
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          },
+          {
+            "evidence_id": "rev_ev_ddf7fe2dea49c2488a1ddc6b",
+            "review_id": "review_5f308b22bedaad2e6221",
+            "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+            "novelty_point_id": "sketch-dbh",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "namespace": "research_reference",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+            "char_start": 32000,
+            "char_end": 37183,
+            "exact_quote": {
+              "_omitted": "source_text",
+              "sha256": "f3ee87a5720fee382bf4194db6886029e79f9f27403759c0a2a19f37bbd29262",
+              "utf8_bytes": 5220,
+              "characters": 5183
+            },
+            "role": "extracted_text",
+            "content_extent": "partial",
+            "version_label": "v1"
+          }
+        ],
+        "feature_comparisons": [
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "relation": "partially_supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "rev_ev_cf993d50d8abd8341d5e65fd",
+              "rev_ev_5e89a21d47a15f779612f79b",
+              "rev_ev_b5eefb7104497b5c8e847932"
+            ],
+            "reason": "原文直接说明以 Count-Min Sketch 估计数据流元素频率并识别 heavy hitters，确认了 sketch 频率估计及高频项识别这一部分；但对象是一般流元素，未说明图节点度数估计，也未披露用最小堆维护高频节点，因此必要机制未完整确认。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "rev_ev_b5eefb7104497b5c8e847932"
+            ],
+            "reason": "已读正文描述将重频元素映射到独立哈希桶、其余元素映射到剩余桶，以减少频率估计冲突；没有说明依据节点度数将图流边分配到子图，故不足以判断该特征。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "rev_ev_9cc5108df958525590a4f0e1",
+              "rev_ev_b0d257a207cef173f310df34"
+            ],
+            "reason": "已读材料将方法及实验效果限定为数据流频率估计，并未讨论图分区后的缺失邻域或边恢复、节点特征传输开销及边负载均衡；现有内容不足以判断这些机制。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "reason": "已读摘要和正文片段讨论矩阵分区、超图模型及通信，没有提及 Count-Min Sketch 或维护高频节点的最小堆；因此无法确认该特征，且局部未提及不能说明全文没有。",
+            "source_context": "unknown"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "rev_ev_306166fdc7dcabec85c5fc34",
+              "rev_ev_e836e96052302413f9fd135b"
+            ],
+            "reason": "原文说明按邻接矩阵行分区，并依据非零列索引传输计算所需的特征行；超图模型以行非零数表示计算负载并平衡分区。但这些机制未说明依据节点度数为流式边决定子图归属，故该特征无法判断。",
+            "source_context": "unknown"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [
+              "rev_ev_25e6df8afe21cad661b661b7",
+              "rev_ev_e836e96052302413f9fd135b"
+            ],
+            "reason": "原文确认通过非阻塞点对点通信传输计算所需的特征行，并以超图连通割和分区权重处理通信量与计算负载平衡；但未确认分区后恢复缺失邻域或高频节点缺失边的机制，故无法判断该特征。",
+            "source_context": "unknown"
+          },
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "relation": "partially_supported",
+            "basis_type": "grounded_inference",
+            "evidence_refs": [
+              "rev_ev_a76d775569114fc4550cfa4d",
+              "rev_ev_d4880d32438de6b3a68f5e50",
+              "rev_ev_5e56ebbee2577dd61bff3905"
+            ],
+            "reason": "正文说明 CMS/CMS-CU 用于近似计数数据流项目，并以 sketch 估计重频项；这确认了 sketch 计数及重频检测这一部分关联。但已读内容没有确认对象是图节点度数，也未说明维护高频节点的最小堆，因此该特征的必要机制仍未完整确认。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "reason": "已读正文讨论数据流项目计数及重频检测误差，没有说明依据节点度数将每条流式边分配到子图；现有材料不足以判断该分配机制。",
+            "source_context": "unknown"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "reason": "已读材料聚焦 sketch 计数误差、重频检测及其配置，没有涉及图分区后的缺失邻域恢复、特征传输开销或边负载均衡机制，故无法判断该特征。",
+            "source_context": "unknown"
+          }
+        ],
+        "incomplete_reason": "semantic_evidence",
+        "execution_issues": [],
+        "reader_observations": [
+          {
+            "read_id": "read_94906549c09efdc06d43c388",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 0,
+            "char_end": 8000,
+            "text_sha256": "0892ea07e053035180b1e9f0057f1ba66ecdc45d5dcba813aaaf29e4edfd78e1"
+          },
+          {
+            "read_id": "read_f4441d191c2fa9571e943383",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 8000,
+            "char_end": 16000,
+            "text_sha256": "d44ccfdbe1ad5cdebcdb9e6c28fd118f76f85e03ae8046d82097cd4f1ad8406a"
+          },
+          {
+            "read_id": "read_425128692183bde24b59afe3",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 16000,
+            "char_end": 24000,
+            "text_sha256": "c9d236073644522ae986efda5dd6aaf0bbbc59955c97f34cc9f7dc64cd5be7b2"
+          },
+          {
+            "read_id": "read_c7052a92359ea27d2bcb4cb8",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 24000,
+            "char_end": 32000,
+            "text_sha256": "ff01334fed3cf51d88e0cd56bc2c6b5055a957c05c600ffd8da60d98d332cfac"
+          },
+          {
+            "read_id": "read_34ef1c1ba923ff143f013491",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 32000,
+            "char_end": 40000,
+            "text_sha256": "185e4b562d78f6fac4cc4fbc9ff96b584d1667f4d4a128117dba975a59b8c64f"
+          },
+          {
+            "read_id": "read_58b3f02bffa894f079012b18",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 40000,
+            "char_end": 48000,
+            "text_sha256": "a1accfc32ef32481b8ac9b07ed2ea8419e75ec78a5775cf4f3bbab6cf8fa03af"
+          },
+          {
+            "read_id": "read_d3ddf3657efda33f79f37358",
+            "namespace": "research_reference",
+            "work_id": "wrk_4d51f3c8e0617e817d35794c",
+            "artifact_id": "parsed_65f30845995d474611b6ff60",
+            "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+            "char_start": 48000,
+            "char_end": 48046,
+            "text_sha256": "695d8fc242ce88ec8292c6e8d745b3006505b095f0114e66114b32989e256db6"
+          },
+          {
+            "read_id": "read_7ea2ede61c3848d948eaca6d",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 0,
+            "char_end": 8000,
+            "text_sha256": "16693176c81f7711e9dcb39097c238368c2af592b0780fbf0f1809072996d5e0"
+          },
+          {
+            "read_id": "read_bc0249f9f4111030628c8292",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 8000,
+            "char_end": 16000,
+            "text_sha256": "1120d8bad2cad45a0b1b553c95e20b7044f2e2e950b4cdcc8c7963ce2067f810"
+          },
+          {
+            "read_id": "read_dfe72695efb4366fccb04ad0",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 16000,
+            "char_end": 24000,
+            "text_sha256": "7fa45e81f1951481e1611a49ed49bfe9da3b2ae4db004075e923a72ed988eb00"
+          },
+          {
+            "read_id": "read_f51e8dacaa6f421dc9e98172",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 24000,
+            "char_end": 32000,
+            "text_sha256": "66639615ed647abb61ded1097d10afa6db73ae2fc46e05f723dba47bc3e9e00d"
+          },
+          {
+            "read_id": "read_17a22c87b69b4fc64a2064f1",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 32000,
+            "char_end": 40000,
+            "text_sha256": "0a16d943e4e7499c8d65f2f279b2ea4bd5c2a34499154eca7c0a83893123d206"
+          },
+          {
+            "read_id": "read_4ba34507b855ad7b6b1c4f14",
+            "namespace": "research_reference",
+            "work_id": "wrk_c50fa5ff05d82358c6a7e94d",
+            "artifact_id": "parsed_18c846269b63d95234227740",
+            "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+            "char_start": 40000,
+            "char_end": 48000,
+            "text_sha256": "c1a64359a9a4766768d08fd2fbb19d76718dfaa75a5388053cc679fce31778e8"
+          },
+          {
+            "read_id": "read_814fe69420173fd54256720c",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 0,
+            "char_end": 8000,
+            "text_sha256": "a258741b26b8bf6d5ec33d44192bc651c4af2d6d6dd24006d722b870c350eb2f"
+          },
+          {
+            "read_id": "read_59a5ec52bf468900e7cc7419",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 8000,
+            "char_end": 16000,
+            "text_sha256": "4b391f1a5c1e2dbcacd9796450c23d3e1bb3cbb0f85b2bec9e59fbaab29f7949"
+          },
+          {
+            "read_id": "read_59357945911c36bbb909ce90",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 16000,
+            "char_end": 24000,
+            "text_sha256": "0ab97cdb7133f374a350e8d60af15e094d5cac9e0822af03f9aabd76975ee642"
+          },
+          {
+            "read_id": "read_7ebed2f37803ef780a6141d4",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 24000,
+            "char_end": 32000,
+            "text_sha256": "e4b749c77607b10c56aeaa626ded137c7aefebc2faf5f58effcdd3f471b493be"
+          },
+          {
+            "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+            "namespace": "research_reference",
+            "work_id": "wrk_30adda59f96a4373d56bf0e8",
+            "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+            "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+            "char_start": 32000,
+            "char_end": 37183,
+            "text_sha256": "f3ee87a5720fee382bf4194db6886029e79f9f27403759c0a2a19f37bbd29262"
+          }
+        ],
+        "summary_harness_state": {
+          "stage": "complete",
+          "transitions": [
+            "select_judgments",
+            "draft",
+            "complete"
+          ],
+          "adopted_card_ids": [
+            "card_8e5ab731704a8fa06ebeae0b",
+            "card_ccde62c3a893e16bfc434cd1",
+            "card_3ede435b1ac4a1e4d6ac64da"
+          ],
+          "remaining_card_ids": [
+            "card_8e5ab731704a8fa06ebeae0b",
+            "card_ccde62c3a893e16bfc434cd1",
+            "card_3ede435b1ac4a1e4d6ac64da"
+          ],
+          "discarded_card_ids": [],
+          "decisions": [
+            {
+              "stage": "select_judgments",
+              "option_id": "rs_4b42b2885e3649598fccf0be372c861b_1_0",
+              "action": "insufficient",
+              "target": null
+            }
+          ],
+          "force_insufficient": true,
+          "rechecks": []
+        },
+        "report_disposition": null
+      },
+      "partial_card_results": [
+        {
+          "card_id": "card_8e5ab731704a8fa06ebeae0b",
+          "index": 1,
+          "novelty_point_id": "sketch-dbh",
+          "review": {
+            "execution_issues": [],
+            "feature_comparisons": [
+              {
+                "basis_type": "direct_statement",
+                "evidence_refs": [
+                  "rev_ev_cf993d50d8abd8341d5e65fd",
+                  "rev_ev_5e89a21d47a15f779612f79b",
+                  "rev_ev_b5eefb7104497b5c8e847932"
+                ],
+                "feature_id": "F1",
+                "reason": "原文直接说明以 Count-Min Sketch 估计数据流元素频率并识别 heavy hitters，确认了 sketch 频率估计及高频项识别这一部分；但对象是一般流元素，未说明图节点度数估计，也未披露用最小堆维护高频节点，因此必要机制未完整确认。",
+                "relation": "partially_supported",
+                "source_context": "author_method",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "basis_type": "insufficient",
+                "evidence_refs": [
+                  "rev_ev_b5eefb7104497b5c8e847932"
+                ],
+                "feature_id": "F2",
+                "reason": "已读正文描述将重频元素映射到独立哈希桶、其余元素映射到剩余桶，以减少频率估计冲突；没有说明依据节点度数将图流边分配到子图，故不足以判断该特征。",
+                "relation": "unknown",
+                "source_context": "author_method",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "basis_type": "insufficient",
+                "evidence_refs": [
+                  "rev_ev_9cc5108df958525590a4f0e1",
+                  "rev_ev_b0d257a207cef173f310df34"
+                ],
+                "feature_id": "F3",
+                "reason": "已读材料将方法及实验效果限定为数据流频率估计，并未讨论图分区后的缺失邻域或边恢复、节点特征传输开销及边负载均衡；现有内容不足以判断这些机制。",
+                "relation": "unknown",
+                "source_context": "author_method",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              }
+            ],
+            "harness_state": {
+              "material_catalog": [
+                {
+                  "artifact_id": "abs_a2d0db43bea1d3682b501b54",
+                  "content_extent": "full",
+                  "content_hash": "4ccb72bb964ccb35f9066bac93b6c66ad29318f79ccefd77448148d596cb1d34",
+                  "namespace": "research_reference",
+                  "readable": true,
+                  "readable_chars": 1914,
+                  "role": "abstract",
+                  "section_hints": [],
+                  "source_record_id": "src_4649c173c21912f14650f93d",
+                  "version_label": null,
+                  "work_id": "wrk_4d51f3c8e0617e817d35794c"
+                },
+                {
+                  "artifact_id": "parsed_65f30845995d474611b6ff60",
+                  "content_extent": "unknown",
+                  "content_hash": null,
+                  "namespace": "research_reference",
+                  "readable": true,
+                  "readable_chars": null,
+                  "role": "extracted_text",
+                  "source_record_id": "src_4649c173c21912f14650f93d",
+                  "version_label": "v1",
+                  "work_id": "wrk_4d51f3c8e0617e817d35794c"
+                }
+              ],
+              "model_call_limit": 14,
+              "model_calls_used": 11,
+              "read_history": [
+                {
+                  "artifact_id": "parsed_65f30845995d474611b6ff60",
+                  "artifact_read_complete": false,
+                  "char_end": 8000,
+                  "char_start": 0,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_94906549c09efdc06d43c388",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_65f30845995d474611b6ff60",
+                  "artifact_read_complete": false,
+                  "char_end": 16000,
+                  "char_start": 8000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_f4441d191c2fa9571e943383",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_65f30845995d474611b6ff60",
+                  "artifact_read_complete": false,
+                  "char_end": 24000,
+                  "char_start": 16000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_425128692183bde24b59afe3",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_65f30845995d474611b6ff60",
+                  "artifact_read_complete": false,
+                  "char_end": 32000,
+                  "char_start": 24000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_c7052a92359ea27d2bcb4cb8",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_65f30845995d474611b6ff60",
+                  "artifact_read_complete": false,
+                  "char_end": 40000,
+                  "char_start": 32000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_34ef1c1ba923ff143f013491",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_65f30845995d474611b6ff60",
+                  "artifact_read_complete": false,
+                  "char_end": 48000,
+                  "char_start": 40000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_58b3f02bffa894f079012b18",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_65f30845995d474611b6ff60",
+                  "artifact_read_complete": false,
+                  "char_end": 48046,
+                  "char_start": 48000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_d3ddf3657efda33f79f37358",
+                  "registered": true,
+                  "succeeded": true
+                }
+              ],
+              "reading_decision": "read",
+              "remaining_read_chars": 40000,
+              "remaining_tool_calls": 5,
+              "stage": "complete",
+              "support_history": [
+                {
+                  "stage": "assess_card",
+                  "status": "partially_usable"
+                },
+                {
+                  "stage": "reassess_card",
+                  "status": "partially_usable"
+                }
+              ],
+              "transitions": [
+                "assess_card",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reassess_card",
+                "draft",
+                "complete"
+              ]
+            },
+            "highly_relevant_works": [
+              {
+                "card_ids": [
+                  "card_8e5ab731704a8fa06ebeae0b"
+                ],
+                "evidence_ids": [
+                  "rev_ev_cf993d50d8abd8341d5e65fd",
+                  "rev_ev_5e89a21d47a15f779612f79b",
+                  "rev_ev_b5eefb7104497b5c8e847932",
+                  "rev_ev_659c2a75ea2a33636e488b25",
+                  "rev_ev_b0d257a207cef173f310df34",
+                  "rev_ev_9cc5108df958525590a4f0e1"
+                ],
+                "relevance_reason": "已读材料可用于有限比较：论文正文说明其以 Count-Min Sketch 估计数据流元素频率、识别重频元素，并将这些元素分配到独立哈希桶以减少频率估计中的冲突；还描述了随数据流变化持续更新重频元素的做法。材料讨论的是一般数据流元素频率估计，未确认图节点度数与最小堆的联合维护、流式边到子图的分配，或分区后的邻域恢复及图训练特征传输优化。\nF1：原文直接说明以 Count-Min Sketch 估计数据流元素频率并识别 heavy hitters，确认了 sketch 频率估计及高频项识别这一部分；但对象是一般流元素，未说明图节点度数估计，也未披露用最小堆维护高频节点，因此必要机制未完整确认。\nF2：已读正文描述将重频元素映射到独立哈希桶、其余元素映射到剩余桶，以减少频率估计冲突；没有说明依据节点度数将图流边分配到子图，故不足以判断该特征。\nF3：已读材料将方法及实验效果限定为数据流频率估计，并未讨论图分区后的缺失邻域或边恢复、节点特征传输开销及边负载均衡；现有内容不足以判断这些机制。",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              }
+            ],
+            "incomplete_reason": null,
+            "kind": "card_support",
+            "novelty_point_id": "sketch-dbh",
+            "reader_observations": [
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 8000,
+                "char_start": 0,
+                "namespace": "research_reference",
+                "read_id": "read_94906549c09efdc06d43c388",
+                "text_sha256": "0892ea07e053035180b1e9f0057f1ba66ecdc45d5dcba813aaaf29e4edfd78e1",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 16000,
+                "char_start": 8000,
+                "namespace": "research_reference",
+                "read_id": "read_f4441d191c2fa9571e943383",
+                "text_sha256": "d44ccfdbe1ad5cdebcdb9e6c28fd118f76f85e03ae8046d82097cd4f1ad8406a",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 24000,
+                "char_start": 16000,
+                "namespace": "research_reference",
+                "read_id": "read_425128692183bde24b59afe3",
+                "text_sha256": "c9d236073644522ae986efda5dd6aaf0bbbc59955c97f34cc9f7dc64cd5be7b2",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 32000,
+                "char_start": 24000,
+                "namespace": "research_reference",
+                "read_id": "read_c7052a92359ea27d2bcb4cb8",
+                "text_sha256": "ff01334fed3cf51d88e0cd56bc2c6b5055a957c05c600ffd8da60d98d332cfac",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 40000,
+                "char_start": 32000,
+                "namespace": "research_reference",
+                "read_id": "read_34ef1c1ba923ff143f013491",
+                "text_sha256": "185e4b562d78f6fac4cc4fbc9ff96b584d1667f4d4a128117dba975a59b8c64f",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 48000,
+                "char_start": 40000,
+                "namespace": "research_reference",
+                "read_id": "read_58b3f02bffa894f079012b18",
+                "text_sha256": "a1accfc32ef32481b8ac9b07ed2ea8419e75ec78a5775cf4f3bbab6cf8fa03af",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 48046,
+                "char_start": 48000,
+                "namespace": "research_reference",
+                "read_id": "read_d3ddf3657efda33f79f37358",
+                "text_sha256": "695d8fc242ce88ec8292c6e8d745b3006505b095f0114e66114b32989e256db6",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              }
+            ],
+            "review_evidence": [
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 8000,
+                "char_start": 0,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_cf993d50d8abd8341d5e65fd",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "0892ea07e053035180b1e9f0057f1ba66ecdc45d5dcba813aaaf29e4edfd78e1",
+                  "utf8_bytes": 8057,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+                "read_id": "read_94906549c09efdc06d43c388",
+                "review_id": "review_32bb1d01a2485f7791b4",
+                "role": "extracted_text",
+                "source_record_id": "src_4649c173c21912f14650f93d",
+                "version_label": "v1",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 16000,
+                "char_start": 8000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_5e89a21d47a15f779612f79b",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "d44ccfdbe1ad5cdebcdb9e6c28fd118f76f85e03ae8046d82097cd4f1ad8406a",
+                  "utf8_bytes": 8239,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+                "read_id": "read_f4441d191c2fa9571e943383",
+                "review_id": "review_32bb1d01a2485f7791b4",
+                "role": "extracted_text",
+                "source_record_id": "src_4649c173c21912f14650f93d",
+                "version_label": "v1",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 24000,
+                "char_start": 16000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_b5eefb7104497b5c8e847932",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "c9d236073644522ae986efda5dd6aaf0bbbc59955c97f34cc9f7dc64cd5be7b2",
+                  "utf8_bytes": 8383,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+                "read_id": "read_425128692183bde24b59afe3",
+                "review_id": "review_32bb1d01a2485f7791b4",
+                "role": "extracted_text",
+                "source_record_id": "src_4649c173c21912f14650f93d",
+                "version_label": "v1",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 32000,
+                "char_start": 24000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_9cc5108df958525590a4f0e1",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "ff01334fed3cf51d88e0cd56bc2c6b5055a957c05c600ffd8da60d98d332cfac",
+                  "utf8_bytes": 8028,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+                "read_id": "read_c7052a92359ea27d2bcb4cb8",
+                "review_id": "review_32bb1d01a2485f7791b4",
+                "role": "extracted_text",
+                "source_record_id": "src_4649c173c21912f14650f93d",
+                "version_label": "v1",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 40000,
+                "char_start": 32000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_659c2a75ea2a33636e488b25",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "185e4b562d78f6fac4cc4fbc9ff96b584d1667f4d4a128117dba975a59b8c64f",
+                  "utf8_bytes": 8000,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+                "read_id": "read_34ef1c1ba923ff143f013491",
+                "review_id": "review_32bb1d01a2485f7791b4",
+                "role": "extracted_text",
+                "source_record_id": "src_4649c173c21912f14650f93d",
+                "version_label": "v1",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 48000,
+                "char_start": 40000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_b0d257a207cef173f310df34",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "a1accfc32ef32481b8ac9b07ed2ea8419e75ec78a5775cf4f3bbab6cf8fa03af",
+                  "utf8_bytes": 8013,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+                "read_id": "read_58b3f02bffa894f079012b18",
+                "review_id": "review_32bb1d01a2485f7791b4",
+                "role": "extracted_text",
+                "source_record_id": "src_4649c173c21912f14650f93d",
+                "version_label": "v1",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              },
+              {
+                "artifact_hash": "db1c162af135d71527e641b9cf908e66a0a489fa6ce64479236d2f9a75a7a4b1",
+                "artifact_id": "parsed_65f30845995d474611b6ff60",
+                "char_end": 48046,
+                "char_start": 48000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_dfdfbc99ba34c97361d4f443",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "695d8fc242ce88ec8292c6e8d745b3006505b095f0114e66114b32989e256db6",
+                  "utf8_bytes": 46,
+                  "characters": 46
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_8e5ab731704a8fa06ebeae0b",
+                "read_id": "read_d3ddf3657efda33f79f37358",
+                "review_id": "review_32bb1d01a2485f7791b4",
+                "role": "extracted_text",
+                "source_record_id": "src_4649c173c21912f14650f93d",
+                "version_label": "v1",
+                "work_id": "wrk_4d51f3c8e0617e817d35794c"
+              }
+            ],
+            "status": "reviewed",
+            "supplement_request": {
+              "missing_aspects": [
+                "图节点度数估计及最小堆维护机制",
+                "按节点度数将流式边分配至子图的规则",
+                "分区后缺失邻域或高频节点缺失边恢复机制",
+                "节点特征传输开销与边负载不均衡优化"
+              ],
+              "reason": "若需进一步比较图流分区及训练阶段优化，应补充与图数据、边分配和分区后训练开销相关的参考材料；当前已读正文聚焦频率估计，继续阅读该文难以补足这些机制依据。",
+              "suggested_focus": [
+                "检索图流分区算法中 Count-Min Sketch 与高频节点管理的具体实现",
+                "检索分区后图训练中的邻域恢复、特征传输和边负载均衡机制"
+              ]
+            },
+            "support_reason": "已读材料可用于有限比较：论文正文说明其以 Count-Min Sketch 估计数据流元素频率、识别重频元素，并将这些元素分配到独立哈希桶以减少频率估计中的冲突；还描述了随数据流变化持续更新重频元素的做法。材料讨论的是一般数据流元素频率估计，未确认图节点度数与最小堆的联合维护、流式边到子图的分配，或分区后的邻域恢复及图训练特征传输优化。",
+            "support_status": "partially_usable"
+          },
+          "status": "completed"
+        },
+        {
+          "card_id": "card_ccde62c3a893e16bfc434cd1",
+          "index": 2,
+          "novelty_point_id": "sketch-dbh",
+          "review": {
+            "execution_issues": [],
+            "feature_comparisons": [
+              {
+                "basis_type": "insufficient",
+                "evidence_refs": [],
+                "feature_id": "F1",
+                "reason": "已读摘要和正文片段讨论矩阵分区、超图模型及通信，没有提及 Count-Min Sketch 或维护高频节点的最小堆；因此无法确认该特征，且局部未提及不能说明全文没有。",
+                "relation": "unknown",
+                "source_context": "unknown",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "basis_type": "insufficient",
+                "evidence_refs": [
+                  "rev_ev_306166fdc7dcabec85c5fc34",
+                  "rev_ev_e836e96052302413f9fd135b"
+                ],
+                "feature_id": "F2",
+                "reason": "原文说明按邻接矩阵行分区，并依据非零列索引传输计算所需的特征行；超图模型以行非零数表示计算负载并平衡分区。但这些机制未说明依据节点度数为流式边决定子图归属，故该特征无法判断。",
+                "relation": "unknown",
+                "source_context": "unknown",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "basis_type": "insufficient",
+                "evidence_refs": [
+                  "rev_ev_25e6df8afe21cad661b661b7",
+                  "rev_ev_e836e96052302413f9fd135b"
+                ],
+                "feature_id": "F3",
+                "reason": "原文确认通过非阻塞点对点通信传输计算所需的特征行，并以超图连通割和分区权重处理通信量与计算负载平衡；但未确认分区后恢复缺失邻域或高频节点缺失边的机制，故无法判断该特征。",
+                "relation": "unknown",
+                "source_context": "unknown",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              }
+            ],
+            "harness_state": {
+              "material_catalog": [
+                {
+                  "artifact_id": "abs_6a2e0e0f6e9698aeeb8994f4",
+                  "content_extent": "full",
+                  "content_hash": "21f3e1e41ab26767c3832246a982c3875aa0e24770380a6e71c16a731029c4b2",
+                  "namespace": "research_reference",
+                  "readable": true,
+                  "readable_chars": 1602,
+                  "role": "abstract",
+                  "section_hints": [],
+                  "source_record_id": "src_f0999e26c6200635c3a76b8b",
+                  "version_label": null,
+                  "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+                },
+                {
+                  "artifact_id": "parsed_18c846269b63d95234227740",
+                  "content_extent": "unknown",
+                  "content_hash": null,
+                  "namespace": "research_reference",
+                  "readable": true,
+                  "readable_chars": null,
+                  "role": "extracted_text",
+                  "source_record_id": "src_f0999e26c6200635c3a76b8b",
+                  "version_label": "v1",
+                  "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+                }
+              ],
+              "model_call_limit": 14,
+              "model_calls_used": 10,
+              "read_history": [
+                {
+                  "artifact_id": "parsed_18c846269b63d95234227740",
+                  "artifact_read_complete": false,
+                  "char_end": 8000,
+                  "char_start": 0,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_7ea2ede61c3848d948eaca6d",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_18c846269b63d95234227740",
+                  "artifact_read_complete": false,
+                  "char_end": 16000,
+                  "char_start": 8000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_bc0249f9f4111030628c8292",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_18c846269b63d95234227740",
+                  "artifact_read_complete": false,
+                  "char_end": 24000,
+                  "char_start": 16000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_dfe72695efb4366fccb04ad0",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_18c846269b63d95234227740",
+                  "artifact_read_complete": false,
+                  "char_end": 32000,
+                  "char_start": 24000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_f51e8dacaa6f421dc9e98172",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_18c846269b63d95234227740",
+                  "artifact_read_complete": false,
+                  "char_end": 40000,
+                  "char_start": 32000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_17a22c87b69b4fc64a2064f1",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_18c846269b63d95234227740",
+                  "artifact_read_complete": false,
+                  "char_end": 48000,
+                  "char_start": 40000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_4ba34507b855ad7b6b1c4f14",
+                  "registered": true,
+                  "succeeded": true
+                }
+              ],
+              "reading_decision": "read",
+              "remaining_read_chars": 48000,
+              "remaining_tool_calls": 6,
+              "stage": "complete",
+              "support_history": [
+                {
+                  "stage": "assess_card",
+                  "status": "partially_usable"
+                },
+                {
+                  "stage": "reassess_card",
+                  "status": "partially_usable"
+                }
+              ],
+              "transitions": [
+                "assess_card",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reassess_card",
+                "draft",
+                "complete"
+              ]
+            },
+            "highly_relevant_works": [
+              {
+                "card_ids": [
+                  "card_ccde62c3a893e16bfc434cd1"
+                ],
+                "evidence_ids": [
+                  "rev_ev_b210429301c02c50f5535dce",
+                  "rev_ev_736a105778944256c46e8f28",
+                  "rev_ev_306166fdc7dcabec85c5fc34",
+                  "rev_ev_e836e96052302413f9fd135b",
+                  "rev_ev_25e6df8afe21cad661b661b7"
+                ],
+                "relevance_reason": "已读摘要及正文片段可用于有限比较：该文明确描述分布式 GCN 训练中的顶点/矩阵分区、超图通信建模、按行非零数平衡计算负载，以及处理器间传输所需特征行的机制。已读材料未确认 Count-Min Sketch、最小堆或流式边按节点度数分配；也未确认分区后恢复高频节点缺失邻域或针对该类缺边的优化。正文仅部分读取，不能据此推断整篇文献未披露这些机制。\nF2：原文说明按邻接矩阵行分区，并依据非零列索引传输计算所需的特征行；超图模型以行非零数表示计算负载并平衡分区。但这些机制未说明依据节点度数为流式边决定子图归属，故该特征无法判断。\nF3：原文确认通过非阻塞点对点通信传输计算所需的特征行，并以超图连通割和分区权重处理通信量与计算负载平衡；但未确认分区后恢复缺失邻域或高频节点缺失边的机制，故无法判断该特征。",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              }
+            ],
+            "incomplete_reason": null,
+            "kind": "card_support",
+            "novelty_point_id": "sketch-dbh",
+            "reader_observations": [
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 8000,
+                "char_start": 0,
+                "namespace": "research_reference",
+                "read_id": "read_7ea2ede61c3848d948eaca6d",
+                "text_sha256": "16693176c81f7711e9dcb39097c238368c2af592b0780fbf0f1809072996d5e0",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 16000,
+                "char_start": 8000,
+                "namespace": "research_reference",
+                "read_id": "read_bc0249f9f4111030628c8292",
+                "text_sha256": "1120d8bad2cad45a0b1b553c95e20b7044f2e2e950b4cdcc8c7963ce2067f810",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 24000,
+                "char_start": 16000,
+                "namespace": "research_reference",
+                "read_id": "read_dfe72695efb4366fccb04ad0",
+                "text_sha256": "7fa45e81f1951481e1611a49ed49bfe9da3b2ae4db004075e923a72ed988eb00",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 32000,
+                "char_start": 24000,
+                "namespace": "research_reference",
+                "read_id": "read_f51e8dacaa6f421dc9e98172",
+                "text_sha256": "66639615ed647abb61ded1097d10afa6db73ae2fc46e05f723dba47bc3e9e00d",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 40000,
+                "char_start": 32000,
+                "namespace": "research_reference",
+                "read_id": "read_17a22c87b69b4fc64a2064f1",
+                "text_sha256": "0a16d943e4e7499c8d65f2f279b2ea4bd5c2a34499154eca7c0a83893123d206",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 48000,
+                "char_start": 40000,
+                "namespace": "research_reference",
+                "read_id": "read_4ba34507b855ad7b6b1c4f14",
+                "text_sha256": "c1a64359a9a4766768d08fd2fbb19d76718dfaa75a5388053cc679fce31778e8",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              }
+            ],
+            "review_evidence": [
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 8000,
+                "char_start": 0,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_b210429301c02c50f5535dce",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "16693176c81f7711e9dcb39097c238368c2af592b0780fbf0f1809072996d5e0",
+                  "utf8_bytes": 8044,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+                "read_id": "read_7ea2ede61c3848d948eaca6d",
+                "review_id": "review_6f585a16868aa57b2096",
+                "role": "extracted_text",
+                "source_record_id": "src_f0999e26c6200635c3a76b8b",
+                "version_label": "v1",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 16000,
+                "char_start": 8000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_736a105778944256c46e8f28",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "1120d8bad2cad45a0b1b553c95e20b7044f2e2e950b4cdcc8c7963ce2067f810",
+                  "utf8_bytes": 8087,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+                "read_id": "read_bc0249f9f4111030628c8292",
+                "review_id": "review_6f585a16868aa57b2096",
+                "role": "extracted_text",
+                "source_record_id": "src_f0999e26c6200635c3a76b8b",
+                "version_label": "v1",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 24000,
+                "char_start": 16000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_e34c127bdd49e0c8ed328213",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "7fa45e81f1951481e1611a49ed49bfe9da3b2ae4db004075e923a72ed988eb00",
+                  "utf8_bytes": 8016,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+                "read_id": "read_dfe72695efb4366fccb04ad0",
+                "review_id": "review_6f585a16868aa57b2096",
+                "role": "extracted_text",
+                "source_record_id": "src_f0999e26c6200635c3a76b8b",
+                "version_label": "v1",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 32000,
+                "char_start": 24000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_306166fdc7dcabec85c5fc34",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "66639615ed647abb61ded1097d10afa6db73ae2fc46e05f723dba47bc3e9e00d",
+                  "utf8_bytes": 8012,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+                "read_id": "read_f51e8dacaa6f421dc9e98172",
+                "review_id": "review_6f585a16868aa57b2096",
+                "role": "extracted_text",
+                "source_record_id": "src_f0999e26c6200635c3a76b8b",
+                "version_label": "v1",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 40000,
+                "char_start": 32000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_25e6df8afe21cad661b661b7",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "0a16d943e4e7499c8d65f2f279b2ea4bd5c2a34499154eca7c0a83893123d206",
+                  "utf8_bytes": 8263,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+                "read_id": "read_17a22c87b69b4fc64a2064f1",
+                "review_id": "review_6f585a16868aa57b2096",
+                "role": "extracted_text",
+                "source_record_id": "src_f0999e26c6200635c3a76b8b",
+                "version_label": "v1",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              },
+              {
+                "artifact_hash": "320b5e4c1011e98cdc2090f2175acac8fb640ece3fa0491441d8040a9dde6719",
+                "artifact_id": "parsed_18c846269b63d95234227740",
+                "char_end": 48000,
+                "char_start": 40000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_e836e96052302413f9fd135b",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "c1a64359a9a4766768d08fd2fbb19d76718dfaa75a5388053cc679fce31778e8",
+                  "utf8_bytes": 8007,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_ccde62c3a893e16bfc434cd1",
+                "read_id": "read_4ba34507b855ad7b6b1c4f14",
+                "review_id": "review_6f585a16868aa57b2096",
+                "role": "extracted_text",
+                "source_record_id": "src_f0999e26c6200635c3a76b8b",
+                "version_label": "v1",
+                "work_id": "wrk_c50fa5ff05d82358c6a7e94d"
+              }
+            ],
+            "status": "reviewed",
+            "supplement_request": {
+              "missing_aspects": [
+                "Count-Min Sketch 与最小堆的节点度数/高频节点维护机制",
+                "按节点度数为每条流式边分配子图的规则",
+                "分区后缺失邻域或高频节点缺失边的恢复机制"
+              ],
+              "reason": "当前正文仅部分读取；若需进一步比较，应核对后续正文是否讨论流式边分区、度数估计及分区后邻域修复。",
+              "suggested_focus": [
+                "继续读取正文中与图分区算法、负载均衡及邻域/边处理相关的后续部分"
+              ]
+            },
+            "support_reason": "已读摘要及正文片段可用于有限比较：该文明确描述分布式 GCN 训练中的顶点/矩阵分区、超图通信建模、按行非零数平衡计算负载，以及处理器间传输所需特征行的机制。已读材料未确认 Count-Min Sketch、最小堆或流式边按节点度数分配；也未确认分区后恢复高频节点缺失邻域或针对该类缺边的优化。正文仅部分读取，不能据此推断整篇文献未披露这些机制。",
+            "support_status": "partially_usable"
+          },
+          "status": "completed"
+        },
+        {
+          "card_id": "card_3ede435b1ac4a1e4d6ac64da",
+          "index": 3,
+          "novelty_point_id": "sketch-dbh",
+          "review": {
+            "execution_issues": [],
+            "feature_comparisons": [
+              {
+                "basis_type": "grounded_inference",
+                "evidence_refs": [
+                  "rev_ev_a76d775569114fc4550cfa4d",
+                  "rev_ev_d4880d32438de6b3a68f5e50",
+                  "rev_ev_5e56ebbee2577dd61bff3905"
+                ],
+                "feature_id": "F1",
+                "reason": "正文说明 CMS/CMS-CU 用于近似计数数据流项目，并以 sketch 估计重频项；这确认了 sketch 计数及重频检测这一部分关联。但已读内容没有确认对象是图节点度数，也未说明维护高频节点的最小堆，因此该特征的必要机制仍未完整确认。",
+                "relation": "partially_supported",
+                "source_context": "author_method",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "basis_type": "insufficient",
+                "evidence_refs": [],
+                "feature_id": "F2",
+                "reason": "已读正文讨论数据流项目计数及重频检测误差，没有说明依据节点度数将每条流式边分配到子图；现有材料不足以判断该分配机制。",
+                "relation": "unknown",
+                "source_context": "unknown",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "basis_type": "insufficient",
+                "evidence_refs": [],
+                "feature_id": "F3",
+                "reason": "已读材料聚焦 sketch 计数误差、重频检测及其配置，没有涉及图分区后的缺失邻域恢复、特征传输开销或边负载均衡机制，故无法判断该特征。",
+                "relation": "unknown",
+                "source_context": "unknown",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              }
+            ],
+            "harness_state": {
+              "material_catalog": [
+                {
+                  "artifact_id": "abs_8dcf683f102ced82856f139b",
+                  "content_extent": "full",
+                  "content_hash": "9fade336e0879ec1a45a6eb67ac6e8057f7f2bd324149e4692d84e75bbbffc84",
+                  "namespace": "research_reference",
+                  "readable": true,
+                  "readable_chars": 676,
+                  "role": "abstract",
+                  "section_hints": [],
+                  "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+                  "version_label": null,
+                  "work_id": "wrk_30adda59f96a4373d56bf0e8"
+                },
+                {
+                  "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                  "content_extent": "unknown",
+                  "content_hash": null,
+                  "namespace": "research_reference",
+                  "readable": true,
+                  "readable_chars": null,
+                  "role": "extracted_text",
+                  "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+                  "version_label": "v1",
+                  "work_id": "wrk_30adda59f96a4373d56bf0e8"
+                }
+              ],
+              "model_call_limit": 14,
+              "model_calls_used": 9,
+              "read_history": [
+                {
+                  "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                  "artifact_read_complete": false,
+                  "char_end": 8000,
+                  "char_start": 0,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_814fe69420173fd54256720c",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                  "artifact_read_complete": false,
+                  "char_end": 16000,
+                  "char_start": 8000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_59a5ec52bf468900e7cc7419",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                  "artifact_read_complete": false,
+                  "char_end": 24000,
+                  "char_start": 16000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_59357945911c36bbb909ce90",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                  "artifact_read_complete": false,
+                  "char_end": 32000,
+                  "char_start": 24000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_7ebed2f37803ef780a6141d4",
+                  "registered": true,
+                  "succeeded": true
+                },
+                {
+                  "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                  "artifact_read_complete": false,
+                  "char_end": 37183,
+                  "char_start": 32000,
+                  "max_chars": 8000,
+                  "namespace": "research_reference",
+                  "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+                  "registered": true,
+                  "succeeded": true
+                }
+              ],
+              "reading_decision": "read",
+              "remaining_read_chars": 56000,
+              "remaining_tool_calls": 7,
+              "stage": "complete",
+              "support_history": [
+                {
+                  "stage": "assess_card",
+                  "status": "partially_usable"
+                },
+                {
+                  "stage": "reassess_card",
+                  "status": "partially_usable"
+                }
+              ],
+              "transitions": [
+                "assess_card",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reading",
+                "decide_reading",
+                "reassess_card",
+                "draft",
+                "complete"
+              ]
+            },
+            "highly_relevant_works": [
+              {
+                "card_ids": [
+                  "card_3ede435b1ac4a1e4d6ac64da"
+                ],
+                "evidence_ids": [
+                  "ev_931a17acd145533871a6a702",
+                  "rev_ev_a76d775569114fc4550cfa4d",
+                  "rev_ev_d4880d32438de6b3a68f5e50",
+                  "rev_ev_5e56ebbee2577dd61bff3905",
+                  "rev_ev_0a57ec050a674c2e91479ec3",
+                  "rev_ev_ddf7fe2dea49c2488a1ddc6b"
+                ],
+                "relevance_reason": "已读摘要及正文片段可用于有限比较：该文明确分析 Count-Min Sketch 及其保守更新机制，并讨论其用于数据流重频项检测的误差估计；但已读材料未确认图节点度数与最小堆维护、按节点度数分配流式边至子图，或分区后的邻域恢复与特征传输优化机制。\nF1：正文说明 CMS/CMS-CU 用于近似计数数据流项目，并以 sketch 估计重频项；这确认了 sketch 计数及重频检测这一部分关联。但已读内容没有确认对象是图节点度数，也未说明维护高频节点的最小堆，因此该特征的必要机制仍未完整确认。",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              }
+            ],
+            "incomplete_reason": null,
+            "kind": "card_support",
+            "novelty_point_id": "sketch-dbh",
+            "reader_observations": [
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 8000,
+                "char_start": 0,
+                "namespace": "research_reference",
+                "read_id": "read_814fe69420173fd54256720c",
+                "text_sha256": "a258741b26b8bf6d5ec33d44192bc651c4af2d6d6dd24006d722b870c350eb2f",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 16000,
+                "char_start": 8000,
+                "namespace": "research_reference",
+                "read_id": "read_59a5ec52bf468900e7cc7419",
+                "text_sha256": "4b391f1a5c1e2dbcacd9796450c23d3e1bb3cbb0f85b2bec9e59fbaab29f7949",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 24000,
+                "char_start": 16000,
+                "namespace": "research_reference",
+                "read_id": "read_59357945911c36bbb909ce90",
+                "text_sha256": "0ab97cdb7133f374a350e8d60af15e094d5cac9e0822af03f9aabd76975ee642",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 32000,
+                "char_start": 24000,
+                "namespace": "research_reference",
+                "read_id": "read_7ebed2f37803ef780a6141d4",
+                "text_sha256": "e4b749c77607b10c56aeaa626ded137c7aefebc2faf5f58effcdd3f471b493be",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 37183,
+                "char_start": 32000,
+                "namespace": "research_reference",
+                "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+                "text_sha256": "f3ee87a5720fee382bf4194db6886029e79f9f27403759c0a2a19f37bbd29262",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              }
+            ],
+            "review_evidence": [
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 8000,
+                "char_start": 0,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_a76d775569114fc4550cfa4d",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "a258741b26b8bf6d5ec33d44192bc651c4af2d6d6dd24006d722b870c350eb2f",
+                  "utf8_bytes": 8032,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+                "read_id": "read_814fe69420173fd54256720c",
+                "review_id": "review_5f308b22bedaad2e6221",
+                "role": "extracted_text",
+                "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+                "version_label": "v1",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 16000,
+                "char_start": 8000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_d4880d32438de6b3a68f5e50",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "4b391f1a5c1e2dbcacd9796450c23d3e1bb3cbb0f85b2bec9e59fbaab29f7949",
+                  "utf8_bytes": 8004,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+                "read_id": "read_59a5ec52bf468900e7cc7419",
+                "review_id": "review_5f308b22bedaad2e6221",
+                "role": "extracted_text",
+                "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+                "version_label": "v1",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 24000,
+                "char_start": 16000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_5e56ebbee2577dd61bff3905",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "0ab97cdb7133f374a350e8d60af15e094d5cac9e0822af03f9aabd76975ee642",
+                  "utf8_bytes": 8022,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+                "read_id": "read_59357945911c36bbb909ce90",
+                "review_id": "review_5f308b22bedaad2e6221",
+                "role": "extracted_text",
+                "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+                "version_label": "v1",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 32000,
+                "char_start": 24000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_0a57ec050a674c2e91479ec3",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "e4b749c77607b10c56aeaa626ded137c7aefebc2faf5f58effcdd3f471b493be",
+                  "utf8_bytes": 8020,
+                  "characters": 8000
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+                "read_id": "read_7ebed2f37803ef780a6141d4",
+                "review_id": "review_5f308b22bedaad2e6221",
+                "role": "extracted_text",
+                "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+                "version_label": "v1",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              },
+              {
+                "artifact_hash": "8da4c95dbe5d970ec884a0c11049512c5aa17664f14fa31cfda904f3e1c619b2",
+                "artifact_id": "parsed_afd17d9a5ac54f2702dc8fb5",
+                "char_end": 37183,
+                "char_start": 32000,
+                "content_extent": "partial",
+                "evidence_id": "rev_ev_ddf7fe2dea49c2488a1ddc6b",
+                "exact_quote": {
+                  "_omitted": "source_text",
+                  "sha256": "f3ee87a5720fee382bf4194db6886029e79f9f27403759c0a2a19f37bbd29262",
+                  "utf8_bytes": 5220,
+                  "characters": 5183
+                },
+                "namespace": "research_reference",
+                "novelty_point_id": "sketch-dbh",
+                "origin_card_id": "card_3ede435b1ac4a1e4d6ac64da",
+                "read_id": "read_dc79b9b93e1b2d2b90d9c13e",
+                "review_id": "review_5f308b22bedaad2e6221",
+                "role": "extracted_text",
+                "source_record_id": "src_428dcb3f06c4c6497f2c7d9a",
+                "version_label": "v1",
+                "work_id": "wrk_30adda59f96a4373d56bf0e8"
+              }
+            ],
+            "status": "reviewed",
+            "supplement_request": {
+              "missing_aspects": [
+                "是否以 Count-Min Sketch 估计图节点度数并维护高频节点最小堆",
+                "是否依据节点度数决定流式边的子图归属",
+                "分区后如何恢复高频节点缺失边或邻域，以及如何降低特征传输开销并改善边负载不均"
+              ],
+              "reason": "当前已读正文片段主要涉及 Count-Min Sketch 的计数与误差分析，图流分区及分布式图训练机制仍缺少可比较依据。",
+              "suggested_focus": [
+                "查阅该参考文献中是否存在图流、图分区或分布式图训练的相关正文；若全文确无相关内容，再以其他直接讨论这些机制的文献补充比较"
+              ]
+            },
+            "support_reason": "已读摘要及正文片段可用于有限比较：该文明确分析 Count-Min Sketch 及其保守更新机制，并讨论其用于数据流重频项检测的误差估计；但已读材料未确认图节点度数与最小堆维护、按节点度数分配流式边至子图，或分区后的邻域恢复与特征传输优化机制。",
+            "support_status": "partially_usable"
+          },
+          "status": "completed"
+        }
+      ],
+      "execution_issues": []
+    }
+  ]
+}

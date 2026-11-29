@@ -1,0 +1,68 @@
+{
+  "purpose": "Non-generative model availability probes during six amended K16 transport failures",
+  "probe": {
+    "method": "GET",
+    "url": "https://api.openai.com/v1/models/gpt-6-luna",
+    "generation_requests": 0,
+    "documents_sent": 0,
+    "provider_usage_records": 0
+  },
+  "observations": [
+    {
+      "finished_utc": "2026-11-29T15:11:34.009234+00:00",
+      "working_directory": "source worktree",
+      "client": "requests",
+      "http_status": 200,
+      "expected_model_id_returned": true
+    },
+    {
+      "finished_utc": "2026-11-29T15:41:42.421595+00:00",
+      "working_directory": "independent experiment worktree",
+      "client": "urllib.request (production Python HTTP transport)",
+      "http_status": null,
+      "exception": "URLError",
+      "tls_error": "UNEXPECTED_EOF_WHILE_READING",
+      "phase": "TLS transport before an HTTP response"
+    },
+    {
+      "finished_utc": "2026-11-29T15:42:01.076200+00:00",
+      "working_directory": "independent experiment worktree",
+      "client": "requests",
+      "http_status": null,
+      "exception": "SSLError",
+      "tls_error": "EOF",
+      "phase": "TLS transport before an HTTP response"
+    },
+    {
+      "started_utc": "2026-11-29T15:43:42.014052+00:00",
+      "finished_utc": "2026-11-29T15:43:42.972520+00:00",
+      "working_directory": "source worktree",
+      "client": "requests",
+      "http_status": 200,
+      "expected_model_id_returned": true
+    },
+    {
+      "started_utc": "2026-11-29T15:43:57.353744+00:00",
+      "finished_utc": "2026-11-29T15:43:58.454218+00:00",
+      "working_directory": "independent experiment worktree",
+      "client": "urllib.request (production Python HTTP transport)",
+      "http_status": 200,
+      "expected_model_id_returned": true
+    },
+    {
+      "started_utc": "2026-11-29T15:44:30.867193+00:00",
+      "finished_utc": "2026-11-29T15:44:31.936659+00:00",
+      "working_directory": "independent experiment worktree",
+      "client": "urllib.request (production Python HTTP transport)",
+      "http_status": 200,
+      "expected_model_id_returned": true
+    }
+  ],
+  "controls": [
+    "Same WSL distribution, Linux user, project Python environment, official endpoint, existing project credential and explicitly approved WSL operation.",
+    "Each client used its normal trust-store and routing behavior, including inherited proxy settings.",
+    "The successful repeat of the first GET reused that invocation's original working directory; production urllib also succeeded from the experiment worktree."
+  ],
+  "interpretation": "The two clients both encountered a TLS interruption and later received the expected model ID. The probes establish a transient transport failure on the configured route. They do not identify which hop terminated TLS or certify that a future generation request will complete.",
+  "actual_bill": null
+}

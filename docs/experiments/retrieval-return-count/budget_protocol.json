@@ -1,0 +1,197 @@
+{
+  "experiment_id": "retrieval-return-count-20261129",
+  "currency": "RMB",
+  "usd_to_rmb": 7.2,
+  "user_cap": "absent",
+  "user_cap_sources": {},
+  "phase": "main",
+  "pilot_reservation_cap": "45.2984832",
+  "active_reservation_cap": "104.999530500",
+  "max_request_bytes": 1050000,
+  "max_output_tokens": 8192,
+  "max_attempts_per_run": 320,
+  "pilot_cost_basis": {
+    "pilot_runs": 6,
+    "aggregate_slots_per_run": 64,
+    "reference_request_bytes": 98304,
+    "reference_output_limit": 8192,
+    "previous_researcher_only_calls": 309,
+    "previous_runs": 14,
+    "rationale": "64 slots is about 3x 22.1 previous Researcher calls. Each 96 KiB serialized request and full Reviewer output allowance funds an aggregate stopping threshold; actual reservations use each request's bytes and output limit. Slots are transferable across pilot cells."
+  },
+  "reservation_rule": "UTF-8 request bytes at worst applicable input/cache-write rate plus bounded output. Long pricing tier applies above 272000 bytes for reservations and 272000 measured input tokens for usage. No released reservations (including failures).",
+  "calibration_rule": "after six completed pilot runs, compute 1.25*(all incurred + maximum complete pilot run * remaining physical runs), separately for usage estimate and conservative reserve. Unknown usage uses full reservation in forecast. Compare both to existing user cap before advancing.",
+  "fee_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+  "checked_at": "2026-11-29",
+  "pricing_hash": "b16650facb486c5c32b7784dd8aace0258835d87bfccd268ed93141ff12b50cb",
+  "paid_api": "OpenAI Chat Completions",
+  "requested_service_tier": "default",
+  "prices_usd_per_million": {
+    "default": {
+      "input": 0.1,
+      "read": 0.01,
+      "write": 0.125,
+      "output": 0.5
+    },
+    "long": {
+      "input": 0.2,
+      "read": 0.02,
+      "write": 0.25,
+      "output": 0.75
+    }
+  },
+  "calibration": {
+    "pilot": {
+      "dev-01-A-f0dd633acfba-r1": {
+        "attempts": 10,
+        "dispatched": 10,
+        "not_dispatched": 0,
+        "unknown_charge_calls": 0,
+        "known_charge": 0.0351972,
+        "unknown_charge_reserve": 0.0,
+        "reserved_charge": 0.3007719
+      },
+      "dev-01-A-28f070224ac2-r1": {
+        "attempts": 18,
+        "dispatched": 18,
+        "not_dispatched": 0,
+        "unknown_charge_calls": 0,
+        "known_charge": 0.09137992,
+        "unknown_charge_reserve": 0.0,
+        "reserved_charge": 0.67203
+      },
+      "dev-01-A-cac7981fc131-r1-t2": {
+        "attempts": 38,
+        "dispatched": 38,
+        "not_dispatched": 0,
+        "unknown_charge_calls": 0,
+        "known_charge": 0.52833324,
+        "unknown_charge_reserve": 0.0,
+        "reserved_charge": 3.0772863
+      },
+      "dev-01-FB4-68c3d6d1fbc6-r1": {
+        "attempts": 10,
+        "dispatched": 10,
+        "not_dispatched": 0,
+        "unknown_charge_calls": 0,
+        "known_charge": 0.0358272,
+        "unknown_charge_reserve": 0.0,
+        "reserved_charge": 0.3026646
+      },
+      "dev-01-FB4-1ca253a84a52-r1": {
+        "attempts": 18,
+        "dispatched": 18,
+        "not_dispatched": 0,
+        "unknown_charge_calls": 0,
+        "known_charge": 0.09288187,
+        "unknown_charge_reserve": 0.0,
+        "reserved_charge": 0.6776109
+      },
+      "dev-01-FB4-0afd9e85cd06-r1": {
+        "attempts": 44,
+        "dispatched": 44,
+        "not_dispatched": 0,
+        "unknown_charge_calls": 0,
+        "known_charge": 0.40621298,
+        "unknown_charge_reserve": 0.0,
+        "reserved_charge": 2.5147224
+      }
+    },
+    "prior_actual": {
+      "attempts": 171,
+      "dispatched": 171,
+      "not_dispatched": 0,
+      "unknown_charge_calls": 1,
+      "known_charge": 1.67714627,
+      "unknown_charge_reserve": 0.0975087,
+      "reserved_charge": 10.1447532
+    },
+    "remaining_runs": 24,
+    "margin": 1.25,
+    "predicted_total_usage_rmb": "18.0683159125",
+    "predicted_total_reservations_rmb": "104.999530500",
+    "can_continue": true,
+    "per_k_observed_run_maxima_rmb": {
+      "4": {
+        "complete_pilot_runs": 2,
+        "max_charge_including_unknown_reserve": 0.0358272,
+        "max_reservation": 0.3026646
+      },
+      "8": {
+        "complete_pilot_runs": 2,
+        "max_charge_including_unknown_reserve": 0.09288187,
+        "max_reservation": 0.6776109
+      },
+      "16": {
+        "complete_pilot_runs": 2,
+        "max_charge_including_unknown_reserve": 0.52833324,
+        "max_reservation": 3.0772863
+      }
+    }
+  },
+  "seed": {
+    "sent": false,
+    "field_reported": false
+  },
+  "ceilings": {
+    "context_count": "no official preflight tokenizer; verify input at provider usage; conservative UTF-8 byte fence applies before dispatch",
+    "candidates": [
+      8,
+      16
+    ],
+    "researcher_turns": [
+      48,
+      100
+    ],
+    "researcher_tools": [
+      30,
+      65
+    ],
+    "researcher_db": [
+      4,
+      17
+    ],
+    "researcher_reader": [
+      26,
+      48
+    ],
+    "researcher_read_chars": [
+      192000,
+      384000
+    ],
+    "researcher_reason": "one discovery plus at most 16 separate full-text acquisitions, 16 abstracts + 32 full-text reads, same profile for every K. Baseline visible cap 8 cannot test K=16.",
+    "reviewer_steps": [
+      14,
+      14
+    ],
+    "reviewer_tools": [
+      12,
+      12
+    ],
+    "reviewer_chars": [
+      96000,
+      96000
+    ],
+    "reviewer_timeout_seconds": 240,
+    "point_summary_timeout_seconds": 180,
+    "point_summary_calls": 6,
+    "point_summary_rechecks": 2,
+    "point_summary_recheck_chars": 32000,
+    "runtime_model_calls": [
+      210,
+      320
+    ],
+    "runtime_reason": "validated Luna profile 320 across all roles, one research round",
+    "physical_provider_requests": [
+      48,
+      96
+    ],
+    "per_stage_provider_limits": {
+      "run_research_task": 16,
+      "validate_evidence": 40
+    },
+    "context_window_tokens": 1050000,
+    "researcher_max_output_tokens": 4096,
+    "reviewer_max_output_tokens": 8192
+  }
+}

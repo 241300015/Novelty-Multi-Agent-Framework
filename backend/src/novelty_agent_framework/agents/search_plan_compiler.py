@@ -470,6 +470,7 @@ def build_fallback_chain(
     if protected - by_id.keys():
         raise SearchPlanCompilationError("保护概念引用了未定义概念")
     chain: list[FallbackVariant] = []
+    independent = plan.is_independent_routes
     for strategy in plan.strategies:
         ids = CONCEPT_ID_PATTERN.findall(strategy.expression)
         chain.append(
@@ -482,6 +483,8 @@ def build_fallback_chain(
                 use_exclude=strategy.use_exclude,
             )
         )
+        if independent:
+            continue
         if strategy.level == "broad":
             chain.append(
                 FallbackVariant(

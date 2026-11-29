@@ -51,15 +51,17 @@ class RunModelBudget:
         with self._lock:
             if event.phase == "START":
                 payload = event.request_payload
-                if not isinstance(payload, dict) or not isinstance(payload.get("max_tokens"), int):
-                    raise ModelCallBudgetExceeded("run budget requires a bounded max_tokens payload")
+                max_output = (payload.get("max_completion_tokens", payload.get("max_tokens"))
+                              if isinstance(payload, dict) else None)
+                if type(max_output) is not int or max_output < 1:
+                    raise ModelCallBudgetExceeded("run budget requires a bounded output token limit")
                 rates, _ = self.pricing._select_rates(self.pricing.models.get(event.model), event.started_at)
                 if rates is None:
                     raise ModelCallBudgetExceeded("run budget has no price for this model")
                 body = json.dumps(payload, ensure_ascii=False).encode()
                 # UTF-8 byte count is a conservative input-token estimate for this model family.
                 reserve = (Decimal(len(body)) * Decimal(str(rates["input"]))
-                           + Decimal(payload["max_tokens"]) * Decimal(str(rates["output"]))) \
+                           + Decimal(max_output) * Decimal(str(rates["output"]))) \
                           / Decimal(self.pricing.unit_tokens)
                 if ((self.max_attempts is not None and len(self._attempts) >= self.max_attempts)
                         or self._reserved + reserve > self.cap_rmb):
@@ -69,7 +71,7 @@ class RunModelBudget:
                     "model": event.model,
                     "payload_sha256": hashlib.sha256(body).hexdigest(),
                     "request_bytes": len(body),
-                    "max_output_tokens": payload["max_tokens"],
+                    "max_output_tokens": max_output,
                     "reserved_rmb": float(reserve),
                     "started_at": event.started_at.isoformat(),
                     "status": "reserved_billing_unknown",

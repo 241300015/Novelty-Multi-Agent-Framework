@@ -1,0 +1,111 @@
+"""One model call for an initial or follow-up literature search plan."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from backend.env import ChatMessage, PromptLibrary
+
+from ..core.failure_classification import model_failure_code, output_failure_code
+from ..core.runtime_artifacts import current_runtime_artifacts
+from ..schemas import NoveltyPoint, ResearchTask, SearchPlan
+from ..schemas.search_routes import RouteDraftSet
+from .search_planner import SearchPlannerAgent, SearchPlannerExhaustedError
+
+
+class IndependentSearchPlannerAgent(SearchPlannerAgent):
+    async def _plan(
+        self, point: NoveltyPoint, task: ResearchTask, *, use_async_client: bool,
+    ) -> SearchPlan:
+        if task.novelty_point_id != point.point_id:
+            raise ValueError("ResearchTask.novelty_point_id must match NoveltyPoint.point_id")
+
+        runtime = current_runtime_artifacts()
+
+        def record(step, payload):
+            if runtime is not None:
+                runtime.record_planner_event({
+                    "point_id": point.point_id, "task_id": task.task_id,
+                    "task_attempt": task.attempt, "attempt": 1,
+                    "strategy_mode": "independent_routes", "step": step, "payload": payload,
+                })
+
+        payload = _route_input(point, task)
+        prompts = self._prompts or PromptLibrary(Path(__file__).parents[1] / "prompts")
+        rendered = prompts.render(
+            self.prompt_name,
+            payload=json.dumps(payload, ensure_ascii=False),
+            schema=json.dumps(RouteDraftSet.model_json_schema(), ensure_ascii=False),
+        )
+        messages = [ChatMessage(role="system", content=rendered.system),
+                    ChatMessage(role="user", content=rendered.user)]
+        record("prepared_input", payload)
+        phase = "model_call"
+        try:
+            client = self._client()
+            options = self._call_options("")
+            response = (await client.acomplete(messages, options=options) if use_async_client
+                        else client.complete(messages, options=options))
+            phase = "draft_validation"
+            data = self._parse_model_response(response)
+            record("parsed_model_json", data)
+            plan = RouteDraftSet.model_validate(data).bind(task)
+        except Exception as exc:
+            code = (model_failure_code(exc) if phase == "model_call" else output_failure_code(exc))
+            event = {"attempt": 1, "node": phase, "code": code.value, "action": "stop",
+                     "terminal_reason": "single_call", "issues": [{"detail": str(exc)}]}
+            error = SearchPlannerExhaustedError(
+                novelty_point_id=point.point_id, task_id=task.task_id, attempts=1,
+                last_error=str(exc), failure_category=phase, code=code,
+                terminal_reason="single_call", history=[event],
+            )
+            record("planning_terminated", error.audit)
+            raise error from exc
+        record("compiled_plan", plan)
+        return plan
+
+
+def _route_input(point: NoveltyPoint, task: ResearchTask) -> dict:
+    claim, features = point.claim, point.technical_features
+    if task.language == "en":
+        claim = point.claim_en or claim
+        if len(point.technical_features_en) == len(features):
+            features = point.technical_features_en
+    payload = {
+        "novelty_point": {"claim": claim, "technical_features": features},
+        "task": {"language": task.language, "description": task.description,
+                 "task_type": task.task_type},
+    }
+    if task.supplement_context:
+        payload["follow_up"] = _follow_up_facts(task.supplement_context)
+    return payload
+
+
+def _follow_up_facts(context: dict) -> dict:
+    """Give the planner search outcomes and evidence gaps from Coordinator."""
+    def fields(value, *keys):
+        if not isinstance(value, dict):
+            return {}
+        return {key: value[key] for key in keys if key in value}
+
+    def records(value):
+        return [item for item in value if isinstance(item, dict)] if isinstance(value, list) else []
+
+    attempts = []
+    for attempt in records(context.get("previous_attempts")):
+        previous = fields(attempt, "task_type", "language", "description", "status", "attempt",
+                          "produced_card_count", "failure_codes")
+        previous["searches"] = [
+            fields(search, "source_id", "query", "status", "candidate_count")
+            for search in records(attempt.get("searches"))
+        ]
+        attempts.append(previous)
+    return {
+        **fields(context, "legacy_raw_context"),
+        "decision": fields(context.get("decision"), "action", "reason", "review_reason",
+                           "trigger_codes", "missing_feature_ids", "missing_aspects", "suggested_focus"),
+        "previous_attempts": attempts,
+        "count_gaps": [fields(gap, "required_card_count", "valid_card_count")
+                       for gap in records(context.get("count_gaps"))],
+    }

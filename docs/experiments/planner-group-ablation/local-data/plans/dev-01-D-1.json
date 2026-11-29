@@ -1,0 +1,257 @@
+{
+  "case": "dev-01",
+  "arm": "D",
+  "replicate": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T09:44:19.394825+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one or more concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": true,
+  "response": {
+    "id": "chatcmpl-f70edb46d1fc47e095efeb22b68e9e65",
+    "object": "chat.completion",
+    "created": 1795945459,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"purpose\": \"Cutting images into fixed-size patches and using global self-attention mechanism in Transformers for image classification.\",\n      \"verify_on_read\": \"image patching, fixed-size blocks, global self-attention, transformer, image classification\",\n      \"concepts\": [\n        [\"image patching\", \"fixed-size blocks\"],\n        [\"global self-attention\", \"transformer\"],\n        [\"image classification\"]\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"purpose\": \"Using self-attention mechanisms in neural networks for image processing tasks.\",\n      \"verify_on_read\": \"self-attention mechanism, neural network, image processing, feature extraction\",\n      \"concepts\": [\n        [\"self-attention mechanism\", \"global self-attention\"],\n        [\"neural network\", \"transformer\"],\n        [\"image processing\", \"image classification\"]\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"purpose\": \"Representing image patches as tokens for modeling their relationships using attention mechanisms.\",\n      \"verify_on_read\": \"token representation, image patches, attention mechanism, relationship modeling\",\n      \"concepts\": [\n        [\"token representation\", \"patch embedding\"],\n        [\"image patches\", \"image blocks\"],\n        [\"attention mechanism\", \"self-attention\"]\n      ]\n    }\n  ]\n}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 731,
+      "total_tokens": 1019,
+      "completion_tokens": 288,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "usage": {
+    "prompt_tokens": 731,
+    "total_tokens": 1019,
+    "completion_tokens": 288,
+    "prompt_tokens_details": null
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "Cutting images into fixed-size patches and using global self-attention mechanism in Transformers for image classification.",
+        "verify_on_read": "image patching, fixed-size blocks, global self-attention, transformer, image classification",
+        "concepts": [
+          [
+            "image patching",
+            "fixed-size blocks"
+          ],
+          [
+            "global self-attention",
+            "transformer"
+          ],
+          [
+            "image classification"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "Using self-attention mechanisms in neural networks for image processing tasks.",
+        "verify_on_read": "self-attention mechanism, neural network, image processing, feature extraction",
+        "concepts": [
+          [
+            "self-attention mechanism",
+            "global self-attention"
+          ],
+          [
+            "neural network",
+            "transformer"
+          ],
+          [
+            "image processing",
+            "image classification"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "Representing image patches as tokens for modeling their relationships using attention mechanisms.",
+        "verify_on_read": "token representation, image patches, attention mechanism, relationship modeling",
+        "concepts": [
+          [
+            "token representation",
+            "patch embedding"
+          ],
+          [
+            "image patches",
+            "image blocks"
+          ],
+          [
+            "attention mechanism",
+            "self-attention"
+          ]
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dev-01",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "image patching",
+        "terms": [
+          "image patching",
+          "fixed-size blocks"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "global self-attention",
+        "terms": [
+          "global self-attention",
+          "transformer"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "image classification",
+        "terms": [
+          "image classification"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "self-attention mechanism",
+        "terms": [
+          "self-attention mechanism",
+          "global self-attention"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "neural network",
+        "terms": [
+          "neural network",
+          "transformer"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "image processing",
+        "terms": [
+          "image processing",
+          "image classification"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C7",
+        "name": "token representation",
+        "terms": [
+          "token representation",
+          "patch embedding"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C8",
+        "name": "image patches",
+        "terms": [
+          "image patches",
+          "image blocks"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C9",
+        "name": "attention mechanism",
+        "terms": [
+          "attention mechanism",
+          "self-attention"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2 AND C3",
+        "description": "Cutting images into fixed-size patches and using global self-attention mechanism in Transformers for image classification.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "image patching, fixed-size blocks, global self-attention, transformer, image classification"
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C4 AND C5 AND C6",
+        "description": "Using self-attention mechanisms in neural networks for image processing tasks.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "self-attention mechanism, neural network, image processing, feature extraction"
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C7 AND C8 AND C9",
+        "description": "Representing image patches as tokens for modeling their relationships using attention mechanisms.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "token representation, image patches, attention mechanism, relationship modeling"
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "seconds": 7.008
+}

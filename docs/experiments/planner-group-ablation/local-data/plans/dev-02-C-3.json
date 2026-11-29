@@ -1,0 +1,199 @@
+{
+  "case": "dev-02",
+  "arm": "C",
+  "replicate": 3,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T09:45:38.464813+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one to four concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"适配预训练语言模型时冻结原有权重矩阵 W₀，在 Transformer 的线性投影中，用两个可训练矩阵的乘积 BA 表示低秩加性权重更新，使有效权重变为 W₀ + BA。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 4, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": true,
+  "response": {
+    "id": "chatcmpl-ff73aa65b02d42749c5d418724a029ce",
+    "object": "chat.completion",
+    "created": 1795945538,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"purpose\": \"Freezing original weight matrix W₀ during fine-tuning of pre-trained language models\",\n      \"verify_on_read\": \"fine-tuning pre-trained language model with frozen original weights\",\n      \"concepts\": [\n        [\"fine-tuning pre-trained language model\"],\n        [\"freezing original weight matrix W₀\"]\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"purpose\": \"Using low-rank additive weight updates in linear projections of Transformer models\",\n      \"verify_on_read\": \"low-rank additive weight updates in linear projections of Transformer models\",\n      \"concepts\": [\n        [\"low-rank additive weight updates\"],\n        [\"linear projections of Transformer models\"]\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"purpose\": \"Representing weight updates using multiplication of two trainable matrices in neural network training\",\n      \"verify_on_read\": \"multiplication of two trainable matrices for weight updates in neural network training\",\n      \"concepts\": [\n        [\"multiplication of two trainable matrices\"],\n        [\"weight updates in neural network training\"]\n      ]\n    }\n  ]\n}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 749,
+      "total_tokens": 999,
+      "completion_tokens": 250,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "usage": {
+    "prompt_tokens": 749,
+    "total_tokens": 999,
+    "completion_tokens": 250,
+    "prompt_tokens_details": null
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "Freezing original weight matrix W₀ during fine-tuning of pre-trained language models",
+        "verify_on_read": "fine-tuning pre-trained language model with frozen original weights",
+        "concepts": [
+          [
+            "fine-tuning pre-trained language model"
+          ],
+          [
+            "freezing original weight matrix W₀"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "Using low-rank additive weight updates in linear projections of Transformer models",
+        "verify_on_read": "low-rank additive weight updates in linear projections of Transformer models",
+        "concepts": [
+          [
+            "low-rank additive weight updates"
+          ],
+          [
+            "linear projections of Transformer models"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "Representing weight updates using multiplication of two trainable matrices in neural network training",
+        "verify_on_read": "multiplication of two trainable matrices for weight updates in neural network training",
+        "concepts": [
+          [
+            "multiplication of two trainable matrices"
+          ],
+          [
+            "weight updates in neural network training"
+          ]
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dev-02",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "fine-tuning pre-trained language model",
+        "terms": [
+          "fine-tuning pre-trained language model"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "freezing original weight matrix W₀",
+        "terms": [
+          "freezing original weight matrix W₀"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "low-rank additive weight updates",
+        "terms": [
+          "low-rank additive weight updates"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "linear projections of Transformer models",
+        "terms": [
+          "linear projections of Transformer models"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "multiplication of two trainable matrices",
+        "terms": [
+          "multiplication of two trainable matrices"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "weight updates in neural network training",
+        "terms": [
+          "weight updates in neural network training"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2",
+        "description": "Freezing original weight matrix W₀ during fine-tuning of pre-trained language models",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "fine-tuning pre-trained language model with frozen original weights"
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C3 AND C4",
+        "description": "Using low-rank additive weight updates in linear projections of Transformer models",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "low-rank additive weight updates in linear projections of Transformer models"
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C5 AND C6",
+        "description": "Representing weight updates using multiplication of two trainable matrices in neural network training",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "multiplication of two trainable matrices for weight updates in neural network training"
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "seconds": 5.732
+}

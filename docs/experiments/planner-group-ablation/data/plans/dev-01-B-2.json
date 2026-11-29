@@ -1,0 +1,268 @@
+{
+  "case": "dev-01",
+  "arm": "B",
+  "replicate": 2,
+  "started": "2026-11-29T09:33:21.716301+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one to three concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 3, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": true,
+  "response": {
+    "id": "chatcmpl-EpVZaXbcPorc2ZN0I8FNHJcGxtQgN",
+    "object": "chat.completion",
+    "created": 1795944802,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"purpose\":\"Find earlier work that applies the Vision Transformer approach to whole-image classification: convert fixed-size image patches into tokens and use Transformer self-attention to model relationships among them.\",\"verify_on_read\":\"Check that the method splits the input image into fixed-size patches, linearly projects flattened patches into tokens, processes them with Transformer self-attention, and predicts an image-level class.\",\"concepts\":[[\"vision transformer\"],[\"image classification\"],[\"image patches\",\"patch embeddings\"]]},{\"level\":\"similar_mechanism\",\"purpose\":\"Find work establishing the operation of projecting image patches into tokens and using global self-attention to model relationships among those tokens, even when the task is not image classification.\",\"verify_on_read\":\"Check how image regions or patches are represented as tokens, whether a linear projection is used, and whether self-attention connects tokens globally rather than only locally. Note the task and whether the mechanism transfers to whole-image classification.\",\"concepts\":[[\"image patches\",\"image tokens\"],[\"self-attention\"],[\"linear projection\",\"patch embedding\"]]},{\"level\":\"similar_effect\",\"purpose\":\"Find alternative methods that relate spatial regions across an image to produce a whole-image classification, providing evidence for the effect of modeling inter-region relationships without requiring patch-token Transformers.\",\"verify_on_read\":\"Check whether the method aggregates information across spatial regions or models their relationships, and whether this supports a single image-level classification. Record the alternative mechanism and how its region-level interactions differ from global Transformer self-attention.\",\"concepts\":[[\"image classification\"],[\"spatial relationships\",\"region relationships\"],[\"non-local neural networks\",\"graph neural networks\"]]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 737,
+      "completion_tokens": 337,
+      "total_tokens": 1074,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "usage": {
+    "prompt_tokens": 737,
+    "completion_tokens": 337,
+    "total_tokens": 1074,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "Find earlier work that applies the Vision Transformer approach to whole-image classification: convert fixed-size image patches into tokens and use Transformer self-attention to model relationships among them.",
+        "verify_on_read": "Check that the method splits the input image into fixed-size patches, linearly projects flattened patches into tokens, processes them with Transformer self-attention, and predicts an image-level class.",
+        "concepts": [
+          [
+            "vision transformer"
+          ],
+          [
+            "image classification"
+          ],
+          [
+            "image patches",
+            "patch embeddings"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "Find work establishing the operation of projecting image patches into tokens and using global self-attention to model relationships among those tokens, even when the task is not image classification.",
+        "verify_on_read": "Check how image regions or patches are represented as tokens, whether a linear projection is used, and whether self-attention connects tokens globally rather than only locally. Note the task and whether the mechanism transfers to whole-image classification.",
+        "concepts": [
+          [
+            "image patches",
+            "image tokens"
+          ],
+          [
+            "self-attention"
+          ],
+          [
+            "linear projection",
+            "patch embedding"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "Find alternative methods that relate spatial regions across an image to produce a whole-image classification, providing evidence for the effect of modeling inter-region relationships without requiring patch-token Transformers.",
+        "verify_on_read": "Check whether the method aggregates information across spatial regions or models their relationships, and whether this supports a single image-level classification. Record the alternative mechanism and how its region-level interactions differ from global Transformer self-attention.",
+        "concepts": [
+          [
+            "image classification"
+          ],
+          [
+            "spatial relationships",
+            "region relationships"
+          ],
+          [
+            "non-local neural networks",
+            "graph neural networks"
+          ]
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dev-01",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "vision transformer",
+        "terms": [
+          "vision transformer"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "image classification",
+        "terms": [
+          "image classification"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "image patches",
+        "terms": [
+          "image patches",
+          "patch embeddings"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "image patches",
+        "terms": [
+          "image patches",
+          "image tokens"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "self-attention",
+        "terms": [
+          "self-attention"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "linear projection",
+        "terms": [
+          "linear projection",
+          "patch embedding"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C7",
+        "name": "image classification",
+        "terms": [
+          "image classification"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C8",
+        "name": "spatial relationships",
+        "terms": [
+          "spatial relationships",
+          "region relationships"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C9",
+        "name": "non-local neural networks",
+        "terms": [
+          "non-local neural networks",
+          "graph neural networks"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2 AND C3",
+        "description": "Find earlier work that applies the Vision Transformer approach to whole-image classification: convert fixed-size image patches into tokens and use Transformer self-attention to model relationships among them.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check that the method splits the input image into fixed-size patches, linearly projects flattened patches into tokens, processes them with Transformer self-attention, and predicts an image-level class."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C4 AND C5 AND C6",
+        "description": "Find work establishing the operation of projecting image patches into tokens and using global self-attention to model relationships among those tokens, even when the task is not image classification.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check how image regions or patches are represented as tokens, whether a linear projection is used, and whether self-attention connects tokens globally rather than only locally. Note the task and whether the mechanism transfers to whole-image classification."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C7 AND C8 AND C9",
+        "description": "Find alternative methods that relate spatial regions across an image to produce a whole-image classification, providing evidence for the effect of modeling inter-region relationships without requiring patch-token Transformers.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether the method aggregates information across spatial regions or models their relationships, and whether this supports a single image-level classification. Record the alternative mechanism and how its region-level interactions differ from global Transformer self-attention."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "seconds": 3.609
+}

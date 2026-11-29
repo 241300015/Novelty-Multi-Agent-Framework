@@ -1,0 +1,228 @@
+{
+  "case": "dev-02",
+  "arm": "A",
+  "replicate": 2,
+  "started": "2026-11-29T09:33:35.237769+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one or two concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"适配预训练语言模型时冻结原有权重矩阵 W₀，在 Transformer 的线性投影中，用两个可训练矩阵的乘积 BA 表示低秩加性权重更新，使有效权重变为 W₀ + BA。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 2, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": true,
+  "response": {
+    "id": "chatcmpl-EpVZn5rioEbAE5EumLdrBY5J73sGm",
+    "object": "chat.completion",
+    "created": 1795944815,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"purpose\":\"Find earlier work applying low-rank adaptation to pretrained language models by adding a trainable low-rank update to existing Transformer linear projections.\",\"verify_on_read\":\"Check that pretrained weights are frozen, the update is parameterized as a product of two trainable low-rank matrices (such as BA), and the effective projection weight is the original weight plus that update.\",\"concepts\":[[\"low-rank adaptation\",\"LoRA\"],[\"pretrained language models\",\"Transformer\"]]},{\"level\":\"similar_mechanism\",\"purpose\":\"Find work using low-rank matrix factorization as an additive update to a frozen weight matrix, regardless of the task or the method name used by its authors.\",\"verify_on_read\":\"Check whether the method leaves the base matrix fixed and learns a low-rank product added to it; note the matrix being updated, factor dimensions, and whether the operation is applied to linear or projection layers.\",\"concepts\":[[\"low-rank update\",\"low-rank matrix factorization\"],[\"frozen weights\",\"fixed weights\"]]},{\"level\":\"similar_effect\",\"purpose\":\"Find alternative parameter-efficient fine-tuning methods that adapt pretrained models while retaining most original parameters, providing a comparable effect without requiring an additive low-rank matrix update.\",\"verify_on_read\":\"Check which parameters remain fixed and which are trained, how the method changes model behavior, and whether it achieves adaptation with fewer trainable parameters than full fine-tuning; distinguish its mechanism from additive low-rank updates.\",\"concepts\":[[\"parameter-efficient fine-tuning\",\"efficient fine-tuning\"],[\"pretrained language models\",\"Transformer\"]]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 751,
+      "completion_tokens": 336,
+      "total_tokens": 1087,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "usage": {
+    "prompt_tokens": 751,
+    "completion_tokens": 336,
+    "total_tokens": 1087,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "Find earlier work applying low-rank adaptation to pretrained language models by adding a trainable low-rank update to existing Transformer linear projections.",
+        "verify_on_read": "Check that pretrained weights are frozen, the update is parameterized as a product of two trainable low-rank matrices (such as BA), and the effective projection weight is the original weight plus that update.",
+        "concepts": [
+          [
+            "low-rank adaptation",
+            "LoRA"
+          ],
+          [
+            "pretrained language models",
+            "Transformer"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "Find work using low-rank matrix factorization as an additive update to a frozen weight matrix, regardless of the task or the method name used by its authors.",
+        "verify_on_read": "Check whether the method leaves the base matrix fixed and learns a low-rank product added to it; note the matrix being updated, factor dimensions, and whether the operation is applied to linear or projection layers.",
+        "concepts": [
+          [
+            "low-rank update",
+            "low-rank matrix factorization"
+          ],
+          [
+            "frozen weights",
+            "fixed weights"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "Find alternative parameter-efficient fine-tuning methods that adapt pretrained models while retaining most original parameters, providing a comparable effect without requiring an additive low-rank matrix update.",
+        "verify_on_read": "Check which parameters remain fixed and which are trained, how the method changes model behavior, and whether it achieves adaptation with fewer trainable parameters than full fine-tuning; distinguish its mechanism from additive low-rank updates.",
+        "concepts": [
+          [
+            "parameter-efficient fine-tuning",
+            "efficient fine-tuning"
+          ],
+          [
+            "pretrained language models",
+            "Transformer"
+          ]
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dev-02",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "low-rank adaptation",
+        "terms": [
+          "low-rank adaptation",
+          "LoRA"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "pretrained language models",
+        "terms": [
+          "pretrained language models",
+          "Transformer"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "low-rank update",
+        "terms": [
+          "low-rank update",
+          "low-rank matrix factorization"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "frozen weights",
+        "terms": [
+          "frozen weights",
+          "fixed weights"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "parameter-efficient fine-tuning",
+        "terms": [
+          "parameter-efficient fine-tuning",
+          "efficient fine-tuning"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "pretrained language models",
+        "terms": [
+          "pretrained language models",
+          "Transformer"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2",
+        "description": "Find earlier work applying low-rank adaptation to pretrained language models by adding a trainable low-rank update to existing Transformer linear projections.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check that pretrained weights are frozen, the update is parameterized as a product of two trainable low-rank matrices (such as BA), and the effective projection weight is the original weight plus that update."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C3 AND C4",
+        "description": "Find work using low-rank matrix factorization as an additive update to a frozen weight matrix, regardless of the task or the method name used by its authors.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether the method leaves the base matrix fixed and learns a low-rank product added to it; note the matrix being updated, factor dimensions, and whether the operation is applied to linear or projection layers."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C5 AND C6",
+        "description": "Find alternative parameter-efficient fine-tuning methods that adapt pretrained models while retaining most original parameters, providing a comparable effect without requiring an additive low-rank matrix update.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check which parameters remain fixed and which are trained, how the method changes model behavior, and whether it achieves adaptation with fewer trainable parameters than full fine-tuning; distinguish its mechanism from additive low-rank updates."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "seconds": 3.587
+}

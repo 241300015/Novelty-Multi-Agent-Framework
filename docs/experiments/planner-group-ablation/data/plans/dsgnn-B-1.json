@@ -1,0 +1,278 @@
+{
+  "case": "dsgnn",
+  "arm": "B",
+  "replicate": 1,
+  "started": "2026-11-29T09:33:05.268513+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one to three concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 3, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": true,
+  "response": {
+    "id": "chatcmpl-EpVZJkvUqw5Z5ssSLmYglIbqhHwQm",
+    "object": "chat.completion",
+    "created": 1795944785,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"purpose\": \"Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph-derived mini-batches, and synchronize model updates across workers.\",\n      \"verify_on_read\": \"Check whether the method assigns graph partitions or subgraphs to workers, how workers form training batches, and whether a coordinator aggregates gradients or losses and synchronously updates or broadcasts model parameters.\"\n      ,\n      \"concepts\": [\n        [\"distributed graph neural network training\", \"distributed GNN training\"],\n        [\"graph partitioning\", \"subgraph sampling\"],\n        [\"synchronous parameter update\", \"gradient aggregation\"]\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"purpose\": \"Find work using graph sketching or SimHash to turn graph structure into multiple sampled representations for mini-batch learning, regardless of the downstream task.\",\n      \"verify_on_read\": \"Check how sketches are constructed from graph structure, whether SimHash or another locality-sensitive hashing method is used, and whether multiple sketches serve as training samples or mini-batches.\"\n      ,\n      \"concepts\": [\n        [\"graph sketching\", \"graph sketches\", \"graph summarization\"],\n        [\"SimHash\", \"locality-sensitive hashing\"],\n        [\"mini-batch training\", \"graph neural network\"]\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"purpose\": \"Find alternative methods that compensate for information or topology lost in graph samples by weighting or combining sample-specific training losses.\",\n      \"verify_on_read\": \"Check whether the method learns attention or other adaptive weights from per-sample losses, combines those losses into an objective, and shows that this improves training when sampled subgraphs omit original-graph context.\"\n      ,\n      \"concepts\": [\n        [\"attention-based loss aggregation\", \"loss weighting\"],\n        [\"sampled subgraphs\", \"graph sampling\"],\n        [\"topology preservation\", \"structural information\"]\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 841,
+      "completion_tokens": 421,
+      "total_tokens": 1262,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "usage": {
+    "prompt_tokens": 841,
+    "completion_tokens": 421,
+    "total_tokens": 1262,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph-derived mini-batches, and synchronize model updates across workers.",
+        "verify_on_read": "Check whether the method assigns graph partitions or subgraphs to workers, how workers form training batches, and whether a coordinator aggregates gradients or losses and synchronously updates or broadcasts model parameters.",
+        "concepts": [
+          [
+            "distributed graph neural network training",
+            "distributed GNN training"
+          ],
+          [
+            "graph partitioning",
+            "subgraph sampling"
+          ],
+          [
+            "synchronous parameter update",
+            "gradient aggregation"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "Find work using graph sketching or SimHash to turn graph structure into multiple sampled representations for mini-batch learning, regardless of the downstream task.",
+        "verify_on_read": "Check how sketches are constructed from graph structure, whether SimHash or another locality-sensitive hashing method is used, and whether multiple sketches serve as training samples or mini-batches.",
+        "concepts": [
+          [
+            "graph sketching",
+            "graph sketches",
+            "graph summarization"
+          ],
+          [
+            "SimHash",
+            "locality-sensitive hashing"
+          ],
+          [
+            "mini-batch training",
+            "graph neural network"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "Find alternative methods that compensate for information or topology lost in graph samples by weighting or combining sample-specific training losses.",
+        "verify_on_read": "Check whether the method learns attention or other adaptive weights from per-sample losses, combines those losses into an objective, and shows that this improves training when sampled subgraphs omit original-graph context.",
+        "concepts": [
+          [
+            "attention-based loss aggregation",
+            "loss weighting"
+          ],
+          [
+            "sampled subgraphs",
+            "graph sampling"
+          ],
+          [
+            "topology preservation",
+            "structural information"
+          ]
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dsgnn",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "distributed graph neural network training",
+        "terms": [
+          "distributed graph neural network training",
+          "distributed GNN training"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "graph partitioning",
+        "terms": [
+          "graph partitioning",
+          "subgraph sampling"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "synchronous parameter update",
+        "terms": [
+          "synchronous parameter update",
+          "gradient aggregation"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "graph sketching",
+        "terms": [
+          "graph sketching",
+          "graph sketches",
+          "graph summarization"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "SimHash",
+        "terms": [
+          "SimHash",
+          "locality-sensitive hashing"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "mini-batch training",
+        "terms": [
+          "mini-batch training",
+          "graph neural network"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C7",
+        "name": "attention-based loss aggregation",
+        "terms": [
+          "attention-based loss aggregation",
+          "loss weighting"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C8",
+        "name": "sampled subgraphs",
+        "terms": [
+          "sampled subgraphs",
+          "graph sampling"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C9",
+        "name": "topology preservation",
+        "terms": [
+          "topology preservation",
+          "structural information"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2 AND C3",
+        "description": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph-derived mini-batches, and synchronize model updates across workers.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether the method assigns graph partitions or subgraphs to workers, how workers form training batches, and whether a coordinator aggregates gradients or losses and synchronously updates or broadcasts model parameters."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C4 AND C5 AND C6",
+        "description": "Find work using graph sketching or SimHash to turn graph structure into multiple sampled representations for mini-batch learning, regardless of the downstream task.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check how sketches are constructed from graph structure, whether SimHash or another locality-sensitive hashing method is used, and whether multiple sketches serve as training samples or mini-batches."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C7 AND C8 AND C9",
+        "description": "Find alternative methods that compensate for information or topology lost in graph samples by weighting or combining sample-specific training losses.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether the method learns attention or other adaptive weights from per-sample losses, combines those losses into an objective, and shows that this improves training when sampled subgraphs omit original-graph context."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "seconds": 3.803
+}

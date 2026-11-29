@@ -1,0 +1,36 @@
+{
+  "base": "81b5fa423b6ef9a131b6f8dd7d87609b5db9b856",
+  "caps": {
+    "A": 2,
+    "B": 3,
+    "C": 4,
+    "D": null
+  },
+  "repetitions": 3,
+  "shuffle_seed": 20261129,
+  "model": "gpt-6-luna",
+  "reasoning_effort": "none",
+  "temperature": 0.2,
+  "max_completion_tokens": 2048,
+  "generation_calls_per_plan": 1,
+  "repair_budget": 0,
+  "provider": "arxiv-web",
+  "order": "-announced_date_first",
+  "web_page_size": 25,
+  "per_query_limit": 8,
+  "plan_merge": "round_robin",
+  "ranking_depth": 20,
+  "date_field": "submitted_date_first",
+  "case_cutoffs": "inputs/fixed.json",
+  "deletion": "Every raw route with >2 groups: original, leave out each one in turn, and keep first two if distinct. Preserve order and synonyms. Report original position and phrases. Include historical failures as a separate diagnostic cohort.",
+  "eligibility": "Only plans passing the assigned schema and bind enter primary retrieval. Keep all raw outputs and validate oversized routes separately for paired diagnostics.",
+  "quality": "Score frozen development judgments; pool per-case candidates blind to arm. Screen titles and abstracts for explicit technical overlap. Core denotes a directly comparable relationship; partial denotes a relevant component; incidental topic only is nonrelevant. No assumption that unjudged is nonrelevant. Report novel-to-A candidates and positive yield separately.",
+  "resource_limits": "Same model token budget; native provider slot limit 8: log any translation note and exclude truncated queries from paired interpretation. Same query and cutoff reuse one cached page. Failed requests never count as zero hits.",
+  "local_control": {
+    "model": "qwen2.5-7b-instruct",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "reported_context_window": 65536,
+    "reasoning_effort": null,
+    "schedule": "identical randomized blocks; different model series run later; shared arXiv cache"
+  }
+}

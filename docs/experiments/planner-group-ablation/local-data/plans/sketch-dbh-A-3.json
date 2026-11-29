@@ -1,0 +1,185 @@
+{
+  "case": "sketch-dbh",
+  "arm": "A",
+  "replicate": 3,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T09:45:39.971897+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one or two concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 2, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": true,
+  "response": {
+    "id": "chatcmpl-6f71783cf5f342388ba85326366aa7f0",
+    "object": "chat.completion",
+    "created": 1795945539,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"purpose\": \"To find algorithms that store node-degree information using Count-Min Sketch and maintain a min-heap of high-frequency nodes.\",\n      \"verify_on_read\": \"Count-Min Sketch, min-heap, node-degree estimation, graph stream processing\",\n      \"concepts\": [\n        [\"Count-Min Sketch AND min-heap AND node-degree estimation AND graph stream processing\"]\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"purpose\": \"To identify techniques that use probabilistic data structures for efficient graph processing and maintain node metadata.\",\n      \"verify_on_read\": \"probabilistic data structure, graph processing, node metadata, streaming graphs\",\n      \"concepts\": [\n        [\"probabilistic data structure OR sketching technique AND graph processing AND node metadata\"],\n        [\"streaming graphs OR dynamic graphs AND efficient processing AND metadata maintenance\"]\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"purpose\": \"To locate methods that address edge-load imbalance and missing neighborhoods in graph streams.\",\n      \"verify_on_read\": \"edge-load imbalance, missing neighborhoods, graph stream optimization, edge restoration\",\n      \"concepts\": [\n        [\"edge-load imbalance AND graph stream optimization AND edge restoration\"],\n        [\"missing neighborhoods AND graph stream processing AND neighborhood reconstruction\"]\n      ]\n    }\n  ]\n}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 829,
+      "total_tokens": 1119,
+      "completion_tokens": 290,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "usage": {
+    "prompt_tokens": 829,
+    "total_tokens": 1119,
+    "completion_tokens": 290,
+    "prompt_tokens_details": null
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain a min-heap of high-frequency nodes.",
+        "verify_on_read": "Count-Min Sketch, min-heap, node-degree estimation, graph stream processing",
+        "concepts": [
+          [
+            "Count-Min Sketch AND min-heap AND node-degree estimation AND graph stream processing"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "To identify techniques that use probabilistic data structures for efficient graph processing and maintain node metadata.",
+        "verify_on_read": "probabilistic data structure, graph processing, node metadata, streaming graphs",
+        "concepts": [
+          [
+            "probabilistic data structure OR sketching technique AND graph processing AND node metadata"
+          ],
+          [
+            "streaming graphs OR dynamic graphs AND efficient processing AND metadata maintenance"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "To locate methods that address edge-load imbalance and missing neighborhoods in graph streams.",
+        "verify_on_read": "edge-load imbalance, missing neighborhoods, graph stream optimization, edge restoration",
+        "concepts": [
+          [
+            "edge-load imbalance AND graph stream optimization AND edge restoration"
+          ],
+          [
+            "missing neighborhoods AND graph stream processing AND neighborhood reconstruction"
+          ]
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "sketch-dbh",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "Count-Min Sketch AND min-heap AND node-degree estimation AND graph stream processing",
+        "terms": [
+          "Count-Min Sketch AND min-heap AND node-degree estimation AND graph stream processing"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "probabilistic data structure OR sketching technique AND graph processing AND node metadata",
+        "terms": [
+          "probabilistic data structure OR sketching technique AND graph processing AND node metadata"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "streaming graphs OR dynamic graphs AND efficient processing AND metadata maintenance",
+        "terms": [
+          "streaming graphs OR dynamic graphs AND efficient processing AND metadata maintenance"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "edge-load imbalance AND graph stream optimization AND edge restoration",
+        "terms": [
+          "edge-load imbalance AND graph stream optimization AND edge restoration"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "missing neighborhoods AND graph stream processing AND neighborhood reconstruction",
+        "terms": [
+          "missing neighborhoods AND graph stream processing AND neighborhood reconstruction"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1",
+        "description": "To find algorithms that store node-degree information using Count-Min Sketch and maintain a min-heap of high-frequency nodes.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Count-Min Sketch, min-heap, node-degree estimation, graph stream processing"
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C2 AND C3",
+        "description": "To identify techniques that use probabilistic data structures for efficient graph processing and maintain node metadata.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "probabilistic data structure, graph processing, node metadata, streaming graphs"
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C4 AND C5",
+        "description": "To locate methods that address edge-load imbalance and missing neighborhoods in graph streams.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "edge-load imbalance, missing neighborhoods, graph stream optimization, edge restoration"
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "seconds": 6.638
+}

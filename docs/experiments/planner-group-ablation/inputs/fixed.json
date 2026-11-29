@@ -1,0 +1,71 @@
+{
+  "sketch-dbh": {
+    "payload": {
+      "novelty_point": {
+        "claim": "The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.",
+        "technical_features": [
+          "Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.",
+          "Uses node-degree information to determine the subgraph assignment for each streamed edge.",
+          "Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load."
+        ]
+      },
+      "task": {
+        "description": "针对该查新点执行英文文献检索。",
+        "language": "en",
+        "task_type": "literature_search"
+      }
+    },
+    "last_day": "2023-04-07",
+    "source": "run-ae3dd41bec7f4de5a7305fb6f1dec214 NP-2"
+  },
+  "dsgnn": {
+    "payload": {
+      "novelty_point": {
+        "claim": "DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.",
+        "technical_features": [
+          "The leader partitions the input graph into subgraphs and assigns them to workers.",
+          "Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.",
+          "Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.",
+          "The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers."
+        ]
+      },
+      "task": {
+        "description": "针对该查新点执行英文文献检索。",
+        "language": "en",
+        "task_type": "literature_search"
+      }
+    },
+    "last_day": "2023-04-07",
+    "source": "run-7e20377aa5474a1395028ef79f25d9b4 NP-2"
+  },
+  "dev-01": {
+    "payload": {
+      "novelty_point": {
+        "claim": "将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。",
+        "technical_features": []
+      },
+      "task": {
+        "description": "针对该查新点执行英文文献检索。",
+        "language": "en",
+        "task_type": "literature_search"
+      }
+    },
+    "last_day": "2020-10-21",
+    "source": "Planner Benchmark dev"
+  },
+  "dev-02": {
+    "payload": {
+      "novelty_point": {
+        "claim": "适配预训练语言模型时冻结原有权重矩阵 W₀，在 Transformer 的线性投影中，用两个可训练矩阵的乘积 BA 表示低秩加性权重更新，使有效权重变为 W₀ + BA。",
+        "technical_features": []
+      },
+      "task": {
+        "description": "针对该查新点执行英文文献检索。",
+        "language": "en",
+        "task_type": "literature_search"
+      }
+    },
+    "last_day": "2021-06-16",
+    "source": "Planner Benchmark dev"
+  }
+}

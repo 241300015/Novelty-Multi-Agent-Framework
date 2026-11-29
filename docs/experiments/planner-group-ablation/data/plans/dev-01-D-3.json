@@ -1,0 +1,132 @@
+{
+  "case": "dev-01",
+  "arm": "D",
+  "replicate": 3,
+  "started": "2026-11-29T09:33:47.306089+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one or more concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": false,
+  "response": {
+    "id": "chatcmpl-EpVa084rmX01urqnpOQPlnqN9kMTI",
+    "object": "chat.completion",
+    "created": 1795944828,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"purpose\":\"Find earlier image-classification methods that split an image into fixed-size patches, linearly embed the patches as tokens, and use a Transformer to model global relationships among them for whole-image classification.\",\"verify_on_read\":\"Check that the method operates directly on image patches, maps each patch to a token embedding, applies Transformer self-attention across the patch tokens, and predicts an image-level class. Confirm whether it avoids a convolutional feature extractor or uses one only as a comparison.\",\"concepts\":[[\"Vision Transformer\",\"image patches\"],[\"patch embedding\",\"image classification\"],[\"global self-attention\",\"Transformer\"]]},{\"level\":\"similar_mechanism\",\"purpose\":\"Find evidence for the building block of representing image regions as tokens and using Transformer self-attention to model relationships among them, even when the work targets a task other than whole-image classification.\",\"verify_on_read\":\"Identify the input units and tokenization procedure; verify that attention is computed across image-region or patch tokens and captures their relationships. Note the task and whether the token embeddings are learned linear projections of fixed-size patches.\",\"concepts\":[[\"image patches\",\"Transformer\"],[\"visual tokens\",\"self-attention\"]]},{\"level\":\"similar_effect\",\"purpose\":\"Find alternative image-classification approaches that relate spatial regions across an image to produce a whole-image prediction, providing evidence for the effect of modeling inter-region relationships without requiring patch-token Transformers.\",\"verify_on_read\":\"Check that the method aggregates information across spatially distinct image regions and uses those relationships or interactions to classify the entire image. Record the alternative mechanism, such as non-local operations, attention pooling, or another global-context method, and distinguish it from patch-token Transformer self-attention.\",\"concepts\":[[\"image classification\",\"global context\"],[\"non-local neural networks\",\"image classification\"],[\"spatial attention\",\"image classification\"]]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 730,
+      "completion_tokens": 380,
+      "total_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "usage": {
+    "prompt_tokens": 730,
+    "completion_tokens": 380,
+    "total_tokens": 1110,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "Find earlier image-classification methods that split an image into fixed-size patches, linearly embed the patches as tokens, and use a Transformer to model global relationships among them for whole-image classification.",
+        "verify_on_read": "Check that the method operates directly on image patches, maps each patch to a token embedding, applies Transformer self-attention across the patch tokens, and predicts an image-level class. Confirm whether it avoids a convolutional feature extractor or uses one only as a comparison.",
+        "concepts": [
+          [
+            "Vision Transformer",
+            "image patches"
+          ],
+          [
+            "patch embedding",
+            "image classification"
+          ],
+          [
+            "global self-attention",
+            "Transformer"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "Find evidence for the building block of representing image regions as tokens and using Transformer self-attention to model relationships among them, even when the work targets a task other than whole-image classification.",
+        "verify_on_read": "Identify the input units and tokenization procedure; verify that attention is computed across image-region or patch tokens and captures their relationships. Note the task and whether the token embeddings are learned linear projections of fixed-size patches.",
+        "concepts": [
+          [
+            "image patches",
+            "Transformer"
+          ],
+          [
+            "visual tokens",
+            "self-attention"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "Find alternative image-classification approaches that relate spatial regions across an image to produce a whole-image prediction, providing evidence for the effect of modeling inter-region relationships without requiring patch-token Transformers.",
+        "verify_on_read": "Check that the method aggregates information across spatially distinct image regions and uses those relationships or interactions to classify the entire image. Record the alternative mechanism, such as non-local operations, attention pooling, or another global-context method, and distinguish it from patch-token Transformer self-attention.",
+        "concepts": [
+          [
+            "image classification",
+            "global context"
+          ],
+          [
+            "non-local neural networks",
+            "image classification"
+          ],
+          [
+            "spatial attention",
+            "image classification"
+          ]
+        ]
+      }
+    ]
+  },
+  "error": {
+    "type": "ValidationError",
+    "message": "2 validation errors for RouteDraftSet\nroutes.2\n  Value error, A route must use each distinct search term only once [type=value_error, input_value={'level': 'similar_effect...image classification']]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\nroutes\n  Tuple should have at least 3 items after validation, not 2 [type=too_short, input_value=[{'level': 'direct_preced...mage classification']]}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short"
+  },
+  "seconds": 5.206
+}

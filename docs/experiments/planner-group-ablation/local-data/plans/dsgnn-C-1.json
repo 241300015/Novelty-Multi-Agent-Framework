@@ -1,0 +1,89 @@
+{
+  "case": "dsgnn",
+  "arm": "C",
+  "replicate": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T09:44:33.590296+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one to four concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 4, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": false,
+  "response": {
+    "id": "chatcmpl-cf242caf279b44d39241d9e4e08c7f37",
+    "object": "chat.completion",
+    "created": 1795945473,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"purpose\": \"To find a distributed GNN training framework with a leader-worker architecture.\",\n      \"verify_on_read\": \"leader-worker architecture, distributed GNN training, graph partitioning, model synchronization\",\n      \"concepts\": [\n        \"distributed GNN training\",\n        \"leader-worker architecture\"\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"purpose\": \"To identify techniques that use graph summarization for mini-batch training in GNNs.\",\n      \"verify_on_read\": \"graph summarization, mini-batch training, GNN, distributed training\",\n      \"concepts\": [\n        \"graph summarization AND mini-batch training\",\n        \"GNN AND distributed training\"\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"purpose\": \"To explore methods that learn from partial graph information to approximate full graph training.\",\n      \"verify_on_read\": \"partial graph information, full graph training, loss compensation, model approximation\",\n      \"concepts\": [\n        \"partial graph information AND full graph training\",\n        \"loss compensation AND model approximation\"\n      ]\n    }\n  ]\n}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 843,
+      "total_tokens": 1095,
+      "completion_tokens": 252,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "usage": {
+    "prompt_tokens": 843,
+    "total_tokens": 1095,
+    "completion_tokens": 252,
+    "prompt_tokens_details": null
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "To find a distributed GNN training framework with a leader-worker architecture.",
+        "verify_on_read": "leader-worker architecture, distributed GNN training, graph partitioning, model synchronization",
+        "concepts": [
+          "distributed GNN training",
+          "leader-worker architecture"
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "To identify techniques that use graph summarization for mini-batch training in GNNs.",
+        "verify_on_read": "graph summarization, mini-batch training, GNN, distributed training",
+        "concepts": [
+          "graph summarization AND mini-batch training",
+          "GNN AND distributed training"
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "To explore methods that learn from partial graph information to approximate full graph training.",
+        "verify_on_read": "partial graph information, full graph training, loss compensation, model approximation",
+        "concepts": [
+          "partial graph information AND full graph training",
+          "loss compensation AND model approximation"
+        ]
+      }
+    ]
+  },
+  "error": {
+    "type": "ValidationError",
+    "message": "10 validation errors for RouteDraftSet\nroutes.0.concepts.0\n  Input should be a valid tuple [type=tuple_type, input_value='distributed GNN training', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/tuple_type\nroutes.0.concepts.1\n  Input should be a valid tuple [type=tuple_type, input_value='leader-worker architecture', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/tuple_type\nroutes.0.concepts\n  Tuple should have at least 1 item after validation, not 0 [type=too_short, input_value=['distributed GNN trainin...er-worker architecture'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short\nroutes.1.concepts.0\n  Input should be a valid tuple [type=tuple_type, input_value='graph summarization AND mini-batch training', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/tuple_type\nroutes.1.concepts.1\n  Input should be a valid tuple [type=tuple_type, input_value='GNN AND distributed training', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/tuple_type\nroutes.1.concepts\n  Tuple should have at least 1 item after validation, not 0 [type=too_short, input_value=['graph summarization AND...D distributed training'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short\nroutes.2.concepts.0\n  Input should be a valid tuple [type=tuple_type, input_value='partial graph informatio...AND full graph training', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/tuple_type\nroutes.2.concepts.1\n  Input should be a valid tuple [type=tuple_type, input_value='loss compensation AND model approximation', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/tuple_type\nroutes.2.concepts\n  Tuple should have at least 1 item after validation, not 0 [type=too_short, input_value=['partial graph informati...ND model approximation'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short\nroutes\n  Tuple should have at least 3 items after validation, not 0 [type=too_short, input_value=[{'level': 'direct_preced... model approximation']}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short"
+  },
+  "seconds": 6.046
+}

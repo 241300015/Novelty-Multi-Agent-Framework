@@ -1,0 +1,276 @@
+{
+  "case": "dsgnn",
+  "arm": "D",
+  "replicate": 1,
+  "started": "2026-11-29T09:32:59.679498+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one or more concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": true,
+  "response": {
+    "id": "chatcmpl-EpVZF9zVBvcHxQ0YJDnnvUzrxf74l",
+    "object": "chat.completion",
+    "created": 1795944781,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"purpose\":\"Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs and use graph sketches or summaries as mini-batch samples, with sketch-level losses combined to account for topology omitted from each sample.\",\"verify_on_read\":\"Check whether workers construct multiple sketches from assigned subgraphs using pairwise-independent SimHash or a comparable hashing method; train a GNN on those sketches; learn attention weights from per-sketch losses; and aggregate the losses to compensate for missing original-graph topology.\",\"concepts\":[[\"distributed GNN training\",\"distributed graph neural network\"],[\"graph sketch\",\"graph summarization\"],[\"attention mechanism\",\"attention-based aggregation\"]]},{\"level\":\"similar_mechanism\",\"purpose\":\"Find work on the building block of generating graph sketches with SimHash for graph sampling or mini-batch construction, regardless of the downstream task or whether the work is distributed GNN training.\",\"verify_on_read\":\"Check how SimHash functions are defined and applied to graph structure, whether multiple sketches are generated, and how sketches are selected or used as samples. Note any pairwise-independence assumptions and whether the method preserves relevant graph topology.\",\"concepts\":[[\"SimHash\",\"similarity hashing\"],[\"graph sampling\",\"graph sketch\"],[\"mini-batch training\",\"graph neural network\"]]},{\"level\":\"similar_effect\",\"purpose\":\"Find alternative distributed or parallel GNN training methods that reduce the effect of missing graph topology in worker-local subgraphs or samples by combining local training signals before a synchronized global update.\",\"verify_on_read\":\"Check what information is lost through partitioning or sampling, how worker-level losses or gradients are combined to mitigate that loss, and whether a coordinator aggregates updates and synchronizes model parameters across workers.\",\"concepts\":[[\"distributed graph neural network training\",\"parallel GNN training\"],[\"graph partitioning\",\"subgraph sampling\"],[\"synchronous SGD\",\"parameter synchronization\"]]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 834,
+      "completion_tokens": 392,
+      "total_tokens": 1226,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "usage": {
+    "prompt_tokens": 834,
+    "completion_tokens": 392,
+    "total_tokens": 1226,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs and use graph sketches or summaries as mini-batch samples, with sketch-level losses combined to account for topology omitted from each sample.",
+        "verify_on_read": "Check whether workers construct multiple sketches from assigned subgraphs using pairwise-independent SimHash or a comparable hashing method; train a GNN on those sketches; learn attention weights from per-sketch losses; and aggregate the losses to compensate for missing original-graph topology.",
+        "concepts": [
+          [
+            "distributed GNN training",
+            "distributed graph neural network"
+          ],
+          [
+            "graph sketch",
+            "graph summarization"
+          ],
+          [
+            "attention mechanism",
+            "attention-based aggregation"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "Find work on the building block of generating graph sketches with SimHash for graph sampling or mini-batch construction, regardless of the downstream task or whether the work is distributed GNN training.",
+        "verify_on_read": "Check how SimHash functions are defined and applied to graph structure, whether multiple sketches are generated, and how sketches are selected or used as samples. Note any pairwise-independence assumptions and whether the method preserves relevant graph topology.",
+        "concepts": [
+          [
+            "SimHash",
+            "similarity hashing"
+          ],
+          [
+            "graph sampling",
+            "graph sketch"
+          ],
+          [
+            "mini-batch training",
+            "graph neural network"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "Find alternative distributed or parallel GNN training methods that reduce the effect of missing graph topology in worker-local subgraphs or samples by combining local training signals before a synchronized global update.",
+        "verify_on_read": "Check what information is lost through partitioning or sampling, how worker-level losses or gradients are combined to mitigate that loss, and whether a coordinator aggregates updates and synchronizes model parameters across workers.",
+        "concepts": [
+          [
+            "distributed graph neural network training",
+            "parallel GNN training"
+          ],
+          [
+            "graph partitioning",
+            "subgraph sampling"
+          ],
+          [
+            "synchronous SGD",
+            "parameter synchronization"
+          ]
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "dsgnn",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "distributed GNN training",
+        "terms": [
+          "distributed GNN training",
+          "distributed graph neural network"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "graph sketch",
+        "terms": [
+          "graph sketch",
+          "graph summarization"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "attention mechanism",
+        "terms": [
+          "attention mechanism",
+          "attention-based aggregation"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "SimHash",
+        "terms": [
+          "SimHash",
+          "similarity hashing"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "graph sampling",
+        "terms": [
+          "graph sampling",
+          "graph sketch"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "mini-batch training",
+        "terms": [
+          "mini-batch training",
+          "graph neural network"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C7",
+        "name": "distributed graph neural network training",
+        "terms": [
+          "distributed graph neural network training",
+          "parallel GNN training"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C8",
+        "name": "graph partitioning",
+        "terms": [
+          "graph partitioning",
+          "subgraph sampling"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C9",
+        "name": "synchronous SGD",
+        "terms": [
+          "synchronous SGD",
+          "parameter synchronization"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2 AND C3",
+        "description": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs and use graph sketches or summaries as mini-batch samples, with sketch-level losses combined to account for topology omitted from each sample.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether workers construct multiple sketches from assigned subgraphs using pairwise-independent SimHash or a comparable hashing method; train a GNN on those sketches; learn attention weights from per-sketch losses; and aggregate the losses to compensate for missing original-graph topology."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C4 AND C5 AND C6",
+        "description": "Find work on the building block of generating graph sketches with SimHash for graph sampling or mini-batch construction, regardless of the downstream task or whether the work is distributed GNN training.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check how SimHash functions are defined and applied to graph structure, whether multiple sketches are generated, and how sketches are selected or used as samples. Note any pairwise-independence assumptions and whether the method preserves relevant graph topology."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C7 AND C8 AND C9",
+        "description": "Find alternative distributed or parallel GNN training methods that reduce the effect of missing graph topology in worker-local subgraphs or samples by combining local training signals before a synchronized global update.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check what information is lost through partitioning or sampling, how worker-level losses or gradients are combined to mitigate that loss, and whether a coordinator aggregates updates and synchronizes model parameters across workers."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "seconds": 4.881
+}

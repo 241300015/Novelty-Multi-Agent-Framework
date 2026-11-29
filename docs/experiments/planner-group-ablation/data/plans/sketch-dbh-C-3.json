@@ -1,0 +1,308 @@
+{
+  "case": "sketch-dbh",
+  "arm": "C",
+  "replicate": 3,
+  "started": "2026-11-29T09:33:45.332173+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one to four concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 4, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": true,
+  "response": {
+    "id": "chatcmpl-EpVZxCrcgoacZeoUIs5qnTRY1iNIm",
+    "object": "chat.completion",
+    "created": 1795944825,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"purpose\":\"Find earlier graph-stream partitioning methods that use estimated node degree and high-degree-node tracking to assign incoming edges to subgraphs, providing evidence for the edge-placement relationship.\",\"verify_on_read\":\"Check whether the method processes edges as a stream, estimates degrees (including with Count-Min Sketch or another sketch), maintains high-degree nodes (including with a min-heap), and uses this information to choose an edge's subgraph.\",\"concepts\":[[\"graph stream\",\"streaming graph\"],[\"graph partitioning\",\"edge partitioning\"],[\"Count-Min Sketch\",\"degree estimation\"],[\"min-heap\",\"priority queue\"]]},{\"level\":\"similar_mechanism\",\"purpose\":\"Find reusable streaming heavy-hitter and degree-estimation techniques that identify high-frequency graph nodes, even when the original work applies them to a different task; this can evidence the sketch-and-heap tracking operation.\",\"verify_on_read\":\"Check the data structure and update procedure for estimating item or node frequencies in a stream, identifying or maintaining top-frequency items, and whether the approach can support degree-based high-degree-node tracking.\",\"concepts\":[[\"heavy hitters\",\"frequent items\"],[\"Count-Min Sketch\",\"frequency estimation\"],[\"streaming algorithms\",\"data stream\"]]},{\"level\":\"similar_effect\",\"purpose\":\"Find alternative graph-partitioning or distributed GNN training methods that reduce missing neighborhoods or edges and balance edge load, thereby limiting communication or feature-transfer overhead across subgraphs.\",\"verify_on_read\":\"Check how the method handles cross-partition edges or missing neighborhoods, balances edge or computation load, and reduces feature/embedding communication during GNN training; distinguish its mechanism from degree-sketch-and-heap edge assignment.\",\"concepts\":[[\"graph neural network training\",\"distributed GNN training\"],[\"graph partitioning\",\"graph partition\"],[\"edge balance\",\"load balancing\"],[\"communication overhead\",\"feature transfer\"]] }]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 822,
+      "completion_tokens": 384,
+      "total_tokens": 1206,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "usage": {
+    "prompt_tokens": 822,
+    "completion_tokens": 384,
+    "total_tokens": 1206,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "Find earlier graph-stream partitioning methods that use estimated node degree and high-degree-node tracking to assign incoming edges to subgraphs, providing evidence for the edge-placement relationship.",
+        "verify_on_read": "Check whether the method processes edges as a stream, estimates degrees (including with Count-Min Sketch or another sketch), maintains high-degree nodes (including with a min-heap), and uses this information to choose an edge's subgraph.",
+        "concepts": [
+          [
+            "graph stream",
+            "streaming graph"
+          ],
+          [
+            "graph partitioning",
+            "edge partitioning"
+          ],
+          [
+            "Count-Min Sketch",
+            "degree estimation"
+          ],
+          [
+            "min-heap",
+            "priority queue"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "Find reusable streaming heavy-hitter and degree-estimation techniques that identify high-frequency graph nodes, even when the original work applies them to a different task; this can evidence the sketch-and-heap tracking operation.",
+        "verify_on_read": "Check the data structure and update procedure for estimating item or node frequencies in a stream, identifying or maintaining top-frequency items, and whether the approach can support degree-based high-degree-node tracking.",
+        "concepts": [
+          [
+            "heavy hitters",
+            "frequent items"
+          ],
+          [
+            "Count-Min Sketch",
+            "frequency estimation"
+          ],
+          [
+            "streaming algorithms",
+            "data stream"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "Find alternative graph-partitioning or distributed GNN training methods that reduce missing neighborhoods or edges and balance edge load, thereby limiting communication or feature-transfer overhead across subgraphs.",
+        "verify_on_read": "Check how the method handles cross-partition edges or missing neighborhoods, balances edge or computation load, and reduces feature/embedding communication during GNN training; distinguish its mechanism from degree-sketch-and-heap edge assignment.",
+        "concepts": [
+          [
+            "graph neural network training",
+            "distributed GNN training"
+          ],
+          [
+            "graph partitioning",
+            "graph partition"
+          ],
+          [
+            "edge balance",
+            "load balancing"
+          ],
+          [
+            "communication overhead",
+            "feature transfer"
+          ]
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "sketch-dbh",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "graph stream",
+        "terms": [
+          "graph stream",
+          "streaming graph"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "graph partitioning",
+        "terms": [
+          "graph partitioning",
+          "edge partitioning"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "Count-Min Sketch",
+        "terms": [
+          "Count-Min Sketch",
+          "degree estimation"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "min-heap",
+        "terms": [
+          "min-heap",
+          "priority queue"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "heavy hitters",
+        "terms": [
+          "heavy hitters",
+          "frequent items"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "Count-Min Sketch",
+        "terms": [
+          "Count-Min Sketch",
+          "frequency estimation"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C7",
+        "name": "streaming algorithms",
+        "terms": [
+          "streaming algorithms",
+          "data stream"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C8",
+        "name": "graph neural network training",
+        "terms": [
+          "graph neural network training",
+          "distributed GNN training"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C9",
+        "name": "graph partitioning",
+        "terms": [
+          "graph partitioning",
+          "graph partition"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C10",
+        "name": "edge balance",
+        "terms": [
+          "edge balance",
+          "load balancing"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C11",
+        "name": "communication overhead",
+        "terms": [
+          "communication overhead",
+          "feature transfer"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2 AND C3 AND C4",
+        "description": "Find earlier graph-stream partitioning methods that use estimated node degree and high-degree-node tracking to assign incoming edges to subgraphs, providing evidence for the edge-placement relationship.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check whether the method processes edges as a stream, estimates degrees (including with Count-Min Sketch or another sketch), maintains high-degree nodes (including with a min-heap), and uses this information to choose an edge's subgraph."
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C5 AND C6 AND C7",
+        "description": "Find reusable streaming heavy-hitter and degree-estimation techniques that identify high-frequency graph nodes, even when the original work applies them to a different task; this can evidence the sketch-and-heap tracking operation.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check the data structure and update procedure for estimating item or node frequencies in a stream, identifying or maintaining top-frequency items, and whether the approach can support degree-based high-degree-node tracking."
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C8 AND C9 AND C10 AND C11",
+        "description": "Find alternative graph-partitioning or distributed GNN training methods that reduce missing neighborhoods or edges and balance edge load, thereby limiting communication or feature-transfer overhead across subgraphs.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Check how the method handles cross-partition edges or missing neighborhoods, balances edge or computation load, and reduces feature/embedding communication during GNN training; distinguish its mechanism from degree-sketch-and-heap edge assignment."
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "seconds": 4.062
+}

@@ -1,0 +1,132 @@
+{
+  "case": "dev-01",
+  "arm": "A",
+  "replicate": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T09:44:12.090952+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one or two concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 2, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": false,
+  "response": {
+    "id": "chatcmpl-0ca9253b70ba472eb51a77e444c64bf8",
+    "object": "chat.completion",
+    "created": 1795945452,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"purpose\": \"To find papers that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.\",\n      \"verify_on_read\": \"image cutting, fixed-size patches, token mapping, self-attention mechanism\",\n      \"concepts\": [\n        [\"image cutting\", \"image segmentation\"],\n        [\"fixed-size patches\", \"patches of fixed size\"],\n        [\"token mapping\", \"patch embedding\"],\n        [\"self-attention mechanism\", \"self-attention\"]\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"purpose\": \"To identify papers that perform a similar operation of modeling relationships between image patches using attention mechanisms.\",\n      \"verify_on_read\": \"image patch modeling, attention mechanism, global self-attention, transformer architecture\",\n      \"concepts\": [\n        [\"image patch modeling\", \"patch-based modeling\"],\n        [\"attention mechanism\", \"self-attention\", \"multi-head attention\"],\n        [\"global self-attention\", \"transformer architecture\"],\n        [\"modeling relationships\", \"relationship modeling\"]\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"purpose\": \"To locate papers that achieve a similar effect of classifying images by modeling interactions between patches without explicitly cutting the image into fixed-size blocks.\",\n      \"verify_on_read\": \"image classification, patch interaction modeling, transformer-based image classification, non-patch-based image classification\",\n      \"concepts\": [\n        [\"image classification\", \"image recognition\"],\n        [\"patch interaction modeling\", \"patch-level modeling\"],\n        [\"transformer-based image classification\", \"transformer model for image classification\"],\n        [\"non-patch-based image classification\", \"patch-free image classification\"]\n      ]\n    }\n  ]\n}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 738,
+      "total_tokens": 1105,
+      "completion_tokens": 367,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "usage": {
+    "prompt_tokens": 738,
+    "total_tokens": 1105,
+    "completion_tokens": 367,
+    "prompt_tokens_details": null
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "To find papers that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.",
+        "verify_on_read": "image cutting, fixed-size patches, token mapping, self-attention mechanism",
+        "concepts": [
+          [
+            "image cutting",
+            "image segmentation"
+          ],
+          [
+            "fixed-size patches",
+            "patches of fixed size"
+          ],
+          [
+            "token mapping",
+            "patch embedding"
+          ],
+          [
+            "self-attention mechanism",
+            "self-attention"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "To identify papers that perform a similar operation of modeling relationships between image patches using attention mechanisms.",
+        "verify_on_read": "image patch modeling, attention mechanism, global self-attention, transformer architecture",
+        "concepts": [
+          [
+            "image patch modeling",
+            "patch-based modeling"
+          ],
+          [
+            "attention mechanism",
+            "self-attention",
+            "multi-head attention"
+          ],
+          [
+            "global self-attention",
+            "transformer architecture"
+          ],
+          [
+            "modeling relationships",
+            "relationship modeling"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "To locate papers that achieve a similar effect of classifying images by modeling interactions between patches without explicitly cutting the image into fixed-size blocks.",
+        "verify_on_read": "image classification, patch interaction modeling, transformer-based image classification, non-patch-based image classification",
+        "concepts": [
+          [
+            "image classification",
+            "image recognition"
+          ],
+          [
+            "patch interaction modeling",
+            "patch-level modeling"
+          ],
+          [
+            "transformer-based image classification",
+            "transformer model for image classification"
+          ],
+          [
+            "non-patch-based image classification",
+            "patch-free image classification"
+          ]
+        ]
+      }
+    ]
+  },
+  "error": {
+    "type": "ValidationError",
+    "message": "4 validation errors for RouteDraftSet\nroutes.0.concepts\n  Tuple should have at most 2 items after validation, not 4 [type=too_long, input_value=[['image cutting', 'image...ism', 'self-attention']], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_long\nroutes.1.concepts\n  Tuple should have at most 2 items after validation, not 4 [type=too_long, input_value=[['image patch modeling',...relationship modeling']], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_long\nroutes.2.concepts\n  Tuple should have at most 2 items after validation, not 4 [type=too_long, input_value=[['image classification',... image classification']], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_long\nroutes\n  Tuple should have at least 3 items after validation, not 0 [type=too_short, input_value=[{'level': 'direct_preced...mage classification']]}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short"
+  },
+  "seconds": 9.078
+}

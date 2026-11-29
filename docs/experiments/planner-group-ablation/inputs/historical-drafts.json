@@ -1,0 +1,114 @@
+{
+  "sketch-dbh": {
+    "routes": [
+      {
+        "concepts": [
+          [
+            "graph stream partitioning",
+            "streaming graph partitioning"
+          ],
+          [
+            "edge assignment",
+            "edge partitioning"
+          ]
+        ],
+        "level": "direct_precedent",
+        "purpose": "Find earlier graph-stream partitioning methods that use estimated node degree and high-degree-node tracking to assign arriving edges to subgraphs, establishing the edge-placement relationship.",
+        "verify_on_read": "Check whether the method processes edges incrementally, how it estimates degree and tracks high-degree vertices (including any Count-Min Sketch or min-heap), and whether those signals determine edge-to-partition assignment."
+      },
+      {
+        "concepts": [
+          [
+            "Count-Min Sketch"
+          ],
+          [
+            "heavy hitters",
+            "frequent items"
+          ],
+          [
+            "min-heap",
+            "priority queue"
+          ]
+        ],
+        "level": "similar_mechanism",
+        "purpose": "Find work using Count-Min Sketch and a min-heap to estimate frequencies and identify heavy hitters, as evidence for the sketch-and-heap building block even when applied outside graph partitioning.",
+        "verify_on_read": "Verify that the paper updates a Count-Min Sketch from a stream, uses a min-heap or priority queue to retain frequent items, and explains how estimates or heavy-hitter membership are maintained; note whether the items are graph nodes or another stream domain."
+      },
+      {
+        "concepts": [
+          [
+            "graph partitioning",
+            "graph neural network training"
+          ],
+          [
+            "edge load balancing",
+            "load balancing"
+          ],
+          [
+            "neighborhood replication",
+            "vertex replication"
+          ]
+        ],
+        "level": "similar_effect",
+        "purpose": "Find alternative graph-partitioning or distributed graph-training methods that reduce edge-load imbalance by restoring or replicating high-degree-node neighborhoods, establishing a comparable balance effect without requiring the same sketch-and-heap approach.",
+        "verify_on_read": "Check what partitioning or training-stage operation addresses missing edges or neighborhoods of high-degree nodes, whether it replicates or restores adjacency information, and how it affects edge-load balance and feature-transfer overhead."
+      }
+    ]
+  },
+  "dsgnn": {
+    "routes": [
+      {
+        "concepts": [
+          [
+            "distributed GNN training",
+            "distributed graph neural network training"
+          ],
+          [
+            "graph sketching",
+            "graph summarization",
+            "SimHash"
+          ],
+          [
+            "attention-based loss aggregation",
+            "loss attention"
+          ]
+        ],
+        "level": "direct_precedent",
+        "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and use loss-based attention to combine sketch losses to compensate for topology omitted from each sketch.",
+        "verify_on_read": "Check whether workers create multiple sketches from assigned subgraphs using pairwise-independent SimHash or a comparable graph-summarization procedure; whether sketch-level losses determine learned attention weights; and whether the weighted losses are intended to account for information missing from the original graph."
+      },
+      {
+        "concepts": [
+          [
+            "graph sketching",
+            "graph summarization",
+            "SimHash"
+          ],
+          [
+            "GNN mini-batch training",
+            "graph neural network sampling"
+          ]
+        ],
+        "level": "similar_mechanism",
+        "purpose": "Find work on graph sketching or graph summarization as a mini-batch sampling operation for GNN training, including building blocks that may be presented for a different task or without the DSGNN name.",
+        "verify_on_read": "Check how sketches or summaries are generated from graph structure, whether multiple samples or sketches are used as training mini-batches, and how the method preserves or approximates graph topology relevant to GNN learning."
+      },
+      {
+        "concepts": [
+          [
+            "distributed GNN training",
+            "distributed graph neural network training"
+          ],
+          [
+            "synchronous SGD",
+            "synchronous parameter update",
+            "gradient aggregation"
+          ]
+        ],
+        "level": "similar_effect",
+        "purpose": "Find alternative distributed-training approaches that achieve coordinated model learning across graph-partitioned workers by aggregating worker contributions and synchronously updating shared model parameters.",
+        "verify_on_read": "Check whether a coordinator or leader aggregates worker losses or gradients, computes a global update, and synchronizes updated parameters across workers; note the aggregation rule and synchronization schedule, regardless of whether graph sketches or attention are used."
+      }
+    ]
+  }
+}

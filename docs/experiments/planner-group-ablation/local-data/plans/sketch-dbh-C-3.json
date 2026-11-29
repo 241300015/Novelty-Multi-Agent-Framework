@@ -1,0 +1,199 @@
+{
+  "case": "sketch-dbh",
+  "arm": "C",
+  "replicate": 3,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T09:45:16.474972+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one to four concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"RouteDraft\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 4, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\"], \"title\": \"RouteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/RouteDraft\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"RouteDraftSet\", \"type\": \"object\"}"
+    }
+  ],
+  "repairs": 0,
+  "valid": true,
+  "response": {
+    "id": "chatcmpl-3c18cd6727e94752b0070445f8a4470d",
+    "object": "chat.completion",
+    "created": 1795945516,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"purpose\": \"To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.\",\n      \"verify_on_read\": \"Count-Min Sketch, node-degree estimation, high-frequency nodes, min-heap\",\n      \"concepts\": [\n        [\"Count-Min Sketch AND node-degree estimation\"],\n        [\"high-frequency nodes AND min-heap\"]\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"purpose\": \"To identify algorithms that partition graph streams based on node degrees to optimize edge distribution.\",\n      \"verify_on_read\": \"graph stream partitioning, node degree-based partitioning, edge distribution optimization\",\n      \"concepts\": [\n        [\"graph stream partitioning AND node degree-based\"],\n        [\"edge distribution optimization AND balanced\"]\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"purpose\": \"To locate methods that address edge-load imbalance in graph streams through neighborhood restoration techniques.\",\n      \"verify_on_read\": \"graph stream, edge-load imbalance, neighborhood restoration, high-frequency nodes\",\n      \"concepts\": [\n        [\"graph stream AND edge-load imbalance\"],\n        [\"neighborhood restoration AND high-frequency nodes\"]\n      ]\n    }\n  ]\n}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 829,
+      "total_tokens": 1100,
+      "completion_tokens": 271,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "usage": {
+    "prompt_tokens": 829,
+    "total_tokens": 1100,
+    "completion_tokens": 271,
+    "prompt_tokens_details": null
+  },
+  "draft": {
+    "routes": [
+      {
+        "level": "direct_precedent",
+        "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.",
+        "verify_on_read": "Count-Min Sketch, node-degree estimation, high-frequency nodes, min-heap",
+        "concepts": [
+          [
+            "Count-Min Sketch AND node-degree estimation"
+          ],
+          [
+            "high-frequency nodes AND min-heap"
+          ]
+        ]
+      },
+      {
+        "level": "similar_mechanism",
+        "purpose": "To identify algorithms that partition graph streams based on node degrees to optimize edge distribution.",
+        "verify_on_read": "graph stream partitioning, node degree-based partitioning, edge distribution optimization",
+        "concepts": [
+          [
+            "graph stream partitioning AND node degree-based"
+          ],
+          [
+            "edge distribution optimization AND balanced"
+          ]
+        ]
+      },
+      {
+        "level": "similar_effect",
+        "purpose": "To locate methods that address edge-load imbalance in graph streams through neighborhood restoration techniques.",
+        "verify_on_read": "graph stream, edge-load imbalance, neighborhood restoration, high-frequency nodes",
+        "concepts": [
+          [
+            "graph stream AND edge-load imbalance"
+          ],
+          [
+            "neighborhood restoration AND high-frequency nodes"
+          ]
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "task_id": "T-1",
+    "novelty_point_id": "sketch-dbh",
+    "concepts": [
+      {
+        "concept_id": "C1",
+        "name": "Count-Min Sketch AND node-degree estimation",
+        "terms": [
+          "Count-Min Sketch AND node-degree estimation"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C2",
+        "name": "high-frequency nodes AND min-heap",
+        "terms": [
+          "high-frequency nodes AND min-heap"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C3",
+        "name": "graph stream partitioning AND node degree-based",
+        "terms": [
+          "graph stream partitioning AND node degree-based"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C4",
+        "name": "edge distribution optimization AND balanced",
+        "terms": [
+          "edge distribution optimization AND balanced"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C5",
+        "name": "graph stream AND edge-load imbalance",
+        "terms": [
+          "graph stream AND edge-load imbalance"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      },
+      {
+        "concept_id": "C6",
+        "name": "neighborhood restoration AND high-frequency nodes",
+        "terms": [
+          "neighborhood restoration AND high-frequency nodes"
+        ],
+        "role": null,
+        "alias": [],
+        "exclude": [],
+        "importance": 2
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "S1",
+        "level": "direct_precedent",
+        "expression": "C1 AND C2",
+        "description": "To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "Count-Min Sketch, node-degree estimation, high-frequency nodes, min-heap"
+      },
+      {
+        "strategy_id": "S2",
+        "level": "similar_mechanism",
+        "expression": "C3 AND C4",
+        "description": "To identify algorithms that partition graph streams based on node degrees to optimize edge distribution.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "graph stream partitioning, node degree-based partitioning, edge distribution optimization"
+      },
+      {
+        "strategy_id": "S3",
+        "level": "similar_effect",
+        "expression": "C5 AND C6",
+        "description": "To locate methods that address edge-load imbalance in graph streams through neighborhood restoration techniques.",
+        "use_alias": false,
+        "use_exclude": false,
+        "verify_on_read": "graph stream, edge-load imbalance, neighborhood restoration, high-frequency nodes"
+      }
+    ],
+    "protected_concept_ids": []
+  },
+  "seconds": 6.24
+}

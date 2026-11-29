@@ -1,0 +1,47 @@
+{
+  "design": "Planner group organization and query execution, 2026-11-29",
+  "integration": "81b5fa423",
+  "archive": "b1adb3197",
+  "base_archive": "../planner-group-ablation",
+  "cases": [
+    "sketch-dbh",
+    "dsgnn",
+    "dev-01",
+    "dev-02"
+  ],
+  "replicates": [
+    1,
+    2,
+    3
+  ],
+  "models": [
+    "luna",
+    "qwen"
+  ],
+  "fixed": "Native B drafts passing original full planner validation; route count <3 is pass-through. Compare B,C,D,E,G paired by model, case, replicate.",
+  "system": "Native A and B are frozen independent 3 repetitions per model and case, plus fresh F. Use B drafts including original planning aborts for system executions of derived strategies. Cohorts share observations and must not be combined.",
+  "strategies": {
+    "A": "native 2 max",
+    "B": "native 3 max; AND every group",
+    "C": "first two; omitted group is a check",
+    "D": "same model selects a pair before retrieval, grouped per plan; input excludes target references, hits and judgments",
+    "E": "complete primary first, then lexicographic pairs (0,1),(0,2),(1,2) after confirmed zero until first nonzero",
+    "F": "fresh one-call structured plan, bounded pair alternatives in priority order; fallback on confirmed zero",
+    "G": "after actual primary zero, same model can stop or prioritize a subset of pairs; one runtime decision round batched by plan, further zero responses advance within the authorized order"
+  },
+  "budgets": {
+    "equal": 4,
+    "natural": 12,
+    "primary": "reserve one primary per route before alternative attempts",
+    "only_triggers": "actual successful empty hit list; no retry on transport/syntax/quota masquerading as empty",
+    "query_depth": 8,
+    "page_size": 25,
+    "read_depth": 20,
+    "tie": "do not spend unused budget artificially",
+    "retention": "retain all retrieved IDs and per-attempt positions before capped final ranking"
+  },
+  "quality": "Reuse old blind case-work judgments, apply same rubric to new pooled candidates with conditions masked. Do not count unjudged or insufficient evidence as negatives. Check evidence states separately from relevance. No low-hit trigger. No full-text budget.",
+  "cost": "Separate logical budget consumption from new physical HTTP and live model calls. Cached elapsed origin times are service observations, not actual strategy deployment wall time.",
+  "inference": "Descriptive comparisons within each model and case; no pooled winner score, core sparsity and version drift reported.",
+  "scope": "All changes confined to experiment folder, no default change."
+}

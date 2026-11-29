@@ -1,0 +1,1538 @@
+{
+  "corrections": {
+    "counts": {
+      "advised": 0,
+      "attempt_failed": 0,
+      "detected": 0,
+      "executing": 0,
+      "stopped": 0,
+      "verification_passed": 0,
+      "verification_pending": 0
+    },
+    "event_count": 0,
+    "index": "corrections/index.json",
+    "unresolved_correction_ids": []
+  },
+  "diagnostics": [
+    {
+      "artifact": "diagnostics/reader.json",
+      "classification_counts": {},
+      "counts": {
+        "failed": 0,
+        "incomplete": 0,
+        "reader_calls": 10,
+        "reader_items": 10,
+        "succeeded": 10
+      },
+      "diagnostic_name": "reader",
+      "primary_code": null,
+      "schema_version": "1.1",
+      "status": "OK"
+    },
+    {
+      "artifact": "diagnostics/reference_namespace.json",
+      "classification_counts": {},
+      "counts": {
+        "errors": 20,
+        "evidence_bindings": 4,
+        "namespace_integrity_failures": 0,
+        "reader_calls": 10,
+        "warnings": 0
+      },
+      "diagnostic_name": "reference_namespace",
+      "primary_code": null,
+      "schema_version": "1.0",
+      "status": "ERROR"
+    },
+    {
+      "artifact": "diagnostics/reviewer.json",
+      "classification_counts": {},
+      "counts": {
+        "evidence": 4,
+        "novelty_points": 3,
+        "reviewer_reader_calls": 0,
+        "reviews": 3,
+        "runtime_review_stages": 2,
+        "validator_accepted_cards": 3
+      },
+      "diagnostic_name": "reviewer",
+      "primary_code": null,
+      "schema_version": "1.0",
+      "status": "WARNING"
+    }
+  ],
+  "environment": {
+    "git_branch": "refactor/reviewer",
+    "git_commit": "f60436e2bf9e24e362d271b31007c49a3a5064bf",
+    "model_name": "qwen2.5-7b-instruct",
+    "model_provider": "openai_compatible",
+    "python_version": "3.11.15"
+  },
+  "errors": [],
+  "final_evidence_sufficiency_checks": [
+    {
+      "actual_next_stage": "plan_supplement",
+      "calculated_insufficient_final_evidence_points": [
+        {
+          "novelty_point_id": "NP-3",
+          "reason": "insufficient_final_evidence",
+          "required_card_count": 1,
+          "valid_card_count": 0
+        }
+      ],
+      "calculated_insufficient_point_ids": [
+        "NP-3"
+      ],
+      "calculated_status": "INSUFFICIENT",
+      "check_status": "INSUFFICIENT",
+      "configured_cut": 1,
+      "counted_final_valid_card_count": 3,
+      "ignored_card_count": 0,
+      "input_final_valid_card_count": 3,
+      "max_rounds": 2,
+      "output_matches_calculation": true,
+      "point_results": [
+        {
+          "novelty_point_id": "NP-1",
+          "required_card_count": 1,
+          "status": "PASS",
+          "valid_card_count": 2
+        },
+        {
+          "novelty_point_id": "NP-2",
+          "required_card_count": 1,
+          "status": "PASS",
+          "valid_card_count": 1
+        },
+        {
+          "novelty_point_id": "NP-3",
+          "required_card_count": 1,
+          "status": "INSUFFICIENT",
+          "valid_card_count": 0
+        }
+      ],
+      "recovery_decisions": [
+        {
+          "action": "research_gap",
+          "artifacts": [],
+          "cause_event_ids": [
+            "failure_c200fbbfb83213ea19015890"
+          ],
+          "coordinator_guidance_ids": [],
+          "coordinator_status": "not_requested",
+          "max_additional_attempts": 1,
+          "missing_aspects": [],
+          "missing_feature_ids": [],
+          "planned_task_ids": [],
+          "planning_basis_read_ids": [],
+          "planning_origin": "runtime",
+          "point_id": "NP-3",
+          "reason": "Final valid evidence remains below the configured threshold.",
+          "review_reason": null,
+          "round_number": 1,
+          "source_id": null,
+          "source_record_ids": [],
+          "suggested_focus": [],
+          "trigger_codes": [
+            "evidence.missing"
+          ]
+        },
+        {
+          "action": "replan_query",
+          "artifacts": [],
+          "cause_event_ids": [
+            "failure_fa790faf5485588ffb4f6229"
+          ],
+          "coordinator_guidance_ids": [],
+          "coordinator_status": "not_requested",
+          "max_additional_attempts": 1,
+          "missing_aspects": [],
+          "missing_feature_ids": [],
+          "planned_task_ids": [],
+          "planning_basis_read_ids": [],
+          "planning_origin": "runtime",
+          "point_id": "NP-3",
+          "reason": "Successful queries returned zero candidates; a new search direction is needed.",
+          "review_reason": null,
+          "round_number": 1,
+          "source_id": null,
+          "source_record_ids": [],
+          "suggested_focus": [],
+          "trigger_codes": [
+            "coverage.no_match"
+          ]
+        }
+      ],
+      "reported_insufficient_final_evidence_points": [
+        {
+          "novelty_point_id": "NP-3",
+          "reason": "insufficient_final_evidence",
+          "required_card_count": 1,
+          "valid_card_count": 0
+        }
+      ],
+      "round": 1,
+      "round_limit_allows_supplement": true,
+      "routing_basis": "recovery_decisions",
+      "stage_id": "stage_0014",
+      "stage_status": "SUCCESS"
+    },
+    {
+      "actual_next_stage": "synthesize_report",
+      "calculated_insufficient_final_evidence_points": [
+        {
+          "novelty_point_id": "NP-3",
+          "reason": "insufficient_final_evidence",
+          "required_card_count": 1,
+          "valid_card_count": 0
+        }
+      ],
+      "calculated_insufficient_point_ids": [
+        "NP-3"
+      ],
+      "calculated_status": "INSUFFICIENT",
+      "check_status": "INSUFFICIENT",
+      "configured_cut": 1,
+      "counted_final_valid_card_count": 3,
+      "ignored_card_count": 0,
+      "input_final_valid_card_count": 3,
+      "max_rounds": 2,
+      "output_matches_calculation": true,
+      "point_results": [
+        {
+          "novelty_point_id": "NP-1",
+          "required_card_count": 1,
+          "status": "PASS",
+          "valid_card_count": 2
+        },
+        {
+          "novelty_point_id": "NP-2",
+          "required_card_count": 1,
+          "status": "PASS",
+          "valid_card_count": 1
+        },
+        {
+          "novelty_point_id": "NP-3",
+          "required_card_count": 1,
+          "status": "INSUFFICIENT",
+          "valid_card_count": 0
+        }
+      ],
+      "recovery_decisions": [
+        {
+          "action": "stop",
+          "artifacts": [],
+          "cause_event_ids": [
+            "failure_29d00730186a05a967618ccc",
+            "failure_aeaac9a1c9688afcee0ec732"
+          ],
+          "coordinator_guidance_ids": [],
+          "coordinator_status": "not_requested",
+          "max_additional_attempts": 0,
+          "missing_aspects": [],
+          "missing_feature_ids": [],
+          "planned_task_ids": [],
+          "planning_basis_read_ids": [],
+          "planning_origin": "runtime",
+          "point_id": "NP-3",
+          "reason": "Configured round limit reached; unresolved evidence remains unresolved.",
+          "review_reason": null,
+          "round_number": 2,
+          "source_id": null,
+          "source_record_ids": [],
+          "suggested_focus": [],
+          "trigger_codes": [
+            "evidence.missing",
+            "coverage.no_match"
+          ]
+        }
+      ],
+      "reported_insufficient_final_evidence_points": [
+        {
+          "novelty_point_id": "NP-3",
+          "reason": "insufficient_final_evidence",
+          "required_card_count": 1,
+          "valid_card_count": 0
+        }
+      ],
+      "round": 2,
+      "round_limit_allows_supplement": false,
+      "routing_basis": "recovery_decisions",
+      "stage_id": "stage_0023",
+      "stage_status": "SUCCESS"
+    }
+  ],
+  "integrity_gates": [
+    {
+      "accepted_card_count": 3,
+      "accepted_card_ids": [
+        "card_82c55adc5d472134cecf9103",
+        "card_d72b23d0554a9f7706ff780e",
+        "card_76436aaa84bd83613d169b2a"
+      ],
+      "checked_card_count": 3,
+      "provenance_rejected_card_ids": [],
+      "rejected_card_count": 0,
+      "rejected_card_ids": [],
+      "rejected_cards": [],
+      "stage_name": "validate_evidence",
+      "validation_passed": true
+    },
+    {
+      "checked_review_count": 3,
+      "output_review_count": 3,
+      "rejected_review_count": 0,
+      "rejected_reviews": [],
+      "stage_name": "validate_synthesis_input",
+      "validation_passed": true
+    },
+    {
+      "accepted_card_count": 3,
+      "accepted_card_ids": [
+        "card_82c55adc5d472134cecf9103",
+        "card_d72b23d0554a9f7706ff780e",
+        "card_76436aaa84bd83613d169b2a"
+      ],
+      "checked_card_count": 3,
+      "provenance_rejected_card_ids": [],
+      "rejected_card_count": 0,
+      "rejected_card_ids": [],
+      "rejected_cards": [],
+      "stage_name": "validate_evidence",
+      "validation_passed": true
+    },
+    {
+      "checked_review_count": 3,
+      "output_review_count": 3,
+      "rejected_review_count": 0,
+      "rejected_reviews": [],
+      "stage_name": "validate_synthesis_input",
+      "validation_passed": true
+    },
+    {
+      "checked_conclusion_count": 3,
+      "checked_partial_card_count": 0,
+      "conclusion_count": 3,
+      "issues": [],
+      "matched_count": 3,
+      "mismatch_count": 0,
+      "mismatched_point_ids": [],
+      "reference_occurrence_count": 3,
+      "referenced_card_count": 3,
+      "report_sha256": "3b6956aab013b85a7fe6c49815e73b6a6f0ecc04a8f61758c5b56d3cd4bdec17",
+      "review_count": 3,
+      "stage_name": "validate_report_integrity",
+      "validation_passed": true
+    }
+  ],
+  "last_completed_stage": "render_report",
+  "llm_usage": {
+    "by_model": [
+      {
+        "amount_rmb": null,
+        "cached_input_tokens": 0,
+        "calls": 62,
+        "chat_transport_calls": 62,
+        "context_measurement_requests": 0,
+        "context_pre_dispatch_rejections": 0,
+        "cost_completeness": "PARTIAL",
+        "failed_calls": 0,
+        "free_calls": 0,
+        "input_tokens": 338777,
+        "known_amount_rmb": 0.0,
+        "model": "qwen2.5-7b-instruct",
+        "output_tokens": 10167,
+        "priced_calls": 0,
+        "reasoning_tokens": 0,
+        "successful_calls": 62,
+        "total_tokens": 348944,
+        "unpriced_calls": 62,
+        "usage_unavailable_calls": 0
+      }
+    ],
+    "totals": {
+      "amount_rmb": null,
+      "cached_input_tokens": 0,
+      "calls": 62,
+      "chat_transport_calls": 62,
+      "context_measurement_requests": 0,
+      "context_pre_dispatch_rejections": 0,
+      "cost_completeness": "PARTIAL",
+      "currency": "RMB",
+      "failed_calls": 0,
+      "free_calls": 0,
+      "input_tokens": 338777,
+      "known_amount_rmb": 0.0,
+      "output_tokens": 10167,
+      "priced_calls": 0,
+      "reasoning_tokens": 0,
+      "successful_calls": 62,
+      "total_tokens": 348944,
+      "unpriced_calls": 62,
+      "usage_unavailable_calls": 0
+    }
+  },
+  "outcome": null,
+  "provider_requests": {
+    "api_elapsed_ms": 108921.63682400133,
+    "average_batch_size": 0.0,
+    "batch_count": 0,
+    "by_transport": {
+      "web": {
+        "api_elapsed_ms": 108921.63682400133,
+        "average_batch_size": 0.0,
+        "batch_count": 0,
+        "circuit_open_count": 0,
+        "dedup_count": 0,
+        "http_200_count": 21,
+        "http_429_count": 0,
+        "interval_violation_count": 0,
+        "logical_api_requests": 0,
+        "logical_web_requests": 21,
+        "max_batch_size": 0,
+        "metadata_batch_ratio": 0.0,
+        "metadata_logical_requests": 0,
+        "metadata_physical_requests": 0,
+        "physical_api_requests": 0,
+        "physical_web_requests": 21,
+        "queue_wait_ms": 238001.5494099989,
+        "read_timeout_count": 0,
+        "request_compression_ratio": 1.0,
+        "retry_count": 0,
+        "status_counts": {
+          "200": 21
+        },
+        "timeout_count": 0,
+        "total_arxiv_elapsed_ms": 269736.642,
+        "transports": [
+          "web"
+        ],
+        "unique_metadata_ids": 0
+      }
+    },
+    "circuit_open_count": 0,
+    "dedup_count": 0,
+    "http_200_count": 21,
+    "http_429_count": 0,
+    "interval_violation_count": 0,
+    "logical_api_requests": 0,
+    "logical_web_requests": 21,
+    "max_batch_size": 0,
+    "metadata_batch_ratio": 0.0,
+    "metadata_logical_requests": 0,
+    "metadata_physical_requests": 0,
+    "physical_api_requests": 0,
+    "physical_web_requests": 21,
+    "queue_wait_ms": 238001.5494099989,
+    "read_timeout_count": 0,
+    "request_compression_ratio": 1.0,
+    "retry_count": 0,
+    "status_counts": {
+      "200": 21
+    },
+    "timeout_count": 0,
+    "total_arxiv_elapsed_ms": 269736.642,
+    "transports": [
+      "web"
+    ],
+    "unique_metadata_ids": 0
+  },
+  "reviewer_information_adjudication_checks": [
+    {
+      "actual_next_stage": "validate_synthesis_input",
+      "cards_preserved": true,
+      "duplicate_review_point_ids": [],
+      "expected_point_ids": [
+        "NP-1",
+        "NP-2",
+        "NP-3"
+      ],
+      "input_card_ids": [
+        "card_82c55adc5d472134cecf9103",
+        "card_d72b23d0554a9f7706ff780e",
+        "card_76436aaa84bd83613d169b2a"
+      ],
+      "missing_review_point_ids": [],
+      "output_card_ids": [
+        "card_82c55adc5d472134cecf9103",
+        "card_d72b23d0554a9f7706ff780e",
+        "card_76436aaa84bd83613d169b2a"
+      ],
+      "point_scopes": [
+        {
+          "allowed_artifact_ids": [
+            "art_5ce76cb72f920a1f9e54f586",
+            "art_788924ac971ef8377792f5ed"
+          ],
+          "card_ids": [
+            "card_82c55adc5d472134cecf9103",
+            "card_d72b23d0554a9f7706ff780e"
+          ],
+          "novelty_point_id": "NP-1",
+          "referenced_evidence_ids": [
+            "ev_06b94d3e090f6ce24cc9a72f",
+            "ev_6d65d13caa9df05545261dd6"
+          ],
+          "unresolved_evidence_ids": []
+        },
+        {
+          "allowed_artifact_ids": [
+            "art_54da6e025cc0ed386d08e5d1"
+          ],
+          "card_ids": [
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "novelty_point_id": "NP-2",
+          "referenced_evidence_ids": [
+            "ev_8bb0be4dbb3c369952f25692",
+            "ev_d7d328ca07dbba7c812a52b2"
+          ],
+          "unresolved_evidence_ids": []
+        },
+        {
+          "allowed_artifact_ids": [],
+          "card_ids": [],
+          "novelty_point_id": "NP-3",
+          "referenced_evidence_ids": [],
+          "unresolved_evidence_ids": []
+        }
+      ],
+      "review_results": [
+        {
+          "confidence": 0.9,
+          "has_supplement_request": false,
+          "highly_relevant_work_count": 2,
+          "novelty_point_id": "NP-1",
+          "status": "reviewed",
+          "supplement_reason": null,
+          "verdict": "novel"
+        },
+        {
+          "confidence": 0.9,
+          "has_supplement_request": false,
+          "highly_relevant_work_count": 1,
+          "novelty_point_id": "NP-2",
+          "status": "reviewed",
+          "supplement_reason": null,
+          "verdict": "novel"
+        },
+        {
+          "confidence": null,
+          "has_supplement_request": true,
+          "highly_relevant_work_count": 0,
+          "novelty_point_id": "NP-3",
+          "status": "insufficient_evidence",
+          "supplement_reason": "当前查新点没有可供可靠判定的已绑定证据。",
+          "verdict": null
+        }
+      ],
+      "reviewed_point_ids": [
+        "NP-1",
+        "NP-2",
+        "NP-3"
+      ],
+      "stage_id": "stage_0012",
+      "stage_status": "SUCCESS",
+      "supplement_requests_control_route": false,
+      "unexpected_review_point_ids": [],
+      "unresolved_evidence_ids": []
+    },
+    {
+      "actual_next_stage": "validate_synthesis_input",
+      "cards_preserved": true,
+      "duplicate_review_point_ids": [],
+      "expected_point_ids": [
+        "NP-1",
+        "NP-2",
+        "NP-3"
+      ],
+      "input_card_ids": [
+        "card_82c55adc5d472134cecf9103",
+        "card_d72b23d0554a9f7706ff780e",
+        "card_76436aaa84bd83613d169b2a"
+      ],
+      "missing_review_point_ids": [],
+      "output_card_ids": [
+        "card_82c55adc5d472134cecf9103",
+        "card_d72b23d0554a9f7706ff780e",
+        "card_76436aaa84bd83613d169b2a"
+      ],
+      "point_scopes": [
+        {
+          "allowed_artifact_ids": [
+            "art_5ce76cb72f920a1f9e54f586",
+            "art_788924ac971ef8377792f5ed"
+          ],
+          "card_ids": [
+            "card_82c55adc5d472134cecf9103",
+            "card_d72b23d0554a9f7706ff780e"
+          ],
+          "novelty_point_id": "NP-1",
+          "referenced_evidence_ids": [
+            "ev_06b94d3e090f6ce24cc9a72f",
+            "ev_6d65d13caa9df05545261dd6"
+          ],
+          "unresolved_evidence_ids": []
+        },
+        {
+          "allowed_artifact_ids": [
+            "art_54da6e025cc0ed386d08e5d1"
+          ],
+          "card_ids": [
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "novelty_point_id": "NP-2",
+          "referenced_evidence_ids": [
+            "ev_8bb0be4dbb3c369952f25692",
+            "ev_d7d328ca07dbba7c812a52b2"
+          ],
+          "unresolved_evidence_ids": []
+        },
+        {
+          "allowed_artifact_ids": [],
+          "card_ids": [],
+          "novelty_point_id": "NP-3",
+          "referenced_evidence_ids": [],
+          "unresolved_evidence_ids": []
+        }
+      ],
+      "review_results": [
+        {
+          "confidence": 0.9,
+          "has_supplement_request": false,
+          "highly_relevant_work_count": 2,
+          "novelty_point_id": "NP-1",
+          "status": "reviewed",
+          "supplement_reason": null,
+          "verdict": "novel"
+        },
+        {
+          "confidence": 0.9,
+          "has_supplement_request": false,
+          "highly_relevant_work_count": 1,
+          "novelty_point_id": "NP-2",
+          "status": "reviewed",
+          "supplement_reason": null,
+          "verdict": "novel"
+        },
+        {
+          "confidence": null,
+          "has_supplement_request": true,
+          "highly_relevant_work_count": 0,
+          "novelty_point_id": "NP-3",
+          "status": "insufficient_evidence",
+          "supplement_reason": "当前查新点没有可供可靠判定的已绑定证据。",
+          "verdict": null
+        }
+      ],
+      "reviewed_point_ids": [
+        "NP-1",
+        "NP-2",
+        "NP-3"
+      ],
+      "stage_id": "stage_0021",
+      "stage_status": "SUCCESS",
+      "supplement_requests_control_route": false,
+      "unexpected_review_point_ids": [],
+      "unresolved_evidence_ids": []
+    }
+  ],
+  "run": {
+    "duration_ms": 370098,
+    "end_time": "2026-11-14T17:57:19.267888+00:00",
+    "entrypoint": "paper_input",
+    "input_identity": {
+      "novelty_point_id": null,
+      "paper_json": "outputs/MF2033k6lC/paper-input/others/paper.json",
+      "paper_sha256": "89fcc578efcc840daa9c4e0698943314f794e096e176c067dbbd6e603d42ea66",
+      "search_plan_id": null,
+      "task_id": null
+    },
+    "paper_id": "MF2033k6lC",
+    "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+    "start_time": "2026-11-14T17:51:09.194921+00:00",
+    "status": "SUCCESS"
+  },
+  "stages": [
+    {
+      "duration": 50.831003,
+      "duration_ms": 50831,
+      "error": null,
+      "finished_at": "2026-11-14T17:52:00.055819+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0001",
+      "stage_name": "extract_points",
+      "started_at": "2026-11-14T17:51:09.217327+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.000168,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-11-14T17:52:00.068097+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0002",
+      "stage_name": "plan",
+      "started_at": "2026-11-14T17:52:00.059707+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 2.2e-05,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-11-14T17:52:00.080815+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0003",
+      "stage_name": "dispatch_planning_tasks",
+      "started_at": "2026-11-14T17:52:00.072700+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 5.484,
+      "duration_ms": 5484,
+      "error": null,
+      "finished_at": "2026-11-14T17:52:05.572543+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 1,
+        "point_id": "NP-1",
+        "task_id": "T-1"
+      },
+      "stage_id": "stage_0004",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-11-14T17:52:00.084841+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 5.827641,
+      "duration_ms": 5827,
+      "error": null,
+      "finished_at": "2026-11-14T17:52:05.922770+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 1,
+        "point_id": "NP-2",
+        "task_id": "T-1"
+      },
+      "stage_id": "stage_0005",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-11-14T17:52:00.090558+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 5.419356,
+      "duration_ms": 5419,
+      "error": null,
+      "finished_at": "2026-11-14T17:52:05.523614+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 1,
+        "point_id": "NP-3",
+        "task_id": "T-1"
+      },
+      "stage_id": "stage_0006",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-11-14T17:52:00.097040+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 4.4e-05,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-11-14T17:52:05.936338+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0007",
+      "stage_name": "dispatch_research_tasks",
+      "started_at": "2026-11-14T17:52:05.927258+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 86.641681,
+      "duration_ms": 86641,
+      "error": null,
+      "finished_at": "2026-11-14T17:53:32.588977+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 1,
+        "point_id": "NP-1",
+        "task_id": "T-1"
+      },
+      "stage_id": "stage_0008",
+      "stage_name": "run_research_task",
+      "started_at": "2026-11-14T17:52:05.943625+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 101.245385,
+      "duration_ms": 101245,
+      "error": null,
+      "finished_at": "2026-11-14T17:53:47.203665+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 1,
+        "point_id": "NP-2",
+        "task_id": "T-1"
+      },
+      "stage_id": "stage_0009",
+      "stage_name": "run_research_task",
+      "started_at": "2026-11-14T17:52:05.953546+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 129.943024,
+      "duration_ms": 129943,
+      "error": null,
+      "finished_at": "2026-11-14T17:54:15.915034+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 1,
+        "point_id": "NP-3",
+        "task_id": "T-1"
+      },
+      "stage_id": "stage_0010",
+      "stage_name": "run_research_task",
+      "started_at": "2026-11-14T17:52:05.966767+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.013217,
+      "duration_ms": 13,
+      "error": null,
+      "finished_at": "2026-11-14T17:54:15.953936+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0011",
+      "stage_name": "validate_evidence",
+      "started_at": "2026-11-14T17:54:15.921233+00:00",
+      "status": "SUCCESS",
+      "validation_result": {
+        "accepted_card_count": 3,
+        "accepted_card_ids": [
+          "card_82c55adc5d472134cecf9103",
+          "card_d72b23d0554a9f7706ff780e",
+          "card_76436aaa84bd83613d169b2a"
+        ],
+        "checked_card_count": 3,
+        "provenance_rejected_card_ids": [],
+        "rejected_card_count": 0,
+        "rejected_card_ids": [],
+        "rejected_cards": [],
+        "validation_passed": true
+      }
+    },
+    {
+      "debug_details": {
+        "reviewer_information_adjudication": {
+          "cards_preserved": true,
+          "duplicate_review_point_ids": [],
+          "expected_point_ids": [
+            "NP-1",
+            "NP-2",
+            "NP-3"
+          ],
+          "input_card_ids": [
+            "card_82c55adc5d472134cecf9103",
+            "card_d72b23d0554a9f7706ff780e",
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "missing_review_point_ids": [],
+          "output_card_ids": [
+            "card_82c55adc5d472134cecf9103",
+            "card_d72b23d0554a9f7706ff780e",
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "point_scopes": [
+            {
+              "allowed_artifact_ids": [
+                "art_5ce76cb72f920a1f9e54f586",
+                "art_788924ac971ef8377792f5ed"
+              ],
+              "card_ids": [
+                "card_82c55adc5d472134cecf9103",
+                "card_d72b23d0554a9f7706ff780e"
+              ],
+              "novelty_point_id": "NP-1",
+              "referenced_evidence_ids": [
+                "ev_06b94d3e090f6ce24cc9a72f",
+                "ev_6d65d13caa9df05545261dd6"
+              ],
+              "unresolved_evidence_ids": []
+            },
+            {
+              "allowed_artifact_ids": [
+                "art_54da6e025cc0ed386d08e5d1"
+              ],
+              "card_ids": [
+                "card_76436aaa84bd83613d169b2a"
+              ],
+              "novelty_point_id": "NP-2",
+              "referenced_evidence_ids": [
+                "ev_8bb0be4dbb3c369952f25692",
+                "ev_d7d328ca07dbba7c812a52b2"
+              ],
+              "unresolved_evidence_ids": []
+            },
+            {
+              "allowed_artifact_ids": [],
+              "card_ids": [],
+              "novelty_point_id": "NP-3",
+              "referenced_evidence_ids": [],
+              "unresolved_evidence_ids": []
+            }
+          ],
+          "review_results": [
+            {
+              "confidence": 0.9,
+              "has_supplement_request": false,
+              "highly_relevant_work_count": 2,
+              "novelty_point_id": "NP-1",
+              "status": "reviewed",
+              "supplement_reason": null,
+              "verdict": "novel"
+            },
+            {
+              "confidence": 0.9,
+              "has_supplement_request": false,
+              "highly_relevant_work_count": 1,
+              "novelty_point_id": "NP-2",
+              "status": "reviewed",
+              "supplement_reason": null,
+              "verdict": "novel"
+            },
+            {
+              "confidence": null,
+              "has_supplement_request": true,
+              "highly_relevant_work_count": 0,
+              "novelty_point_id": "NP-3",
+              "status": "insufficient_evidence",
+              "supplement_reason": "当前查新点没有可供可靠判定的已绑定证据。",
+              "verdict": null
+            }
+          ],
+          "reviewed_point_ids": [
+            "NP-1",
+            "NP-2",
+            "NP-3"
+          ],
+          "supplement_requests_control_route": false,
+          "unexpected_review_point_ids": [],
+          "unresolved_evidence_ids": []
+        }
+      },
+      "duration": 41.377885,
+      "duration_ms": 41377,
+      "error": null,
+      "finished_at": "2026-11-14T17:54:57.353636+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0012",
+      "stage_name": "review_evidence",
+      "started_at": "2026-11-14T17:54:15.957591+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.003902,
+      "duration_ms": 3,
+      "error": null,
+      "finished_at": "2026-11-14T17:54:57.383264+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0013",
+      "stage_name": "validate_synthesis_input",
+      "started_at": "2026-11-14T17:54:57.359346+00:00",
+      "status": "SUCCESS",
+      "validation_result": {
+        "checked_review_count": 3,
+        "output_review_count": 3,
+        "rejected_review_count": 0,
+        "rejected_reviews": [],
+        "validation_passed": true
+      }
+    },
+    {
+      "debug_details": {
+        "final_evidence_sufficiency": {
+          "calculated_insufficient_final_evidence_points": [
+            {
+              "novelty_point_id": "NP-3",
+              "reason": "insufficient_final_evidence",
+              "required_card_count": 1,
+              "valid_card_count": 0
+            }
+          ],
+          "calculated_insufficient_point_ids": [
+            "NP-3"
+          ],
+          "calculated_status": "INSUFFICIENT",
+          "check_status": "INSUFFICIENT",
+          "configured_cut": 1,
+          "counted_final_valid_card_count": 3,
+          "ignored_card_count": 0,
+          "input_final_valid_card_count": 3,
+          "max_rounds": 2,
+          "output_matches_calculation": true,
+          "point_results": [
+            {
+              "novelty_point_id": "NP-1",
+              "required_card_count": 1,
+              "status": "PASS",
+              "valid_card_count": 2
+            },
+            {
+              "novelty_point_id": "NP-2",
+              "required_card_count": 1,
+              "status": "PASS",
+              "valid_card_count": 1
+            },
+            {
+              "novelty_point_id": "NP-3",
+              "required_card_count": 1,
+              "status": "INSUFFICIENT",
+              "valid_card_count": 0
+            }
+          ],
+          "recovery_decisions": [
+            {
+              "action": "research_gap",
+              "artifacts": [],
+              "cause_event_ids": [
+                "failure_c200fbbfb83213ea19015890"
+              ],
+              "coordinator_guidance_ids": [],
+              "coordinator_status": "not_requested",
+              "max_additional_attempts": 1,
+              "missing_aspects": [],
+              "missing_feature_ids": [],
+              "planned_task_ids": [],
+              "planning_basis_read_ids": [],
+              "planning_origin": "runtime",
+              "point_id": "NP-3",
+              "reason": "Final valid evidence remains below the configured threshold.",
+              "review_reason": null,
+              "round_number": 1,
+              "source_id": null,
+              "source_record_ids": [],
+              "suggested_focus": [],
+              "trigger_codes": [
+                "evidence.missing"
+              ]
+            },
+            {
+              "action": "replan_query",
+              "artifacts": [],
+              "cause_event_ids": [
+                "failure_fa790faf5485588ffb4f6229"
+              ],
+              "coordinator_guidance_ids": [],
+              "coordinator_status": "not_requested",
+              "max_additional_attempts": 1,
+              "missing_aspects": [],
+              "missing_feature_ids": [],
+              "planned_task_ids": [],
+              "planning_basis_read_ids": [],
+              "planning_origin": "runtime",
+              "point_id": "NP-3",
+              "reason": "Successful queries returned zero candidates; a new search direction is needed.",
+              "review_reason": null,
+              "round_number": 1,
+              "source_id": null,
+              "source_record_ids": [],
+              "suggested_focus": [],
+              "trigger_codes": [
+                "coverage.no_match"
+              ]
+            }
+          ],
+          "reported_insufficient_final_evidence_points": [
+            {
+              "novelty_point_id": "NP-3",
+              "reason": "insufficient_final_evidence",
+              "required_card_count": 1,
+              "valid_card_count": 0
+            }
+          ],
+          "round": 1,
+          "round_limit_allows_supplement": true,
+          "routing_basis": "recovery_decisions"
+        }
+      },
+      "duration": 0.002596,
+      "duration_ms": 2,
+      "error": null,
+      "finished_at": "2026-11-14T17:54:57.409396+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0014",
+      "stage_name": "check_final_evidence_sufficiency",
+      "started_at": "2026-11-14T17:54:57.386654+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 13.607559,
+      "duration_ms": 13607,
+      "error": null,
+      "finished_at": "2026-11-14T17:55:11.041732+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0015",
+      "stage_name": "plan_supplement",
+      "started_at": "2026-11-14T17:54:57.413123+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 2.4e-05,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-11-14T17:55:11.067033+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0016",
+      "stage_name": "dispatch_planning_tasks",
+      "started_at": "2026-11-14T17:55:11.045894+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 5.268431,
+      "duration_ms": 5268,
+      "error": null,
+      "finished_at": "2026-11-14T17:55:16.342810+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 2,
+        "point_id": "NP-3",
+        "task_id": "T-R2-QUERY-1"
+      },
+      "stage_id": "stage_0017",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-11-14T17:55:11.070583+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 2.1e-05,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-11-14T17:55:16.366720+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0018",
+      "stage_name": "dispatch_research_tasks",
+      "started_at": "2026-11-14T17:55:16.345844+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 81.123653,
+      "duration_ms": 81123,
+      "error": null,
+      "finished_at": "2026-11-14T17:56:37.501482+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 2,
+        "point_id": "NP-3",
+        "task_id": "T-R2-QUERY-1"
+      },
+      "stage_id": "stage_0019",
+      "stage_name": "run_research_task",
+      "started_at": "2026-11-14T17:55:16.374182+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.015295,
+      "duration_ms": 15,
+      "error": null,
+      "finished_at": "2026-11-14T17:56:37.542533+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0020",
+      "stage_name": "validate_evidence",
+      "started_at": "2026-11-14T17:56:37.505464+00:00",
+      "status": "SUCCESS",
+      "validation_result": {
+        "accepted_card_count": 3,
+        "accepted_card_ids": [
+          "card_82c55adc5d472134cecf9103",
+          "card_d72b23d0554a9f7706ff780e",
+          "card_76436aaa84bd83613d169b2a"
+        ],
+        "checked_card_count": 3,
+        "provenance_rejected_card_ids": [],
+        "rejected_card_count": 0,
+        "rejected_card_ids": [],
+        "rejected_cards": [],
+        "validation_passed": true
+      }
+    },
+    {
+      "debug_details": {
+        "reviewer_information_adjudication": {
+          "cards_preserved": true,
+          "duplicate_review_point_ids": [],
+          "expected_point_ids": [
+            "NP-1",
+            "NP-2",
+            "NP-3"
+          ],
+          "input_card_ids": [
+            "card_82c55adc5d472134cecf9103",
+            "card_d72b23d0554a9f7706ff780e",
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "missing_review_point_ids": [],
+          "output_card_ids": [
+            "card_82c55adc5d472134cecf9103",
+            "card_d72b23d0554a9f7706ff780e",
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "point_scopes": [
+            {
+              "allowed_artifact_ids": [
+                "art_5ce76cb72f920a1f9e54f586",
+                "art_788924ac971ef8377792f5ed"
+              ],
+              "card_ids": [
+                "card_82c55adc5d472134cecf9103",
+                "card_d72b23d0554a9f7706ff780e"
+              ],
+              "novelty_point_id": "NP-1",
+              "referenced_evidence_ids": [
+                "ev_06b94d3e090f6ce24cc9a72f",
+                "ev_6d65d13caa9df05545261dd6"
+              ],
+              "unresolved_evidence_ids": []
+            },
+            {
+              "allowed_artifact_ids": [
+                "art_54da6e025cc0ed386d08e5d1"
+              ],
+              "card_ids": [
+                "card_76436aaa84bd83613d169b2a"
+              ],
+              "novelty_point_id": "NP-2",
+              "referenced_evidence_ids": [
+                "ev_8bb0be4dbb3c369952f25692",
+                "ev_d7d328ca07dbba7c812a52b2"
+              ],
+              "unresolved_evidence_ids": []
+            },
+            {
+              "allowed_artifact_ids": [],
+              "card_ids": [],
+              "novelty_point_id": "NP-3",
+              "referenced_evidence_ids": [],
+              "unresolved_evidence_ids": []
+            }
+          ],
+          "review_results": [
+            {
+              "confidence": 0.9,
+              "has_supplement_request": false,
+              "highly_relevant_work_count": 2,
+              "novelty_point_id": "NP-1",
+              "status": "reviewed",
+              "supplement_reason": null,
+              "verdict": "novel"
+            },
+            {
+              "confidence": 0.9,
+              "has_supplement_request": false,
+              "highly_relevant_work_count": 1,
+              "novelty_point_id": "NP-2",
+              "status": "reviewed",
+              "supplement_reason": null,
+              "verdict": "novel"
+            },
+            {
+              "confidence": null,
+              "has_supplement_request": true,
+              "highly_relevant_work_count": 0,
+              "novelty_point_id": "NP-3",
+              "status": "insufficient_evidence",
+              "supplement_reason": "当前查新点没有可供可靠判定的已绑定证据。",
+              "verdict": null
+            }
+          ],
+          "reviewed_point_ids": [
+            "NP-1",
+            "NP-2",
+            "NP-3"
+          ],
+          "supplement_requests_control_route": false,
+          "unexpected_review_point_ids": [],
+          "unresolved_evidence_ids": []
+        }
+      },
+      "duration": 35.94931,
+      "duration_ms": 35949,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:13.519784+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0021",
+      "stage_name": "review_evidence",
+      "started_at": "2026-11-14T17:56:37.546787+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.003824,
+      "duration_ms": 3,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:13.553910+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0022",
+      "stage_name": "validate_synthesis_input",
+      "started_at": "2026-11-14T17:57:13.527763+00:00",
+      "status": "SUCCESS",
+      "validation_result": {
+        "checked_review_count": 3,
+        "output_review_count": 3,
+        "rejected_review_count": 0,
+        "rejected_reviews": [],
+        "validation_passed": true
+      }
+    },
+    {
+      "debug_details": {
+        "final_evidence_sufficiency": {
+          "calculated_insufficient_final_evidence_points": [
+            {
+              "novelty_point_id": "NP-3",
+              "reason": "insufficient_final_evidence",
+              "required_card_count": 1,
+              "valid_card_count": 0
+            }
+          ],
+          "calculated_insufficient_point_ids": [
+            "NP-3"
+          ],
+          "calculated_status": "INSUFFICIENT",
+          "check_status": "INSUFFICIENT",
+          "configured_cut": 1,
+          "counted_final_valid_card_count": 3,
+          "ignored_card_count": 0,
+          "input_final_valid_card_count": 3,
+          "max_rounds": 2,
+          "output_matches_calculation": true,
+          "point_results": [
+            {
+              "novelty_point_id": "NP-1",
+              "required_card_count": 1,
+              "status": "PASS",
+              "valid_card_count": 2
+            },
+            {
+              "novelty_point_id": "NP-2",
+              "required_card_count": 1,
+              "status": "PASS",
+              "valid_card_count": 1
+            },
+            {
+              "novelty_point_id": "NP-3",
+              "required_card_count": 1,
+              "status": "INSUFFICIENT",
+              "valid_card_count": 0
+            }
+          ],
+          "recovery_decisions": [
+            {
+              "action": "stop",
+              "artifacts": [],
+              "cause_event_ids": [
+                "failure_29d00730186a05a967618ccc",
+                "failure_aeaac9a1c9688afcee0ec732"
+              ],
+              "coordinator_guidance_ids": [],
+              "coordinator_status": "not_requested",
+              "max_additional_attempts": 0,
+              "missing_aspects": [],
+              "missing_feature_ids": [],
+              "planned_task_ids": [],
+              "planning_basis_read_ids": [],
+              "planning_origin": "runtime",
+              "point_id": "NP-3",
+              "reason": "Configured round limit reached; unresolved evidence remains unresolved.",
+              "review_reason": null,
+              "round_number": 2,
+              "source_id": null,
+              "source_record_ids": [],
+              "suggested_focus": [],
+              "trigger_codes": [
+                "evidence.missing",
+                "coverage.no_match"
+              ]
+            }
+          ],
+          "reported_insufficient_final_evidence_points": [
+            {
+              "novelty_point_id": "NP-3",
+              "reason": "insufficient_final_evidence",
+              "required_card_count": 1,
+              "valid_card_count": 0
+            }
+          ],
+          "round": 2,
+          "round_limit_allows_supplement": false,
+          "routing_basis": "recovery_decisions"
+        }
+      },
+      "duration": 0.00299,
+      "duration_ms": 2,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:13.584810+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0023",
+      "stage_name": "check_final_evidence_sufficiency",
+      "started_at": "2026-11-14T17:57:13.558082+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 5.54264,
+      "duration_ms": 5542,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:19.157281+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0024",
+      "stage_name": "synthesize_report",
+      "started_at": "2026-11-14T17:57:13.589742+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 4.619813,
+      "duration_ms": 4619,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:18.238306+00:00",
+      "parent_stage_id": "stage_0024",
+      "scope": {
+        "point_id": "NP-1"
+      },
+      "stage_id": "stage_0025",
+      "stage_name": "synthesize_point",
+      "started_at": "2026-11-14T17:57:13.614994+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 5.392631,
+      "duration_ms": 5392,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:19.017738+00:00",
+      "parent_stage_id": "stage_0024",
+      "scope": {
+        "point_id": "NP-2"
+      },
+      "stage_id": "stage_0026",
+      "stage_name": "synthesize_point",
+      "started_at": "2026-11-14T17:57:13.620474+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 5.514816,
+      "duration_ms": 5514,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:19.148840+00:00",
+      "parent_stage_id": "stage_0024",
+      "scope": {
+        "point_id": "NP-3"
+      },
+      "stage_id": "stage_0027",
+      "stage_name": "synthesize_point",
+      "started_at": "2026-11-14T17:57:13.626621+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.004007,
+      "duration_ms": 4,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:19.189149+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0028",
+      "stage_name": "validate_report_integrity",
+      "started_at": "2026-11-14T17:57:19.162341+00:00",
+      "status": "SUCCESS",
+      "validation_result": {
+        "checked_conclusion_count": 3,
+        "checked_partial_card_count": 0,
+        "conclusion_count": 3,
+        "issues": [],
+        "matched_count": 3,
+        "mismatch_count": 0,
+        "mismatched_point_ids": [],
+        "reference_occurrence_count": 3,
+        "referenced_card_count": 3,
+        "report_sha256": "3b6956aab013b85a7fe6c49815e73b6a6f0ecc04a8f61758c5b56d3cd4bdec17",
+        "review_count": 3,
+        "validation_passed": true
+      }
+    },
+    {
+      "duration": 0.006325,
+      "duration_ms": 6,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:19.221194+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0029",
+      "stage_name": "persist_report",
+      "started_at": "2026-11-14T17:57:19.192446+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.017369,
+      "duration_ms": 17,
+      "error": null,
+      "finished_at": "2026-11-14T17:57:19.264513+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0030",
+      "stage_name": "render_report",
+      "started_at": "2026-11-14T17:57:19.224673+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "calls": 6,
+      "empty": 4,
+      "failed": 0,
+      "success": 6,
+      "tool_name": "database_search"
+    },
+    {
+      "calls": 10,
+      "empty": 0,
+      "failed": 0,
+      "success": 10,
+      "tool_name": "reader"
+    }
+  ]
+}

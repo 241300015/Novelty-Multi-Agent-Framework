@@ -1,0 +1,798 @@
+{
+  "paper_id": "MF2033k6lC",
+  "rounds": 2,
+  "novelty_point_plans": [
+    {
+      "sequence": 1,
+      "novelty_point_id": "NP-1",
+      "research_tasks": [
+        {
+          "task_id": "T-1",
+          "novelty_point_id": "NP-1",
+          "task_type": "literature_search",
+          "language": "en",
+          "description": "针对该查新点执行英文文献检索。",
+          "attempt": 1
+        }
+      ],
+      "search_plans": [
+        {
+          "task_id": "T-1",
+          "novelty_point_id": "NP-1",
+          "concepts": [
+            {
+              "concept_id": "C1",
+              "name": "graph summarization",
+              "terms": [
+                "graph summarization"
+              ],
+              "role": "object",
+              "alias": [
+                "graph condensation",
+                "graph coarsening"
+              ],
+              "exclude": [],
+              "importance": 3
+            },
+            {
+              "concept_id": "C2",
+              "name": "graph autoencoder",
+              "terms": [
+                "graph autoencoder"
+              ],
+              "role": "method",
+              "alias": [
+                "GAE"
+              ],
+              "exclude": [],
+              "importance": 3
+            },
+            {
+              "concept_id": "C3",
+              "name": "dynamic graph handling",
+              "terms": [
+                "dynamic graph handling"
+              ],
+              "role": "feature",
+              "alias": [
+                "dynamic graph processing"
+              ],
+              "exclude": [],
+              "importance": 2
+            },
+            {
+              "concept_id": "C4",
+              "name": "reconstruction error training",
+              "terms": [
+                "reconstruction error training"
+              ],
+              "role": "feature",
+              "alias": [
+                "error-based training"
+              ],
+              "exclude": [],
+              "importance": 2
+            }
+          ],
+          "strategies": [
+            {
+              "strategy_id": "S1",
+              "level": "strict",
+              "expression": "C1 AND C2",
+              "description": "graph summarization AND graph autoencoder",
+              "use_alias": false,
+              "use_exclude": true
+            },
+            {
+              "strategy_id": "S2",
+              "level": "medium",
+              "expression": "C1 AND C2",
+              "description": "graph summarization AND graph autoencoder",
+              "use_alias": true,
+              "use_exclude": true
+            },
+            {
+              "strategy_id": "S3",
+              "level": "broad",
+              "expression": "C1",
+              "description": "graph summarization",
+              "use_alias": true,
+              "use_exclude": true
+            }
+          ],
+          "protected_concept_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "executed_queries": [
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-1",
+          "strategy_id": "S1",
+          "level": "strict",
+          "query": "ti:\"graph summarization\" AND abs:\"graph autoencoder\"",
+          "status": "succeeded",
+          "result_marker": "has_hits",
+          "error": null,
+          "results": [
+            {
+              "source_record_id": "src_6b478053b2f23d3c1c2a282e",
+              "rank": 1,
+              "score": null,
+              "snippet": null
+            }
+          ]
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-1",
+          "strategy_id": "S2",
+          "level": "medium",
+          "query": "(ti:\"graph summarization\" OR ti:\"graph condensation\" OR ti:\"graph coarsening\") AND (abs:\"graph autoencoder\" OR abs:\"GAE\")",
+          "status": "succeeded",
+          "result_marker": "has_hits",
+          "error": null,
+          "results": [
+            {
+              "source_record_id": "src_6b478053b2f23d3c1c2a282e",
+              "rank": 1,
+              "score": null,
+              "snippet": null
+            }
+          ]
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-1",
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "(ti:\"graph summarization\" OR ti:\"graph condensation\" OR ti:\"graph coarsening\")",
+          "status": "partial",
+          "result_marker": "partial",
+          "error": null,
+          "results": [
+            {
+              "source_record_id": "src_53be762eb9c92221769000bb",
+              "rank": 1,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_d1714e0a716985ef7f8c3602",
+              "rank": 2,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_9ce66f9239d279cd75e1c9c8",
+              "rank": 3,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_78ee544392cce1c004f9f151",
+              "rank": 4,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_580642c3cd6d7626cd1da612",
+              "rank": 5,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_d6c275f15a9636bde584d13b",
+              "rank": 6,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_b08be71ee0966849b824ffef",
+              "rank": 7,
+              "score": null,
+              "snippet": null
+            }
+          ]
+        }
+      ],
+      "query_plan": {
+        "queries": [
+          "ti:\"graph summarization\" AND abs:\"graph autoencoder\"",
+          "(ti:\"graph summarization\" OR ti:\"graph condensation\" OR ti:\"graph coarsening\") AND (abs:\"graph autoencoder\" OR abs:\"GAE\")",
+          "(ti:\"graph summarization\" OR ti:\"graph condensation\" OR ti:\"graph coarsening\")"
+        ],
+        "attempts": [
+          1
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "novelty_point_id": "NP-2",
+      "research_tasks": [
+        {
+          "task_id": "T-1",
+          "novelty_point_id": "NP-2",
+          "task_type": "literature_search",
+          "language": "en",
+          "description": "针对该查新点执行英文文献检索。",
+          "attempt": 1
+        }
+      ],
+      "search_plans": [
+        {
+          "task_id": "T-1",
+          "novelty_point_id": "NP-2",
+          "concepts": [
+            {
+              "concept_id": "C1",
+              "name": "distributed graph neural network training framework",
+              "terms": [
+                "distributed graph neural network training framework"
+              ],
+              "role": "object",
+              "alias": [],
+              "exclude": [],
+              "importance": 3
+            },
+            {
+              "concept_id": "C2",
+              "name": "leader-worker mode",
+              "terms": [
+                "leader-worker mode"
+              ],
+              "role": "method",
+              "alias": [
+                "master-slave mode"
+              ],
+              "exclude": [],
+              "importance": 3
+            },
+            {
+              "concept_id": "C3",
+              "name": "edge-segmentation-based graph flow partition algorithm",
+              "terms": [
+                "edge-segmentation-based graph flow partition algorithm"
+              ],
+              "role": "method",
+              "alias": [],
+              "exclude": [],
+              "importance": 3
+            },
+            {
+              "concept_id": "C4",
+              "name": "mini-batch training based on graph summarization",
+              "terms": [
+                "mini-batch training based on graph summarization"
+              ],
+              "role": "feature",
+              "alias": [],
+              "exclude": [],
+              "importance": 2
+            },
+            {
+              "concept_id": "C5",
+              "name": "large-scale graph neural network model training",
+              "terms": [
+                "large-scale graph neural network model training"
+              ],
+              "role": "setting",
+              "alias": [],
+              "exclude": [],
+              "importance": 1
+            }
+          ],
+          "strategies": [
+            {
+              "strategy_id": "S1",
+              "level": "strict",
+              "expression": "C1 AND C2",
+              "description": "distributed graph neural network training framework AND leader-worker mode",
+              "use_alias": false,
+              "use_exclude": true
+            },
+            {
+              "strategy_id": "S2",
+              "level": "medium",
+              "expression": "C1 AND C2",
+              "description": "distributed graph neural network training framework AND leader-worker mode",
+              "use_alias": true,
+              "use_exclude": true
+            },
+            {
+              "strategy_id": "S3",
+              "level": "broad",
+              "expression": "C1",
+              "description": "distributed graph neural network training framework",
+              "use_alias": true,
+              "use_exclude": true
+            }
+          ],
+          "protected_concept_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "executed_queries": [
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-2",
+          "strategy_id": "S1",
+          "level": "strict",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND abs:\"leader-worker mode\"",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-2",
+          "strategy_id": "S2",
+          "level": "medium",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND (abs:\"leader-worker mode\" OR abs:\"master-slave mode\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-2",
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+          "status": "succeeded",
+          "result_marker": "has_hits",
+          "error": null,
+          "results": [
+            {
+              "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+              "rank": 1,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_7460f7b65c30b6c69455ea78",
+              "rank": 2,
+              "score": null,
+              "snippet": null
+            }
+          ]
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-2",
+          "strategy_id": "S1-fb1",
+          "level": "strict",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+          "status": "succeeded",
+          "result_marker": "has_hits",
+          "error": null,
+          "results": [
+            {
+              "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+              "rank": 1,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_7460f7b65c30b6c69455ea78",
+              "rank": 2,
+              "score": null,
+              "snippet": null
+            }
+          ]
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-2",
+          "strategy_id": "S2-fb1",
+          "level": "medium",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+          "status": "succeeded",
+          "result_marker": "has_hits",
+          "error": null,
+          "results": [
+            {
+              "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+              "rank": 1,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_7460f7b65c30b6c69455ea78",
+              "rank": 2,
+              "score": null,
+              "snippet": null
+            }
+          ]
+        }
+      ],
+      "query_plan": {
+        "queries": [
+          "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND abs:\"leader-worker mode\"",
+          "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND (abs:\"leader-worker mode\" OR abs:\"master-slave mode\")",
+          "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework"
+        ],
+        "attempts": [
+          1
+        ]
+      }
+    },
+    {
+      "sequence": 3,
+      "novelty_point_id": "NP-3",
+      "research_tasks": [
+        {
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "task_type": "literature_search",
+          "language": "en",
+          "description": "针对该查新点执行英文文献检索。",
+          "attempt": 1
+        },
+        {
+          "task_id": "T-R2-QUERY-1",
+          "novelty_point_id": "NP-3",
+          "task_type": "replan_query",
+          "language": "en",
+          "description": "调整检索策略，扩大搜索范围，寻找更多关于GSAERU模型及其应用的相关文献。\n补检系统上下文：{\"decision\": {\"point_id\": \"NP-3\", \"action\": \"replan_query\", \"reason\": \"在之前的查询中未能找到相关文献，需要调整检索策略以覆盖更多可能的相关工作。\", \"cause_event_ids\": [\"failure_fa790faf5485588ffb4f6229\"], \"source_id\": null, \"artifacts\": [], \"source_record_ids\": [], \"missing_feature_ids\": [], \"missing_aspects\": [], \"review_reason\": null, \"suggested_focus\": [], \"max_additional_attempts\": 1, \"trigger_codes\": [\"coverage.no_match\"], \"round_number\": 1, \"coordinator_status\": \"planned\", \"planned_task_ids\": [\"T-R2-QUERY-1\"], \"planning_origin\": \"coordinator_llm\", \"planning_basis_read_ids\": [], \"coordinator_guidance_ids\": [\"coordinator.policy/zero_candidates@1:e6e723906d13ba75cfb96316c148cadb38a21db8791dc1bf075f681e7475d51b\"]}, \"count_gaps\": [{\"novelty_point_id\": \"NP-3\", \"valid_card_count\": 0, \"required_card_count\": 1, \"reason\": \"insufficient_final_evidence\"}], \"previous_attempts\": [{\"point_id\": \"NP-3\", \"task_id\": \"T-1\", \"attempt\": 1, \"language\": \"en\", \"task_type\": \"literature_search\", \"description\": \"针对该查新点执行英文文献检索。\", \"status\": \"completed\", \"produced_card_count\": 0, \"failure_codes\": [], \"searches\": [{\"execution_id\": \"sex_2763f50460b3c28e4036116c\", \"source_id\": \"arxiv\", \"query\": \"ti:\\\"GSAERU model\\\"\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_d848011ad38b80596a4ff4e4\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAER\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_e11435f1498f2adf7b91ab34\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAER\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_f902edebb2866b753b4ab2ea\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAER\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_c3c7406def0a0b693806aa99\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAER\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_146e165f1f822aae4b9d6ae3\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAER\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_7dc56d5ae3c3bf3435ea108d\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAER\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_26f3e7dd90532d4077c78134\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAER\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}, {\"execution_id\": \"sex_43beffc27c00d5104c238d8b\", \"source_id\": \"arxiv\", \"query\": \"(ti:\\\"GSAERU model\\\" OR ti:\\\"GSAER\\\")\", \"status\": \"succeeded\", \"candidate_count\": 0}]}]}",
+          "attempt": 2
+        }
+      ],
+      "search_plans": [
+        {
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "concepts": [
+            {
+              "concept_id": "C1",
+              "name": "GSAERU model",
+              "terms": [
+                "GSAERU model"
+              ],
+              "role": "object",
+              "alias": [
+                "GSAER"
+              ],
+              "exclude": [],
+              "importance": 3
+            },
+            {
+              "concept_id": "C2",
+              "name": "memory consumption reduction",
+              "terms": [
+                "memory consumption reduction"
+              ],
+              "role": "feature",
+              "alias": [
+                "memory saving"
+              ],
+              "exclude": [],
+              "importance": 2
+            },
+            {
+              "concept_id": "C3",
+              "name": "training time reduction",
+              "terms": [
+                "training time reduction"
+              ],
+              "role": "feature",
+              "alias": [
+                "training speedup"
+              ],
+              "exclude": [],
+              "importance": 2
+            },
+            {
+              "concept_id": "C4",
+              "name": "large-scale graph dataset",
+              "terms": [
+                "large-scale graph dataset"
+              ],
+              "role": "setting",
+              "alias": [
+                "big graph data"
+              ],
+              "exclude": [],
+              "importance": 1
+            }
+          ],
+          "strategies": [
+            {
+              "strategy_id": "S1",
+              "level": "strict",
+              "expression": "C1",
+              "description": "GSAERU model",
+              "use_alias": false,
+              "use_exclude": true
+            },
+            {
+              "strategy_id": "S2",
+              "level": "medium",
+              "expression": "C1",
+              "description": "GSAERU model",
+              "use_alias": true,
+              "use_exclude": true
+            },
+            {
+              "strategy_id": "S3",
+              "level": "broad",
+              "expression": "C1",
+              "description": "GSAERU model",
+              "use_alias": true,
+              "use_exclude": true
+            }
+          ],
+          "protected_concept_ids": [
+            "C1"
+          ]
+        },
+        {
+          "task_id": "T-R2-QUERY-1",
+          "novelty_point_id": "NP-3",
+          "concepts": [
+            {
+              "concept_id": "C1",
+              "name": "GSAERU model",
+              "terms": [
+                "GSAERU model"
+              ],
+              "role": "object",
+              "alias": [
+                "GSAER"
+              ],
+              "exclude": [],
+              "importance": 3
+            },
+            {
+              "concept_id": "C2",
+              "name": "memory consumption reduction",
+              "terms": [
+                "memory consumption reduction"
+              ],
+              "role": "feature",
+              "alias": [
+                "memory saving"
+              ],
+              "exclude": [],
+              "importance": 2
+            },
+            {
+              "concept_id": "C3",
+              "name": "training time reduction",
+              "terms": [
+                "training time reduction"
+              ],
+              "role": "feature",
+              "alias": [
+                "speed up training"
+              ],
+              "exclude": [],
+              "importance": 2
+            },
+            {
+              "concept_id": "C4",
+              "name": "large-scale graph dataset",
+              "terms": [
+                "large-scale graph dataset"
+              ],
+              "role": "setting",
+              "alias": [
+                "big graph data"
+              ],
+              "exclude": [],
+              "importance": 1
+            }
+          ],
+          "strategies": [
+            {
+              "strategy_id": "S1",
+              "level": "strict",
+              "expression": "C1",
+              "description": "GSAERU model",
+              "use_alias": false,
+              "use_exclude": true
+            },
+            {
+              "strategy_id": "S2",
+              "level": "medium",
+              "expression": "C1",
+              "description": "GSAERU model",
+              "use_alias": true,
+              "use_exclude": true
+            },
+            {
+              "strategy_id": "S3",
+              "level": "broad",
+              "expression": "C1",
+              "description": "GSAERU model",
+              "use_alias": true,
+              "use_exclude": true
+            }
+          ],
+          "protected_concept_ids": []
+        }
+      ],
+      "executed_queries": [
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S1",
+          "level": "strict",
+          "query": "ti:\"GSAERU model\"",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S2",
+          "level": "medium",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S3-fb1",
+          "level": "broad",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S2",
+          "level": "medium",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S3-fb1",
+          "level": "broad",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S3-fb1",
+          "level": "broad",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-R2-QUERY-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S1",
+          "level": "strict",
+          "query": "ti:\"GSAERU model\"",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-R2-QUERY-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S2",
+          "level": "medium",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-R2-QUERY-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S3",
+          "level": "broad",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        },
+        {
+          "database": "arxiv",
+          "task_id": "T-R2-QUERY-1",
+          "novelty_point_id": "NP-3",
+          "strategy_id": "S3-fb1",
+          "level": "broad",
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "status": "succeeded",
+          "result_marker": "zero_hits",
+          "error": null,
+          "results": []
+        }
+      ],
+      "query_plan": {
+        "queries": [
+          "ti:\"GSAERU model\"",
+          "(ti:\"GSAERU model\" OR ti:\"GSAER\")"
+        ],
+        "attempts": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

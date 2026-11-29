@@ -1,0 +1,98 @@
+{
+  "issues": [
+    {
+      "code": "point_coverage_unresolved",
+      "message": "候选通过模型审核不代表已独立验证整篇论文的贡献覆盖，提取范围仍待核查。",
+      "node": "extract_points",
+      "severity": "warning",
+      "task_id": null
+    }
+  ],
+  "novelty_points": [
+    {
+      "claim": "提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。",
+      "claim_en": "Proposed a graph representation learning model GSAERU based on graph summarization technology, solving the problem that existing GNN models cannot handle dynamic graphs.",
+      "point_id": "NP-1",
+      "source_locations": [
+        "paper:run-a5f3f6d939694764a8306d8b48626ab8:e06b73b15470819eef987c8ab6e2207ca3980a5fe51ba6f2acf1ad408a13ab2c:abstract"
+      ],
+      "technical_features": [
+        "引入图摘要技术将原图映射到固定规模的新图中",
+        "通过图自编码器学习节点表征",
+        "利用重构误差训练节点表征"
+      ],
+      "technical_features_en": [
+        "Introduced graph summarization technology to map the original graph to a fixed-size new graph",
+        "Learned node representations using a graph autoencoder",
+        "Trained node representations using reconstruction error"
+      ]
+    },
+    {
+      "claim": "提出了一种基于图摘要的分布式图神经网络训练框架DSGNN，提高了大规模图神经网络模型的训练效率。",
+      "claim_en": "Proposed a distributed graph neural network training framework DSGNN based on graph summarization, improving the training efficiency of large-scale GNN models.",
+      "point_id": "NP-2",
+      "source_locations": [
+        "paper:run-a5f3f6d939694764a8306d8b48626ab8:e06b73b15470819eef987c8ab6e2207ca3980a5fe51ba6f2acf1ad408a13ab2c:abstract"
+      ],
+      "technical_features": [
+        "采用领导-工作者模式进行分布式训练",
+        "使用基于边分割的图流划分算法",
+        "通过图摘要技术进行小批量训练"
+      ],
+      "technical_features_en": [
+        "Used a leader-worker mode for distributed training",
+        "Applied an edge-segmentation-based graph flow partition algorithm",
+        "Performed mini-batch training based on graph summarization"
+      ]
+    },
+    {
+      "claim": "GSAERU模型在多个真实世界的大规模图数据集上表现优于现有方法，内存消耗和训练时间显著减少。",
+      "claim_en": "The GSAERU model outperformed existing methods on multiple real-world large-scale graph datasets, significantly reducing memory consumption and training time.",
+      "point_id": "NP-3",
+      "source_locations": [
+        "paper:run-a5f3f6d939694764a8306d8b48626ab8:e06b73b15470819eef987c8ab6e2207ca3980a5fe51ba6f2acf1ad408a13ab2c:abstract"
+      ],
+      "technical_features": [
+        "在四个真实世界的大规模图数据集上进行了大量实验",
+        "与现有动态图表示学习方法相比，内存消耗和训练时间分别减少了9.86%和13.27%",
+        "在大部分指标下与最佳算法的差距不超过3.5%"
+      ],
+      "technical_features_en": [
+        "Conducted extensive experiments on four real-world large-scale graph datasets",
+        "Compared with existing dynamic graph representation learning methods, memory consumption and training time were reduced by 9.86% and 13.27% respectively",
+        "The gap with the best-performing algorithm was no more than 3.5% in most indicators"
+      ]
+    }
+  ],
+  "point_coverage": {
+    "coverage_complete": false,
+    "execution_status": "completed",
+    "exit_reason": "review_passed",
+    "read_chars": 4000,
+    "scope_status": "pending_coverage",
+    "semantic_completeness_verified": false,
+    "semantic_review_passed": true,
+    "unread_segments": [
+      "body-1",
+      "body-2",
+      "body-3",
+      "body-4",
+      "body-5",
+      "body-7",
+      "body-8",
+      "body-9",
+      "body-10",
+      "body-11",
+      "body-12",
+      "body-13",
+      "body-14",
+      "body-15",
+      "body-16",
+      "body-17",
+      "body-18",
+      "body-19",
+      "body-20",
+      "body-21"
+    ]
+  }
+}

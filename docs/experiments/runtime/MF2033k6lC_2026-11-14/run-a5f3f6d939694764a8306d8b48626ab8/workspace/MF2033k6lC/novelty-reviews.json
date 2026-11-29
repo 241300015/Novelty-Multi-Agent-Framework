@@ -1,0 +1,439 @@
+{
+  "paper_id": "MF2033k6lC",
+  "reviews": [
+    {
+      "novelty_point_id": "NP-1",
+      "status": "reviewed",
+      "verdict": "novel",
+      "verdict_reason": "GSAERU模型引入了图摘要技术将原图映射到固定规模的新图中，并通过图自编码器学习节点表征，利用重构误差训练节点表征。这些技术特征在现有文献中未见报道，解决了现有GNN模型无法处理动态图的问题。",
+      "confidence": 0.9,
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_94666f8e830b18b322843bc7",
+          "card_ids": [
+            "card_82c55adc5d472134cecf9103"
+          ],
+          "evidence_ids": [
+            "ev_6d65d13caa9df05545261dd6"
+          ],
+          "relevance_reason": "论文摘要直接提到了图粗化技术的应用，与Card描述的技术特征高度相关。"
+        },
+        {
+          "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+          "card_ids": [
+            "card_d72b23d0554a9f7706ff780e"
+          ],
+          "evidence_ids": [
+            "ev_06b94d3e090f6ce24cc9a72f"
+          ],
+          "relevance_reason": "摘要直接支持了Card中的贡献描述。"
+        }
+      ],
+      "supplement_request": null,
+      "read_citations": [],
+      "review_evidence": [],
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_94666f8e830b18b322843bc7",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_6d65d13caa9df05545261dd6"
+          ],
+          "reason": "摘要直接提到图粗化的目标是生成一个小的替代图，以保持原始大图的下游节点分类性能，这与Card中的贡献描述一致。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "摘要中没有提到通过图自编码器学习节点表征的过程。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "摘要中没有提到利用重构误差训练节点表征的过程。",
+          "source_context": "author_method"
+        }
+      ],
+      "incomplete_reason": null,
+      "execution_issues": [],
+      "reader_observations": []
+    },
+    {
+      "novelty_point_id": "NP-2",
+      "status": "reviewed",
+      "verdict": "novel",
+      "verdict_reason": "SDT-GNN提出了基于图摘要的小批量分布式图神经网络训练框架，该框架采用了领导-工作者模式进行分布式训练，使用了基于边分割的图流划分算法，并通过图摘要技术进行小批量训练。这些技术特征与现有的图神经网络训练框架相比具有创新性。",
+      "confidence": 0.9,
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "card_ids": [
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "evidence_ids": [
+            "ev_d7d328ca07dbba7c812a52b2",
+            "ev_8bb0be4dbb3c369952f25692"
+          ],
+          "relevance_reason": "SDT-GNN的摘要直接支持了提出的DSGNN框架的技术特征。"
+        }
+      ],
+      "supplement_request": null,
+      "read_citations": [],
+      "review_evidence": [],
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_8bb0be4dbb3c369952f25692"
+          ],
+          "reason": "SDT-GNN的摘要直接支持了采用领导-工作者模式进行分布式训练。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_d7d328ca07dbba7c812a52b2"
+          ],
+          "reason": "SDT-GNN的摘要直接支持了使用基于边分割的图流划分算法。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_d7d328ca07dbba7c812a52b2"
+          ],
+          "reason": "SDT-GNN的摘要直接支持了通过图摘要技术进行小批量训练。",
+          "source_context": "author_method"
+        }
+      ],
+      "incomplete_reason": null,
+      "execution_issues": [],
+      "reader_observations": []
+    },
+    {
+      "novelty_point_id": "NP-3",
+      "status": "insufficient_evidence",
+      "verdict": null,
+      "verdict_reason": null,
+      "confidence": null,
+      "highly_relevant_works": [],
+      "supplement_request": {
+        "reason": "当前查新点没有可供可靠判定的已绑定证据。",
+        "missing_aspects": [],
+        "suggested_focus": []
+      },
+      "read_citations": [],
+      "review_evidence": [],
+      "feature_comparisons": [],
+      "incomplete_reason": "material_unavailable",
+      "execution_issues": [],
+      "reader_observations": []
+    }
+  ],
+  "integrity": {
+    "validation_passed": true,
+    "checked_review_count": 3,
+    "output_review_count": 3,
+    "rejected_review_count": 0,
+    "rejected_reviews": []
+  },
+  "phase": "complete",
+  "card_reviews": [
+    {
+      "index": 1,
+      "card_id": "card_82c55adc5d472134cecf9103",
+      "novelty_point_id": "NP-1",
+      "status": "completed",
+      "review": {
+        "novelty_point_id": "NP-1",
+        "support_reason": "根据摘要信息，Card 描述的技术特征与论文摘要中的内容存在部分重合，但不足以确认Card所述技术完全实现。因此，当前认为Card部分可用，需要进一步阅读原文以确认具体实现细节。",
+        "highly_relevant_works": [
+          {
+            "work_id": "wrk_94666f8e830b18b322843bc7",
+            "card_ids": [
+              "card_82c55adc5d472134cecf9103"
+            ],
+            "evidence_ids": [
+              "ev_6d65d13caa9df05545261dd6"
+            ],
+            "relevance_reason": "论文摘要直接提到了图粗化技术的应用，与Card描述的技术特征高度相关。"
+          }
+        ],
+        "supplement_request": {
+          "reason": "需要进一步阅读原文以确认具体实现细节。",
+          "missing_aspects": [
+            "具体的图摘要技术实现细节",
+            "图自编码器的学习过程",
+            "节点表征的训练方法"
+          ],
+          "suggested_focus": [
+            "图摘要技术的具体实现",
+            "图自编码器的学习过程",
+            "节点表征的训练方法"
+          ]
+        },
+        "feature_comparisons": [],
+        "kind": "card_support",
+        "read_citations": [],
+        "status": "reviewed",
+        "support_status": "usable",
+        "harness_state": {
+          "stage": "draft",
+          "support_history": [
+            {
+              "stage": "assess_card",
+              "status": "usable",
+              "option_id": "rv_74e593616cfc_1_0"
+            }
+          ],
+          "reading_decision": "skip",
+          "reading_effect": null,
+          "artifact_id": null,
+          "read_history": [],
+          "artifact_read_complete": false,
+          "remaining_read_chars": 96000,
+          "remaining_tool_calls": 12,
+          "acquisition_history": [],
+          "acquisition_blocked": null,
+          "material_catalog": [
+            {
+              "work_id": "wrk_94666f8e830b18b322843bc7",
+              "artifact_id": "art_788924ac971ef8377792f5ed",
+              "namespace": "research_reference",
+              "source_record_id": "src_d6c275f15a9636bde584d13b",
+              "role": "abstract",
+              "content_extent": "full",
+              "content_hash": "7f358fcdd8edd41a62115f44c07ccc8e99faa3bccd21319800a892d3e65f975f",
+              "readable_chars": 1827,
+              "version_label": null,
+              "readable": true,
+              "section_hints": []
+            }
+          ],
+          "read_receipts": []
+        },
+        "review_evidence": [],
+        "incomplete_reason": null,
+        "execution_issues": [],
+        "reader_observations": []
+      }
+    },
+    {
+      "index": 2,
+      "card_id": "card_d72b23d0554a9f7706ff780e",
+      "novelty_point_id": "NP-1",
+      "status": "completed",
+      "review": {
+        "novelty_point_id": "NP-1",
+        "support_reason": "根据摘要信息，GSAERU模型提出了基于图摘要技术的图表示学习方法，解决了现有GNN模型无法处理动态图的问题。摘要中提到了图凝缩的目标是生成一个小的替代图，以保持原始大图的下游节点分类性能，这与Card中的贡献描述一致。因此，可以认为Card中的贡献是可用的。",
+        "highly_relevant_works": [
+          {
+            "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+            "card_ids": [
+              "card_d72b23d0554a9f7706ff780e"
+            ],
+            "evidence_ids": [
+              "ev_06b94d3e090f6ce24cc9a72f"
+            ],
+            "relevance_reason": "摘要直接支持了Card中的贡献描述。"
+          }
+        ],
+        "supplement_request": null,
+        "feature_comparisons": [
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+            "relation": "supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_06b94d3e090f6ce24cc9a72f"
+            ],
+            "reason": "摘要直接提到图凝缩的目标是生成一个小的替代图，以保持原始大图的下游节点分类性能，这与Card中的贡献描述一致。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "reason": "摘要中没有提到通过图自编码器学习节点表征的过程。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+            "relation": "unknown",
+            "basis_type": "insufficient",
+            "evidence_refs": [],
+            "reason": "摘要中没有提到利用重构误差训练节点表征的过程。",
+            "source_context": "author_method"
+          }
+        ],
+        "kind": "card_support",
+        "read_citations": [],
+        "status": "reviewed",
+        "support_status": "usable",
+        "harness_state": {
+          "stage": "draft",
+          "support_history": [
+            {
+              "stage": "assess_card",
+              "status": "usable",
+              "option_id": "rv_959275d2fb07_1_0"
+            }
+          ],
+          "reading_decision": "skip",
+          "reading_effect": null,
+          "artifact_id": null,
+          "read_history": [],
+          "artifact_read_complete": false,
+          "remaining_read_chars": 96000,
+          "remaining_tool_calls": 12,
+          "acquisition_history": [],
+          "acquisition_blocked": null,
+          "material_catalog": [
+            {
+              "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+              "artifact_id": "art_5ce76cb72f920a1f9e54f586",
+              "namespace": "research_reference",
+              "source_record_id": "src_580642c3cd6d7626cd1da612",
+              "role": "abstract",
+              "content_extent": "full",
+              "content_hash": "ee69950f321d5f7b0af5ee63d7b57cd69e43556b0cfa5bd5bdec5ff62237e28d",
+              "readable_chars": 1488,
+              "version_label": null,
+              "readable": true,
+              "section_hints": []
+            }
+          ],
+          "read_receipts": []
+        },
+        "review_evidence": [],
+        "incomplete_reason": null,
+        "execution_issues": [],
+        "reader_observations": []
+      }
+    },
+    {
+      "index": 3,
+      "card_id": "card_76436aaa84bd83613d169b2a",
+      "novelty_point_id": "NP-2",
+      "status": "completed",
+      "review": {
+        "novelty_point_id": "NP-2",
+        "support_reason": "根据摘要，SDT-GNN 提出了一种基于图摘要的小批量分布式图神经网络训练框架，这与DSGNN的技术特征一致，因此认为该Card当前是可用的。",
+        "highly_relevant_works": [
+          {
+            "work_id": "wrk_0c0af5018413ad476ba2d09d",
+            "card_ids": [
+              "card_76436aaa84bd83613d169b2a"
+            ],
+            "evidence_ids": [
+              "ev_d7d328ca07dbba7c812a52b2",
+              "ev_8bb0be4dbb3c369952f25692"
+            ],
+            "relevance_reason": "SDT-GNN的摘要直接支持了提出的DSGNN框架的技术特征。"
+          }
+        ],
+        "supplement_request": null,
+        "feature_comparisons": [
+          {
+            "feature_id": "F1",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d",
+            "relation": "supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_8bb0be4dbb3c369952f25692"
+            ],
+            "reason": "SDT-GNN的摘要直接支持了采用领导-工作者模式进行分布式训练。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F2",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d",
+            "relation": "supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_d7d328ca07dbba7c812a52b2"
+            ],
+            "reason": "SDT-GNN的摘要直接支持了使用基于边分割的图流划分算法。",
+            "source_context": "author_method"
+          },
+          {
+            "feature_id": "F3",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d",
+            "relation": "supported",
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_d7d328ca07dbba7c812a52b2"
+            ],
+            "reason": "SDT-GNN的摘要直接支持了通过图摘要技术进行小批量训练。",
+            "source_context": "author_method"
+          }
+        ],
+        "kind": "card_support",
+        "read_citations": [],
+        "status": "reviewed",
+        "support_status": "usable",
+        "harness_state": {
+          "stage": "draft",
+          "support_history": [
+            {
+              "stage": "assess_card",
+              "status": "usable",
+              "option_id": "rv_ff51438b655b_1_0"
+            }
+          ],
+          "reading_decision": "skip",
+          "reading_effect": null,
+          "artifact_id": null,
+          "read_history": [],
+          "artifact_read_complete": false,
+          "remaining_read_chars": 96000,
+          "remaining_tool_calls": 12,
+          "acquisition_history": [],
+          "acquisition_blocked": null,
+          "material_catalog": [
+            {
+              "work_id": "wrk_0c0af5018413ad476ba2d09d",
+              "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+              "namespace": "research_reference",
+              "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+              "role": "abstract",
+              "content_extent": "full",
+              "content_hash": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+              "readable_chars": 1189,
+              "version_label": null,
+              "readable": true,
+              "section_hints": []
+            }
+          ],
+          "read_receipts": []
+        },
+        "review_evidence": [],
+        "incomplete_reason": null,
+        "execution_issues": [],
+        "reader_observations": []
+      }
+    }
+  ]
+}

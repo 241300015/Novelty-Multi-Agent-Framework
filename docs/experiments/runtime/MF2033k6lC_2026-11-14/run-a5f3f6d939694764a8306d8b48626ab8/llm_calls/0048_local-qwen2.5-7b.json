@@ -1,0 +1,240 @@
+{
+  "alias": "local-qwen2.5-7b",
+  "billing": {
+    "amount": null,
+    "currency": "RMB",
+    "pricing_table": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/config/llm_pricing.json",
+    "rate_name": null,
+    "rates_per_unit": null,
+    "status": "UNPRICED",
+    "unit_tokens": 1000000
+  },
+  "chat_transport_invoked": true,
+  "client_call_id": "bdc33a6c8d6f49af9c62d32fb56e83fd",
+  "context_admission": null,
+  "context_measurement_requests": 0,
+  "context_measurement_verification": null,
+  "duration_ms": 1788,
+  "error": null,
+  "finish_reason": "stop",
+  "llm_call_id": "llm_0048",
+  "message_count": 6,
+  "model": "qwen2.5-7b-instruct",
+  "parent_stage_id": "stage_0019",
+  "provider": "openai_compatible",
+  "provider_usage": {
+    "completion_tokens": 53,
+    "prompt_tokens": 2720,
+    "prompt_tokens_details": null,
+    "total_tokens": 2773
+  },
+  "request_id": "chatcmpl-87c16661639a45bb9d3716481cb8d6bb",
+  "request_options": {
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "timeout_seconds": 300.0
+  },
+  "request_payload": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "你正在为当前固定研究任务生成最终证据草稿。Harness 已结束动作阶段，历史菜单和动作选择指令不再适用。\n直接返回符合当前结果 schema 的 JSON；不要输出 option_id，不选择阶段或工具，不调用函数。\n仅依据本任务已返回的原文和执行记录。每篇文献至多一张卡，比较其实际技术机制与查新点的共性、差异和限制。\n未讨论的特征是未知，不能写成不存在；不作全局新颖性裁定。不把目标论文的贡献或其他文献内容归给当前候选。\n引句必须逐字来自成功返回的 Reader 原文，保留标点、公式和空白；不翻译、不重写、不将摘要性解释作为原文。\n元数据和检索片段不作为证据；不能用模型记忆补全文献事实。\n文献身份、来源定位和运行记录由程序绑定，不填写 work_id、artifact_id、read_id 等内部定位参数。\n保留未读、获取失败和资源限制，不能将执行失败表述为不存在相关文献。\n没有原文支撑时返回 cards=[] 和具体 no_evidence_reason；有卡时省略 no_evidence_reason 或设为 null。\n只输出一个 JSON 对象，不使用 Markdown 围栏。解释性文字使用简体中文。",
+        "role": "system"
+      },
+      {
+        "content": "NoveltyPoint:\n{\"point_id\": \"NP-3\", \"claim\": \"GSAERU模型在多个真实世界的大规模图数据集上表现优于现有方法，内存消耗和训练时间显著减少。\", \"claim_en\": \"The GSAERU model outperformed existing methods on multiple real-world large-scale graph datasets, significantly reducing memory consumption and training time.\", \"technical_features\": [\"在四个真实世界的大规模图数据集上进行了大量实验\", \"与现有动态图表示学习方法相比，内存消耗和训练时间分别减少了9.86%和13.27%\", \"在大部分指标下与最佳算法的差距不超过3.5%\"], \"technical_features_en\": [\"Conducted extensive experiments on four real-world large-scale graph datasets\", \"Compared with existing dynamic graph representation learning methods, memory consumption and training time were reduced by 9.86% and 13.27% respectively\", \"The gap with the best-performing algorithm was no more than 3.5% in most indicators\"]}\n\nResearchTask:\n{\"task_id\": \"T-R2-QUERY-1\", \"novelty_point_id\": \"NP-3\", \"task_type\": \"replan_query\", \"language\": \"en\", \"description\": \"调整检索策略，扩大搜索范围，寻找更多关于GSAERU模型及其应用的相关文献。\\n补检系统上下文：{\\\"decision\\\": {\\\"point_id\\\": \\\"NP-3\\\", \\\"action\\\": \\\"replan_query\\\", \\\"reason\\\": \\\"在之前的查询中未能找到相关文献，需要调整检索策略以覆盖更多可能的相关工作。\\\", \\\"cause_event_ids\\\": [\\\"failure_fa790faf5485588ffb4f6229\\\"], \\\"source_id\\\": null, \\\"artifacts\\\": [], \\\"source_record_ids\\\": [], \\\"missing_feature_ids\\\": [], \\\"missing_aspects\\\": [], \\\"review_reason\\\": null, \\\"suggested_focus\\\": [], \\\"max_additional_attempts\\\": 1, \\\"trigger_codes\\\": [\\\"coverage.no_match\\\"], \\\"round_number\\\": 1, \\\"coordinator_status\\\": \\\"planned\\\", \\\"planned_task_ids\\\": [\\\"T-R2-QUERY-1\\\"], \\\"planning_origin\\\": \\\"coordinator_llm\\\", \\\"planning_basis_read_ids\\\": [], \\\"coordinator_guidance_ids\\\": [\\\"coordinator.policy/zero_candidates@1:e6e723906d13ba75cfb96316c148cadb38a21db8791dc1bf075f681e7475d51b\\\"]}, \\\"count_gaps\\\": [{\\\"novelty_point_id\\\": \\\"NP-3\\\", \\\"valid_card_count\\\": 0, \\\"required_card_count\\\": 1, \\\"reason\\\": \\\"insufficient_final_evidence\\\"}], \\\"previous_attempts\\\": [{\\\"point_id\\\": \\\"NP-3\\\", \\\"task_id\\\": \\\"T-1\\\", \\\"attempt\\\": 1, \\\"language\\\": \\\"en\\\", \\\"task_type\\\": \\\"literature_search\\\", \\\"description\\\": \\\"针对该查新点执行英文文献检索。\\\", \\\"status\\\": \\\"completed\\\", \\\"produced_card_count\\\": 0, \\\"failure_codes\\\": [], \\\"searches\\\": [{\\\"execution_id\\\": \\\"sex_2763f50460b3c28e4036116c\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"ti:\\\\\\\"GSAERU model\\\\\\\"\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_d848011ad38b80596a4ff4e4\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAER\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_e11435f1498f2adf7b91ab34\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAER\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_f902edebb2866b753b4ab2ea\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAER\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_c3c7406def0a0b693806aa99\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAER\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_146e165f1f822aae4b9d6ae3\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAER\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_7dc56d5ae3c3bf3435ea108d\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAER\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_26f3e7dd90532d4077c78134\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAER\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}, {\\\"execution_id\\\": \\\"sex_43beffc27c00d5104c238d8b\\\", \\\"source_id\\\": \\\"arxiv\\\", \\\"query\\\": \\\"(ti:\\\\\\\"GSAERU model\\\\\\\" OR ti:\\\\\\\"GSAER\\\\\\\")\\\", \\\"status\\\": \\\"succeeded\\\", \\\"candidate_count\\\": 0}]}]}\", \"attempt\": 2}\n\nFixed SearchPlan (context only; execution is Harness-owned):\n{\"concepts\": [{\"terms\": [\"GSAERU model\"], \"role\": \"object\", \"alias\": [\"GSAER\"]}, {\"terms\": [\"memory consumption reduction\"], \"role\": \"feature\", \"alias\": [\"memory saving\"]}, {\"terms\": [\"training time reduction\"], \"role\": \"feature\", \"alias\": [\"speed up training\"]}, {\"terms\": [\"large-scale graph dataset\"], \"role\": \"setting\", \"alias\": [\"big graph data\"]}], \"strategies\": [{\"expression\": \"C1\"}, {\"expression\": \"C1\"}, {\"expression\": \"C1\"}]}",
+        "role": "user"
+      },
+      {
+        "content": "Harness 自动执行首轮检索，无需你选择或确认。工具按注入配置检索已启用数据库；接下来提供实际结果。本轮无文献返回时自动推进下一轮，失败与零命中分别记录。",
+        "role": "user"
+      },
+      {
+        "content": "Harness observation:\n{\"error\": null, \"execution_issues\": [], \"execution_summary\": {\"all_failed\": false, \"degraded\": false, \"failed\": 0, \"no_execution\": false, \"not_run\": 0, \"partial\": 0, \"provider_failed\": false, \"requires_human\": 0, \"retrieval_incomplete_budget\": false, \"succeeded\": 4, \"total\": 4}, \"result_marker\": \"zero_hits\", \"results\": [], \"retrieval_status\": \"ZERO_RESULT\", \"source_id\": null, \"source_statuses\": [{\"error\": null, \"execution_issues\": [], \"execution_summary\": {\"all_failed\": false, \"degraded\": false, \"failed\": 0, \"no_execution\": false, \"not_run\": 0, \"partial\": 0, \"provider_failed\": false, \"requires_human\": 0, \"retrieval_incomplete_budget\": false, \"succeeded\": 4, \"total\": 4}, \"source_id\": \"arxiv\", \"succeeded\": true}], \"succeeded\": true, \"summary\": \"完成 1 个数据库的检索尝试，返回 0 个来源记录\", \"warnings\": [\"arxiv: S1: fallback_not_applicable; no safe removable concept\", \"arxiv: S2: fallback_not_applicable; no safe removable concept\"]}",
+        "role": "user"
+      },
+      {
+        "content": "Harness 已完成动作阶段，现在直接生成结果。",
+        "role": "user"
+      },
+      {
+        "content": "Harness 已进入结果生成阶段。直接完成当前结果，不选择动作，不输出 option_id，不调用工具。\n当前结果契约：{\"$defs\": {\"EvidenceCardDraft\": {\"additionalProperties\": false, \"description\": \"One model-authored semantic assessment to be bound by the runtime.\", \"properties\": {\"main_contribution\": {\"minLength\": 1, \"title\": \"Main Contribution\", \"type\": \"string\"}, \"overlaps\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Overlaps\", \"type\": \"array\"}, \"differences\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Differences\", \"type\": \"array\"}, \"quotes\": {\"items\": {\"$ref\": \"#/$defs/EvidenceQuoteDraft\"}, \"minItems\": 1, \"title\": \"Quotes\", \"type\": \"array\"}, \"possible_baseline\": {\"default\": false, \"title\": \"Possible Baseline\", \"type\": \"boolean\"}, \"relevance\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Relevance\", \"type\": \"number\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"main_contribution\", \"quotes\", \"relevance\", \"confidence\"], \"title\": \"EvidenceCardDraft\", \"type\": \"object\"}, \"EvidenceQuoteDraft\": {\"additionalProperties\": false, \"description\": \"A semantic quote selection without model-supplied provenance handles.\", \"properties\": {\"quote\": {\"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}, \"interpretation\": {\"minLength\": 1, \"title\": \"Interpretation\", \"type\": \"string\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"quote\", \"interpretation\", \"confidence\"], \"title\": \"EvidenceQuoteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"cards\": {\"items\": {\"$ref\": \"#/$defs/EvidenceCardDraft\"}, \"title\": \"Cards\", \"type\": \"array\"}, \"no_evidence_reason\": {\"anyOf\": [{\"minLength\": 1, \"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"No Evidence Reason\"}}, \"title\": \"ResearchFinishDraft\", \"type\": \"object\"}",
+        "role": "user"
+      }
+    ],
+    "model": "qwen2.5-7b-instruct",
+    "response_format": {
+      "json_schema": {
+        "name": "harness_final_result",
+        "schema": {
+          "$defs": {
+            "EvidenceCardDraft": {
+              "additionalProperties": false,
+              "description": "One model-authored semantic assessment to be bound by the runtime.",
+              "properties": {
+                "confidence": {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Confidence",
+                  "type": "number"
+                },
+                "differences": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": "Differences",
+                  "type": "array"
+                },
+                "main_contribution": {
+                  "minLength": 1,
+                  "title": "Main Contribution",
+                  "type": "string"
+                },
+                "overlaps": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": "Overlaps",
+                  "type": "array"
+                },
+                "possible_baseline": {
+                  "default": false,
+                  "title": "Possible Baseline",
+                  "type": "boolean"
+                },
+                "quotes": {
+                  "items": {
+                    "$ref": "#/$defs/EvidenceQuoteDraft"
+                  },
+                  "minItems": 1,
+                  "title": "Quotes",
+                  "type": "array"
+                },
+                "relevance": {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Relevance",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "main_contribution",
+                "quotes",
+                "relevance",
+                "confidence"
+              ],
+              "title": "EvidenceCardDraft",
+              "type": "object"
+            },
+            "EvidenceQuoteDraft": {
+              "additionalProperties": false,
+              "description": "A semantic quote selection without model-supplied provenance handles.",
+              "properties": {
+                "confidence": {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Confidence",
+                  "type": "number"
+                },
+                "interpretation": {
+                  "minLength": 1,
+                  "title": "Interpretation",
+                  "type": "string"
+                },
+                "quote": {
+                  "minLength": 1,
+                  "title": "Quote",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "quote",
+                "interpretation",
+                "confidence"
+              ],
+              "title": "EvidenceQuoteDraft",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "cards": {
+              "items": {
+                "$ref": "#/$defs/EvidenceCardDraft"
+              },
+              "title": "Cards",
+              "type": "array"
+            },
+            "no_evidence_reason": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "No Evidence Reason"
+            }
+          },
+          "title": "ResearchFinishDraft",
+          "type": "object"
+        },
+        "strict": true
+      },
+      "type": "json_schema"
+    },
+    "temperature": 0.3,
+    "tool_choice": "none"
+  },
+  "response": {
+    "content": "{\n    \"cards\": [],\n    \"no_evidence_reason\": \"未能找到相关文献支持GSAERU模型在多个真实世界的大规模图数据集上的表现优于现有方法，以及内存消耗和训练时间显著减少的声明。\"\n}",
+    "tool_calls": []
+  },
+  "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+  "scope": {
+    "attempt": 2,
+    "point_id": "NP-3",
+    "task_id": "T-R2-QUERY-1"
+  },
+  "stage_name": "run_research_task",
+  "started_at": "2026-11-14T17:56:35.701922+00:00",
+  "status": "SUCCESS",
+  "timeline": [
+    {
+      "at": "2026-11-14T17:56:35.704431+00:00",
+      "phase": "TRANSPORT_INVOKED",
+      "timeout_seconds": 300.0
+    },
+    {
+      "at": "2026-11-14T17:56:37.481647+00:00",
+      "http_status": 200,
+      "phase": "RESPONSE_HEADERS",
+      "provider_request_id": null
+    },
+    {
+      "at": "2026-11-14T17:56:37.485742+00:00",
+      "body_bytes": 656,
+      "phase": "RESPONSE_BODY_COMPLETE"
+    },
+    {
+      "at": "2026-11-14T17:56:37.487901+00:00",
+      "phase": "RESPONSE_PARSED",
+      "response_id": "chatcmpl-87c16661639a45bb9d3716481cb8d6bb",
+      "usage_available": true
+    }
+  ],
+  "tokens": {
+    "available": true,
+    "billable_breakdown_available": true,
+    "cached_input_tokens": 0,
+    "input_tokens": 2720,
+    "output_tokens": 53,
+    "reasoning_tokens": 0,
+    "total_tokens": 2773
+  },
+  "transport_inflight_unknown": false
+}

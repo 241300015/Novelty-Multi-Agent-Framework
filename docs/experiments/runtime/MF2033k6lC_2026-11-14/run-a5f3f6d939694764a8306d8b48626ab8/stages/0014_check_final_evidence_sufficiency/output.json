@@ -1,0 +1,129 @@
+{
+  "failure_events": [
+    {
+      "category": "coverage",
+      "cause_event_ids": [],
+      "code": "evidence.missing",
+      "conclusion_effect": "limits_coverage",
+      "event_id": "failure_c200fbbfb83213ea19015890",
+      "evidence_refs": [],
+      "execution_status": "incomplete",
+      "layer": "researcher",
+      "message": "Task-level supplement trigger: evidence.missing; no novelty verdict is implied.",
+      "recovery": "research_gap",
+      "retry": {
+        "allowed": false,
+        "max_additional_attempts": 0,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "schema_version": 1,
+      "scope": {
+        "artifact_id": null,
+        "attempt": null,
+        "card_id": null,
+        "feature_ids": [],
+        "node": null,
+        "paper_id": "MF2033k6lC",
+        "point_id": "NP-3",
+        "provider": null,
+        "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+        "task_id": null
+      },
+      "semantic_status": "not_adjudicated"
+    },
+    {
+      "category": "coverage",
+      "cause_event_ids": [],
+      "code": "coverage.no_match",
+      "conclusion_effect": "limits_coverage",
+      "event_id": "failure_fa790faf5485588ffb4f6229",
+      "evidence_refs": [],
+      "execution_status": "incomplete",
+      "layer": "provider",
+      "message": "Task-level supplement trigger: coverage.no_match; no novelty verdict is implied.",
+      "recovery": "replan_query",
+      "retry": {
+        "allowed": false,
+        "max_additional_attempts": 0,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "schema_version": 1,
+      "scope": {
+        "artifact_id": null,
+        "attempt": null,
+        "card_id": null,
+        "feature_ids": [],
+        "node": null,
+        "paper_id": "MF2033k6lC",
+        "point_id": "NP-3",
+        "provider": null,
+        "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+        "task_id": null
+      },
+      "semantic_status": "not_adjudicated"
+    }
+  ],
+  "insufficient_final_evidence_points": [
+    {
+      "novelty_point_id": "NP-3",
+      "reason": "insufficient_final_evidence",
+      "required_card_count": 1,
+      "valid_card_count": 0
+    }
+  ],
+  "recovery_decisions": [
+    {
+      "action": "research_gap",
+      "artifacts": [],
+      "cause_event_ids": [
+        "failure_c200fbbfb83213ea19015890"
+      ],
+      "coordinator_guidance_ids": [],
+      "coordinator_status": "not_requested",
+      "max_additional_attempts": 1,
+      "missing_aspects": [],
+      "missing_feature_ids": [],
+      "planned_task_ids": [],
+      "planning_basis_read_ids": [],
+      "planning_origin": "runtime",
+      "point_id": "NP-3",
+      "reason": "Final valid evidence remains below the configured threshold.",
+      "review_reason": null,
+      "round_number": 1,
+      "source_id": null,
+      "source_record_ids": [],
+      "suggested_focus": [],
+      "trigger_codes": [
+        "evidence.missing"
+      ]
+    },
+    {
+      "action": "replan_query",
+      "artifacts": [],
+      "cause_event_ids": [
+        "failure_fa790faf5485588ffb4f6229"
+      ],
+      "coordinator_guidance_ids": [],
+      "coordinator_status": "not_requested",
+      "max_additional_attempts": 1,
+      "missing_aspects": [],
+      "missing_feature_ids": [],
+      "planned_task_ids": [],
+      "planning_basis_read_ids": [],
+      "planning_origin": "runtime",
+      "point_id": "NP-3",
+      "reason": "Successful queries returned zero candidates; a new search direction is needed.",
+      "review_reason": null,
+      "round_number": 1,
+      "source_id": null,
+      "source_record_ids": [],
+      "suggested_focus": [],
+      "trigger_codes": [
+        "coverage.no_match"
+      ]
+    }
+  ],
+  "recovery_history": []
+}

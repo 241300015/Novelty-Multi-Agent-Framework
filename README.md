@@ -466,6 +466,7 @@ pytest -m live tests/test_live_arxiv_tools.py -s
 
 ## 文档
 
+- [三款模型对文档格式的接受程度](docs/reader-input-principles.md)
 - [代码框架说明](docs/code-framework.md)
 - [代码框架详细说明](docs/code-framework-detailed.md)
 - [框架演进总结](docs/框架演进总结.md)

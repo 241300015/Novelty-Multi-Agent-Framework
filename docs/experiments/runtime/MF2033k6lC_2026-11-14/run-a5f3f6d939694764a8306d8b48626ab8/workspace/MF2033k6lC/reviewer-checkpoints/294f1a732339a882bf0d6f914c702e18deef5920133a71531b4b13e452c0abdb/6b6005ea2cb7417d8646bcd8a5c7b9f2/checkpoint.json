@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "6b6005ea2cb7417d8646bcd8a5c7b9f2",
+  "request": {
+    "subject_paper_id": "MF2033k6lC",
+    "novelty_point": {
+      "point_id": "NP-2",
+      "claim": "提出了一种基于图摘要的分布式图神经网络训练框架DSGNN，提高了大规模图神经网络模型的训练效率。",
+      "claim_en": "Proposed a distributed graph neural network training framework DSGNN based on graph summarization, improving the training efficiency of large-scale GNN models.",
+      "technical_features": [
+        "采用领导-工作者模式进行分布式训练",
+        "使用基于边分割的图流划分算法",
+        "通过图摘要技术进行小批量训练"
+      ],
+      "technical_features_en": [
+        "Used a leader-worker mode for distributed training",
+        "Applied an edge-segmentation-based graph flow partition algorithm",
+        "Performed mini-batch training based on graph summarization"
+      ],
+      "source_locations": [
+        "paper:run-a5f3f6d939694764a8306d8b48626ab8:e06b73b15470819eef987c8ab6e2207ca3980a5fe51ba6f2acf1ad408a13ab2c:abstract"
+      ]
+    },
+    "tasks": [
+      {
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "task_type": "literature_search",
+        "language": "en",
+        "description": "针对该查新点执行英文文献检索。",
+        "attempt": 1
+      }
+    ],
+    "cards": [
+      {
+        "card_id": "card_76436aaa84bd83613d169b2a",
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "document_title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+        "main_contribution": "提出了基于图摘要的小批量分布式图神经网络训练框架DSGNN，以提高大规模图神经网络模型的训练效率。",
+        "overlaps": [
+          "分布式图神经网络训练框架"
+        ],
+        "differences": [
+          "采用了领导-工作者模式进行分布式训练",
+          "使用了基于边分割的图流划分算法",
+          "进行了基于图摘要技术的小批量训练"
+        ],
+        "sources": [
+          {
+            "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+            "quote": "In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework.",
+            "location": "artifact art_54da6e025cc0ed386d08e5d1 chars:346-434",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2404.02300"
+          },
+          {
+            "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+            "quote": "Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning.",
+            "location": "artifact art_54da6e025cc0ed386d08e5d1 chars:435-613",
+            "doi": null,
+            "url": "https://arxiv.org/pdf/2404.02300"
+          }
+        ],
+        "cited_by_paper": null,
+        "possible_baseline": false,
+        "relevance": 0.95,
+        "confidence": 0.9,
+        "evidence_ids": [
+          "ev_8bb0be4dbb3c369952f25692",
+          "ev_d7d328ca07dbba7c812a52b2"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev_d7d328ca07dbba7c812a52b2",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 435,
+          "char_end": 613,
+          "selector": null
+        },
+        "interpretation": "SDT-GNN 不像现有的框架那样加载整个图到内存中，而是通过输入边流来进行图分区，从而减少分区所需的内存。",
+        "confidence": 0.85,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_89da42c157a9c8d242b63711",
+          "read_char_start": 0,
+          "read_char_end": 1189,
+          "quote_char_start": 435,
+          "quote_char_end": 613,
+          "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+          "read_receipts": [
+            {
+              "receipt_id": "receipt_98aa1e501bbb41a8833f923602002d18",
+              "read_id": "read_89da42c157a9c8d242b63711",
+              "caller": {
+                "role": "researcher",
+                "invocation_id": "c194720099d44177a1fbef007a53b7d2",
+                "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+                "paper_id": "MF2033k6lC",
+                "point_id": "NP-2",
+                "task_id": "T-1",
+                "card_ids": []
+              },
+              "call_id": "tool_0013",
+              "namespace": "research_reference",
+              "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+              "material_id": null,
+              "sha256": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+              "char_start": 0,
+              "char_end": 1189
+            }
+          ]
+        }
+      },
+      {
+        "evidence_id": "ev_8bb0be4dbb3c369952f25692",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "quote": "In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework.",
+        "locator": {
+          "page_start": null,
+          "page_end": null,
+          "section": null,
+          "block_id": null,
+          "paragraph_start": null,
+          "paragraph_end": null,
+          "char_start": 346,
+          "char_end": 434,
+          "selector": null
+        },
+        "interpretation": "SDT-GNN 是一种基于流的分布式图神经网络训练框架，与 DSGNN 类似，也是一种分布式训练框架。",
+        "confidence": 0.9,
+        "provenance": {
+          "source_kind": "structured_database",
+          "evidence_type": "database_evidence",
+          "builder": "evidence_card_builder",
+          "artifact_namespace": "research_reference",
+          "read_id": "read_89da42c157a9c8d242b63711",
+          "read_char_start": 0,
+          "read_char_end": 1189,
+          "quote_char_start": 346,
+          "quote_char_end": 434,
+          "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+          "read_receipts": [
+            {
+              "receipt_id": "receipt_98aa1e501bbb41a8833f923602002d18",
+              "read_id": "read_89da42c157a9c8d242b63711",
+              "caller": {
+                "role": "researcher",
+                "invocation_id": "c194720099d44177a1fbef007a53b7d2",
+                "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+                "paper_id": "MF2033k6lC",
+                "point_id": "NP-2",
+                "task_id": "T-1",
+                "card_ids": []
+              },
+              "call_id": "tool_0013",
+              "namespace": "research_reference",
+              "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+              "material_id": null,
+              "sha256": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+              "char_start": 0,
+              "char_end": 1189
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+  "card_results": [
+    {
+      "card_id": "card_76436aaa84bd83613d169b2a",
+      "index": 3,
+      "novelty_point_id": "NP-2",
+      "review": {
+        "execution_issues": [],
+        "feature_comparisons": [
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_8bb0be4dbb3c369952f25692"
+            ],
+            "feature_id": "F1",
+            "reason": "SDT-GNN 使用了领导-工作者模式进行分布式训练，这直接支持了DSGNN的技术特征。",
+            "relation": "supported",
+            "source_context": "author_method",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          },
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_d7d328ca07dbba7c812a52b2"
+            ],
+            "feature_id": "F2",
+            "reason": "SDT-GNN 使用了基于边分割的图流划分算法，这直接支持了DSGNN的技术特征。",
+            "relation": "supported",
+            "source_context": "author_method",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          },
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_d7d328ca07dbba7c812a52b2"
+            ],
+            "feature_id": "F3",
+            "reason": "SDT-GNN 通过图摘要技术进行小批量训练，这直接支持了DSGNN的技术特征。",
+            "relation": "supported",
+            "source_context": "author_method",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          }
+        ],
+        "harness_state": {
+          "acquisition_blocked": null,
+          "acquisition_history": [],
+          "artifact_id": null,
+          "artifact_read_complete": false,
+          "material_catalog": [
+            {
+              "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+              "content_extent": "full",
+              "content_hash": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+              "namespace": "research_reference",
+              "readable": true,
+              "readable_chars": 1189,
+              "role": "abstract",
+              "section_hints": [],
+              "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+              "version_label": null,
+              "work_id": "wrk_0c0af5018413ad476ba2d09d"
+            }
+          ],
+          "read_history": [],
+          "read_receipts": [],
+          "reading_decision": "skip",
+          "reading_effect": null,
+          "remaining_read_chars": 96000,
+          "remaining_tool_calls": 12,
+          "stage": "draft",
+          "support_history": [
+            {
+              "option_id": "rv_17cf53d9e926_1_0",
+              "stage": "assess_card",
+              "status": "usable"
+            }
+          ]
+        },
+        "highly_relevant_works": [
+          {
+            "card_ids": [
+              "card_76436aaa84bd83613d169b2a"
+            ],
+            "evidence_ids": [
+              "ev_d7d328ca07dbba7c812a52b2",
+              "ev_8bb0be4dbb3c369952f25692"
+            ],
+            "relevance_reason": "SDT-GNN 的摘要直接支持了提出的新型分布式图神经网络训练框架及其关键技术特征。",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          }
+        ],
+        "incomplete_reason": null,
+        "kind": "card_support",
+        "novelty_point_id": "NP-2",
+        "read_citations": [],
+        "reader_observations": [],
+        "review_evidence": [],
+        "status": "reviewed",
+        "supplement_request": null,
+        "support_reason": "根据提供的摘要信息，SDT-GNN 提出了一种基于图摘要的小批量分布式图神经网络训练框架，这与DSGNN的技术特征一致，包括采用领导-工作者模式进行分布式训练、使用基于边分割的图流划分算法和进行基于图摘要技术的小批量训练。这些特征表明SDT-GNN确实引入了新的技术方案，提高了大规模图神经网络模型的训练效率。",
+        "support_status": "usable"
+      },
+      "status": "completed"
+    }
+  ],
+  "source_snapshot": {
+    "research_reference:art_54da6e025cc0ed386d08e5d1": {
+      "artifact": {
+        "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+        "role": "abstract",
+        "media_type": "text/plain",
+        "relative_path": "documents/wrk_0c0af5018413ad476ba2d09d/art_54da6e025cc0ed386d08e5d1.txt",
+        "sha256": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+        "byte_size": 1189,
+        "language": null,
+        "version_label": null,
+        "content_extent": "full",
+        "derived_from_artifact_id": null,
+        "acquired_at": "2026-11-14T17:53:35.780981Z",
+        "extraction_warnings": [],
+        "provenance": {
+          "source": "search_hit.abstract"
+        }
+      },
+      "work": {
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "work_type": "article",
+        "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+        "authors": [
+          "Xin Huang",
+          "Weipeng Zhuo",
+          "Minh Phu Vuong",
+          "Shiju Li",
+          "Jongryool Kim",
+          "Bradley Rees",
+          "Chul-Ho Lee"
+        ],
+        "publication_year": 2025,
+        "venue": null,
+        "language": null,
+        "identifiers": [
+          {
+            "namespace": "arxiv",
+            "value": "2404.02300"
+          }
+        ],
+        "canonical_source_record_id": null,
+        "publication_stage": "unknown",
+        "publication_stage_provenance": null
+      },
+      "source_record": {
+        "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d",
+        "source_id": "arxiv",
+        "source_kind": "structured_database",
+        "external_id": "2404.02300v2",
+        "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+        "authors": [
+          "Xin Huang",
+          "Weipeng Zhuo",
+          "Minh Phu Vuong",
+          "Shiju Li",
+          "Jongryool Kim",
+          "Bradley Rees",
+          "Chul-Ho Lee"
+        ],
+        "abstract": "Recently, distributed GNN training frameworks, such as DistDGL and PyG, have been developed to enable training GNN models on large graphs by leveraging multiple GPUs in a distributed manner. Despite these advances, their memory requirements are still excessively high, thereby hindering GNN training on large graphs using commodity workstations. In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework. Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning. It also enables distributed GNN training even when the aggregated memory size of GPUs is smaller than the size of the graph and feature data. Furthermore, to improve the quality of partitioning, we propose SPRING, a novel streaming partitioning algorithm for distributed GNN training. We demonstrate the effectiveness and efficiency of SDT-GNN on seven large public datasets. SDT-GNN has up to 95% less memory footprint than DistDGL and PyG without sacrificing the prediction accuracy. SPRING also outperforms state-of-the-art streaming partitioning algorithms significantly.",
+        "publication_year": 2025,
+        "identifiers": [
+          {
+            "namespace": "arxiv",
+            "value": "2404.02300"
+          }
+        ],
+        "landing_url": "https://arxiv.org/abs/2404.02300",
+        "full_text_url": "https://arxiv.org/pdf/2404.02300",
+        "access_status": "metadata_only",
+        "raw_metadata": {
+          "channel": "arxiv-web-search"
+        },
+        "observed_at": "2026-11-14T17:53:35.778804Z",
+        "provenance": {
+          "adapter": "structured_retrieval",
+          "document_id": "2404.02300",
+          "identity_basis": "arxiv"
+        },
+        "publication_stage": "unknown",
+        "publication_stage_provenance": null
+      }
+    }
+  },
+  "configuration": {
+    "reviewer": {
+      "enabled": true,
+      "model_alias": "local-qwen2.5-7b",
+      "temperature": 0.0,
+      "max_cards_per_call": 8,
+      "fail_closed": true,
+      "max_steps": 14,
+      "max_tool_calls": 12,
+      "max_total_read_chars": 96000,
+      "prompt_name": "reviewer/review_evidence",
+      "card_timeout_seconds": 240.0,
+      "summary_timeout_seconds": 180.0,
+      "summary_input_date": null,
+      "guided_reading": true,
+      "support_prompt": "reviewer/review_support",
+      "recover_summary_on_failure": true
+    },
+    "model_options": {
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "timeout_seconds": 90.0,
+      "response_format": null,
+      "tool_choice": null
+    },
+    "model_identity": {
+      "alias": "local-qwen2.5-7b",
+      "provider": "openai_compatible",
+      "model": "qwen2.5-7b-instruct",
+      "context_window": 32768,
+      "endpoint_sha256": "87459d11adee7bce23cb37e9d210800e77403ecd52229858300b9215af0ed0fd",
+      "defaults_sha256": "57bfec40eca91c99cd87083109861160ef140c1dda07c342c95bbf797ab42063"
+    },
+    "summary_prompt_sha256": "a9612b7d05a501dde73b8622c8edb115e608c733f6b2e525cad8a01d00f09a40"
+  },
+  "summary_input_date": "2026-11-14",
+  "max_recovery_attempts": 1,
+  "content_sha256": "f11324437ac5030de175e49e12315c71612e6afde02414e47a24ded11820b9f5"
+}

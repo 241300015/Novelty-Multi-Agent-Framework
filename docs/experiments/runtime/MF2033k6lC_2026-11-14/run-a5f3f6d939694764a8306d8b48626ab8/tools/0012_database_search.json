@@ -1,0 +1,304 @@
+{
+  "agent_arguments": {},
+  "agent_tool_call_id": null,
+  "business_status": "ZERO_RESULT",
+  "duration": 36.780169,
+  "duration_ms": 36780,
+  "error": null,
+  "execution_status": "SUCCESS",
+  "failure_phase": null,
+  "finished_at": "2026-11-14T17:54:03.568368+00:00",
+  "normalized_result": {
+    "error": null,
+    "execution_issues": [],
+    "execution_summary": {
+      "all_failed": false,
+      "degraded": false,
+      "failed": 0,
+      "no_execution": false,
+      "not_run": 0,
+      "partial": 0,
+      "provider_failed": false,
+      "requires_human": 0,
+      "retrieval_incomplete_budget": false,
+      "succeeded": 3,
+      "total": 3
+    },
+    "result_marker": "zero_hits",
+    "results": [],
+    "retrieval_status": "ZERO_RESULT",
+    "source_id": null,
+    "source_statuses": [
+      {
+        "error": null,
+        "execution_issues": [],
+        "execution_summary": {
+          "all_failed": false,
+          "degraded": false,
+          "failed": 0,
+          "no_execution": false,
+          "not_run": 0,
+          "partial": 0,
+          "provider_failed": false,
+          "requires_human": 0,
+          "retrieval_incomplete_budget": false,
+          "succeeded": 3,
+          "total": 3
+        },
+        "source_id": "arxiv",
+        "succeeded": true
+      }
+    ],
+    "succeeded": true,
+    "summary": "完成 1 个数据库的检索尝试，返回 0 个来源记录",
+    "warnings": [
+      "arxiv: S2: fallback_not_applicable; no safe removable concept"
+    ]
+  },
+  "parent_llm_call_id": null,
+  "parent_stage_id": "stage_0010",
+  "raw_result": {
+    "arguments": {
+      "full_text_source_record_ids": [],
+      "source_id": null
+    },
+    "elapsed_ms": 36779,
+    "error": null,
+    "payload": {
+      "artifacts": [],
+      "database_search_result": {
+        "results": [],
+        "source_id": null,
+        "warnings": [
+          "arxiv: S2: fallback_not_applicable; no safe removable concept"
+        ]
+      },
+      "execution_issues": [],
+      "execution_summary": {
+        "all_failed": false,
+        "degraded": false,
+        "failed": 0,
+        "no_execution": false,
+        "not_run": 0,
+        "partial": 0,
+        "provider_failed": false,
+        "requires_human": 0,
+        "retrieval_incomplete_budget": false,
+        "succeeded": 3,
+        "total": 3
+      },
+      "research_bundle": {
+        "artifacts": [],
+        "bundle_id": "bnd_f74ae260ef4b4e31afe54bc4c9426c42",
+        "evidence": [],
+        "execution_failures": [],
+        "producer": "database_search",
+        "search_executions": [
+          {
+            "completed_at": "2026-11-14T17:53:44.647700Z",
+            "error": null,
+            "execution_id": "sex_c3c7406def0a0b693806aa99",
+            "failure": null,
+            "parameters": {
+              "base_strategy": "S2",
+              "candidate_output_limit": 8,
+              "fallback_reason": null,
+              "level": "medium",
+              "limit": 8,
+              "novelty_point_id": "NP-3",
+              "observed_hits": [],
+              "requests_budget": 6,
+              "strategy_id": "S2",
+              "task_id": "T-1",
+              "variant_id": "S2"
+            },
+            "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+            "results": [],
+            "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+            "source_id": "arxiv",
+            "started_at": "2026-11-14T17:53:26.788448Z",
+            "status": "succeeded",
+            "tool_name": "structured_source_retrieval"
+          },
+          {
+            "completed_at": "2026-11-14T17:53:56.059731Z",
+            "error": null,
+            "execution_id": "sex_146e165f1f822aae4b9d6ae3",
+            "failure": null,
+            "parameters": {
+              "base_strategy": "S3",
+              "candidate_output_limit": 8,
+              "fallback_reason": null,
+              "level": "broad",
+              "limit": 8,
+              "novelty_point_id": "NP-3",
+              "observed_hits": [],
+              "requests_budget": 6,
+              "strategy_id": "S3",
+              "task_id": "T-1",
+              "variant_id": "S3"
+            },
+            "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+            "results": [],
+            "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+            "source_id": "arxiv",
+            "started_at": "2026-11-14T17:53:44.649322Z",
+            "status": "succeeded",
+            "tool_name": "structured_source_retrieval"
+          },
+          {
+            "completed_at": "2026-11-14T17:54:03.561237Z",
+            "error": null,
+            "execution_id": "sex_7dc56d5ae3c3bf3435ea108d",
+            "failure": null,
+            "parameters": {
+              "base_strategy": "S3",
+              "candidate_output_limit": 8,
+              "fallback_reason": "移除 exclude 排除词（最后兜底）",
+              "level": "broad",
+              "limit": 8,
+              "novelty_point_id": "NP-3",
+              "observed_hits": [],
+              "requests_budget": 6,
+              "strategy_id": "S3-fb1",
+              "task_id": "T-1",
+              "variant_id": "S3-fb1"
+            },
+            "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+            "results": [],
+            "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+            "source_id": "arxiv",
+            "started_at": "2026-11-14T17:53:56.061490Z",
+            "status": "succeeded",
+            "tool_name": "structured_source_retrieval"
+          }
+        ],
+        "source_records": [],
+        "warnings": [
+          "arxiv: S2: fallback_not_applicable; no safe removable concept"
+        ],
+        "works": []
+      },
+      "search_executions": [
+        {
+          "completed_at": "2026-11-14T17:53:44.647700Z",
+          "error": null,
+          "execution_id": "sex_c3c7406def0a0b693806aa99",
+          "failure": null,
+          "parameters": {
+            "base_strategy": "S2",
+            "candidate_output_limit": 8,
+            "fallback_reason": null,
+            "level": "medium",
+            "limit": 8,
+            "novelty_point_id": "NP-3",
+            "observed_hits": [],
+            "requests_budget": 6,
+            "strategy_id": "S2",
+            "task_id": "T-1",
+            "variant_id": "S2"
+          },
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "results": [],
+          "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+          "source_id": "arxiv",
+          "started_at": "2026-11-14T17:53:26.788448Z",
+          "status": "succeeded",
+          "tool_name": "structured_source_retrieval"
+        },
+        {
+          "completed_at": "2026-11-14T17:53:56.059731Z",
+          "error": null,
+          "execution_id": "sex_146e165f1f822aae4b9d6ae3",
+          "failure": null,
+          "parameters": {
+            "base_strategy": "S3",
+            "candidate_output_limit": 8,
+            "fallback_reason": null,
+            "level": "broad",
+            "limit": 8,
+            "novelty_point_id": "NP-3",
+            "observed_hits": [],
+            "requests_budget": 6,
+            "strategy_id": "S3",
+            "task_id": "T-1",
+            "variant_id": "S3"
+          },
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "results": [],
+          "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+          "source_id": "arxiv",
+          "started_at": "2026-11-14T17:53:44.649322Z",
+          "status": "succeeded",
+          "tool_name": "structured_source_retrieval"
+        },
+        {
+          "completed_at": "2026-11-14T17:54:03.561237Z",
+          "error": null,
+          "execution_id": "sex_7dc56d5ae3c3bf3435ea108d",
+          "failure": null,
+          "parameters": {
+            "base_strategy": "S3",
+            "candidate_output_limit": 8,
+            "fallback_reason": "移除 exclude 排除词（最后兜底）",
+            "level": "broad",
+            "limit": 8,
+            "novelty_point_id": "NP-3",
+            "observed_hits": [],
+            "requests_budget": 6,
+            "strategy_id": "S3-fb1",
+            "task_id": "T-1",
+            "variant_id": "S3-fb1"
+          },
+          "query": "(ti:\"GSAERU model\" OR ti:\"GSAER\")",
+          "results": [],
+          "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+          "source_id": "arxiv",
+          "started_at": "2026-11-14T17:53:56.061490Z",
+          "status": "succeeded",
+          "tool_name": "structured_source_retrieval"
+        }
+      ],
+      "source_records": [],
+      "source_statuses": [
+        {
+          "error": null,
+          "execution_issues": [],
+          "execution_summary": {
+            "all_failed": false,
+            "degraded": false,
+            "failed": 0,
+            "no_execution": false,
+            "not_run": 0,
+            "partial": 0,
+            "provider_failed": false,
+            "requires_human": 0,
+            "retrieval_incomplete_budget": false,
+            "succeeded": 3,
+            "total": 3
+          },
+          "source_id": "arxiv",
+          "succeeded": true
+        }
+      ]
+    },
+    "succeeded": true,
+    "summary": "完成 1 个数据库的检索尝试，返回 0 个来源记录",
+    "tool_name": "database_search"
+  },
+  "resolved_arguments": {
+    "full_text_source_record_ids": [],
+    "source_id": null
+  },
+  "result_count": 0,
+  "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-3",
+    "task_id": "T-1"
+  },
+  "stage_name": "run_research_task",
+  "started_at": "2026-11-14T17:53:26.786686+00:00",
+  "tool_call_id": "tool_0012",
+  "tool_name": "database_search"
+}

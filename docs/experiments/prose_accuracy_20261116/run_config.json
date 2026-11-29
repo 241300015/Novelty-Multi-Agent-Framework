@@ -1,0 +1,44 @@
+{
+  "started_at": "2026-11-16T00:01:21.756221+00:00",
+  "models": {
+    "openai": {
+      "base": "https://api.openai.com/v1",
+      "model": "gpt-6-luna",
+      "key": "OPENAI_API_KEY",
+      "vision": true
+    },
+    "deepseek": {
+      "base": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "key": "DEEPSEEK_API_KEY",
+      "vision": true
+    },
+    "qwen": {
+      "base": "http://127.0.0.1:8000/v1",
+      "model": "qwen2.5-7b-instruct",
+      "key": "LOCAL_VLLM_API_KEY",
+      "vision": false
+    }
+  },
+  "manifest_sha256": "45fa46ba9f4b9dd26a2d8bd00f99c54ec7dee3505887c7f7224795cae3b90c29",
+  "system": "Read only the supplied document or image. Do not answer from prior knowledge, a familiar paper, or assumptions about missing content. Return one JSON object with every requested question ID as a key. Use JSON null when the supplied evidence does not determine an answer. Do not guess. Numbers must be JSON numbers; percentage scores use percentage units (e.g. 48.5, not 0.485). No explanation or extra keys. Simple arithmetic using visible values is allowed.",
+  "repeats": 2,
+  "max_calls": 144,
+  "max_output_tokens": 512,
+  "sampling": "provider defaults; no seed; independent requests",
+  "reasoning": "none for GPT; disabled for DS; native Qwen",
+  "response_format": "json_object",
+  "no_reuse_of_repeat_responses": true,
+  "no_fallback": true,
+  "no_automatic_retry": true,
+  "script_hashes": {
+    "run.py": "778a8917032e18df725700500705b96956811032503ef216c61f8f64cbc5c6da",
+    "prepare.py": "95f9f7702bd708297fd42d59d156d49db096b41adbf2b0e0cc7b2054056a7207",
+    "prose.py": "604d2b9fb8eb7702430b57cccc4cdacf8a136c93e749534a151335e3aa652306",
+    "analyze.py": "5ed85147396915cdf66cdc133937ce35a694422218757c063b52437b94507054",
+    "followup.py": "7dd4138eebb771a1163aaab356ebd477186a20997f1c3809854cd9e4dc5c519b",
+    "score.py": "2ee4b0c5b18b97c0c385c235aaec7aadb17ac160c8bfa59c3b3895adf34f592e",
+    "test_accuracy.py": "29604c55508e343cbfb4c4a8dbc8d410c8cb11e670090b30c9019a35e8943f78",
+    "test_prose.py": "9f04c9e42330f5abee9d7d57aafbbe0d1f19923803482e0d14e0dcd8c7c7994b"
+  }
+}

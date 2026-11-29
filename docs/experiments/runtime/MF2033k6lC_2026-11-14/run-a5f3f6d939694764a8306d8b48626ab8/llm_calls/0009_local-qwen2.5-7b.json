@@ -1,0 +1,155 @@
+{
+  "alias": "local-qwen2.5-7b",
+  "billing": {
+    "amount": null,
+    "currency": "RMB",
+    "pricing_table": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/config/llm_pricing.json",
+    "rate_name": null,
+    "rates_per_unit": null,
+    "status": "UNPRICED",
+    "unit_tokens": 1000000
+  },
+  "chat_transport_invoked": true,
+  "client_call_id": "505418267a1b4d7390a0f160c2147fcb",
+  "context_admission": null,
+  "context_measurement_requests": 0,
+  "context_measurement_verification": null,
+  "duration_ms": 1175,
+  "error": null,
+  "finish_reason": "stop",
+  "llm_call_id": "llm_0009",
+  "message_count": 9,
+  "model": "qwen2.5-7b-instruct",
+  "parent_stage_id": "stage_0008",
+  "provider": "openai_compatible",
+  "provider_usage": {
+    "completion_tokens": 10,
+    "prompt_tokens": 4814,
+    "prompt_tokens_details": null,
+    "total_tokens": 4824
+  },
+  "request_id": "chatcmpl-309d9a01472047c4adbba77dee9260d8",
+  "request_options": {
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "timeout_seconds": 300.0
+  },
+  "request_payload": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "You assess evidence for one fixed research task. The Harness controls retrieval,\nmaterial access, source identities and reading offsets. You decide which offered\naction is useful and structure the final evidence draft.\nThe first discovery round is executed automatically before your first response.\nIts notice and real result are provided as context; do not select or confirm it.\nIf a discovery round returns no papers, Harness automatically starts the next\nauthorized round and provides its notice and observation. Only rounds returning\npapers offer continue/stop decisions; provider failures remain distinct from zero hits.\nDuring an action-choice step, choose exactly one option_id from the CURRENT Harness choices,\nusing the current response contract (text JSON or the supplied selection function).\nSupply only option_id and wait for the next observation.\nYou cannot invoke execution tools, create actions, supply execution arguments or change\nthe fixed search plan. Old option identifiers are invalid after the menu changes.\nThe Harness runs at most three discovery rounds using the original plan subsets:\nall strategies, then without strict, then without strict and medium. It never\nsends an empty plan. The retrieval engine retains its own compilation/fallbacks.\nYou choose whether to search, never which database to search. Harness injects\nthe plan, configuration and budgets; the retrieval tool dispatches each round to\nall enabled databases and reports each source's results or execution failure.\nRead each current candidate abstract, then decide whether to acquire its full text\nfor later reading or skip acquisition. Process all current abstracts before\ndeciding whether to search the next subset or stop. Candidate switching is local.\nAfter discovery stops, Harness reads the selected full texts and continuations\nautomatically. Do not confirm fixed operations or select a result type as an action.\nHarness explicitly enters result generation with its own output contract; only\nthen produce the result. Budget finalization preserves what remains unread.\nNever invent a search result.\nEvaluation responsibilities:\n- Compare the candidate's actual mechanism with the assigned novelty point.\n  Distinguish explicit overlap/difference from a feature the source did not discuss.\n  An unmentioned feature is unknown, not absent. Do not make a global novelty verdict.\n- Candidate titles, search snippets and metadata are discovery aids, not evidence.\n  Only successfully returned original-text reading observations support quotations.\n  Generated summaries do not count as source originals.\n- Read abstracts to decide whether a candidate is relevant. Choose full text when\n  a relevant unresolved feature could change the comparison. Do not acquire or\n  read full text merely to meet a quota; an abstract can support what it states.\n- At a round boundary, stop discovery when enough relevant candidates are selected.\n  Preserve uncertainty about unread or unavailable material; a failed read is not\n  evidence of irrelevance. Runtime budgets can stop the workflow before completion.\n- Copy every quote verbatim from the returned reading text. Never paraphrase,\n  translate, normalize punctuation, or reconstruct quotations. Use your own words\n  only in interpretation and assessment fields.\n- Keep at most one draft card per source work. Keep that work's own quotes and\n  interpretations together. Do not attribute one paper's claims to another.\n- Source identity and citation locations are bound by the runtime. Do not supply\n  provenance handles, document metadata, URLs or fabricated source information.\n- Do not treat supplementary web advice as paper evidence.\n- Return the final draft as a single JSON object, without Markdown. If cards is\n  nonempty, omit no_evidence_reason or set it to null. If cards is empty, provide\n  a nonempty, factual no_evidence_reason. Only claim actions actually observed.\n\n输出语言要求：即使检索范围、输入论文或 ResearchTask.language 为英文，模型生成的综述、贡献说明、异同比较、判断理由、解释及面向用户的说明均使用简体中文。检索词与检索式仍使用任务指定的检索语言；文献题名、作者、专有名称、URL、DOI、原文引句和 exact_quote 保持原文，引用不得翻译或改写。JSON 字段名、枚举值、ID、工具名、选项标签及明确要求英文的 claim_en 等字段保持契约格式。\nBudget context: {\"remaining_research_turns\": 82, \"remaining_exploration_turns\": 82, \"remaining_tool_calls\": 70, \"remaining_read_chars\": 574597, \"remaining_exploration_seconds\": null, \"finalization_reserved\": false, \"remaining_per_tool\": {}, \"remaining_per_tool_by_round\": {\"1\": {\"reference_search\": 8, \"database_search\": 7, \"web_search\": 5, \"browser\": 3, \"reader\": 15}, \"2\": {\"reference_search\": 8, \"database_search\": 8, \"web_search\": 5, \"browser\": 3, \"reader\": 16}, \"3\": {\"reference_search\": 8, \"database_search\": 8, \"web_search\": 5, \"browser\": 3, \"reader\": 16}}, \"instruction\": \"Finish within the remaining exploration budget; a reserved tool-free final turn follows if needed.\"}",
+        "role": "system"
+      },
+      {
+        "content": "NoveltyPoint:\n{\"point_id\": \"NP-1\", \"claim\": \"提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。\", \"claim_en\": \"Proposed a graph representation learning model GSAERU based on graph summarization technology, solving the problem that existing GNN models cannot handle dynamic graphs.\", \"technical_features\": [\"引入图摘要技术将原图映射到固定规模的新图中\", \"通过图自编码器学习节点表征\", \"利用重构误差训练节点表征\"], \"technical_features_en\": [\"Introduced graph summarization technology to map the original graph to a fixed-size new graph\", \"Learned node representations using a graph autoencoder\", \"Trained node representations using reconstruction error\"]}\n\nResearchTask:\n{\"task_id\": \"T-1\", \"novelty_point_id\": \"NP-1\", \"task_type\": \"literature_search\", \"language\": \"en\", \"description\": \"针对该查新点执行英文文献检索。\", \"attempt\": 1}\n\nFixed SearchPlan (context only; execution is Harness-owned):\n{\"concepts\": [{\"terms\": [\"graph summarization\"], \"role\": \"object\", \"alias\": [\"graph condensation\", \"graph coarsening\"]}, {\"terms\": [\"graph autoencoder\"], \"role\": \"method\", \"alias\": [\"GAE\"]}, {\"terms\": [\"dynamic graph handling\"], \"role\": \"feature\", \"alias\": [\"dynamic graph processing\"]}, {\"terms\": [\"reconstruction error training\"], \"role\": \"feature\", \"alias\": [\"error-based training\"]}], \"strategies\": [{\"expression\": \"C1 AND C2\"}, {\"expression\": \"C1 AND C2\"}, {\"expression\": \"C1\"}]}",
+        "role": "user"
+      },
+      {
+        "content": "Harness 自动执行首轮检索，无需你选择或确认。工具按注入配置检索已启用数据库；接下来提供实际结果。本轮无文献返回时自动推进下一轮，失败与零命中分别记录。",
+        "role": "user"
+      },
+      {
+        "content": "Harness observation:\n{\"error\": null, \"execution_issues\": [], \"execution_summary\": {\"all_failed\": false, \"degraded\": true, \"failed\": 0, \"no_execution\": false, \"not_run\": 0, \"partial\": 1, \"provider_failed\": false, \"requires_human\": 0, \"retrieval_incomplete_budget\": false, \"succeeded\": 2, \"total\": 3}, \"result_marker\": \"has_hits\", \"results\": [{\"abstract_preview\": \"As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. In the past, most graph summarization techniques sought to capture the most important part of a graph statistically. However, today, the high dimensionality and complexity of modern graph data are making deep l\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_865984a202a99e3cffb02868\"], \"authors\": [\"Nasrin Shabani\", \"Jia Wu\", \"Amin Beheshti\", \"Quan Z. Sheng\", \"Jin Foo\", \"Venus Haghighi\", \"Ambreen Hanif\", \"Maryam Shahabikargar\"], \"full_text_artifact_ids\": [], \"publication_year\": 2024, \"source_id\": \"arxiv\", \"source_record_id\": \"src_6b478053b2f23d3c1c2a282e\", \"title\": \"A Comprehensive Survey on Graph Summarization with Graph Neural Networks\", \"work_id\": \"wrk_3341f9be3e3f75887b9da472\"}, {\"abstract_preview\": \"Graph coarsening aims to reduce a graph to a smaller one that preserves chosen properties of the original. It is increasingly used to scale graph learning to large graphs, as a non-differentiable step applied once before training. Many coarsening methods have been proposed in recent years, each with its own implementation, notation and evaluation. In this work, we introduce GraCo, a unified toolkit of graph coarsening methods. It relies on a single definition: a coarsening is fixed by a partitio\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_17df2b243ddd5ee52a542c2a\"], \"authors\": [\"Antonin Joly\"], \"full_text_artifact_ids\": [], \"publication_year\": 2026, \"source_id\": \"arxiv\", \"source_record_id\": \"src_53be762eb9c92221769000bb\", \"title\": \"GraCo: A Unified Toolkit of Graph Coarsening Algorithms and Metrics\", \"work_id\": \"wrk_94204fcf00032b779ef8dbbc\"}, {\"abstract_preview\": \"Because its binary optimization landscape contains exponentially many local optima, MAX-CUT is highly sensitive to initialization. We study Particle Polynomial Relaxation (PPR), a moment-based nonconvex continuous reformulation possessing an advantageous optimization landscape. We warm-start PPR with Combinatorial Multigrid (CMG), a spectral graph-coarsening method that produces structure-aware initial solutions in near-linear time without training data. On \\\\texttt{t2g20} ($n=400$), benchmark in\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_36da27db26a962f63f52307e\"], \"authors\": [\"M. Harper Langston\", \"Pierre-David Letourneau\", \"Dalton Jones\", \"Harris Teague\", \"Peter Scott\", \"Mingu Lee\", \"Richard Lethin\", \"Chris Lott\", \"Roland Memisevic\", \"Fatih Porikli\"], \"full_text_artifact_ids\": [], \"publication_year\": 2026, \"source_id\": \"arxiv\", \"source_record_id\": \"src_d1714e0a716985ef7f8c3602\", \"title\": \"Graph Coarsening Enables Escaping Local Optima in Compute-Constrained Nonconvex MAX-CUT\", \"work_id\": \"wrk_9e24297ee638e5903860e9f5\"}, {\"abstract_preview\": \"Aggregating the preferences of diverse user groups into a collective outcome raises fundamental challenges of equity, diversity, and inclusion (EDI): classical aggregation rules such as Borda and Condorcet have no mechanism to prevent results from systematically favoring majority groups, collapsing onto homogeneous items, or under-representing minorities. We address this problem through EDI-constrained graph summarization. User preferences are modeled as a weighted attributed bipartite graph, an\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_92fe530b7da620888a2593ac\"], \"authors\": [\"Adji Marieme Sita Cissé\", \"Malek Mouhoub\"], \"full_text_artifact_ids\": [], \"publication_year\": 2026, \"source_id\": \"arxiv\", \"source_record_id\": \"src_9ce66f9239d279cd75e1c9c8\", \"title\": \"Aggregating User Preferences while Ensuring Equity, Diversity, and Inclusion using Graph Summarization\", \"work_id\": \"wrk_7331528a977142cf91370d8d\"}, {\"abstract_preview\": \"Recently, researchers have proposed a graph pooling operation, akin to the pooling process in conventional convolutional neural networks (CNN), aimed at reducing the computation cost of Graph convolutional neural networks (GCNNs). While most GCNN-based methods treat graph pooling as a node clustering problem and propose learning a cluster assignment matrix, existing clustering-based pooling methods tend to focus solely on the rough topology information of graphs, neglecting the exploitation of h\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_53d80a7aff6abbdda9f6b289\"], \"authors\": [\"Chaoqun Fei\", \"Guoxuan Li\", \"Tinglve Zhou\", \"Chuanqing Wang\", \"Yangyang Li\"], \"full_text_artifact_ids\": [], \"publication_year\": 2026, \"source_id\": \"arxiv\", \"source_record_id\": \"src_78ee544392cce1c004f9f151\", \"title\": \"Geometric Flow enhanced Graph Coarsening\", \"work_id\": \"wrk_c10fcc7a41de45e34d1f2b86\"}, {\"abstract_preview\": \"Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph. Existing methods rely on Weisfeiler-Lehman neighbourhood aggregation or gradient-based distribution matching, both of which assume that adjacent nodes share the same label, an assumption that breaks down under heterophily. We propose HERALD (High-fidelity Exemplar Retrieval with Adaptive Landmark Distillation), a gradient-free graph condensatio\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_5ce76cb72f920a1f9e54f586\"], \"authors\": [\"Sujan Chakraborty\", \"Priyanka Saha\", \"Saptarshi Bej\"], \"full_text_artifact_ids\": [], \"publication_year\": 2026, \"source_id\": \"arxiv\", \"source_record_id\": \"src_580642c3cd6d7626cd1da612\", \"title\": \"HERALD: High-Fidelity Exemplar Retrieval with Adaptive Landmark Distillation for Heterophily-Aware Graph Condensation\", \"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\"}, {\"abstract_preview\": \"Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing. Nearby customers with compatible time windows are merged into super-nodes, the reduced problem is solved, and the solution is expanded to the original graph. For the Capacitated Vehicle Routing Problem with Time Windows (CVRPTW), existing coarsening heuristics require family-specific tuning and remain unreliable on random instan\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_788924ac971ef8377792f5ed\"], \"authors\": [\"Youssef Kamel Rezk\", \"Paweł Gora\"], \"full_text_artifact_ids\": [], \"publication_year\": 2026, \"source_id\": \"arxiv\", \"source_record_id\": \"src_d6c275f15a9636bde584d13b\", \"title\": \"GNN-Guided Graph Coarsening and Adaptive QUBO Penalties for the Capacitated Vehicle Routing Problem with Time Windows on a Quantum Annealer\", \"work_id\": \"wrk_94666f8e830b18b322843bc7\"}, {\"abstract_preview\": \"Graph-based recommendations are widely adopted in real-world industrial applications. However, graphs in these systems often reach a massive scale, posing notable scalability and efficiency challenges. This requires techniques that can effectively balance predictive quality with computational cost. One promising approach is graph coarsening, an adaptive graph reduction technique that offers a way to systematically construct smaller, yet structurally representative, versions of the original large\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_bc577dca2506cb7b7f9b8e7c\"], \"authors\": [\"Alessandro Sbandi\", \"Federico Siciliano\", \"Fabrizio Silvestri\"], \"full_text_artifact_ids\": [], \"publication_year\": 2026, \"source_id\": \"arxiv\", \"source_record_id\": \"src_b08be71ee0966849b824ffef\", \"title\": \"Efficient Recommendations via Graph Coarsening and Label Propagation\", \"work_id\": \"wrk_a51c4316926c7d4ade239803\"}], \"retrieval_status\": \"HAS_RESULTS\", \"source_id\": null, \"source_statuses\": [{\"error\": null, \"execution_issues\": [], \"execution_summary\": {\"all_failed\": false, \"degraded\": false, \"failed\": 0, \"no_execution\": false, \"not_run\": 0, \"partial\": 1, \"provider_failed\": false, \"requires_human\": 0, \"retrieval_incomplete_budget\": false, \"succeeded\": 2, \"total\": 3}, \"source_id\": \"arxiv\", \"succeeded\": true}], \"succeeded\": true, \"summary\": \"完成 1 个数据库的检索尝试，返回 8 个来源记录\", \"warnings\": [\"arxiv: S1-fb1: fallback_not_applicable; base strategy hit\", \"arxiv: S2-fb1: fallback_not_applicable; base strategy hit\", \"arxiv: S3-fb1: fallback_not_applicable; base strategy hit\"]}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v2_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_865984a202a99e3cffb02868\", \"char_end\": 1403, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_287d8a0baf954f8a77401c5a\", \"role\": \"abstract\", \"text\": \"As large-scale graphs become more widespread, more and more computational challenges with extracting, processing, and interpreting large graph data are being exposed. It is therefore natural to search for ways to summarize these expansive graphs while preserving their key characteristics. In the past, most graph summarization techniques sought to capture the most important part of a graph statistically. However, today, the high dimensionality and complexity of modern graph data are making deep learning techniques more popular. Hence, this paper presents a comprehensive survey of progress in deep learning summarization techniques that rely on graph neural networks (GNNs). Our investigation includes a review of the current state-of-the-art approaches, including recurrent GNNs, convolutional GNNs, graph autoencoders, and graph attention networks. A new burgeoning line of research is also discussed where graph reinforcement learning is being used to evaluate and improve the quality of graph summaries. Additionally, the survey provides details of benchmark datasets, evaluation metrics, and open-source tools that are often employed in experimentation settings, along with a detailed comparison, discussion, and takeaways for the research community focused on graph summarization. Finally, the survey concludes with a number of open research challenges to motivate further study in this area.\", \"work_id\": \"wrk_3341f9be3e3f75887b9da472\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_865984a202a99e3cffb02868 字符 [0, 1403)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v3_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "Current Harness choices (only these option_id values are valid):\n{\"v4_0\": \"读取摘要：GraCo: A Unified Toolkit of Graph Coarsening Algorithms and Metrics\", \"v4_1\": \"读取摘要：Graph Coarsening Enables Escaping Local Optima in Compute-Constrained Nonconvex MAX-CUT\", \"v4_2\": \"读取摘要：Aggregating User Preferences while Ensuring Equity, Diversity, and Inclusion using Graph Summarization\", \"v4_3\": \"读取摘要：Geometric Flow enhanced Graph Coarsening\", \"v4_4\": \"读取摘要：HERALD: High-Fidelity Exemplar Retrieval with Adaptive Landmark Distillation for Heterophily-Aware Graph Condensation\", \"v4_5\": \"读取摘要：GNN-Guided Graph Coarsening and Adaptive QUBO Penalties for the Capacitated Vehicle Routing Problem with Time Windows on a Quantum Annealer\", \"v4_6\": \"读取摘要：Efficient Recommendations via Graph Coarsening and Label Propagation\"}\nReturn {\"option_id\":\"...\"} to select one current option. Do not submit a final result in this action stage. Do not call functions or supply execution arguments.",
+        "role": "user"
+      }
+    ],
+    "model": "qwen2.5-7b-instruct",
+    "response_format": {
+      "json_schema": {
+        "name": "harness_decision",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "option_id": {
+              "enum": [
+                "v4_0",
+                "v4_1",
+                "v4_2",
+                "v4_3",
+                "v4_4",
+                "v4_5",
+                "v4_6"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "option_id"
+          ],
+          "type": "object"
+        },
+        "strict": true
+      },
+      "type": "json_schema"
+    },
+    "temperature": 0.3,
+    "tool_choice": "none"
+  },
+  "response": {
+    "content": "{\"option_id\":\"v4_0\"}",
+    "tool_calls": []
+  },
+  "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-1",
+    "task_id": "T-1"
+  },
+  "stage_name": "run_research_task",
+  "started_at": "2026-11-14T17:52:57.535313+00:00",
+  "status": "SUCCESS",
+  "timeline": [
+    {
+      "at": "2026-11-14T17:52:57.537843+00:00",
+      "phase": "TRANSPORT_INVOKED",
+      "timeout_seconds": 300.0
+    },
+    {
+      "at": "2026-11-14T17:52:58.701021+00:00",
+      "http_status": 200,
+      "phase": "RESPONSE_HEADERS",
+      "provider_request_id": null
+    },
+    {
+      "at": "2026-11-14T17:52:58.705843+00:00",
+      "body_bytes": 445,
+      "phase": "RESPONSE_BODY_COMPLETE"
+    },
+    {
+      "at": "2026-11-14T17:52:58.708604+00:00",
+      "phase": "RESPONSE_PARSED",
+      "response_id": "chatcmpl-309d9a01472047c4adbba77dee9260d8",
+      "usage_available": true
+    }
+  ],
+  "tokens": {
+    "available": true,
+    "billable_breakdown_available": true,
+    "cached_input_tokens": 0,
+    "input_tokens": 4814,
+    "output_tokens": 10,
+    "reasoning_tokens": 0,
+    "total_tokens": 4824
+  },
+  "transport_inflight_unknown": false
+}

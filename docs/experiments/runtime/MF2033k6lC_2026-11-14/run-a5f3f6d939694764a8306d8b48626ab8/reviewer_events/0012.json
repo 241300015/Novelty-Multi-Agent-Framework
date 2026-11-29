@@ -1,0 +1,683 @@
+{
+  "actual_model_input": "{\"today\": \"2026-11-14\", \"novelty_point\": {\"point_id\": \"NP-2\", \"claim\": \"提出了一种基于图摘要的分布式图神经网络训练框架DSGNN，提高了大规模图神经网络模型的训练效率。\", \"claim_en\": \"Proposed a distributed graph neural network training framework DSGNN based on graph summarization, improving the training efficiency of large-scale GNN models.\", \"technical_features\": [\"采用领导-工作者模式进行分布式训练\", \"使用基于边分割的图流划分算法\", \"通过图摘要技术进行小批量训练\"], \"technical_features_en\": [\"Used a leader-worker mode for distributed training\", \"Applied an edge-segmentation-based graph flow partition algorithm\", \"Performed mini-batch training based on graph summarization\"], \"source_locations\": [\"paper:run-a5f3f6d939694764a8306d8b48626ab8:e06b73b15470819eef987c8ab6e2207ca3980a5fe51ba6f2acf1ad408a13ab2c:abstract\"]}, \"feature_catalog\": [{\"feature_id\": \"F1\", \"text\": \"采用领导-工作者模式进行分布式训练\", \"sha256\": \"02914ac6d06b0b03aaf0ebea35f1c4cb893a790956bc4ff20b4b7b5f93c381cd\"}, {\"feature_id\": \"F2\", \"text\": \"使用基于边分割的图流划分算法\", \"sha256\": \"bdc7f4a37146b9d0f3ced76c336fe003f1679d0e8ce85aa90e981f30ac3a3403\"}, {\"feature_id\": \"F3\", \"text\": \"通过图摘要技术进行小批量训练\", \"sha256\": \"106e07a8035a40bb0b056f4355ac3f8e5440855405b9978e1f8388920b9c5d0a\"}], \"card_reviews\": [{\"index\": 3, \"card_id\": \"card_76436aaa84bd83613d169b2a\", \"novelty_point_id\": \"NP-2\", \"status\": \"completed\", \"document_title\": \"SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks\", \"review\": {\"novelty_point_id\": \"NP-2\", \"support_reason\": \"根据提供的摘要信息，SDT-GNN 提出了一种基于图摘要的小批量分布式图神经网络训练框架，这与DSGNN的技术特征一致，包括采用领导-工作者模式进行分布式训练、使用基于边分割的图流划分算法和进行基于图摘要技术的小批量训练。这些特征表明SDT-GNN确实引入了新的技术方案，提高了大规模图神经网络模型的训练效率。\", \"highly_relevant_works\": [{\"work_id\": \"wrk_0c0af5018413ad476ba2d09d\", \"card_ids\": [\"card_76436aaa84bd83613d169b2a\"], \"evidence_ids\": [\"ev_d7d328ca07dbba7c812a52b2\", \"ev_8bb0be4dbb3c369952f25692\"], \"relevance_reason\": \"SDT-GNN 的摘要直接支持了提出的新型分布式图神经网络训练框架及其关键技术特征。\"}], \"supplement_request\": null, \"feature_comparisons\": [{\"feature_id\": \"F1\", \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\", \"relation\": \"supported\", \"basis_type\": \"direct_statement\", \"evidence_refs\": [\"ev_8bb0be4dbb3c369952f25692\"], \"reason\": \"SDT-GNN 使用了领导-工作者模式进行分布式训练，这直接支持了DSGNN的技术特征。\", \"source_context\": \"author_method\"}, {\"feature_id\": \"F2\", \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\", \"relation\": \"supported\", \"basis_type\": \"direct_statement\", \"evidence_refs\": [\"ev_d7d328ca07dbba7c812a52b2\"], \"reason\": \"SDT-GNN 使用了基于边分割的图流划分算法，这直接支持了DSGNN的技术特征。\", \"source_context\": \"author_method\"}, {\"feature_id\": \"F3\", \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\", \"relation\": \"supported\", \"basis_type\": \"direct_statement\", \"evidence_refs\": [\"ev_d7d328ca07dbba7c812a52b2\"], \"reason\": \"SDT-GNN 通过图摘要技术进行小批量训练，这直接支持了DSGNN的技术特征。\", \"source_context\": \"author_method\"}], \"kind\": \"card_support\", \"status\": \"reviewed\", \"support_status\": \"usable\", \"harness_state\": {\"acquisition_blocked\": null, \"acquisition_history\": [], \"artifact_id\": null, \"artifact_read_complete\": false, \"material_catalog\": [{\"artifact_id\": \"art_54da6e025cc0ed386d08e5d1\", \"content_extent\": \"full\", \"namespace\": \"research_reference\", \"readable\": true, \"readable_chars\": 1189, \"role\": \"abstract\", \"section_hints\": [], \"source_record_id\": \"src_cbc5ef84506095c2cccd60e9\", \"version_label\": null, \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\"}], \"read_history\": [], \"reading_decision\": \"skip\", \"reading_effect\": null, \"remaining_read_chars\": 96000, \"remaining_tool_calls\": 12, \"stage\": \"draft\", \"support_history\": [{\"option_id\": \"rv_17cf53d9e926_1_0\", \"stage\": \"assess_card\", \"status\": \"usable\"}]}, \"incomplete_reason\": null, \"execution_issues\": []}, \"key_quotes\": [{\"evidence_id\": \"ev_d7d328ca07dbba7c812a52b2\", \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\", \"artifact_id\": \"art_54da6e025cc0ed386d08e5d1\", \"quote\": \"Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning.\", \"quote_truncated\": false, \"display_status\": \"full\", \"displayed_chars\": 178, \"original_chars\": 178, \"quote_sha256\": \"3f22fd932bb0e8f0130d6b6df7bb0b8ec1b02dc54da526685cb9089f0abc1725\", \"displayed_sha256\": \"3f22fd932bb0e8f0130d6b6df7bb0b8ec1b02dc54da526685cb9089f0abc1725\", \"selected\": false, \"cited_by_card\": true, \"semantic_support\": \"unassessed\"}, {\"evidence_id\": \"ev_8bb0be4dbb3c369952f25692\", \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\", \"artifact_id\": \"art_54da6e025cc0ed386d08e5d1\", \"quote\": \"In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework.\", \"quote_truncated\": false, \"display_status\": \"full\", \"displayed_chars\": 88, \"original_chars\": 88, \"quote_sha256\": \"391e5b2efb61d591da5beb10cbc995388ef959adff9cd6c44c2b3c25432f876e\", \"displayed_sha256\": \"391e5b2efb61d591da5beb10cbc995388ef959adff9cd6c44c2b3c25432f876e\", \"selected\": false, \"cited_by_card\": true, \"semantic_support\": \"unassessed\"}], \"omitted_quote_count\": 0, \"summary_input_complete\": true}], \"evidence_options\": {\"ev_d7d328ca07dbba7c812a52b2\": {\"work_id\": \"wrk_0c0af5018413ad476ba2d09d\", \"card_id\": \"card_76436aaa84bd83613d169b2a\"}, \"ev_8bb0be4dbb3c369952f25692\": {\"work_id\": \"wrk_0c0af5018413ad476ba2d09d\", \"card_id\": \"card_76436aaa84bd83613d169b2a\"}}, \"review_schema\": {\"$defs\": {\"FeatureComparison\": {\"additionalProperties\": false, \"properties\": {\"feature_id\": {\"minLength\": 1, \"title\": \"Feature Id\", \"type\": \"string\", \"enum\": [\"F1\", \"F2\", \"F3\"]}, \"work_id\": {\"minLength\": 1, \"title\": \"Work Id\", \"type\": \"string\"}, \"relation\": {\"enum\": [\"supported\", \"partially_supported\", \"contradicted\", \"unknown\"], \"title\": \"Relation\", \"type\": \"string\"}, \"basis_type\": {\"enum\": [\"direct_statement\", \"semantic_equivalence\", \"grounded_inference\", \"insufficient\"], \"title\": \"Basis Type\", \"type\": \"string\"}, \"evidence_refs\": {\"items\": {\"type\": \"string\", \"enum\": [\"ev_d7d328ca07dbba7c812a52b2\", \"ev_8bb0be4dbb3c369952f25692\"]}, \"title\": \"Evidence Refs\", \"type\": \"array\"}, \"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"source_context\": {\"default\": \"unknown\", \"enum\": [\"author_method\", \"related_work\", \"baseline\", \"ablation\", \"unknown\"], \"title\": \"Source Context\", \"type\": \"string\"}}, \"required\": [\"feature_id\", \"work_id\", \"relation\", \"basis_type\", \"reason\"], \"title\": \"FeatureComparison\", \"type\": \"object\"}, \"NoveltyVerdict\": {\"description\": \"Reviewer 对单个查新点给出的新颖性评价。\", \"enum\": [\"novel\", \"partially_novel\", \"not_novel\"], \"title\": \"NoveltyVerdict\", \"type\": \"string\"}, \"RelevantWork\": {\"additionalProperties\": false, \"description\": \"对查新点结论高度相关、且仅以可信句柄引用的 Work。\", \"properties\": {\"work_id\": {\"minLength\": 1, \"title\": \"Work Id\", \"type\": \"string\"}, \"card_ids\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Card Ids\", \"type\": \"array\"}, \"evidence_ids\": {\"items\": {\"type\": \"string\", \"enum\": [\"ev_d7d328ca07dbba7c812a52b2\", \"ev_8bb0be4dbb3c369952f25692\"]}, \"minItems\": 1, \"title\": \"Evidence Ids\", \"type\": \"array\"}, \"relevance_reason\": {\"minLength\": 1, \"title\": \"Relevance Reason\", \"type\": \"string\"}}, \"required\": [\"work_id\", \"card_ids\", \"evidence_ids\", \"relevance_reason\"], \"title\": \"RelevantWork\", \"type\": \"object\"}, \"ReviewStatus\": {\"description\": \"查新点级 Reviewer 的完成状态。\", \"enum\": [\"reviewed\", \"insufficient_evidence\"], \"title\": \"ReviewStatus\", \"type\": \"string\"}, \"SupplementRequest\": {\"additionalProperties\": false, \"description\": \"Reviewer 的补检语义建议；V0 不拥有工作流路由权。\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"missing_aspects\": {\"items\": {\"type\": \"string\"}, \"title\": \"Missing Aspects\", \"type\": \"array\"}, \"suggested_focus\": {\"items\": {\"type\": \"string\"}, \"title\": \"Suggested Focus\", \"type\": \"array\"}}, \"required\": [\"reason\"], \"title\": \"SupplementRequest\", \"type\": \"object\"}}, \"additionalProperties\": false, \"anyOf\": [{\"additionalProperties\": false, \"properties\": {\"novelty_point_id\": {\"minLength\": 1, \"title\": \"Novelty Point Id\", \"type\": \"string\", \"enum\": [\"NP-2\"]}, \"status\": {\"const\": \"reviewed\"}, \"verdict\": {\"enum\": [\"novel\", \"partially_novel\", \"not_novel\"]}, \"verdict_reason\": {\"minLength\": 1, \"pattern\": \"\\\\S\", \"type\": \"string\"}, \"confidence\": {\"maximum\": 1, \"minimum\": 0, \"type\": \"number\"}, \"highly_relevant_works\": {\"items\": {\"$ref\": \"#/$defs/RelevantWork\"}, \"title\": \"Highly Relevant Works\", \"type\": \"array\"}, \"supplement_request\": {\"anyOf\": [{\"$ref\": \"#/$defs/SupplementRequest\"}, {\"type\": \"null\"}], \"default\": null}, \"feature_comparisons\": {\"items\": {\"$ref\": \"#/$defs/FeatureComparison\"}, \"title\": \"Feature Comparisons\", \"type\": \"array\"}}, \"required\": [\"novelty_point_id\", \"status\", \"verdict\", \"verdict_reason\", \"confidence\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"novelty_point_id\": {\"minLength\": 1, \"title\": \"Novelty Point Id\", \"type\": \"string\", \"enum\": [\"NP-2\"]}, \"status\": {\"const\": \"insufficient_evidence\"}, \"verdict\": {\"type\": \"null\"}, \"verdict_reason\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Verdict Reason\"}, \"confidence\": {\"anyOf\": [{\"maximum\": 1.0, \"minimum\": 0.0, \"type\": \"number\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Confidence\"}, \"highly_relevant_works\": {\"items\": {\"$ref\": \"#/$defs/RelevantWork\"}, \"title\": \"Highly Relevant Works\", \"type\": \"array\"}, \"supplement_request\": {\"anyOf\": [{\"$ref\": \"#/$defs/SupplementRequest\"}, {\"type\": \"null\"}], \"default\": null}, \"feature_comparisons\": {\"items\": {\"$ref\": \"#/$defs/FeatureComparison\"}, \"title\": \"Feature Comparisons\", \"type\": \"array\"}}, \"required\": [\"novelty_point_id\", \"status\"], \"type\": \"object\"}], \"description\": \"Model-owned point synthesis; it cannot introduce reads or evidence objects.\", \"properties\": {\"novelty_point_id\": {\"minLength\": 1, \"title\": \"Novelty Point Id\", \"type\": \"string\", \"enum\": [\"NP-2\"]}, \"status\": {\"$ref\": \"#/$defs/ReviewStatus\"}, \"verdict\": {\"anyOf\": [{\"$ref\": \"#/$defs/NoveltyVerdict\"}, {\"type\": \"null\"}], \"default\": null}, \"verdict_reason\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Verdict Reason\"}, \"confidence\": {\"anyOf\": [{\"maximum\": 1.0, \"minimum\": 0.0, \"type\": \"number\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Confidence\"}, \"highly_relevant_works\": {\"items\": {\"$ref\": \"#/$defs/RelevantWork\"}, \"title\": \"Highly Relevant Works\", \"type\": \"array\"}, \"supplement_request\": {\"anyOf\": [{\"$ref\": \"#/$defs/SupplementRequest\"}, {\"type\": \"null\"}], \"default\": null}, \"feature_comparisons\": {\"items\": {\"$ref\": \"#/$defs/FeatureComparison\"}, \"title\": \"Feature Comparisons\", \"type\": \"array\"}}, \"required\": [\"novelty_point_id\", \"status\"], \"title\": \"ReviewerSummaryDraft\", \"type\": \"object\"}}",
+  "card_ids": [
+    "card_76436aaa84bd83613d169b2a"
+  ],
+  "draft_schema": {
+    "$defs": {
+      "FeatureComparison": {
+        "additionalProperties": false,
+        "properties": {
+          "basis_type": {
+            "enum": [
+              "direct_statement",
+              "semantic_equivalence",
+              "grounded_inference",
+              "insufficient"
+            ],
+            "title": "Basis Type",
+            "type": "string"
+          },
+          "evidence_refs": {
+            "items": {
+              "enum": [
+                "ev_d7d328ca07dbba7c812a52b2",
+                "ev_8bb0be4dbb3c369952f25692"
+              ],
+              "type": "string"
+            },
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "feature_id": {
+            "enum": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "minLength": 1,
+            "title": "Feature Id",
+            "type": "string"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "supported",
+              "partially_supported",
+              "contradicted",
+              "unknown"
+            ],
+            "title": "Relation",
+            "type": "string"
+          },
+          "source_context": {
+            "default": "unknown",
+            "enum": [
+              "author_method",
+              "related_work",
+              "baseline",
+              "ablation",
+              "unknown"
+            ],
+            "title": "Source Context",
+            "type": "string"
+          },
+          "work_id": {
+            "minLength": 1,
+            "title": "Work Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feature_id",
+          "work_id",
+          "relation",
+          "basis_type",
+          "reason"
+        ],
+        "title": "FeatureComparison",
+        "type": "object"
+      },
+      "NoveltyVerdict": {
+        "description": "Reviewer 对单个查新点给出的新颖性评价。",
+        "enum": [
+          "novel",
+          "partially_novel",
+          "not_novel"
+        ],
+        "title": "NoveltyVerdict",
+        "type": "string"
+      },
+      "RelevantWork": {
+        "additionalProperties": false,
+        "description": "对查新点结论高度相关、且仅以可信句柄引用的 Work。",
+        "properties": {
+          "card_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Card Ids",
+            "type": "array"
+          },
+          "evidence_ids": {
+            "items": {
+              "enum": [
+                "ev_d7d328ca07dbba7c812a52b2",
+                "ev_8bb0be4dbb3c369952f25692"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "relevance_reason": {
+            "minLength": 1,
+            "title": "Relevance Reason",
+            "type": "string"
+          },
+          "work_id": {
+            "minLength": 1,
+            "title": "Work Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_id",
+          "card_ids",
+          "evidence_ids",
+          "relevance_reason"
+        ],
+        "title": "RelevantWork",
+        "type": "object"
+      },
+      "ReviewStatus": {
+        "description": "查新点级 Reviewer 的完成状态。",
+        "enum": [
+          "reviewed",
+          "insufficient_evidence"
+        ],
+        "title": "ReviewStatus",
+        "type": "string"
+      },
+      "SupplementRequest": {
+        "additionalProperties": false,
+        "description": "Reviewer 的补检语义建议；V0 不拥有工作流路由权。",
+        "properties": {
+          "missing_aspects": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Aspects",
+            "type": "array"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "suggested_focus": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Suggested Focus",
+            "type": "array"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "SupplementRequest",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "feature_comparisons": {
+            "items": {
+              "$ref": "#/$defs/FeatureComparison"
+            },
+            "title": "Feature Comparisons",
+            "type": "array"
+          },
+          "highly_relevant_works": {
+            "items": {
+              "$ref": "#/$defs/RelevantWork"
+            },
+            "title": "Highly Relevant Works",
+            "type": "array"
+          },
+          "novelty_point_id": {
+            "enum": [
+              "NP-2"
+            ],
+            "minLength": 1,
+            "title": "Novelty Point Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "reviewed"
+          },
+          "supplement_request": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SupplementRequest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "verdict": {
+            "enum": [
+              "novel",
+              "partially_novel",
+              "not_novel"
+            ]
+          },
+          "verdict_reason": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "novelty_point_id",
+          "status",
+          "verdict",
+          "verdict_reason",
+          "confidence"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Confidence"
+          },
+          "feature_comparisons": {
+            "items": {
+              "$ref": "#/$defs/FeatureComparison"
+            },
+            "title": "Feature Comparisons",
+            "type": "array"
+          },
+          "highly_relevant_works": {
+            "items": {
+              "$ref": "#/$defs/RelevantWork"
+            },
+            "title": "Highly Relevant Works",
+            "type": "array"
+          },
+          "novelty_point_id": {
+            "enum": [
+              "NP-2"
+            ],
+            "minLength": 1,
+            "title": "Novelty Point Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "insufficient_evidence"
+          },
+          "supplement_request": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SupplementRequest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "verdict": {
+            "type": "null"
+          },
+          "verdict_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Verdict Reason"
+          }
+        },
+        "required": [
+          "novelty_point_id",
+          "status"
+        ],
+        "type": "object"
+      }
+    ],
+    "description": "Model-owned point synthesis; it cannot introduce reads or evidence objects.",
+    "properties": {
+      "confidence": {
+        "anyOf": [
+          {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Confidence"
+      },
+      "feature_comparisons": {
+        "items": {
+          "$ref": "#/$defs/FeatureComparison"
+        },
+        "title": "Feature Comparisons",
+        "type": "array"
+      },
+      "highly_relevant_works": {
+        "items": {
+          "$ref": "#/$defs/RelevantWork"
+        },
+        "title": "Highly Relevant Works",
+        "type": "array"
+      },
+      "novelty_point_id": {
+        "enum": [
+          "NP-2"
+        ],
+        "minLength": 1,
+        "title": "Novelty Point Id",
+        "type": "string"
+      },
+      "status": {
+        "$ref": "#/$defs/ReviewStatus"
+      },
+      "supplement_request": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SupplementRequest"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "verdict": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NoveltyVerdict"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "verdict_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Verdict Reason"
+      }
+    },
+    "required": [
+      "novelty_point_id",
+      "status"
+    ],
+    "title": "ReviewerSummaryDraft",
+    "type": "object"
+  },
+  "legacy_guard_shadow": {
+    "assertion_matches": [],
+    "formal_status": "reviewed",
+    "input_quote_matches": [],
+    "old_relevance_reasons": [
+      "SDT-GNN 的摘要直接支持了提出的新型分布式图神经网络训练框架及其关键技术特征。"
+    ],
+    "old_status": "reviewed",
+    "old_verdict": "novel",
+    "variant_id": "G0_shadow",
+    "would_change": false
+  },
+  "parent_stage_id": "stage_0012",
+  "phase": "summary_result",
+  "point_id": "NP-2",
+  "raw_draft": {
+    "confidence": 0.9,
+    "feature_comparisons": [
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_8bb0be4dbb3c369952f25692"
+        ],
+        "feature_id": "F1",
+        "reason": "SDT-GNN 使用了领导-工作者模式进行分布式训练，这直接支持了DSGNN的技术特征。",
+        "relation": "supported",
+        "source_context": "author_method",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d"
+      },
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_d7d328ca07dbba7c812a52b2"
+        ],
+        "feature_id": "F2",
+        "reason": "SDT-GNN 使用了基于边分割的图流划分算法，这直接支持了DSGNN的技术特征。",
+        "relation": "supported",
+        "source_context": "author_method",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d"
+      },
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_d7d328ca07dbba7c812a52b2"
+        ],
+        "feature_id": "F3",
+        "reason": "SDT-GNN 通过图摘要技术进行小批量训练，这直接支持了DSGNN的技术特征。",
+        "relation": "supported",
+        "source_context": "author_method",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d"
+      }
+    ],
+    "highly_relevant_works": [
+      {
+        "card_ids": [
+          "card_76436aaa84bd83613d169b2a"
+        ],
+        "evidence_ids": [
+          "ev_d7d328ca07dbba7c812a52b2",
+          "ev_8bb0be4dbb3c369952f25692"
+        ],
+        "relevance_reason": "SDT-GNN 的摘要直接支持了提出的新型分布式图神经网络训练框架及其关键技术特征。",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d"
+      }
+    ],
+    "novelty_point_id": "NP-2",
+    "status": "reviewed",
+    "supplement_request": null,
+    "verdict": "novel",
+    "verdict_reason": "SDT-GNN 提出了一种基于图摘要的小批量分布式图神经网络训练框架，该框架采用了领导-工作者模式进行分布式训练、使用了基于边分割的图流划分算法，并通过图摘要技术进行小批量训练。这些特征表明SDT-GNN确实引入了新的技术方案，提高了大规模图神经网络模型的训练效率。"
+  },
+  "raw_model_output": "{\n  \"novelty_point_id\": \"NP-2\",\n  \"status\": \"reviewed\",\n  \"verdict\": \"novel\",\n  \"verdict_reason\": \"SDT-GNN 提出了一种基于图摘要的小批量分布式图神经网络训练框架，该框架采用了领导-工作者模式进行分布式训练、使用了基于边分割的图流划分算法，并通过图摘要技术进行小批量训练。这些特征表明SDT-GNN确实引入了新的技术方案，提高了大规模图神经网络模型的训练效率。\",\n  \"confidence\": 0.9,\n  \"highly_relevant_works\": [\n    {\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"card_ids\": [\"card_76436aaa84bd83613d169b2a\"],\n      \"evidence_ids\": [\"ev_d7d328ca07dbba7c812a52b2\", \"ev_8bb0be4dbb3c369952f25692\"],\n      \"relevance_reason\": \"SDT-GNN 的摘要直接支持了提出的新型分布式图神经网络训练框架及其关键技术特征。\"\n    }\n  ],\n  \"supplement_request\": null,\n  \"feature_comparisons\": [\n    {\n      \"feature_id\": \"F1\",\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"relation\": \"supported\",\n      \"basis_type\": \"direct_statement\",\n      \"evidence_refs\": [\"ev_8bb0be4dbb3c369952f25692\"],\n      \"reason\": \"SDT-GNN 使用了领导-工作者模式进行分布式训练，这直接支持了DSGNN的技术特征。\",\n      \"source_context\": \"author_method\"\n    },\n    {\n      \"feature_id\": \"F2\",\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"relation\": \"supported\",\n      \"basis_type\": \"direct_statement\",\n      \"evidence_refs\": [\"ev_d7d328ca07dbba7c812a52b2\"],\n      \"reason\": \"SDT-GNN 使用了基于边分割的图流划分算法，这直接支持了DSGNN的技术特征。\",\n      \"source_context\": \"author_method\"\n    },\n    {\n      \"feature_id\": \"F3\",\n      \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\",\n      \"relation\": \"supported\",\n      \"basis_type\": \"direct_statement\",\n      \"evidence_refs\": [\"ev_d7d328ca07dbba7c812a52b2\"],\n      \"reason\": \"SDT-GNN 通过图摘要技术进行小批量训练，这直接支持了DSGNN的技术特征。\",\n      \"source_context\": \"author_method\"\n    }\n  ]\n}",
+  "recorded_at": "2026-11-14T17:54:56.936272+00:00",
+  "review": {
+    "confidence": 0.9,
+    "execution_issues": [],
+    "feature_comparisons": [
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_8bb0be4dbb3c369952f25692"
+        ],
+        "feature_id": "F1",
+        "reason": "SDT-GNN 使用了领导-工作者模式进行分布式训练，这直接支持了DSGNN的技术特征。",
+        "relation": "supported",
+        "source_context": "author_method",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d"
+      },
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_d7d328ca07dbba7c812a52b2"
+        ],
+        "feature_id": "F2",
+        "reason": "SDT-GNN 使用了基于边分割的图流划分算法，这直接支持了DSGNN的技术特征。",
+        "relation": "supported",
+        "source_context": "author_method",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d"
+      },
+      {
+        "basis_type": "direct_statement",
+        "evidence_refs": [
+          "ev_d7d328ca07dbba7c812a52b2"
+        ],
+        "feature_id": "F3",
+        "reason": "SDT-GNN 通过图摘要技术进行小批量训练，这直接支持了DSGNN的技术特征。",
+        "relation": "supported",
+        "source_context": "author_method",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d"
+      }
+    ],
+    "highly_relevant_works": [
+      {
+        "card_ids": [
+          "card_76436aaa84bd83613d169b2a"
+        ],
+        "evidence_ids": [
+          "ev_d7d328ca07dbba7c812a52b2",
+          "ev_8bb0be4dbb3c369952f25692"
+        ],
+        "relevance_reason": "SDT-GNN 的摘要直接支持了提出的新型分布式图神经网络训练框架及其关键技术特征。",
+        "work_id": "wrk_0c0af5018413ad476ba2d09d"
+      }
+    ],
+    "incomplete_reason": null,
+    "novelty_point_id": "NP-2",
+    "read_citations": [],
+    "reader_observations": [],
+    "review_evidence": [],
+    "status": "reviewed",
+    "supplement_request": null,
+    "verdict": "novel",
+    "verdict_reason": "SDT-GNN 提出了一种基于图摘要的小批量分布式图神经网络训练框架，该框架采用了领导-工作者模式进行分布式训练、使用了基于边分割的图流划分算法，并通过图摘要技术进行小批量训练。这些特征表明SDT-GNN确实引入了新的技术方案，提高了大规模图神经网络模型的训练效率。"
+  },
+  "reviewer_event_id": "reviewer_0012",
+  "rows": [
+    {
+      "card_id": "card_76436aaa84bd83613d169b2a",
+      "document_title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+      "index": 3,
+      "key_quotes": [
+        {
+          "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+          "cited_by_card": true,
+          "display_status": "full",
+          "displayed_chars": 178,
+          "displayed_sha256": "3f22fd932bb0e8f0130d6b6df7bb0b8ec1b02dc54da526685cb9089f0abc1725",
+          "evidence_id": "ev_d7d328ca07dbba7c812a52b2",
+          "original_chars": 178,
+          "quote": "Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning.",
+          "quote_sha256": "3f22fd932bb0e8f0130d6b6df7bb0b8ec1b02dc54da526685cb9089f0abc1725",
+          "quote_truncated": false,
+          "selected": false,
+          "semantic_support": "unassessed",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d"
+        },
+        {
+          "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+          "cited_by_card": true,
+          "display_status": "full",
+          "displayed_chars": 88,
+          "displayed_sha256": "391e5b2efb61d591da5beb10cbc995388ef959adff9cd6c44c2b3c25432f876e",
+          "evidence_id": "ev_8bb0be4dbb3c369952f25692",
+          "original_chars": 88,
+          "quote": "In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework.",
+          "quote_sha256": "391e5b2efb61d591da5beb10cbc995388ef959adff9cd6c44c2b3c25432f876e",
+          "quote_truncated": false,
+          "selected": false,
+          "semantic_support": "unassessed",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d"
+        }
+      ],
+      "novelty_point_id": "NP-2",
+      "omitted_quote_count": 0,
+      "review": {
+        "execution_issues": [],
+        "feature_comparisons": [
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_8bb0be4dbb3c369952f25692"
+            ],
+            "feature_id": "F1",
+            "reason": "SDT-GNN 使用了领导-工作者模式进行分布式训练，这直接支持了DSGNN的技术特征。",
+            "relation": "supported",
+            "source_context": "author_method",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          },
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_d7d328ca07dbba7c812a52b2"
+            ],
+            "feature_id": "F2",
+            "reason": "SDT-GNN 使用了基于边分割的图流划分算法，这直接支持了DSGNN的技术特征。",
+            "relation": "supported",
+            "source_context": "author_method",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          },
+          {
+            "basis_type": "direct_statement",
+            "evidence_refs": [
+              "ev_d7d328ca07dbba7c812a52b2"
+            ],
+            "feature_id": "F3",
+            "reason": "SDT-GNN 通过图摘要技术进行小批量训练，这直接支持了DSGNN的技术特征。",
+            "relation": "supported",
+            "source_context": "author_method",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          }
+        ],
+        "harness_state": {
+          "acquisition_blocked": null,
+          "acquisition_history": [],
+          "artifact_id": null,
+          "artifact_read_complete": false,
+          "material_catalog": [
+            {
+              "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+              "content_extent": "full",
+              "content_hash": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+              "namespace": "research_reference",
+              "readable": true,
+              "readable_chars": 1189,
+              "role": "abstract",
+              "section_hints": [],
+              "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+              "version_label": null,
+              "work_id": "wrk_0c0af5018413ad476ba2d09d"
+            }
+          ],
+          "read_history": [],
+          "read_receipts": [],
+          "reading_decision": "skip",
+          "reading_effect": null,
+          "remaining_read_chars": 96000,
+          "remaining_tool_calls": 12,
+          "stage": "draft",
+          "support_history": [
+            {
+              "option_id": "rv_17cf53d9e926_1_0",
+              "stage": "assess_card",
+              "status": "usable"
+            }
+          ]
+        },
+        "highly_relevant_works": [
+          {
+            "card_ids": [
+              "card_76436aaa84bd83613d169b2a"
+            ],
+            "evidence_ids": [
+              "ev_d7d328ca07dbba7c812a52b2",
+              "ev_8bb0be4dbb3c369952f25692"
+            ],
+            "relevance_reason": "SDT-GNN 的摘要直接支持了提出的新型分布式图神经网络训练框架及其关键技术特征。",
+            "work_id": "wrk_0c0af5018413ad476ba2d09d"
+          }
+        ],
+        "incomplete_reason": null,
+        "kind": "card_support",
+        "novelty_point_id": "NP-2",
+        "read_citations": [],
+        "reader_observations": [],
+        "review_evidence": [],
+        "status": "reviewed",
+        "supplement_request": null,
+        "support_reason": "根据提供的摘要信息，SDT-GNN 提出了一种基于图摘要的小批量分布式图神经网络训练框架，这与DSGNN的技术特征一致，包括采用领导-工作者模式进行分布式训练、使用基于边分割的图流划分算法和进行基于图摘要技术的小批量训练。这些特征表明SDT-GNN确实引入了新的技术方案，提高了大规模图神经网络模型的训练效率。",
+        "support_status": "usable"
+      },
+      "review_evidence": [],
+      "status": "completed",
+      "summary_input_complete": true
+    }
+  ],
+  "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+  "scope": {}
+}

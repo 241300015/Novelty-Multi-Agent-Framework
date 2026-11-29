@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-11-16T00:00:04.104466+00:00",
+  "source": "arxiv:2402.03300v1 S1.p1/S1.p2",
+  "source_sha256": "625bf0e25d23774258d83e09ba523d03774099aca2a7f3c0ee7acd197a07d017",
+  "repeats": 2,
+  "cases": {
+    "prose_0": {
+      "id": "prose_0",
+      "kind": "prose",
+      "variant": "source",
+      "folder": "cases/prose_0",
+      "representations": [
+        "markdown",
+        "latex",
+        "html",
+        "xml",
+        "json_compact",
+        "pdf_text",
+        "native_pdf",
+        "no_document"
+      ],
+      "questions": [
+        {
+          "id": "P1",
+          "question": "How many billions of tokens does the pre-training corpus contain?",
+          "answer": 120,
+          "type": "number",
+          "category": "fact",
+          "evidence": "120B"
+        },
+        {
+          "id": "P2",
+          "question": "What classifier is used to extract the corpus? Return only its name.",
+          "answer": "fastText",
+          "type": "string",
+          "category": "fact",
+          "evidence": "fastText-based classifier"
+        },
+        {
+          "id": "P3",
+          "question": "What named dataset provides the initial positive training examples? Return only its name.",
+          "answer": "OpenWebMath",
+          "type": "string",
+          "category": "fact",
+          "evidence": "instances from OpenWebMath"
+        },
+        {
+          "id": "P4",
+          "question": "What percentage score does the base 7B model achieve on GSM8K?",
+          "answer": 64.2,
+          "type": "number",
+          "category": "fact",
+          "evidence": "64.2% on GSM8K"
+        },
+        {
+          "id": "P5",
+          "question": "What supplies the initial negative examples? Return only the option letter, or null if the passage does not determine it. A. randomly selected encyclopedia pages B. other web pages C. the initial positive-example dataset D. manually rejected mathematical pages",
+          "answer": "B",
+          "type": "string",
+          "category": "relation",
+          "evidence": "other web pages"
+        },
+        {
+          "id": "P6",
+          "question": "Which sequence describes what happens to additional instances mined from Common Crawl? Return only the option letter, or null if the passage does not determine it. A. mine additional instances, then refine them through human annotation B. mine additional instances and retain them without human annotation C. perform human annotation before the initial classifier is trained, without further mining D. mine additional instances, then refine them through automatic filtering without human annotation",
+          "answer": "A",
+          "type": "string",
+          "category": "relation",
+          "evidence": "which are further refined through human annotation"
+        },
+        {
+          "id": "P7",
+          "question": "After additional instances are mined and handled, what happens to the classifier? Return only the option letter, or null if the passage does not determine it. A. train the classifier using only the negative examples B. replace the classifier with GPT-4 C. keep the classifier unchanged and retain the mined data for later evaluation D. update the classifier using the enhanced dataset",
+          "answer": "D",
+          "type": "string",
+          "category": "relation",
+          "evidence": "The classifier is then updated with this enhanced dataset to improve its performance"
+        },
+        {
+          "id": "P8",
+          "question": "What performance relationship to GPT-4 is claimed for the introduced model on academic benchmarks? Return only the option letter, or null if the passage does not determine it. A. is exactly equal to B. remains below C. approaches D. exceeds",
+          "answer": "C",
+          "type": "string",
+          "category": "relation",
+          "evidence": "approaches the performance level of GPT-4"
+        },
+        {
+          "id": "P9",
+          "question": "What does the passage report about Chinese mathematical benchmarks? Return only the option letter, or null if the passage does not determine it. A. an improvement was observed B. Chinese benchmarks were not evaluated C. perfect scores were achieved on every Chinese benchmark D. no improvement was observed",
+          "answer": "A",
+          "type": "string",
+          "category": "relation",
+          "evidence": "we notice an improvement in Chinese mathematical benchmarks"
+        },
+        {
+          "id": "P10",
+          "question": "How many GPUs were used to train the introduced model? Return null if absent.",
+          "answer": null,
+          "type": "missing",
+          "category": "missing",
+          "evidence": null
+        }
+      ],
+      "source_answerable": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "pdf_pages": 1,
+      "files": {
+        "blocks.json": "625bf0e25d23774258d83e09ba523d03774099aca2a7f3c0ee7acd197a07d017",
+        "json_compact.txt": "c99ae3a1aad52b4ef0366db7d13ff9b42fd9d71cd0a32c58388857e001b6aec0",
+        "document.pdf": "476ed3bfb31162a5f68c4ebdda37076a4a4ba05095e5915818081618d8b3ea5b",
+        "html.txt": "17c6aadae6518948f115b10a2610bcc220e462e9dc64b509e58f378a2c9cb64b",
+        "xml.txt": "d5b2d01f951048009f65a81e8120585530cefb1865b6c6fe9007b545808a9d67",
+        "markdown.txt": "f957d2598e1dfa55f7aaab67217eedafcb31fad4fff529f931b9b55236a64410",
+        "pdf_text.txt": "f9193ec473e14b88934607eada1eaecff786ac3e884c1150e7678127b9996c57",
+        "latex.txt": "a941cc4f5a78068ec82982fbd069fb8b25aadcee9eb9c230ead234b34cb8cb1a"
+      }
+    },
+    "prose_1": {
+      "id": "prose_1",
+      "kind": "prose",
+      "variant": "counterfactual",
+      "folder": "cases/prose_1",
+      "representations": [
+        "markdown",
+        "latex",
+        "html",
+        "xml",
+        "json_compact",
+        "pdf_text",
+        "native_pdf",
+        "no_document"
+      ],
+      "questions": [
+        {
+          "id": "P1",
+          "question": "How many billions of tokens does the pre-training corpus contain?",
+          "answer": 73,
+          "type": "number",
+          "category": "fact",
+          "evidence": "73B"
+        },
+        {
+          "id": "P2",
+          "question": "What classifier is used to extract the corpus? Return only its name.",
+          "answer": "TokenRank",
+          "type": "string",
+          "category": "fact",
+          "evidence": "TokenRank-based classifier"
+        },
+        {
+          "id": "P3",
+          "question": "What named dataset provides the initial positive training examples? Return only its name.",
+          "answer": "ProofSeed",
+          "type": "string",
+          "category": "fact",
+          "evidence": "instances from ProofSeed"
+        },
+        {
+          "id": "P4",
+          "question": "What percentage score does the base 7B model achieve on GSM8K?",
+          "answer": 58.7,
+          "type": "number",
+          "category": "fact",
+          "evidence": "58.7% on GSM8K"
+        },
+        {
+          "id": "P5",
+          "question": "What supplies the initial negative examples? Return only the option letter, or null if the passage does not determine it. A. manually rejected mathematical pages B. randomly selected encyclopedia pages C. the initial positive-example dataset D. other web pages",
+          "answer": "A",
+          "type": "string",
+          "category": "relation",
+          "evidence": "manually rejected mathematical pages"
+        },
+        {
+          "id": "P6",
+          "question": "Which sequence describes what happens to additional instances mined from Common Crawl? Return only the option letter, or null if the passage does not determine it. A. mine additional instances and retain them without human annotation B. mine additional instances, then refine them through human annotation C. perform human annotation before the initial classifier is trained, without further mining D. mine additional instances, then refine them through automatic filtering without human annotation",
+          "answer": "A",
+          "type": "string",
+          "category": "relation",
+          "evidence": "which are retained without human annotation"
+        },
+        {
+          "id": "P7",
+          "question": "After additional instances are mined and handled, what happens to the classifier? Return only the option letter, or null if the passage does not determine it. A. replace the classifier with GPT-4 B. keep the classifier unchanged and retain the mined data for later evaluation C. update the classifier using the enhanced dataset D. train the classifier using only the negative examples",
+          "answer": "B",
+          "type": "string",
+          "category": "relation",
+          "evidence": "The classifier is not updated"
+        },
+        {
+          "id": "P8",
+          "question": "What performance relationship to GPT-4 is claimed for the introduced model on academic benchmarks? Return only the option letter, or null if the passage does not determine it. A. approaches B. is exactly equal to C. exceeds D. remains below",
+          "answer": "D",
+          "type": "string",
+          "category": "relation",
+          "evidence": "remains below the performance level of GPT-4"
+        },
+        {
+          "id": "P9",
+          "question": "What does the passage report about Chinese mathematical benchmarks? Return only the option letter, or null if the passage does not determine it. A. perfect scores were achieved on every Chinese benchmark B. an improvement was observed C. Chinese benchmarks were not evaluated D. no improvement was observed",
+          "answer": "D",
+          "type": "string",
+          "category": "relation",
+          "evidence": "we notice no improvement in Chinese mathematical benchmarks"
+        },
+        {
+          "id": "P10",
+          "question": "How many GPUs were used to train the introduced model? Return null if absent.",
+          "answer": null,
+          "type": "missing",
+          "category": "missing",
+          "evidence": null
+        }
+      ],
+      "source_answerable": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "pdf_pages": 1,
+      "files": {
+        "blocks.json": "c0b0859e8da9ae3cff4453f686c53a8c14cb1cb61364dff551319558a5b7675c",
+        "json_compact.txt": "bba05e62b19cb9c18417658b679124d8d2091562f3ea629b768bc4b4d679d6fb",
+        "document.pdf": "ca07abd95379e6e2cbcf446fc3fb27f1ec91292f4813e17c32c97e224eca7f93",
+        "html.txt": "5b21a1ecd450b9dc8c3d32302e7ebf826935e718e17b5ef612e65ec058e5d60a",
+        "xml.txt": "cc82bee98f630bac0b4fccfac4671260b7acf3a7d0a45d02c3197c1dc51ae6f7",
+        "markdown.txt": "3e573f04b207451988a0725be7b5478c0a7272445ec8a4e0ee29bcc8ee5e904e",
+        "pdf_text.txt": "400e258a90977f07fdceffcd7632870081c284af787c87793b16a661460b5705",
+        "latex.txt": "fcb27d046d6632ffd5d91a36cd59aa11987ed5c37cafad37023bb1a67653065a"
+      }
+    },
+    "prose_2": {
+      "id": "prose_2",
+      "kind": "prose",
+      "variant": "counterfactual",
+      "folder": "cases/prose_2",
+      "representations": [
+        "markdown",
+        "latex",
+        "html",
+        "xml",
+        "json_compact",
+        "pdf_text",
+        "native_pdf",
+        "no_document"
+      ],
+      "questions": [
+        {
+          "id": "P1",
+          "question": "How many billions of tokens does the pre-training corpus contain?",
+          "answer": 215,
+          "type": "number",
+          "category": "fact",
+          "evidence": "215B"
+        },
+        {
+          "id": "P2",
+          "question": "What classifier is used to extract the corpus? Return only its name.",
+          "answer": "HashBloom",
+          "type": "string",
+          "category": "fact",
+          "evidence": "HashBloom-based classifier"
+        },
+        {
+          "id": "P3",
+          "question": "What named dataset provides the initial positive training examples? Return only its name.",
+          "answer": "LogicSeed",
+          "type": "string",
+          "category": "fact",
+          "evidence": "instances from LogicSeed"
+        },
+        {
+          "id": "P4",
+          "question": "What percentage score does the base 7B model achieve on GSM8K?",
+          "answer": 81.4,
+          "type": "number",
+          "category": "fact",
+          "evidence": "81.4% on GSM8K"
+        },
+        {
+          "id": "P5",
+          "question": "What supplies the initial negative examples? Return only the option letter, or null if the passage does not determine it. A. manually rejected mathematical pages B. randomly selected encyclopedia pages C. other web pages D. the initial positive-example dataset",
+          "answer": "B",
+          "type": "string",
+          "category": "relation",
+          "evidence": "randomly selected encyclopedia pages"
+        },
+        {
+          "id": "P6",
+          "question": "Which sequence describes what happens to additional instances mined from Common Crawl? Return only the option letter, or null if the passage does not determine it. A. mine additional instances, then refine them through automatic filtering without human annotation B. mine additional instances, then refine them through human annotation C. mine additional instances and retain them without human annotation D. perform human annotation before the initial classifier is trained, without further mining",
+          "answer": "A",
+          "type": "string",
+          "category": "relation",
+          "evidence": "which are further refined through automatic filtering without human annotation"
+        },
+        {
+          "id": "P7",
+          "question": "After additional instances are mined and handled, what happens to the classifier? Return only the option letter, or null if the passage does not determine it. A. replace the classifier with GPT-4 B. keep the classifier unchanged and retain the mined data for later evaluation C. train the classifier using only the negative examples D. update the classifier using the enhanced dataset",
+          "answer": "D",
+          "type": "string",
+          "category": "relation",
+          "evidence": "The classifier is then updated with this enhanced dataset to improve its performance"
+        },
+        {
+          "id": "P8",
+          "question": "What performance relationship to GPT-4 is claimed for the introduced model on academic benchmarks? Return only the option letter, or null if the passage does not determine it. A. is exactly equal to B. approaches C. exceeds D. remains below",
+          "answer": "C",
+          "type": "string",
+          "category": "relation",
+          "evidence": "exceeds the performance level of GPT-4"
+        },
+        {
+          "id": "P9",
+          "question": "What does the passage report about Chinese mathematical benchmarks? Return only the option letter, or null if the passage does not determine it. A. no improvement was observed B. an improvement was observed C. perfect scores were achieved on every Chinese benchmark D. Chinese benchmarks were not evaluated",
+          "answer": "D",
+          "type": "string",
+          "category": "relation",
+          "evidence": "Chinese mathematical benchmarks were not evaluated"
+        },
+        {
+          "id": "P10",
+          "question": "How many GPUs were used to train the introduced model? Return null if absent.",
+          "answer": null,
+          "type": "missing",
+          "category": "missing",
+          "evidence": null
+        }
+      ],
+      "source_answerable": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "pdf_pages": 1,
+      "files": {
+        "blocks.json": "0bdbf8fa8fc654fa9ac76e999058371ecac208123fa663ed06e542265e896ea9",
+        "json_compact.txt": "22c78f7276530f662542d4ed8ffb5612f94439a6342f22224e9ef580977c7bc1",
+        "document.pdf": "74d141cf97f7051514235f02635482ee473d2a082fefffcdeb09bcfc1a26cedd",
+        "html.txt": "76cb5b87a2512355dc25d53b1864ed656908e8555a0d4688c6c9beb26a920b95",
+        "xml.txt": "5dc838009735cac44a0eebbc9ef74e7b9cd54e095bf4c446edbd460d89cdcc56",
+        "markdown.txt": "40a4fb3b2f76ac4318fbf4c012029e7f4596708975f377a713741b28e2535ef2",
+        "pdf_text.txt": "00706dcfcff353ee906d24ad591380be6ec034bacea65a033448b893263da62c",
+        "latex.txt": "8996fa73f2cfb6bb674afeb9fe3e8855b680676e3a126f79bc72eff1c8d9df9b"
+      }
+    }
+  },
+  "scoring": "Frozen exact numeric/string/option scoring; 4 fact + 5 relation + 1 missing questions; no LLM judge",
+  "scope": "One original English passage and two synthetic counterfactuals; all gold frozen before API calls"
+}

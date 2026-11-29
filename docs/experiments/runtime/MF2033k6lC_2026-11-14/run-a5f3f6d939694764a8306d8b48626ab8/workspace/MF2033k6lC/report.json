@@ -1,0 +1,509 @@
+{
+  "partial_card_reviews": [],
+  "execution_failures": [
+    {
+      "schema_version": 1,
+      "event_id": "failure_c200fbbfb83213ea19015890",
+      "code": "evidence.missing",
+      "layer": "researcher",
+      "category": "coverage",
+      "scope": {
+        "node": null,
+        "paper_id": "MF2033k6lC",
+        "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+        "point_id": "NP-3",
+        "task_id": null,
+        "attempt": null,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": false,
+        "max_additional_attempts": 0,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "research_gap",
+      "conclusion_effect": "limits_coverage",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "Task-level supplement trigger: evidence.missing; no novelty verdict is implied."
+    },
+    {
+      "schema_version": 1,
+      "event_id": "failure_fa790faf5485588ffb4f6229",
+      "code": "coverage.no_match",
+      "layer": "provider",
+      "category": "coverage",
+      "scope": {
+        "node": null,
+        "paper_id": "MF2033k6lC",
+        "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+        "point_id": "NP-3",
+        "task_id": null,
+        "attempt": null,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": false,
+        "max_additional_attempts": 0,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "replan_query",
+      "conclusion_effect": "limits_coverage",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "Task-level supplement trigger: coverage.no_match; no novelty verdict is implied."
+    },
+    {
+      "schema_version": 1,
+      "event_id": "failure_2c84599fb57928fa71e3cdb4",
+      "code": "model.output_schema",
+      "layer": "model",
+      "category": "contract",
+      "scope": {
+        "node": "coordinator.plan_supplement",
+        "paper_id": "MF2033k6lC",
+        "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+        "point_id": null,
+        "task_id": null,
+        "attempt": 2,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": true,
+        "max_additional_attempts": 1,
+        "requires_input_change": true,
+        "retry_after_seconds": null
+      },
+      "recovery": "repair_output",
+      "conclusion_effect": "blocks_point",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "Coordinator planning failed for trigger evidence.missing; other triggers remain independent."
+    },
+    {
+      "schema_version": 1,
+      "event_id": "failure_29d00730186a05a967618ccc",
+      "code": "evidence.missing",
+      "layer": "researcher",
+      "category": "coverage",
+      "scope": {
+        "node": null,
+        "paper_id": "MF2033k6lC",
+        "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+        "point_id": "NP-3",
+        "task_id": null,
+        "attempt": null,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": false,
+        "max_additional_attempts": 0,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "research_gap",
+      "conclusion_effect": "limits_coverage",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "Task-level supplement trigger: evidence.missing; no novelty verdict is implied."
+    },
+    {
+      "schema_version": 1,
+      "event_id": "failure_aeaac9a1c9688afcee0ec732",
+      "code": "coverage.no_match",
+      "layer": "provider",
+      "category": "coverage",
+      "scope": {
+        "node": null,
+        "paper_id": "MF2033k6lC",
+        "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+        "point_id": "NP-3",
+        "task_id": null,
+        "attempt": null,
+        "card_id": null,
+        "artifact_id": null,
+        "provider": null,
+        "feature_ids": []
+      },
+      "execution_status": "incomplete",
+      "semantic_status": "not_adjudicated",
+      "retry": {
+        "allowed": false,
+        "max_additional_attempts": 0,
+        "requires_input_change": false,
+        "retry_after_seconds": null
+      },
+      "recovery": "replan_query",
+      "conclusion_effect": "limits_coverage",
+      "evidence_refs": [],
+      "cause_event_ids": [],
+      "message": "Task-level supplement trigger: coverage.no_match; no novelty verdict is implied."
+    }
+  ],
+  "recovery_decisions": [
+    {
+      "point_id": "NP-3",
+      "action": "stop",
+      "reason": "evidence.missing 补检规划失败；保留未解决缺口。",
+      "cause_event_ids": [
+        "failure_c200fbbfb83213ea19015890",
+        "failure_2c84599fb57928fa71e3cdb4"
+      ],
+      "source_id": null,
+      "artifacts": [],
+      "source_record_ids": [],
+      "missing_feature_ids": [],
+      "missing_aspects": [],
+      "review_reason": null,
+      "suggested_focus": [],
+      "max_additional_attempts": 0,
+      "trigger_codes": [
+        "evidence.missing"
+      ],
+      "round_number": 1,
+      "coordinator_status": "failed",
+      "planned_task_ids": [],
+      "planning_origin": "runtime",
+      "planning_basis_read_ids": [],
+      "coordinator_guidance_ids": []
+    },
+    {
+      "point_id": "NP-3",
+      "action": "replan_query",
+      "reason": "在之前的查询中未能找到相关文献，需要调整检索策略以覆盖更多可能的相关工作。",
+      "cause_event_ids": [
+        "failure_fa790faf5485588ffb4f6229"
+      ],
+      "source_id": null,
+      "artifacts": [],
+      "source_record_ids": [],
+      "missing_feature_ids": [],
+      "missing_aspects": [],
+      "review_reason": null,
+      "suggested_focus": [],
+      "max_additional_attempts": 1,
+      "trigger_codes": [
+        "coverage.no_match"
+      ],
+      "round_number": 1,
+      "coordinator_status": "planned",
+      "planned_task_ids": [
+        "T-R2-QUERY-1"
+      ],
+      "planning_origin": "coordinator_llm",
+      "planning_basis_read_ids": [],
+      "coordinator_guidance_ids": [
+        "coordinator.policy/zero_candidates@1:e6e723906d13ba75cfb96316c148cadb38a21db8791dc1bf075f681e7475d51b"
+      ]
+    },
+    {
+      "point_id": "NP-3",
+      "action": "stop",
+      "reason": "Configured round limit reached; unresolved evidence remains unresolved.",
+      "cause_event_ids": [
+        "failure_29d00730186a05a967618ccc",
+        "failure_aeaac9a1c9688afcee0ec732"
+      ],
+      "source_id": null,
+      "artifacts": [],
+      "source_record_ids": [],
+      "missing_feature_ids": [],
+      "missing_aspects": [],
+      "review_reason": null,
+      "suggested_focus": [],
+      "max_additional_attempts": 0,
+      "trigger_codes": [
+        "evidence.missing",
+        "coverage.no_match"
+      ],
+      "round_number": 2,
+      "coordinator_status": "not_requested",
+      "planned_task_ids": [],
+      "planning_origin": "runtime",
+      "planning_basis_read_ids": [],
+      "coordinator_guidance_ids": []
+    }
+  ],
+  "point_coverage": {
+    "coverage_complete": false,
+    "semantic_completeness_verified": false,
+    "semantic_review_passed": true,
+    "scope_status": "pending_coverage",
+    "execution_status": "completed",
+    "exit_reason": "review_passed",
+    "unread_segments": [
+      "body-1",
+      "body-2",
+      "body-3",
+      "body-4",
+      "body-5",
+      "body-7",
+      "body-8",
+      "body-9",
+      "body-10",
+      "body-11",
+      "body-12",
+      "body-13",
+      "body-14",
+      "body-15",
+      "body-16",
+      "body-17",
+      "body-18",
+      "body-19",
+      "body-20",
+      "body-21"
+    ],
+    "read_chars": 4000
+  },
+  "point_lifecycle": [
+    {
+      "point_id": "NP-1",
+      "task_ids": [
+        "T-1"
+      ],
+      "planned_task_ids": [
+        "T-1"
+      ],
+      "result_task_ids": [
+        "T-1"
+      ],
+      "raw_card_ids": [
+        "card_82c55adc5d472134cecf9103",
+        "card_d72b23d0554a9f7706ff780e"
+      ],
+      "validated_card_ids": [
+        "card_82c55adc5d472134cecf9103",
+        "card_d72b23d0554a9f7706ff780e"
+      ],
+      "review_status": "reviewed",
+      "review_incomplete_reason": null,
+      "report_present": true,
+      "gaps": [],
+      "semantic_scope_complete": null
+    },
+    {
+      "point_id": "NP-2",
+      "task_ids": [
+        "T-1"
+      ],
+      "planned_task_ids": [
+        "T-1"
+      ],
+      "result_task_ids": [
+        "T-1"
+      ],
+      "raw_card_ids": [
+        "card_76436aaa84bd83613d169b2a"
+      ],
+      "validated_card_ids": [
+        "card_76436aaa84bd83613d169b2a"
+      ],
+      "review_status": "reviewed",
+      "review_incomplete_reason": null,
+      "report_present": true,
+      "gaps": [],
+      "semantic_scope_complete": null
+    },
+    {
+      "point_id": "NP-3",
+      "task_ids": [
+        "T-1",
+        "T-R2-QUERY-1"
+      ],
+      "planned_task_ids": [
+        "T-1",
+        "T-R2-QUERY-1"
+      ],
+      "result_task_ids": [
+        "T-1",
+        "T-R2-QUERY-1"
+      ],
+      "raw_card_ids": [],
+      "validated_card_ids": [],
+      "review_status": "insufficient_evidence",
+      "review_incomplete_reason": "material_unavailable",
+      "report_present": true,
+      "gaps": [
+        "validated_evidence_missing",
+        "review_material_unavailable"
+      ],
+      "semantic_scope_complete": null
+    }
+  ],
+  "paper_id": "MF2033k6lC",
+  "conclusions": [
+    {
+      "novelty_point_id": "NP-1",
+      "review_status": "reviewed",
+      "verdict": "novel",
+      "verdict_reason": "GSAERU模型引入了图摘要技术将原图映射到固定规模的新图中，并通过图自编码器学习节点表征，利用重构误差训练节点表征。这些技术特征在现有文献中未见报道，解决了现有GNN模型无法处理动态图的问题。",
+      "confidence": 0.9,
+      "summary": "GSAERU 模型通过引入图摘要技术将原图映射到固定规模的新图中，并利用图自编码器学习节点表征，通过重构误差训练节点表征，有效解决了现有图神经网络无法处理动态图的问题。现有文献中未见类似技术特征的报道。虽然其他研究如图粗化和图凝缩也涉及图简化，但它们的目标和方法与 GSAERU 不完全相同。GSAERU 在大规模动态图上的表现优于传统方法，证明了其创新性。",
+      "supporting_card_ids": [],
+      "counter_card_ids": [],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_94666f8e830b18b322843bc7",
+          "card_ids": [
+            "card_82c55adc5d472134cecf9103"
+          ],
+          "evidence_ids": [
+            "ev_6d65d13caa9df05545261dd6"
+          ],
+          "relevance_reason": "论文摘要直接提到了图粗化技术的应用，与Card描述的技术特征高度相关。"
+        },
+        {
+          "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+          "card_ids": [
+            "card_d72b23d0554a9f7706ff780e"
+          ],
+          "evidence_ids": [
+            "ev_06b94d3e090f6ce24cc9a72f"
+          ],
+          "relevance_reason": "摘要直接支持了Card中的贡献描述。"
+        }
+      ],
+      "review_evidence": [],
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_94666f8e830b18b322843bc7",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_6d65d13caa9df05545261dd6"
+          ],
+          "reason": "摘要直接提到图粗化的目标是生成一个小的替代图，以保持原始大图的下游节点分类性能，这与Card中的贡献描述一致。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "摘要中没有提到通过图自编码器学习节点表征的过程。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_a5cdb86b4b08b34e23d7636c",
+          "relation": "unknown",
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "reason": "摘要中没有提到利用重构误差训练节点表征的过程。",
+          "source_context": "author_method"
+        }
+      ],
+      "incomplete_reason": null
+    },
+    {
+      "novelty_point_id": "NP-2",
+      "review_status": "reviewed",
+      "verdict": "novel",
+      "verdict_reason": "SDT-GNN提出了基于图摘要的小批量分布式图神经网络训练框架，该框架采用了领导-工作者模式进行分布式训练，使用了基于边分割的图流划分算法，并通过图摘要技术进行小批量训练。这些技术特征与现有的图神经网络训练框架相比具有创新性。",
+      "confidence": 0.9,
+      "summary": "本文提出了基于图摘要的分布式图神经网络训练框架DSGNN，该框架采用了领导-工作者模式进行分布式训练，使用了基于边分割的图流划分算法，并通过图摘要技术进行小批量训练。与现有技术相比，DSGNN 在提高大规模图神经网络模型训练效率方面具有创新性。SDT-GNN 的相关工作也采用了类似的基于图摘要的小批量分布式图神经网络训练框架，但具体实现细节有所不同。例如，SDT-GNN 使用边流进行图分区以减少内存需求，而 DSGNN 则侧重于通过图摘要技术进行小批量训练。这些比较支持了 DSGNN 的创新性，同时也展示了现有技术之间的差异。",
+      "supporting_card_ids": [],
+      "counter_card_ids": [],
+      "highly_relevant_works": [
+        {
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "card_ids": [
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "evidence_ids": [
+            "ev_d7d328ca07dbba7c812a52b2",
+            "ev_8bb0be4dbb3c369952f25692"
+          ],
+          "relevance_reason": "SDT-GNN的摘要直接支持了提出的DSGNN框架的技术特征。"
+        }
+      ],
+      "review_evidence": [],
+      "feature_comparisons": [
+        {
+          "feature_id": "F1",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_8bb0be4dbb3c369952f25692"
+          ],
+          "reason": "SDT-GNN的摘要直接支持了采用领导-工作者模式进行分布式训练。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F2",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_d7d328ca07dbba7c812a52b2"
+          ],
+          "reason": "SDT-GNN的摘要直接支持了使用基于边分割的图流划分算法。",
+          "source_context": "author_method"
+        },
+        {
+          "feature_id": "F3",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "relation": "supported",
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_d7d328ca07dbba7c812a52b2"
+          ],
+          "reason": "SDT-GNN的摘要直接支持了通过图摘要技术进行小批量训练。",
+          "source_context": "author_method"
+        }
+      ],
+      "incomplete_reason": null
+    },
+    {
+      "novelty_point_id": "NP-3",
+      "review_status": "insufficient_evidence",
+      "verdict": null,
+      "verdict_reason": null,
+      "confidence": null,
+      "summary": "Reviewer 核验未完成，尚不能作出新颖性裁定。",
+      "supporting_card_ids": [],
+      "counter_card_ids": [],
+      "highly_relevant_works": [],
+      "review_evidence": [],
+      "feature_comparisons": [],
+      "incomplete_reason": "material_unavailable"
+    }
+  ],
+  "missing_references": [],
+  "missing_baselines": [],
+  "citation_issues": [],
+  "limitations": [
+    "NP-3：Reviewer 核验未完成；原因：material_unavailable。",
+    "NP-3：Reviewer 提出补查请求；原始请求保留在来源 Review，本报告节点未执行补查。",
+    "NP-1：已记录检索执行：arxiv 成功 2 次、失败 0 次、未执行 0 项、部分成功 1 次。以上仅为已记录的执行范围，不代表完整检索或新颖性裁定。",
+    "NP-2：已记录检索执行：arxiv 成功 5 次、失败 0 次、未执行 0 项。以上仅为已记录的执行范围，不代表完整检索或新颖性裁定。",
+    "NP-3：已记录检索执行：arxiv 成功 13 次、失败 0 次、未执行 0 项。以上仅为已记录的执行范围，不代表完整检索或新颖性裁定。",
+    "候选通过模型审核不代表已独立验证整篇论文的贡献覆盖，提取范围仍待核查。",
+    "NP-3 恢复停止：Configured round limit reached; unresolved evidence remains unresolved."
+  ]
+}

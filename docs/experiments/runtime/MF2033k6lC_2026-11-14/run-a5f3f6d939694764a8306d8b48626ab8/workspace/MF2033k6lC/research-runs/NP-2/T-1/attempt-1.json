@@ -1,0 +1,822 @@
+{
+  "task_id": "T-1",
+  "novelty_point_id": "NP-2",
+  "status": "completed",
+  "research_bundles": [
+    {
+      "execution_failures": [],
+      "bundle_id": "bnd_6e8c9a5ea76a426db6223b6a1e3a33d0",
+      "producer": "database_search",
+      "search_executions": [
+        {
+          "execution_id": "sex_7f9b70e2fe392c229692a714",
+          "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+          "tool_name": "structured_source_retrieval",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND abs:\"leader-worker mode\"",
+          "parameters": {
+            "limit": 8,
+            "task_id": "T-1",
+            "novelty_point_id": "NP-2",
+            "strategy_id": "S1",
+            "level": "strict",
+            "variant_id": "S1",
+            "base_strategy": "S1",
+            "fallback_reason": null,
+            "requests_budget": 6,
+            "candidate_output_limit": 8,
+            "observed_hits": []
+          },
+          "status": "succeeded",
+          "started_at": "2026-11-14T17:52:05.964194Z",
+          "completed_at": "2026-11-14T17:52:14.754407Z",
+          "results": [],
+          "error": null,
+          "failure": null
+        },
+        {
+          "execution_id": "sex_e7aeabc0f30a0c482ed2da57",
+          "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+          "tool_name": "structured_source_retrieval",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND (abs:\"leader-worker mode\" OR abs:\"master-slave mode\")",
+          "parameters": {
+            "limit": 8,
+            "task_id": "T-1",
+            "novelty_point_id": "NP-2",
+            "strategy_id": "S2",
+            "level": "medium",
+            "variant_id": "S2",
+            "base_strategy": "S2",
+            "fallback_reason": null,
+            "requests_budget": 6,
+            "candidate_output_limit": 8,
+            "observed_hits": []
+          },
+          "status": "succeeded",
+          "started_at": "2026-11-14T17:52:14.755903Z",
+          "completed_at": "2026-11-14T17:52:38.752285Z",
+          "results": [],
+          "error": null,
+          "failure": null
+        },
+        {
+          "execution_id": "sex_c320e96b3c3185258d559119",
+          "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+          "tool_name": "structured_source_retrieval",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+          "parameters": {
+            "limit": 8,
+            "task_id": "T-1",
+            "novelty_point_id": "NP-2",
+            "strategy_id": "S3",
+            "level": "broad",
+            "variant_id": "S3",
+            "base_strategy": "S3",
+            "fallback_reason": null,
+            "requests_budget": 6,
+            "candidate_output_limit": 8,
+            "observed_hits": [
+              {
+                "rank": 1,
+                "document_id": "2404.02300",
+                "candidate_key": "source:arxiv:2404.02300v2",
+                "selection": "selected"
+              },
+              {
+                "rank": 2,
+                "document_id": "2212.05410",
+                "candidate_key": "source:arxiv:2212.05410v1",
+                "selection": "selected"
+              }
+            ]
+          },
+          "status": "succeeded",
+          "started_at": "2026-11-14T17:52:38.754024Z",
+          "completed_at": "2026-11-14T17:53:02.840651Z",
+          "results": [
+            {
+              "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+              "rank": 1,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_7460f7b65c30b6c69455ea78",
+              "rank": 2,
+              "score": null,
+              "snippet": null
+            }
+          ],
+          "error": null,
+          "failure": null
+        },
+        {
+          "execution_id": "sex_b57f572a2aead53ab9d5fb88",
+          "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+          "tool_name": "structured_source_retrieval",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+          "parameters": {
+            "limit": 8,
+            "task_id": "T-1",
+            "novelty_point_id": "NP-2",
+            "strategy_id": "S1-fb1",
+            "level": "strict",
+            "variant_id": "S1-fb1",
+            "base_strategy": "S1",
+            "fallback_reason": "丢弃概念 C2（leader-worker mode，importance=3）",
+            "requests_budget": 6,
+            "candidate_output_limit": 8,
+            "observed_hits": [
+              {
+                "rank": 1,
+                "document_id": "2404.02300",
+                "candidate_key": "source:arxiv:2404.02300v2",
+                "selection": "selected"
+              },
+              {
+                "rank": 2,
+                "document_id": "2212.05410",
+                "candidate_key": "source:arxiv:2212.05410v1",
+                "selection": "selected"
+              }
+            ]
+          },
+          "status": "succeeded",
+          "started_at": "2026-11-14T17:53:02.842868Z",
+          "completed_at": "2026-11-14T17:53:19.020605Z",
+          "results": [
+            {
+              "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+              "rank": 1,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_7460f7b65c30b6c69455ea78",
+              "rank": 2,
+              "score": null,
+              "snippet": null
+            }
+          ],
+          "error": null,
+          "failure": null
+        },
+        {
+          "execution_id": "sex_44dee47fbe9faa2fc042ae1f",
+          "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+          "tool_name": "structured_source_retrieval",
+          "source_id": "arxiv",
+          "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+          "parameters": {
+            "limit": 8,
+            "task_id": "T-1",
+            "novelty_point_id": "NP-2",
+            "strategy_id": "S2-fb1",
+            "level": "medium",
+            "variant_id": "S2-fb1",
+            "base_strategy": "S2",
+            "fallback_reason": "丢弃概念 C2（leader-worker mode，importance=3）",
+            "requests_budget": 6,
+            "candidate_output_limit": 8,
+            "observed_hits": [
+              {
+                "rank": 1,
+                "document_id": "2404.02300",
+                "candidate_key": "source:arxiv:2404.02300v2",
+                "selection": "selected"
+              },
+              {
+                "rank": 2,
+                "document_id": "2212.05410",
+                "candidate_key": "source:arxiv:2212.05410v1",
+                "selection": "selected"
+              }
+            ]
+          },
+          "status": "succeeded",
+          "started_at": "2026-11-14T17:53:19.022537Z",
+          "completed_at": "2026-11-14T17:53:35.774311Z",
+          "results": [
+            {
+              "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+              "rank": 1,
+              "score": null,
+              "snippet": null
+            },
+            {
+              "source_record_id": "src_7460f7b65c30b6c69455ea78",
+              "rank": 2,
+              "score": null,
+              "snippet": null
+            }
+          ],
+          "error": null,
+          "failure": null
+        }
+      ],
+      "works": [
+        {
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "work_type": "article",
+          "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+          "authors": [
+            "Xin Huang",
+            "Weipeng Zhuo",
+            "Minh Phu Vuong",
+            "Shiju Li",
+            "Jongryool Kim",
+            "Bradley Rees",
+            "Chul-Ho Lee"
+          ],
+          "publication_year": 2025,
+          "venue": null,
+          "language": null,
+          "identifiers": [
+            {
+              "namespace": "arxiv",
+              "value": "2404.02300"
+            }
+          ],
+          "canonical_source_record_id": null,
+          "publication_stage": "unknown",
+          "publication_stage_provenance": null
+        },
+        {
+          "work_id": "wrk_e5865fd0794a0b6b82d47144",
+          "work_type": "article",
+          "title": "ABC: Aggregation before Communication, a Communication Reduction Framework for Distributed Graph Neural Network Training and Effective Partition",
+          "authors": [
+            "Junwei Su"
+          ],
+          "publication_year": 2022,
+          "venue": null,
+          "language": null,
+          "identifiers": [
+            {
+              "namespace": "arxiv",
+              "value": "2212.05410"
+            }
+          ],
+          "canonical_source_record_id": null,
+          "publication_stage": "unknown",
+          "publication_stage_provenance": null
+        }
+      ],
+      "source_records": [
+        {
+          "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "source_id": "arxiv",
+          "source_kind": "structured_database",
+          "external_id": "2404.02300v2",
+          "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+          "authors": [
+            "Xin Huang",
+            "Weipeng Zhuo",
+            "Minh Phu Vuong",
+            "Shiju Li",
+            "Jongryool Kim",
+            "Bradley Rees",
+            "Chul-Ho Lee"
+          ],
+          "abstract": "Recently, distributed GNN training frameworks, such as DistDGL and PyG, have been developed to enable training GNN models on large graphs by leveraging multiple GPUs in a distributed manner. Despite these advances, their memory requirements are still excessively high, thereby hindering GNN training on large graphs using commodity workstations. In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework. Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning. It also enables distributed GNN training even when the aggregated memory size of GPUs is smaller than the size of the graph and feature data. Furthermore, to improve the quality of partitioning, we propose SPRING, a novel streaming partitioning algorithm for distributed GNN training. We demonstrate the effectiveness and efficiency of SDT-GNN on seven large public datasets. SDT-GNN has up to 95% less memory footprint than DistDGL and PyG without sacrificing the prediction accuracy. SPRING also outperforms state-of-the-art streaming partitioning algorithms significantly.",
+          "publication_year": 2025,
+          "identifiers": [
+            {
+              "namespace": "arxiv",
+              "value": "2404.02300"
+            }
+          ],
+          "landing_url": "https://arxiv.org/abs/2404.02300",
+          "full_text_url": "https://arxiv.org/pdf/2404.02300",
+          "access_status": "metadata_only",
+          "raw_metadata": {
+            "channel": "arxiv-web-search"
+          },
+          "observed_at": "2026-11-14T17:53:35.778804Z",
+          "provenance": {
+            "adapter": "structured_retrieval",
+            "document_id": "2404.02300",
+            "identity_basis": "arxiv"
+          },
+          "publication_stage": "unknown",
+          "publication_stage_provenance": null
+        },
+        {
+          "source_record_id": "src_7460f7b65c30b6c69455ea78",
+          "work_id": "wrk_e5865fd0794a0b6b82d47144",
+          "source_id": "arxiv",
+          "source_kind": "structured_database",
+          "external_id": "2212.05410v1",
+          "title": "ABC: Aggregation before Communication, a Communication Reduction Framework for Distributed Graph Neural Network Training and Effective Partition",
+          "authors": [
+            "Junwei Su"
+          ],
+          "abstract": "Graph Neural Networks(GNNs) are a family of neural models tailored for graph-structure data and have shown superior performance in learning representations for graph-structured data. However, training GNNs on large graphs remains challenging and a promising direction is distributed GNN training, which is to partition the input graph and distribute the workload across multiple machines. The key bottleneck of the existing distributed GNNs training framework is the across-machine communication induced by the dependency on the graph data and aggregation operator of GNNs. In this paper, we study the communication complexity during distributed GNNs training and propose a simple lossless communication reduction method, termed the Aggregation before Communication (ABC) method. ABC method exploits the permutation-invariant property of the GNNs layer and leads to a paradigm where vertex-cut is proved to admit a superior communication performance than the currently popular paradigm (edge-cut). In addition, we show that the new partition paradigm is particularly ideal in the case of dynamic graphs where it is infeasible to control the edge placement due to the unknown stochastic of the graph-changing process.",
+          "publication_year": 2022,
+          "identifiers": [
+            {
+              "namespace": "arxiv",
+              "value": "2212.05410"
+            }
+          ],
+          "landing_url": "https://arxiv.org/abs/2212.05410",
+          "full_text_url": "https://arxiv.org/pdf/2212.05410",
+          "access_status": "metadata_only",
+          "raw_metadata": {
+            "channel": "arxiv-web-search"
+          },
+          "observed_at": "2026-11-14T17:53:35.778804Z",
+          "provenance": {
+            "adapter": "structured_retrieval",
+            "document_id": "2212.05410",
+            "identity_basis": "arxiv"
+          },
+          "publication_stage": "unknown",
+          "publication_stage_provenance": null
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d",
+          "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+          "role": "abstract",
+          "media_type": "text/plain",
+          "relative_path": "documents/wrk_0c0af5018413ad476ba2d09d/art_54da6e025cc0ed386d08e5d1.txt",
+          "sha256": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+          "byte_size": 1189,
+          "language": null,
+          "version_label": null,
+          "content_extent": "full",
+          "derived_from_artifact_id": null,
+          "acquired_at": "2026-11-14T17:53:35.780981Z",
+          "extraction_warnings": [],
+          "provenance": {
+            "source": "search_hit.abstract"
+          }
+        },
+        {
+          "artifact_id": "art_00ea5d4bffcc0be9ca49ba34",
+          "work_id": "wrk_e5865fd0794a0b6b82d47144",
+          "source_record_id": "src_7460f7b65c30b6c69455ea78",
+          "role": "abstract",
+          "media_type": "text/plain",
+          "relative_path": "documents/wrk_e5865fd0794a0b6b82d47144/art_00ea5d4bffcc0be9ca49ba34.txt",
+          "sha256": "7d6a43cb67ece61cbbac75dab9dfed56ea7a00047d1e01da8a19d1edf64d36fa",
+          "byte_size": 1216,
+          "language": null,
+          "version_label": null,
+          "content_extent": "full",
+          "derived_from_artifact_id": null,
+          "acquired_at": "2026-11-14T17:53:35.782602Z",
+          "extraction_warnings": [],
+          "provenance": {
+            "source": "search_hit.abstract"
+          }
+        }
+      ],
+      "evidence": [],
+      "warnings": [
+        "arxiv: S3-fb1: fallback_not_applicable; base strategy hit"
+      ]
+    }
+  ],
+  "read_results": [
+    {
+      "namespace": "research_reference",
+      "read_id": "read_89da42c157a9c8d242b63711",
+      "work_id": "wrk_0c0af5018413ad476ba2d09d",
+      "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+      "role": "abstract",
+      "char_start": 0,
+      "char_end": 1189,
+      "text": "Recently, distributed GNN training frameworks, such as DistDGL and PyG, have been developed to enable training GNN models on large graphs by leveraging multiple GPUs in a distributed manner. Despite these advances, their memory requirements are still excessively high, thereby hindering GNN training on large graphs using commodity workstations. In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework. Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning. It also enables distributed GNN training even when the aggregated memory size of GPUs is smaller than the size of the graph and feature data. Furthermore, to improve the quality of partitioning, we propose SPRING, a novel streaming partitioning algorithm for distributed GNN training. We demonstrate the effectiveness and efficiency of SDT-GNN on seven large public datasets. SDT-GNN has up to 95% less memory footprint than DistDGL and PyG without sacrificing the prediction accuracy. SPRING also outperforms state-of-the-art streaming partitioning algorithms significantly.",
+      "has_more": false,
+      "sha256": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1"
+    },
+    {
+      "namespace": "research_reference",
+      "read_id": "read_6467708b204fa96643201757",
+      "work_id": "wrk_e5865fd0794a0b6b82d47144",
+      "artifact_id": "art_00ea5d4bffcc0be9ca49ba34",
+      "role": "abstract",
+      "char_start": 0,
+      "char_end": 1216,
+      "text": "Graph Neural Networks(GNNs) are a family of neural models tailored for graph-structure data and have shown superior performance in learning representations for graph-structured data. However, training GNNs on large graphs remains challenging and a promising direction is distributed GNN training, which is to partition the input graph and distribute the workload across multiple machines. The key bottleneck of the existing distributed GNNs training framework is the across-machine communication induced by the dependency on the graph data and aggregation operator of GNNs. In this paper, we study the communication complexity during distributed GNNs training and propose a simple lossless communication reduction method, termed the Aggregation before Communication (ABC) method. ABC method exploits the permutation-invariant property of the GNNs layer and leads to a paradigm where vertex-cut is proved to admit a superior communication performance than the currently popular paradigm (edge-cut). In addition, we show that the new partition paradigm is particularly ideal in the case of dynamic graphs where it is infeasible to control the edge placement due to the unknown stochastic of the graph-changing process.",
+      "has_more": false,
+      "sha256": "7d6a43cb67ece61cbbac75dab9dfed56ea7a00047d1e01da8a19d1edf64d36fa"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev_8bb0be4dbb3c369952f25692",
+      "work_id": "wrk_0c0af5018413ad476ba2d09d",
+      "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+      "novelty_point_id": "NP-2",
+      "task_id": "T-1",
+      "quote": "In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework.",
+      "locator": {
+        "page_start": null,
+        "page_end": null,
+        "section": null,
+        "block_id": null,
+        "paragraph_start": null,
+        "paragraph_end": null,
+        "char_start": 346,
+        "char_end": 434,
+        "selector": null
+      },
+      "interpretation": "SDT-GNN 是一种基于流的分布式图神经网络训练框架，与 DSGNN 类似，也是一种分布式训练框架。",
+      "confidence": 0.9,
+      "provenance": {
+        "source_kind": "structured_database",
+        "evidence_type": "database_evidence",
+        "builder": "evidence_card_builder",
+        "artifact_namespace": "research_reference",
+        "read_id": "read_89da42c157a9c8d242b63711",
+        "read_char_start": 0,
+        "read_char_end": 1189,
+        "quote_char_start": 346,
+        "quote_char_end": 434,
+        "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+        "read_receipts": [
+          {
+            "receipt_id": "receipt_98aa1e501bbb41a8833f923602002d18",
+            "read_id": "read_89da42c157a9c8d242b63711",
+            "caller": {
+              "role": "researcher",
+              "invocation_id": "c194720099d44177a1fbef007a53b7d2",
+              "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+              "paper_id": "MF2033k6lC",
+              "point_id": "NP-2",
+              "task_id": "T-1",
+              "card_ids": []
+            },
+            "call_id": "tool_0013",
+            "namespace": "research_reference",
+            "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+            "material_id": null,
+            "sha256": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+            "char_start": 0,
+            "char_end": 1189
+          }
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev_d7d328ca07dbba7c812a52b2",
+      "work_id": "wrk_0c0af5018413ad476ba2d09d",
+      "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+      "novelty_point_id": "NP-2",
+      "task_id": "T-1",
+      "quote": "Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning.",
+      "locator": {
+        "page_start": null,
+        "page_end": null,
+        "section": null,
+        "block_id": null,
+        "paragraph_start": null,
+        "paragraph_end": null,
+        "char_start": 435,
+        "char_end": 613,
+        "selector": null
+      },
+      "interpretation": "SDT-GNN 不像现有的框架那样加载整个图到内存中，而是通过输入边流来进行图分区，从而减少分区所需的内存。",
+      "confidence": 0.85,
+      "provenance": {
+        "source_kind": "structured_database",
+        "evidence_type": "database_evidence",
+        "builder": "evidence_card_builder",
+        "artifact_namespace": "research_reference",
+        "read_id": "read_89da42c157a9c8d242b63711",
+        "read_char_start": 0,
+        "read_char_end": 1189,
+        "quote_char_start": 435,
+        "quote_char_end": 613,
+        "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+        "read_receipts": [
+          {
+            "receipt_id": "receipt_98aa1e501bbb41a8833f923602002d18",
+            "read_id": "read_89da42c157a9c8d242b63711",
+            "caller": {
+              "role": "researcher",
+              "invocation_id": "c194720099d44177a1fbef007a53b7d2",
+              "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+              "paper_id": "MF2033k6lC",
+              "point_id": "NP-2",
+              "task_id": "T-1",
+              "card_ids": []
+            },
+            "call_id": "tool_0013",
+            "namespace": "research_reference",
+            "artifact_id": "art_54da6e025cc0ed386d08e5d1",
+            "material_id": null,
+            "sha256": "eb143328dbc94a187cc37f9ed944ad8055250fc0a75d74e5d43ea0591ead6cf1",
+            "char_start": 0,
+            "char_end": 1189
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_cards": [
+    {
+      "card_id": "card_76436aaa84bd83613d169b2a",
+      "task_id": "T-1",
+      "novelty_point_id": "NP-2",
+      "document_title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+      "main_contribution": "提出了基于图摘要的小批量分布式图神经网络训练框架DSGNN，以提高大规模图神经网络模型的训练效率。",
+      "overlaps": [
+        "分布式图神经网络训练框架"
+      ],
+      "differences": [
+        "采用了领导-工作者模式进行分布式训练",
+        "使用了基于边分割的图流划分算法",
+        "进行了基于图摘要技术的小批量训练"
+      ],
+      "sources": [
+        {
+          "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+          "quote": "In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework.",
+          "location": "artifact art_54da6e025cc0ed386d08e5d1 chars:346-434",
+          "doi": null,
+          "url": "https://arxiv.org/pdf/2404.02300"
+        },
+        {
+          "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+          "quote": "Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning.",
+          "location": "artifact art_54da6e025cc0ed386d08e5d1 chars:435-613",
+          "doi": null,
+          "url": "https://arxiv.org/pdf/2404.02300"
+        }
+      ],
+      "cited_by_paper": null,
+      "possible_baseline": false,
+      "relevance": 0.95,
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_8bb0be4dbb3c369952f25692",
+        "ev_d7d328ca07dbba7c812a52b2"
+      ]
+    }
+  ],
+  "search_executions": [
+    {
+      "execution_id": "sex_7f9b70e2fe392c229692a714",
+      "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+      "tool_name": "structured_source_retrieval",
+      "source_id": "arxiv",
+      "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND abs:\"leader-worker mode\"",
+      "parameters": {
+        "limit": 8,
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "strategy_id": "S1",
+        "level": "strict",
+        "variant_id": "S1",
+        "base_strategy": "S1",
+        "fallback_reason": null,
+        "requests_budget": 6,
+        "candidate_output_limit": 8,
+        "observed_hits": []
+      },
+      "status": "succeeded",
+      "started_at": "2026-11-14T17:52:05.964194Z",
+      "completed_at": "2026-11-14T17:52:14.754407Z",
+      "results": [],
+      "error": null,
+      "failure": null
+    },
+    {
+      "execution_id": "sex_e7aeabc0f30a0c482ed2da57",
+      "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+      "tool_name": "structured_source_retrieval",
+      "source_id": "arxiv",
+      "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework AND (abs:\"leader-worker mode\" OR abs:\"master-slave mode\")",
+      "parameters": {
+        "limit": 8,
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "strategy_id": "S2",
+        "level": "medium",
+        "variant_id": "S2",
+        "base_strategy": "S2",
+        "fallback_reason": null,
+        "requests_budget": 6,
+        "candidate_output_limit": 8,
+        "observed_hits": []
+      },
+      "status": "succeeded",
+      "started_at": "2026-11-14T17:52:14.755903Z",
+      "completed_at": "2026-11-14T17:52:38.752285Z",
+      "results": [],
+      "error": null,
+      "failure": null
+    },
+    {
+      "execution_id": "sex_c320e96b3c3185258d559119",
+      "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+      "tool_name": "structured_source_retrieval",
+      "source_id": "arxiv",
+      "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+      "parameters": {
+        "limit": 8,
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "strategy_id": "S3",
+        "level": "broad",
+        "variant_id": "S3",
+        "base_strategy": "S3",
+        "fallback_reason": null,
+        "requests_budget": 6,
+        "candidate_output_limit": 8,
+        "observed_hits": [
+          {
+            "rank": 1,
+            "document_id": "2404.02300",
+            "candidate_key": "source:arxiv:2404.02300v2",
+            "selection": "selected"
+          },
+          {
+            "rank": 2,
+            "document_id": "2212.05410",
+            "candidate_key": "source:arxiv:2212.05410v1",
+            "selection": "selected"
+          }
+        ]
+      },
+      "status": "succeeded",
+      "started_at": "2026-11-14T17:52:38.754024Z",
+      "completed_at": "2026-11-14T17:53:02.840651Z",
+      "results": [
+        {
+          "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+          "rank": 1,
+          "score": null,
+          "snippet": null
+        },
+        {
+          "source_record_id": "src_7460f7b65c30b6c69455ea78",
+          "rank": 2,
+          "score": null,
+          "snippet": null
+        }
+      ],
+      "error": null,
+      "failure": null
+    },
+    {
+      "execution_id": "sex_b57f572a2aead53ab9d5fb88",
+      "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+      "tool_name": "structured_source_retrieval",
+      "source_id": "arxiv",
+      "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+      "parameters": {
+        "limit": 8,
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "strategy_id": "S1-fb1",
+        "level": "strict",
+        "variant_id": "S1-fb1",
+        "base_strategy": "S1",
+        "fallback_reason": "丢弃概念 C2（leader-worker mode，importance=3）",
+        "requests_budget": 6,
+        "candidate_output_limit": 8,
+        "observed_hits": [
+          {
+            "rank": 1,
+            "document_id": "2404.02300",
+            "candidate_key": "source:arxiv:2404.02300v2",
+            "selection": "selected"
+          },
+          {
+            "rank": 2,
+            "document_id": "2212.05410",
+            "candidate_key": "source:arxiv:2212.05410v1",
+            "selection": "selected"
+          }
+        ]
+      },
+      "status": "succeeded",
+      "started_at": "2026-11-14T17:53:02.842868Z",
+      "completed_at": "2026-11-14T17:53:19.020605Z",
+      "results": [
+        {
+          "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+          "rank": 1,
+          "score": null,
+          "snippet": null
+        },
+        {
+          "source_record_id": "src_7460f7b65c30b6c69455ea78",
+          "rank": 2,
+          "score": null,
+          "snippet": null
+        }
+      ],
+      "error": null,
+      "failure": null
+    },
+    {
+      "execution_id": "sex_44dee47fbe9faa2fc042ae1f",
+      "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+      "tool_name": "structured_source_retrieval",
+      "source_id": "arxiv",
+      "query": "ti:distributed AND ti:graph AND ti:neural AND ti:network AND ti:training AND ti:framework",
+      "parameters": {
+        "limit": 8,
+        "task_id": "T-1",
+        "novelty_point_id": "NP-2",
+        "strategy_id": "S2-fb1",
+        "level": "medium",
+        "variant_id": "S2-fb1",
+        "base_strategy": "S2",
+        "fallback_reason": "丢弃概念 C2（leader-worker mode，importance=3）",
+        "requests_budget": 6,
+        "candidate_output_limit": 8,
+        "observed_hits": [
+          {
+            "rank": 1,
+            "document_id": "2404.02300",
+            "candidate_key": "source:arxiv:2404.02300v2",
+            "selection": "selected"
+          },
+          {
+            "rank": 2,
+            "document_id": "2212.05410",
+            "candidate_key": "source:arxiv:2212.05410v1",
+            "selection": "selected"
+          }
+        ]
+      },
+      "status": "succeeded",
+      "started_at": "2026-11-14T17:53:19.022537Z",
+      "completed_at": "2026-11-14T17:53:35.774311Z",
+      "results": [
+        {
+          "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+          "rank": 1,
+          "score": null,
+          "snippet": null
+        },
+        {
+          "source_record_id": "src_7460f7b65c30b6c69455ea78",
+          "rank": 2,
+          "score": null,
+          "snippet": null
+        }
+      ],
+      "error": null,
+      "failure": null
+    }
+  ],
+  "candidate_audit": [
+    {
+      "namespace": "research_reference",
+      "source_record_id": "src_cbc5ef84506095c2cccd60e9",
+      "work_id": "wrk_0c0af5018413ad476ba2d09d",
+      "title": "SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks",
+      "artifact_ids": [
+        "art_54da6e025cc0ed386d08e5d1"
+      ],
+      "read_ids": [
+        "read_89da42c157a9c8d242b63711"
+      ],
+      "card_ids": [
+        "card_76436aaa84bd83613d169b2a"
+      ],
+      "status": "card_produced",
+      "reason": "Builder produced grounded evidence; final validation is separate.",
+      "excluded_reason": null,
+      "identity_match": null
+    },
+    {
+      "namespace": "research_reference",
+      "source_record_id": "src_7460f7b65c30b6c69455ea78",
+      "work_id": "wrk_e5865fd0794a0b6b82d47144",
+      "title": "ABC: Aggregation before Communication, a Communication Reduction Framework for Distributed Graph Neural Network Training and Effective Partition",
+      "artifact_ids": [
+        "art_00ea5d4bffcc0be9ca49ba34"
+      ],
+      "read_ids": [
+        "read_6467708b204fa96643201757"
+      ],
+      "card_ids": [],
+      "status": "read_without_card",
+      "reason": "No valid card selected or built; no per-work irrelevance claim is inferred.",
+      "excluded_reason": null,
+      "identity_match": null
+    }
+  ],
+  "card_build_rejections": [],
+  "card_correction_rejections": [],
+  "card_correction_failure": null,
+  "harness_diagnostics": [],
+  "execution_failures": [],
+  "warnings": [],
+  "steps_used": 6
+}

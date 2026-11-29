@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-11-15T23:04:45.272492+00:00",
+  "models": {
+    "openai": {
+      "base": "https://api.openai.com/v1",
+      "model": "gpt-6-luna",
+      "key": "OPENAI_API_KEY",
+      "vision": true
+    },
+    "deepseek": {
+      "base": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "key": "DEEPSEEK_API_KEY",
+      "vision": true
+    },
+    "qwen": {
+      "base": "http://127.0.0.1:8000/v1",
+      "model": "qwen2.5-7b-instruct",
+      "key": "LOCAL_VLLM_API_KEY",
+      "vision": false
+    }
+  },
+  "manifest_sha256": "6773cee468731824c26f3ab05ebb4f2ab0d041803edb35ffd0f3e11877659eb3",
+  "system": "Read only the supplied document or image. Do not answer from prior knowledge, a familiar paper, or assumptions about missing content. Return one JSON object with every requested question ID as a key. Use JSON null when the supplied evidence does not determine an answer. Do not guess. Numbers must be JSON numbers; percentage scores use percentage units (e.g. 48.5, not 0.485). No explanation or extra keys. Simple arithmetic using visible values is allowed.",
+  "repeats": 2,
+  "max_calls": 450,
+  "max_output_tokens": 512,
+  "sampling": "provider defaults; no seed; independent requests",
+  "reasoning": "none for GPT; disabled for DS; native Qwen",
+  "response_format": "json_object",
+  "no_reuse_of_repeat_responses": true,
+  "no_fallback": true,
+  "no_automatic_retry": true,
+  "script_hashes": {
+    "run.py": "972bd5c5af5efaac7ac2d7a9b2b5a805ad2911bc62c16b21c19670c56c8dd818",
+    "prepare.py": "95f9f7702bd708297fd42d59d156d49db096b41adbf2b0e0cc7b2054056a7207",
+    "score.py": "495a93f67b2f512e1f53d5f0e661f4394298b0c6b735b9cef7a1b684954d7dd5",
+    "test_accuracy.py": "c29f477f8001476136d79e29c101120be9d98de3a7370eaa1cc10ae7065114a8"
+  }
+}

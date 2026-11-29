@@ -1,0 +1,280 @@
+{
+  "alias": "local-qwen2.5-7b",
+  "billing": {
+    "amount": null,
+    "currency": "RMB",
+    "pricing_table": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/config/llm_pricing.json",
+    "rate_name": null,
+    "rates_per_unit": null,
+    "status": "UNPRICED",
+    "unit_tokens": 1000000
+  },
+  "chat_transport_invoked": true,
+  "client_call_id": "9ffc222531c14dc1a6f704725d804152",
+  "context_admission": null,
+  "context_measurement_requests": 0,
+  "context_measurement_verification": null,
+  "duration_ms": 7590,
+  "error": null,
+  "finish_reason": "stop",
+  "llm_call_id": "llm_0030",
+  "message_count": 16,
+  "model": "qwen2.5-7b-instruct",
+  "parent_stage_id": "stage_0009",
+  "provider": "openai_compatible",
+  "provider_usage": {
+    "completion_tokens": 302,
+    "prompt_tokens": 3125,
+    "prompt_tokens_details": null,
+    "total_tokens": 3427
+  },
+  "request_id": "chatcmpl-0d8826ba0651495ba5565f2821fe8043",
+  "request_options": {
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "timeout_seconds": 300.0
+  },
+  "request_payload": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "你正在为当前固定研究任务生成最终证据草稿。Harness 已结束动作阶段，历史菜单和动作选择指令不再适用。\n直接返回符合当前结果 schema 的 JSON；不要输出 option_id，不选择阶段或工具，不调用函数。\n仅依据本任务已返回的原文和执行记录。每篇文献至多一张卡，比较其实际技术机制与查新点的共性、差异和限制。\n未讨论的特征是未知，不能写成不存在；不作全局新颖性裁定。不把目标论文的贡献或其他文献内容归给当前候选。\n引句必须逐字来自成功返回的 Reader 原文，保留标点、公式和空白；不翻译、不重写、不将摘要性解释作为原文。\n元数据和检索片段不作为证据；不能用模型记忆补全文献事实。\n文献身份、来源定位和运行记录由程序绑定，不填写 work_id、artifact_id、read_id 等内部定位参数。\n保留未读、获取失败和资源限制，不能将执行失败表述为不存在相关文献。\n没有原文支撑时返回 cards=[] 和具体 no_evidence_reason；有卡时省略 no_evidence_reason 或设为 null。\n只输出一个 JSON 对象，不使用 Markdown 围栏。解释性文字使用简体中文。",
+        "role": "system"
+      },
+      {
+        "content": "NoveltyPoint:\n{\"point_id\": \"NP-2\", \"claim\": \"提出了一种基于图摘要的分布式图神经网络训练框架DSGNN，提高了大规模图神经网络模型的训练效率。\", \"claim_en\": \"Proposed a distributed graph neural network training framework DSGNN based on graph summarization, improving the training efficiency of large-scale GNN models.\", \"technical_features\": [\"采用领导-工作者模式进行分布式训练\", \"使用基于边分割的图流划分算法\", \"通过图摘要技术进行小批量训练\"], \"technical_features_en\": [\"Used a leader-worker mode for distributed training\", \"Applied an edge-segmentation-based graph flow partition algorithm\", \"Performed mini-batch training based on graph summarization\"]}\n\nResearchTask:\n{\"task_id\": \"T-1\", \"novelty_point_id\": \"NP-2\", \"task_type\": \"literature_search\", \"language\": \"en\", \"description\": \"针对该查新点执行英文文献检索。\", \"attempt\": 1}\n\nFixed SearchPlan (context only; execution is Harness-owned):\n{\"concepts\": [{\"terms\": [\"distributed graph neural network training framework\"], \"role\": \"object\", \"alias\": []}, {\"terms\": [\"leader-worker mode\"], \"role\": \"method\", \"alias\": [\"master-slave mode\"]}, {\"terms\": [\"edge-segmentation-based graph flow partition algorithm\"], \"role\": \"method\", \"alias\": []}, {\"terms\": [\"mini-batch training based on graph summarization\"], \"role\": \"feature\", \"alias\": []}, {\"terms\": [\"large-scale graph neural network model training\"], \"role\": \"setting\", \"alias\": []}], \"strategies\": [{\"expression\": \"C1 AND C2\"}, {\"expression\": \"C1 AND C2\"}, {\"expression\": \"C1\"}]}",
+        "role": "user"
+      },
+      {
+        "content": "Harness 自动执行首轮检索，无需你选择或确认。工具按注入配置检索已启用数据库；接下来提供实际结果。本轮无文献返回时自动推进下一轮，失败与零命中分别记录。",
+        "role": "user"
+      },
+      {
+        "content": "Harness observation:\n{\"error\": null, \"execution_issues\": [], \"execution_summary\": {\"all_failed\": false, \"degraded\": false, \"failed\": 0, \"no_execution\": false, \"not_run\": 0, \"partial\": 0, \"provider_failed\": false, \"requires_human\": 0, \"retrieval_incomplete_budget\": false, \"succeeded\": 5, \"total\": 5}, \"result_marker\": \"has_hits\", \"results\": [{\"abstract_preview\": \"Recently, distributed GNN training frameworks, such as DistDGL and PyG, have been developed to enable training GNN models on large graphs by leveraging multiple GPUs in a distributed manner. Despite these advances, their memory requirements are still excessively high, thereby hindering GNN training on large graphs using commodity workstations. In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework. Unlike the existing frameworks that load the entire graph in memo\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_54da6e025cc0ed386d08e5d1\"], \"authors\": [\"Xin Huang\", \"Weipeng Zhuo\", \"Minh Phu Vuong\", \"Shiju Li\", \"Jongryool Kim\", \"Bradley Rees\", \"Chul-Ho Lee\"], \"full_text_artifact_ids\": [], \"publication_year\": 2025, \"source_id\": \"arxiv\", \"source_record_id\": \"src_cbc5ef84506095c2cccd60e9\", \"title\": \"SDT-GNN: Streaming-based Distributed Training Framework for Graph Neural Networks\", \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\"}, {\"abstract_preview\": \"Graph Neural Networks(GNNs) are a family of neural models tailored for graph-structure data and have shown superior performance in learning representations for graph-structured data. However, training GNNs on large graphs remains challenging and a promising direction is distributed GNN training, which is to partition the input graph and distribute the workload across multiple machines. The key bottleneck of the existing distributed GNNs training framework is the across-machine communication indu\", \"access_status\": \"metadata_only\", \"artifact_ids\": [\"art_00ea5d4bffcc0be9ca49ba34\"], \"authors\": [\"Junwei Su\"], \"full_text_artifact_ids\": [], \"publication_year\": 2022, \"source_id\": \"arxiv\", \"source_record_id\": \"src_7460f7b65c30b6c69455ea78\", \"title\": \"ABC: Aggregation before Communication, a Communication Reduction Framework for Distributed Graph Neural Network Training and Effective Partition\", \"work_id\": \"wrk_e5865fd0794a0b6b82d47144\"}], \"retrieval_status\": \"HAS_RESULTS\", \"source_id\": null, \"source_statuses\": [{\"error\": null, \"execution_issues\": [], \"execution_summary\": {\"all_failed\": false, \"degraded\": false, \"failed\": 0, \"no_execution\": false, \"not_run\": 0, \"partial\": 0, \"provider_failed\": false, \"requires_human\": 0, \"retrieval_incomplete_budget\": false, \"succeeded\": 5, \"total\": 5}, \"source_id\": \"arxiv\", \"succeeded\": true}], \"succeeded\": true, \"summary\": \"完成 1 个数据库的检索尝试，返回 2 个来源记录\", \"warnings\": [\"arxiv: S3-fb1: fallback_not_applicable; base strategy hit\"]}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v2_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_54da6e025cc0ed386d08e5d1\", \"char_end\": 1189, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_89da42c157a9c8d242b63711\", \"role\": \"abstract\", \"text\": \"Recently, distributed GNN training frameworks, such as DistDGL and PyG, have been developed to enable training GNN models on large graphs by leveraging multiple GPUs in a distributed manner. Despite these advances, their memory requirements are still excessively high, thereby hindering GNN training on large graphs using commodity workstations. In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework. Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning. It also enables distributed GNN training even when the aggregated memory size of GPUs is smaller than the size of the graph and feature data. Furthermore, to improve the quality of partitioning, we propose SPRING, a novel streaming partitioning algorithm for distributed GNN training. We demonstrate the effectiveness and efficiency of SDT-GNN on seven large public datasets. SDT-GNN has up to 95% less memory footprint than DistDGL and PyG without sacrificing the prediction accuracy. SPRING also outperforms state-of-the-art streaming partitioning algorithms significantly.\", \"work_id\": \"wrk_0c0af5018413ad476ba2d09d\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_54da6e025cc0ed386d08e5d1 字符 [0, 1189)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v3_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v4_0\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"material_catalog\": [], \"read_result\": {\"artifact_id\": \"art_00ea5d4bffcc0be9ca49ba34\", \"char_end\": 1216, \"char_start\": 0, \"has_more\": false, \"namespace\": \"research_reference\", \"read_id\": \"read_6467708b204fa96643201757\", \"role\": \"abstract\", \"text\": \"Graph Neural Networks(GNNs) are a family of neural models tailored for graph-structure data and have shown superior performance in learning representations for graph-structured data. However, training GNNs on large graphs remains challenging and a promising direction is distributed GNN training, which is to partition the input graph and distribute the workload across multiple machines. The key bottleneck of the existing distributed GNNs training framework is the across-machine communication induced by the dependency on the graph data and aggregation operator of GNNs. In this paper, we study the communication complexity during distributed GNNs training and propose a simple lossless communication reduction method, termed the Aggregation before Communication (ABC) method. ABC method exploits the permutation-invariant property of the GNNs layer and leads to a paradigm where vertex-cut is proved to admit a superior communication performance than the currently popular paradigm (edge-cut). In addition, we show that the new partition paradigm is particularly ideal in the case of dynamic graphs where it is infeasible to control the edge placement due to the unknown stochastic of the graph-changing process.\", \"work_id\": \"wrk_e5865fd0794a0b6b82d47144\"}, \"read_status\": \"content\", \"succeeded\": true, \"summary\": \"读取 artifact art_00ea5d4bffcc0be9ca49ba34 字符 [0, 1216)\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v5_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "{\"option_id\":\"v6_1\"}",
+        "role": "assistant"
+      },
+      {
+        "content": "Harness observation:\n{\"succeeded\":true,\"instruction\":\"Harness advanced the stage; no tool was executed. Select from the updated menu.\"}",
+        "role": "user"
+      },
+      {
+        "content": "Harness 已完成动作阶段，现在直接生成结果。",
+        "role": "user"
+      },
+      {
+        "content": "Harness 已进入结果生成阶段。直接完成当前结果，不选择动作，不输出 option_id，不调用工具。\n当前结果契约：{\"$defs\": {\"EvidenceCardDraft\": {\"additionalProperties\": false, \"description\": \"One model-authored semantic assessment to be bound by the runtime.\", \"properties\": {\"main_contribution\": {\"minLength\": 1, \"title\": \"Main Contribution\", \"type\": \"string\"}, \"overlaps\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Overlaps\", \"type\": \"array\"}, \"differences\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"title\": \"Differences\", \"type\": \"array\"}, \"quotes\": {\"items\": {\"$ref\": \"#/$defs/EvidenceQuoteDraft\"}, \"minItems\": 1, \"title\": \"Quotes\", \"type\": \"array\"}, \"possible_baseline\": {\"default\": false, \"title\": \"Possible Baseline\", \"type\": \"boolean\"}, \"relevance\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Relevance\", \"type\": \"number\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"main_contribution\", \"quotes\", \"relevance\", \"confidence\"], \"title\": \"EvidenceCardDraft\", \"type\": \"object\"}, \"EvidenceQuoteDraft\": {\"additionalProperties\": false, \"description\": \"A semantic quote selection without model-supplied provenance handles.\", \"properties\": {\"quote\": {\"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}, \"interpretation\": {\"minLength\": 1, \"title\": \"Interpretation\", \"type\": \"string\"}, \"confidence\": {\"maximum\": 1.0, \"minimum\": 0.0, \"title\": \"Confidence\", \"type\": \"number\"}}, \"required\": [\"quote\", \"interpretation\", \"confidence\"], \"title\": \"EvidenceQuoteDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"cards\": {\"items\": {\"$ref\": \"#/$defs/EvidenceCardDraft\"}, \"title\": \"Cards\", \"type\": \"array\"}, \"no_evidence_reason\": {\"anyOf\": [{\"minLength\": 1, \"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"No Evidence Reason\"}}, \"title\": \"ResearchFinishDraft\", \"type\": \"object\"}",
+        "role": "user"
+      }
+    ],
+    "model": "qwen2.5-7b-instruct",
+    "response_format": {
+      "json_schema": {
+        "name": "harness_final_result",
+        "schema": {
+          "$defs": {
+            "EvidenceCardDraft": {
+              "additionalProperties": false,
+              "description": "One model-authored semantic assessment to be bound by the runtime.",
+              "properties": {
+                "confidence": {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Confidence",
+                  "type": "number"
+                },
+                "differences": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": "Differences",
+                  "type": "array"
+                },
+                "main_contribution": {
+                  "minLength": 1,
+                  "title": "Main Contribution",
+                  "type": "string"
+                },
+                "overlaps": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": "Overlaps",
+                  "type": "array"
+                },
+                "possible_baseline": {
+                  "default": false,
+                  "title": "Possible Baseline",
+                  "type": "boolean"
+                },
+                "quotes": {
+                  "items": {
+                    "$ref": "#/$defs/EvidenceQuoteDraft"
+                  },
+                  "minItems": 1,
+                  "title": "Quotes",
+                  "type": "array"
+                },
+                "relevance": {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Relevance",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "main_contribution",
+                "quotes",
+                "relevance",
+                "confidence"
+              ],
+              "title": "EvidenceCardDraft",
+              "type": "object"
+            },
+            "EvidenceQuoteDraft": {
+              "additionalProperties": false,
+              "description": "A semantic quote selection without model-supplied provenance handles.",
+              "properties": {
+                "confidence": {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Confidence",
+                  "type": "number"
+                },
+                "interpretation": {
+                  "minLength": 1,
+                  "title": "Interpretation",
+                  "type": "string"
+                },
+                "quote": {
+                  "minLength": 1,
+                  "title": "Quote",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "quote",
+                "interpretation",
+                "confidence"
+              ],
+              "title": "EvidenceQuoteDraft",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "cards": {
+              "items": {
+                "$ref": "#/$defs/EvidenceCardDraft"
+              },
+              "title": "Cards",
+              "type": "array"
+            },
+            "no_evidence_reason": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "No Evidence Reason"
+            }
+          },
+          "title": "ResearchFinishDraft",
+          "type": "object"
+        },
+        "strict": true
+      },
+      "type": "json_schema"
+    },
+    "temperature": 0.3,
+    "tool_choice": "none"
+  },
+  "response": {
+    "content": "{\n    \"cards\": [\n        {\n            \"main_contribution\": \"提出了基于图摘要的小批量分布式图神经网络训练框架DSGNN，以提高大规模图神经网络模型的训练效率。\",\n            \"overlaps\": [\"分布式图神经网络训练框架\"],\n            \"differences\": [\"采用了领导-工作者模式进行分布式训练\", \"使用了基于边分割的图流划分算法\", \"进行了基于图摘要技术的小批量训练\"],\n            \"quotes\": [\n                {\n                    \"quote\": \"In this paper, we propose SDT-GNN, a streaming-based distributed GNN training framework.\",\n                    \"interpretation\": \"SDT-GNN 是一种基于流的分布式图神经网络训练框架，与 DSGNN 类似，也是一种分布式训练框架。\",\n                    \"confidence\": 0.9\n                },\n                {\n                    \"quote\": \"Unlike the existing frameworks that load the entire graph in memory, it takes a stream of edges as input for graph partitioning to reduce the memory requirement for partitioning.\",\n                    \"interpretation\": \"SDT-GNN 不像现有的框架那样加载整个图到内存中，而是通过输入边流来进行图分区，从而减少分区所需的内存。\",\n                    \"confidence\": 0.85\n                }\n            ],\n            \"possible_baseline\": false,\n            \"relevance\": 0.95,\n            \"confidence\": 0.9\n        }\n    ],\n    \"no_evidence_reason\": null\n}",
+    "tool_calls": []
+  },
+  "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-2",
+    "task_id": "T-1"
+  },
+  "stage_name": "run_research_task",
+  "started_at": "2026-11-14T17:53:39.597255+00:00",
+  "status": "SUCCESS",
+  "timeline": [
+    {
+      "at": "2026-11-14T17:53:39.600285+00:00",
+      "phase": "TRANSPORT_INVOKED",
+      "timeout_seconds": 300.0
+    },
+    {
+      "at": "2026-11-14T17:53:47.179467+00:00",
+      "http_status": 200,
+      "phase": "RESPONSE_HEADERS",
+      "provider_request_id": null
+    },
+    {
+      "at": "2026-11-14T17:53:47.182531+00:00",
+      "body_bytes": 1971,
+      "phase": "RESPONSE_BODY_COMPLETE"
+    },
+    {
+      "at": "2026-11-14T17:53:47.185030+00:00",
+      "phase": "RESPONSE_PARSED",
+      "response_id": "chatcmpl-0d8826ba0651495ba5565f2821fe8043",
+      "usage_available": true
+    }
+  ],
+  "tokens": {
+    "available": true,
+    "billable_breakdown_available": true,
+    "cached_input_tokens": 0,
+    "input_tokens": 3125,
+    "output_tokens": 302,
+    "reasoning_tokens": 0,
+    "total_tokens": 3427
+  },
+  "transport_inflight_unknown": false
+}

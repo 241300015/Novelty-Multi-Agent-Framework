@@ -1,0 +1,160 @@
+{
+  "issues": [],
+  "novelty_reviews": [
+    {
+      "confidence": 0.9,
+      "execution_issues": [],
+      "feature_comparisons": [
+        {
+          "basis_type": "insufficient",
+          "evidence_refs": [
+            "ev_6d65d13caa9df05545261dd6"
+          ],
+          "feature_id": "F1",
+          "reason": "摘要未详细说明如何引入图摘要技术将原图映射到固定规模的新图中。",
+          "relation": "unknown",
+          "source_context": "unknown",
+          "work_id": "wrk_94666f8e830b18b322843bc7"
+        },
+        {
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_06b94d3e090f6ce24cc9a72f"
+          ],
+          "feature_id": "F2",
+          "reason": "摘要中明确提到了图凝缩技术用于生成固定规模的新图，这与GSAERU模型的技术特征一致。",
+          "relation": "supported",
+          "source_context": "author_method",
+          "work_id": "wrk_a5cdb86b4b08b34e23d7636c"
+        },
+        {
+          "basis_type": "insufficient",
+          "evidence_refs": [],
+          "feature_id": "F3",
+          "reason": "摘要中没有具体提到通过图自编码器学习节点表征的过程。",
+          "relation": "unknown",
+          "source_context": "unknown",
+          "work_id": "wrk_a5cdb86b4b08b34e23d7636c"
+        }
+      ],
+      "highly_relevant_works": [
+        {
+          "card_ids": [
+            "card_82c55adc5d472134cecf9103"
+          ],
+          "evidence_ids": [
+            "ev_6d65d13caa9df05545261dd6"
+          ],
+          "relevance_reason": "论文摘要直接支持了Card中的主要贡献。",
+          "work_id": "wrk_94666f8e830b18b322843bc7"
+        },
+        {
+          "card_ids": [
+            "card_d72b23d0554a9f7706ff780e"
+          ],
+          "evidence_ids": [
+            "ev_06b94d3e090f6ce24cc9a72f"
+          ],
+          "relevance_reason": "摘要中提到的图凝缩目标与GSAERU模型的技术特征一致，表明两者在处理动态图方面存在相关性。",
+          "work_id": "wrk_a5cdb86b4b08b34e23d7636c"
+        }
+      ],
+      "incomplete_reason": null,
+      "novelty_point_id": "NP-1",
+      "read_citations": [],
+      "reader_observations": [],
+      "review_evidence": [],
+      "status": "reviewed",
+      "supplement_request": null,
+      "verdict": "novel",
+      "verdict_reason": "GSAERU模型引入了图摘要技术将原图映射到固定规模的新图中，并通过图自编码器学习节点表征，利用重构误差训练节点表征，这些技术特征解决了现有图神经网络模型无法处理动态图的问题。尽管摘要未详细说明具体实现细节，但Card描述的技术特征与现有文献中的相关工作存在显著差异，表明GSAERU模型在处理动态图方面具有新颖性。"
+    },
+    {
+      "confidence": 0.9,
+      "execution_issues": [],
+      "feature_comparisons": [
+        {
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_8bb0be4dbb3c369952f25692"
+          ],
+          "feature_id": "F1",
+          "reason": "SDT-GNN 使用了领导-工作者模式进行分布式训练，这直接支持了DSGNN的技术特征。",
+          "relation": "supported",
+          "source_context": "author_method",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d"
+        },
+        {
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_d7d328ca07dbba7c812a52b2"
+          ],
+          "feature_id": "F2",
+          "reason": "SDT-GNN 使用了基于边分割的图流划分算法，这直接支持了DSGNN的技术特征。",
+          "relation": "supported",
+          "source_context": "author_method",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d"
+        },
+        {
+          "basis_type": "direct_statement",
+          "evidence_refs": [
+            "ev_d7d328ca07dbba7c812a52b2"
+          ],
+          "feature_id": "F3",
+          "reason": "SDT-GNN 通过图摘要技术进行小批量训练，这直接支持了DSGNN的技术特征。",
+          "relation": "supported",
+          "source_context": "author_method",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d"
+        }
+      ],
+      "highly_relevant_works": [
+        {
+          "card_ids": [
+            "card_76436aaa84bd83613d169b2a"
+          ],
+          "evidence_ids": [
+            "ev_d7d328ca07dbba7c812a52b2",
+            "ev_8bb0be4dbb3c369952f25692"
+          ],
+          "relevance_reason": "SDT-GNN 的摘要直接支持了提出的新型分布式图神经网络训练框架及其关键技术特征。",
+          "work_id": "wrk_0c0af5018413ad476ba2d09d"
+        }
+      ],
+      "incomplete_reason": null,
+      "novelty_point_id": "NP-2",
+      "read_citations": [],
+      "reader_observations": [],
+      "review_evidence": [],
+      "status": "reviewed",
+      "supplement_request": null,
+      "verdict": "novel",
+      "verdict_reason": "SDT-GNN 提出了一种基于图摘要的小批量分布式图神经网络训练框架，该框架采用了领导-工作者模式进行分布式训练、使用了基于边分割的图流划分算法，并通过图摘要技术进行小批量训练。这些特征表明SDT-GNN确实引入了新的技术方案，提高了大规模图神经网络模型的训练效率。"
+    },
+    {
+      "confidence": null,
+      "execution_issues": [],
+      "feature_comparisons": [],
+      "highly_relevant_works": [],
+      "incomplete_reason": "material_unavailable",
+      "novelty_point_id": "NP-3",
+      "read_citations": [],
+      "reader_observations": [],
+      "review_evidence": [],
+      "status": "insufficient_evidence",
+      "supplement_request": {
+        "missing_aspects": [],
+        "reason": "当前查新点没有可供可靠判定的已绑定证据。",
+        "suggested_focus": []
+      },
+      "verdict": null,
+      "verdict_reason": null
+    }
+  ],
+  "synthesis_integrity": {
+    "checked_review_count": 3,
+    "output_review_count": 3,
+    "rejected_review_count": 0,
+    "rejected_reviews": [],
+    "validation_passed": true
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "openai": {
+    "checked_at": "2026-11-16T00:00:29.909918+00:00",
+    "requested_model": "gpt-6-luna",
+    "catalog_selected": [
+      {
+        "id": "gpt-6-luna",
+        "object": "model",
+        "created": 1789406102,
+        "owned_by": "system",
+        "shutdown_date": null
+      }
+    ],
+    "chat": {
+      "http_status": 200,
+      "data": {
+        "id": "chatcmpl-EkeR3MuXVp9V4gFDUmxEfhNb4PQYe",
+        "object": "chat.completion",
+        "created": 1794787229,
+        "model": "gpt-6-luna",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK",
+              "refusal": null,
+              "annotations": []
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 4,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "service_tier": "default",
+        "system_fingerprint": null
+      },
+      "elapsed_seconds": 1.732,
+      "request_id": "req_44a1a6eb0b394af3bdebfd2692a7fd6d"
+    },
+    "ready": true
+  },
+  "deepseek": {
+    "checked_at": "2026-11-16T00:00:30.633187+00:00",
+    "requested_model": "deepseek-flash",
+    "catalog_selected": [
+      {
+        "id": "deepseek-flash",
+        "object": "model",
+        "owned_by": "deepseek",
+        "name": "DeepSeek-V4.1-Flash",
+        "context_window": 1048576,
+        "max_output_tokens": 393216,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "effort": {
+          "supported_levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high"
+        },
+        "api_capabilities": {
+          "anthropic_messages": {
+            "system_prompt_update": "in-history",
+            "tool_update": "addition-only"
+          }
+        }
+      }
+    ],
+    "chat": {
+      "http_status": 200,
+      "data": {
+        "id": "637fe33e-39a7-4d57-9ba0-5a2c3b27a26e",
+        "object": "chat.completion",
+        "created": 1794787229,
+        "model": "deepseek-flash",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 1,
+          "total_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 28
+        },
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+      },
+      "elapsed_seconds": 0.62,
+      "request_id": null
+    },
+    "ready": true
+  },
+  "qwen": {
+    "checked_at": "2026-11-16T00:00:30.728228+00:00",
+    "requested_model": "qwen2.5-7b-instruct",
+    "catalog_selected": [
+      {
+        "id": "qwen2.5-7b-instruct",
+        "object": "model",
+        "created": 1794787230,
+        "owned_by": "vllm",
+        "root": "/nvme/home/rincug/liuyuang/models/Qwen2.5-7B-Instruct",
+        "parent": null,
+        "max_model_len": 32768,
+        "permission": [
+          {
+            "id": "modelperm-d7b0e6fe96e04cf3873db649d221c334",
+            "object": "model_permission",
+            "created": 1794787230,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ],
+    "chat": {
+      "http_status": 200,
+      "data": {
+        "id": "chatcmpl-510039edacc242f0b30f2dfd33e31c42",
+        "object": "chat.completion",
+        "created": 1794787230,
+        "model": "qwen2.5-7b-instruct",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "reasoning_content": null,
+              "content": "OK",
+              "tool_calls": []
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 37,
+          "total_tokens": 39,
+          "completion_tokens": 2,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null
+      },
+      "elapsed_seconds": 0.078,
+      "request_id": null
+    },
+    "ready": true,
+    "server_version": {
+      "http_status": 200,
+      "data": {
+        "version": "0.8.5.post1"
+      },
+      "elapsed_seconds": 0.004,
+      "request_id": null
+    }
+  }
+}

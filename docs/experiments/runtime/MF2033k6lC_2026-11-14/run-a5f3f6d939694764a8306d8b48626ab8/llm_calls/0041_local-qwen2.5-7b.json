@@ -1,0 +1,502 @@
+{
+  "alias": "local-qwen2.5-7b",
+  "billing": {
+    "amount": null,
+    "currency": "RMB",
+    "pricing_table": "/home/lya3106643285/projects/Novelty-Multi-Agent-Framework/backend/src/novelty_agent_framework/config/llm_pricing.json",
+    "rate_name": null,
+    "rates_per_unit": null,
+    "status": "UNPRICED",
+    "unit_tokens": 1000000
+  },
+  "chat_transport_invoked": true,
+  "client_call_id": "9d4105b31f674ba8938e0e57e980da80",
+  "context_admission": null,
+  "context_measurement_requests": 0,
+  "context_measurement_verification": null,
+  "duration_ms": 20678,
+  "error": null,
+  "finish_reason": "stop",
+  "llm_call_id": "llm_0041",
+  "message_count": 2,
+  "model": "qwen2.5-7b-instruct",
+  "parent_stage_id": "stage_0012",
+  "provider": "openai_compatible",
+  "provider_usage": {
+    "completion_tokens": 777,
+    "prompt_tokens": 6444,
+    "prompt_tokens_details": null,
+    "total_tokens": 7221
+  },
+  "request_id": "chatcmpl-f1b8f92af7624d508bf7744b090f08e1",
+  "request_options": {
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "timeout_seconds": 178.98522721799964
+  },
+  "request_payload": {
+    "max_tokens": 8192,
+    "messages": [
+      {
+        "content": "引用依据只能选择 Harness 提供的 evidence_options，不能自行编写编号；未展示的证据不在选项中。\n你是查新点级汇总 Reviewer。综合带索引的单卡核验结果和已核验关键引文，\n按输入的 ReviewerSummaryDraft schema 输出。单卡结果是派生分析，不是原始证据。\nfeature_catalog 是唯一特征编号目录，feature_id 必须逐字使用其中的编号，不能自行编号或改变大小写。\nstatus=reviewed 时必须给出 verdict、非空 verdict_reason 和 confidence；无法可靠裁定时\n选择 insufficient_evidence 并保留缺口，不填写 verdict，不为满足结构而编造结论。\n只输出给定 schema 中的判断字段；证据登记、读取轨迹和执行失败原因由系统管理。\n必须区分单篇公开完整组合与多篇分别公开部分特征，保留部分相关文献。\n单卡失败、证据不足及 quote_truncated=true 的局限必须保留；截短引文\n未展示的内容不能当作不存在。摘要未说明机制不能改写为文献未采用机制。\n若裁定依赖未核验的关键差异，返回 insufficient_evidence，在\nsupplement_request 中说明待复核索引；已证实的有限结论仍可保留。\n本轮不可调用工具，不得用模型记忆填补缺口；只能引用输入已核验的\nwork_id、card_id 和 evidence_id。网页补充资料不得用于裁定。\nkey_quotes 中包含原证据与单卡新登记的原文摘录；仅引用实际展示的片段。\nquote_truncated 或 summary_input_complete=false 的未展示内容不得视为已核验。\ndisplay_status=omitted 或空 quote 不是可引用的实质依据；partial 只能支持已展示部分。\n每项 feature_comparisons 的 evidence_refs 应对应支持该项判断的已展示原文，\nreason 说明对象、操作、条件和局限。核对单卡分析与引文，可修正过度推断，\n不按单卡 verdict 投票。未提及不等于不存在；采用一种方法不自动排除另一方法。\ncontradicted 需要同一范围内不相容的依据；unknown 是尚无法判断。\n单卡是单篇关系，不能直接扩大成整体查新证明；次要未知可保留为局限。\nkind=card_support 的单卡结果没有 novelty verdict。support_status 仅表示模型在当时\n可见资料下对 Card 可用性的判断，不能映射或投票得出新颖性结论。harness_state\n保留初判、是否读全文、补读后的判断和模型评价的回读效果。未回读的初判不得写成已核验原文；\nartifact_read_complete 只表示选中材料读至末尾。\n不因否定词有无决定技术关系，结合特征对应和原文语境判断。\n理由简洁，不重复逐卡全文；只输出严格 JSON。\n# Reviewer information adjudication\n\n单篇阶段先判断 Card 在手头资料下是否可用，再独立决定是否回读原文。\n初判不等于原文核验；最终新颖性仅在查新点汇总阶段裁定。\nCard、模型总结和单篇分析都是派生信息，不能替代原文。网页补充资料不能用于查新裁定。\n\n## 单篇核验\n\n1. 仅阅读 Card 及已提供的资料，判断贡献、重合和差异是否足以用于后续比较。\n   从 Harness 当前枚举中选择可用、部分可用、待核验或不可用，不先调用 Reader。\n   区分当前无法判断与当前已有不可靠迹象；初判可用也不代表已回读或独立核验。\n2. Harness 登记支撑性后，再独立决定是否继续读正文。优先解决影响判断的具体疑问；\n   已有引文足够支持有限结论时可以不读，不能把“可用”自动当作禁止补读。\n   先尝试读取已落盘材料：无正文时回读现有摘要，文件缺失时保留实际失败。\n   本地尝试后若 Harness 提供在线获取选项，再决定是否获取当前绑定论文全文。\n   不新增检索对象，不自行填写来源或 URL；获取的新材料仍须经 Reader 读取后才可引用。\n   无全文获取能力、获取失败或预算不足时，保留已有材料和缺口，不重复发起相同获取。\n3. 取得正文后比较对象、操作、作用位置和约束，辨明作者方法、基线、消融和相关工作。\n   名称相同不保证机制相同；名称不同也不保证机制不同。\n4. 补读后的可用性仍由模型从当前枚举选择，随后独立评价回读效果。\n   回读澄清或纠正初判都可能有帮助；结论变得更肯定不等于回读效果更好。\n   提交说明时解释前后判断与回读效果，区分已证实关系、未核验特征和执行限制。\n   原文引文保持原样，技术解释放在 reason，不能用自己的解释替换原文。\n\n## 查新点汇总\n\n综合单篇比较及实际展示的 key_quotes，重新核对裁定依据，不按支撑状态或旧单卡 verdict 投票。\nCard 当前可用不等于查新点没有新颖性；Card 本身可能有依据地描述差异。\n同一篇公开完整特征组合与多篇分别公开部分特征必须区分，保留已证实的局部重合。\n最终裁定依赖未核验的关键差异时返回 insufficient_evidence，不能仅降低 confidence 后继续肯定裁定。\n不影响有限结论的次要未知可作为局限保留。\n\n## 证据边界\n\n- 摘要、局部片段、截短引文未提及某特征，不证明论文未采用；采用 A 不自动排除可共存的 B。\n- 获取全文、读到材料末尾、填写全部特征行，都不等于所有关键技术关系已经得到验证。\n- 零命中、获取失败、未展示片段不能支持新颖性；汇总中的空引文不可引用，部分展示仅支持已展示范围。\n- 只能依据输入原文与实际返回的读取片段，不用模型记忆补充论文事实。引用保持 Work、Card 和特征绑定。\n- 判断依据只能从 Harness 发放的 evidence_options 中选择，不能自由填写 evidence_id；已有证据绑定及回读新增证据由 Harness 登记，来源定位和运行记录不由模型填写。\n- 运行错误与语义证据不足分开记录，补证建议没有工作流路由权。\n\n输出语言要求：即使检索范围、输入论文或 ResearchTask.language 为英文，模型生成的综述、贡献说明、异同比较、判断理由、解释及面向用户的说明均使用简体中文。检索词与检索式仍使用任务指定的检索语言；文献题名、作者、专有名称、URL、DOI、原文引句和 exact_quote 保持原文，引用不得翻译或改写。JSON 字段名、枚举值、ID、工具名、选项标签及明确要求英文的 claim_en 等字段保持契约格式。",
+        "role": "system"
+      },
+      {
+        "content": "{\"today\": \"2026-11-14\", \"novelty_point\": {\"point_id\": \"NP-1\", \"claim\": \"提出了一种基于图摘要技术的图表示学习模型GSAERU，解决了现有图神经网络模型无法处理动态图的问题。\", \"claim_en\": \"Proposed a graph representation learning model GSAERU based on graph summarization technology, solving the problem that existing GNN models cannot handle dynamic graphs.\", \"technical_features\": [\"引入图摘要技术将原图映射到固定规模的新图中\", \"通过图自编码器学习节点表征\", \"利用重构误差训练节点表征\"], \"technical_features_en\": [\"Introduced graph summarization technology to map the original graph to a fixed-size new graph\", \"Learned node representations using a graph autoencoder\", \"Trained node representations using reconstruction error\"], \"source_locations\": [\"paper:run-a5f3f6d939694764a8306d8b48626ab8:e06b73b15470819eef987c8ab6e2207ca3980a5fe51ba6f2acf1ad408a13ab2c:abstract\"]}, \"feature_catalog\": [{\"feature_id\": \"F1\", \"text\": \"引入图摘要技术将原图映射到固定规模的新图中\", \"sha256\": \"9427900dfd3d626bb6a06f6a6e7bc0fc419fedf21db418fc55c3d5cbdc0907d6\"}, {\"feature_id\": \"F2\", \"text\": \"通过图自编码器学习节点表征\", \"sha256\": \"04a4331f9a0ead9a4326781bdd0024d8fd261f22b05bcc8d678b830f67fa8a41\"}, {\"feature_id\": \"F3\", \"text\": \"利用重构误差训练节点表征\", \"sha256\": \"c55783b4aaa8fc1871ff9df5acf19437f6567dc3537096350151182d483e0f70\"}], \"card_reviews\": [{\"index\": 1, \"card_id\": \"card_82c55adc5d472134cecf9103\", \"novelty_point_id\": \"NP-1\", \"status\": \"completed\", \"document_title\": \"GNN-Guided Graph Coarsening and Adaptive QUBO Penalties for the Capacitated Vehicle Routing Problem with Time Windows on a Quantum Annealer\", \"review\": {\"novelty_point_id\": \"NP-1\", \"support_reason\": \"根据摘要信息，Card 描述的技术特征与论文摘要中的内容一致，但摘要未详细说明如何解决动态图问题，因此当前可用性为部分可用。\", \"highly_relevant_works\": [{\"work_id\": \"wrk_94666f8e830b18b322843bc7\", \"card_ids\": [\"card_82c55adc5d472134cecf9103\"], \"evidence_ids\": [\"ev_6d65d13caa9df05545261dd6\"], \"relevance_reason\": \"论文摘要直接支持了Card中的主要贡献。\"}], \"supplement_request\": null, \"feature_comparisons\": [{\"feature_id\": \"F1\", \"work_id\": \"wrk_94666f8e830b18b322843bc7\", \"relation\": \"unknown\", \"basis_type\": \"insufficient\", \"evidence_refs\": [\"ev_6d65d13caa9df05545261dd6\"], \"reason\": \"摘要未详细说明如何引入图摘要技术将原图映射到固定规模的新图中。\", \"source_context\": \"unknown\"}, {\"feature_id\": \"F2\", \"work_id\": \"wrk_94666f8e830b18b322843bc7\", \"relation\": \"unknown\", \"basis_type\": \"insufficient\", \"evidence_refs\": [\"ev_6d65d13caa9df05545261dd6\"], \"reason\": \"摘要未详细说明如何通过图自编码器学习节点表征。\", \"source_context\": \"unknown\"}, {\"feature_id\": \"F3\", \"work_id\": \"wrk_94666f8e830b18b322843bc7\", \"relation\": \"unknown\", \"basis_type\": \"insufficient\", \"evidence_refs\": [\"ev_6d65d13caa9df05545261dd6\"], \"reason\": \"摘要未详细说明如何利用重构误差训练节点表征。\", \"source_context\": \"unknown\"}], \"kind\": \"card_support\", \"status\": \"reviewed\", \"support_status\": \"usable\", \"harness_state\": {\"acquisition_blocked\": null, \"acquisition_history\": [], \"artifact_id\": null, \"artifact_read_complete\": false, \"material_catalog\": [{\"artifact_id\": \"art_788924ac971ef8377792f5ed\", \"content_extent\": \"full\", \"namespace\": \"research_reference\", \"readable\": true, \"readable_chars\": 1827, \"role\": \"abstract\", \"section_hints\": [], \"source_record_id\": \"src_d6c275f15a9636bde584d13b\", \"version_label\": null, \"work_id\": \"wrk_94666f8e830b18b322843bc7\"}], \"read_history\": [], \"reading_decision\": \"skip\", \"reading_effect\": null, \"remaining_read_chars\": 96000, \"remaining_tool_calls\": 12, \"stage\": \"draft\", \"support_history\": [{\"option_id\": \"rv_4e3203141924_1_0\", \"stage\": \"assess_card\", \"status\": \"usable\"}]}, \"incomplete_reason\": null, \"execution_issues\": []}, \"key_quotes\": [{\"evidence_id\": \"ev_6d65d13caa9df05545261dd6\", \"work_id\": \"wrk_94666f8e830b18b322843bc7\", \"artifact_id\": \"art_788924ac971ef8377792f5ed\", \"quote\": \"Graph coarsening reduces the large Quadratic Unconstrained Binary Optimization (QUBO) formulations arising when vehicle-routing problems are solved by quantum annealing.\", \"quote_truncated\": false, \"display_status\": \"full\", \"displayed_chars\": 169, \"original_chars\": 169, \"quote_sha256\": \"eaeb8f901ff9917bfb4809cf229b003f498fc76170da533917a7a1e51b1db72d\", \"displayed_sha256\": \"eaeb8f901ff9917bfb4809cf229b003f498fc76170da533917a7a1e51b1db72d\", \"selected\": false, \"cited_by_card\": true, \"semantic_support\": \"unassessed\"}], \"omitted_quote_count\": 0, \"summary_input_complete\": true}, {\"index\": 2, \"card_id\": \"card_d72b23d0554a9f7706ff780e\", \"novelty_point_id\": \"NP-1\", \"status\": \"completed\", \"document_title\": \"HERALD: High-Fidelity Exemplar Retrieval with Adaptive Landmark Distillation for Heterophily-Aware Graph Condensation\", \"review\": {\"novelty_point_id\": \"NP-1\", \"support_reason\": \"根据摘要信息，GSAERU模型引入了图摘要技术来处理动态图问题，这与现有图神经网络模型的不同之处在于能够处理动态图。摘要中提到了图凝缩的目标是生成一个小的替代图，以保持原始大图的下游节点分类性能，这与GSAERU模型的技术特征一致。因此，可以认为GSAERU模型在处理动态图方面具有新颖性。\", \"highly_relevant_works\": [{\"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\", \"card_ids\": [\"card_d72b23d0554a9f7706ff780e\"], \"evidence_ids\": [\"ev_06b94d3e090f6ce24cc9a72f\"], \"relevance_reason\": \"摘要中提到的图凝缩目标与GSAERU模型的技术特征一致，表明两者在处理动态图方面存在相关性。\"}], \"supplement_request\": null, \"feature_comparisons\": [{\"feature_id\": \"F1\", \"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\", \"relation\": \"supported\", \"basis_type\": \"direct_statement\", \"evidence_refs\": [\"ev_06b94d3e090f6ce24cc9a72f\"], \"reason\": \"摘要中明确提到了图凝缩技术用于生成固定规模的新图，这与GSAERU模型的技术特征一致。\", \"source_context\": \"author_method\"}, {\"feature_id\": \"F2\", \"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\", \"relation\": \"unknown\", \"basis_type\": \"insufficient\", \"evidence_refs\": [], \"reason\": \"摘要中没有具体提到通过图自编码器学习节点表征的过程。\", \"source_context\": \"unknown\"}, {\"feature_id\": \"F3\", \"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\", \"relation\": \"unknown\", \"basis_type\": \"insufficient\", \"evidence_refs\": [], \"reason\": \"摘要中没有具体提到利用重构误差训练节点表征的过程。\", \"source_context\": \"unknown\"}], \"kind\": \"card_support\", \"status\": \"reviewed\", \"support_status\": \"usable\", \"harness_state\": {\"acquisition_blocked\": null, \"acquisition_history\": [], \"artifact_id\": null, \"artifact_read_complete\": false, \"material_catalog\": [{\"artifact_id\": \"art_5ce76cb72f920a1f9e54f586\", \"content_extent\": \"full\", \"namespace\": \"research_reference\", \"readable\": true, \"readable_chars\": 1488, \"role\": \"abstract\", \"section_hints\": [], \"source_record_id\": \"src_580642c3cd6d7626cd1da612\", \"version_label\": null, \"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\"}], \"read_history\": [], \"reading_decision\": \"skip\", \"reading_effect\": null, \"remaining_read_chars\": 96000, \"remaining_tool_calls\": 12, \"stage\": \"draft\", \"support_history\": [{\"option_id\": \"rv_c044b159f929_1_0\", \"stage\": \"assess_card\", \"status\": \"usable\"}]}, \"incomplete_reason\": null, \"execution_issues\": []}, \"key_quotes\": [{\"evidence_id\": \"ev_06b94d3e090f6ce24cc9a72f\", \"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\", \"artifact_id\": \"art_5ce76cb72f920a1f9e54f586\", \"quote\": \"Graph condensation aims to produce a small surrogate graph that preserves the downstream node-classification performance of a much larger original graph.\", \"quote_truncated\": false, \"display_status\": \"full\", \"displayed_chars\": 153, \"original_chars\": 153, \"quote_sha256\": \"902b02dce4a20ff4b58006505a446e3dc2c3ece6e628f1719b939c5a26becbe0\", \"displayed_sha256\": \"902b02dce4a20ff4b58006505a446e3dc2c3ece6e628f1719b939c5a26becbe0\", \"selected\": false, \"cited_by_card\": true, \"semantic_support\": \"unassessed\"}], \"omitted_quote_count\": 0, \"summary_input_complete\": true}], \"evidence_options\": {\"ev_6d65d13caa9df05545261dd6\": {\"work_id\": \"wrk_94666f8e830b18b322843bc7\", \"card_id\": \"card_82c55adc5d472134cecf9103\"}, \"ev_06b94d3e090f6ce24cc9a72f\": {\"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\", \"card_id\": \"card_d72b23d0554a9f7706ff780e\"}}, \"review_schema\": {\"$defs\": {\"FeatureComparison\": {\"additionalProperties\": false, \"properties\": {\"feature_id\": {\"minLength\": 1, \"title\": \"Feature Id\", \"type\": \"string\", \"enum\": [\"F1\", \"F2\", \"F3\"]}, \"work_id\": {\"minLength\": 1, \"title\": \"Work Id\", \"type\": \"string\"}, \"relation\": {\"enum\": [\"supported\", \"partially_supported\", \"contradicted\", \"unknown\"], \"title\": \"Relation\", \"type\": \"string\"}, \"basis_type\": {\"enum\": [\"direct_statement\", \"semantic_equivalence\", \"grounded_inference\", \"insufficient\"], \"title\": \"Basis Type\", \"type\": \"string\"}, \"evidence_refs\": {\"items\": {\"type\": \"string\", \"enum\": [\"ev_6d65d13caa9df05545261dd6\", \"ev_06b94d3e090f6ce24cc9a72f\"]}, \"title\": \"Evidence Refs\", \"type\": \"array\"}, \"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"source_context\": {\"default\": \"unknown\", \"enum\": [\"author_method\", \"related_work\", \"baseline\", \"ablation\", \"unknown\"], \"title\": \"Source Context\", \"type\": \"string\"}}, \"required\": [\"feature_id\", \"work_id\", \"relation\", \"basis_type\", \"reason\"], \"title\": \"FeatureComparison\", \"type\": \"object\"}, \"NoveltyVerdict\": {\"description\": \"Reviewer 对单个查新点给出的新颖性评价。\", \"enum\": [\"novel\", \"partially_novel\", \"not_novel\"], \"title\": \"NoveltyVerdict\", \"type\": \"string\"}, \"RelevantWork\": {\"additionalProperties\": false, \"description\": \"对查新点结论高度相关、且仅以可信句柄引用的 Work。\", \"properties\": {\"work_id\": {\"minLength\": 1, \"title\": \"Work Id\", \"type\": \"string\"}, \"card_ids\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Card Ids\", \"type\": \"array\"}, \"evidence_ids\": {\"items\": {\"type\": \"string\", \"enum\": [\"ev_6d65d13caa9df05545261dd6\", \"ev_06b94d3e090f6ce24cc9a72f\"]}, \"minItems\": 1, \"title\": \"Evidence Ids\", \"type\": \"array\"}, \"relevance_reason\": {\"minLength\": 1, \"title\": \"Relevance Reason\", \"type\": \"string\"}}, \"required\": [\"work_id\", \"card_ids\", \"evidence_ids\", \"relevance_reason\"], \"title\": \"RelevantWork\", \"type\": \"object\"}, \"ReviewStatus\": {\"description\": \"查新点级 Reviewer 的完成状态。\", \"enum\": [\"reviewed\", \"insufficient_evidence\"], \"title\": \"ReviewStatus\", \"type\": \"string\"}, \"SupplementRequest\": {\"additionalProperties\": false, \"description\": \"Reviewer 的补检语义建议；V0 不拥有工作流路由权。\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"missing_aspects\": {\"items\": {\"type\": \"string\"}, \"title\": \"Missing Aspects\", \"type\": \"array\"}, \"suggested_focus\": {\"items\": {\"type\": \"string\"}, \"title\": \"Suggested Focus\", \"type\": \"array\"}}, \"required\": [\"reason\"], \"title\": \"SupplementRequest\", \"type\": \"object\"}}, \"additionalProperties\": false, \"anyOf\": [{\"additionalProperties\": false, \"properties\": {\"novelty_point_id\": {\"minLength\": 1, \"title\": \"Novelty Point Id\", \"type\": \"string\", \"enum\": [\"NP-1\"]}, \"status\": {\"const\": \"reviewed\"}, \"verdict\": {\"enum\": [\"novel\", \"partially_novel\", \"not_novel\"]}, \"verdict_reason\": {\"minLength\": 1, \"pattern\": \"\\\\S\", \"type\": \"string\"}, \"confidence\": {\"maximum\": 1, \"minimum\": 0, \"type\": \"number\"}, \"highly_relevant_works\": {\"items\": {\"$ref\": \"#/$defs/RelevantWork\"}, \"title\": \"Highly Relevant Works\", \"type\": \"array\"}, \"supplement_request\": {\"anyOf\": [{\"$ref\": \"#/$defs/SupplementRequest\"}, {\"type\": \"null\"}], \"default\": null}, \"feature_comparisons\": {\"items\": {\"$ref\": \"#/$defs/FeatureComparison\"}, \"title\": \"Feature Comparisons\", \"type\": \"array\"}}, \"required\": [\"novelty_point_id\", \"status\", \"verdict\", \"verdict_reason\", \"confidence\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"novelty_point_id\": {\"minLength\": 1, \"title\": \"Novelty Point Id\", \"type\": \"string\", \"enum\": [\"NP-1\"]}, \"status\": {\"const\": \"insufficient_evidence\"}, \"verdict\": {\"type\": \"null\"}, \"verdict_reason\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Verdict Reason\"}, \"confidence\": {\"anyOf\": [{\"maximum\": 1.0, \"minimum\": 0.0, \"type\": \"number\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Confidence\"}, \"highly_relevant_works\": {\"items\": {\"$ref\": \"#/$defs/RelevantWork\"}, \"title\": \"Highly Relevant Works\", \"type\": \"array\"}, \"supplement_request\": {\"anyOf\": [{\"$ref\": \"#/$defs/SupplementRequest\"}, {\"type\": \"null\"}], \"default\": null}, \"feature_comparisons\": {\"items\": {\"$ref\": \"#/$defs/FeatureComparison\"}, \"title\": \"Feature Comparisons\", \"type\": \"array\"}}, \"required\": [\"novelty_point_id\", \"status\"], \"type\": \"object\"}], \"description\": \"Model-owned point synthesis; it cannot introduce reads or evidence objects.\", \"properties\": {\"novelty_point_id\": {\"minLength\": 1, \"title\": \"Novelty Point Id\", \"type\": \"string\", \"enum\": [\"NP-1\"]}, \"status\": {\"$ref\": \"#/$defs/ReviewStatus\"}, \"verdict\": {\"anyOf\": [{\"$ref\": \"#/$defs/NoveltyVerdict\"}, {\"type\": \"null\"}], \"default\": null}, \"verdict_reason\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Verdict Reason\"}, \"confidence\": {\"anyOf\": [{\"maximum\": 1.0, \"minimum\": 0.0, \"type\": \"number\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Confidence\"}, \"highly_relevant_works\": {\"items\": {\"$ref\": \"#/$defs/RelevantWork\"}, \"title\": \"Highly Relevant Works\", \"type\": \"array\"}, \"supplement_request\": {\"anyOf\": [{\"$ref\": \"#/$defs/SupplementRequest\"}, {\"type\": \"null\"}], \"default\": null}, \"feature_comparisons\": {\"items\": {\"$ref\": \"#/$defs/FeatureComparison\"}, \"title\": \"Feature Comparisons\", \"type\": \"array\"}}, \"required\": [\"novelty_point_id\", \"status\"], \"title\": \"ReviewerSummaryDraft\", \"type\": \"object\"}}",
+        "role": "user"
+      }
+    ],
+    "model": "qwen2.5-7b-instruct",
+    "response_format": {
+      "json_schema": {
+        "name": "ReviewerSummaryDraft",
+        "schema": {
+          "$defs": {
+            "FeatureComparison": {
+              "additionalProperties": false,
+              "properties": {
+                "basis_type": {
+                  "enum": [
+                    "direct_statement",
+                    "semantic_equivalence",
+                    "grounded_inference",
+                    "insufficient"
+                  ],
+                  "title": "Basis Type",
+                  "type": "string"
+                },
+                "evidence_refs": {
+                  "items": {
+                    "enum": [
+                      "ev_6d65d13caa9df05545261dd6",
+                      "ev_06b94d3e090f6ce24cc9a72f"
+                    ],
+                    "type": "string"
+                  },
+                  "title": "Evidence Refs",
+                  "type": "array"
+                },
+                "feature_id": {
+                  "enum": [
+                    "F1",
+                    "F2",
+                    "F3"
+                  ],
+                  "minLength": 1,
+                  "title": "Feature Id",
+                  "type": "string"
+                },
+                "reason": {
+                  "minLength": 1,
+                  "title": "Reason",
+                  "type": "string"
+                },
+                "relation": {
+                  "enum": [
+                    "supported",
+                    "partially_supported",
+                    "contradicted",
+                    "unknown"
+                  ],
+                  "title": "Relation",
+                  "type": "string"
+                },
+                "source_context": {
+                  "default": "unknown",
+                  "enum": [
+                    "author_method",
+                    "related_work",
+                    "baseline",
+                    "ablation",
+                    "unknown"
+                  ],
+                  "title": "Source Context",
+                  "type": "string"
+                },
+                "work_id": {
+                  "minLength": 1,
+                  "title": "Work Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "feature_id",
+                "work_id",
+                "relation",
+                "basis_type",
+                "reason"
+              ],
+              "title": "FeatureComparison",
+              "type": "object"
+            },
+            "NoveltyVerdict": {
+              "description": "Reviewer 对单个查新点给出的新颖性评价。",
+              "enum": [
+                "novel",
+                "partially_novel",
+                "not_novel"
+              ],
+              "title": "NoveltyVerdict",
+              "type": "string"
+            },
+            "RelevantWork": {
+              "additionalProperties": false,
+              "description": "对查新点结论高度相关、且仅以可信句柄引用的 Work。",
+              "properties": {
+                "card_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "title": "Card Ids",
+                  "type": "array"
+                },
+                "evidence_ids": {
+                  "items": {
+                    "enum": [
+                      "ev_6d65d13caa9df05545261dd6",
+                      "ev_06b94d3e090f6ce24cc9a72f"
+                    ],
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "title": "Evidence Ids",
+                  "type": "array"
+                },
+                "relevance_reason": {
+                  "minLength": 1,
+                  "title": "Relevance Reason",
+                  "type": "string"
+                },
+                "work_id": {
+                  "minLength": 1,
+                  "title": "Work Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "work_id",
+                "card_ids",
+                "evidence_ids",
+                "relevance_reason"
+              ],
+              "title": "RelevantWork",
+              "type": "object"
+            },
+            "ReviewStatus": {
+              "description": "查新点级 Reviewer 的完成状态。",
+              "enum": [
+                "reviewed",
+                "insufficient_evidence"
+              ],
+              "title": "ReviewStatus",
+              "type": "string"
+            },
+            "SupplementRequest": {
+              "additionalProperties": false,
+              "description": "Reviewer 的补检语义建议；V0 不拥有工作流路由权。",
+              "properties": {
+                "missing_aspects": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Missing Aspects",
+                  "type": "array"
+                },
+                "reason": {
+                  "minLength": 1,
+                  "title": "Reason",
+                  "type": "string"
+                },
+                "suggested_focus": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Suggested Focus",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "title": "SupplementRequest",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "confidence": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "feature_comparisons": {
+                  "items": {
+                    "$ref": "#/$defs/FeatureComparison"
+                  },
+                  "title": "Feature Comparisons",
+                  "type": "array"
+                },
+                "highly_relevant_works": {
+                  "items": {
+                    "$ref": "#/$defs/RelevantWork"
+                  },
+                  "title": "Highly Relevant Works",
+                  "type": "array"
+                },
+                "novelty_point_id": {
+                  "enum": [
+                    "NP-1"
+                  ],
+                  "minLength": 1,
+                  "title": "Novelty Point Id",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "reviewed"
+                },
+                "supplement_request": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/SupplementRequest"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "verdict": {
+                  "enum": [
+                    "novel",
+                    "partially_novel",
+                    "not_novel"
+                  ]
+                },
+                "verdict_reason": {
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "novelty_point_id",
+                "status",
+                "verdict",
+                "verdict_reason",
+                "confidence"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "confidence": {
+                  "anyOf": [
+                    {
+                      "maximum": 1.0,
+                      "minimum": 0.0,
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Confidence"
+                },
+                "feature_comparisons": {
+                  "items": {
+                    "$ref": "#/$defs/FeatureComparison"
+                  },
+                  "title": "Feature Comparisons",
+                  "type": "array"
+                },
+                "highly_relevant_works": {
+                  "items": {
+                    "$ref": "#/$defs/RelevantWork"
+                  },
+                  "title": "Highly Relevant Works",
+                  "type": "array"
+                },
+                "novelty_point_id": {
+                  "enum": [
+                    "NP-1"
+                  ],
+                  "minLength": 1,
+                  "title": "Novelty Point Id",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "insufficient_evidence"
+                },
+                "supplement_request": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/SupplementRequest"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "verdict": {
+                  "type": "null"
+                },
+                "verdict_reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Verdict Reason"
+                }
+              },
+              "required": [
+                "novelty_point_id",
+                "status"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "Model-owned point synthesis; it cannot introduce reads or evidence objects.",
+          "properties": {
+            "confidence": {
+              "anyOf": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Confidence"
+            },
+            "feature_comparisons": {
+              "items": {
+                "$ref": "#/$defs/FeatureComparison"
+              },
+              "title": "Feature Comparisons",
+              "type": "array"
+            },
+            "highly_relevant_works": {
+              "items": {
+                "$ref": "#/$defs/RelevantWork"
+              },
+              "title": "Highly Relevant Works",
+              "type": "array"
+            },
+            "novelty_point_id": {
+              "enum": [
+                "NP-1"
+              ],
+              "minLength": 1,
+              "title": "Novelty Point Id",
+              "type": "string"
+            },
+            "status": {
+              "$ref": "#/$defs/ReviewStatus"
+            },
+            "supplement_request": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SupplementRequest"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "verdict": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NoveltyVerdict"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "verdict_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Verdict Reason"
+            }
+          },
+          "required": [
+            "novelty_point_id",
+            "status"
+          ],
+          "title": "ReviewerSummaryDraft",
+          "type": "object"
+        },
+        "strict": true
+      },
+      "type": "json_schema"
+    },
+    "temperature": 0.0,
+    "tool_choice": "none"
+  },
+  "response": {
+    "content": "{\n  \"novelty_point_id\": \"NP-1\",\n  \"status\": \"reviewed\",\n  \"verdict\": \"novel\",\n  \"verdict_reason\": \"GSAERU模型引入了图摘要技术将原图映射到固定规模的新图中，并通过图自编码器学习节点表征，利用重构误差训练节点表征，这些技术特征解决了现有图神经网络模型无法处理动态图的问题。尽管摘要未详细说明具体实现细节，但Card描述的技术特征与现有文献中的相关工作存在显著差异，表明GSAERU模型在处理动态图方面具有新颖性。\",\n  \"confidence\": 0.9,\n  \"highly_relevant_works\": [\n    {\n      \"work_id\": \"wrk_94666f8e830b18b322843bc7\",\n      \"card_ids\": [\"card_82c55adc5d472134cecf9103\"],\n      \"evidence_ids\": [\"ev_6d65d13caa9df05545261dd6\"],\n      \"relevance_reason\": \"论文摘要直接支持了Card中的主要贡献。\"\n    },\n    {\n      \"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\",\n      \"card_ids\": [\"card_d72b23d0554a9f7706ff780e\"],\n      \"evidence_ids\": [\"ev_06b94d3e090f6ce24cc9a72f\"],\n      \"relevance_reason\": \"摘要中提到的图凝缩目标与GSAERU模型的技术特征一致，表明两者在处理动态图方面存在相关性。\"\n    }\n  ],\n  \"supplement_request\": null,\n  \"feature_comparisons\": [\n    {\n      \"feature_id\": \"F1\",\n      \"work_id\": \"wrk_94666f8e830b18b322843bc7\",\n      \"relation\": \"unknown\",\n      \"basis_type\": \"insufficient\",\n      \"evidence_refs\": [\"ev_6d65d13caa9df05545261dd6\"],\n      \"reason\": \"摘要未详细说明如何引入图摘要技术将原图映射到固定规模的新图中。\",\n      \"source_context\": \"unknown\"\n    },\n    {\n      \"feature_id\": \"F2\",\n      \"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\",\n      \"relation\": \"supported\",\n      \"basis_type\": \"direct_statement\",\n      \"evidence_refs\": [\"ev_06b94d3e090f6ce24cc9a72f\"],\n      \"reason\": \"摘要中明确提到了图凝缩技术用于生成固定规模的新图，这与GSAERU模型的技术特征一致。\",\n      \"source_context\": \"author_method\"\n    },\n    {\n      \"feature_id\": \"F3\",\n      \"work_id\": \"wrk_a5cdb86b4b08b34e23d7636c\",\n      \"relation\": \"unknown\",\n      \"basis_type\": \"insufficient\",\n      \"evidence_refs\": [],\n      \"reason\": \"摘要中没有具体提到通过图自编码器学习节点表征的过程。\",\n      \"source_context\": \"unknown\"\n    }\n  ]\n}",
+    "tool_calls": []
+  },
+  "run_id": "run-a5f3f6d939694764a8306d8b48626ab8",
+  "scope": {},
+  "stage_name": "review_evidence",
+  "started_at": "2026-11-14T17:54:36.644290+00:00",
+  "status": "SUCCESS",
+  "timeline": [
+    {
+      "at": "2026-11-14T17:54:36.648185+00:00",
+      "phase": "TRANSPORT_INVOKED",
+      "timeout_seconds": 178.98522721799964
+    },
+    {
+      "at": "2026-11-14T17:54:57.312994+00:00",
+      "http_status": 200,
+      "phase": "RESPONSE_HEADERS",
+      "provider_request_id": null
+    },
+    {
+      "at": "2026-11-14T17:54:57.317083+00:00",
+      "body_bytes": 2905,
+      "phase": "RESPONSE_BODY_COMPLETE"
+    },
+    {
+      "at": "2026-11-14T17:54:57.319926+00:00",
+      "phase": "RESPONSE_PARSED",
+      "response_id": "chatcmpl-f1b8f92af7624d508bf7744b090f08e1",
+      "usage_available": true
+    }
+  ],
+  "tokens": {
+    "available": true,
+    "billable_breakdown_available": true,
+    "cached_input_tokens": 0,
+    "input_tokens": 6444,
+    "output_tokens": 777,
+    "reasoning_tokens": 0,
+    "total_tokens": 7221
+  },
+  "transport_inflight_unknown": false
+}

@@ -103,9 +103,6 @@ class StructuredRetrievalAdapter:
             identifiers.append(ExternalIdentifier(namespace="doi", value=hit.doi))
             work_key = f"doi:{_normalize_doi(hit.doi)}"
         elif source_id == "arxiv" and hit.document_id:
-            identifiers.append(
-                ExternalIdentifier(namespace="arxiv", value=hit.document_id)
-            )
             work_key = f"arxiv:{hit.document_id}"
         elif external_id:
             work_key = f"{source_id}:{external_id}"
@@ -121,6 +118,8 @@ class StructuredRetrievalAdapter:
             warnings.append(
                 f"candidate {hit.title!r} uses a title/author/year fallback fingerprint"
             )
+        if source_id == "arxiv" and hit.document_id:
+            identifiers.append(ExternalIdentifier(namespace="arxiv", value=hit.document_id))
         work_id = self.stable_id("wrk", work_key)
         record_id = self.stable_id("src", source_id, external_id or work_key)
         work = Work(

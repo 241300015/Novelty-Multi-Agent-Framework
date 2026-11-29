@@ -26,6 +26,11 @@ class DoiMetadataRecord:
     issue: str | None = None
     pages: str | None = None
     page_count: int | None = None
+    arxiv_id: str | None = None
+    arxiv_version: int | None = None
+    arxiv_version_history: tuple[tuple[int, str], ...] = ()
+    arxiv_history_url: str | None = None
+    arxiv_history_sha256: str | None = None
 
 
 @dataclass(frozen=True)

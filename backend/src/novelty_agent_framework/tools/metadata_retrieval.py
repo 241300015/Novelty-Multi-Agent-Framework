@@ -14,7 +14,10 @@ from ..ports import (
 )
 from .database_search.providers.doi_common import metadata_failure_code, normalize_doi
 
-_FIELDS = ("doi", "title", "authors", "year", "url", "publisher", "venue", "volume", "issue", "resource_type", "abstract", "pages", "page_count")
+_FIELDS = (
+    "doi", "title", "authors", "year", "url", "publisher", "venue", "volume", "issue",
+    "resource_type", "abstract", "pages", "page_count",
+)
 
 
 def _value_key(value):
@@ -27,6 +30,10 @@ def _value_key(value):
 
 def _field_key(name, value):
     return author_names_key(value) if name == "authors" else _value_key(value)
+
+
+def _arxiv_edition(record):
+    return (record.arxiv_id, record.arxiv_version) if record.arxiv_id else None
 
 
 def assemble_metadata_cards(results: Sequence[ProviderMetadataResult]) -> tuple[MetadataCard, ...]:
@@ -47,10 +54,12 @@ def assemble_metadata_cards(results: Sequence[ProviderMetadataResult]) -> tuple[
     for ref, record in records:
         def compatible(group):
             for _, other in group:
+                if _arxiv_edition(record) != _arxiv_edition(other):
+                    return False
                 if record.doi and other.doi:
                     if record.doi != other.doi:
                         return False
-                else:
+                elif not _arxiv_edition(record):
                     if not all(populated(getattr(record, field)) and populated(getattr(other, field))
                                and _field_key(field, getattr(record, field)) == _field_key(field, getattr(other, field))
                                for field in identity_fields):
@@ -67,6 +76,8 @@ def assemble_metadata_cards(results: Sequence[ProviderMetadataResult]) -> tuple[
             group.append((ref, record))
 
     def related(left, right):
+        if _arxiv_edition(left) or _arxiv_edition(right):
+            return _arxiv_edition(left) == _arxiv_edition(right)
         if left.doi and right.doi:
             return left.doi == right.doi
         return all(populated(getattr(left, field)) and populated(getattr(right, field))
@@ -104,7 +115,9 @@ def assemble_metadata_cards(results: Sequence[ProviderMetadataResult]) -> tuple[
                 value, sources = next(iter(observed.values()))
                 values[name], field_sources[name] = value, tuple(sources)
         kind = "bibliographic" if any(r.record_kind == "bibliographic" for _, r in group) else "handle"
-        metadata = DoiMetadataRecord(source_id="merged", doi=values.pop("doi", None), record_kind=kind, **values)
+        arxiv_id, arxiv_version = _arxiv_edition(group[0][1]) or (None, None)
+        metadata = DoiMetadataRecord(source_id="merged", doi=values.pop("doi", None), record_kind=kind,
+                                     arxiv_id=arxiv_id, arxiv_version=arxiv_version, **values)
         missing = tuple(name for name in _FIELDS if not populated(getattr(metadata, name)))
         candidate_id = "candidate:" + "+".join(ref for ref, _ in group)
         cards.append(MetadataCard(candidate_id, metadata, field_sources,
@@ -202,7 +215,7 @@ def build_metadata_retrieval_service(
         for name, options in config.items():
             if not options.get("enabled", False):
                 continue
-            source = registry.build(name, options)
+            source = registry.build(name, {**options, "metadata_only": True} if name == "arxiv" else options)
             if source.metadata_retrieval_tool is None:
                 raise ValueError(f"{name} has no metadata retrieval capability")
             tools.append(source.metadata_retrieval_tool)

@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any, Callable, Protocol
 
 from .model_switch import MODEL_ORDER, ModelSwitchSession, model_switch_session
+from .luna_chat import is_luna_chat, needs_result_wrapper, prepare_luna_payload, unwrap_luna_content
 
 from .context_admission import (ContextAdmissionConfig, ContextTokenMeasurement, ContextRecordingError, ContextMeasurementUnavailable,
     TokenCounter, count_vllm_tokens, diagnostic_endpoint, evaluate_context_admission)
@@ -512,6 +513,9 @@ class OpenAICompatibleChatClient:
         content = message.get("content")
         if content is not None and not isinstance(content, str):
             raise ModelClientError("模型返回的 message.content 必须是字符串或 null", failure_reason='model.response.content_type_invalid')
+        if (is_luna_chat(self.profile.base_url, self.profile.model)
+                and needs_result_wrapper(call_options.response_format or self.profile.defaults.get("response_format"))):
+            content = unwrap_luna_content(content)
         tool_calls = _parse_tool_calls(message.get("tool_calls"))
 
         return ModelResponse(
@@ -579,6 +583,8 @@ class OpenAICompatibleChatClient:
                     payload["thinking"] = {"type": "enabled" if value else "disabled"}
                 else:
                     payload[key] = value
+        if is_luna_chat(profile.base_url, profile.model):
+            return prepare_luna_payload(payload)
         return payload
 
     async def acomplete(

@@ -1,0 +1,52 @@
+{
+  "attempt": 3,
+  "parent_llm_call_id": "llm_0011",
+  "parent_stage_id": "stage_0005",
+  "payload": {
+    "attempts": 3,
+    "code": "planner.compile.invalid",
+    "failure_category": "generate_strategies",
+    "history": [
+      {
+        "attempt": 2,
+        "issues": [
+          {
+            "code": "required_coverage",
+            "message": "All paths must cover ['C1', 'C2', 'C3', 'C4']",
+            "path": "/strategies/1/root"
+          }
+        ],
+        "stage": "generate_strategies"
+      },
+      {
+        "attempt": 3,
+        "issues": [
+          {
+            "code": "required_coverage",
+            "message": "All paths must cover ['C1', 'C2', 'C3', 'C4']",
+            "path": "/strategies/1/root"
+          }
+        ],
+        "stage": "generate_strategies"
+      }
+    ],
+    "last_error": "[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \"All paths must cover ['C1', 'C2', 'C3', 'C4']\"}]}]",
+    "novelty_point_id": "NP-2",
+    "task_id": "T-1",
+    "terminal_reason": "attempt_limit"
+  },
+  "planner_event_id": "planner_0011",
+  "point_id": "NP-2",
+  "recorded_at": "2026-11-23T02:04:47.402563+00:00",
+  "ruleset_version": "planner-v1.0",
+  "run_id": "run-c07185a673e741039e3ee9056c10facb",
+  "scope": {
+    "attempt": 1,
+    "point_id": "NP-2",
+    "task_id": "T-1"
+  },
+  "stage": "generate_strategies",
+  "step": "planning_terminated",
+  "task_attempt": 1,
+  "task_id": "T-1"
+}

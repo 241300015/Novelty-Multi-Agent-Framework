@@ -1,0 +1,532 @@
+{
+  "corrections": {
+    "counts": {
+      "advised": 0,
+      "attempt_failed": 0,
+      "detected": 0,
+      "executing": 0,
+      "stopped": 0,
+      "verification_passed": 0,
+      "verification_pending": 0
+    },
+    "event_count": 0,
+    "index": "corrections/index.json",
+    "unresolved_correction_ids": []
+  },
+  "diagnostics": [
+    {
+      "artifact": "diagnostics/reader.json",
+      "classification_counts": {},
+      "counts": {
+        "failed": 0,
+        "incomplete": 0,
+        "reader_calls": 0,
+        "reader_items": 0,
+        "succeeded": 0
+      },
+      "diagnostic_name": "reader",
+      "primary_code": null,
+      "schema_version": "1.1",
+      "status": "INCOMPLETE"
+    },
+    {
+      "artifact": "diagnostics/reference_namespace.json",
+      "classification_counts": {},
+      "counts": {
+        "errors": 0,
+        "evidence_bindings": 0,
+        "namespace_integrity_failures": 0,
+        "reader_calls": 0,
+        "warnings": 0
+      },
+      "diagnostic_name": "reference_namespace",
+      "primary_code": null,
+      "schema_version": "1.0",
+      "status": "OK"
+    },
+    {
+      "artifact": "diagnostics/reviewer.json",
+      "classification_counts": {},
+      "counts": {
+        "evidence": 0,
+        "novelty_points": 3,
+        "reviewer_reader_calls": 0,
+        "reviews": 0,
+        "runtime_review_stages": 0,
+        "validator_accepted_cards": 0
+      },
+      "diagnostic_name": "reviewer",
+      "primary_code": null,
+      "schema_version": "1.0",
+      "status": "ERROR"
+    }
+  ],
+  "environment": {
+    "git_branch": "feature/planner-minimal-loop",
+    "git_commit": "12d27f168cab157e108084e7745e15040dd34c5d",
+    "model_name": "qwen2.5-7b-instruct",
+    "model_provider": "openai_compatible",
+    "python_version": "3.11.16"
+  },
+  "errors": [
+    {
+      "audit": {
+        "attempts": 3,
+        "code": "planner.compile.invalid",
+        "failure_category": "generate_strategies",
+        "history": [
+          {
+            "attempt": 2,
+            "issues": [
+              {
+                "code": "required_coverage",
+                "message": "All paths must cover ['C2', 'C3', 'C4']",
+                "path": "/strategies/1/root"
+              }
+            ],
+            "stage": "generate_strategies"
+          },
+          {
+            "attempt": 3,
+            "issues": [
+              {
+                "code": "required_coverage",
+                "message": "All paths must cover ['C2', 'C3', 'C4']",
+                "path": "/strategies/1/root"
+              }
+            ],
+            "stage": "generate_strategies"
+          }
+        ],
+        "last_error": "[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \"All paths must cover ['C2', 'C3', 'C4']\"}]}]",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "terminal_reason": "attempt_limit"
+      },
+      "code": "planner.compile.invalid",
+      "error_id": "error_0001",
+      "message": "SearchPlanner failed: {\"attempts\": 3, \"code\": \"planner.compile.invalid\", \"failure_category\": \"generate_strategies\", \"history\": [{\"attempt\": 2, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}, {\"attempt\": 3, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}], \"last_error\": \"[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \\\"All paths must cover ['C2', 'C3', 'C4']\\\"}]}]\", \"novelty_point_id\": \"NP-2\", \"task_id\": \"T-1\", \"terminal_reason\": \"attempt_limit\"}",
+      "stage": "plan_research_task",
+      "timestamp": "2026-11-23T01:43:16.236102+00:00",
+      "tool_call_id": null,
+      "traceback": "Traceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1455, in run\n    asyncio.get_running_loop()\nRuntimeError: no running event loop\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 358, in recorded\n    output = await function(state)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 526, in _plan_research_task\n    plan_value = await async_plan(point, task)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 135, in aplan\n    return await self._plan(point, task, use_async_client=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 453, in _plan\n    return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 184, in run\n    plan = await self.generate(\"generate_strategies\", request, compile_candidate, 0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 105, in generate\n    self.stop(stage, \"attempt_limit\", str(self.history[-1:] or \"Insufficient planning budget\"))\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 58, in stop\n    raise error\nnovelty_agent_framework.agents.search_planner.SearchPlannerExhaustedError: SearchPlanner failed: {\"attempts\": 3, \"code\": \"planner.compile.invalid\", \"failure_category\": \"generate_strategies\", \"history\": [{\"attempt\": 2, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}, {\"attempt\": 3, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}], \"last_error\": \"[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \\\"All paths must cover ['C2', 'C3', 'C4']\\\"}]}]\", \"novelty_point_id\": \"NP-2\", \"task_id\": \"T-1\", \"terminal_reason\": \"attempt_limit\"}\n",
+      "type": "SearchPlannerExhaustedError"
+    },
+    {
+      "error_id": "error_0002",
+      "message": "",
+      "stage": "plan_research_task",
+      "timestamp": "2026-11-23T01:43:16.243583+00:00",
+      "tool_call_id": null,
+      "traceback": "Traceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1455, in run\n    asyncio.get_running_loop()\nRuntimeError: no running event loop\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 358, in recorded\n    output = await function(state)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 526, in _plan_research_task\n    plan_value = await async_plan(point, task)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 135, in aplan\n    return await self._plan(point, task, use_async_client=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 453, in _plan\n    return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 184, in run\n    plan = await self.generate(\"generate_strategies\", request, compile_candidate, 0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 72, in generate\n    output = await method(request) if self.asynchronous else method(request)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 535, in agenerate_strategies\n    return await self._astage(\"strategies\", request)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 517, in _astage\n    return self._stage_output(name, await client.acomplete(messages, options=options))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/env/model_client.py\", line 613, in acomplete\n    await asyncio.sleep(0.02)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/asyncio/tasks.py\", line 649, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError\n",
+      "type": "CancelledError"
+    },
+    {
+      "error_id": "error_0003",
+      "message": "",
+      "stage": "plan_research_task",
+      "timestamp": "2026-11-23T01:43:16.249818+00:00",
+      "tool_call_id": null,
+      "traceback": "Traceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1455, in run\n    asyncio.get_running_loop()\nRuntimeError: no running event loop\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 358, in recorded\n    output = await function(state)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 526, in _plan_research_task\n    plan_value = await async_plan(point, task)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 135, in aplan\n    return await self._plan(point, task, use_async_client=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 453, in _plan\n    return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 184, in run\n    plan = await self.generate(\"generate_strategies\", request, compile_candidate, 0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 72, in generate\n    output = await method(request) if self.asynchronous else method(request)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 535, in agenerate_strategies\n    return await self._astage(\"strategies\", request)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 517, in _astage\n    return self._stage_output(name, await client.acomplete(messages, options=options))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/env/model_client.py\", line 613, in acomplete\n    await asyncio.sleep(0.02)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/asyncio/tasks.py\", line 649, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError\n",
+      "type": "CancelledError"
+    },
+    {
+      "audit": {
+        "attempts": 3,
+        "code": "planner.compile.invalid",
+        "failure_category": "generate_strategies",
+        "history": [
+          {
+            "attempt": 2,
+            "issues": [
+              {
+                "code": "required_coverage",
+                "message": "All paths must cover ['C2', 'C3', 'C4']",
+                "path": "/strategies/1/root"
+              }
+            ],
+            "stage": "generate_strategies"
+          },
+          {
+            "attempt": 3,
+            "issues": [
+              {
+                "code": "required_coverage",
+                "message": "All paths must cover ['C2', 'C3', 'C4']",
+                "path": "/strategies/1/root"
+              }
+            ],
+            "stage": "generate_strategies"
+          }
+        ],
+        "last_error": "[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \"All paths must cover ['C2', 'C3', 'C4']\"}]}]",
+        "novelty_point_id": "NP-2",
+        "task_id": "T-1",
+        "terminal_reason": "attempt_limit"
+      },
+      "code": "planner.compile.invalid",
+      "error_id": "error_0004",
+      "message": "SearchPlanner failed: {\"attempts\": 3, \"code\": \"planner.compile.invalid\", \"failure_category\": \"generate_strategies\", \"history\": [{\"attempt\": 2, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}, {\"attempt\": 3, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}], \"last_error\": \"[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \\\"All paths must cover ['C2', 'C3', 'C4']\\\"}]}]\", \"novelty_point_id\": \"NP-2\", \"task_id\": \"T-1\", \"terminal_reason\": \"attempt_limit\"}",
+      "stage": null,
+      "timestamp": "2026-11-23T01:43:16.254825+00:00",
+      "tool_call_id": null,
+      "traceback": "Traceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1455, in run\n    asyncio.get_running_loop()\nRuntimeError: no running event loop\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1406, in _arun_impl\n    final = await self.graph.ainvoke(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/site-packages/langgraph/pregel/main.py\", line 4090, in ainvoke\n    async for chunk in self.astream(\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/site-packages/langgraph/pregel/main.py\", line 3440, in astream\n    async for _ in runner.atick(\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/site-packages/langgraph/pregel/_runner.py\", line 557, in atick\n    _panic_or_proceed(\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/site-packages/langgraph/pregel/_runner.py\", line 687, in _panic_or_proceed\n    raise exc\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/site-packages/langgraph/pregel/_executor.py\", line 217, in gated\n    return await coro\n           ^^^^^^^^^^\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/site-packages/langgraph/pregel/_retry.py\", line 744, in arun_with_retry\n    return await task.proc.ainvoke(task.input, config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 756, in ainvoke\n    input = await asyncio.create_task(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 522, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 358, in recorded\n    output = await function(state)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 526, in _plan_research_task\n    plan_value = await async_plan(point, task)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 135, in aplan\n    return await self._plan(point, task, use_async_client=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 453, in _plan\n    return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 184, in run\n    plan = await self.generate(\"generate_strategies\", request, compile_candidate, 0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 105, in generate\n    self.stop(stage, \"attempt_limit\", str(self.history[-1:] or \"Insufficient planning budget\"))\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 58, in stop\n    raise error\nnovelty_agent_framework.agents.search_planner.SearchPlannerExhaustedError: SearchPlanner failed: {\"attempts\": 3, \"code\": \"planner.compile.invalid\", \"failure_category\": \"generate_strategies\", \"history\": [{\"attempt\": 2, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}, {\"attempt\": 3, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}], \"last_error\": \"[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \\\"All paths must cover ['C2', 'C3', 'C4']\\\"}]}]\", \"novelty_point_id\": \"NP-2\", \"task_id\": \"T-1\", \"terminal_reason\": \"attempt_limit\"}\nDuring task with name 'plan_research_task' and id 'c98701de-19f3-0742-57c5-76f90a463ade'\n",
+      "type": "SearchPlannerExhaustedError"
+    }
+  ],
+  "final_evidence_sufficiency_checks": [],
+  "integrity_gates": [],
+  "last_completed_stage": "dispatch_planning_tasks",
+  "llm_usage": {
+    "by_model": [
+      {
+        "amount_rmb": null,
+        "cached_input_tokens": 0,
+        "calls": 12,
+        "chat_transport_calls": 12,
+        "context_measurement_requests": 0,
+        "context_pre_dispatch_rejections": 0,
+        "cost_completeness": "PARTIAL",
+        "failed_calls": 2,
+        "free_calls": 0,
+        "input_tokens": 23228,
+        "known_amount_rmb": 0.0,
+        "model": "qwen2.5-7b-instruct",
+        "output_tokens": 3078,
+        "priced_calls": 0,
+        "reasoning_tokens": 0,
+        "successful_calls": 10,
+        "total_tokens": 26306,
+        "unpriced_calls": 10,
+        "usage_unavailable_calls": 2
+      }
+    ],
+    "totals": {
+      "amount_rmb": null,
+      "cached_input_tokens": 0,
+      "calls": 12,
+      "chat_transport_calls": 12,
+      "context_measurement_requests": 0,
+      "context_pre_dispatch_rejections": 0,
+      "cost_completeness": "PARTIAL",
+      "currency": "RMB",
+      "failed_calls": 2,
+      "free_calls": 0,
+      "input_tokens": 23228,
+      "known_amount_rmb": 0.0,
+      "output_tokens": 3078,
+      "priced_calls": 0,
+      "reasoning_tokens": 0,
+      "successful_calls": 10,
+      "total_tokens": 26306,
+      "unpriced_calls": 10,
+      "usage_unavailable_calls": 2
+    }
+  },
+  "outcome": null,
+  "provider_request_budget_scope": "stage_invocation_task",
+  "provider_request_budgets": [],
+  "provider_requests": {
+    "api_elapsed_ms": 0,
+    "average_batch_size": 0.0,
+    "batch_count": 0,
+    "by_transport": {},
+    "circuit_open_count": 0,
+    "dedup_count": 0,
+    "http_200_count": 0,
+    "http_429_count": 0,
+    "interval_violation_count": 0,
+    "logical_api_requests": 0,
+    "logical_web_requests": 0,
+    "max_batch_size": 0,
+    "metadata_batch_ratio": 0.0,
+    "metadata_logical_requests": 0,
+    "metadata_physical_requests": 0,
+    "physical_api_requests": 0,
+    "physical_web_requests": 0,
+    "queue_wait_ms": 0,
+    "read_timeout_count": 0,
+    "request_compression_ratio": 0.0,
+    "retry_count": 0,
+    "status_counts": {},
+    "timeout_count": 0,
+    "total_arxiv_elapsed_ms": 0.0,
+    "transports": [],
+    "unique_metadata_ids": 0
+  },
+  "reviewer_information_adjudication_checks": [],
+  "run": {
+    "duration_ms": 66437,
+    "end_time": "2026-11-23T01:43:16.256547+00:00",
+    "entrypoint": "paper_input",
+    "input_identity": {
+      "novelty_point_id": null,
+      "paper_json": "outputs/workflow-test-20261123/inputs/arxiv-1710.10903/paper-input/others/paper.json",
+      "paper_sha256": "2a39866d5bc73668f20c6a578785ece1a8ef2ca5dd613fe60dcbd648d86072f3",
+      "search_plan_id": null,
+      "task_id": null
+    },
+    "paper_id": "arxiv-1710.10903",
+    "run_id": "run-38469edaed2a4288893d359b028d9c73",
+    "start_time": "2026-11-23T01:42:09.848206+00:00",
+    "status": "FAILED"
+  },
+  "stages": [
+    {
+      "duration": 49.41465,
+      "duration_ms": 49414,
+      "error": null,
+      "finished_at": "2026-11-23T01:42:59.302002+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0001",
+      "stage_name": "extract_points",
+      "started_at": "2026-11-23T01:42:09.881916+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 0.000105,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-11-23T01:42:59.311351+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0002",
+      "stage_name": "plan",
+      "started_at": "2026-11-23T01:42:59.305631+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 1.8e-05,
+      "duration_ms": 0,
+      "error": null,
+      "finished_at": "2026-11-23T01:42:59.320298+00:00",
+      "parent_stage_id": null,
+      "scope": {},
+      "stage_id": "stage_0003",
+      "stage_name": "dispatch_planning_tasks",
+      "started_at": "2026-11-23T01:42:59.314794+00:00",
+      "status": "SUCCESS",
+      "validation_result": null
+    },
+    {
+      "duration": 16.916273,
+      "duration_ms": 16916,
+      "error": {
+        "message": "",
+        "stage": "plan_research_task",
+        "timestamp": "2026-11-23T01:43:16.243583+00:00",
+        "tool_call_id": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1455, in run\n    asyncio.get_running_loop()\nRuntimeError: no running event loop\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 358, in recorded\n    output = await function(state)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 526, in _plan_research_task\n    plan_value = await async_plan(point, task)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 135, in aplan\n    return await self._plan(point, task, use_async_client=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 453, in _plan\n    return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 184, in run\n    plan = await self.generate(\"generate_strategies\", request, compile_candidate, 0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 72, in generate\n    output = await method(request) if self.asynchronous else method(request)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 535, in agenerate_strategies\n    return await self._astage(\"strategies\", request)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 517, in _astage\n    return self._stage_output(name, await client.acomplete(messages, options=options))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/env/model_client.py\", line 613, in acomplete\n    await asyncio.sleep(0.02)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/asyncio/tasks.py\", line 649, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError\n",
+        "type": "CancelledError"
+      },
+      "finished_at": "2026-11-23T01:43:16.242049+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 1,
+        "point_id": "NP-1",
+        "task_id": "T-1"
+      },
+      "stage_id": "stage_0004",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-11-23T01:42:59.324002+00:00",
+      "status": "FAILED",
+      "validation_result": null
+    },
+    {
+      "duration": 16.901409,
+      "duration_ms": 16901,
+      "error": {
+        "audit": {
+          "attempts": 3,
+          "code": "planner.compile.invalid",
+          "failure_category": "generate_strategies",
+          "history": [
+            {
+              "attempt": 2,
+              "issues": [
+                {
+                  "code": "required_coverage",
+                  "message": "All paths must cover ['C2', 'C3', 'C4']",
+                  "path": "/strategies/1/root"
+                }
+              ],
+              "stage": "generate_strategies"
+            },
+            {
+              "attempt": 3,
+              "issues": [
+                {
+                  "code": "required_coverage",
+                  "message": "All paths must cover ['C2', 'C3', 'C4']",
+                  "path": "/strategies/1/root"
+                }
+              ],
+              "stage": "generate_strategies"
+            }
+          ],
+          "last_error": "[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \"All paths must cover ['C2', 'C3', 'C4']\"}]}]",
+          "novelty_point_id": "NP-2",
+          "task_id": "T-1",
+          "terminal_reason": "attempt_limit"
+        },
+        "code": "planner.compile.invalid",
+        "message": "SearchPlanner failed: {\"attempts\": 3, \"code\": \"planner.compile.invalid\", \"failure_category\": \"generate_strategies\", \"history\": [{\"attempt\": 2, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}, {\"attempt\": 3, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}], \"last_error\": \"[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \\\"All paths must cover ['C2', 'C3', 'C4']\\\"}]}]\", \"novelty_point_id\": \"NP-2\", \"task_id\": \"T-1\", \"terminal_reason\": \"attempt_limit\"}",
+        "stage": "plan_research_task",
+        "timestamp": "2026-11-23T01:43:16.236102+00:00",
+        "tool_call_id": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1455, in run\n    asyncio.get_running_loop()\nRuntimeError: no running event loop\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 358, in recorded\n    output = await function(state)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 526, in _plan_research_task\n    plan_value = await async_plan(point, task)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 135, in aplan\n    return await self._plan(point, task, use_async_client=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 453, in _plan\n    return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 184, in run\n    plan = await self.generate(\"generate_strategies\", request, compile_candidate, 0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 105, in generate\n    self.stop(stage, \"attempt_limit\", str(self.history[-1:] or \"Insufficient planning budget\"))\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 58, in stop\n    raise error\nnovelty_agent_framework.agents.search_planner.SearchPlannerExhaustedError: SearchPlanner failed: {\"attempts\": 3, \"code\": \"planner.compile.invalid\", \"failure_category\": \"generate_strategies\", \"history\": [{\"attempt\": 2, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}, {\"attempt\": 3, \"issues\": [{\"code\": \"required_coverage\", \"message\": \"All paths must cover ['C2', 'C3', 'C4']\", \"path\": \"/strategies/1/root\"}], \"stage\": \"generate_strategies\"}], \"last_error\": \"[{'stage': 'generate_strategies', 'attempt': 3, 'issues': [{'code': 'required_coverage', 'path': '/strategies/1/root', 'message': \\\"All paths must cover ['C2', 'C3', 'C4']\\\"}]}]\", \"novelty_point_id\": \"NP-2\", \"task_id\": \"T-1\", \"terminal_reason\": \"attempt_limit\"}\n",
+        "type": "SearchPlannerExhaustedError"
+      },
+      "finished_at": "2026-11-23T01:43:16.235365+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 1,
+        "point_id": "NP-2",
+        "task_id": "T-1"
+      },
+      "stage_id": "stage_0005",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-11-23T01:42:59.330139+00:00",
+      "status": "FAILED",
+      "validation_result": null
+    },
+    {
+      "duration": 16.905518,
+      "duration_ms": 16905,
+      "error": {
+        "message": "",
+        "stage": "plan_research_task",
+        "timestamp": "2026-11-23T01:43:16.249818+00:00",
+        "tool_call_id": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 1455, in run\n    asyncio.get_running_loop()\nRuntimeError: no running event loop\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 358, in recorded\n    output = await function(state)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/workflows/novelty.py\", line 526, in _plan_research_task\n    plan_value = await async_plan(point, task)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 135, in aplan\n    return await self._plan(point, task, use_async_client=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 453, in _plan\n    return await PlannerHarness(self, point, task, asynchronous=use_async_client).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 184, in run\n    plan = await self.generate(\"generate_strategies\", request, compile_candidate, 0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/core/planner_harness.py\", line 72, in generate\n    output = await method(request) if self.asynchronous else method(request)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 535, in agenerate_strategies\n    return await self._astage(\"strategies\", request)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/src/novelty_agent_framework/agents/search_planner.py\", line 517, in _astage\n    return self._stage_output(name, await client.acomplete(messages, options=options))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/backend/env/model_client.py\", line 613, in acomplete\n    await asyncio.sleep(0.02)\n  File \"/home/lya3106643285/miniconda3/envs/Novelty-web/lib/python3.11/asyncio/tasks.py\", line 649, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError\n",
+        "type": "CancelledError"
+      },
+      "finished_at": "2026-11-23T01:43:16.249440+00:00",
+      "parent_stage_id": null,
+      "scope": {
+        "attempt": 1,
+        "point_id": "NP-3",
+        "task_id": "T-1"
+      },
+      "stage_id": "stage_0006",
+      "stage_name": "plan_research_task",
+      "started_at": "2026-11-23T01:42:59.339628+00:00",
+      "status": "FAILED",
+      "validation_result": null
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "dispatch_research_tasks",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "run_research_task",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "validate_evidence",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "review_evidence",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "validate_synthesis_input",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "check_final_evidence_sufficiency",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "plan_supplement",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "synthesize_report",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "validate_report_integrity",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "persist_report",
+      "started_at": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "duration": null,
+      "duration_ms": null,
+      "error": null,
+      "finished_at": null,
+      "stage_id": null,
+      "stage_name": "render_report",
+      "started_at": null,
+      "status": "NOT_RUN"
+    }
+  ],
+  "tool_calls": []
+}

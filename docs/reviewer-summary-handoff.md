@@ -50,7 +50,7 @@ Harness 复制后继续验证 Card/Work/point/feature 与选中证据的关联�
 
 ## 预算、恢复与报告
 
-- `summary_max_calls=6` 包含菜单、结论和一次格式修复；正常采用需要两次模型调用。
+- `summary_max_calls=12` 包含菜单、结论和一次格式修复；正常采用需要两次模型调用。
 - 一次复核、决定保留或放弃、采用剩余判断、撰写结论通常共四次调用。
 - `summary_max_rechecks=2`、`summary_max_recheck_chars=32000` 和 `summary_timeout_seconds=180` 继续独立控制点级预算。
 - 预算不够不会跳过待完成菜单强行生成裁定；返回失败并记录当前阶段。

@@ -176,7 +176,7 @@ class EvidenceReviewerConfig:
     card_timeout_seconds: float = 240.0
     summary_timeout_seconds: float = 180.0
     summary_input_date: str | None = None
-    summary_max_calls: int = 6
+    summary_max_calls: int = 12
     summary_max_rechecks: int = 2
     summary_max_recheck_chars: int = 32_000
     planner_reading_guidance: bool = True

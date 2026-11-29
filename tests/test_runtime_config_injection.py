@@ -114,11 +114,12 @@ def test_default_runtime_is_english_only_with_expanded_tool_budgets():
         "browser": 3,
         "reader": 26,
     }
-    assert workflow.config.runtime_debug.max_model_calls == 210
+    assert workflow.config.runtime_debug.max_model_calls == 300
+    assert workflow.services.reviewer.config.summary_max_calls == 12
     assert workflow.config.runtime_debug.provider_request_limits_by_stage == {
         "run_research_task": 16, "validate_evidence": 40,
     }
-    assert workflow.services.reviewer.config.max_steps == 14
+    assert workflow.services.reviewer.config.max_steps == 18
     assert workflow.services.reviewer.config.max_tool_calls == 12
     assert workflow.services.reviewer.config.max_total_read_chars == 96_000
 

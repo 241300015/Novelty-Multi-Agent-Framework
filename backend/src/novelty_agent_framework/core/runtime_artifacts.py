@@ -123,7 +123,7 @@ class RuntimeDebugConfig:
     # Default allowance per stage invocation / parallel task, not per run.
     max_physical_provider_requests: int = 48
     provider_request_limits_by_stage: dict[str, int] = dataclasses.field(default_factory=dict)
-    max_model_calls: int = 80
+    max_model_calls: int = 300
     llm_pricing_path: Path = DEFAULT_PRICING_PATH
 
     def __post_init__(self) -> None:

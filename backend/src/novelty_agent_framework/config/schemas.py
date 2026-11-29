@@ -205,12 +205,12 @@ class ReviewerConfig(ConfigModel):
     prompt: str = Field(min_length=1)
     max_cards_per_call: int = Field(gt=0)
     fail_closed: bool = True
-    max_steps: int = Field(default=14, gt=0)
+    max_steps: int = Field(default=18, gt=0)
     max_tool_calls: int = Field(default=12, gt=0)
     max_total_read_chars: int = Field(default=96_000, gt=0)
     card_timeout_seconds: float = Field(default=240, gt=0)
     summary_timeout_seconds: float = Field(default=180, gt=0)
-    summary_max_calls: int = Field(default=6, gt=0)
+    summary_max_calls: int = Field(default=12, gt=0)
     summary_max_rechecks: int = Field(default=2, gt=0)
     summary_max_recheck_chars: int = Field(default=32_000, gt=0)
 
@@ -280,7 +280,7 @@ class RuntimeDebugSettingsConfig(ConfigModel):
         Annotated[str, Field(min_length=1, pattern=r"^\S+$")],
         Annotated[int, Field(gt=0, strict=True)],
     ] = Field(default_factory=dict)
-    max_model_calls: int = Field(default=80, gt=0)
+    max_model_calls: int = Field(default=300, gt=0)
     llm_pricing_path: str | None = None
 
 

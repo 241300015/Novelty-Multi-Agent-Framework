@@ -364,10 +364,10 @@ def build_workflow(
                 fail_closed=bool(reviewer_cfg.get("fail_closed", True)),
                 card_timeout_seconds=float(reviewer_cfg.get("card_timeout_seconds", 240)),
                 summary_timeout_seconds=float(reviewer_cfg.get("summary_timeout_seconds", 180)),
-                summary_max_calls=int(reviewer_cfg.get("summary_max_calls", 6)),
+                summary_max_calls=int(reviewer_cfg.get("summary_max_calls", 12)),
                 summary_max_rechecks=int(reviewer_cfg.get("summary_max_rechecks", 2)),
                 summary_max_recheck_chars=int(reviewer_cfg.get("summary_max_recheck_chars", 32_000)),
-                max_steps=int(reviewer_cfg.get("max_steps", 14)),
+                max_steps=int(reviewer_cfg.get("max_steps", 18)),
                 max_tool_calls=int(reviewer_cfg.get("max_tool_calls", 12)),
                 max_total_read_chars=int(
                     reviewer_cfg.get("max_total_read_chars", 96_000)
@@ -519,7 +519,7 @@ def build_workflow(
                 provider_request_limits_by_stage=dict(
                     raw.get("runtime_debug", {}).get("provider_request_limits_by_stage", {})
                 ),
-                max_model_calls=int(raw.get("runtime_debug", {}).get("max_model_calls", 80)),
+                max_model_calls=int(raw.get("runtime_debug", {}).get("max_model_calls", 300)),
                 llm_pricing_path=Path(
                     raw.get("runtime_debug", {}).get("llm_pricing_path")
                     or RuntimeDebugConfig().llm_pricing_path

@@ -1,0 +1,791 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "1905.02793",
+  "doi": null,
+  "title": "Skin Lesion Classification Using CNNs with Patch-Based Attention and Diagnosis-Guided Loss Weighting",
+  "abstract": "Objective: This work addresses two key problems of skin lesion classification. The first problem is the effective use of high-resolution images with pretrained standard architectures for image classification. The second problem is the high class imbalance encountered in real-world multi-class datasets. Methods: To use high-resolution images, we propose a novel patch-based attention architecture that provides global context between small, high-resolution patches. We modify three pretrained architectures and study the performance of patch-based attention. To counter class imbalance problems, we compare oversampling, balanced batch sampling, and class-specific loss weighting. Additionally, we propose a novel diagnosis-guided loss weighting method which takes the method used for ground-truth annotation into account. Results: Our patch-based attention mechanism outperforms previous methods and improves the mean sensitivity by 7%. Class balancing significantly improves the mean sensitivity and we show that our diagnosis-guided loss weighting method improves the mean sensitivity by 3% over normal loss balancing. Conclusion: The novel patch-based attention mechanism can be integrated into pretrained architectures and provides global context between local patches while outperforming other patch-based methods. Hence, pretrained architectures can be readily used with high-resolution images without downsampling. The new diagnosis-guided loss weighting method outperforms other methods and allows for effective training when facing class imbalance. Significance: The proposed methods improve automatic skin lesion classification. They can be extended to other clinical applications where high-resolution image data and class imbalance are relevant.",
+  "first_date": "2019-05-07",
+  "date_source": "https://arxiv.org/abs/1905.02793v1",
+  "version_url": "https://arxiv.org/html/1905.02793v1",
+  "provenance": [
+    "38120cd929467518132ee4a07b486a4c49cc01ecce8233914a9cbc2c706299a2",
+    "dc0d3e097d745441ef876deb6c35aadad840127fbb09cb4e15c6e015a3af7292"
+  ],
+  "arxiv_first_date": "2019-05-07",
+  "abstract_date": "2019-05-07",
+  "evidence_version": "1905.02793v1",
+  "submission_versions": [
+    "1",
+    "2"
+  ],
+  "first_public_date": "2019-05-07",
+  "eligible": true,
+  "id": "1905.02793",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "R. L. Siegel et al., “Cancer statistics, 2017,” CA: a cancer journal for clinicians , vol. 67, no. 1, pp. 7–30, 2017.",
+      "title": "Cancer statistics, 2017",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Skin cancer is one of the most frequent types of cancer. With 5 million cases reported annually in the United States it is the most widespread type of cancer [ 1 , 2 ] . For skin lesion assessment by experts, dermoscopy has been established as an imaging modality that improves diagnostic performance compared to unaided visual examination [ 3 , 4 ] . Typically, experts rely on subjective evaluation",
+          "marker": "1",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Z. Apalla et al., “Skin cancer: Epidemiology, disease burden, pathophysiology, diagnosis, and therapeutic approaches,” Dermatology and therapy , vol. 7, no. 1, pp. 5–19, 2017.",
+      "title": "Skin cancer: Epidemiology, disease burden, pathophysiology, diagnosis, and therapeutic approaches",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Skin cancer is one of the most frequent types of cancer. With 5 million cases reported annually in the United States it is the most widespread type of cancer [ 1 , 2 ] . For skin lesion assessment by experts, dermoscopy has been established as an imaging modality that improves diagnostic performance compared to unaided visual examination [ 3 , 4 ] . Typically, experts rely on subjective evaluation of s",
+          "marker": "2",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "H. Kittler et al., “Diagnostic accuracy of dermoscopy,” The lancet oncology , vol. 3, no. 3, pp. 159–165, 2002.",
+      "title": "Diagnostic accuracy of dermoscopy",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2002,
+      "contexts": [
+        {
+          "text": "United States it is the most widespread type of cancer [ 1 , 2 ] . For skin lesion assessment by experts, dermoscopy has been established as an imaging modality that improves diagnostic performance compared to unaided visual examination [ 3 , 4 ] . Typically, experts rely on subjective evaluation of skin lesion features. For more systematic diagnosis procedures, rule sets, such as the ”7-point checklist” [ 5 ] and ”ABCD rule” [ 6 ] have been proposed to reduce interobserver v",
+          "marker": "3",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "M. Vestergaard et al., “Dermoscopy compared with naked eye examination for the diagnosis of primary melanoma: a meta-analysis of studies performed in a clinical setting,” British Journal of Dermatology , vol. 159, no. 3, pp. 669–676, 2008.",
+      "title": "Dermoscopy compared with naked eye examination for the diagnosis of primary melanoma: a meta-analysis of studies performed in a clinical setting",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2008,
+      "contexts": [
+        {
+          "text": "ted States it is the most widespread type of cancer [ 1 , 2 ] . For skin lesion assessment by experts, dermoscopy has been established as an imaging modality that improves diagnostic performance compared to unaided visual examination [ 3 , 4 ] . Typically, experts rely on subjective evaluation of skin lesion features. For more systematic diagnosis procedures, rule sets, such as the ”7-point checklist” [ 5 ] and ”ABCD rule” [ 6 ] have been proposed to reduce interobserver varia",
+          "marker": "4",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "G. Argenziano et al., “Epiluminescence microscopy for the diagnosis of doubtful melanocytic skin lesions: comparison of the abcd rule of dermatoscopy and a new 7-point checklist based on pattern analysis,” Archives of Dermatology , vol. 134, no. 12, pp. 1563–1570, 1998.",
+      "title": "Epiluminescence microscopy for the diagnosis of doubtful melanocytic skin lesions: comparison of the abcd rule of dermatoscopy and a new 7-point checklist based on pattern analysis",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1998,
+      "contexts": [
+        {
+          "text": "oves diagnostic performance compared to unaided visual examination [ 3 , 4 ] . Typically, experts rely on subjective evaluation of skin lesion features. For more systematic diagnosis procedures, rule sets, such as the ”7-point checklist” [ 5 ] and ”ABCD rule” [ 6 ] have been proposed to reduce interobserver variability.",
+          "marker": "5",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "more fine-grade distinction of lesions from dermoscopy images has been brought up as a challenge with the publicly available HAM dataset [ 23 ] . The more fine-grained differentiation of lesions is closer to a dermatologists workflow [ 6 , 5 ] which, however, comes with new challenges for skin lesion classification. For adequate assessment of model performance for the multi-class problem, we consider the MC-sensitivity as a key metric. In contrast to other metrics, the MC-sens",
+          "marker": "5",
+          "section": "IV Discussion",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ch where most of the lesion is visible but also puts weight on patches with the lesion border and smaller parts of the lesion. This relates to typical diagnostic criteria where, e.g., streaks at the lesion border are an important feature [ 5 ] . These results indicate that our attention mechanism enables effective global information exchange and focus on the relevant parts of the image.",
+          "marker": "5",
+          "section": "IV Discussion",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "F. Nachbar et al., “The ABCD rule of dermatoscopy: high prospective value in the diagnosis of doubtful melanocytic skin lesions,” Journal of the American Academy of Dermatology , vol. 30, no. 4, pp. 551–559, 1994.",
+      "title": "The ABCD rule of dermatoscopy: high prospective value in the diagnosis of doubtful melanocytic skin lesions",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1994,
+      "contexts": [
+        {
+          "text": "mance compared to unaided visual examination [ 3 , 4 ] . Typically, experts rely on subjective evaluation of skin lesion features. For more systematic diagnosis procedures, rule sets, such as the ”7-point checklist” [ 5 ] and ”ABCD rule” [ 6 ] have been proposed to reduce interobserver variability.",
+          "marker": "6",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ly, more fine-grade distinction of lesions from dermoscopy images has been brought up as a challenge with the publicly available HAM dataset [ 23 ] . The more fine-grained differentiation of lesions is closer to a dermatologists workflow [ 6 , 5 ] which, however, comes with new challenges for skin lesion classification. For adequate assessment of model performance for the multi-class problem, we consider the MC-sensitivity as a key metric. In contrast to other metrics, the MC-",
+          "marker": "6",
+          "section": "IV Discussion",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "A. B. Kimball and J. S. Resneck Jr, “The us dermatology workforce: a specialty remains in shortage,” Journal of the American Academy of Dermatology , vol. 59, no. 5, pp. 741–745, 2008.",
+      "title": "The us dermatology workforce: a specialty remains in shortage",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2008,
+      "contexts": [
+        {
+          "text": "Furthermore, computer-aided diagnosis (CAD) systems have been proposed that also promise to reduce interoberserver variability and address the limited availability of trained experts [ 7 ] . Earlier approaches relied on extraction of handcrafted features to be fed into conventional classifiers [ 8 , 9 ] . More recently, deep learning-based approaches have shown tremendous success in the medical imaging domain [ 10 ] . A st",
+          "marker": "7",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "M. Maragoudakis and I. Maglogiannis, “Skin lesion diagnosis from images using novel ensemble classification techniques,” in Information Technology and Applications in Biomedicine (ITAB), 2010 10th IEEE International Conference on . IEEE, 2010, pp. 1–5.",
+      "title": "Skin lesion diagnosis from images using novel ensemble classification techniques",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "been proposed that also promise to reduce interoberserver variability and address the limited availability of trained experts [ 7 ] . Earlier approaches relied on extraction of handcrafted features to be fed into conventional classifiers [ 8 , 9 ] . More recently, deep learning-based approaches have shown tremendous success in the medical imaging domain [ 10 ] . A straightforward extension to classic feature extraction is to use deep learning for feature extraction combined wi",
+          "marker": "8",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "A. Madooei et al., “Intrinsic melanin and hemoglobin colour components for skin lesion malignancy detection,” in MICCAI . Springer, 2012, pp. 315–322.",
+      "title": "Intrinsic melanin and hemoglobin colour components for skin lesion malignancy detection",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "proposed that also promise to reduce interoberserver variability and address the limited availability of trained experts [ 7 ] . Earlier approaches relied on extraction of handcrafted features to be fed into conventional classifiers [ 8 , 9 ] . More recently, deep learning-based approaches have shown tremendous success in the medical imaging domain [ 10 ] . A straightforward extension to classic feature extraction is to use deep learning for feature extraction combined with c",
+          "marker": "9",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "G. Litjens et al., “A survey on deep learning in medical image analysis,” Medical Image Analysis , vol. 42, pp. 60–88, 2017.",
+      "title": "A survey on deep learning in medical image analysis",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "experts [ 7 ] . Earlier approaches relied on extraction of handcrafted features to be fed into conventional classifiers [ 8 , 9 ] . More recently, deep learning-based approaches have shown tremendous success in the medical imaging domain [ 10 ] . A straightforward extension to classic feature extraction is to use deep learning for feature extraction combined with conventional machine learning methods for skin lesion classification [ 11 , 12 ] . More recent approaches moved to e",
+          "marker": "10",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "N. Codella et al., “Deep learning, sparse coding, and svm for melanoma recognition in dermoscopy images,” in International Workshop on Machine Learning in Medical Imaging . Springer, 2015, pp. 118–126.",
+      "title": "Deep learning, sparse coding, and svm for melanoma recognition in dermoscopy images",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "us success in the medical imaging domain [ 10 ] . A straightforward extension to classic feature extraction is to use deep learning for feature extraction combined with conventional machine learning methods for skin lesion classification [ 11 , 12 ] . More recent approaches moved to end-to-end trainable convolutional neural networks (CNNs) for lesion diagnosis [ 13 , 14 , 15 ] . In addition, multi-modal approaches using clinical images, dermoscopy and meta data have been propos",
+          "marker": "11",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "J. Kawahara et al., “Deep features to classify skin lesions,” in ISBI , 2016, pp. 1397–1400.",
+      "title": "Deep features to classify skin lesions",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "ccess in the medical imaging domain [ 10 ] . A straightforward extension to classic feature extraction is to use deep learning for feature extraction combined with conventional machine learning methods for skin lesion classification [ 11 , 12 ] . More recent approaches moved to end-to-end trainable convolutional neural networks (CNNs) for lesion diagnosis [ 13 , 14 , 15 ] . In addition, multi-modal approaches using clinical images, dermoscopy and meta data have been proposed [",
+          "marker": "12",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "J. Kawahara and G. Hamarneh, “Multi-resolution-tract CNN with hybrid pretrained and skin-lesion trained layers,” in International Workshop on Machine Learning in Medical Imaging . Springer, 2016, pp. 164–171.",
+      "title": "Multi-resolution-tract CNN with hybrid pretrained and skin-lesion trained layers",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "arning for feature extraction combined with conventional machine learning methods for skin lesion classification [ 11 , 12 ] . More recent approaches moved to end-to-end trainable convolutional neural networks (CNNs) for lesion diagnosis [ 13 , 14 , 15 ] . In addition, multi-modal approaches using clinical images, dermoscopy and meta data have been proposed [ 16 ] , as well as a method where segmentation and lesion structure information is incorporated into the system [ 17 ] .",
+          "marker": "13",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "level labels [ 25 ] . Here, multi-resolution crops can be created around the ROI. However, for skin lesion diagnosis, the relevant ROI is not necessarily known as image-level labels are used instead of pixel-level labels. Kawahara et al. [ 13 ] used a two-path CNN with two input resolutions of the entire lesion image. Due to the high image resolution, this requires extensive downsampling or pooling inside the CNN’s high-resolution path which, again, might remove relevant featur",
+          "marker": "13",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "A. R. Lopez et al., “Skin lesion classification from dermoscopic images using deep learning techniques,” in Biomedical Engineering (BioMed), 2017 13th IASTED International Conference on . IEEE, 2017, pp. 49–54.",
+      "title": "Skin lesion classification from dermoscopic images using deep learning techniques",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "g for feature extraction combined with conventional machine learning methods for skin lesion classification [ 11 , 12 ] . More recent approaches moved to end-to-end trainable convolutional neural networks (CNNs) for lesion diagnosis [ 13 , 14 , 15 ] . In addition, multi-modal approaches using clinical images, dermoscopy and meta data have been proposed [ 16 ] , as well as a method where segmentation and lesion structure information is incorporated into the system [ 17 ] . Also,",
+          "marker": "14",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "J. Yang et al., “Clinical skin lesion diagnosis using representations inspired by dermatologist criteria,” in CVPR , vol. 11, 2018.",
+      "title": "Clinical skin lesion diagnosis using representations inspired by dermatologist criteria",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "feature extraction combined with conventional machine learning methods for skin lesion classification [ 11 , 12 ] . More recent approaches moved to end-to-end trainable convolutional neural networks (CNNs) for lesion diagnosis [ 13 , 14 , 15 ] . In addition, multi-modal approaches using clinical images, dermoscopy and meta data have been proposed [ 16 ] , as well as a method where segmentation and lesion structure information is incorporated into the system [ 17 ] . Also, the",
+          "marker": "15",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "J. Kawahara et al., “7-point checklist and skin lesion classification using multi-task multi-modal neural nets,” IEEE Journal of Biomedical and Health Informatics , 2018.",
+      "title": "7-point checklist and skin lesion classification using multi-task multi-modal neural nets",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "] . More recent approaches moved to end-to-end trainable convolutional neural networks (CNNs) for lesion diagnosis [ 13 , 14 , 15 ] . In addition, multi-modal approaches using clinical images, dermoscopy and meta data have been proposed [ 16 ] , as well as a method where segmentation and lesion structure information is incorporated into the system [ 17 ] . Also, the work of Esteva et al. [ 18 ] represents a cornerstone of skin lesion diagnosis as dermatologist-level performanc",
+          "marker": "16",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Second, we consider class imbalance as a key property of multi-class skin lesion datasets that needs to be addressed. While sampling approaches to counter class imbalance have been used for melanoma detection [ 16 ] , there is no systematic analysis of different methods for multi-class skin lesion classification. We consider both balanced sampling and variants of loss weighting based on class frequency. As a part of the analysis, we propose a new di",
+          "marker": "16",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "TABLE I: The size of the three data sets HAM, ”7-point criteria” [ 16 ] (SPC) and the ISIC archive [ 20 ] (ISIC). All three show a highly imbalanced class distribution. The lesion types are melanoma (MEL), melanocytic nevus (NV), basal cell carcinoma (BCC), actinic keratosis (AKIEC), benign keratosis (BKL),",
+          "marker": "16",
+          "section": "II-A Datasets",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We demonstrate the generalizability of our method by also applying the proposed attention mechanism to the 7-point criteria (SPC) dataset [ 16 ] which is based on the dataset presented in [ 22 ] . We match the classes in SPC to the seven HAM classes which leads to some images being dropped if they do not match one of the classes. Also, the dataset does not contain examples for ac",
+          "marker": "16",
+          "section": "II-A Datasets",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "pped if they do not match one of the classes. Also, the dataset does not contain examples for actinic keratosis. Therefore, we train on six classes for experiments with this dataset. We split off a test set with 395 395 images, following [ 16 ] , and train on the remaining 616 616 images. We use the hyperparameters we found with cross-validation on HAM and therefore do not use a validation set with this dataset. We resize the images to 600 × 450 600\\times 450 such that they mat",
+          "marker": "16",
+          "section": "II-A Datasets",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "er three architectures for our experiments. The first baseline model is Inception-V3 [ 19 ] (InceptV3) which is a popular choice for medical image analysis [ 31 ] and has been applied successfully to skin lesion classification tasks [ 18 , 16 ] . This model consists of different Inception modules that process feature maps in parallel with different convolutional paths. The second model is the more recent Densenet-121 (Dense121) which belongs to the group of densely connected CN",
+          "marker": "16",
+          "section": "II-C Baseline Models",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Our attention mechanism learns the importance of patches and might therefore be biased to the particular zoom and manual cropping performed by the curators of HAM. Therefore, we also apply the method to the SPC dataset [ 16 ] , see Table IV . The overall performance is slightly lower than for HAM, likely due to the smaller training set size. Also, some of the images contain artifacts such as a reference grid which might also reduce performance. Still, the rel",
+          "marker": "16",
+          "section": "IV Discussion",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "fine-grained multi-class classification with a highly unbalanced real-world skin lesion dataset such as HAM. So far, dealing with class imbalance has been considered a minor problem that is hardly addressed for skin lesion classification [ 16 ] . However, the imbalance is crucial when considering the MC-sensitivity of a model. This is indicated in Table V where using no measure to counter class imbalance leads to a poor MC-sensitivity. Notably, this effect does not occur in the",
+          "marker": "16",
+          "section": "IV Discussion",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "I. G. Diaz, “Dermaknet: Incorporating the knowledge of dermatologists to convolutional neural networks for skin lesion diagnosis,” IEEE Journal of Biomedical and Health Informatics , 2018.",
+      "title": "Dermaknet: Incorporating the knowledge of dermatologists to convolutional neural networks for skin lesion diagnosis",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "is [ 13 , 14 , 15 ] . In addition, multi-modal approaches using clinical images, dermoscopy and meta data have been proposed [ 16 ] , as well as a method where segmentation and lesion structure information is incorporated into the system [ 17 ] . Also, the work of Esteva et al. [ 18 ] represents a cornerstone of skin lesion diagnosis as dermatologist-level performance was achieved by a CNN. In their work, the authors trained the InceptionV3 architecture [ 19 ] on 130 000 130\\,0",
+          "marker": "17",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "high image resolution, this requires extensive downsampling or pooling inside the CNN’s high-resolution path which, again, might remove relevant features. Also, preliminary lesion segmentation has been used to determine the relevant ROI [ 17 ] . However, this step might cut our relevant parts due to segmentation errors or, depending on lesion size, the ROI might still be too large for conventional CNNs.",
+          "marker": "17",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "A. Esteva et al., “Dermatologist-level classification of skin cancer with deep neural networks,” Nature , vol. 542, no. 7639, p. 115, 2017.",
+      "title": "Dermatologist-level classification of skin cancer with deep neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "modal approaches using clinical images, dermoscopy and meta data have been proposed [ 16 ] , as well as a method where segmentation and lesion structure information is incorporated into the system [ 17 ] . Also, the work of Esteva et al. [ 18 ] represents a cornerstone of skin lesion diagnosis as dermatologist-level performance was achieved by a CNN. In their work, the authors trained the InceptionV3 architecture [ 19 ] on 130 000 130\\,000 clinical images and compared its predi",
+          "marker": "18",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "onsider three architectures for our experiments. The first baseline model is Inception-V3 [ 19 ] (InceptV3) which is a popular choice for medical image analysis [ 31 ] and has been applied successfully to skin lesion classification tasks [ 18 , 16 ] . This model consists of different Inception modules that process feature maps in parallel with different convolutional paths. The second model is the more recent Densenet-121 (Dense121) which belongs to the group of densely connect",
+          "marker": "18",
+          "section": "II-C Baseline Models",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "C. Szegedy et al., “Rethinking the inception architecture for computer vision,” in CVPR , 2016, pp. 2818–2826.",
+      "title": "Rethinking the inception architecture for computer vision",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "d into the system [ 17 ] . Also, the work of Esteva et al. [ 18 ] represents a cornerstone of skin lesion diagnosis as dermatologist-level performance was achieved by a CNN. In their work, the authors trained the InceptionV3 architecture [ 19 ] on 130 000 130\\,000 clinical images and compared its predictions to the assessment of 21 trained dermatologists. While this is a remarkable achievement, the high performance was largely achieved by enormous dataset size with a standard m",
+          "marker": "19",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We consider three architectures for our experiments. The first baseline model is Inception-V3 [ 19 ] (InceptV3) which is a popular choice for medical image analysis [ 31 ] and has been applied successfully to skin lesion classification tasks [ 18 , 16 ] . This model consists of different Inception modules that process feature maps in pa",
+          "marker": "19",
+          "section": "II-C Baseline Models",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "n during training. For evaluation, a center crop that covers 85 % 85\\text{\\,}\\mathrm{\\%} of the image is taken and resized to the model input size. This method is similar to the strategies used for the models SE-RX, Dense121 and InceptV3 [ 19 , 32 , 30 ] and provides a second baseline.",
+          "marker": "19",
+          "section": "II-D Model Input Strategies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "“The International Skin Imaging Collaboration: Melanoma Project,” https://www.isic-archive.com/, accessed: 2018-09-13.",
+      "title": "The International Skin Imaging Collaboration: Melanoma Project",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Previous work on skin lesion diagnosis has been evaluated on different datasets, such as different parts of the ISIC database [ 20 ] which was used for the ISIC 2017: Skin Lesion Analysis Towards Melanoma Detection Challenge [ 21 ] or the Argenziano et al. [ 22 ] dataset. As this limits comparability and reproducibility, the HAM10000 (HAM) dataset has been made public",
+          "marker": "20",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "TABLE I: The size of the three data sets HAM, ”7-point criteria” [ 16 ] (SPC) and the ISIC archive [ 20 ] (ISIC). All three show a highly imbalanced class distribution. The lesion types are melanoma (MEL), melanocytic nevus (NV), basal cell carcinoma (BCC), actinic keratosis (AKIEC), benign keratosis (BKL), dermatofibroma (DF), and vascular",
+          "marker": "20",
+          "section": "II-A Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "N. C. Codella et al., “Skin lesion analysis toward melanoma detection: A challenge at the 2017 international symposium on biomedical imaging (isbi), hosted by the international skin imaging collaboration (isic),” in ISBI , 2018, pp. 168–172.",
+      "title": "Skin lesion analysis toward melanoma detection: A challenge at the 2017 international symposium on biomedical imaging (isbi), hosted by the international skin imaging collaboration (isic)",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Previous work on skin lesion diagnosis has been evaluated on different datasets, such as different parts of the ISIC database [ 20 ] which was used for the ISIC 2017: Skin Lesion Analysis Towards Melanoma Detection Challenge [ 21 ] or the Argenziano et al. [ 22 ] dataset. As this limits comparability and reproducibility, the HAM10000 (HAM) dataset has been made publicly available [ 23 ] . The dataset consists of 10 015 10\\,015 dermoscopic images that can serve as a",
+          "marker": "21",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "G. Argenziano et al., Interactive atlas of dermoscopy. Dermoscopy: a tutorial (Book) and CD-ROM. , 02 2000.",
+      "title": "Dermoscopy: a tutorial (Book) and CD-ROM. , 02 2000",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2000,
+      "contexts": [
+        {
+          "text": "in lesion diagnosis has been evaluated on different datasets, such as different parts of the ISIC database [ 20 ] which was used for the ISIC 2017: Skin Lesion Analysis Towards Melanoma Detection Challenge [ 21 ] or the Argenziano et al. [ 22 ] dataset. As this limits comparability and reproducibility, the HAM10000 (HAM) dataset has been made publicly available [ 23 ] . The dataset consists of 10 015 10\\,015 dermoscopic images that can serve as a benchmark for skin lesion diagn",
+          "marker": "22",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We demonstrate the generalizability of our method by also applying the proposed attention mechanism to the 7-point criteria (SPC) dataset [ 16 ] which is based on the dataset presented in [ 22 ] . We match the classes in SPC to the seven HAM classes which leads to some images being dropped if they do not match one of the classes. Also, the dataset does not contain examples for actinic keratosis. Therefore, we train on six classe",
+          "marker": "22",
+          "section": "II-A Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "P. Tschandl et al., “The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions,” Scientific Data , vol. 5, no. 180161, 2018.",
+      "title": "The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "ed for the ISIC 2017: Skin Lesion Analysis Towards Melanoma Detection Challenge [ 21 ] or the Argenziano et al. [ 22 ] dataset. As this limits comparability and reproducibility, the HAM10000 (HAM) dataset has been made publicly available [ 23 ] . The dataset consists of 10 015 10\\,015 dermoscopic images that can serve as a benchmark for skin lesion diagnosis. HAM was used as a training set for the ISIC 2018 Skin Lesion Diagnosis Challenge where we presented the best approach ba",
+          "marker": "23",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "h is used for hyperparameter tuning ( 5000 5000 training examples, 2500 2500 validation examples). All results are reported for the independent test set. Note that histogram equalization was used by the dataset publishers for some images [ 23 ] . Also, the dataset publishers manually centered the images around the lesion and downsampled and resized them to a resolution of 600 × 450 600\\times 450 . We do not employ any additional preprocessing on the HAM images. We do not compar",
+          "marker": "23",
+          "section": "II-A Datasets",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "largely been focused on the binary decision problem of whether or not to perform a biopsy. Recently, more fine-grade distinction of lesions from dermoscopy images has been brought up as a challenge with the publicly available HAM dataset [ 23 ] . The more fine-grained differentiation of lesions is closer to a dermatologists workflow [ 6 , 5 ] which, however, comes with new challenges for skin lesion classification. For adequate assessment of model performance for the multi-clas",
+          "marker": "23",
+          "section": "IV Discussion",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "N. Gessert et al., “Skin lesion diagnosis using ensembles, unscaled multi-crop evaluation and loss weighting,” arXiv preprint arXiv:1808.01694 , 2018.",
+      "title": "Skin lesion diagnosis using ensembles, unscaled multi-crop evaluation and loss weighting",
+      "arxiv_id": "1808.01694",
+      "doi": null,
+      "year": 1808,
+      "contexts": [
+        {
+          "text": "15 10\\,015 dermoscopic images that can serve as a benchmark for skin lesion diagnosis. HAM was used as a training set for the ISIC 2018 Skin Lesion Diagnosis Challenge where we presented the best approach based on publicly available data [ 24 ] . While previous work mostly focused on the binary decision ”biopsy” or ”no biopsy”, the HAM dataset is well suited for a multi-class lesion classification which comes with new challenges to consider.",
+          "marker": "24",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "5 , 9 , 16 } N_{C}\\in\\{5,9,16\\} where 5 5 covers the four corners and the center and 9 9 and 16 16 are evenly distributed over the image with overlap between patches. This method has been successfully used for skin lesion classification [ 24 ] .",
+          "marker": "24",
+          "section": "II-D Model Input Strategies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "K. Kamnitsas et al., “Efficient multi-scale 3D CNN with fully connected CRF for accurate brain lesion segmentation,” Medical Image Analysis , vol. 36, pp. 61–78, 2017.",
+      "title": "Efficient multi-scale 3D CNN with fully connected CRF for accurate brain lesion segmentation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "grained image information is lost which might be crucial in a medical context. Previously, multi-resolution approaches addressed this problem for segmentation where the region of interest (ROI) is known a priori due to pixel-level labels [ 25 ] . Here, multi-resolution crops can be created around the ROI. However, for skin lesion diagnosis, the relevant ROI is not necessarily known as image-level labels are used instead of pixel-level labels. Kawahara et al. [ 13 ] used a two-p",
+          "marker": "25",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "S. Hoo-Chang et al., “Deep convolutional neural networks for computer-aided detection: Cnn architectures, dataset characteristics and transfer learning,” IEEE Transactions on Medical Imaging , vol. 35, no. 5, p. 1285, 2016.",
+      "title": "Deep convolutional neural networks for computer-aided detection: Cnn architectures, dataset characteristics and transfer learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "tectures from the natural image domain with typically small input sizes ( 224 × 224 224\\times 224 ) can be used. Transfer learning with pretrained models has been proven to substantially increase performance for medical learning problems [ 26 , 27 ] . However, multi-crop evaluation can be challenging as local patches need to be combined in a meaningful way. Simple methods such as averaging and voting treat all patches equally which is problematic for skin lesion classification",
+          "marker": "26",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "N. Tajbakhsh, J. Y. Shin, S. R. Gurudu, R. T. Hurst, C. B. Kendall, M. B. Gotway, and J. Liang, “Convolutional neural networks for medical image analysis: Full training or fine tuning?” IEEE Transactions on Medical Imaging , vol. 35, no. 5, pp. 1299–1312, 2016.",
+      "title": "Convolutional neural networks for medical image analysis: Full training or fine tuning?",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "res from the natural image domain with typically small input sizes ( 224 × 224 224\\times 224 ) can be used. Transfer learning with pretrained models has been proven to substantially increase performance for medical learning problems [ 26 , 27 ] . However, multi-crop evaluation can be challenging as local patches need to be combined in a meaningful way. Simple methods such as averaging and voting treat all patches equally which is problematic for skin lesion classification as th",
+          "marker": "27",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "X. Zhu et al., “Dependency exploitation: a unified CNN-RNN approach for visual emotion recognition,” in Proceedings of the Internal Joint Conference on Artificial Intelligence (IJCAI 2017) , 2017.",
+      "title": "Dependency exploitation: a unified CNN-RNN approach for visual emotion recognition",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "ic for skin lesion classification as the lesion will only cover a part of the image. In the natural image domain, this problem has been approached using recurrent architectures which recover global context between local, spatial features [ 28 , 29 ] . We address this problem with a new patch-based attention method that uses an attention mechanism to learn global context between patches in an end-to-end trainable model. Inspired by channel-wise attention [ 30 ] , we augment an a",
+          "marker": "28",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We compare this approach to global context recovery through recurrent models which has been used previously [ 28 , 29 ] . Here, we place a gated recurrent unit (GRU) [ 35 ] as a replacement for our attention block at the output. The feature vector from each patch is fed into the GRU which learns a combination of these features which is passed to the",
+          "marker": "28",
+          "section": "II-E Local and Global Information Aggregation Strategies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "Z. Li et al., “LSTM-CF: Unifying context modeling and fusion with lstms for RGB-D scene labeling,” in ECCV . Springer, 2016, pp. 541–557.",
+      "title": "LSTM-CF: Unifying context modeling and fusion with lstms for RGB-D scene labeling",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "r skin lesion classification as the lesion will only cover a part of the image. In the natural image domain, this problem has been approached using recurrent architectures which recover global context between local, spatial features [ 28 , 29 ] . We address this problem with a new patch-based attention method that uses an attention mechanism to learn global context between patches in an end-to-end trainable model. Inspired by channel-wise attention [ 30 ] , we augment an archit",
+          "marker": "29",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We compare this approach to global context recovery through recurrent models which has been used previously [ 28 , 29 ] . Here, we place a gated recurrent unit (GRU) [ 35 ] as a replacement for our attention block at the output. The feature vector from each patch is fed into the GRU which learns a combination of these features which is passed to the fully",
+          "marker": "29",
+          "section": "II-E Local and Global Information Aggregation Strategies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "J. Hu et al., “Squeeze-and-excitation networks,” in CVPR , 2018.",
+      "title": "Squeeze-and-excitation networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "spatial features [ 28 , 29 ] . We address this problem with a new patch-based attention method that uses an attention mechanism to learn global context between patches in an end-to-end trainable model. Inspired by channel-wise attention [ 30 ] , we augment an architecture by a simple block that uses attention across patches. The block is flexible and can be plugged into any pretrained standard architecture. In part of this method we propose patch dropout as an effective regula",
+          "marker": "30",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "sition layers in between that reduce the feature map dimension. The third model is the recent SE-Resnext50 (SE-RX) which is based on the multi-path Resnext architecture [ 34 ] and augmented by attention-like feature recalibration modules [ 30 ] . These squeeze and excitation (SE) modules explicitly learn relationships between feature maps which increases representational power over the classic, implicit feature map summation in convolutional layers.",
+          "marker": "30",
+          "section": "II-C Baseline Models",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We consider different strategies to map the images to the standard model input size of 224 × 224 224\\times 224 [ 32 , 30 ] .",
+          "marker": "30",
+          "section": "II-D Model Input Strategies",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "raining. For evaluation, a center crop that covers 85 % 85\\text{\\,}\\mathrm{\\%} of the image is taken and resized to the model input size. This method is similar to the strategies used for the models SE-RX, Dense121 and InceptV3 [ 19 , 32 , 30 ] and provides a second baseline.",
+          "marker": "30",
+          "section": "II-D Model Input Strategies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "G. Litjens, T. Kooi, B. E. Bejnordi, A. A. A. Setio, F. Ciompi, M. Ghafoorian, J. A. van der Laak, B. van Ginneken, and C. I. Sánchez, “A survey on deep learning in medical image analysis,” arXiv preprint arXiv:1702.05747 , 2017.",
+      "title": "A survey on deep learning in medical image analysis",
+      "arxiv_id": "1702.05747",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "We consider three architectures for our experiments. The first baseline model is Inception-V3 [ 19 ] (InceptV3) which is a popular choice for medical image analysis [ 31 ] and has been applied successfully to skin lesion classification tasks [ 18 , 16 ] . This model consists of different Inception modules that process feature maps in parallel with different convolutional paths. The second model is the more",
+          "marker": "31",
+          "section": "II-C Baseline Models",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "G. Huang et al., “Densely connected convolutional networks,” in CVPR , 2017.",
+      "title": "Densely connected convolutional networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "This model consists of different Inception modules that process feature maps in parallel with different convolutional paths. The second model is the more recent Densenet-121 (Dense121) which belongs to the group of densely connected CNNs [ 32 ] . The key idea of this architecture is to reuse all previous layer outputs as the input to each layer. Thus, the result of the l t ​ h l^{th} layer is defined by x l = H ⁡ ( [ x 0 , x 1 , ... , x l − 1 ] ) x_{l}=H([x_{0},x_{1},...,x_{l-1",
+          "marker": "32",
+          "section": "II-C Baseline Models",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We consider different strategies to map the images to the standard model input size of 224 × 224 224\\times 224 [ 32 , 30 ] .",
+          "marker": "32",
+          "section": "II-D Model Input Strategies",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ing training. For evaluation, a center crop that covers 85 % 85\\text{\\,}\\mathrm{\\%} of the image is taken and resized to the model input size. This method is similar to the strategies used for the models SE-RX, Dense121 and InceptV3 [ 19 , 32 , 30 ] and provides a second baseline.",
+          "marker": "32",
+          "section": "II-D Model Input Strategies",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Fig. 2: The proposed architecture, shown for the example of a Densenet [ 32 ] . Both our attention approach and recurrent patch combination are shown. Only one of those is applied at a time. For all tensor shapes, the batch size is omitted. Note that the crops are overlapping. Grey patches indicate our novel patch",
+          "marker": "32",
+          "section": "II-E Local and Global Information Aggregation Strategies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "S. Ioffe and C. Szegedy, “Batch normalization: Accelerating deep network training by reducing internal covariate shift,” in ICML , 2015, pp. 448–456.",
+      "title": "Batch normalization: Accelerating deep network training by reducing internal covariate shift",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": ". Thus, the result of the l t ​ h l^{th} layer is defined by x l = H ⁡ ( [ x 0 , x 1 , ... , x l − 1 ] ) x_{l}=H([x_{0},x_{1},...,x_{l-1}]) where x l x_{l} is a feature map and H H is a mapping including convolutions, batch normalization [ 33 ] and the ReLu activation function. To keep feature map growth bounded, the model is subdivided into blocks with transition layers in between that reduce the feature map dimension. The third model is the recent SE-Resnext50 (SE-RX) which i",
+          "marker": "33",
+          "section": "II-C Baseline Models",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "S. Xie et al., “Aggregated residual transformations for deep neural networks,” in CVPR , 2017, pp. 5987–5995.",
+      "title": "Aggregated residual transformations for deep neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "ure map growth bounded, the model is subdivided into blocks with transition layers in between that reduce the feature map dimension. The third model is the recent SE-Resnext50 (SE-RX) which is based on the multi-path Resnext architecture [ 34 ] and augmented by attention-like feature recalibration modules [ 30 ] . These squeeze and excitation (SE) modules explicitly learn relationships between feature maps which increases representational power over the classic, implicit featur",
+          "marker": "34",
+          "section": "II-C Baseline Models",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "K. Cho et al., “Learning phrase representations using rnn encoder-decoder for statistical machine translation,” in EMNLP , 2014.",
+      "title": "Learning phrase representations using rnn encoder-decoder for statistical machine translation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "We compare this approach to global context recovery through recurrent models which has been used previously [ 28 , 29 ] . Here, we place a gated recurrent unit (GRU) [ 35 ] as a replacement for our attention block at the output. The feature vector from each patch is fed into the GRU which learns a combination of these features which is passed to the fully-connected layer. We considered multi-layer GRUs, bid",
+          "marker": "35",
+          "section": "II-E Local and Global Information Aggregation Strategies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "D. Kingma and J. Ba, “Adam: A method for stochastic optimization,” in ICLR , 2014.",
+      "title": "Adam: A method for stochastic optimization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "During training, we employ online data augmentation. We randomly flip images along both axes and randomly change brightness and saturation. We use a cross-entropy loss function. Stochastic gradient descent is performed with Adam [ 36 ] . We implement our models in PyTorch [ 37 ] . Further implementation details can be found in our publicly available code.",
+          "marker": "36",
+          "section": "II-G Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "A. Paszke et al., “Automatic differentiation in pytorch,” in NIPS-W , 2017.",
+      "title": "Automatic differentiation in pytorch",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "ata augmentation. We randomly flip images along both axes and randomly change brightness and saturation. We use a cross-entropy loss function. Stochastic gradient descent is performed with Adam [ 36 ] . We implement our models in PyTorch [ 37 ] . Further implementation details can be found in our publicly available code.",
+          "marker": "37",
+          "section": "II-G Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "2a2868dd4d8d672e62b0119b9236ee6809dc91054078d27ed61a1373e3737c0e",
+  "material_identity_proof": "versioned_article_navigation"
+}

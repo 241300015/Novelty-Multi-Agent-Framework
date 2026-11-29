@@ -1,0 +1,776 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2010.05337",
+  "doi": null,
+  "title": "DistDGL: Distributed Graph Neural Network Training for Billion-Scale Graphs",
+  "abstract": "Graph neural networks (GNN) have shown great success in learning from graph-structured data. They are widely used in various applications, such as recommendation, fraud detection, and search. In these domains, the graphs are typically large, containing hundreds of millions of nodes and several billions of edges. To tackle this challenge, we develop DistDGL, a system for training GNNs in a mini-batch fashion on a cluster of machines. DistDGL is based on the Deep Graph Library (DGL), a popular GNN development framework. DistDGL distributes the graph and its associated data (initial features and embeddings) across the machines and uses this distribution to derive a computational decomposition by following an owner-compute rule. DistDGL follows a synchronous training approach and allows ego-networks forming the mini-batches to include non-local nodes. To minimize the overheads associated with distributed computations, DistDGL uses a high-quality and light-weight min-cut graph partitioning algorithm along with multiple balancing constraints. This allows it to reduce communication overheads and statically balance the computations. It further reduces the communication by replicating halo nodes and by using sparse embedding updates. The combination of these design choices allows DistDGL to train high-quality models while achieving high parallel efficiency and memory scalability. We demonstrate our optimizations on both inductive and transductive GNN models. Our results show that DistDGL achieves linear speedup without compromising model accuracy and requires only 13 seconds to complete a training epoch for a graph with 100 million nodes and 3 billion edges on a cluster with 16 machines.",
+  "first_date": "2020-10-11",
+  "date_source": "https://arxiv.org/abs/2010.05337v1",
+  "version_url": "https://arxiv.org/html/2010.05337v1",
+  "provenance": [
+    "8b59025133e50e81db2541320f5b3dd4065be4ea4c1933180dcf4794cde963d3",
+    "e520cc6f5457d120c7c4126fac0cadde4e29e7925513801ea6d7f87d6a7d3fc4"
+  ],
+  "arxiv_first_date": "2020-10-11",
+  "abstract_date": "2020-10-11",
+  "evidence_version": "2010.05337v1",
+  "submission_versions": [
+    "1",
+    "2",
+    "3"
+  ],
+  "first_public_date": "2020-10-11",
+  "eligible": true,
+  "id": "2010.05337",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Google, “Freebase data dumps,” https://developers.google.com/freebase/data.",
+      "title": "Freebase data dumps",
+      "arxiv_id": null,
+      "doi": null,
+      "year": null,
+      "contexts": [
+        {
+          "text": "ins billions of nodes. Amazon is selling billions of items and has billions of users, which forms a giant bipartite graph for its recommendation task. Natural language processing tasks take advantage of knowledge graphs, such as Freebase [ 1 ] with 1.9 billion triples.",
+          "marker": "1",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "W. L. Hamilton, R. Ying, and J. Leskovec, “Inductive representation learning on large graphs,” 2017.",
+      "title": "Inductive representation learning on large graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "ust incorporate those depending samples. The number of depending samples usually grows exponentially when exploring more hops of neighbors. This leads to many efforts in designing various sampling algorithms to scale GNNs to large graphs [ 2 , 3 , 4 , 5 , 6 ] . The goal of these methods is to prune the vertex dependency to reduce the computation while still estimating the vertex representation computed by GNN models accurately.",
+          "marker": "2",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "A typical strategy of training a GNN model [ 2 ] follows three steps: (i) sample a set of N N vertices, called target vertices , uniformly at random from the training set; (ii) randomly pick at most K K (called fan-out ) neighbor vertices for each target vertex; (iii) compute the targe",
+          "marker": "2",
+          "section": "II-B Mini-batch training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We benchmark the state-of-the-art GraphSAGE [ 2 ] model on two Open Graph Benchmark (OGB) datasets [ 33 ] shown in Table I . The GraphSAGE model has three layers of hidden size 256; the sampling fan-outs of each layer are 15, 10 and 5. We use a cluster of eight AWS EC2 m5n.24xlarge inst",
+          "marker": "2",
+          "section": "IV Evaluation",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "J. Chen, J. Zhu, and L. Song, “Stochastic training of graph convolutional networks with variance reduction,” arXiv preprint arXiv:1710.10568 , 2017.",
+      "title": "Stochastic training of graph convolutional networks with variance reduction",
+      "arxiv_id": "1710.10568",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "incorporate those depending samples. The number of depending samples usually grows exponentially when exploring more hops of neighbors. This leads to many efforts in designing various sampling algorithms to scale GNNs to large graphs [ 2 , 3 , 4 , 5 , 6 ] . The goal of these methods is to prune the vertex dependency to reduce the computation while still estimating the vertex representation computed by GNN models accurately.",
+          "marker": "3",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "There have been many works regarding to the different strategies to sample graphs for mini-batch training [ 3 , 4 , 24 , 25 , 26 ] . Therefore, a GNN framework needs to be flexible as well as scalable to giant graphs.",
+          "marker": "3",
+          "section": "II-B Mini-batch training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "J. Chen, T. Ma, and C. Xiao, “FastGCN: Fast learning with graph convolutional networks via importance sampling,” in International Conference on Learning Representations , 2018.",
+      "title": "FastGCN: Fast learning with graph convolutional networks via importance sampling",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "rporate those depending samples. The number of depending samples usually grows exponentially when exploring more hops of neighbors. This leads to many efforts in designing various sampling algorithms to scale GNNs to large graphs [ 2 , 3 , 4 , 5 , 6 ] . The goal of these methods is to prune the vertex dependency to reduce the computation while still estimating the vertex representation computed by GNN models accurately.",
+          "marker": "4",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "There have been many works regarding to the different strategies to sample graphs for mini-batch training [ 3 , 4 , 24 , 25 , 26 ] . Therefore, a GNN framework needs to be flexible as well as scalable to giant graphs.",
+          "marker": "4",
+          "section": "II-B Mini-batch training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "W. Huang, T. Zhang, Y. Rong, and J. Huang, “Adaptive sampling towards fast graph representation learning,” CoRR , vol. abs/1809.05343, 2018.",
+      "title": "Adaptive sampling towards fast graph representation learning",
+      "arxiv_id": "1809.05343",
+      "doi": null,
+      "year": 1809,
+      "contexts": [
+        {
+          "text": "ate those depending samples. The number of depending samples usually grows exponentially when exploring more hops of neighbors. This leads to many efforts in designing various sampling algorithms to scale GNNs to large graphs [ 2 , 3 , 4 , 5 , 6 ] . The goal of these methods is to prune the vertex dependency to reduce the computation while still estimating the vertex representation computed by GNN models accurately.",
+          "marker": "5",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "R. Ying, R. He, K. Chen, P. Eksombatchai, W. L. Hamilton, and J. Leskovec, “Graph convolutional neural networks for web-scale recommender systems,” CoRR , vol. abs/1806.01973, 2018.",
+      "title": "Graph convolutional neural networks for web-scale recommender systems",
+      "arxiv_id": "1806.01973",
+      "doi": null,
+      "year": 1806,
+      "contexts": [
+        {
+          "text": "those depending samples. The number of depending samples usually grows exponentially when exploring more hops of neighbors. This leads to many efforts in designing various sampling algorithms to scale GNNs to large graphs [ 2 , 3 , 4 , 5 , 6 ] . The goal of these methods is to prune the vertex dependency to reduce the computation while still estimating the vertex representation computed by GNN models accurately.",
+          "marker": "6",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "G. Malewicz, M. H. Austern, A. J. Bik, J. C. Dehnert, I. Horn, N. Leiser, and G. Czajkowski, “Pregel: A system for large-scale graph processing,” in Proceedings of the 2010 ACM SIGMOD International Conference on Management of Data , ser. SIGMOD ’10, New York, NY, USA, 2010, p. 135–146.",
+      "title": "Pregel: A system for large-scale graph processing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "Unfortunately, current systems cannot effectively address the challenges of distributed GNN training. Previous distributed graph analytical systems [ 7 , 8 , 9 ] are designed for full graph computation expressed in the vertex-centric program paradigm, which is not suitable for GNN mini-batch training. Existing domain-specific frameworks for training GNNs, such as DGL [ 10 ] and PyTorch-Ge",
+          "marker": "7",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "There are many works on distributed graph processing frameworks. Pregel [ 7 ] is one of the first frameworks that adopt message passing and vertex-centric interface to perform basic graph analytics algorithms such as breadth-first search and triangle counting. PowerGraph [ 8 ] adopts vertex cut for graph partition",
+          "marker": "7",
+          "section": "V-C Distributed graph processing",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "J. E. Gonzalez, Y. Low, H. Gu, D. Bickson, and C. Guestrin, “Powergraph: Distributed graph-parallel computation on natural graphs,” in 10th USENIX Symposium on Operating Systems Design and Implementation (OSDI 12) , Nov. 2012.",
+      "title": "Powergraph: Distributed graph-parallel computation on natural graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "Unfortunately, current systems cannot effectively address the challenges of distributed GNN training. Previous distributed graph analytical systems [ 7 , 8 , 9 ] are designed for full graph computation expressed in the vertex-centric program paradigm, which is not suitable for GNN mini-batch training. Existing domain-specific frameworks for training GNNs, such as DGL [ 10 ] and PyTorch-Geomet",
+          "marker": "8",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "d graph processing frameworks. Pregel [ 7 ] is one of the first frameworks that adopt message passing and vertex-centric interface to perform basic graph analytics algorithms such as breadth-first search and triangle counting. PowerGraph [ 8 ] adopts vertex cut for graph partitioning and gather-and-scatter interface for computation. PowerGraph had significant performance improvement overhead Pregel. Gemini [ 30 ] shows that previous distributed graph processing framework has s",
+          "marker": "8",
+          "section": "V-C Distributed graph processing",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "J. Shun and G. E. Blelloch, “Ligra: A lightweight graph processing framework for shared memory,” SIGPLAN Not. , vol. 48, no. 8, p. 135–146, Feb. 2013.",
+      "title": "Ligra: A lightweight graph processing framework for shared memory",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "Unfortunately, current systems cannot effectively address the challenges of distributed GNN training. Previous distributed graph analytical systems [ 7 , 8 , 9 ] are designed for full graph computation expressed in the vertex-centric program paradigm, which is not suitable for GNN mini-batch training. Existing domain-specific frameworks for training GNNs, such as DGL [ 10 ] and PyTorch-Geometric",
+          "marker": "9",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "M. Wang, D. Zheng, Z. Ye, Q. Gan, M. Li, X. Song, J. Zhou, C. Ma, L. Yu, Y. Gai, T. Xiao, T. He, G. Karypis, J. Li, and Z. Zhang, “Deep graph library: A graph-centric, highly-performant package for graph neural networks,” 2019.",
+      "title": "Deep graph library: A graph-centric, highly-performant package for graph neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "lytical systems [ 7 , 8 , 9 ] are designed for full graph computation expressed in the vertex-centric program paradigm, which is not suitable for GNN mini-batch training. Existing domain-specific frameworks for training GNNs, such as DGL [ 10 ] and PyTorch-Geometric [ 11 ] , cannot scale to giant graphs. They were mainly developed for training on a single machine. Although there have been some efforts in building systems for distributed GNN training, they either focus on full b",
+          "marker": "10",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "M. Fey and J. E. Lenssen, “Fast graph representation learning with pytorch geometric,” 2019.",
+      "title": "Fast graph representation learning with pytorch geometric",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "are designed for full graph computation expressed in the vertex-centric program paradigm, which is not suitable for GNN mini-batch training. Existing domain-specific frameworks for training GNNs, such as DGL [ 10 ] and PyTorch-Geometric [ 11 ] , cannot scale to giant graphs. They were mainly developed for training on a single machine. Although there have been some efforts in building systems for distributed GNN training, they either focus on full batch training by partitioning",
+          "marker": "11",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Z. Jia, S. Lin, M. Gao, M. Zaharia, and A. Aiken, “Improving the accuracy, scalability, and performance of graph neural networks with roc,” in Proceedings of Machine Learning and Systems , I. Dhillon, D. Papailiopoulos, and V. Sze, Eds., 2020, vol. 2, pp. 187–198.",
+      "title": "Improving the accuracy, scalability, and performance of graph neural networks with roc",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ed for training on a single machine. Although there have been some efforts in building systems for distributed GNN training, they either focus on full batch training by partitioning graphs to fit the aggregated memory of multiple devices [ 12 , 13 , 14 ] or suffer from the huge network traffic caused by fetching neighbor node data [ 15 , 16 , 17 ] . System architectures [ 18 , 19 , 20 ] proposed for training neural networks for computer vision and natural language processing ar",
+          "marker": "12",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "A few works have been developed to scale GNN training on large graph data in the multi-GPU setting or distributed setting. Some of them [ 12 , 13 , 14 ] perform full graph training on multiple GPUs or distributed memory whose aggregated memory fit the graph data. However, we believe full graph training is an inefficient way to train a GNN model in a large graph data because one",
+          "marker": "12",
+          "section": "V-B Distributed GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "L. Ma, Z. Yang, Y. Miao, J. Xue, M. Wu, L. Zhou, and Y. Dai, “Neugraph: Parallel deep neural network computation on large graphs,” in 2019 USENIX Annual Technical Conference (USENIX ATC 19) , Renton, WA, Jul. 2019, pp. 443–458.",
+      "title": "Neugraph: Parallel deep neural network computation on large graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "r training on a single machine. Although there have been some efforts in building systems for distributed GNN training, they either focus on full batch training by partitioning graphs to fit the aggregated memory of multiple devices [ 12 , 13 , 14 ] or suffer from the huge network traffic caused by fetching neighbor node data [ 15 , 16 , 17 ] . System architectures [ 18 , 19 , 20 ] proposed for training neural networks for computer vision and natural language processing are not",
+          "marker": "13",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "A few works have been developed to scale GNN training on large graph data in the multi-GPU setting or distributed setting. Some of them [ 12 , 13 , 14 ] perform full graph training on multiple GPUs or distributed memory whose aggregated memory fit the graph data. However, we believe full graph training is an inefficient way to train a GNN model in a large graph data because one mode",
+          "marker": "13",
+          "section": "V-B Distributed GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "A. Tripathy, K. Yelick, and A. Buluc, “Reducing communication in graph neural network training,” 2020.",
+      "title": "Reducing communication in graph neural network training",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ining on a single machine. Although there have been some efforts in building systems for distributed GNN training, they either focus on full batch training by partitioning graphs to fit the aggregated memory of multiple devices [ 12 , 13 , 14 ] or suffer from the huge network traffic caused by fetching neighbor node data [ 15 , 16 , 17 ] . System architectures [ 18 , 19 , 20 ] proposed for training neural networks for computer vision and natural language processing are not dire",
+          "marker": "14",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "A few works have been developed to scale GNN training on large graph data in the multi-GPU setting or distributed setting. Some of them [ 12 , 13 , 14 ] perform full graph training on multiple GPUs or distributed memory whose aggregated memory fit the graph data. However, we believe full graph training is an inefficient way to train a GNN model in a large graph data because one model upd",
+          "marker": "14",
+          "section": "V-B Distributed GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "R. Zhu, K. Zhao, H. Yang, W. Lin, C. Zhou, B. Ai, Y. Li, and J. Zhou, “Aligraph: A comprehensive graph neural network platform,” 2019.",
+      "title": "Aligraph: A comprehensive graph neural network platform",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "for distributed GNN training, they either focus on full batch training by partitioning graphs to fit the aggregated memory of multiple devices [ 12 , 13 , 14 ] or suffer from the huge network traffic caused by fetching neighbor node data [ 15 , 16 , 17 ] . System architectures [ 18 , 19 , 20 ] proposed for training neural networks for computer vision and natural language processing are not directly applicable because one critical bottleneck in GNN training is the network traffi",
+          "marker": "15",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Multiple GNN frameworks [ 15 , 16 , 17 ] built by industry adopt distributed mini-batch training. However, none of these frameworks adopt locality-aware graph partitioning and co-locate data and communication. As shown in our experiment, reducing communication is a ke",
+          "marker": "15",
+          "section": "V-B Distributed GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "D. Zhang, X. Huang, Z. Liu, Z. Hu, X. Song, Z. Ge, Z. Zhang, L. Wang, J. Zhou, Y. Shuang, and Y. Qi, “Agl: a scalable system for industrial-purpose graph machine learning,” 2020.",
+      "title": "Agl: a scalable system for industrial-purpose graph machine learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "istributed GNN training, they either focus on full batch training by partitioning graphs to fit the aggregated memory of multiple devices [ 12 , 13 , 14 ] or suffer from the huge network traffic caused by fetching neighbor node data [ 15 , 16 , 17 ] . System architectures [ 18 , 19 , 20 ] proposed for training neural networks for computer vision and natural language processing are not directly applicable because one critical bottleneck in GNN training is the network traffic of",
+          "marker": "16",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Multiple GNN frameworks [ 15 , 16 , 17 ] built by industry adopt distributed mini-batch training. However, none of these frameworks adopt locality-aware graph partitioning and co-locate data and communication. As shown in our experiment, reducing communication is a key to",
+          "marker": "16",
+          "section": "V-B Distributed GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "“Euler github,” https://github.com/alibaba/euler, 2020.",
+      "title": "Euler github",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "buted GNN training, they either focus on full batch training by partitioning graphs to fit the aggregated memory of multiple devices [ 12 , 13 , 14 ] or suffer from the huge network traffic caused by fetching neighbor node data [ 15 , 16 , 17 ] . System architectures [ 18 , 19 , 20 ] proposed for training neural networks for computer vision and natural language processing are not directly applicable because one critical bottleneck in GNN training is the network traffic of fetch",
+          "marker": "17",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We compare the training speed of DistDGL with Euler [ 17 ] , one of the state-of-the-art distributed GNN training frameworks, on four m5n.24xlarge instances. Euler is designed for distributed mini-batch training, but it adopts different parallelization strategy from DistDGL. It parallelizes comp",
+          "marker": "17",
+          "section": "IV-A DistDGL vs. other distributed GNN frameworks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Multiple GNN frameworks [ 15 , 16 , 17 ] built by industry adopt distributed mini-batch training. However, none of these frameworks adopt locality-aware graph partitioning and co-locate data and communication. As shown in our experiment, reducing communication is a key to achie",
+          "marker": "17",
+          "section": "V-B Distributed GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "M. Li, D. G. Andersen, J. W. Park, A. J. Smola, A. Ahmed, V. Josifovski, J. Long, E. J. Shekita, and B.-Y. Su, “Scaling distributed machine learning with the parameter server,” in Proceedings of the 11th USENIX Conference on Operating Systems Design and Implementation , ser. OSDI’14. USA: USENIX Association, 2014, p. 583–598.",
+      "title": "Scaling distributed machine learning with the parameter server",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "r focus on full batch training by partitioning graphs to fit the aggregated memory of multiple devices [ 12 , 13 , 14 ] or suffer from the huge network traffic caused by fetching neighbor node data [ 15 , 16 , 17 ] . System architectures [ 18 , 19 , 20 ] proposed for training neural networks for computer vision and natural language processing are not directly applicable because one critical bottleneck in GNN training is the network traffic of fetching neighbor node data due to",
+          "marker": "18",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ting components depending on DGL’s backend deep learning frameworks (e.g., PyTorch, MXNet and TensorFlow). For example, DistDGL calls the all-reduce primitive when the backend framework is PyTorch [ 27 ] , or resorts to parameter servers [ 18 ] for MXNet and TensorFlow backends.",
+          "marker": "18",
+          "section": "III-A Distributed Training Architecture",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "T. Chilimbi, Y. Suzue, J. Apacible, and K. Kalyanaraman, “Project adam: Building an efficient and scalable deep learning training system,” in 11th USENIX Symposium on Operating Systems Design and Implementation (OSDI 14) , Broomfield, CO, Oct. 2014, pp. 571–582.",
+      "title": "Project adam: Building an efficient and scalable deep learning training system",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "us on full batch training by partitioning graphs to fit the aggregated memory of multiple devices [ 12 , 13 , 14 ] or suffer from the huge network traffic caused by fetching neighbor node data [ 15 , 16 , 17 ] . System architectures [ 18 , 19 , 20 ] proposed for training neural networks for computer vision and natural language processing are not directly applicable because one critical bottleneck in GNN training is the network traffic of fetching neighbor node data due to the v",
+          "marker": "19",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Y. Peng, Y. Zhu, Y. Chen, Y. Bao, B. Yi, C. Lan, C. Wu, and C. Guo, “A generic communication scheduler for distributed dnn training acceleration,” in Proceedings of the 27th ACM Symposium on Operating Systems Principles , ser. SOSP ’19, New York, NY, USA, 2019, p. 16–29.",
+      "title": "A generic communication scheduler for distributed dnn training acceleration",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "full batch training by partitioning graphs to fit the aggregated memory of multiple devices [ 12 , 13 , 14 ] or suffer from the huge network traffic caused by fetching neighbor node data [ 15 , 16 , 17 ] . System architectures [ 18 , 19 , 20 ] proposed for training neural networks for computer vision and natural language processing are not directly applicable because one critical bottleneck in GNN training is the network traffic of fetching neighbor node data due to the vertex",
+          "marker": "20",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "arameter server [ 34 ] is designed to maintain and update the sparse model parameters. Horovod [ 35 ] and Pytorch distributed [ 27 ] uses allreduce to aggregate dense model parameters but does not work for sparse model parameters. BytePs [ 20 ] adopts more sophisticated techniques of overlapping model computation and gradient communication to accelerate dense model parameter updates. Many works reduces the amount of communication by using quantization [ 36 ] or sketching [ 37 ]",
+          "marker": "20",
+          "section": "V-A Distributed DNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "G. Karypis and V. Kumar, “A fast and high quality multilevel scheme for partitioning irregular graphs,” SIAM Journal on Scientific Computing , vol. 20, no. 1, pp. 359–392, 1998.",
+      "title": "A fast and high quality multilevel scheme for partitioning irregular graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1998,
+      "contexts": [
+        {
+          "text": "the same set of machines. To achieve good model accuracy, DistDGL follows a synchronous training approach and allows ego-networks forming the mini-batches to include non-local nodes. To reduce network communication, DistDGL adopts METIS [ 21 ] to partition a graph with minimum edge cut and co-locate data with training computation. In addition, DistDGL deploys multiple load balancing optimizations to tackle the imbalance issue, including multi-constraint partitioning and two-le",
+          "marker": "21",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "DistDGL adopts METIS [ 21 ] to partition a graph. This algorithm assigns densely connected vertices to the same partition to reduce the number of edge cuts between partitions (Figure 4(a) ). After assigning some vertices to a partition, DistDGL assigns all incident",
+          "marker": "21",
+          "section": "III-B Graph Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "J. Gilmer, S. S. Schoenholz, P. F. Riley, O. Vinyals, and G. E. Dahl, “Neural message passing for quantum chemistry,” 2017.",
+      "title": "Neural message passing for quantum chemistry",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "GNNs emerge as a family of neural networks capable of learning a joint representation from both the graph structure and vertex/edge features. Recent studies [ 22 , 23 ] formulate GNN models with message passing , in which vertices broadcast messages to their neighbors and compute their own representation by aggregating received messages.",
+          "marker": "22",
+          "section": "II-A Graph Neural Networks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "P. W. Battaglia, J. B. Hamrick, V. Bapst, A. Sanchez-Gonzalez, V. Zambaldi, M. Malinowski, A. Tacchetti, D. Raposo, A. Santoro, R. Faulkner et al. , “Relational inductive biases, deep learning, and graph networks,” arXiv preprint arXiv:1806.01261 , 2018.",
+      "title": "Relational inductive biases, deep learning, and graph networks",
+      "arxiv_id": "1806.01261",
+      "doi": null,
+      "year": 1806,
+      "contexts": [
+        {
+          "text": "GNNs emerge as a family of neural networks capable of learning a joint representation from both the graph structure and vertex/edge features. Recent studies [ 22 , 23 ] formulate GNN models with message passing , in which vertices broadcast messages to their neighbors and compute their own representation by aggregating received messages.",
+          "marker": "23",
+          "section": "II-A Graph Neural Networks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "D. Zou, Z. Hu, Y. Wang, S. Jiang, Y. Sun, and Q. Gu, “Layer-dependent importance sampling for training deep and large graph convolutional networks,” 2019.",
+      "title": "Layer-dependent importance sampling for training deep and large graph convolutional networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "There have been many works regarding to the different strategies to sample graphs for mini-batch training [ 3 , 4 , 24 , 25 , 26 ] . Therefore, a GNN framework needs to be flexible as well as scalable to giant graphs.",
+          "marker": "24",
+          "section": "II-B Mini-batch training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "W. Huang, T. Zhang, Y. Rong, and J. Huang, “Adaptive sampling towards fast graph representation learning,” 2018.",
+      "title": "Adaptive sampling towards fast graph representation learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "There have been many works regarding to the different strategies to sample graphs for mini-batch training [ 3 , 4 , 24 , 25 , 26 ] . Therefore, a GNN framework needs to be flexible as well as scalable to giant graphs.",
+          "marker": "25",
+          "section": "II-B Mini-batch training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "W.-L. Chiang, X. Liu, S. Si, Y. Li, S. Bengio, and C.-J. Hsieh, “Cluster-gcn,” Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining , Jul 2019. [Online]. Available: http://dx.doi.org/10.1145/3292500.3330925",
+      "title": "Cluster-gcn",
+      "arxiv_id": null,
+      "doi": "10.1145/3292500.3330925",
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "There have been many works regarding to the different strategies to sample graphs for mini-batch training [ 3 , 4 , 24 , 25 , 26 ] . Therefore, a GNN framework needs to be flexible as well as scalable to giant graphs.",
+          "marker": "26",
+          "section": "II-B Mini-batch training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "S. Li, Y. Zhao, R. Varma, O. Salpekar, P. Noordhuis, T. Li, A. Paszke, J. Smith, B. Vaughan, P. Damania et al. , “Pytorch distributed: Experiences on accelerating data parallel training,” arXiv preprint arXiv:2006.15704 , 2020.",
+      "title": "Pytorch distributed: Experiences on accelerating data parallel training",
+      "arxiv_id": "2006.15704",
+      "doi": null,
+      "year": 2006,
+      "contexts": [
+        {
+          "text": "synchronous SGD. DistDGL reuses the existing components depending on DGL’s backend deep learning frameworks (e.g., PyTorch, MXNet and TensorFlow). For example, DistDGL calls the all-reduce primitive when the backend framework is PyTorch [ 27 ] , or resorts to parameter servers [ 18 ] for MXNet and TensorFlow backends.",
+          "marker": "27",
+          "section": "III-A Distributed Training Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "There are many system-related works to optimize distributed deep neural network (DNN) training. The parameter server [ 34 ] is designed to maintain and update the sparse model parameters. Horovod [ 35 ] and Pytorch distributed [ 27 ] uses allreduce to aggregate dense model parameters but does not work for sparse model parameters. BytePs [ 20 ] adopts more sophisticated techniques of overlapping model computation and gradient communication to accelerate dense model pa",
+          "marker": "27",
+          "section": "V-A Distributed DNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "S. Eyerman, W. Heirman, K. D. Bois, J. B. Fryman, and I. Hur, “Many-core graph workload analysis,” in Proceedings of the International Conference for High Performance Computing, Networking, Storage, and Analysis , ser. SC ’18. IEEE Press, 2018.",
+      "title": "Many-core graph workload analysis",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "When deploying these logical components to actual hardware, the first consideration is to reduce the network traffic among machines because graph computation is data intensive [ 28 ] . DistDGL adopts the owner-compute rule (Figure 3 ). The general principle is to dispatch computation to the data owner to reduce network communication. DistDGL first partitions the input graph with a light-weight min-cut graph partition",
+          "marker": "28",
+          "section": "III-A Distributed Training Architecture",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "G. Karypis and V. Kumar, “Multilevel algorithms for multi-constraint graph partitioning,” in Proceedings of the 1998 ACM/IEEE Conference on Supercomputing , USA, 1998, p. 1–13.",
+      "title": "Multilevel algorithms for multi-constraint graph partitioning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1998,
+      "contexts": [
+        {
+          "text": "of batches from each partition per epoch and all batches to have roughly the same size. We formulate this load balancing problem as a multi-constraint partitioning problem, which balances the partitions based on user-defined constraints [ 29 ] . DistDGL takes advantage of the multi-constraint mechanism in METIS to balance training/validation/test vertices/edges in each partition as well as balancing the vertices of different types and the edges incident to the vertices of diff",
+          "marker": "29",
+          "section": "III-B Graph Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "X. Zhu, W. Chen, W. Zheng, and X. Ma, “Gemini: A computation-centric distributed graph processing system,” in 12th USENIX Symposium on Operating Systems Design and Implementation (OSDI 16) , Nov. 2016.",
+      "title": "Gemini: A computation-centric distributed graph processing system",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "developers to identify vertices and edges. Internally, DistDGL uses local vertex IDs and edge IDs to locate vertices and edges in a partition efficiently, which is essential to achieve high system speed as demonstrated by previous works [ 30 ] . To save memory for maintaining the mapping between global IDs and local IDs, DistDGL relabels vertex IDs and edge IDs of the input graph during graph partitioning to ensure that all IDs of core vertices and edges in a partition fall in",
+          "marker": "30",
+          "section": "III-B Graph Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ms such as breadth-first search and triangle counting. PowerGraph [ 8 ] adopts vertex cut for graph partitioning and gather-and-scatter interface for computation. PowerGraph had significant performance improvement overhead Pregel. Gemini [ 30 ] shows that previous distributed graph processing framework has significant overhead in a single machine. It adopts the approach to improve graph computation in a single machine first before optimizing for distributed computation. Even th",
+          "marker": "30",
+          "section": "V-C Distributed graph processing",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "D. Zheng, X. Song, C. Ma, Z. Tan, Z. Ye, J. Dong, H. Xiong, Z. Zhang, and G. Karypis, “Dgl-ke: Training knowledge graph embeddings at scale,” 2020.",
+      "title": "Dgl-ke: Training knowledge graph embeddings at scale",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "In addition to storing the feature data, we design DistDGL’s KVStore to support sparse embedding for training transductive models with learnable vertex embeddings. Examples are knowledge graph embedding models [ 31 ] . In GNN mini-batch training, only a small subset of vertex embeddings are involved in the computation and updated during each iteration. Although almost all deep learning frameworks have off-the-shelf sparse embedding modules, most of t",
+          "marker": "31",
+          "section": "III-C Distributed Key-Value Store",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ex embeddings. Asynchronous SGD updates some of the embeddings in a mini-batch. Concurrent updates from multiple trainers rarely result in conflicts because mini-batches from different trainers run on different embeddings. Previous study [ 31 ] has verified that asynchronous update of sparse embeddings can significantly speed up the training with nearly no accuracy loss.",
+          "marker": "31",
+          "section": "III-E Mini-batch Trainer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "F. Niu, B. Recht, C. Re, and S. J. Wright, “Hogwild!: A lock-free approach to parallelizing stochastic gradient descent,” 2011.",
+      "title": "Hogwild!: A lock-free approach to parallelizing stochastic gradient descent",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2011,
+      "contexts": [
+        {
+          "text": "SGD to update dense model parameters. Synchronous SGD is commonly used to train deep neural network models and usually leads to better model accuracy. We use asynchronous SGD to update the sparse vertex embeddings in the Hogwild fashion [ 32 ] to overlap communication and computation. In a large graph, there are many vertex embeddings. Asynchronous SGD updates some of the embeddings in a mini-batch. Concurrent updates from multiple trainers rarely result in conflicts because m",
+          "marker": "32",
+          "section": "III-E Mini-batch Trainer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "W. Hu, M. Fey, M. Zitnik, Y. Dong, H. Ren, B. Liu, M. Catasta, and J. Leskovec, “Open graph benchmark: Datasets for machine learning on graphs,” arXiv preprint arXiv:2005.00687 , 2020.",
+      "title": "Open graph benchmark: Datasets for machine learning on graphs",
+      "arxiv_id": "2005.00687",
+      "doi": null,
+      "year": 2005,
+      "contexts": [
+        {
+          "text": "TABLE I : Dataset statistics from the Open Graph Benchmark [ 33 ] .",
+          "marker": "33",
+          "section": "IV Evaluation",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We benchmark the state-of-the-art GraphSAGE [ 2 ] model on two Open Graph Benchmark (OGB) datasets [ 33 ] shown in Table I . The GraphSAGE model has three layers of hidden size 256; the sampling fan-outs of each layer are 15, 10 and 5. We use a cluster of eight AWS EC2 m5n.24xlarge instances (96 VCPU, 384GB RAM each) connected by a 100Gbps n",
+          "marker": "33",
+          "section": "IV Evaluation",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "M. Li, D. G. Andersen, J. W. Park, A. J. Smola, A. Ahmed, V. Josifovski, J. Long, E. J. Shekita, and B.-Y. Su, “Scaling distributed machine learning with the parameter server,” in 11th { \\{ USENIX } \\} Symposium on Operating Systems Design and Implementation ( { \\{ OSDI } \\} 14) , 2014, pp. 583–598.",
+      "title": "Scaling distributed machine learning with the parameter server",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "There are many system-related works to optimize distributed deep neural network (DNN) training. The parameter server [ 34 ] is designed to maintain and update the sparse model parameters. Horovod [ 35 ] and Pytorch distributed [ 27 ] uses allreduce to aggregate dense model parameters but does not work for sparse model parameters. BytePs [ 20 ] adopts more sop",
+          "marker": "34",
+          "section": "V-A Distributed DNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "A. Sergeev and M. D. Balso, “Horovod: fast and easy distributed deep learning in tensorflow,” 2018.",
+      "title": "Horovod: fast and easy distributed deep learning in tensorflow",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "There are many system-related works to optimize distributed deep neural network (DNN) training. The parameter server [ 34 ] is designed to maintain and update the sparse model parameters. Horovod [ 35 ] and Pytorch distributed [ 27 ] uses allreduce to aggregate dense model parameters but does not work for sparse model parameters. BytePs [ 20 ] adopts more sophisticated techniques of overlapping model computation and gradient communicati",
+          "marker": "35",
+          "section": "V-A Distributed DNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "F. Seide, H. Fu, J. Droppo, G. Li, and D. Yu, “1-bit stochastic gradient descent and its application to data-parallel distributed training of speech dnns,” in Fifteenth Annual Conference of the International Speech Communication Association , 2014.",
+      "title": "1-bit stochastic gradient descent and its application to data-parallel distributed training of speech dnns",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "parameters. BytePs [ 20 ] adopts more sophisticated techniques of overlapping model computation and gradient communication to accelerate dense model parameter updates. Many works reduces the amount of communication by using quantization [ 36 ] or sketching [ 37 ] . Several recent work focuses on relaxing the synchronization of weights [ 38 , 39 ] in case some workers run slower than others temporally due to some hardware issues. GNN models are composed of multiple operators or",
+          "marker": "36",
+          "section": "V-A Distributed DNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "N. Ivkin, D. Rothchild, E. Ullah, V. Braverman, I. Stoica, and R. Arora, “Communication-efficient distributed sgd with sketching,” 2019.",
+      "title": "Communication-efficient distributed sgd with sketching",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "[ 20 ] adopts more sophisticated techniques of overlapping model computation and gradient communication to accelerate dense model parameter updates. Many works reduces the amount of communication by using quantization [ 36 ] or sketching [ 37 ] . Several recent work focuses on relaxing the synchronization of weights [ 38 , 39 ] in case some workers run slower than others temporally due to some hardware issues. GNN models are composed of multiple operators organized into multipl",
+          "marker": "37",
+          "section": "V-A Distributed DNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib38",
+      "raw": "Q. Ho, J. Cipar, H. Cui, S. Lee, J. K. Kim, P. B. Gibbons, G. A. Gibson, G. Ganger, and E. P. Xing, “More effective distributed ml via a stale synchronous parallel parameter server,” in Advances in neural information processing systems , 2013, pp. 1223–1231.",
+      "title": "More effective distributed ml via a stale synchronous parallel parameter server",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "gradient communication to accelerate dense model parameter updates. Many works reduces the amount of communication by using quantization [ 36 ] or sketching [ 37 ] . Several recent work focuses on relaxing the synchronization of weights [ 38 , 39 ] in case some workers run slower than others temporally due to some hardware issues. GNN models are composed of multiple operators organized into multiple graph convolution network layers shared among all nodes and edges. Thus, GNN t",
+          "marker": "38",
+          "section": "V-A Distributed DNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib39",
+      "raw": "Q. Luo, J. Lin, Y. Zhuo, and X. Qian, “Hop: Heterogeneity-aware decentralized training,” in Proceedings of the Twenty-Fourth International Conference on Architectural Support for Programming Languages and Operating Systems , 2019, pp. 893–907.",
+      "title": "Hop: Heterogeneity-aware decentralized training",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ient communication to accelerate dense model parameter updates. Many works reduces the amount of communication by using quantization [ 36 ] or sketching [ 37 ] . Several recent work focuses on relaxing the synchronization of weights [ 38 , 39 ] in case some workers run slower than others temporally due to some hardware issues. GNN models are composed of multiple operators organized into multiple graph convolution network layers shared among all nodes and edges. Thus, GNN traini",
+          "marker": "39",
+          "section": "V-A Distributed DNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "7f47526a30a249ce0f3c3776182853666b9bcfb53b8792aa992d64c85d27f960",
+  "material_identity_proof": "versioned_article_navigation"
+}

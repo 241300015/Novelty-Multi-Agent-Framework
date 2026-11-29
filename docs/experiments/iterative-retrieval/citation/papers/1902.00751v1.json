@@ -1,0 +1,1017 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "1902.00751",
+  "doi": null,
+  "title": "Parameter-Efficient Transfer Learning for NLP",
+  "abstract": "Fine-tuning large pre-trained models is an effective transfer mechanism in NLP. However, in the presence of many downstream tasks, fine-tuning is parameter inefficient: an entire new model is required for every task. As an alternative, we propose transfer with adapter modules. Adapter modules yield a compact and extensible model; they add only a few trainable parameters per task, and new tasks can be added without revisiting previous ones. The parameters of the original network remain fixed, yielding a high degree of parameter sharing. To demonstrate adapter's effectiveness, we transfer the recently proposed BERT Transformer model to 26 diverse text classification tasks, including the GLUE benchmark. Adapters attain near state-of-the-art performance, whilst adding only a few parameters per task. On GLUE, we attain within 0.4% of the performance of full fine-tuning, adding only 3.6% parameters per task. By contrast, fine-tuning trains 100% of the parameters per task.",
+  "first_date": "2019-02-02",
+  "date_source": "https://arxiv.org/abs/1902.00751v1",
+  "version_url": "https://arxiv.org/html/1902.00751v1",
+  "provenance": [
+    "57f6733f377abef9dbddb06ac94f2f79060895092bf422b115717ee63b91a6ea",
+    "133719c8f50ab0f1889f2c75513e7f8df165c34d2d478c98ed6fb9420e423bfc"
+  ],
+  "arxiv_first_date": "2019-02-02",
+  "abstract_date": "2019-02-02",
+  "evidence_version": "1902.00751v1",
+  "submission_versions": [
+    "1",
+    "2"
+  ],
+  "first_public_date": "2019-02-02",
+  "eligible": true,
+  "id": "1902.00751",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Almeida, T. A., Hidalgo, J. M. G., and Yamakami, A. Contributions to the study of sms spam filtering: New collection and results. In Proceedings of the 11th ACM Symposium on Document Engineering , DocEng ’11, New York, NY, USA, 2011. ACM.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2011,
+      "contexts": [
+        {
+          "text": "complaint database 146667 146667 18333 18333 18334 18334 157 157 1046 1046 catalog.data.gov News aggregator dataset 338349 338349 42294 42294 42294 42294 4 4 57 57 ( Lichman, 2013 ) SMS spam collection 4459 4459 557 557 558 558 2 2 81 81 ( Almeida et al., 2011 )",
+          "marker": "Almeida et al., 2011",
+          "section": "Appendix A Additional text classification tasks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Bengio, Y., Ducharme, R., Vincent, P., and Janvin, C. A neural probabilistic language model. Journal of Machine Learning Research , 2003.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2003,
+      "contexts": [
+        {
+          "text": "Fine-tuning an entire pre-trained model has become a popular alternative to features ( Dai & Le, 2015 ; Howard & Ruder, 2018 ; Radford et al., 2018 ) In NLP, the upstream model is usually a neural language model ( Bengio et al., 2003 ) . Recent state-of-the-art results on question answering ( Rajpurkar et al., 2016 ) and text classification ( Wang et al., 2018 ) have been attained by fine-tuning a Transformer network ( Vaswani et al., 2017 ) with a Masked Language Mode",
+          "marker": "Bengio et al., 2003",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "Bojanowski, P., Grave, E., Joulin, A., and Mikolov, T. Enriching word vectors with subword information. ACL , 2017.",
+      "title": "ACL , 2017",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "ow that pre-trained embeddings of words outperform those trained from scratch. Since the deep-learning era, word embeddings have been widely used, and training strategies these have arisen ( Mikolov et al., 2013 ; Pennington et al., 2014 ; Bojanowski et al., 2017 ) . Embeddings of longer texts, sentences and paragraphs, have also been developed ( Le & Mikolov, 2014 ; Kiros et al., 2015 ; Conneau et al., 2017 ; Cer et al., 2019 ) .",
+          "marker": "Bojanowski et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "Brown, P. F., deSouza, P. V., Mercer, R. L., Pietra, V. J. D., and Lai, J. C. Class-based n-gram models of natural language. Computational Linguistics , 1992.",
+      "title": "Computational Linguistics , 1992",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1992,
+      "contexts": [
+        {
+          "text": "vised), and fed as features to downstream models. In deep networks, these features may also be fine-tuned on the downstream task. Brown clusters, trained on distributional information, are a classic example of pre-trained representations ( Brown et al., 1992 ) . Turian et al. (2010) show that pre-trained embeddings of words outperform those trained from scratch. Since the deep-learning era, word embeddings have been widely used, and training strategies these have arisen ( Mikolov et al., 2013",
+          "marker": "Brown et al., 1992",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Caruana, R. Multitask learning. Machine Learning , 1997.",
+      "title": "Machine Learning , 1997",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1997,
+      "contexts": [
+        {
+          "text": "Multi-task learning (MTL) involves training on tasks simultaneously. Early work shows that sharing network parameters across tasks exploits task regularities, yielding improved performance ( Caruana, 1997 ) . The authors share weights in lower layers of a network, and use specialized higher layers. Many NLP systems have exploited MTL. Some examples include: text processing systems (part of speech, chunking, named entity recognition, etc.) (",
+          "marker": "Caruana, 1997",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "Cer, D., Yang, Y., Kong, S.-y., Hua, N., Limtiaco, N., John, R. S., Constant, N., Guajardo-Cespedes, M., Yuan, S., Tar, C., et al. Universal sentence encoder. arXiv preprint arXiv:1803.11175 , 2018.",
+      "title": "Universal sentence encoder. arXiv preprint arXiv:1803.11175 , 2018",
+      "arxiv_id": "1803.11175",
+      "doi": null,
+      "year": 1803,
+      "contexts": [
+        {
+          "text": "128 999k Lang. model nnlm-en-dim128-with-normalization/1 English-wiki-small 4B 250 1M Skipgram Wiki-words-250-with-normalization/1 English-wiki-big 4B 500 1M Skipgram Wiki-words-500-with-normalization/1 Universal-sentence-encoder - 512 - ( Cer et al., 2018 ) universal-sentence-encoder/2",
+          "marker": "Cer et al., 2018",
+          "section": "Appendix A Additional text classification tasks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "Cer, D., Yang, Y., Kong, S.-y., Hua, N., Limtiaco, N., St. John, R., Constant, N., Guajardo-Cespedes, M., Yuan, S., Tar, C., Strope, B., and Kurzweil, R. Universal sentence encoder for english. In EMNLP , 2019.",
+      "title": "John, R., Constant, N., Guajardo-Cespedes, M., Yuan, S., Tar, C., Strope, B., and Kurzweil, R. Universal sentence encoder for english",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ternative transfer method based on adapter modules ( Rebuffi et al., 2017 ) . Features-based transfer typically involves pre-training real-valued embeddings vectors. These embeddings may be at the word ( Mikolov et al., 2013 ) , sentence ( Cer et al., 2019 ) , or paragraph level ( Le & Mikolov, 2014 ) . The embeddings are then fed to custom downstream models. Instead, fine-tuning involves copying the weights from a pre-trained network and tuning them on the downstream task. Recent work shows",
+          "marker": "Cer et al., 2019",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "se have arisen ( Mikolov et al., 2013 ; Pennington et al., 2014 ; Bojanowski et al., 2017 ) . Embeddings of longer texts, sentences and paragraphs, have also been developed ( Le & Mikolov, 2014 ; Kiros et al., 2015 ; Conneau et al., 2017 ; Cer et al., 2019 ) .",
+          "marker": "Cer et al., 2019",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "Chen, T., Lucic, M., Houlsby, N., and Gelly, S. On self modulation for generative adversarial networks. ICLR , 2019.",
+      "title": "ICLR , 2019",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ongside the layers in the adapter module, we also train new layer normalization parameters per task. This technique, similar to conditional batch normalization ( De Vries et al., 2017 ) , FiLM ( Perez et al., 2018 ) , and self-modulation ( Chen et al., 2019 ) , also yields parameter-efficient adaptation of a network; with only 2 ​ d 2d parameters per layer. However, training the layer normalization parameters alone is insufficient for good performance, see Section 3.4 .",
+          "marker": "Chen et al., 2019",
+          "section": "2.1 Instantiation for Transformer Networks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Choi, E., Hewlett, D., Uszkoreit, J., Polosukhin, I., Lacoste, A., and Berant, J. Coarse-to-fine question answering for long documents. In ACL , 2017.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "speech, chunking, named entity recognition, etc.) ( Collobert & Weston, 2008 ) , multilingual models ( Huang et al., 2013 ) , semantic parsing ( Peng et al., 2017 ) , machine translation ( Johnson et al., 2017 ) , and question answering ( Choi et al., 2017 ) . MTL yields a single model to solve all problems. However, unlike our adapters, MTL requires simultaneous access to all of the tasks during training.",
+          "marker": "Choi et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "Collobert, R. and Weston, J. A unified architecture for natural language processing: Deep neural networks with multitask learning. In ICML , 2008.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2008,
+      "contexts": [
+        {
+          "text": ") . The authors share weights in lower layers of a network, and use specialized higher layers. Many NLP systems have exploited MTL. Some examples include: text processing systems (part of speech, chunking, named entity recognition, etc.) ( Collobert & Weston, 2008 ) , multilingual models ( Huang et al., 2013 ) , semantic parsing ( Peng et al., 2017 ) , machine translation ( Johnson et al., 2017 ) , and question answering ( Choi et al., 2017 ) . MTL yields a single model to solve all problems. Howeve",
+          "marker": "Collobert & Weston, 2008",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Conneau, A., Kiela, D., Schwenk, H., Barrault, L., and Bordes, A. Supervised learning of universal sentence representations from natural language inference data. In EMNLP , 2017.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "training strategies these have arisen ( Mikolov et al., 2013 ; Pennington et al., 2014 ; Bojanowski et al., 2017 ) . Embeddings of longer texts, sentences and paragraphs, have also been developed ( Le & Mikolov, 2014 ; Kiros et al., 2015 ; Conneau et al., 2017 ; Cer et al., 2019 ) .",
+          "marker": "Conneau et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Dai, A. M. and Le, Q. V. Semi-supervised sequence learning. In NIPS . 2015.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "Transfer from pre-trained models yields strong performance on many NLP tasks ( Dai & Le, 2015 ; Howard & Ruder, 2018 ; Radford et al., 2018 ) . Recently, BERT, a Transformer network trained on large text corpora with an unsupervised loss, attained state-of-the-art performance on text classification and extractive question answering",
+          "marker": "Dai & Le, 2015",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Fine-tuning an entire pre-trained model has become a popular alternative to features ( Dai & Le, 2015 ; Howard & Ruder, 2018 ; Radford et al., 2018 ) In NLP, the upstream model is usually a neural language model ( Bengio et al., 2003 ) . Recent state-of-the-art results on question answering ( Rajpurkar et al., 2016 ) and text classificatio",
+          "marker": "Dai & Le, 2015",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "De Vries, H., Strub, F., Mary, J., Larochelle, H., Pietquin, O., and Courville, A. C. Modulating early visual processing by language. In NIPS , 2017.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Alongside the layers in the adapter module, we also train new layer normalization parameters per task. This technique, similar to conditional batch normalization ( De Vries et al., 2017 ) , FiLM ( Perez et al., 2018 ) , and self-modulation ( Chen et al., 2019 ) , also yields parameter-efficient adaptation of a network; with only 2 ​ d 2d parameters per layer. However, training the layer normalization parameters alone is i",
+          "marker": "De Vries et al., 2017",
+          "section": "2.1 Instantiation for Transformer Networks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "Deng, J., Dong, W., Socher, R., jia Li, L., Li, K., and Fei-fei, L. Imagenet: A large-scale hierarchical image database. In In CVPR , 2009.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2009,
+      "contexts": [
+        {
+          "text": "Fine-tuning models pre-trained on ImageNet ( Deng et al., 2009 ) is ubiquitous when building image recognition models ( Yosinski et al., 2014 ; Huh et al., 2016 ) . This technique attains state-of-the-art performance on many vision tasks, including classification ( Kornblith et al., 2018 ) , fine-grai",
+          "marker": "Deng et al., 2009",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K. Bert: Pre-training of deep bidirectional transformers for language understanding. arXiv preprint arXiv:1810.04805 , 2018.",
+      "title": null,
+      "arxiv_id": "1810.04805",
+      "doi": null,
+      "year": 1810,
+      "contexts": [
+        {
+          "text": "Ruder, 2018 ; Radford et al., 2018 ) . Recently, BERT, a Transformer network trained on large text corpora with an unsupervised loss, attained state-of-the-art performance on text classification and extractive question answering datasets ( Devlin et al., 2018 ) .",
+          "marker": "Devlin et al., 2018",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "tantiate adapter-based tuning for text Transformers. These models attain state-of-the-art performance in many NLP tasks, including translation, extractive QA, and text classification problems ( Vaswani et al., 2017 ; Radford et al., 2018 ; Devlin et al., 2018 ) . We consider the standard Transformer architecture, as proposed in Vaswani et al. (2017) .",
+          "marker": "Devlin et al., 2018",
+          "section": "2.1 Instantiation for Transformer Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We use the public, pre-trained BERT Transformer network as our base model. To perform classification with BERT, we take the approach presented in Devlin et al. (2018) . The first token in each sequence is a special “classification token”. We attach a linear layer to the embedding of this token to predict the class label.",
+          "marker": "Devlin et al. (2018)",
+          "section": "3.1 Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Our training procedure follows Devlin et al. (2018) . We optimize using Adam ( Kingma & Ba, 2014 ) , whose learning rate is increased linearly over the first 10 % 10\\% of the steps, and then decayed linearly to zero. All training runs are performed on 4 4 Google Cloud TPUs with a batch size",
+          "marker": "Devlin et al. (2018)",
+          "section": "3.1 Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We first evaluate on GLUE. 2 2 2 We omit WNLI as in Devlin et al. (2018) because the no current algorithm beats the baseline of predicting the majority class. For these datasets, we transfer from the pre-trained BERT LARGE model, which contains 24 24 layers, and a total of 330 330 M parameters, see Devlin et al",
+          "marker": "Devlin et al. (2018)",
+          "section": "3.2 GLUE benchmark",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "t al. (2018) because the no current algorithm beats the baseline of predicting the majority class. For these datasets, we transfer from the pre-trained BERT LARGE model, which contains 24 24 layers, and a total of 330 330 M parameters, see Devlin et al. (2018) for details. We perform a small hyperparameter sweep for adapter tuning: We sweep learning rates in { 3 ⋅ 10 − 5 , 3 ⋅ 10 − 4 , 3 ⋅ 10 − 3 } \\{3\\cdot 10^{-5},3\\cdot 10^{-4},3\\cdot 10^{-3}\\} , and number of epochs in { 3 , 20 } \\{3,20\\} . W",
+          "marker": "Devlin et al. (2018)",
+          "section": "3.2 GLUE benchmark",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "56 } \\{8,64,256\\} . The adapter size is the only adapter-specific hyperparameter that we tune. Finally, due to training instability, we rerun 5 5 times with different random seeds and select the best model on the validation set, similar to Devlin et al. (2018) .",
+          "marker": "Devlin et al. (2018)",
+          "section": "3.2 GLUE benchmark",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "nt state-of-the-art results on question answering ( Rajpurkar et al., 2016 ) and text classification ( Wang et al., 2018 ) have been attained by fine-tuning a Transformer network ( Vaswani et al., 2017 ) with a Masked Language Model loss ( Devlin et al., 2018 ) . Performance aside, an advantage of fine-tuning is that it does not require task-specific model design, unlike representation-based transfer. However, vanilla fine-tuning does require a new set of network weights for every new task.",
+          "marker": "Devlin et al., 2018",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "French, R. M. Catastrophic forgetting in connectionist networks. Trends in cognitive sciences , 1999.",
+      "title": "Trends in cognitive sciences , 1999",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1999,
+      "contexts": [
+        {
+          "text": "tasks, which adapter-based tuning does not require. Continual learning systems aim to learn from an endless stream of tasks. This paradigm is challenging because networks forget previous tasks after re-training ( McCloskey & Cohen, 1989 ; French, 1999 ) . Adapters differ in that the tasks to not interact and the shared parameters are frozen. This means that the model has perfect memory of previous tasks using a small number of task-specific parameters.",
+          "marker": "French, 1999",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "elong, learning algorithms aim to learn from a sequence of tasks ( Thrun, 1998 ) . However, when re-trained, deep networks tend to forget how to perform previous tasks; a challenge termed catastrophic forgetting ( McCloskey & Cohen, 1989 ; French, 1999 ) . Techniques have been proposed to mitigate forgetting ( Kirkpatrick et al., 2017 ; Zenke et al., 2017 ) , however, unlike for adapters, the memory is still imperfect. Progressive Networks avoid forgetting by instantiating a new network",
+          "marker": "French, 1999",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Girshick, R., Donahue, J., Darrell, T., and Malik, J. Rich feature hierarchies for accurate object detection and semantic segmentation. In CVPR , 2014.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": ") . This technique attains state-of-the-art performance on many vision tasks, including classification ( Kornblith et al., 2018 ) , fine-grained classifcation ( Hermans et al., 2017 ) , segmentation ( Long et al., 2015 ) , and detection ( Girshick et al., 2014 ) .",
+          "marker": "Girshick et al., 2014",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "He, K., Zhang, X., Ren, S., and Sun, J. Deep residual learning for image recognition. In CVPR , 2016.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": ", convolutional adapter modules have been studied ( Rebuffi et al., 2017 ; Rebuffi et al., 2018 ; Rosenfeld & Tsotsos, 2018 ) . These works perform incremental learning in multiple domains by adding small convolutional layers to a ResNet ( He et al., 2016 ) or VGG net ( Simonyan & Zisserman, 2014 ) . Adapter size is limited using 1 × 1 1\\times 1 convolutions, whilst the original networks typically use 3 × 3 3\\times 3 . This yields 11 % 11\\% increase in overall model size per task. Since the",
+          "marker": "He et al., 2016",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Hermans, A., Beyer, L., and Leibe, B. In Defense of the Triplet Loss for Person Re-Identification. arXiv preprint arXiv:1703.07737 , 2017.",
+      "title": null,
+      "arxiv_id": "1703.07737",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "n building image recognition models ( Yosinski et al., 2014 ; Huh et al., 2016 ) . This technique attains state-of-the-art performance on many vision tasks, including classification ( Kornblith et al., 2018 ) , fine-grained classifcation ( Hermans et al., 2017 ) , segmentation ( Long et al., 2015 ) , and detection ( Girshick et al., 2014 ) .",
+          "marker": "Hermans et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Howard, J. and Ruder, S. Universal language model fine-tuning for text classification. In ACL , 2018.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Transfer from pre-trained models yields strong performance on many NLP tasks ( Dai & Le, 2015 ; Howard & Ruder, 2018 ; Radford et al., 2018 ) . Recently, BERT, a Transformer network trained on large text corpora with an unsupervised loss, attained state-of-the-art performance on text classification and extractive question answering datasets ( Devlin et a",
+          "marker": "Howard & Ruder, 2018",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "custom downstream models. Instead, fine-tuning involves copying the weights from a pre-trained network and tuning them on the downstream task. Recent work shows that fine-tuning often enjoys better performance than feature-based transfer ( Howard & Ruder, 2018 ) .",
+          "marker": "Howard & Ruder, 2018",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "r effect than those on higher layers. This indicates that the strong performance of adapters might come from the way it prioritizes automatically the top layers. Indeed, the strategy to focus on the upper layers is popular in fine-tuning ( Howard & Ruder, 2018 ) . One possible intuition is that lower layers of the network extract lower-level features that are shared among tasks, while the higher layers build features that are unique to different tasks. This is related to our observation that for",
+          "marker": "Howard & Ruder, 2018",
+          "section": "3.5 Analysis and Discussion",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Fine-tuning an entire pre-trained model has become a popular alternative to features ( Dai & Le, 2015 ; Howard & Ruder, 2018 ; Radford et al., 2018 ) In NLP, the upstream model is usually a neural language model ( Bengio et al., 2003 ) . Recent state-of-the-art results on question answering ( Rajpurkar et al., 2016 ) and text classification ( Wang et al., 2018 )",
+          "marker": "Howard & Ruder, 2018",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "Huang, J.-T., Li, J., Yu, D., Deng, L., and Gong, Y. Cross-language knowledge transfer using multilingual deep neural network with shared hidden layers. In ICASSP , 2013.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "network, and use specialized higher layers. Many NLP systems have exploited MTL. Some examples include: text processing systems (part of speech, chunking, named entity recognition, etc.) ( Collobert & Weston, 2008 ) , multilingual models ( Huang et al., 2013 ) , semantic parsing ( Peng et al., 2017 ) , machine translation ( Johnson et al., 2017 ) , and question answering ( Choi et al., 2017 ) . MTL yields a single model to solve all problems. However, unlike our adapters, MTL requires simultan",
+          "marker": "Huang et al., 2013",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "Huh, M., Agrawal, P., and Efros, A. A. What makes imagenet good for transfer learning? arXiv preprint arXiv:1608.08614 , 2016.",
+      "title": null,
+      "arxiv_id": "1608.08614",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Fine-tuning models pre-trained on ImageNet ( Deng et al., 2009 ) is ubiquitous when building image recognition models ( Yosinski et al., 2014 ; Huh et al., 2016 ) . This technique attains state-of-the-art performance on many vision tasks, including classification ( Kornblith et al., 2018 ) , fine-grained classifcation ( Hermans et al., 2017 ) , segmentation ( Long et al., 2015 ) , and detection (",
+          "marker": "Huh et al., 2016",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Johnson, M., Schuster, M., Le, Q. V., Krikun, M., Wu, Y., Chen, Z., Thorat, N., Viégas, F., Wattenberg, M., Corrado, G., Hughes, M., and Dean, J. Google’s multilingual neural machine translation system: Enabling zero-shot translation. ACL , 2017.",
+      "title": "ACL , 2017",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "examples include: text processing systems (part of speech, chunking, named entity recognition, etc.) ( Collobert & Weston, 2008 ) , multilingual models ( Huang et al., 2013 ) , semantic parsing ( Peng et al., 2017 ) , machine translation ( Johnson et al., 2017 ) , and question answering ( Choi et al., 2017 ) . MTL yields a single model to solve all problems. However, unlike our adapters, MTL requires simultaneous access to all of the tasks during training.",
+          "marker": "Johnson et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Kingma, D. and Ba, J. Adam: A method for stochastic optimization. ICLR , 2014.",
+      "title": "ICLR , 2014",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "Our training procedure follows Devlin et al. (2018) . We optimize using Adam ( Kingma & Ba, 2014 ) , whose learning rate is increased linearly over the first 10 % 10\\% of the steps, and then decayed linearly to zero. All training runs are performed on 4 4 Google Cloud TPUs with a batch size of 32 32 . For each dataset and algorithm, w",
+          "marker": "Kingma & Ba, 2014",
+          "section": "3.1 Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "Kirkpatrick, J., Pascanu, R., Rabinowitz, N., Veness, J., Desjardins, G., Rusu, A. A., Milan, K., Quan, J., Ramalho, T., Grabska-Barwinska, A., et al. Overcoming catastrophic forgetting in neural networks. PNAS , 2017.",
+      "title": "Overcoming catastrophic forgetting in neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": ", 1998 ) . However, when re-trained, deep networks tend to forget how to perform previous tasks; a challenge termed catastrophic forgetting ( McCloskey & Cohen, 1989 ; French, 1999 ) . Techniques have been proposed to mitigate forgetting ( Kirkpatrick et al., 2017 ; Zenke et al., 2017 ) , however, unlike for adapters, the memory is still imperfect. Progressive Networks avoid forgetting by instantiating a new network “column” for each task ( Rusu et al., 2016 ) . However, the number of parameters gro",
+          "marker": "Kirkpatrick et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "Kiros, R., Zhu, Y., Salakhutdinov, R. R., Zemel, R., Urtasun, R., Torralba, A., and Fidler, S. Skip-thought vectors. In NIPS . 2015.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "een widely used, and training strategies these have arisen ( Mikolov et al., 2013 ; Pennington et al., 2014 ; Bojanowski et al., 2017 ) . Embeddings of longer texts, sentences and paragraphs, have also been developed ( Le & Mikolov, 2014 ; Kiros et al., 2015 ; Conneau et al., 2017 ; Cer et al., 2019 ) .",
+          "marker": "Kiros et al., 2015",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "Kornblith, S., Shlens, J., and Le, Q. V. Do better imagenet models transfer better? arXiv preprint arXiv:1805.08974 , 2018.",
+      "title": null,
+      "arxiv_id": "1805.08974",
+      "doi": null,
+      "year": 1805,
+      "contexts": [
+        {
+          "text": "ined on ImageNet ( Deng et al., 2009 ) is ubiquitous when building image recognition models ( Yosinski et al., 2014 ; Huh et al., 2016 ) . This technique attains state-of-the-art performance on many vision tasks, including classification ( Kornblith et al., 2018 ) , fine-grained classifcation ( Hermans et al., 2017 ) , segmentation ( Long et al., 2015 ) , and detection ( Girshick et al., 2014 ) .",
+          "marker": "Kornblith et al., 2018",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "Lang, K. Newsweeder: Learning to filter netnews. In ICML , 1995.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1995,
+      "contexts": [
+        {
+          "text": "Dataset Train examples Validation examples Test examples Classes Avg text length Reference 20 newsgroups 15076 15076 1885 1885 1885 1885 20 20 1903 1903 ( Lang, 1995 ) Crowdflower airline 11712 11712 1464 1464 1464 1464 3 3 104 104 crowdflower.com Crowdflower corporate messaging 2494 2494 312 312 312 312 4 4 121 121 crowdflower.com Crowdflower disasters 8688 8688 1086 1086 1086 1086 2 2 101 101 crowdfl",
+          "marker": "Lang, 1995",
+          "section": "Appendix A Additional text classification tasks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "Le, Q. and Mikolov, T. Distributed representations of sentences and documents. In ICML , 2014.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "modules ( Rebuffi et al., 2017 ) . Features-based transfer typically involves pre-training real-valued embeddings vectors. These embeddings may be at the word ( Mikolov et al., 2013 ) , sentence ( Cer et al., 2019 ) , or paragraph level ( Le & Mikolov, 2014 ) . The embeddings are then fed to custom downstream models. Instead, fine-tuning involves copying the weights from a pre-trained network and tuning them on the downstream task. Recent work shows that fine-tuning often enjoys better perfor",
+          "marker": "Le & Mikolov, 2014",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ord embeddings have been widely used, and training strategies these have arisen ( Mikolov et al., 2013 ; Pennington et al., 2014 ; Bojanowski et al., 2017 ) . Embeddings of longer texts, sentences and paragraphs, have also been developed ( Le & Mikolov, 2014 ; Kiros et al., 2015 ; Conneau et al., 2017 ; Cer et al., 2019 ) .",
+          "marker": "Le & Mikolov, 2014",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "Lichman, M. UCI machine learning repository, 2013.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "erformance 3961 3961 495 495 496 496 2 2 305 305 crowdflower.com Customer complaint database 146667 146667 18333 18333 18334 18334 157 157 1046 1046 catalog.data.gov News aggregator dataset 338349 338349 42294 42294 42294 42294 4 4 57 57 ( Lichman, 2013 ) SMS spam collection 4459 4459 557 557 558 558 2 2 81 81 ( Almeida et al., 2011 )",
+          "marker": "Lichman, 2013",
+          "section": "Appendix A Additional text classification tasks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "Long, J., Shelhamer, E., and Darrell, T. Fully convolutional networks for semantic segmentation. In CVPR , 2015.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "sinski et al., 2014 ; Huh et al., 2016 ) . This technique attains state-of-the-art performance on many vision tasks, including classification ( Kornblith et al., 2018 ) , fine-grained classifcation ( Hermans et al., 2017 ) , segmentation ( Long et al., 2015 ) , and detection ( Girshick et al., 2014 ) .",
+          "marker": "Long et al., 2015",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "McCann, B., Bradbury, J., Xiong, C., and Socher, R. Learned in translation: Contextualized word vectors. In Guyon, I., Luxburg, U. V., Bengio, S., Wallach, H., Fergus, R., Vishwanathan, S., and Garnett, R. (eds.), NIPS . 2017.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "To encode context in these representations, features are extracted from internal representations of sequence models, such as MT systems ( McCann et al., 2017 ) , and BiLSTM language models, as used in ELMo ( Peters et al., 2018 ) . As with adapters, ELMo exploits the layers other than the top layer of a pre-trained network. However, this strategy only reads from the inner layers. In contrast, a",
+          "marker": "McCann et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "McCloskey, M. and Cohen, N. J. Catastrophic interference in connectionist networks: The sequential learning problem. In Psychology of learning and motivation . 1989.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1989,
+      "contexts": [
+        {
+          "text": "simultaneous access to all tasks, which adapter-based tuning does not require. Continual learning systems aim to learn from an endless stream of tasks. This paradigm is challenging because networks forget previous tasks after re-training ( McCloskey & Cohen, 1989 ; French, 1999 ) . Adapters differ in that the tasks to not interact and the shared parameters are frozen. This means that the model has perfect memory of previous tasks using a small number of task-specific parameters.",
+          "marker": "McCloskey & Cohen, 1989",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "raining, continual, or lifelong, learning algorithms aim to learn from a sequence of tasks ( Thrun, 1998 ) . However, when re-trained, deep networks tend to forget how to perform previous tasks; a challenge termed catastrophic forgetting ( McCloskey & Cohen, 1989 ; French, 1999 ) . Techniques have been proposed to mitigate forgetting ( Kirkpatrick et al., 2017 ; Zenke et al., 2017 ) , however, unlike for adapters, the memory is still imperfect. Progressive Networks avoid forgetting by instantiating",
+          "marker": "McCloskey & Cohen, 1989",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., and Dean, J. Distributed representations of words and phrases and their compositionality. In NIPS . 2013.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "er and fine-tuning. We present an alternative transfer method based on adapter modules ( Rebuffi et al., 2017 ) . Features-based transfer typically involves pre-training real-valued embeddings vectors. These embeddings may be at the word ( Mikolov et al., 2013 ) , sentence ( Cer et al., 2019 ) , or paragraph level ( Le & Mikolov, 2014 ) . The embeddings are then fed to custom downstream models. Instead, fine-tuning involves copying the weights from a pre-trained network and tuning them on the do",
+          "marker": "Mikolov et al., 2013",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "( Brown et al., 1992 ) . Turian et al. (2010) show that pre-trained embeddings of words outperform those trained from scratch. Since the deep-learning era, word embeddings have been widely used, and training strategies these have arisen ( Mikolov et al., 2013 ; Pennington et al., 2014 ; Bojanowski et al., 2017 ) . Embeddings of longer texts, sentences and paragraphs, have also been developed ( Le & Mikolov, 2014 ; Kiros et al., 2015 ; Conneau et al., 2017 ; Cer et al., 2019 ) .",
+          "marker": "Mikolov et al., 2013",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "Peng, H., Thomson, S., and Smith, N. A. Deep multitask learning for semantic dependency parsing. In ACL , 2017.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": ". Many NLP systems have exploited MTL. Some examples include: text processing systems (part of speech, chunking, named entity recognition, etc.) ( Collobert & Weston, 2008 ) , multilingual models ( Huang et al., 2013 ) , semantic parsing ( Peng et al., 2017 ) , machine translation ( Johnson et al., 2017 ) , and question answering ( Choi et al., 2017 ) . MTL yields a single model to solve all problems. However, unlike our adapters, MTL requires simultaneous access to all of the tasks during tr",
+          "marker": "Peng et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "Pennington, J., Socher, R., and Manning, C. Glove: Global vectors for word representation. In EMNLP , 2014.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": ". Turian et al. (2010) show that pre-trained embeddings of words outperform those trained from scratch. Since the deep-learning era, word embeddings have been widely used, and training strategies these have arisen ( Mikolov et al., 2013 ; Pennington et al., 2014 ; Bojanowski et al., 2017 ) . Embeddings of longer texts, sentences and paragraphs, have also been developed ( Le & Mikolov, 2014 ; Kiros et al., 2015 ; Conneau et al., 2017 ; Cer et al., 2019 ) .",
+          "marker": "Pennington et al., 2014",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "Perez, E., Strub, F., de Vries, H., Dumoulin, V., and Courville, A. C. Film: Visual reasoning with a general conditioning layer. AAAI , 2018.",
+      "title": "AAAI , 2018",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Alongside the layers in the adapter module, we also train new layer normalization parameters per task. This technique, similar to conditional batch normalization ( De Vries et al., 2017 ) , FiLM ( Perez et al., 2018 ) , and self-modulation ( Chen et al., 2019 ) , also yields parameter-efficient adaptation of a network; with only 2 ​ d 2d parameters per layer. However, training the layer normalization parameters alone is insufficient for good performan",
+          "marker": "Perez et al., 2018",
+          "section": "2.1 Instantiation for Transformer Networks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib38",
+      "raw": "Peters, M., Neumann, M., Iyyer, M., Gardner, M., Clark, C., Lee, K., and Zettlemoyer, L. Deep contextualized word representations. In NAACL , 2018.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "To encode context in these representations, features are extracted from internal representations of sequence models, such as MT systems ( McCann et al., 2017 ) , and BiLSTM language models, as used in ELMo ( Peters et al., 2018 ) . As with adapters, ELMo exploits the layers other than the top layer of a pre-trained network. However, this strategy only reads from the inner layers. In contrast, adapters write to the inner layers, re-configuring the processing of fe",
+          "marker": "Peters et al., 2018",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib39",
+      "raw": "Radford, A., Narasimhan, K., Salimans, T., and Sutskever, I. Improving language understanding by generative pre-training. URL https://s3-us-west-2. amazonaws. com/openai-assets/research-covers/language-unsupervised/language_ understanding_paper. pdf , 2018.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Transfer from pre-trained models yields strong performance on many NLP tasks ( Dai & Le, 2015 ; Howard & Ruder, 2018 ; Radford et al., 2018 ) . Recently, BERT, a Transformer network trained on large text corpora with an unsupervised loss, attained state-of-the-art performance on text classification and extractive question answering datasets ( Devlin et al., 2018 ) .",
+          "marker": "Radford et al., 2018",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We instantiate adapter-based tuning for text Transformers. These models attain state-of-the-art performance in many NLP tasks, including translation, extractive QA, and text classification problems ( Vaswani et al., 2017 ; Radford et al., 2018 ; Devlin et al., 2018 ) . We consider the standard Transformer architecture, as proposed in Vaswani et al. (2017) .",
+          "marker": "Radford et al., 2018",
+          "section": "2.1 Instantiation for Transformer Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Fine-tuning an entire pre-trained model has become a popular alternative to features ( Dai & Le, 2015 ; Howard & Ruder, 2018 ; Radford et al., 2018 ) In NLP, the upstream model is usually a neural language model ( Bengio et al., 2003 ) . Recent state-of-the-art results on question answering ( Rajpurkar et al., 2016 ) and text classification ( Wang et al., 2018 ) have been attained by",
+          "marker": "Radford et al., 2018",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib40",
+      "raw": "Rajpurkar, P., Zhang, J., Lopyrev, K., and Liang, P. Squad: 100,000+ questions for machine comprehension of text. In EMNLP , 2016.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "opular alternative to features ( Dai & Le, 2015 ; Howard & Ruder, 2018 ; Radford et al., 2018 ) In NLP, the upstream model is usually a neural language model ( Bengio et al., 2003 ) . Recent state-of-the-art results on question answering ( Rajpurkar et al., 2016 ) and text classification ( Wang et al., 2018 ) have been attained by fine-tuning a Transformer network ( Vaswani et al., 2017 ) with a Masked Language Model loss ( Devlin et al., 2018 ) . Performance aside, an advantage of fine-tuning is",
+          "marker": "Rajpurkar et al., 2016",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib41",
+      "raw": "Rebuffi, S., Vedaldi, A., and Bilen, H. Efficient parametrization of multi-domain deep neural networks. In CVPR , 2018.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "In vision, convolutional adapter modules have been studied ( Rebuffi et al., 2017 ; Rebuffi et al., 2018 ; Rosenfeld & Tsotsos, 2018 ) . These works perform incremental learning in multiple domains by adding small convolutional layers to a ResNet ( He et al., 2016 ) or VGG net ( Simonyan & Zisserman, 2014 ) . Adapter size is limited using 1 ×",
+          "marker": "Rebuffi et al., 2018",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib42",
+      "raw": "Rebuffi, S.-A., Bilen, H., and Vedaldi, A. Learning multiple visual domains with residual adapters. In NIPS . 2017.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "The two most common transfer learning techniques in NLP are feature-based transfer and fine-tuning. We present an alternative transfer method based on adapter modules ( Rebuffi et al., 2017 ) . Features-based transfer typically involves pre-training real-valued embeddings vectors. These embeddings may be at the word ( Mikolov et al., 2013 ) , sentence ( Cer et al., 2019 ) , or paragraph level ( Le & Mikolov, 2014 ) . The embe",
+          "marker": "Rebuffi et al., 2017",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "To achieve these properties, we propose a new bottleneck adapter module. Tuning with adapter modules involves adding a small number of new parameters to a model, which are trained on the downstream task ( Rebuffi et al., 2017 ) . When performing vanilla fine-tuning of deep networks, a modification is made to the top layer of the network. This is required because the label spaces and losses for the upstream and downstream tasks differ. Adapter modules perform mo",
+          "marker": "Rebuffi et al., 2017",
+          "section": "2 Adapter tuning for NLP",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "In vision, convolutional adapter modules have been studied ( Rebuffi et al., 2017 ; Rebuffi et al., 2018 ; Rosenfeld & Tsotsos, 2018 ) . These works perform incremental learning in multiple domains by adding small convolutional layers to a ResNet ( He et al., 2016 ) or VGG net ( Simonyan & Zisserman, 2014 ) . Adapter si",
+          "marker": "Rebuffi et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib43",
+      "raw": "Rosenfeld, A. and Tsotsos, J. K. Incremental learning through deep adaptation. IEEE transactions on pattern analysis and machine intelligence , 2018.",
+      "title": "IEEE transactions on pattern analysis and machine intelligence , 2018",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "In vision, convolutional adapter modules have been studied ( Rebuffi et al., 2017 ; Rebuffi et al., 2018 ; Rosenfeld & Tsotsos, 2018 ) . These works perform incremental learning in multiple domains by adding small convolutional layers to a ResNet ( He et al., 2016 ) or VGG net ( Simonyan & Zisserman, 2014 ) . Adapter size is limited using 1 × 1 1\\times 1 convolutions, w",
+          "marker": "Rosenfeld & Tsotsos, 2018",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib44",
+      "raw": "Rusu, A. A., Rabinowitz, N. C., Desjardins, G., Soyer, H., Kirkpatrick, J., Kavukcuoglu, K., Pascanu, R., and Hadsell, R. Progressive neural networks. arXiv preprint arXiv:1606.04671 , 2016.",
+      "title": null,
+      "arxiv_id": "1606.04671",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "proposed to mitigate forgetting ( Kirkpatrick et al., 2017 ; Zenke et al., 2017 ) , however, unlike for adapters, the memory is still imperfect. Progressive Networks avoid forgetting by instantiating a new network “column” for each task ( Rusu et al., 2016 ) . However, the number of parameters grows linearly with the number of tasks, since adapters are very small, our models scale much more favorably.",
+          "marker": "Rusu et al., 2016",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib45",
+      "raw": "Simonyan, K. and Zisserman, A. Very deep convolutional networks for large-scale image recognition. ICLR , 2014.",
+      "title": "ICLR , 2014",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "have been studied ( Rebuffi et al., 2017 ; Rebuffi et al., 2018 ; Rosenfeld & Tsotsos, 2018 ) . These works perform incremental learning in multiple domains by adding small convolutional layers to a ResNet ( He et al., 2016 ) or VGG net ( Simonyan & Zisserman, 2014 ) . Adapter size is limited using 1 × 1 1\\times 1 convolutions, whilst the original networks typically use 3 × 3 3\\times 3 . This yields 11 % 11\\% increase in overall model size per task. Since the kernel size cannot be further reduced oth",
+          "marker": "Simonyan & Zisserman, 2014",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib46",
+      "raw": "Thrun, S. Learning to learn. chapter Lifelong Learning Algorithms. 1998.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1998,
+      "contexts": [
+        {
+          "text": "As an alternative to simultaneous training, continual, or lifelong, learning algorithms aim to learn from a sequence of tasks ( Thrun, 1998 ) . However, when re-trained, deep networks tend to forget how to perform previous tasks; a challenge termed catastrophic forgetting ( McCloskey & Cohen, 1989 ; French, 1999 ) . Techniques have been proposed to mitigate forgetting ( Kirkpa",
+          "marker": "Thrun, 1998",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib47",
+      "raw": "Turian, J., Ratinov, L., and Bengio, Y. Word representations: A simple and general method for semi-supervised learning. In ACL , 2010.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "ures to downstream models. In deep networks, these features may also be fine-tuned on the downstream task. Brown clusters, trained on distributional information, are a classic example of pre-trained representations ( Brown et al., 1992 ) . Turian et al. (2010) show that pre-trained embeddings of words outperform those trained from scratch. Since the deep-learning era, word embeddings have been widely used, and training strategies these have arisen ( Mikolov et al., 2013 ; Pennington et al., 2014",
+          "marker": "Turian et al. (2010)",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib48",
+      "raw": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L. u., and Polosukhin, I. Attention is all you need. In NIPS . 2017.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "We instantiate adapter-based tuning for text Transformers. These models attain state-of-the-art performance in many NLP tasks, including translation, extractive QA, and text classification problems ( Vaswani et al., 2017 ; Radford et al., 2018 ; Devlin et al., 2018 ) . We consider the standard Transformer architecture, as proposed in Vaswani et al. (2017) .",
+          "marker": "Vaswani et al., 2017",
+          "section": "2.1 Instantiation for Transformer Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "performance in many NLP tasks, including translation, extractive QA, and text classification problems ( Vaswani et al., 2017 ; Radford et al., 2018 ; Devlin et al., 2018 ) . We consider the standard Transformer architecture, as proposed in Vaswani et al. (2017) .",
+          "marker": "Vaswani et al. (2017)",
+          "section": "2.1 Instantiation for Transformer Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ally a neural language model ( Bengio et al., 2003 ) . Recent state-of-the-art results on question answering ( Rajpurkar et al., 2016 ) and text classification ( Wang et al., 2018 ) have been attained by fine-tuning a Transformer network ( Vaswani et al., 2017 ) with a Masked Language Model loss ( Devlin et al., 2018 ) . Performance aside, an advantage of fine-tuning is that it does not require task-specific model design, unlike representation-based transfer. However, vanilla fine-tuning does re",
+          "marker": "Vaswani et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib49",
+      "raw": "Wang, A., Singh, A., Michael, J., Hill, F., Levy, O., and Bowman, S. R. Glue: A multi-task benchmark and analysis platform for natural language understanding. ICLR , 2018.",
+      "title": "ICLR , 2018",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "We show on many datasets that adapters achieve parameter efficient transfer for text classification. On the GLUE benchmark ( Wang et al., 2018 ) , adapter tuning is within 0.4 % 0.4\\% of full fine-tuning of BERT, but it adds only 3 % 3\\% of the number of parameters trained by fine-tuning. We confirm this result on a further 17 17 public classification tasks. We finish with an ana",
+          "marker": "Wang et al., 2018",
+          "section": "3 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "oward & Ruder, 2018 ; Radford et al., 2018 ) In NLP, the upstream model is usually a neural language model ( Bengio et al., 2003 ) . Recent state-of-the-art results on question answering ( Rajpurkar et al., 2016 ) and text classification ( Wang et al., 2018 ) have been attained by fine-tuning a Transformer network ( Vaswani et al., 2017 ) with a Masked Language Model loss ( Devlin et al., 2018 ) . Performance aside, an advantage of fine-tuning is that it does not require task-specific model d",
+          "marker": "Wang et al., 2018",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib50",
+      "raw": "Wong, C., Houlsby, N., Lu, Y., and Gesmundo, A. Transfer learning with neural automl. In NeurIPS . 2018.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "are competitive, we collect our own benchmark performances. For this, we run a large-scale hyperparameter search over standard network topologies. Specifically, we run the single-task Neural AutoML algorithm, similar to Zoph & Le (2017) ; Wong et al. (2018) . This algorithm searches over a space of feedforward and convolutional networks, stacked on top of pre-trained text embeddings modules publicly available via TensorFlow Hub 4 4 4 https://www.tensorflow.org/hub . The TensorFlow Hub embeddi",
+          "marker": "Wong et al. (2018)",
+          "section": "3.3 Additional Tasks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib51",
+      "raw": "Yosinski, J., Clune, J., Bengio, Y., and Lipson, H. How transferable are features in deep neural networks? In Ghahramani, Z., Welling, M., Cortes, C., Lawrence, N. D., and Weinberger, K. Q. (eds.), NIPS . 2014.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "Fine-tuning models pre-trained on ImageNet ( Deng et al., 2009 ) is ubiquitous when building image recognition models ( Yosinski et al., 2014 ; Huh et al., 2016 ) . This technique attains state-of-the-art performance on many vision tasks, including classification ( Kornblith et al., 2018 ) , fine-grained classifcation ( Hermans et al., 2017 ) , segmentation ( Long et al., 2015 )",
+          "marker": "Yosinski et al., 2014",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib52",
+      "raw": "Zenke, F., Poole, B., and Ganguli, S. Continual learning through synaptic intelligence. ICML , 2017.",
+      "title": "ICML , 2017",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "-trained, deep networks tend to forget how to perform previous tasks; a challenge termed catastrophic forgetting ( McCloskey & Cohen, 1989 ; French, 1999 ) . Techniques have been proposed to mitigate forgetting ( Kirkpatrick et al., 2017 ; Zenke et al., 2017 ) , however, unlike for adapters, the memory is still imperfect. Progressive Networks avoid forgetting by instantiating a new network “column” for each task ( Rusu et al., 2016 ) . However, the number of parameters grows linearly with the",
+          "marker": "Zenke et al., 2017",
+          "section": null,
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib53",
+      "raw": "Zoph, B. and Le, Q. V. Neural architecture search with reinforcement learning. In ICLR , 2017.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "d without adapters) are competitive, we collect our own benchmark performances. For this, we run a large-scale hyperparameter search over standard network topologies. Specifically, we run the single-task Neural AutoML algorithm, similar to Zoph & Le (2017) ; Wong et al. (2018) . This algorithm searches over a space of feedforward and convolutional networks, stacked on top of pre-trained text embeddings modules publicly available via TensorFlow Hub 4 4 4 https://www.tensorflow.org/hub . The T",
+          "marker": "Zoph & Le (2017)",
+          "section": "3.3 Additional Tasks",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "534ee2bce0ea9db7bc22ee68e54dceb3e052d5a29968e55bcffe916f137a22a8",
+  "material_identity_proof": "versioned_article_navigation"
+}

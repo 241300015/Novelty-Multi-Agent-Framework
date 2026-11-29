@@ -1,0 +1,850 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2007.07779",
+  "doi": null,
+  "title": "AdapterHub: A Framework for Adapting Transformers",
+  "abstract": "The current modus operandi in NLP involves downloading and fine-tuning pre-trained models consisting of millions or billions of parameters. Storing and sharing such large trained models is expensive, slow, and time-consuming, which impedes progress towards more general and versatile NLP methods that learn from and for many tasks. Adapters -- small learnt bottleneck layers inserted within each layer of a pre-trained model -- ameliorate this issue by avoiding full fine-tuning of the entire model. However, sharing and integrating adapter layers is not straightforward. We propose AdapterHub, a framework that allows dynamic \"stitching-in\" of pre-trained adapters for different tasks and languages. The framework, built on top of the popular HuggingFace Transformers library, enables extremely easy and quick adaptations of state-of-the-art pre-trained models (e.g., BERT, RoBERTa, XLM-R) across tasks and languages. Downloading, sharing, and training adapters is as seamless as possible using minimal changes to the training scripts and a specialized infrastructure. Our framework enables scalable and easy access to sharing of task-specific models, particularly in low-resource scenarios. AdapterHub includes all recent adapter architectures and can be found at https://AdapterHub.ml.",
+  "first_date": "2020-07-15",
+  "date_source": "https://arxiv.org/abs/2007.07779v1",
+  "version_url": "https://arxiv.org/html/2007.07779v1",
+  "provenance": [
+    "c8596425a71e1e32e1f0daa06f93993476fa2af4840bb6e99a662a220e36db55",
+    "663934b63dc266c7d42c1372f52e2d2d02afab10201ef1aa03e6fa04773b9192"
+  ],
+  "arxiv_first_date": "2020-07-15",
+  "abstract_date": "2020-07-15",
+  "evidence_version": "2007.07779v1",
+  "submission_versions": [
+    "1",
+    "2",
+    "3"
+  ],
+  "first_public_date": "2020-07-15",
+  "eligible": true,
+  "id": "2007.07779",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Jacob Andreas, Marcus Rohrbach, Trevor Darrell, and Dan Klein. 2016. Learning to Compose Neural Networks for Question Answering . In Proceedings of NAACL 2016 .",
+      "title": "Learning to Compose Neural Networks for Question Answering",
+      "arxiv_id": "1601.01705",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "data can be done fairly efficiently Howard and Ruder (2018) , training them for multiple tasks and sharing trained models is often prohibitive. This precludes research on more modular architectures Shazeer et al. (2017) , task composition Andreas et al. (2016) , and injecting biases and external information (e.g., world or linguistic knowledge) into large models Lauscher et al. (2019) ; Wang et al. (2020) .",
+          "marker": "Andreas et al. (2016)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Lei Jimmy Ba, Jamie Ryan Kiros, and Geoffrey E. Hinton. 2016. Layer normalization . arXiv preprint .",
+      "title": "Layer normalization",
+      "arxiv_id": "1607.06450",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "ers within each transformer block, as well as the introduction of new LayerNorms 2 2 2 Layer normalization learns to normalize the inputs across the features. This is usually done by introducing a new set of features for mean and variance. Ba et al. (2016) varies in the literature Houlsby et al. (2019) ; Bapna and Firat (2019) ; Stickland and Murray (2019) ; Pfeiffer et al. (2020a) . In order to support standard adapter architectures from the literature, as well as to enable easy extensibili",
+          "marker": "Ba et al. (2016)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ine a multitude of architectures. We illustrate the configurable components as dashed lines and objects in Figure 3 . The configurable components are placements of new weights, residual connections as well as placements of LayerNorm layers Ba et al. (2016) .",
+          "marker": "Ba et al. (2016)",
+          "section": "1 Adapters in Transformer Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "Ankur Bapna and Orhan Firat. 2019. Simple, scalable adaptation for neural machine translation . In Proceedings of EMNLP-IJCNLP 2019 .",
+      "title": "Simple, scalable adaptation for neural machine translation",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/D19-1165",
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "learning is to fine-tune all weights of the pre-trained model, adapters have recently been introduced as an alternative approach, with applications in computer vision Rebuffi et al. (2017) as well as the NLP domain Houlsby et al. (2019) ; Bapna and Firat (2019) ; Wang et al. (2020) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) .",
+          "marker": "Bapna and Firat (2019)",
+          "section": "2 Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ile keeping Θ \\Theta fixed; Φ \\Phi thus learn to encode task-specific representations in intermediate layers of the pre-trained model. Current work predominantly focuses on training adapters for each task separately Houlsby et al. (2019) ; Bapna and Firat (2019) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) , which enables parallel training and subsequent combination of the weights.",
+          "marker": "Bapna and Firat (2019)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "new LayerNorms 2 2 2 Layer normalization learns to normalize the inputs across the features. This is usually done by introducing a new set of features for mean and variance. Ba et al. (2016) varies in the literature Houlsby et al. (2019) ; Bapna and Firat (2019) ; Stickland and Murray (2019) ; Pfeiffer et al. (2020a) . In order to support standard adapter architectures from the literature, as well as to enable easy extensibility, AdapterHub provides a configuration file where the architecture sett",
+          "marker": "Bapna and Firat (2019)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "literature. The resulting configurations for the architecture proposed by Pfeiffer et al. (2020a) and Houlsby et al. (2019) are illustrated in (b) and (c) respectively. We also provide a configuration file for the architecture proposed by Bapna and Firat (2019) , not shown here.",
+          "marker": "Bapna and Firat (2019)",
+          "section": "1 Adapters in Transformer Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "Roy Bar-Haim, Ido Dagan, Bill Dolan, Lisa Ferro, Danilo Giampiccolo, Bernardo Magnini, and Idan Szpektor. 2006. The second pascal recognising textual entailment challenge. In Proceedings of the PASCAL@ACL 2006 .",
+      "title": "The second pascal recognising textual entailment challenge",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2006,
+      "contexts": [
+        {
+          "text": "a, Pfeif., Figure 3(b)) and Houlsby et al. (2019, Houl., Figure 3(c)) both with bottleneck size 48. We show F1 for MRPC, Spearman rank correlation for STS-B, and accuracy for the rest. RTE is a combination of datasets Dagan et al. (2005) ; Bar-Haim et al. (2006) ; Giampiccolo et al. (2007) .",
+          "marker": "Bar-Haim et al. (2006)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. 2020. Language models are few-shot learners . arXiv preprint .",
+      "title": "Language models are few-shot learners",
+      "arxiv_id": "2005.14165",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "state-of-the-art (SotA) performance for most natural language understanding tasks. Their performance has been shown to scale with their size Kaplan et al. (2020) and recent models have reached billions of parameters Raffel et al. (2019) ; Brown et al. (2020) . While fine-tuning large pre-trained models on target task data can be done fairly efficiently Howard and Ruder (2018) , training them for multiple tasks and sharing trained models is often prohibitive. This precludes research on more mod",
+          "marker": "Brown et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "Daniel Cer, Mona Diab, Eneko Agirre, Iñigo Lopez-Gazpio, and Lucia Specia. 2017. SemEval-2017 task 1: Semantic textual similarity multilingual and crosslingual focused evaluation . In Proceedings of SemEval-2017 .",
+      "title": "SemEval-2017 task 1: Semantic textual similarity multilingual and crosslingual focused evaluation",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/S17-2001",
+      "year": 2017,
+      "contexts": []
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "Alexis Conneau, Kartikay Khandelwal, Naman Goyal, Vishrav Chaudhary, Guillaume Wenzek, Francisco Guzmán, Edouard Grave, Myle Ott, Luke Zettlemoyer, and Veselin Stoyanov. 2020. Unsupervised cross-lingual representation learning at scale . In Proceedings of ACL 2020 .",
+      "title": "Unsupervised cross-lingual representation learning at scale",
+      "arxiv_id": "1911.02116",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Recent advances in NLP leverage transformer-based language models Vaswani et al. (2017) , pre-trained on large amounts of text data Devlin et al. (2019) ; Liu et al. (2019) ; Conneau et al. (2020) . These models are fine-tuned on a target task and achieve state-of-the-art (SotA) performance for most natural language understanding tasks. Their performance has been shown to scale with their size Kaplan et al. (2020) and recent models",
+          "marker": "Conneau et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Small, Scalable, Shareable. Transformer-based models are very deep neural networks with millions or billions of weights and large storage requirements, e.g., around 2.2Gb of compressed storage space is needed for XLM-R Large Conneau et al. (2020) . Fully fine-tuning these models for each task separately requires storing a copy of the fine-tuned model for each task. This impedes both iterating and parallelizing training, particularly in storage-restricted environments.",
+          "marker": "Conneau et al. (2020)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "Ido Dagan, Oren Glickman, and Bernardo Magnini. 2005. The pascal recognising textual entailment challenge . In PASCAL MLCW 2005 .",
+      "title": "The pascal recognising textual entailment challenge",
+      "arxiv_id": null,
+      "doi": "10.1007/11736790_9",
+      "year": 2005,
+      "contexts": [
+        {
+          "text": "Pfeiffer et al. (2020a, Pfeif., Figure 3(b)) and Houlsby et al. (2019, Houl., Figure 3(c)) both with bottleneck size 48. We show F1 for MRPC, Spearman rank correlation for STS-B, and accuracy for the rest. RTE is a combination of datasets Dagan et al. (2005) ; Bar-Haim et al. (2006) ; Giampiccolo et al. (2007) .",
+          "marker": "Dagan et al. (2005)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: pre-training of deep bidirectional transformers for language understanding . In Proceedings of NAACL 2019 .",
+      "title": "BERT: pre-training of deep bidirectional transformers for language understanding",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/n19-1423",
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Recent advances in NLP leverage transformer-based language models Vaswani et al. (2017) , pre-trained on large amounts of text data Devlin et al. (2019) ; Liu et al. (2019) ; Conneau et al. (2020) . These models are fine-tuned on a target task and achieve state-of-the-art (SotA) performance for most natural language understanding tasks. Their performance has been shown to scale with their",
+          "marker": "Devlin et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "William B Dolan and Chris Brockett. 2005. Automatically constructing a corpus of sentential paraphrases . In Proceedings of IWP@IJCNLP 2005 .",
+      "title": "Automatically constructing a corpus of sentential paraphrases",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2005,
+      "contexts": []
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Danilo Giampiccolo, Bernardo Magnini, Ido Dagan, and Bill Dolan. 2007. The third pascal recognizing textual entailment challenge. In Proceedings of the PASCAL@ACL 2007 .",
+      "title": "The third pascal recognizing textual entailment challenge",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2007,
+      "contexts": [
+        {
+          "text": "nd Houlsby et al. (2019, Houl., Figure 3(c)) both with bottleneck size 48. We show F1 for MRPC, Spearman rank correlation for STS-B, and accuracy for the rest. RTE is a combination of datasets Dagan et al. (2005) ; Bar-Haim et al. (2006) ; Giampiccolo et al. (2007) .",
+          "marker": "Giampiccolo et al. (2007)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Suchin Gururangan, Ana Marasović, Swabha Swayamdipta, Kyle Lo, Iz Beltagy, Doug Downey, and Noah A Smith. 2020. Don’t stop pretraining: Adapt language models to domains and tasks . In Proceedings of ACL 2020 .",
+      "title": "Don’t stop pretraining: Adapt language models to domains and tasks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "from specific tasks, domains, or languages that is often more relevant for a specific application—rather than more general pre-trained counterparts. Recent work Howard and Ruder (2018) ; Phang et al. (2018) ; Pruksachatkun et al. (2020) ; Gururangan et al. (2020) has shown the benefits of such information, which was previously only available by fully fine-tuning a model on the data of interest prior to task-specific fine-tuning.",
+          "marker": "Gururangan et al. (2020)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "Kazuma Hashimoto, Caiming Xiong, Yoshimasa Tsuruoka, and Richard Socher. 2017. A Joint Many-Task Model: Growing a Neural Network for Multiple NLP Tasks . In Proceedings of EMNLP 2017 .",
+      "title": "A Joint Many-Task Model: Growing a Neural Network for Multiple NLP Tasks",
+      "arxiv_id": "1611.01587",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "oblems such as catastrophic forgetting where information learned during earlier stages of training is “overwritten” Masson et al. (2019) , catastrophic interference where the performance of a set of tasks deteriorates when adding new tasks Hashimoto et al. (2017) , and intricate task weighting for tasks with different distributions Sanh et al. (2019) .",
+          "marker": "Hashimoto et al. (2017)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzkebski, Bruna Morrone, Quentin de Laroussilhe, Andrea Gesmundo, Mona Attariyan, and Sylvain Gelly. 2019. Parameter-efficient transfer learning for NLP . In Proceedings of ICML 2019 .",
+      "title": "Parameter-efficient transfer learning for NLP",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Adapters Houlsby et al. (2019) have been introduced as an alternative lightweight fine-tuning strategy that achieves on-par performance to full fine-tuning Peters et al. (2019) on most tasks. They consist of a small set of additional newly initialized weights at every l",
+          "marker": "Houlsby et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "methodology for transfer learning is to fine-tune all weights of the pre-trained model, adapters have recently been introduced as an alternative approach, with applications in computer vision Rebuffi et al. (2017) as well as the NLP domain Houlsby et al. (2019) ; Bapna and Firat (2019) ; Wang et al. (2020) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) .",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2 Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "arnt on a target task while keeping Θ \\Theta fixed; Φ \\Phi thus learn to encode task-specific representations in intermediate layers of the pre-trained model. Current work predominantly focuses on training adapters for each task separately Houlsby et al. (2019) ; Bapna and Firat (2019) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) , which enables parallel training and subsequent combination of the weights.",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ni et al. (2017) . At each transformer layer l l , a set of adapter parameters Φ l \\Phi_{l} is introduced. The placement and architecture of adapter parameters Φ \\Phi within a pre-trained model is non-trivial and may impact their efficacy: Houlsby et al. (2019) experiment with different adapter architectures, empirically validating that a two-layer feed-forward neural network with a bottleneck works well. While this down- and up-projection has largely been agreed upon, the actual placement of ada",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "as the introduction of new LayerNorms 2 2 2 Layer normalization learns to normalize the inputs across the features. This is usually done by introducing a new set of features for mean and variance. Ba et al. (2016) varies in the literature Houlsby et al. (2019) ; Bapna and Firat (2019) ; Stickland and Murray (2019) ; Pfeiffer et al. (2020a) . In order to support standard adapter architectures from the literature, as well as to enable easy extensibility, AdapterHub provides a configuration file wh",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "h full fine-tuning, by adapting the representations at every layer. We present the results of fully fine-tuning the model compared to two different adapter architectures on the GLUE benchmark Wang et al. (2018) in Table 1 . The adapters of Houlsby et al. (2019, Figure 3(c)) and Pfeiffer et al. (2020a, Figure 3(b)) comprise two and one down- and up-projection within each transformer layer, respectively. The former adapter thus has more capacity at the cost of training and inference speed. We find that for all",
+          "marker": "Houlsby et al. (2019, Figure 3(c))",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "opment scores over 3 runs on GLUE Wang et al. (2018) leveraging the BERT-Base pre-trained weights. We present the results with full fine-tuning ( Full ) and with the adapter architectures of Pfeiffer et al. (2020a, Pfeif., Figure 3(b)) and Houlsby et al. (2019, Houl., Figure 3(c)) both with bottleneck size 48. We show F1 for MRPC, Spearman rank correlation for STS-B, and accuracy for the rest. RTE is a combination of datasets Dagan et al. (2005) ; Bar-Haim et al. (2006) ; Giampiccolo et al. (2007) .",
+          "marker": "Houlsby et al. (2019, Houl., Figure 3(c))",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Table 2: Number of additional parameters and compressed storage space of the adapter of Pfeiffer et al. (2020a) in (Ro)BERT(a)-Base and Large transformer architectures. The adapter of Houlsby et al. (2019) requires roughly twice as much space. CRate refers to the adapter’s compression rate: e.g., a. rate of 64 means that the adapter’s bottleneck layer is 64 times smaller than the underlying model’s hidden layer size.",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ything outside belongs to the pre-trained weights Θ \\Theta . In addition, we provide pre-set configuration files for architectures in the literature. The resulting configurations for the architecture proposed by Pfeiffer et al. (2020a) and Houlsby et al. (2019) are illustrated in (b) and (c) respectively. We also provide a configuration file for the architecture proposed by Bapna and Firat (2019) , not shown here.",
+          "marker": "Houlsby et al. (2019)",
+          "section": "1 Adapters in Transformer Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "Jeremy Howard and Sebastian Ruder. 2018. Universal Language Model Fine-tuning for Text Classification . In Proceedings of ACL 2018 .",
+      "title": "Universal Language Model Fine-tuning for Text Classification",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/P18-1031",
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "to scale with their size Kaplan et al. (2020) and recent models have reached billions of parameters Raffel et al. (2019) ; Brown et al. (2020) . While fine-tuning large pre-trained models on target task data can be done fairly efficiently Howard and Ruder (2018) , training them for multiple tasks and sharing trained models is often prohibitive. This precludes research on more modular architectures Shazeer et al. (2017) , task composition Andreas et al. (2016) , and injecting biases and external in",
+          "marker": "Howard and Ruder (2018)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "pecific adapters enables researchers and practitioners to leverage information from specific tasks, domains, or languages that is often more relevant for a specific application—rather than more general pre-trained counterparts. Recent work Howard and Ruder (2018) ; Phang et al. (2018) ; Pruksachatkun et al. (2020) ; Gururangan et al. (2020) has shown the benefits of such information, which was previously only available by fully fine-tuning a model on the data of interest prior to task-specific fine",
+          "marker": "Howard and Ruder (2018)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "Shankar Iyer, Nikhil Dandekar, and Kornel Csernai. 2017. First quora dataset release: Question pairs .",
+      "title": "First quora dataset release: Question pairs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": []
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. 2020. Scaling Laws for Neural Language Models . arXiv preprint .",
+      "title": "Scaling Laws for Neural Language Models",
+      "arxiv_id": "2001.08361",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "u et al. (2019) ; Conneau et al. (2020) . These models are fine-tuned on a target task and achieve state-of-the-art (SotA) performance for most natural language understanding tasks. Their performance has been shown to scale with their size Kaplan et al. (2020) and recent models have reached billions of parameters Raffel et al. (2019) ; Brown et al. (2020) . While fine-tuning large pre-trained models on target task data can be done fairly efficiently Howard and Ruder (2018) , training them for mu",
+          "marker": "Kaplan et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "Anne Lauscher, Ivan Vulić, Edoardo Maria Ponti, Anna Korhonen, and Goran Glavaš. 2019. Specializing unsupervised pretraining models for word-level semantic similarity . arXiv preprint .",
+      "title": "Specializing unsupervised pretraining models for word-level semantic similarity",
+      "arxiv_id": "1909.02339",
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "often prohibitive. This precludes research on more modular architectures Shazeer et al. (2017) , task composition Andreas et al. (2016) , and injecting biases and external information (e.g., world or linguistic knowledge) into large models Lauscher et al. (2019) ; Wang et al. (2020) .",
+          "marker": "Lauscher et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Mandar Joshi, Danqi Chen, Omer Levy, Mike Lewis, Luke Zettlemoyer, and Veselin Stoyanov. 2019. Roberta: A robustly optimized bert pretraining approach . arXiv preprint .",
+      "title": "Roberta: A robustly optimized bert pretraining approach",
+      "arxiv_id": "1907.11692",
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Recent advances in NLP leverage transformer-based language models Vaswani et al. (2017) , pre-trained on large amounts of text data Devlin et al. (2019) ; Liu et al. (2019) ; Conneau et al. (2020) . These models are fine-tuned on a target task and achieve state-of-the-art (SotA) performance for most natural language understanding tasks. Their performance has been shown to scale with their size Kaplan et al. (",
+          "marker": "Liu et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Cyprien De Masson, Sebastian Ruder, Lingpeng Kong, and Dani Yogatama. 2019. Episodic Memory in Lifelong Language Learning . In Advances in NeurIPS 2019 .",
+      "title": "Episodic Memory in Lifelong Language Learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "MTL), which shares a set of parameters between tasks, has arguably received the most attention. However, MTL suffers from problems such as catastrophic forgetting where information learned during earlier stages of training is “overwritten” Masson et al. (2019) , catastrophic interference where the performance of a set of tasks deteriorates when adding new tasks Hashimoto et al. (2017) , and intricate task weighting for tasks with different distributions Sanh et al. (2019) .",
+          "marker": "Masson et al. (2019)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "Matthew E. Peters, Sebastian Ruder, and Noah A. Smith. 2019. To tune or not to tune? adapting pretrained representations to diverse tasks . In Proceedings of the RepL4NLP@ACL 2019 .",
+      "title": "To tune or not to tune? adapting pretrained representations to diverse tasks",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/w19-4302",
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Adapters Houlsby et al. (2019) have been introduced as an alternative lightweight fine-tuning strategy that achieves on-par performance to full fine-tuning Peters et al. (2019) on most tasks. They consist of a small set of additional newly initialized weights at every layer of the transformer. These weights are then trained during fine-tuning, while the pre-trained parameters of the large model are kept frozen/fi",
+          "marker": "Peters et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Task-specific Layer-wise Representation Learning. Prior to the introduction of adapters, in order to achieve SotA performance on downstream tasks, the entire pre-trained transformer model needs to be fine-tuned Peters et al. (2019) . Adapters have been shown to work on-par with full fine-tuning, by adapting the representations at every layer. We present the results of fully fine-tuning the model compared to two different adapter architectures on the GLUE benchmark Wa",
+          "marker": "Peters et al. (2019)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "Jonas Pfeiffer, Aishwarya Kamath, Andreas Rücklé, Kyunghyun Cho, and Iryna Gurevych. 2020a. AdapterFusion: Non-destructive task composition for transfer learning . arXiv preprint .",
+      "title": "AdapterFusion: Non-destructive task composition for transfer learning",
+      "arxiv_id": "2005.00247",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "between tasks by training many task-specific and language-specific adapters for the same model, which can be exchanged and combined post-hoc. Adapters have recently achieved strong results in multi-task and cross-lingual transfer learning Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) .",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "opens up the possibility of building on and combining information from many more sources than was previously possible and makes research such as intermediate task training Pruksachatkun et al. (2020) , composing information from many tasks Pfeiffer et al. (2020a) , and training models for very low-resource languages Pfeiffer et al. (2020b) much more accessible.",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "re-trained model, adapters have recently been introduced as an alternative approach, with applications in computer vision Rebuffi et al. (2017) as well as the NLP domain Houlsby et al. (2019) ; Bapna and Firat (2019) ; Wang et al. (2020) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) .",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2 Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "d; Φ \\Phi thus learn to encode task-specific representations in intermediate layers of the pre-trained model. Current work predominantly focuses on training adapters for each task separately Houlsby et al. (2019) ; Bapna and Firat (2019) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) , which enables parallel training and subsequent combination of the weights.",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "alize the inputs across the features. This is usually done by introducing a new set of features for mean and variance. Ba et al. (2016) varies in the literature Houlsby et al. (2019) ; Bapna and Firat (2019) ; Stickland and Murray (2019) ; Pfeiffer et al. (2020a) . In order to support standard adapter architectures from the literature, as well as to enable easy extensibility, AdapterHub provides a configuration file where the architecture settings can be defined dynamically. We illustrate the diffe",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "resentations at every layer. We present the results of fully fine-tuning the model compared to two different adapter architectures on the GLUE benchmark Wang et al. (2018) in Table 1 . The adapters of Houlsby et al. (2019, Figure 3(c)) and Pfeiffer et al. (2020a, Figure 3(b)) comprise two and one down- and up-projection within each transformer layer, respectively. The former adapter thus has more capacity at the cost of training and inference speed. We find that for all settings, there is no large difference in",
+          "marker": "Pfeiffer et al. (2020a, Figure 3(b))",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Table 1: Mean development scores over 3 runs on GLUE Wang et al. (2018) leveraging the BERT-Base pre-trained weights. We present the results with full fine-tuning ( Full ) and with the adapter architectures of Pfeiffer et al. (2020a, Pfeif., Figure 3(b)) and Houlsby et al. (2019, Houl., Figure 3(c)) both with bottleneck size 48. We show F1 for MRPC, Spearman rank correlation for STS-B, and accuracy for the rest. RTE is a combination of datasets Dagan et al. (2005) ; Bar-Haim et al. (2006)",
+          "marker": "Pfeiffer et al. (2020a, Pfeif., Figure 3(b))",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "for inference. For instance, for the popular Bert-Base model with a size of 440Mb, storing 2 fully fine-tuned models amounts to the same storage space required by 125 models with adapters, when using a bottleneck size of 48 and adapters of Pfeiffer et al. (2020a) . Moreover, when performing inference on a mobile device, adapters can be leveraged to save a significant amount of storage space, while supporting a large number of target tasks. Additionally, due to the small size of the adapter modules—",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Table 2: Number of additional parameters and compressed storage space of the adapter of Pfeiffer et al. (2020a) in (Ro)BERT(a)-Base and Large transformer architectures. The adapter of Houlsby et al. (2019) requires roughly twice as much space. CRate refers to the adapter’s compression rate: e.g., a. rate of 64 means that the adapter’s bottleneck lay",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "tput representations that are compatible across tasks. When training adapters on different downstream tasks, they store the respective information in their designated parameters. Multiple adapters can then be combined, e.g., with attention Pfeiffer et al. (2020a) . Because the respective adapters are trained separately, the necessity of sampling heuristics due to skewed data set sizes no longer arises. By separating knowledge extraction and composition, adapters mitigate the two most common pitfall",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "d freeze all the transformer weights Θ \\Theta (line 4). In this example, the model is prepared to train a task adapter on the binary version of the Stanford Sentiment Treebank ( Socher et al., 2013 , SST;) using the adapter architecture of Pfeiffer et al. (2020a) . Similarly, language adapters can be added by setting the type parameter to AdapterType.text_language , and other adapter architectures can be chosen accordingly.",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "1 Adapters in Transformer Layers",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "within the pink boxes, everything outside belongs to the pre-trained weights Θ \\Theta . In addition, we provide pre-set configuration files for architectures in the literature. The resulting configurations for the architecture proposed by Pfeiffer et al. (2020a) and Houlsby et al. (2019) are illustrated in (b) and (c) respectively. We also provide a configuration file for the architecture proposed by Bapna and Firat (2019) , not shown here.",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "1 Adapters in Transformer Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Jonas Pfeiffer, Ivan Vulić, Iryna Gurevych, and Sebastian Ruder. 2020b. MAD-X: An Adapter-based Framework for Multi-task Cross-lingual Transfer . arXiv preprint .",
+      "title": "MAD-X: An Adapter-based Framework for Multi-task Cross-lingual Transfer",
+      "arxiv_id": "2005.00052",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "many task-specific and language-specific adapters for the same model, which can be exchanged and combined post-hoc. Adapters have recently achieved strong results in multi-task and cross-lingual transfer learning Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) .",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "re sources than was previously possible and makes research such as intermediate task training Pruksachatkun et al. (2020) , composing information from many tasks Pfeiffer et al. (2020a) , and training models for very low-resource languages Pfeiffer et al. (2020b) much more accessible.",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "have recently been introduced as an alternative approach, with applications in computer vision Rebuffi et al. (2017) as well as the NLP domain Houlsby et al. (2019) ; Bapna and Firat (2019) ; Wang et al. (2020) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) .",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "2 Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "code task-specific representations in intermediate layers of the pre-trained model. Current work predominantly focuses on training adapters for each task separately Houlsby et al. (2019) ; Bapna and Firat (2019) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) , which enables parallel training and subsequent combination of the weights.",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "an output representation compatible with the subsequent layer of the transformer model. This setting allows for modularity of components such that adapters can be stacked on top of each other, or replaced dynamically. In a recent example, Pfeiffer et al. (2020b) successfully combine adapters that have been independently trained for specific tasks and languages. This demonstrates that adapters are modular and that output representations of different adapters are compatible. As NLP tasks become more",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Jason Phang, Thibault Févry, and Samuel R Bowman. 2018. Sentence encoders on stilts: Supplementary training on intermediate labeled-data tasks . arXiv preprint .",
+      "title": "Sentence encoders on stilts: Supplementary training on intermediate labeled-data tasks",
+      "arxiv_id": "1811.01088",
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "esearchers and practitioners to leverage information from specific tasks, domains, or languages that is often more relevant for a specific application—rather than more general pre-trained counterparts. Recent work Howard and Ruder (2018) ; Phang et al. (2018) ; Pruksachatkun et al. (2020) ; Gururangan et al. (2020) has shown the benefits of such information, which was previously only available by fully fine-tuning a model on the data of interest prior to task-specific fine-tuning.",
+          "marker": "Phang et al. (2018)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "Yada Pruksachatkun, Jason Phang, Haokun Liu, Phu Mon Htut, Xiaoyi Zhang, Richard Yuanzhe Pang, Clara Vania, Katharina Kann, and Samuel R. Bowman. 2020. Intermediate-Task Transfer Learning with Pretrained Models for Natural Language Understanding: When and Why Does It Work? In Proceedings of ACL 2020 .",
+      "title": "Intermediate-Task Transfer Learning with Pretrained Models for Natural Language Understanding: When and Why Does It Work? In Proceedings of ACL 2020",
+      "arxiv_id": "2005.00628",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ave been trained for particular tasks, domains, and languages. This opens up the possibility of building on and combining information from many more sources than was previously possible and makes research such as intermediate task training Pruksachatkun et al. (2020) , composing information from many tasks Pfeiffer et al. (2020a) , and training models for very low-resource languages Pfeiffer et al. (2020b) much more accessible.",
+          "marker": "Pruksachatkun et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ioners to leverage information from specific tasks, domains, or languages that is often more relevant for a specific application—rather than more general pre-trained counterparts. Recent work Howard and Ruder (2018) ; Phang et al. (2018) ; Pruksachatkun et al. (2020) ; Gururangan et al. (2020) has shown the benefits of such information, which was previously only available by fully fine-tuning a model on the data of interest prior to task-specific fine-tuning.",
+          "marker": "Pruksachatkun et al. (2020)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. 2019. Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer . arXiv preprint .",
+      "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      "arxiv_id": "1910.10683",
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "target task and achieve state-of-the-art (SotA) performance for most natural language understanding tasks. Their performance has been shown to scale with their size Kaplan et al. (2020) and recent models have reached billions of parameters Raffel et al. (2019) ; Brown et al. (2020) . While fine-tuning large pre-trained models on target task data can be done fairly efficiently Howard and Ruder (2018) , training them for multiple tasks and sharing trained models is often prohibitive. This preclude",
+          "marker": "Raffel et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang. 2016. SQuAD: 100,000+ Questions for Machine Comprehension of Text . In Proceedings of EMNLP 2016 .",
+      "title": "SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/d16-1264",
+      "year": 2016,
+      "contexts": []
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "Sylvestre-Alvise Rebuffi, Hakan Bilen, and Andrea Vedaldi. 2017. Learning multiple visual domains with residual adapters . In Advances in NeurIPS 2017 .",
+      "title": "Learning multiple visual domains with residual adapters",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "While the predominant methodology for transfer learning is to fine-tune all weights of the pre-trained model, adapters have recently been introduced as an alternative approach, with applications in computer vision Rebuffi et al. (2017) as well as the NLP domain Houlsby et al. (2019) ; Bapna and Firat (2019) ; Wang et al. (2020) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) .",
+          "marker": "Rebuffi et al. (2017)",
+          "section": "2 Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "Sebastian Ruder. 2017. An Overview of Multi-Task Learning in Deep Neural Networks . arXiv preprint .",
+      "title": "An Overview of Multi-Task Learning in Deep Neural Networks",
+      "arxiv_id": "1706.05098",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Non-Interfering Composition of Information. Sharing information across tasks has a long-standing history in machine learning Ruder (2017) . Multi-task learning (MTL), which shares a set of parameters between tasks, has arguably received the most attention. However, MTL suffers from problems such as catastrophic forgetting where information learned during earlier stages of tr",
+          "marker": "Ruder (2017)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "Sebastian Ruder, Matthew E Peters, Swabha Swayamdipta, and Thomas Wolf. 2019. Transfer learning in natural language processing . In Proceedings of NAACL 2019: Tutorials .",
+      "title": "Transfer learning in natural language processing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "is demonstrates that adapters are modular and that output representations of different adapters are compatible. As NLP tasks become more complex and require knowledge that is not directly accessible in a single monolithic pre-trained model Ruder et al. (2019) , adapters will provide NLP researchers and practitioners with many more sources of relevant information that can be easily combined in an efficient and modular way.",
+          "marker": "Ruder et al. (2019)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "Victor Sanh, Thomas Wolf, and Sebastian Ruder. 2019. A Hierarchical Multi-task Approach for Learning Embeddings from Semantic Tasks . In Proceedings of AAAI 2019 .",
+      "title": "A Hierarchical Multi-task Approach for Learning Embeddings from Semantic Tasks",
+      "arxiv_id": "1811.06031",
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ning is “overwritten” Masson et al. (2019) , catastrophic interference where the performance of a set of tasks deteriorates when adding new tasks Hashimoto et al. (2017) , and intricate task weighting for tasks with different distributions Sanh et al. (2019) .",
+          "marker": "Sanh et al. (2019)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, and Jeff Dean. 2017. Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer . In Proceedings of ICLR 2017 .",
+      "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "g large pre-trained models on target task data can be done fairly efficiently Howard and Ruder (2018) , training them for multiple tasks and sharing trained models is often prohibitive. This precludes research on more modular architectures Shazeer et al. (2017) , task composition Andreas et al. (2016) , and injecting biases and external information (e.g., world or linguistic knowledge) into large models Lauscher et al. (2019) ; Wang et al. (2020) .",
+          "marker": "Shazeer et al. (2017)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher D. Manning, Andrew Ng, and Christopher Potts. 2013. Recursive deep models for semantic compositionality over a sentiment treebank . In Proceedings of EMNLP 2013 .",
+      "title": "Recursive deep models for semantic compositionality over a sentiment treebank",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "e present the required code to add adapter weights (line 3) and freeze all the transformer weights Θ \\Theta (line 4). In this example, the model is prepared to train a task adapter on the binary version of the Stanford Sentiment Treebank ( Socher et al., 2013 , SST;) using the adapter architecture of Pfeiffer et al. (2020a) . Similarly, language adapters can be added by setting the type parameter to AdapterType.text_language , and other adapter architectures can be chosen accordingly.",
+          "marker": "Socher et al., 2013",
+          "section": "1 Adapters in Transformer Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "Asa Cooper Stickland and Iain Murray. 2019. BERT and PALs: Projected attention layers for efficient adaptation in multi-task learning . In Proceedings of ICML 2019 .",
+      "title": "BERT and PALs: Projected attention layers for efficient adaptation in multi-task learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "r normalization learns to normalize the inputs across the features. This is usually done by introducing a new set of features for mean and variance. Ba et al. (2016) varies in the literature Houlsby et al. (2019) ; Bapna and Firat (2019) ; Stickland and Murray (2019) ; Pfeiffer et al. (2020a) . In order to support standard adapter architectures from the literature, as well as to enable easy extensibility, AdapterHub provides a configuration file where the architecture settings can be defined dynamicall",
+          "marker": "Stickland and Murray (2019)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "Emma Strubell, Ananya Ganesh, and Andrew McCallum. 2019. Energy and policy considerations for deep learning in NLP . In Proceedings of ACL 2019 .",
+      "title": "Energy and policy considerations for deep learning in NLP",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/p19-1355",
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ks. Additionally, due to the small size of the adapter modules—which in many cases do not exceed the file size of an image—new tasks can be added on-the-fly. Overall, these factors make adapters a much more computationally—and ecologically Strubell et al. (2019) —viable option compared to updating entire models. Easy access to fine-tuned models may also improve reproducibility as researchers will be able to easily rerun and evaluate trained models of previous work.",
+          "marker": "Strubell et al. (2019)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. 2017. Attention Is All You Need . In Advances in NeurIPS 2017 .",
+      "title": "Attention Is All You Need",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Recent advances in NLP leverage transformer-based language models Vaswani et al. (2017) , pre-trained on large amounts of text data Devlin et al. (2019) ; Liu et al. (2019) ; Conneau et al. (2020) . These models are fine-tuned on a target task and achieve state-of-the-art (SotA) performance for most natural language understan",
+          "marker": "Vaswani et al. (2017)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "In NLP, adapters have been mainly used within deep transformer-based architectures Vaswani et al. (2017) . At each transformer layer l l , a set of adapter parameters Φ l \\Phi_{l} is introduced. The placement and architecture of adapter parameters Φ \\Phi within a pre-trained model is non-trivial and may impact their efficacy: Houlsby et al. (",
+          "marker": "Vaswani et al. (2017)",
+          "section": "2.1 Adapter Architecture",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "Alex Wang, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel R. Bowman. 2018. GLUE: A multi-task benchmark and analysis platform for natural language understanding . In Proceedings of BlackboxNLP@EMNLP 2018 .",
+      "title": "GLUE: A multi-task benchmark and analysis platform for natural language understanding",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/w18-5446",
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "9) . Adapters have been shown to work on-par with full fine-tuning, by adapting the representations at every layer. We present the results of fully fine-tuning the model compared to two different adapter architectures on the GLUE benchmark Wang et al. (2018) in Table 1 . The adapters of Houlsby et al. (2019, Figure 3(c)) and Pfeiffer et al. (2020a, Figure 3(b)) comprise two and one down- and up-projection within each transformer layer, respectively. The former adapter thus has more capacity at",
+          "marker": "Wang et al. (2018)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Table 1: Mean development scores over 3 runs on GLUE Wang et al. (2018) leveraging the BERT-Base pre-trained weights. We present the results with full fine-tuning ( Full ) and with the adapter architectures of Pfeiffer et al. (2020a, Pfeif., Figure 3(b)) and Houlsby et al. (2019, Houl., Figure 3(c)) both with",
+          "marker": "Wang et al. (2018)",
+          "section": "2.2 Why Adapters?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib38",
+      "raw": "Ruize Wang, Duyu Tang, Nan Duan, Zhongyu Wei, Xuanjing Huang, Jianshu Ji, Guihong Cao, Daxin Jiang, and Ming Zhou. 2020. K-adapter: Infusing knowledge into pre-trained models with adapters . arXiv preprint .",
+      "title": "K-adapter: Infusing knowledge into pre-trained models with adapters",
+      "arxiv_id": "2002.01808",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "recludes research on more modular architectures Shazeer et al. (2017) , task composition Andreas et al. (2016) , and injecting biases and external information (e.g., world or linguistic knowledge) into large models Lauscher et al. (2019) ; Wang et al. (2020) .",
+          "marker": "Wang et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "all weights of the pre-trained model, adapters have recently been introduced as an alternative approach, with applications in computer vision Rebuffi et al. (2017) as well as the NLP domain Houlsby et al. (2019) ; Bapna and Firat (2019) ; Wang et al. (2020) ; Pfeiffer et al. (2020a) ; Pfeiffer et al. (2020b) .",
+          "marker": "Wang et al. (2020)",
+          "section": "2 Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib39",
+      "raw": "Alex Warstadt, Amanpreet Singh, and Samuel R Bowman. 2019. Neural network acceptability judgments . Transactions of ACL 2019 .",
+      "title": "Neural network acceptability judgments",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": []
+    },
+    {
+      "ref_id": "bib.bib40",
+      "raw": "Adina Williams, Nikita Nangia, and Samuel R. Bowman. 2018. A broad-coverage challenge corpus for sentence understanding through inference . In Proceedings NAACL-HLT 2018 .",
+      "title": "A broad-coverage challenge corpus for sentence understanding through inference",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/n18-1101",
+      "year": 2018,
+      "contexts": []
+    },
+    {
+      "ref_id": "bib.bib41",
+      "raw": "Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue, Anthony Moi andArt Pierric Cistac, Tim Rault, Rémi Louf, Morgan Funtowicz, and Jamie Brew. 2019. HuggingFace’s Transformers: State-of-the-art Natural Language Processing . arXiv preprint .",
+      "title": "HuggingFace’s Transformers: State-of-the-art Natural Language Processing",
+      "arxiv_id": "1910.03771",
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "AdapterHub is built on top of the popular transformers framework by HuggingFace 1 1 1 https://github.com/huggingface/transformers Wolf et al. (2019) , which provides access to state-of-the-art pre-trained language models. We enhance transformers with adapter modules that can be combined with existing SotA models with minimal code edits. We additionally provide a website that enables qu",
+          "marker": "Wolf et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "2b43cf467db44a15993f946c4e427c422ab6adde04bc2e669b26c7638aaac72f",
+  "material_identity_proof": "versioned_article_navigation"
+}

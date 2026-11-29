@@ -1,0 +1,326 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2204.00650",
+  "doi": null,
+  "title": "Double-Hashing Algorithm for Frequency Estimation in Data Streams",
+  "abstract": "Frequency estimation of elements is an important task for summarizing data streams and machine learning applications. The problem is often addressed by using streaming algorithms with sublinear space data structures. These algorithms allow processing of large data while using limited data storage. Commonly used streaming algorithms, such as count-min sketch, have many advantages, but do not take into account properties of a data stream for performance optimization. In the present paper we introduce a novel double-hashing algorithm that provides flexibility to optimize streaming algorithms depending on the properties of a given stream. In the double-hashing approach, first a standard streaming algorithm is employed to obtain an estimate of the element frequencies. This estimate is derived using a fraction of the stream and allows identification of the heavy hitters. Next, it uses a modified hash table where the heavy hitters are mapped into individual buckets and other stream elements are mapped into the remaining buckets. Finally, the element frequencies are estimated based on the constructed hash table over the entire data stream with any streaming algorithm. We demonstrate on both synthetic data and an internet query log dataset that our approach is capable of improving frequency estimation due to removing heavy hitters from the hashing process and, thus, reducing collisions in the hash table. Our approach avoids employing additional machine learning models to identify heavy hitters and, thus, reduces algorithm complexity and streamlines implementation. Moreover, because it is not dependent on specific features of the stream elements for identifying heavy hitters, it is applicable to a large variety of streams. In addition, we propose a procedure on how to dynamically adjust the proposed double-hashing algorithm when frequencies of the elements in a stream are changing over time.",
+  "first_date": "2022-04-01",
+  "date_source": "https://arxiv.org/abs/2204.00650v1",
+  "version_url": "https://arxiv.org/pdf/2204.00650v1",
+  "provenance": [
+    "7959faad679893cd237c1ccc9707a0aa8cc4df7b75eb1b3b51c290453a7427f0",
+    "b35b5c0fa90a7f17d28090efb8319ef138e6b56d6e8dec03ab6dc6c7cc323bf4",
+    "a5601e924cbf2d8cbe9534cbaccf5a71d55d4b1b5a2e7f31696d37b0905e23c1"
+  ],
+  "arxiv_first_date": "2022-04-01",
+  "abstract_date": "2022-04-01",
+  "evidence_version": "2204.00650v1",
+  "submission_versions": [
+    "1"
+  ],
+  "first_public_date": "2022-04-01",
+  "eligible": true,
+  "id": "2204.00650",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "1",
+      "raw": "Graham Cormode, and Shan Muthukrishnan. 2005. \"An improved data stream summary: the count-min sketch and its applications.\" Journal of Algorithms 55, no. 1, 58-75.",
+      "title": "An improved data stream summary: the count-min sketch and its applications",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2005,
+      "contexts": [
+        {
+          "text": "oduce a novel double-hashing algorithm that provides flexibility to optimize streaming algorithms depending on the properties of a given stream. In the double-hashing approach, first a standard streaming algorithm, such as count-min sketch [1], is employed to obtain an estimate of the element frequencies. This estimate is derived using a fraction of the data stream and allows identification of the heavy hitters. Next, it uses a modified hash table where the heavy hitters are map",
+          "marker": "[1]",
+          "section": null,
+          "match_method": "pdf_printed_number",
+          "page": 1
+        },
+        {
+          "text": "nd often provide answers in constant time. The provided answers are approximate, but allow for theoretical guarantees on error bounds. An important class of data sketching algorithms is based on hash functions, such as the count-min sketch [1], a classic algorithm used for frequency estimation. Count-sketch is another hashing-based algorithm used for frequency estimation [3]. Besides frequency estimation, sketching algorithms have found applicability in other areas. For example,",
+          "marker": "[1]",
+          "section": "1 INTRODUCTION",
+          "match_method": "pdf_printed_number",
+          "page": 1
+        },
+        {
+          "text": "d. fi,cm ^ ≥fi The error in the frequency estimate is decreased as the number of hash functions increases and/or the number of bins available for each function increases. Theoretical guarantees can be provided on the algorithm error bounds [1]. Other sketching algorithms utilizing multiple hash functions, such as count-sketch [3], can also be used within the double hashing framework proposed below. Learned Sketch Sketching algorithms presented above do not take into account prop",
+          "marker": "[1]",
+          "section": "3 DOUBLE HASHING FREQUENCY",
+          "match_method": "pdf_printed_number",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "ref_id": "2",
+      "raw": "Jelani Nelson. 2012. Sketching and streaming algorithms for processing massive data. XRDS: Crossroads, The ACM Magazine for Students 19, no. 1, 14-19.",
+      "title": "Sketching and streaming algorithms for processing massive data",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "ze data streams arises in many scenarios such as monitoring of the internet traffic with a router or a search engine monitoring of internet queries. Data sketching algorithms are sublinear space data structures for summarizing data streams [2]. A sketch CX ( ) of data with respect to some function is a compression X f of that allows one to approximately compute while X fX ( ) having only . In application to streaming algorithms it is CX ( ) important to update a sketch in real t",
+          "marker": "[2]",
+          "section": "1 INTRODUCTION",
+          "match_method": "pdf_printed_number",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "ref_id": "3",
+      "raw": "Moses Charikar, Kevin Chen, and Martin Farach-Colton. 2002. Finding frequent items in data streams. In International Colloquium on Automata, Languages, and Programming, pp. 693–703. Springer.",
+      "title": "Finding frequent items in data streams",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2002,
+      "contexts": [
+        {
+          "text": "An important class of data sketching algorithms is based on hash functions, such as the count-min sketch [1], a classic algorithm used for frequency estimation. Count-sketch is another hashing-based algorithm used for frequency estimation [3]. Besides frequency estimation, sketching algorithms have found applicability in other areas. For example, the Bloom filter, a space-efficient sketch, is commonly used to test whether an element is a member of a set [4]. A class of learning",
+          "marker": "[3]",
+          "section": "1 INTRODUCTION",
+          "match_method": "pdf_printed_number",
+          "page": 1
+        },
+        {
+          "text": "nctions increases and/or the number of bins available for each function increases. Theoretical guarantees can be provided on the algorithm error bounds [1]. Other sketching algorithms utilizing multiple hash functions, such as count-sketch [3], can also be used within the double hashing framework proposed below. Learned Sketch Sketching algorithms presented above do not take into account properties of the analyzed data stream. These algorithms treat all stream elements equally r",
+          "marker": "[3]",
+          "section": "3 DOUBLE HASHING FREQUENCY",
+          "match_method": "pdf_printed_number",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "ref_id": "4",
+      "raw": "Fan Deng and Davood Rafiei. 2006. Approximately detecting duplicates for streaming data using stable bloom filters. In Proceedings of the 2006 ACM SIGMOD international conference on Management of data, pp. 25-36.",
+      "title": "Approximately detecting duplicates for streaming data using stable bloom filters",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2006,
+      "contexts": [
+        {
+          "text": "frequency estimation [3]. Besides frequency estimation, sketching algorithms have found applicability in other areas. For example, the Bloom filter, a space-efficient sketch, is commonly used to test whether an element is a member of a set [4]. A class of learning-augmented algorithms has recently been proposed [5]. Within a learning-augmented approach an",
+          "marker": "[4]",
+          "section": "1 INTRODUCTION",
+          "match_method": "pdf_printed_number",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "ref_id": "5",
+      "raw": "Chen-Yu Hsu, Piotr Indyk, Dina Katabi, and Ali Vakilian. 2019. \"Learning-Based Frequency Estimation Algorithms.\" In International Conference on Learning Representations.",
+      "title": "Learning-Based Frequency Estimation Algorithms",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "hms have found applicability in other areas. For example, the Bloom filter, a space-efficient sketch, is commonly used to test whether an element is a member of a set [4]. A class of learning-augmented algorithms has recently been proposed [5]. Within a learning-augmented approach an",
+          "marker": "[5]",
+          "section": "1 INTRODUCTION",
+          "match_method": "pdf_printed_number",
+          "page": 1
+        },
+        {
+          "text": "rameters, but they do not utilize properties of the data streams to optimize algorithm performance. A recently introduced learned sketch concept allows optimization of classical sketching algorithms for frequency estimation in data streams [5]. Specifically, the learned sketch approach attempts to reduce frequency estimation errors in classical hashing-based sketching algorithms by customizing their hash tables using data stream patterns. The most frequent items are assigned to",
+          "marker": "[5]",
+          "section": "2 RELATED WORK",
+          "match_method": "pdf_printed_number",
+          "page": 2
+        },
+        {
+          "text": "unique buckets to minimize collisions in the shared hash table buckets. Identification of heavy hitters in the stream is an important part of a learned sketch algorithm Hsu et al. proposed and used machine-learning models for this purpose [5]. In the present paper we compare our results to their method among other baselines. The machine learning-augmented frequency estimation algorithm was further improved in terms of frequency estimation errors by optimizing the training strat",
+          "marker": "[5]",
+          "section": "2 RELATED WORK",
+          "match_method": "pdf_printed_number",
+          "page": 2
+        },
+        {
+          "text": "on the properties of a particular stream by assigning unique buckets to the heavy hitters is referred to as the learned sketch. Utilization of machine-learning models was proposed as a means to identify heavy hitters within the data stream [5], [6]. Double Hashing Algorithm In the present work we are proposing a new approach called double hashing for frequency estimation in data streams. We build upon the learned sketch framework that enhances performance of the commonly used sk",
+          "marker": "[5]",
+          "section": "3 DOUBLE HASHING FREQUENCY",
+          "match_method": "pdf_printed_number",
+          "page": 3
+        },
+        {
+          "text": "onal to their rank in a corpus. The word frequencies in human languages can be reasonably well modeled by a Zipfian distribution with [12]. Zipfian distribution was s= 1 also applied to represent item frequency distribution in data streams [5], [6]. Following these studies we adopt Zipfian distribution to generate streaming data for our synthetic experiments. Figure 2 shows probability mass function (PMF) of Zipfian distribution for different values of the exponent .s We generat",
+          "marker": "[5]",
+          "section": "4 EXPERIMENTS ON SYNTHETIC DATA",
+          "match_method": "pdf_printed_number",
+          "page": 4
+        },
+        {
+          "text": "to a real data stream collected from the internet and comparing its performance to other baselines . Baselines. We compare our double-hashing algorithm with a standard count-min sketch approach, a learning-augmented algorithm described in [5], and an algorithm using an ideal heavy-hitter predictor. The algorithm with an ideal heavy-hitter predictor uses the exact frequencies of the queries in the test set to select optimum splits between the heavy-hitters and the rest of the it",
+          "marker": "[5]",
+          "section": "5 EXPERIMENTS ON REAL DATA",
+          "match_method": "pdf_printed_number",
+          "page": 6
+        },
+        {
+          "text": "imately 3.8 million unique queries. The goal for all algorithms in comparison is to estimate the number of times a search query appears during a given period of time. In applying our method to the dataset we follow the same procedure as in [5] to facilitate comparison with prior work. The data during the first five days is used as a training set. Our double hashing algorithm completes the first pass over the training data using a standard count-min sketch and uses the query coun",
+          "marker": "[5]",
+          "section": "5 EXPERIMENTS ON REAL DATA",
+          "match_method": "pdf_printed_number",
+          "page": 6
+        },
+        {
+          "text": "y hitters. Thus, it can be accomplished with limited storage. The learning-augmented algorithm uses the first five days to train a neural network to predict heaviness of a query. The details of the neural network predictor are discussed in [5]. The sixth day is used as a validation set, and the subsequent days are used for testing. We use the 50th and the 80th days to test performance of our approach and to compare with the rest of the baselines. The comparison is made between t",
+          "marker": "[5]",
+          "section": "5 EXPERIMENTS ON REAL DATA",
+          "match_method": "pdf_printed_number",
+          "page": 6
+        },
+        {
+          "text": "arned count-min sketch, the learned count-min sketch with a neural network, and the proposed double hashing algorithm. The figure shows dependency of an average frequency error per item on the memory space used by the algorithms. Following [5] an assumption is made that each bucket requires 4 bytes of memory. For the case of the learned sketch and double hashing algorithms each unique bucket requires 8 bytes of memory. Initially, the space of 0.2 MB was chosen for the first pass",
+          "marker": "[5]",
+          "section": "5 EXPERIMENTS ON REAL DATA",
+          "match_method": "pdf_printed_number",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "ref_id": "6",
+      "raw": "Elbert Du, Franklyn Wang, and Michael Mitzenmacher. 2021. \"Putting the “Learning” into Learning-Augmented Algorithms for Frequency Estimation.\" In International Conference on Machine Learning.",
+      "title": "Learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "er baselines. The machine learning-augmented frequency estimation algorithm was further improved in terms of frequency estimation errors by optimizing the training strategies and loss function for the machine-learning part of the algorithm [6]. The learning-augmented algorithms have also found applications in other areas, such as memory caching. The developed framework augmented online algorithms with a machine-learned oracle [7]. This learning-augmented approach was further imp",
+          "marker": "[6]",
+          "section": "2 RELATED WORK",
+          "match_method": "pdf_printed_number",
+          "page": 2
+        },
+        {
+          "text": "e properties of a particular stream by assigning unique buckets to the heavy hitters is referred to as the learned sketch. Utilization of machine-learning models was proposed as a means to identify heavy hitters within the data stream [5], [6]. Double Hashing Algorithm In the present work we are proposing a new approach called double hashing for frequency estimation in data streams. We build upon the learned sketch framework that enhances performance of the commonly used sketchi",
+          "marker": "[6]",
+          "section": "3 DOUBLE HASHING FREQUENCY",
+          "match_method": "pdf_printed_number",
+          "page": 3
+        },
+        {
+          "text": "to their rank in a corpus. The word frequencies in human languages can be reasonably well modeled by a Zipfian distribution with [12]. Zipfian distribution was s= 1 also applied to represent item frequency distribution in data streams [5], [6]. Following these studies we adopt Zipfian distribution to generate streaming data for our synthetic experiments. Figure 2 shows probability mass function (PMF) of Zipfian distribution for different values of the exponent .s We generated sy",
+          "marker": "[6]",
+          "section": "4 EXPERIMENTS ON SYNTHETIC DATA",
+          "match_method": "pdf_printed_number",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "ref_id": "7",
+      "raw": "Thodoris Lykouris, and Sergei Vassilvtiskii. 2018. \"Competitive caching with machine learned advice.\" In International Conference on Machine Learning, pp. 3296-3305. PMLR.",
+      "title": "Competitive caching with machine learned advice",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "on for the machine-learning part of the algorithm [6]. The learning-augmented algorithms have also found applications in other areas, such as memory caching. The developed framework augmented online algorithms with a machine-learned oracle [7]. This learning-augmented approach was further improved by providing near-optimal bounds for online caching [8]. Yet another implementation of the learning-augmented approach for online caching was developed to optimize its performance in t",
+          "marker": "[7]",
+          "section": "2 RELATED WORK",
+          "match_method": "pdf_printed_number",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "ref_id": "8",
+      "raw": "Dhruv Rohatgi. 2020. \"Near-optimal bounds for online caching with machine learned advice.\" In Proceedings of the Fourteenth Annual ACM-SIAM Symposium on Discrete Algorithms, pp. 1834-1845. Society for Industrial and Applied Mathematics.",
+      "title": "Near-optimal bounds for online caching with machine learned advice",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ations in other areas, such as memory caching. The developed framework augmented online algorithms with a machine-learned oracle [7]. This learning-augmented approach was further improved by providing near-optimal bounds for online caching [8]. Yet another implementation of the learning-augmented approach for online caching was developed to optimize its performance in the presence of structured inputs [9].",
+          "marker": "[8]",
+          "section": "2 RELATED WORK",
+          "match_method": "pdf_printed_number",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "ref_id": "9",
+      "raw": "Alexander Wei. 2020. \"Better and simpler learning-augmented online caching.\" arXiv preprint arXiv:2005.13716.",
+      "title": "Better and simpler learning-augmented online caching",
+      "arxiv_id": "2005.13716",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "h was further improved by providing near-optimal bounds for online caching [8]. Yet another implementation of the learning-augmented approach for online caching was developed to optimize its performance in the presence of structured inputs [9].",
+          "marker": "[9]",
+          "section": "2 RELATED WORK",
+          "match_method": "pdf_printed_number",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "ref_id": "10",
+      "raw": "Søren Dahlgaard, Mathias Knudsen, and Mikkel Thorup. 2017. \"Practical hash functions for similarity estimation and dimensionality reduction.\" Advances in Neural Information Processing Systems 30.",
+      "title": "Practical hash functions for similarity estimation and dimensionality reduction",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "nput set will be n> w mapped in the same elements of the hash table, which is referred to as collision. A good hash function should be very fast to compute and it should minimize collisions. A review of practical hash functions is given in [10]. For estimation of items frequency the following configurations can be used: A single hash function: A single hash function maps each item of the input stream into the hash table: . The algorithm h: 1.. n { } → 1 .. w { } requires maintain",
+          "marker": "[10]",
+          "section": "3 DOUBLE HASHING FREQUENCY",
+          "match_method": "pdf_printed_number",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "ref_id": "11",
+      "raw": "David MW Powers. 1998. \"Applications and explanations of Zipf’s law.\" In New methods in language processing and computational natural language learning.",
+      "title": "Applications and explanations of Zipf’s law",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1998,
+      "contexts": [
+        {
+          "text": "4 EXPERIMENTS ON SYNTHETIC DATA Zipf’s law is an empirical law that was found to satisfactorily describe many types of data in the physical and social sciences [11]. Zipf’s law postulates that the rank-frequency distribution has an inverse relationship. Let be the N number of elements in a dataset, be the rank of the k elements, and be the exponent value characterizing the s distribution. Then the Zip",
+          "marker": "[11]",
+          "section": "4 EXPERIMENTS ON SYNTHETIC DATA",
+          "match_method": "pdf_printed_number",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "ref_id": "12",
+      "raw": "Steven T. Piantadosi. 2014. \"Zipf’s word frequency law in natural language: A critical review and future directions.\" Psychonomic bulletin & review 21, no. 5, 1112-1130.",
+      "title": "Zipf’s word frequency law in natural language: A critical review and future directions",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "w found applications in linguistics where it was noticed that the frequency of words is inversely proportional to their rank in a corpus. The word frequencies in human languages can be reasonably well modeled by a Zipfian distribution with [12]. Zipfian distribution was s= 1 also applied to represent item frequency distribution in data streams [5], [6]. Following these studies we adopt Zipfian distribution to generate streaming data for our synthetic experiments. Figure 2 shows p",
+          "marker": "[12]",
+          "section": "4 EXPERIMENTS ON SYNTHETIC DATA",
+          "match_method": "pdf_printed_number",
+          "page": 4
+        }
+      ]
+    }
+  ],
+  "format": "pdf",
+  "sha256": "df25783eb7d0da4b15ec0d6029b20d7f65f9c3f587c6d53d9d7d4d73a427f8cb",
+  "material_identity_proof": "only_one_version_and_exact_front_title"
+}

@@ -1,0 +1,894 @@
+{
+  "cells": 48,
+  "graph_distinct_paths": 78,
+  "graph_directed_edges": 104,
+  "errors": [],
+  "missing_raw_bodies": [],
+  "seed_checks": 16,
+  "seed_dates": [
+    {
+      "case": "sketch-dbh",
+      "cohort": "controlled",
+      "id": "1902.01543",
+      "listed": "2019-02-04",
+      "v1": "2019-02-05",
+      "status": "available"
+    },
+    {
+      "case": "sketch-dbh",
+      "cohort": "controlled",
+      "id": "2204.00650",
+      "listed": "2022-04-01",
+      "v1": "2022-04-01",
+      "status": "available"
+    },
+    {
+      "case": "sketch-dbh",
+      "cohort": "natural",
+      "id": "2204.00650",
+      "listed": "2022-04-01",
+      "v1": "2022-04-01",
+      "status": "available"
+    },
+    {
+      "case": "sketch-dbh",
+      "cohort": "natural",
+      "id": "1902.01543",
+      "listed": "2019-02-04",
+      "v1": "2019-02-05",
+      "status": "available"
+    },
+    {
+      "case": "dsgnn",
+      "cohort": "controlled",
+      "id": "2010.05337",
+      "listed": "2020-10-11",
+      "v1": "2020-10-11",
+      "status": "available"
+    },
+    {
+      "case": "dsgnn",
+      "cohort": "controlled",
+      "id": "2009.10273",
+      "listed": "2020-09-21",
+      "v1": "2020-09-22",
+      "status": "available"
+    },
+    {
+      "case": "dsgnn",
+      "cohort": "natural",
+      "id": "2112.08541",
+      "listed": "2021-12-15",
+      "v1": "2021-12-16",
+      "status": "available"
+    },
+    {
+      "case": "dsgnn",
+      "cohort": "natural",
+      "id": "2302.06114",
+      "listed": "2023-02-13",
+      "v1": "2023-02-13",
+      "status": "available"
+    },
+    {
+      "case": "dev-01",
+      "cohort": "controlled",
+      "id": "1905.02793",
+      "listed": "2019-05-07",
+      "v1": "2019-05-07",
+      "status": "available"
+    },
+    {
+      "case": "dev-01",
+      "cohort": "controlled",
+      "id": "2009.09926",
+      "listed": "2020-09-16",
+      "v1": "2020-09-17",
+      "status": "available"
+    },
+    {
+      "case": "dev-01",
+      "cohort": "natural",
+      "id": "2010.06777",
+      "listed": "2020-10-13",
+      "v1": "2020-10-14",
+      "status": "available"
+    },
+    {
+      "case": "dev-01",
+      "cohort": "natural",
+      "id": "2009.09926",
+      "listed": "2020-09-16",
+      "v1": "2020-09-17",
+      "status": "available"
+    },
+    {
+      "case": "dev-02",
+      "cohort": "controlled",
+      "id": "2106.04489",
+      "listed": "2021-06-08",
+      "v1": "2021-06-08",
+      "status": "available"
+    },
+    {
+      "case": "dev-02",
+      "cohort": "controlled",
+      "id": "2012.06460",
+      "listed": "2020-12-11",
+      "v1": "2020-12-11",
+      "status": "available"
+    },
+    {
+      "case": "dev-02",
+      "cohort": "natural",
+      "id": "2106.04647",
+      "listed": "2021-06-08",
+      "v1": "2021-06-08",
+      "status": "available"
+    },
+    {
+      "case": "dev-02",
+      "cohort": "natural",
+      "id": "2106.04489",
+      "listed": "2021-06-08",
+      "v1": "2021-06-08",
+      "status": "available"
+    }
+  ],
+  "arxiv_v1_dates": {
+    "1902.01543": "2019-02-05",
+    "2204.00650": "2022-04-01",
+    "2010.05337": "2020-10-11",
+    "2009.10273": "2020-09-22",
+    "1709.05584": "2017-09-17",
+    "1706.02216": "2017-06-07",
+    "1609.02907": "2016-09-09",
+    "1710.10568": "2017-10-29",
+    "1801.10247": "2018-01-30",
+    "1904.08082": "2019-04-17",
+    "1710.10903": "2017-10-30",
+    "1902.07153": "2019-02-19",
+    "1603.04467": "2016-03-14",
+    "1612.08447": "2016-12-26",
+    "1312.6203": "2013-12-21",
+    "1611.07308": "2016-11-21",
+    "1611.08402": "2016-11-25",
+    "2112.08541": "2021-12-16",
+    "2302.06114": "2023-02-13",
+    "2012.11821": "2020-12-22",
+    "1409.0473": "2014-09-01",
+    "2105.14491": "2021-05-30",
+    "1903.02428": "2019-03-06",
+    "1901.00596": "2019-01-03",
+    "1809.05343": "2018-09-14",
+    "1905.02793": "2019-05-07",
+    "2009.09926": "2020-09-17",
+    "1602.07261": "2016-02-23",
+    "1312.4314": "2013-12-16",
+    "1810.04805": "2018-10-11",
+    "1409.1556": "2014-09-04",
+    "1611.05431": "2016-11-16",
+    "2010.06777": "2020-10-14",
+    "1512.03385": "2015-12-10",
+    "2106.04489": "2021-06-08",
+    "2012.06460": "2020-12-11",
+    "1907.05019": "2019-07-11",
+    "1608.06019": "2016-08-22",
+    "1607.06450": "2016-07-21",
+    "1911.02116": "2019-11-05",
+    "1904.01130": "2019-04-01",
+    "1809.05053": "2018-09-13",
+    "1911.03863": "2019-11-10",
+    "2007.07779": "2020-07-15",
+    "1907.04829": "2019-07-10",
+    "1606.08415": "2016-06-27",
+    "1902.00751": "2019-02-02",
+    "1903.05987": "2019-03-14",
+    "2005.00247": "2020-05-01",
+    "1909.08478": "2019-09-18",
+    "2106.04647": "2021-06-08",
+    "1910.10683": "2019-10-23",
+    "1907.11692": "2019-07-26",
+    "1804.08838": "2018-04-24",
+    "2102.08597": "2021-02-17",
+    "2012.13255": "2020-12-22"
+  },
+  "parent_ratings_sha256": "8ce4702b2fd12b88b3b5f8df63e124a46167408ef3eb628c48a4afc1af713239",
+  "verified_material_versions": {
+    "1902.01543": "html_pinned_self_link",
+    "2204.00650": "sole_version_matching_pdf_title",
+    "2010.05337": "html_pinned_self_link",
+    "2009.10273": "html_pinned_self_link",
+    "1706.02216": "html_pinned_self_link",
+    "1801.10247": "html_pinned_self_link",
+    "2112.08541": "html_pinned_self_link",
+    "2302.06114": "html_pinned_self_link",
+    "2012.11821": "html_pinned_self_link",
+    "1905.02793": "html_pinned_self_link",
+    "2009.09926": "html_pinned_self_link",
+    "2010.06777": "sole_version_matching_pdf_title",
+    "2106.04489": "html_pinned_self_link",
+    "2012.06460": "html_pinned_self_link",
+    "2007.07779": "html_pinned_self_link",
+    "2106.04647": "html_pinned_self_link",
+    "1902.00751": "html_pinned_self_link"
+  },
+  "located_context_references": {
+    "1902.01543#bib.bib11": [
+      "html_fragment"
+    ],
+    "2204.00650#1": [
+      "pdf_printed_number"
+    ],
+    "1902.01543#bib.bib12": [
+      "html_fragment"
+    ],
+    "2204.00650#2": [
+      "pdf_printed_number"
+    ],
+    "1902.01543#bib.bib4": [
+      "html_fragment"
+    ],
+    "2204.00650#3": [
+      "pdf_printed_number"
+    ],
+    "1902.01543#bib.bib9": [
+      "html_fragment"
+    ],
+    "2204.00650#4": [
+      "pdf_printed_number"
+    ],
+    "2010.05337#bib.bib7": [
+      "html_fragment"
+    ],
+    "2009.10273#bib.bib2": [
+      "html_fragment"
+    ],
+    "2010.05337#bib.bib8": [
+      "html_fragment"
+    ],
+    "2009.10273#bib.bib6": [
+      "html_fragment"
+    ],
+    "2010.05337#bib.bib9": [
+      "html_fragment"
+    ],
+    "2009.10273#bib.bib9": [
+      "html_fragment"
+    ],
+    "2010.05337#bib.bib10": [
+      "html_fragment"
+    ],
+    "2009.10273#bib.bib10": [
+      "html_fragment"
+    ],
+    "1801.10247#bib.bib10": [
+      "html_fragment"
+    ],
+    "1801.10247#bib.bib13": [
+      "html_fragment"
+    ],
+    "1801.10247#bib.bib14": [
+      "html_fragment"
+    ],
+    "1801.10247#bib.bib17": [
+      "html_fragment"
+    ],
+    "2112.08541#bib.bib2": [
+      "html_fragment"
+    ],
+    "2302.06114#bib.bib26": [
+      "html_fragment"
+    ],
+    "2112.08541#bib.bib16": [
+      "html_fragment"
+    ],
+    "2302.06114#bib.bib29": [
+      "html_fragment"
+    ],
+    "2112.08541#bib.bib22": [
+      "html_fragment"
+    ],
+    "2302.06114#bib.bib41": [
+      "html_fragment"
+    ],
+    "2112.08541#bib.bib27": [
+      "html_fragment"
+    ],
+    "2302.06114#bib.bib4": [
+      "html_fragment"
+    ],
+    "1905.02793#bib.bib28": [
+      "html_fragment"
+    ],
+    "2009.09926#bib.bib12": [
+      "html_fragment"
+    ],
+    "1905.02793#bib.bib29": [
+      "html_fragment"
+    ],
+    "2009.09926#bib.bib15": [
+      "html_fragment"
+    ],
+    "1905.02793#bib.bib5": [
+      "html_fragment"
+    ],
+    "2009.09926#bib.bib22": [
+      "html_fragment"
+    ],
+    "1905.02793#bib.bib16": [
+      "html_fragment"
+    ],
+    "2009.09926#bib.bib3": [
+      "html_fragment"
+    ],
+    "2010.06777#10": [
+      "pdf_printed_number"
+    ],
+    "2010.06777#5": [
+      "pdf_printed_number"
+    ],
+    "2010.06777#6": [
+      "pdf_printed_number"
+    ],
+    "2010.06777#11": [
+      "pdf_printed_number"
+    ],
+    "2106.04489#bib.bib26": [
+      "html_fragment"
+    ],
+    "2012.06460#bib.bib22": [
+      "html_fragment"
+    ],
+    "2106.04489#bib.bib36": [
+      "html_fragment"
+    ],
+    "2012.06460#bib.bib1": [
+      "html_fragment"
+    ],
+    "2106.04489#bib.bib7": [
+      "html_fragment"
+    ],
+    "2012.06460#bib.bib2": [
+      "html_fragment"
+    ],
+    "2106.04489#bib.bib13": [
+      "html_fragment"
+    ],
+    "2012.06460#bib.bib8": [
+      "html_fragment"
+    ],
+    "2007.07779#bib.bib14": [
+      "html_fragment"
+    ],
+    "2007.07779#bib.bib21": [
+      "html_fragment"
+    ],
+    "2007.07779#bib.bib22": [
+      "html_fragment"
+    ],
+    "2007.07779#bib.bib3": [
+      "html_fragment"
+    ],
+    "2106.04647#bib.bib1": [
+      "html_fragment"
+    ],
+    "2106.04647#bib.bib13": [
+      "html_fragment"
+    ],
+    "2106.04647#bib.bib17": [
+      "html_fragment"
+    ],
+    "2106.04647#bib.bib14": [
+      "html_fragment"
+    ],
+    "1902.00751#bib.bib2": [
+      "html_fragment"
+    ],
+    "1902.00751#bib.bib4": [
+      "html_fragment"
+    ]
+  },
+  "exposures": {
+    "CT2/d1": 64,
+    "CT3/d1": 64,
+    "CT4/d1": 32,
+    "CT5/d1": 32,
+    "CT4/d2": 12,
+    "CT5/d2": 12
+  },
+  "aliases": [],
+  "aliases_in_same_ranking": [],
+  "multipath_cell_count": 4,
+  "multipath_examples": [
+    {
+      "cell": "dsgnn/controlled/CT5",
+      "works": {
+        "1609.02907": [
+          [
+            "2009.10273",
+            "1609.02907"
+          ],
+          [
+            "2009.10273",
+            "1801.10247",
+            "1609.02907"
+          ]
+        ]
+      }
+    },
+    {
+      "cell": "dev-02/controlled/CT3",
+      "works": {
+        "2007.07779": [
+          [
+            "2106.04489",
+            "2007.07779"
+          ],
+          [
+            "2012.06460",
+            "2007.07779"
+          ]
+        ]
+      }
+    },
+    {
+      "cell": "dev-02/controlled/CT5",
+      "works": {
+        "2007.07779": [
+          [
+            "2106.04489",
+            "2007.07779"
+          ],
+          [
+            "2012.06460",
+            "2007.07779"
+          ]
+        ],
+        "1902.00751": [
+          [
+            "2106.04489",
+            "2007.07779",
+            "1902.00751"
+          ],
+          [
+            "2012.06460",
+            "2007.07779",
+            "1902.00751"
+          ]
+        ],
+        "1903.05987": [
+          [
+            "2106.04489",
+            "2007.07779",
+            "1903.05987"
+          ],
+          [
+            "2012.06460",
+            "2007.07779",
+            "1903.05987"
+          ]
+        ],
+        "2005.00247": [
+          [
+            "2106.04489",
+            "2007.07779",
+            "2005.00247"
+          ],
+          [
+            "2012.06460",
+            "2007.07779",
+            "2005.00247"
+          ]
+        ],
+        "1909.08478": [
+          [
+            "2106.04489",
+            "2007.07779",
+            "1909.08478"
+          ],
+          [
+            "2012.06460",
+            "2007.07779",
+            "1909.08478"
+          ]
+        ]
+      }
+    },
+    {
+      "cell": "dev-02/natural/CT5",
+      "works": {
+        "1902.00751": [
+          [
+            "2106.04647",
+            "1902.00751"
+          ],
+          [
+            "2106.04489",
+            "2007.07779",
+            "1902.00751"
+          ]
+        ]
+      }
+    }
+  ],
+  "depth_tradeoffs": [
+    {
+      "case": "sketch-dbh",
+      "cohort": "controlled",
+      "policy": "CT4",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "doi:10.1145/2339530.2339722",
+          "doi:10.1145/1142473.1142477"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "sketch-dbh",
+      "cohort": "controlled",
+      "policy": "CT5",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "doi:10.1145/2339530.2339722",
+          "doi:10.1002/j.1538-7305.1970.tb01770.x",
+          "doi:10.1145/1142473.1142477"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "sketch-dbh",
+      "cohort": "natural",
+      "policy": "CT4",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "doi:10.1145/1142473.1142477",
+          "doi:10.1145/2339530.2339722"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "sketch-dbh",
+      "cohort": "natural",
+      "policy": "CT5",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "doi:10.1145/2339530.2339722",
+          "doi:10.1145/1142473.1142477",
+          "doi:10.1002/j.1538-7305.1970.tb01770.x"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "dsgnn",
+      "cohort": "controlled",
+      "policy": "CT4",
+      "depth_two": {
+        "positions": 4,
+        "new_ids": [
+          "1603.04467",
+          "1612.08447",
+          "1312.6203"
+        ],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "1710.10568",
+          "doi:10.1145/2939672.2939754",
+          "1801.10247",
+          "1904.08082"
+        ],
+        "positive": [
+          "1710.10568",
+          "1801.10247",
+          "1904.08082"
+        ],
+        "direct": []
+      }
+    },
+    {
+      "case": "dsgnn",
+      "cohort": "controlled",
+      "policy": "CT5",
+      "depth_two": {
+        "positions": 4,
+        "new_ids": [
+          "1706.02216",
+          "1611.07308",
+          "1611.08402"
+        ],
+        "positive": [
+          "1706.02216"
+        ],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "1710.10903",
+          "1902.07153"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "dsgnn",
+      "cohort": "natural",
+      "policy": "CT4",
+      "depth_two": {
+        "positions": 4,
+        "new_ids": [
+          "doi:10.1109/tkde.2017.2776282",
+          "doi:10.1007/s10618-018-0572-z"
+        ],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "1409.0473",
+          "2105.14491"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "dsgnn",
+      "cohort": "natural",
+      "policy": "CT5",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "1706.02216",
+          "1901.00596",
+          "1809.05343",
+          "2105.14491"
+        ],
+        "positive": [
+          "1706.02216",
+          "1809.05343"
+        ],
+        "direct": []
+      }
+    },
+    {
+      "case": "dev-01",
+      "cohort": "controlled",
+      "policy": "CT4",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "1602.07261",
+          "1312.4314"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "dev-01",
+      "cohort": "controlled",
+      "policy": "CT5",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "doi:10.1001/archderm.134.12.1563",
+          "1611.05431",
+          "1602.07261"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "dev-01",
+      "cohort": "natural",
+      "policy": "CT4",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "doi:10.1115/1.4044799",
+          "1602.07261",
+          "doi:10.1080/10402000902825762",
+          "1312.4314"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "dev-01",
+      "cohort": "natural",
+      "policy": "CT5",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "1611.05431",
+          "1602.07261"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "dev-02",
+      "cohort": "controlled",
+      "policy": "CT4",
+      "depth_two": {
+        "positions": 0,
+        "new_ids": [],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "1904.01130",
+          "1809.05053",
+          "1911.03863",
+          "1810.04805"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "dev-02",
+      "cohort": "controlled",
+      "policy": "CT5",
+      "depth_two": {
+        "positions": 4,
+        "new_ids": [
+          "1902.00751",
+          "1903.05987",
+          "2005.00247",
+          "1909.08478"
+        ],
+        "positive": [
+          "1902.00751",
+          "1903.05987",
+          "2005.00247",
+          "1909.08478"
+        ],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "1907.04829",
+          "1911.02116",
+          "1606.08415",
+          "1902.00751"
+        ],
+        "positive": [
+          "1902.00751"
+        ],
+        "direct": []
+      }
+    },
+    {
+      "case": "dev-02",
+      "cohort": "natural",
+      "policy": "CT4",
+      "depth_two": {
+        "positions": 4,
+        "new_ids": [
+          "doi:10.1145/2034691.2034742"
+        ],
+        "positive": [],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "1910.10683",
+          "1904.01130",
+          "1907.11692",
+          "1911.03863"
+        ],
+        "positive": [],
+        "direct": []
+      }
+    },
+    {
+      "case": "dev-02",
+      "cohort": "natural",
+      "policy": "CT5",
+      "depth_two": {
+        "positions": 4,
+        "new_ids": [
+          "1903.05987"
+        ],
+        "positive": [
+          "1903.05987"
+        ],
+        "direct": []
+      },
+      "foregone_depth_one": {
+        "positions": 4,
+        "new_ids": [
+          "2102.08597",
+          "1907.04829",
+          "2012.13255",
+          "1606.08415"
+        ],
+        "positive": [
+          "2012.13255"
+        ],
+        "direct": []
+      }
+    }
+  ]
+}

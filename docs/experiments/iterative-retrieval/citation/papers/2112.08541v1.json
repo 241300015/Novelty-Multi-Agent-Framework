@@ -1,0 +1,1395 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2112.08541",
+  "doi": null,
+  "title": "BGL: GPU-Efficient GNN Training by Optimizing Graph Data I/O and Preprocessing",
+  "abstract": "Graph neural networks (GNNs) have extended the success of deep neural networks (DNNs) to non-Euclidean graph data, achieving ground-breaking performance on various tasks such as node classification and graph property prediction. Nonetheless, existing systems are inefficient to train large graphs with billions of nodes and edges with GPUs. The main bottlenecks are the process of preparing data for GPUs - subgraph sampling and feature retrieving. This paper proposes BGL, a distributed GNN training system designed to address the bottlenecks with a few key ideas. First, we propose a dynamic cache engine to minimize feature retrieving traffic. By a co-design of caching policy and the order of sampling, we find a sweet spot of low overhead and high cache hit ratio. Second, we improve the graph partition algorithm to reduce cross-partition communication during subgraph sampling. Finally, careful resource isolation reduces contention between different data preprocessing stages. Extensive experiments on various GNN models and large graph datasets show that BGL significantly outperforms existing GNN training systems by 20.68x on average.",
+  "first_date": "2021-12-16",
+  "date_source": "https://arxiv.org/abs/2112.08541v1",
+  "version_url": "https://arxiv.org/html/2112.08541v1",
+  "provenance": [
+    "9a16199bd64232cd3b003547a8c91801a075f16915fea4183e90e62248fb87ba",
+    "0e04bb9e5cf9d3df3142afb01c5762574f48dcb7e961f0492e06cc138174dbea"
+  ],
+  "arxiv_first_date": "2021-12-16",
+  "abstract_date": "2021-12-16",
+  "evidence_version": "2112.08541v1",
+  "submission_versions": [
+    "1"
+  ],
+  "first_public_date": "2021-12-16",
+  "eligible": true,
+  "id": "2112.08541",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Deep Graph Library (DGL). https://github.com/dmlc/dgl , 2020.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "We implement BGL with over 4,400 lines of C++ code and 3,300 lines of Python code. We reused the graph store module and GPU backend of the open-sourced Deep Graph Library (DGL v0.5 [ 1 , 46 ] ), and utilized the graph processing module of GMiner [ 9 ] for partitioning. Our design can be applied to other GNN frameworks with little change. We are collaborating with the DGL team to upstream our implementation.",
+          "marker": "1",
+          "section": "4 Implementation",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "∙ \\bullet DGL [ 1 ] : DGL is a deep learning library for graphs, compatible with multiple deep learning frameworks (e.g., Pytorch and TensorFlow). We use the DGL v0.5 release (DistDGL [ 55 ] ).",
+          "marker": "1",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Euler. https://github.com/alibaba/euler , 2020.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "The first two stages, which we refer to as data I/O and preprocessing , are often the performance bottlenecks in such sampling-based GNN training. After analyzing popular GNN training frameworks ( e.g., DGL [ 46 ] , PyG [ 16 ] and Euler [ 2 ] ), we made two key observations. (i) High data traffic for retrieving training samples: when the subgraph being sampled is stored across multiple graph store servers, there can be frequent cross-partition communication for sampling; retr",
+          "marker": "2",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "the large original graph to construct a mini-batch as the input to neural networks. Mini-batch training is more popular and adopted by literature [ 22 , 10 , 51 ] and popular GNN training frameworks like DGL [ 46 ] , PyG [ 17 ] and Euler [ 2 ] .",
+          "marker": "2",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Unfortunately, existing GNN training frameworks suffer from data I/O and preprocessing bottlenecks, especially when running model computation on GPUs. Here, we test two representative frameworks, DGL [ 46 ] and Euler [ 2 ] . We train GraphSAGE [ 22 ] model with one GPU worker. Using the partition algorithms of DGL and Euler, we split Ogbn-products graph [ 26 ] into two partitions and store them on two servers as a distributed graph store. More configuratio",
+          "marker": "2",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "∙ \\bullet Euler [ 2 ] : Euler (v1.0) is a distributed graph learning system built atop TensorFlow [ 5 ] . We use TensorFlow’s GPU backend for acceleration.",
+          "marker": "2",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "th a stochastic multi-clustering framework to improve model convergence. When dealing with large graphs in distributed GNN training, partition algorithms, such as Random, Round-Robin and Linear Deterministic Greedy [ 6 ] , are often used [ 2 , 46 , 57 , 52 ] . They incur low partitioning overhead while not ensuring partition locality.",
+          "marker": "2",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "GNN Training Frameworks. In recent years, new specialized frameworks have been proposed upon existing deep learning frameworks to provide convenient and efficient graph operation primitives for GNN training [ 46 , 16 , 2 , 38 , 57 ] . Other than DGL [ 46 ] , Euler [ 2 ] and PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only train small",
+          "marker": "2",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "recent years, new specialized frameworks have been proposed upon existing deep learning frameworks to provide convenient and efficient graph operation primitives for GNN training [ 46 , 16 , 2 , 38 , 57 ] . Other than DGL [ 46 ] , Euler [ 2 ] and PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only train small graphs on multi-GPUs in a single machine. AliGr",
+          "marker": "2",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "OGB Leaderboards. https://ogb.stanford.edu/docs/leader_nodeprop/ , 2020.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "GNN Models. We evaluate BGL with three representative GNN models: GCN (Graph Convolution Network) [ 35 ] , GAT (Graph Attention Network) [ 44 ] and GraphSAGE [ 22 ] . We use the same model hyper-parameters as OGB leaderboards [ 3 ] , e.g., 3 layers and 128 hidden neurons per layer.",
+          "marker": "3",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "Amazon EC2 Instance Types. https://aws.amazon.com/ec2/instance-types/ , 2021.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "from Ogbn-products with batch size 1,000 and fan out {15,10,5}, each mini-batch consists of 5MB subgraph structure (roughly 400,000 nodes) and 195 MB node features. Assuming that we use a common training GPU server like AWS p3dn.24xlarge [ 4 ] (8x NVIDIA V100 GPUs and 100Gbps NIC) as the worker, and that we could saturate the 100Gbps NIC pulling such data, every second we can only pull 60 mini-batches of data. In addition, other preprocessing stages can further slow down the m",
+          "marker": "4",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Martín Abadi, Paul Barham, Jianmin Chen, Zhifeng Chen, Andy Davis, Jeffrey Dean, Matthieu Devin, Sanjay Ghemawat, Geoffrey Irving, Michael Isard, Manjunath Kudlur, Josh Levenberg, Rajat Monga, Sherry Moore, Derek Gordon Murray, Benoit Steiner, Paul A. Tucker, Vijay Vasudevan, Pete Warden, Martin Wicke, Yuan Yu, and Xiaoqiang Zheng. TensorFlow: A System for Large-Scale Machine Learning. In Proc. of the 12th USENIX Symposium on Operating Systems Design and Implementation (OSDI) , 2016.",
+      "title": "TensorFlow: A System for Large-Scale Machine Learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "∙ \\bullet Euler [ 2 ] : Euler (v1.0) is a distributed graph learning system built atop TensorFlow [ 5 ] . We use TensorFlow’s GPU backend for acceleration.",
+          "marker": "5",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "Zainab Abbas, Vasiliki Kalavri, Paris Carbone, and Vladimir Vlassov. Streaming Graph Partitioning: An Experimental Study. VLDB Endow. , 11(11):1590–1603, 2018.",
+      "title": "Streaming Graph Partitioning: An Experimental Study",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "algorithm, together with a stochastic multi-clustering framework to improve model convergence. When dealing with large graphs in distributed GNN training, partition algorithms, such as Random, Round-Robin and Linear Deterministic Greedy [ 6 ] , are often used [ 2 , 46 , 57 , 52 ] . They incur low partitioning overhead while not ensuring partition locality.",
+          "marker": "6",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "J Mark Bull. Measuring synchronisation and scheduling overheads in openmp. In Proc of 1st European Workshop on OpenMP , volume 8, page 49. Citeseer, 1999.",
+      "title": "Measuring synchronisation and scheduling overheads in openmp",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1999,
+      "contexts": [
+        {
+          "text": "reshold (e.g., 40), the performance converges or even degrades with more CPU cores (e.g., more than 64). This is because of the memory bandwidth limit and synchronization and scheduling overhead in the multi-threading library like OpenMP [ 7 ] .",
+          "marker": "7",
+          "section": "3.4 Resource Isolation For Contending Stages",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "Zhenkun Cai, Xiao Yan, Yidi Wu, Kaihao Ma, James Cheng, and Fan Yu. Dgcl: an efficient communication library for distributed gnn training. In Proceedings of the Sixteenth European Conference on Computer Systems , pages 130–144, 2021.",
+      "title": "Dgcl: an efficient communication library for distributed gnn training",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "Some works [ 30 , 38 , 43 , 47 , 8 ] target full-batch training. GNNAdvisor [ 47 ] explores the GNN input properties and proposes a 2D workload management and specialized memory customization for system optimizations. DGCL [ 8 ] proposes a communication planning algorithm t",
+          "marker": "8",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works [ 30 , 38 , 43 , 47 , 8 ] target full-batch training. GNNAdvisor [ 47 ] explores the GNN input properties and proposes a 2D workload management and specialized memory customization for system optimizations. DGCL [ 8 ] proposes a communication planning algorithm to optimize GNN communication among multiple GPUs with METIS partition. Both projects assume that graphs are stored in a single machine.",
+          "marker": "8",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Hongzhi Chen, Miao Liu, Yunjian Zhao, Xiao Yan, Da Yan, and James Cheng. G-Miner: An Efficient Task-Oriented Graph Mining System. In Proc. of the 13th ACM European Conference on Computer Systems (EuroSys) . ACM, 2018.",
+      "title": "G-Miner: An Efficient Task-Oriented Graph Mining System",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "partition algorithm that frequently re-partitions the graph for load balancing. used by Euler, are agnostic to the graph structure. Most state-of-the-art (SOTA) graph partition algorithms on graph processing and graph mining, like GMiner [ 9 ] and CuSP [ 25 ] , only consider one-hop connectivity instead of multi-hop connectivity. They are suboptimal because multi-hop neighbors are likely scattered in different graph partitions.",
+          "marker": "9",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ment BGL with over 4,400 lines of C++ code and 3,300 lines of Python code. We reused the graph store module and GPU backend of the open-sourced Deep Graph Library (DGL v0.5 [ 1 , 46 ] ), and utilized the graph processing module of GMiner [ 9 ] for partitioning. Our design can be applied to other GNN frameworks with little change. We are collaborating with the DGL team to upstream our implementation.",
+          "marker": "9",
+          "section": "4 Implementation",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "Jie Chen, Tengfei Ma, and Cao Xiao. FastGCN: Fast Learning with Graph Convolutional Networks via Importance Sampling. In Proc. of the 6th International Conference on Learning Representations (ICLR) , 2018.",
+      "title": "FastGCN: Fast Learning with Graph Convolutional Networks via Importance Sampling",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Sampling-based GNN training . In each iteration, this approach samples a subgraph from the large original graph to construct a mini-batch as the input to neural networks. Mini-batch training is more popular and adopted by literature [ 22 , 10 , 51 ] and popular GNN training frameworks like DGL [ 46 ] , PyG [ 17 ] and Euler [ 2 ] .",
+          "marker": "10",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "xperiments, we use Neighbor Sampling [ 22 ] , which is shown to achieve comparable model performance with full-batch graph training. 5 5 5 BGL can also be applied to other vertex-centric GNN sampling algorithms, e.g., layer-wise sampling [ 10 ] and random walk sampling [ 50 ] . We omit the evaluation of other sampling algorithms since it is beyond our scope. We set the mini-batch size to 1000, i.e., each mini-batch contains 1000 sampled subgraphs and each subgraph contains one",
+          "marker": "10",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Wei-Lin Chiang, Xuanqing Liu, Si Si, Yang Li, Samy Bengio, and Cho-Jui Hsieh. Cluster-GCN: An Efficient Algorithm for Training Deep and Large Graph Convolutional Networks. In Proc. of the 25th ACM International Conference on Knowledge Discovery & Data Mining (KDD) , 2019.",
+      "title": "Cluster-GCN: An Efficient Algorithm for Training Deep and Large Graph Convolutional Networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "First, due to the neighbor explosion problem [ 51 , 11 ] , the size of mini-batch data required by each training iteration is very large. For example, if we sample a three-hop subgraph from Ogbn-products with batch size 1,000 and fan out {15,10,5}, each mini-batch consists of 5MB subgraph stru",
+          "marker": "11",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Graph Partition Algorithms. Graph partitioning is widely adopted when processing large graphs. NeuGraph [ 38 ] leverages the Kernighan-Lin [ 33 ] algorithm to partition graphs into chunks with different sparsity levels. Cluster-GCN [ 11 ] constructs the training batches based on the METIS [ 31 ] algorithm, together with a stochastic multi-clustering framework to improve model convergence. When dealing with large graphs in distributed GNN training, partition algorithms, su",
+          "marker": "11",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Avery Ching, Sergey Edunov, Maja Kabiljo, Dionysios Logothetis, and Sambavi Muthukrishnan. One Trillion Edges: Graph Processing at Facebook-Scale. In Proc. of VLDB Endow. , 2015.",
+      "title": "One Trillion Edges: Graph Processing at Facebook-Scale",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "Real-world graphs, such as social networks and e-commerce networks [ 52 , 50 , 12 ] , are often large. The Pinterest graph [ 50 ] consists of 2B nodes and 17B edges, and requires at least 18 TB memory during training. Even performing simple operations for all nodes would require significant computation power, not to men",
+          "marker": "12",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "Jeffrey Dean and Sanjay Ghemawat. MapReduce: Simplified Data Processing on Large Clusters. Communications of the ACM , 51(1):107–113, 2008.",
+      "title": "MapReduce: Simplified Data Processing on Large Clusters",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2008,
+      "contexts": [
+        {
+          "text": "nsists of distributed graph storage, optimized sampling operators and runtime to support both existing GNNs and in-house developed ones for different scenarios. AGL [ 52 ] is a scalable and integrated GNN system, implemented on MapReduce [ 13 ] that guarantees good system properties. However, neither Aligraph nor AGL exploits GPU acceleration.",
+          "marker": "13",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. Bert: Pre-training of deep bidirectional transformers for language understanding. arXiv preprint arXiv:1810.04805 , 2018.",
+      "title": "Bert: Pre-training of deep bidirectional transformers for language understanding. arXiv preprint arXiv:1810.04805 , 2018",
+      "arxiv_id": "1810.04805",
+      "doi": null,
+      "year": 1810,
+      "contexts": [
+        {
+          "text": "Second, the model sizes and required FLOPS of GNN are much smaller than classic DNN models like BERT [ 14 ] or ResNet [ 24 ] . V100 needs only 20ms to compute a mini-batch of popular GNN models like GraphSAGE. 8 GPUs on p3dn.24xlarge can compute 400 mini-batches per second.",
+          "marker": "14",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "Michalis Faloutsos, Petros Faloutsos, and Christos Faloutsos. On Power-Law Relationships of the Internet Topology. ACM SIGCOMM computer communication review , 29(4):251–262, 1999.",
+      "title": "On Power-Law Relationships of the Internet Topology",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1999,
+      "contexts": [
+        {
+          "text": ". In the experiments shown in Figure 3 , node feature retrieving may become the bottleneck due to the large volume of data being pulled to workers. A natural idea to minimize such overhead is to leverage the power-law degree distribution [ 15 ] of real-life graphs. For example, PaGraph [ 37 ] adopted a static (no replacement at runtime) cache that locally stores the predicted hottest node features. Upon cache hit, the traffic of feature retrieving can be saved. Unfortunately, o",
+          "marker": "15",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "Matthias Fey and Jan Eric Lenssen. Fast Graph Representation Learning with PyTorch Geometric. CoRR , abs/1903.02428, 2019.",
+      "title": "Fast Graph Representation Learning with PyTorch Geometric",
+      "arxiv_id": "1903.02428",
+      "doi": null,
+      "year": 1903,
+      "contexts": [
+        {
+          "text": "The first two stages, which we refer to as data I/O and preprocessing , are often the performance bottlenecks in such sampling-based GNN training. After analyzing popular GNN training frameworks ( e.g., DGL [ 46 ] , PyG [ 16 ] and Euler [ 2 ] ), we made two key observations. (i) High data traffic for retrieving training samples: when the subgraph being sampled is stored across multiple graph store servers, there can be frequent cross-partition communication fo",
+          "marker": "16",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "∙ \\bullet PyG [ 16 ] : PyG (v1.6.0) is an extension library for PyTorch, which consists of various methods for deep learning on graphs and a mini-batch loader for multi-GPU support in a single machine.",
+          "marker": "16",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "GNN Training Frameworks. In recent years, new specialized frameworks have been proposed upon existing deep learning frameworks to provide convenient and efficient graph operation primitives for GNN training [ 46 , 16 , 2 , 38 , 57 ] . Other than DGL [ 46 ] , Euler [ 2 ] and PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only train s",
+          "marker": "16",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "new specialized frameworks have been proposed upon existing deep learning frameworks to provide convenient and efficient graph operation primitives for GNN training [ 46 , 16 , 2 , 38 , 57 ] . Other than DGL [ 46 ] , Euler [ 2 ] and PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only train small graphs on multi-GPUs in a single machine. AliGraph [ 57 ] is a",
+          "marker": "16",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Matthias Fey and Jan Eric Lenssen. Fast graph representation learning with pytorch geometric. arXiv preprint arXiv:1903.02428 , 2019.",
+      "title": "Fast graph representation learning with pytorch geometric. arXiv preprint arXiv:1903.02428 , 2019",
+      "arxiv_id": "1903.02428",
+      "doi": null,
+      "year": 1903,
+      "contexts": [
+        {
+          "text": "a subgraph from the large original graph to construct a mini-batch as the input to neural networks. Mini-batch training is more popular and adopted by literature [ 22 , 10 , 51 ] and popular GNN training frameworks like DGL [ 46 ] , PyG [ 17 ] and Euler [ 2 ] .",
+          "marker": "17",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "Alex Fout, Jonathon Byrd, Basir Shariat, and Asa Ben-Hur. Protein Interface Prediction using Graph Convolutional Networks. In Proc. of Advances in Neural Information Processing Systems (NeurIPS) , 2017.",
+      "title": "Protein Interface Prediction using Graph Convolutional Networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Graphs, such as social networks [ 35 , 22 ] , molecular networks [ 18 ] , knowledge graphs [ 20 ] and academic networks [ 45 ] , provide a natural way to model a set of objects and their relationships.Recently, there is increasing interest in extending deep learning methods for graph data. Graph Neural Netwo",
+          "marker": "18",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Swapnil Gandhi and Anand Padmanabha Iyer. P3: Distributed deep graph learning at scale. In 15th USENIX Symposium on Operating Systems Design and Implementation (OSDI 21) , pages 551–568, 2021.",
+      "title": "P3: Distributed deep graph learning at scale",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "Some recent work [ 37 , 19 , 28 ] also observed this problem and made promising progress. Unfortunately, it still falls short in performance (§ 5 ) and cannot handle giant graphs well. Next, we will elaborate the main challenges faced by existing GNN training framew",
+          "marker": "19",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Baselines. We use four open-sourced and widely-used GNN training frameworks as baselines for comparison 6 6 6 We omit P 3 P^{3} [ 19 ] because it is not open-sourced. .",
+          "marker": "19",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works [ 37 , 19 , 57 ] target mini-batch training. PaGraph [ 37 ] adopts static GPU caching for nodes with high degrees. Still, it assumes that graph can be loaded in a single machine, hence infeasible for large graphs. P 3 P^{3} [ 19 ] reduces retrieving",
+          "marker": "19",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works [ 37 , 19 , 57 ] target mini-batch training. PaGraph [ 37 ] adopts static GPU caching for nodes with high degrees. Still, it assumes that graph can be loaded in a single machine, hence infeasible for large graphs. P 3 P^{3} [ 19 ] reduces retrieving feature traffic by combining model parallelism and data parallelism. However, hybrid parallelism in P 3 P^{3} incurs extra synchronization overhead. Its performance suffers when hidden dimensions exceeds 128 (a common",
+          "marker": "19",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Takuo Hamaguchi, Hidekazu Oiwa, Masashi Shimbo, and Yuji Matsumoto. Knowledge Transfer for Out-of-Knowledge-Base Entities : A Graph Neural Network Approach. In Proc. of the 26th International Joint Conference on Artificial Intelligence (IJCAI) , 2017.",
+      "title": "Knowledge Transfer for Out-of-Knowledge-Base Entities : A Graph Neural Network Approach",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Graphs, such as social networks [ 35 , 22 ] , molecular networks [ 18 ] , knowledge graphs [ 20 ] and academic networks [ 45 ] , provide a natural way to model a set of objects and their relationships.Recently, there is increasing interest in extending deep learning methods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44",
+          "marker": "20",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "William L. Hamilton, Rex Ying, and Jure Leskovec. Representation learning on graphs: Methods and applications. IEEE Data Eng. Bull. , 40(3):52–74, 2017.",
+      "title": "Representation learning on graphs: Methods and applications",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "e graphs [ 20 ] and academic networks [ 45 ] , provide a natural way to model a set of objects and their relationships.Recently, there is increasing interest in extending deep learning methods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44 ] have been proposed and shown to outperform traditional graph learning methods [ 56 , 48 , 54 ] in various applications such as node classification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-worl",
+          "marker": "21",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ross-partition communication for sampling; retrieving corresponding features from the storage to worker machines also incurs large network transmission workload. (ii) Modern GPUs can perform the computation of state-of-the-art GNN models [ 21 , 35 , 44 ] quite fast, leading to high demand for data input. To mitigate this problem, Euler adopts parallel feature retrieval; DGL and PyG prefetch the sampling results. Unfortunately, none of them fully resolves the I/O bottleneck. For",
+          "marker": "21",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "William L. Hamilton, Zhitao Ying, and Jure Leskovec. Inductive Representation Learning on Large Graphs. In Proc. of Advances in Neural Information Processing Systems (NeurIPS) , 2017.",
+      "title": "Inductive Representation Learning on Large Graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Graphs, such as social networks [ 35 , 22 ] , molecular networks [ 18 ] , knowledge graphs [ 20 ] and academic networks [ 45 ] , provide a natural way to model a set of objects and their relationships.Recently, there is increasing interest in extending deep learning methods for gr",
+          "marker": "22",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "d 2 trillion edges. Such large sizes make it impossible to load the entire graph into GPU memory (at tens of GB) or CPU memory (at hundreds of GB), hence turning down proposals that adopt full graph training on GPUs [ 52 ] . Recent works [ 22 , 50 , 27 ] have resorted to mini-batch sampling-based GNN training. Instead of loading the whole graph entirely, neighborhood information is aggregated on subgraphs. A web-scale graph is partitioned among distributed graph store servers o",
+          "marker": "22",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "etwork (GCN) [ 35 ] generalizes the convolution operation to graphs. For each node, GCN aggregates the features of its neighbors using a weighted average function and feeds the result into a neural network. For another example, GraphSAGE [ 22 ] is a graph learning model that uses neighbor sampling to learn different aggregation functions on different numbers of hops.",
+          "marker": "22",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "lled Sampling-based GNN training . In each iteration, this approach samples a subgraph from the large original graph to construct a mini-batch as the input to neural networks. Mini-batch training is more popular and adopted by literature [ 22 , 10 , 51 ] and popular GNN training frameworks like DGL [ 46 ] , PyG [ 17 ] and Euler [ 2 ] .",
+          "marker": "22",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "unately, existing GNN training frameworks suffer from data I/O and preprocessing bottlenecks, especially when running model computation on GPUs. Here, we test two representative frameworks, DGL [ 46 ] and Euler [ 2 ] . We train GraphSAGE [ 22 ] model with one GPU worker. Using the partition algorithms of DGL and Euler, we split Ogbn-products graph [ 26 ] into two partitions and store them on two servers as a distributed graph store. More configuration details and the other fram",
+          "marker": "22",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "GNN Models. We evaluate BGL with three representative GNN models: GCN (Graph Convolution Network) [ 35 ] , GAT (Graph Attention Network) [ 44 ] and GraphSAGE [ 22 ] . We use the same model hyper-parameters as OGB leaderboards [ 3 ] , e.g., 3 layers and 128 hidden neurons per layer.",
+          "marker": "22",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Mini-batch Sampling Algorithms. In our experiments, we use Neighbor Sampling [ 22 ] , which is shown to achieve comparable model performance with full-batch graph training. 5 5 5 BGL can also be applied to other vertex-centric GNN sampling algorithms, e.g., layer-wise sampling [ 10 ] and random walk sampling [ 50 ] . We",
+          "marker": "22",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Masatoshi Hanai, Toyotaro Suzumura, Wen Jun Tan, Elvis S. Liu, Georgios Theodoropoulos, and Wentong Cai. Distributed edge partitioning for trillion-edge graphs. Proc. VLDB Endow. , 12(13):2379–2392, 2019.",
+      "title": "Distributed edge partitioning for trillion-edge graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "algorithms must be scalable to giant graphs. Some partition algorithms, like the METIS [ 31 ] family used by DGL, rely on maximal matching to coarsen the graph (§ 3.3 ), which is not friendly to giant graphs due to high memory complexity [ 23 ] . Some other partition algorithms have high time complexity, like the one used by PaGraph [ 37 ] , and are not friendly to giant graphs, either.",
+          "marker": "23",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In Proceedings of the IEEE conference on computer vision and pattern recognition , pages 770–778, 2016.",
+      "title": "Deep residual learning for image recognition",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Second, the model sizes and required FLOPS of GNN are much smaller than classic DNN models like BERT [ 14 ] or ResNet [ 24 ] . V100 needs only 20ms to compute a mini-batch of popular GNN models like GraphSAGE. 8 GPUs on p3dn.24xlarge can compute 400 mini-batches per second.",
+          "marker": "24",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "Loc Hoang, Roshan Dathathri, Gurbinder Gill, and Keshav Pingali. Cusp: A customizable streaming edge partitioner for distributed graph analytics. In 2019 IEEE International Parallel and Distributed Processing Symposium, IPDPS 2019, Rio de Janeiro, Brazil, May 20-24, 2019 , pages 439–450. IEEE, 2019.",
+      "title": "Cusp: A customizable streaming edge partitioner for distributed graph analytics",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ithm that frequently re-partitions the graph for load balancing. used by Euler, are agnostic to the graph structure. Most state-of-the-art (SOTA) graph partition algorithms on graph processing and graph mining, like GMiner [ 9 ] and CuSP [ 25 ] , only consider one-hop connectivity instead of multi-hop connectivity. They are suboptimal because multi-hop neighbors are likely scattered in different graph partitions.",
+          "marker": "25",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "Weihua Hu, Matthias Fey, Marinka Zitnik, Yuxiao Dong, Hongyu Ren, Bowen Liu, Michele Catasta, and Jure Leskovec. Open Graph Benchmark: Datasets for Machine Learning on Graphs. CoRR , abs/2005.00687, 2020.",
+      "title": "Open Graph Benchmark: Datasets for Machine Learning on Graphs",
+      "arxiv_id": "2005.00687",
+      "doi": null,
+      "year": 2005,
+      "contexts": [
+        {
+          "text": "nning model computation on GPUs. Here, we test two representative frameworks, DGL [ 46 ] and Euler [ 2 ] . We train GraphSAGE [ 22 ] model with one GPU worker. Using the partition algorithms of DGL and Euler, we split Ogbn-products graph [ 26 ] into two partitions and store them on two servers as a distributed graph store. More configuration details and the other framework results are in § 5 .",
+          "marker": "26",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "rate all training nodes and sample subgraphs based on them. For good load balance, one should balance the training nodes across partitions. However, SOTA graph partition algorithms only consider balancing all the nodes, of which only 10% [ 26 , 45 ] are training nodes. Because they focus on maintaining neighborhood connectivity, they may produce less balanced partitions than the pure random algorithm, especially imbalanced for the training nodes.",
+          "marker": "26",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Datasets. As show in Table Table 2 , we train GNNs on three datasets with different sizes, including two public graph datasets: Ogbn-products [ 26 ] and Ogbn-papers [ 45 ] , as well as a proprietary web-scale graph dataset: User-Item.",
+          "marker": "26",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "Wen-bing Huang, Tong Zhang, Yu Rong, and Junzhou Huang. Adaptive Sampling Towards Fast Graph Representation Learning. In Proc. of Advances in Neural Information Processing Systems (NeurIPS) , 2018.",
+      "title": "Adaptive Sampling Towards Fast Graph Representation Learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "on edges. Such large sizes make it impossible to load the entire graph into GPU memory (at tens of GB) or CPU memory (at hundreds of GB), hence turning down proposals that adopt full graph training on GPUs [ 52 ] . Recent works [ 22 , 50 , 27 ] have resorted to mini-batch sampling-based GNN training. Instead of loading the whole graph entirely, neighborhood information is aggregated on subgraphs. A web-scale graph is partitioned among distributed graph store servers over multip",
+          "marker": "27",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "Abhinav Jangda, Sandeep Polisetty, Arjun Guha, and Marco Serafini. Accelerating graph sampling for graph machine learning using gpus. In Antonio Barbalace, Pramod Bhatotia, Lorenzo Alvisi, and Cristian Cadar, editors, EuroSys ’21: Sixteenth European Conference on Computer Systems, Online Event, United Kingdom, April 26-28, 2021 , pages 311–326. ACM, 2021.",
+      "title": "Accelerating graph sampling for graph machine learning using gpus",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "Some recent work [ 37 , 19 , 28 ] also observed this problem and made promising progress. Unfortunately, it still falls short in performance (§ 5 ) and cannot handle giant graphs well. Next, we will elaborate the main challenges faced by existing GNN training frameworks.",
+          "marker": "28",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works try to improve graph sampling performance on GPUs, such as NextDoor [ 28 ] and C-SAW [ 41 ] . However, their performance is limited by small GPU memory. Hence, they are not suitable for giant graphs.",
+          "marker": "28",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "Zhihao Jia, Yongkee Kwon, Galen Shipman, Pat McCormick, Mattan Erez, and Alex Aiken. A distributed multi-gpu system for fast graph processing. Proc. of the VLDB Endowment , 11(3):297–310, 2017.",
+      "title": "A distributed multi-gpu system for fast graph processing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "pler processes colocated with graph store servers can finish sampling locally. Otherwise, it must request data from other servers, incurring high communication overhead. Naive algorithms, like random partitioning 1 1 1 Also including Lux [ 29 ] , which is a random partition algorithm that frequently re-partitions the graph for load balancing. used by Euler, are agnostic to the graph structure. Most state-of-the-art (SOTA) graph partition algorithms on graph processing and graph",
+          "marker": "29",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "Zhihao Jia, Sina Lin, Mingyu Gao, Matei Zaharia, and Alex Aiken. Improving the Accuracy, Scalability, and Performance of Graph Neural Networks with Roc. In Proc. of Machine Learning and Systems (MLSys) , 2020.",
+      "title": "Improving the Accuracy, Scalability, and Performance of Graph Neural Networks with Roc",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "N training. There are two camps of training algorithms adopted in existing GNN systems: full-batch training and mini-batch training . Full-batch training loads the entire graph into GPUs for training [ 35 ] , like NeuGraph [ 38 ] and ROC [ 30 ] . Unfortunately, for very large graphs like Pinterst’s, such an approach would face the limitation of GPU memory capacity.",
+          "marker": "30",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works [ 30 , 38 , 43 , 47 , 8 ] target full-batch training. GNNAdvisor [ 47 ] explores the GNN input properties and proposes a 2D workload management and specialized memory customization for system optimizations. DGCL [ 8 ] proposes a communication p",
+          "marker": "30",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "George Karypis and Vipin Kumar. A fast and high quality multilevel scheme for partitioning irregular graphs. SIAM Journal on Scientific Computing , 20(1):359–392, 1998.",
+      "title": "A fast and high quality multilevel scheme for partitioning irregular graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1998,
+      "contexts": [
+        {
+          "text": "hm for efficient sampling during GNN training. Giant graphs must be partitioned because a single server cannot hold the entire graph in its DRAM. Such algorithms must be scalable to giant graphs. Some partition algorithms, like the METIS [ 31 ] family used by DGL, rely on maximal matching to coarsen the graph (§ 3.3 ), which is not friendly to giant graphs due to high memory complexity [ 23 ] . Some other partition algorithms have high time complexity, like the one used by PaGr",
+          "marker": "31",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "dely adopted when processing large graphs. NeuGraph [ 38 ] leverages the Kernighan-Lin [ 33 ] algorithm to partition graphs into chunks with different sparsity levels. Cluster-GCN [ 11 ] constructs the training batches based on the METIS [ 31 ] algorithm, together with a stochastic multi-clustering framework to improve model convergence. When dealing with large graphs in distributed GNN training, partition algorithms, such as Random, Round-Robin and Linear Deterministic Greedy",
+          "marker": "31",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "George Karypis and Vipin Kumar. A parallel algorithm for multilevel graph partitioning and sparse matrix ordering. J. Parallel Distributed Comput. , 48(1):71–95, 1998.",
+      "title": "A parallel algorithm for multilevel graph partitioning and sparse matrix ordering",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1998,
+      "contexts": []
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "Brian W Kernighan and Shen Lin. An Efficient Heuristic Procedure for Partitioning Graphs. The Bell System Technical Journal , 49(2):291–307, 1970.",
+      "title": "An Efficient Heuristic Procedure for Partitioning Graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1970,
+      "contexts": [
+        {
+          "text": "Graph Partition Algorithms. Graph partitioning is widely adopted when processing large graphs. NeuGraph [ 38 ] leverages the Kernighan-Lin [ 33 ] algorithm to partition graphs into chunks with different sparsity levels. Cluster-GCN [ 11 ] constructs the training batches based on the METIS [ 31 ] algorithm, together with a stochastic multi-clustering framework to improve model conv",
+          "marker": "33",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "Diederik P. Kingma and Jimmy Ba. Adam: A Method for Stochastic Optimization. In Proc. of the 3rd International Conference on Learning Representations (ICLR) , 2015.",
+      "title": "Adam: A Method for Stochastic Optimization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "aining, workers forward-propagate the prepared mini-batch through the GNN model, calculate the loss function and then compute gradients in backward propagation. Then model parameters are updated using optimizers ( e.g., SGD [ 58 ] , Adam [ 34 ] ).",
+          "marker": "34",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "Thomas N. Kipf and Max Welling. Semi-Supervised Classification with Graph Convolutional Networks. In Proc. of the 5th International Conference on Learning Representations ICLR , 2017.",
+      "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Graphs, such as social networks [ 35 , 22 ] , molecular networks [ 18 ] , knowledge graphs [ 20 ] and academic networks [ 45 ] , provide a natural way to model a set of objects and their relationships.Recently, there is increasing interest in extending deep learning methods f",
+          "marker": "35",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "phs [ 20 ] and academic networks [ 45 ] , provide a natural way to model a set of objects and their relationships.Recently, there is increasing interest in extending deep learning methods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44 ] have been proposed and shown to outperform traditional graph learning methods [ 56 , 48 , 54 ] in various applications such as node classification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-world gra",
+          "marker": "35",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ending deep learning methods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44 ] have been proposed and shown to outperform traditional graph learning methods [ 56 , 48 , 54 ] in various applications such as node classification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-world graphs can be huge. For example, the user-to-item graph at Pinterest contains over 2 billion entities and 17 billion edges with 18 TB data size [ 50 ] . As a majo",
+          "marker": "35",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "partition communication for sampling; retrieving corresponding features from the storage to worker machines also incurs large network transmission workload. (ii) Modern GPUs can perform the computation of state-of-the-art GNN models [ 21 , 35 , 44 ] quite fast, leading to high demand for data input. To mitigate this problem, Euler adopts parallel feature retrieval; DGL and PyG prefetch the sampling results. Unfortunately, none of them fully resolves the I/O bottleneck. For exam",
+          "marker": "35",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ural networks are neural networks learned from graphs. The basic idea is collectively aggregating information following the graph structure and performing various feature transformations. For instance, the Graph Convolution Network (GCN) [ 35 ] generalizes the convolution operation to graphs. For each node, GCN aggregates the features of its neighbors using a weighted average function and feeds the result into a neural network. For another example, GraphSAGE [ 22 ] is a graph l",
+          "marker": "35",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Sampling-based GNN training. There are two camps of training algorithms adopted in existing GNN systems: full-batch training and mini-batch training . Full-batch training loads the entire graph into GPUs for training [ 35 ] , like NeuGraph [ 38 ] and ROC [ 30 ] . Unfortunately, for very large graphs like Pinterst’s, such an approach would face the limitation of GPU memory capacity.",
+          "marker": "35",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "GNN Models. We evaluate BGL with three representative GNN models: GCN (Graph Convolution Network) [ 35 ] , GAT (Graph Attention Network) [ 44 ] and GraphSAGE [ 22 ] . We use the same model hyper-parameters as OGB leaderboards [ 3 ] , e.g., 3 layers and 128 hidden neurons per layer.",
+          "marker": "35",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "Haewoon Kwak, Changhyun Lee, Hosung Park, and Sue Moon. What is twitter, a social network or a news media? In Proceedings of the 19th international conference on World wide web , pages 591–600, 2010.",
+      "title": "What is twitter, a social network or a news media? In Proceedings of the 19th international conference on World wide web , pages 591–600, 2010",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "The multi-level coarsening strategy scales well for billion-node graphs with numerous connected components [ 36 ] . It significantly reduces the complexity of the following assignment heuristics as well as preserving the connectivity.",
+          "marker": "36",
+          "section": "3.3.1 Partition Workflow",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "Zhiqi Lin, Cheng Li, Youshan Miao, Yunxin Liu, and Yinlong Xu. PaGraph: Scaling GNN Training on Large Graphs via Computation-Aware Caching. In Proc. of ACM Symposium on Cloud Computing (SOCC) , 2020.",
+      "title": "PaGraph: Scaling GNN Training on Large Graphs via Computation-Aware Caching",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "First , to minimize feature retrieving traffic, we co-design a dynamic cache policy and the sampling order of nodes. PaGraph [ 37 ] , a state-of-the-art cache design for GNN training, explicitly avoids dynamic caching policy because of high overhead. However, we find that static cache (no replacement during training) has low hit ratios when the graphs are so large th",
+          "marker": "37",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some recent work [ 37 , 19 , 28 ] also observed this problem and made promising progress. Unfortunately, it still falls short in performance (§ 5 ) and cannot handle giant graphs well. Next, we will elaborate the main challenges faced by existing GNN training f",
+          "marker": "37",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ture retrieving may become the bottleneck due to the large volume of data being pulled to workers. A natural idea to minimize such overhead is to leverage the power-law degree distribution [ 15 ] of real-life graphs. For example, PaGraph [ 37 ] adopted a static (no replacement at runtime) cache that locally stores the predicted hottest node features. Upon cache hit, the traffic of feature retrieving can be saved. Unfortunately, on giants graphs like Pinterest graph [ 50 ] , suc",
+          "marker": "37",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Why not use dynamic (replacing some caches at runtime) cache policies? It is challenging because it would incur large searching and updating overhead, pointed out in [ 37 ] . Overheads become even larger when cache is large (tens of GB) and stored on GPU. Our experimental implementation echos [ 37 ] – we also find that popular policies like LRU and LFU lead to near 80-millisecond overhead for updating.",
+          "marker": "37",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ache policies? It is challenging because it would incur large searching and updating overhead, pointed out in [ 37 ] . Overheads become even larger when cache is large (tens of GB) and stored on GPU. Our experimental implementation echos [ 37 ] – we also find that popular policies like LRU and LFU lead to near 80-millisecond overhead for updating.",
+          "marker": "37",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ily used by DGL, rely on maximal matching to coarsen the graph (§ 3.3 ), which is not friendly to giant graphs due to high memory complexity [ 23 ] . Some other partition algorithms have high time complexity, like the one used by PaGraph [ 37 ] , and are not friendly to giant graphs, either.",
+          "marker": "37",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "The first question is, which dynamic caching policy should we choose? PaGraph [ 37 ] indicates that dynamic policies have too high overhead. Based on our best-effort implementation, 2 2 2 We implement LFU and LRU with O ⁡ ( 1 ) O(1) time complexity and use a contiguous 1D array as a hashmap to speed up key searching. we",
+          "marker": "37",
+          "section": "3.2.1 Dynamic Cache Policy",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ph for assignment after multi-level block merging. With the multi-level coarsening, we reduce the time complexity of the assignment to O ⁡ ( | E 2 | j ) O(|\\mathcal{E}_{2}|^{j}) , much lower than SOTA O ⁡ ( | E | j ) O(|\\mathcal{E}|^{j}) [ 37 ] , where | E 2 | ≪ | E | |\\mathcal{E}_{2}|\\ll|\\mathcal{E}| . The total partitioning complexity is O ⁡ ( | E | + | E 1 | + | E 2 | j ) O(|\\mathcal{E}|+|\\mathcal{E}_{1}|+|\\mathcal{E}_{2}|^{j}) .",
+          "marker": "37",
+          "section": "3.3.1 Partition Workflow",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "∙ \\bullet PaGraph [ 37 ] : PaGraph is a sampling-based GNN framework with a static cache strategy on GPU, which supports multi-GPU in a single server.",
+          "marker": "37",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works [ 37 , 19 , 57 ] target mini-batch training. PaGraph [ 37 ] adopts static GPU caching for nodes with high degrees. Still, it assumes that graph can be loaded in a single machine, hence infeasible for large graphs. P 3 P^{3} [ 19 ] reduces retri",
+          "marker": "37",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works [ 37 , 19 , 57 ] target mini-batch training. PaGraph [ 37 ] adopts static GPU caching for nodes with high degrees. Still, it assumes that graph can be loaded in a single machine, hence infeasible for large graphs. P 3 P^{3} [ 19 ] reduces retrieving feature traffic by combining model parallelism",
+          "marker": "37",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib38",
+      "raw": "Lingxiao Ma, Zhi Yang, Youshan Miao, Jilong Xue, Ming Wu, Lidong Zhou, and Yafei Dai. NeuGraph: Parallel Deep Neural Network Computation on Large Graphs. In Proc. of USENIX Annual Technical Conference (USENIX ATC) , 2019.",
+      "title": "NeuGraph: Parallel Deep Neural Network Computation on Large Graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "mpling-based GNN training. There are two camps of training algorithms adopted in existing GNN systems: full-batch training and mini-batch training . Full-batch training loads the entire graph into GPUs for training [ 35 ] , like NeuGraph [ 38 ] and ROC [ 30 ] . Unfortunately, for very large graphs like Pinterst’s, such an approach would face the limitation of GPU memory capacity.",
+          "marker": "38",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Graph Partition Algorithms. Graph partitioning is widely adopted when processing large graphs. NeuGraph [ 38 ] leverages the Kernighan-Lin [ 33 ] algorithm to partition graphs into chunks with different sparsity levels. Cluster-GCN [ 11 ] constructs the training batches based on the METIS [ 31 ] algorithm, together with a stochastic multi-cluster",
+          "marker": "38",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "GNN Training Frameworks. In recent years, new specialized frameworks have been proposed upon existing deep learning frameworks to provide convenient and efficient graph operation primitives for GNN training [ 46 , 16 , 2 , 38 , 57 ] . Other than DGL [ 46 ] , Euler [ 2 ] and PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only train small grap",
+          "marker": "38",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "rameworks have been proposed upon existing deep learning frameworks to provide convenient and efficient graph operation primitives for GNN training [ 46 , 16 , 2 , 38 , 57 ] . Other than DGL [ 46 ] , Euler [ 2 ] and PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only train small graphs on multi-GPUs in a single machine. AliGraph [ 57 ] is a GNN system that c",
+          "marker": "38",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works [ 30 , 38 , 43 , 47 , 8 ] target full-batch training. GNNAdvisor [ 47 ] explores the GNN input properties and proposes a 2D workload management and specialized memory customization for system optimizations. DGCL [ 8 ] proposes a communication planni",
+          "marker": "38",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib39",
+      "raw": "Qi Meng, Wei Chen, Yue Wang, Zhi-Ming Ma, and Tie-Yan Liu. Convergence analysis of distributed stochastic gradient descent with shuffling. Neurocomputing , 337:46–57, 2019.",
+      "title": "Convergence analysis of distributed stochastic gradient descent with shuffling",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "How many BFS sequences should we select? We find, as long as the model convergence is guaranteed, we should use the minimum number of sequences to maximize the temporal locality. The theoretical theorem in [ 39 ] shows that if there is little difference between the output distribution of one algorithm A A and the uniform distribution, A A will not influence the convergence rate. [ 39 ] defines the difference ε \\epsilon , named shuffling error , a",
+          "marker": "39",
+          "section": "3.2.2 Proximity-Aware Ordering",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "to maximize the temporal locality. The theoretical theorem in [ 39 ] shows that if there is little difference between the output distribution of one algorithm A A and the uniform distribution, A A will not influence the convergence rate. [ 39 ] defines the difference ε \\epsilon , named shuffling error , as the total variation distance between the two distributions, and proves that, if ε ⩽ b ​ M / n \\epsilon\\leqslant\\sqrt{bM}/{n} , the convergence is not influenced, where b b is",
+          "marker": "39",
+          "section": "3.2.2 Proximity-Aware Ordering",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib40",
+      "raw": "Elizabeth J. O’Neil, Patrick E. O’Neil, and Gerhard Weikum. The LRU-K page replacement algorithm for database disk buffering. In Proc. of the 1993 ACM SIGMOD International Conference on Management of Data, Washington, DC, USA, May 26-28, 1993 , pages 297–306. ACM Press, 1993.",
+      "title": "The LRU-K page replacement algorithm for database disk buffering",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1993,
+      "contexts": [
+        {
+          "text": "implementation, 2 2 2 We implement LFU and LRU with O ⁡ ( 1 ) O(1) time complexity and use a contiguous 1D array as a hashmap to speed up key searching. we compare popular caching policies including LRU, LFU and FIFO in Figure 5(a) . LRU [ 40 ] and LFU [ 42 ] indeed have intolerable cache overhead. FIFO’s overhead (<20ms per batch) meets the throughput requirement for GNN training – as mentioned in § 2 , an iteration of typical GNN model computation on GPU is around 20ms. In an",
+          "marker": "40",
+          "section": "3.2.1 Dynamic Cache Policy",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib41",
+      "raw": "Santosh Pandey, Lingda Li, Adolfy Hoisie, Xiaoye S. Li, and Hang Liu. C-SAW: a framework for graph sampling and random walk on gpus. In Christine Cuicchi, Irene Qualters, and William T. Kramer, editors, Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis, SC 2020, Virtual Event / Atlanta, Georgia, USA, November 9-19, 2020 , page 56. IEEE/ACM, 2020.",
+      "title": "C-SAW: a framework for graph sampling and random walk on gpus",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Some works try to improve graph sampling performance on GPUs, such as NextDoor [ 28 ] and C-SAW [ 41 ] . However, their performance is limited by small GPU memory. Hence, they are not suitable for giant graphs.",
+          "marker": "41",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib42",
+      "raw": "Ketan Shah, Anirban Mitra, and Dhruv Matani. An o (1) algorithm for implementing the lfu cache eviction scheme. no , 1:1–8, 2010.",
+      "title": "An o (1) algorithm for implementing the lfu cache eviction scheme. no , 1:1–8, 2010",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "2 2 2 We implement LFU and LRU with O ⁡ ( 1 ) O(1) time complexity and use a contiguous 1D array as a hashmap to speed up key searching. we compare popular caching policies including LRU, LFU and FIFO in Figure 5(a) . LRU [ 40 ] and LFU [ 42 ] indeed have intolerable cache overhead. FIFO’s overhead (<20ms per batch) meets the throughput requirement for GNN training – as mentioned in § 2 , an iteration of typical GNN model computation on GPU is around 20ms. In an asynchronous p",
+          "marker": "42",
+          "section": "3.2.1 Dynamic Cache Policy",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib43",
+      "raw": "John Thorpe, Yifan Qiao, Jonathan Eyolfson, Shen Teng, Guanzhou Hu, Zhihao Jia, Jinliang Wei, Keval Vora, Ravi Netravali, Miryung Kim, et al. Dorylus: affordable, scalable, and accurate gnn training with distributed cpu servers and serverless threads. In 15th USENIX Symposium on Operating Systems Design and Implementation (OSDI 21) , pages 495–514, 2021.",
+      "title": "Dorylus: affordable, scalable, and accurate gnn training with distributed cpu servers and serverless threads",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "Some works [ 30 , 38 , 43 , 47 , 8 ] target full-batch training. GNNAdvisor [ 47 ] explores the GNN input properties and proposes a 2D workload management and specialized memory customization for system optimizations. DGCL [ 8 ] proposes a communication planning al",
+          "marker": "43",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib44",
+      "raw": "Petar Velickovic, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, and Yoshua Bengio. Graph Attention Networks. In Proc. of the 6th International Conference on Learning Representations (ICLR) , 2018.",
+      "title": "Graph Attention Networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "20 ] and academic networks [ 45 ] , provide a natural way to model a set of objects and their relationships.Recently, there is increasing interest in extending deep learning methods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44 ] have been proposed and shown to outperform traditional graph learning methods [ 56 , 48 , 54 ] in various applications such as node classification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-world graphs c",
+          "marker": "44",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "tion communication for sampling; retrieving corresponding features from the storage to worker machines also incurs large network transmission workload. (ii) Modern GPUs can perform the computation of state-of-the-art GNN models [ 21 , 35 , 44 ] quite fast, leading to high demand for data input. To mitigate this problem, Euler adopts parallel feature retrieval; DGL and PyG prefetch the sampling results. Unfortunately, none of them fully resolves the I/O bottleneck. For example,",
+          "marker": "44",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "GNN Models. We evaluate BGL with three representative GNN models: GCN (Graph Convolution Network) [ 35 ] , GAT (Graph Attention Network) [ 44 ] and GraphSAGE [ 22 ] . We use the same model hyper-parameters as OGB leaderboards [ 3 ] , e.g., 3 layers and 128 hidden neurons per layer.",
+          "marker": "44",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib45",
+      "raw": "Kuansan Wang, Zhihong Shen, Chiyuan Huang, Chieh-Han Wu, Yuxiao Dong, and Anshul Kanakia. Microsoft Academic Graph: When Experts Are Not Enough. Quantitative Science Studies , 1(1):396–413, 2020.",
+      "title": "Microsoft Academic Graph: When Experts Are Not Enough",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Graphs, such as social networks [ 35 , 22 ] , molecular networks [ 18 ] , knowledge graphs [ 20 ] and academic networks [ 45 ] , provide a natural way to model a set of objects and their relationships.Recently, there is increasing interest in extending deep learning methods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44 ] have been proposed and show",
+          "marker": "45",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "E},\\mathcal{F}) , where V \\mathcal{V} and E \\mathcal{E} respectively denote the node set and edge set of the graph, and F \\mathcal{F} denotes the set of feature vectors assigned to each node. For example, in the graph dataset Ogbn-papers [ 45 ] , each node ( i.e. , paper) has a 128-dimensional feature vector representing the embeddings of the paper title and abstract.",
+          "marker": "45",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "all training nodes and sample subgraphs based on them. For good load balance, one should balance the training nodes across partitions. However, SOTA graph partition algorithms only consider balancing all the nodes, of which only 10% [ 26 , 45 ] are training nodes. Because they focus on maintaining neighborhood connectivity, they may produce less balanced partitions than the pure random algorithm, especially imbalanced for the training nodes.",
+          "marker": "45",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Datasets. As show in Table Table 2 , we train GNNs on three datasets with different sizes, including two public graph datasets: Ogbn-products [ 26 ] and Ogbn-papers [ 45 ] , as well as a proprietary web-scale graph dataset: User-Item.",
+          "marker": "45",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib46",
+      "raw": "Minjie Wang, Lingfan Yu, Da Zheng, Quan Gan, Yu Gai, Zihao Ye, Mufei Li, Jinjing Zhou, Qi Huang, Chao Ma, Ziyue Huang, Qipeng Guo, Hao Zhang, Haibin Lin, Junbo Zhao, Jinyang Li, Alexander J. Smola, and Zheng Zhang. Deep Graph Library: Towards Efficient and Scalable Deep Learning on Graphs. CoRR , abs/1909.01315, 2019.",
+      "title": "Deep Graph Library: Towards Efficient and Scalable Deep Learning on Graphs",
+      "arxiv_id": "1909.01315",
+      "doi": null,
+      "year": 1909,
+      "contexts": [
+        {
+          "text": "The first two stages, which we refer to as data I/O and preprocessing , are often the performance bottlenecks in such sampling-based GNN training. After analyzing popular GNN training frameworks ( e.g., DGL [ 46 ] , PyG [ 16 ] and Euler [ 2 ] ), we made two key observations. (i) High data traffic for retrieving training samples: when the subgraph being sampled is stored across multiple graph store servers, there can be frequent cross-partition com",
+          "marker": "46",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "roach samples a subgraph from the large original graph to construct a mini-batch as the input to neural networks. Mini-batch training is more popular and adopted by literature [ 22 , 10 , 51 ] and popular GNN training frameworks like DGL [ 46 ] , PyG [ 17 ] and Euler [ 2 ] .",
+          "marker": "46",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Unfortunately, existing GNN training frameworks suffer from data I/O and preprocessing bottlenecks, especially when running model computation on GPUs. Here, we test two representative frameworks, DGL [ 46 ] and Euler [ 2 ] . We train GraphSAGE [ 22 ] model with one GPU worker. Using the partition algorithms of DGL and Euler, we split Ogbn-products graph [ 26 ] into two partitions and store them on two servers as a distributed graph store. M",
+          "marker": "46",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We implement BGL with over 4,400 lines of C++ code and 3,300 lines of Python code. We reused the graph store module and GPU backend of the open-sourced Deep Graph Library (DGL v0.5 [ 1 , 46 ] ), and utilized the graph processing module of GMiner [ 9 ] for partitioning. Our design can be applied to other GNN frameworks with little change. We are collaborating with the DGL team to upstream our implementation.",
+          "marker": "46",
+          "section": "4 Implementation",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "stochastic multi-clustering framework to improve model convergence. When dealing with large graphs in distributed GNN training, partition algorithms, such as Random, Round-Robin and Linear Deterministic Greedy [ 6 ] , are often used [ 2 , 46 , 57 , 52 ] . They incur low partitioning overhead while not ensuring partition locality.",
+          "marker": "46",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "GNN Training Frameworks. In recent years, new specialized frameworks have been proposed upon existing deep learning frameworks to provide convenient and efficient graph operation primitives for GNN training [ 46 , 16 , 2 , 38 , 57 ] . Other than DGL [ 46 ] , Euler [ 2 ] and PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only tr",
+          "marker": "46",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Frameworks. In recent years, new specialized frameworks have been proposed upon existing deep learning frameworks to provide convenient and efficient graph operation primitives for GNN training [ 46 , 16 , 2 , 38 , 57 ] . Other than DGL [ 46 ] , Euler [ 2 ] and PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only train small graphs on multi-GPUs in a single",
+          "marker": "46",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib47",
+      "raw": "Yuke Wang, Boyuan Feng, Gushu Li, Shuangchen Li, Lei Deng, Yuan Xie, and Yufei Ding. Gnnadvisor: An adaptive and efficient runtime system for gnn acceleration on gpus. In 15th { \\{ USENIX } \\} Symposium on Operating Systems Design and Implementation ( { \\{ OSDI } \\} 21) , pages 515–531, 2021.",
+      "title": "Gnnadvisor: An adaptive and efficient runtime system for gnn acceleration on gpus",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "Some works [ 30 , 38 , 43 , 47 , 8 ] target full-batch training. GNNAdvisor [ 47 ] explores the GNN input properties and proposes a 2D workload management and specialized memory customization for system optimizations. DGCL [ 8 ] proposes a communication planning algorit",
+          "marker": "47",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works [ 30 , 38 , 43 , 47 , 8 ] target full-batch training. GNNAdvisor [ 47 ] explores the GNN input properties and proposes a 2D workload management and specialized memory customization for system optimizations. DGCL [ 8 ] proposes a communication planning algorithm to optimize GNN communication among multiple GP",
+          "marker": "47",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib48",
+      "raw": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, and Philip S. Yu. A Comprehensive Survey on Graph Neural Networks. CoRR , abs/1901.00596, 2019.",
+      "title": "A Comprehensive Survey on Graph Neural Networks",
+      "arxiv_id": "1901.00596",
+      "doi": null,
+      "year": 1901,
+      "contexts": [
+        {
+          "text": "heir relationships.Recently, there is increasing interest in extending deep learning methods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44 ] have been proposed and shown to outperform traditional graph learning methods [ 56 , 48 , 54 ] in various applications such as node classification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-world graphs can be huge. For example, the user-to-item graph at Pinterest contains over 2 billion entit",
+          "marker": "48",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib49",
+      "raw": "Sijie Yan, Yuanjun Xiong, and Dahua Lin. Spatial Temporal Graph Convolutional Networks for Skeleton-Based Action Recognition. In Proc. of the 32nd AAAI Conference on Artificial Intelligence (AAAI) , 2018.",
+      "title": "Spatial Temporal Graph Convolutional Networks for Skeleton-Based Action Recognition",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "orks (GNNs) [ 21 , 35 , 44 ] have been proposed and shown to outperform traditional graph learning methods [ 56 , 48 , 54 ] in various applications such as node classification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-world graphs can be huge. For example, the user-to-item graph at Pinterest contains over 2 billion entities and 17 billion edges with 18 TB data size [ 50 ] . As a major online service provider, we also observe over 100 TB size of",
+          "marker": "49",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib50",
+      "raw": "Rex Ying, Ruining He, Kaifeng Chen, Pong Eksombatchai, William L. Hamilton, and Jure Leskovec. Graph Convolutional Neural Networks for Web-Scale Recommender Systems. In Proc. of the 24th ACM International Conference on Knowledge Discovery & Data Mining (KDD) , 2018.",
+      "title": "Graph Convolutional Neural Networks for Web-Scale Recommender Systems",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "ssification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-world graphs can be huge. For example, the user-to-item graph at Pinterest contains over 2 billion entities and 17 billion edges with 18 TB data size [ 50 ] . As a major online service provider, we also observe over 100 TB size of graph data, which consists of 2 billion nodes and 2 trillion edges. Such large sizes make it impossible to load the entire graph into GPU memory (at tens of GB) or",
+          "marker": "50",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "rillion edges. Such large sizes make it impossible to load the entire graph into GPU memory (at tens of GB) or CPU memory (at hundreds of GB), hence turning down proposals that adopt full graph training on GPUs [ 52 ] . Recent works [ 22 , 50 , 27 ] have resorted to mini-batch sampling-based GNN training. Instead of loading the whole graph entirely, neighborhood information is aggregated on subgraphs. A web-scale graph is partitioned among distributed graph store servers over m",
+          "marker": "50",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Real-world graphs, such as social networks and e-commerce networks [ 52 , 50 , 12 ] , are often large. The Pinterest graph [ 50 ] consists of 2B nodes and 17B edges, and requires at least 18 TB memory during training. Even performing simple operations for all nodes would require significant computation power, not t",
+          "marker": "50",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Real-world graphs, such as social networks and e-commerce networks [ 52 , 50 , 12 ] , are often large. The Pinterest graph [ 50 ] consists of 2B nodes and 17B edges, and requires at least 18 TB memory during training. Even performing simple operations for all nodes would require significant computation power, not to mention the notoriously computation-intensive neu",
+          "marker": "50",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Graph [ 37 ] adopted a static (no replacement at runtime) cache that locally stores the predicted hottest node features. Upon cache hit, the traffic of feature retrieving can be saved. Unfortunately, on giants graphs like Pinterest graph [ 50 ] , such static cache may only be able to store a small fraction of nodes due to memory constraint. In our experiments, when only 10% of nodes can be cached, static cache only yields <40% cache hit ratios.",
+          "marker": "50",
+          "section": "2.3 Challenges in Removing the Bottlenecks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ling [ 22 ] , which is shown to achieve comparable model performance with full-batch graph training. 5 5 5 BGL can also be applied to other vertex-centric GNN sampling algorithms, e.g., layer-wise sampling [ 10 ] and random walk sampling [ 50 ] . We omit the evaluation of other sampling algorithms since it is beyond our scope. We set the mini-batch size to 1000, i.e., each mini-batch contains 1000 sampled subgraphs and each subgraph contains one training nodes and its three-hop",
+          "marker": "50",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib51",
+      "raw": "Hanqing Zeng, Hongkuan Zhou, Ajitesh Srivastava, Rajgopal Kannan, and Viktor K. Prasanna. GraphSAINT: Graph Sampling Based Inductive Learning Method. In Proc. of the 8th International Conference on Learning Representations (ICLR) , 2020.",
+      "title": "GraphSAINT: Graph Sampling Based Inductive Learning Method",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ing-based GNN training . In each iteration, this approach samples a subgraph from the large original graph to construct a mini-batch as the input to neural networks. Mini-batch training is more popular and adopted by literature [ 22 , 10 , 51 ] and popular GNN training frameworks like DGL [ 46 ] , PyG [ 17 ] and Euler [ 2 ] .",
+          "marker": "51",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "First, due to the neighbor explosion problem [ 51 , 11 ] , the size of mini-batch data required by each training iteration is very large. For example, if we sample a three-hop subgraph from Ogbn-products with batch size 1,000 and fan out {15,10,5}, each mini-batch consists of 5MB subgraph",
+          "marker": "51",
+          "section": "2.2 Data I/O and Preprocessing Bottlenecks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib52",
+      "raw": "Dalong Zhang, Xin Huang, Ziqi Liu, Jun Zhou, Zhiyang Hu, Xianzheng Song, Zhibang Ge, Lin Wang, Zhiqiang Zhang, and Yuan Qi. AGL: A Scalable System for Industrial-Purpose Graph Machine Learning. VLDB Endow. , 13(12):3125–3137, 2020.",
+      "title": "AGL: A Scalable System for Industrial-Purpose Graph Machine Learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "of 2 billion nodes and 2 trillion edges. Such large sizes make it impossible to load the entire graph into GPU memory (at tens of GB) or CPU memory (at hundreds of GB), hence turning down proposals that adopt full graph training on GPUs [ 52 ] . Recent works [ 22 , 50 , 27 ] have resorted to mini-batch sampling-based GNN training. Instead of loading the whole graph entirely, neighborhood information is aggregated on subgraphs. A web-scale graph is partitioned among distributed",
+          "marker": "52",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Real-world graphs, such as social networks and e-commerce networks [ 52 , 50 , 12 ] , are often large. The Pinterest graph [ 50 ] consists of 2B nodes and 17B edges, and requires at least 18 TB memory during training. Even performing simple operations for all nodes would require significant computation power,",
+          "marker": "52",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "c multi-clustering framework to improve model convergence. When dealing with large graphs in distributed GNN training, partition algorithms, such as Random, Round-Robin and Linear Deterministic Greedy [ 6 ] , are often used [ 2 , 46 , 57 , 52 ] . They incur low partitioning overhead while not ensuring partition locality.",
+          "marker": "52",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "n multi-GPUs in a single machine. AliGraph [ 57 ] is a GNN system that consists of distributed graph storage, optimized sampling operators and runtime to support both existing GNNs and in-house developed ones for different scenarios. AGL [ 52 ] is a scalable and integrated GNN system, implemented on MapReduce [ 13 ] that guarantees good system properties. However, neither Aligraph nor AGL exploits GPU acceleration.",
+          "marker": "52",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib53",
+      "raw": "Muhan Zhang and Yixin Chen. Link Prediction Based on Graph Neural Networks. In Proc. of Advances in Neural Information Processing Systems (NeurIPS) , 2018.",
+      "title": "Link Prediction Based on Graph Neural Networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "ods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44 ] have been proposed and shown to outperform traditional graph learning methods [ 56 , 48 , 54 ] in various applications such as node classification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-world graphs can be huge. For example, the user-to-item graph at Pinterest contains over 2 billion entities and 17 billion edges with 18 TB data size [ 50 ] . As a major online service provider",
+          "marker": "53",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib54",
+      "raw": "Ziwei Zhang, Peng Cui, and Wenwu Zhu. Deep Learning on Graphs: A Survey. CoRR , abs/1812.04202, 2018.",
+      "title": "Deep Learning on Graphs: A Survey",
+      "arxiv_id": "1812.04202",
+      "doi": null,
+      "year": 1812,
+      "contexts": [
+        {
+          "text": "relationships.Recently, there is increasing interest in extending deep learning methods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44 ] have been proposed and shown to outperform traditional graph learning methods [ 56 , 48 , 54 ] in various applications such as node classification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-world graphs can be huge. For example, the user-to-item graph at Pinterest contains over 2 billion entities a",
+          "marker": "54",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib55",
+      "raw": "Da Zheng, Chao Ma, Minjie Wang, Jinjing Zhou, Qidong Su, Xiang Song, Quan Gan, Zheng Zhang, and George Karypis. Distdgl: Distributed graph neural network training for billion-scale graphs. arXiv preprint arXiv:2010.05337 , 2020.",
+      "title": "Distdgl: Distributed graph neural network training for billion-scale graphs. arXiv preprint arXiv:2010.05337 , 2020",
+      "arxiv_id": "2010.05337",
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "∙ \\bullet DGL [ 1 ] : DGL is a deep learning library for graphs, compatible with multiple deep learning frameworks (e.g., Pytorch and TensorFlow). We use the DGL v0.5 release (DistDGL [ 55 ] ).",
+          "marker": "55",
+          "section": "5.1 Methodology",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib56",
+      "raw": "Jie Zhou, Ganqu Cui, Zhengyan Zhang, Cheng Yang, Zhiyuan Liu, Lifeng Wang, Changcheng Li, and Maosong Sun. Graph Neural Networks: A Review of Methods and Applications. arXiv preprint arXiv:1812.08434 , 2018.",
+      "title": "Graph Neural Networks: A Review of Methods and Applications. arXiv preprint arXiv:1812.08434 , 2018",
+      "arxiv_id": "1812.08434",
+      "doi": null,
+      "year": 1812,
+      "contexts": [
+        {
+          "text": "and their relationships.Recently, there is increasing interest in extending deep learning methods for graph data. Graph Neural Networks (GNNs) [ 21 , 35 , 44 ] have been proposed and shown to outperform traditional graph learning methods [ 56 , 48 , 54 ] in various applications such as node classification [ 35 ] , link prediction [ 53 ] and graph property prediction [ 49 ] . Real-world graphs can be huge. For example, the user-to-item graph at Pinterest contains over 2 billion",
+          "marker": "56",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib57",
+      "raw": "Rong Zhu, Kun Zhao, Hongxia Yang, Wei Lin, Chang Zhou, Baole Ai, Yong Li, and Jingren Zhou. AliGraph: A Comprehensive Graph Neural Network Platform. VLDB Endow. , 12(12):2094–2105, 2019.",
+      "title": "AliGraph: A Comprehensive Graph Neural Network Platform",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2094,
+      "contexts": [
+        {
+          "text": "hastic multi-clustering framework to improve model convergence. When dealing with large graphs in distributed GNN training, partition algorithms, such as Random, Round-Robin and Linear Deterministic Greedy [ 6 ] , are often used [ 2 , 46 , 57 , 52 ] . They incur low partitioning overhead while not ensuring partition locality.",
+          "marker": "57",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "GNN Training Frameworks. In recent years, new specialized frameworks have been proposed upon existing deep learning frameworks to provide convenient and efficient graph operation primitives for GNN training [ 46 , 16 , 2 , 38 , 57 ] . Other than DGL [ 46 ] , Euler [ 2 ] and PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only train small graphs on",
+          "marker": "57",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "PyG [ 16 ] , NeuGraph [ 38 ] translates graph-aware computation on dataflow and recasts graph optimizations to support parallel computation for GNN training. But it can only train small graphs on multi-GPUs in a single machine. AliGraph [ 57 ] is a GNN system that consists of distributed graph storage, optimized sampling operators and runtime to support both existing GNNs and in-house developed ones for different scenarios. AGL [ 52 ] is a scalable and integrated GNN system, i",
+          "marker": "57",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Some works [ 37 , 19 , 57 ] target mini-batch training. PaGraph [ 37 ] adopts static GPU caching for nodes with high degrees. Still, it assumes that graph can be loaded in a single machine, hence infeasible for large graphs. P 3 P^{3} [ 19 ] reduces retrieving feat",
+          "marker": "57",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib58",
+      "raw": "Martin Zinkevich, Markus Weimer, Alexander J. Smola, and Lihong Li. Parallelized Stochastic Gradient Descent. pages 2595–2603. Curran Associates, Inc., 2010.",
+      "title": "Parallelized Stochastic Gradient Descent. pages 2595–2603",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "typical DNN training, workers forward-propagate the prepared mini-batch through the GNN model, calculate the loss function and then compute gradients in backward propagation. Then model parameters are updated using optimizers ( e.g., SGD [ 58 ] , Adam [ 34 ] ).",
+          "marker": "58",
+          "section": "2.1 Sampling-based GNN Training",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "4821d8747e0f3c995b3466cac864da4f1b13116a9c5d4a88251c9def25a59126",
+  "material_identity_proof": "versioned_article_navigation"
+}

@@ -1,0 +1,986 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2302.06114",
+  "doi": null,
+  "title": "A Survey on Graph Neural Networks for Graph Summarization",
+  "abstract": "As large-scale graphs become more widespread today, it exposes computational challenges to extract, process, and interpret large graph data. It is therefore natural to search for ways to summarize the original graph while maintaining its key characteristics. In this survey, we outline the most current progress of deep learning on graphs for graph summarization explicitly concentrating on Graph Neural Networks (GNNs) methods. We structure the paper into four categories, including graph recurrent networks, graph convolutional networks, graph autoencoders, and graph attention networks. We also discuss a new booming line of research which is elaborating on using graph reinforcement learning for evaluating and improving the quality of graph summaries. Finally, we conclude this survey and discuss a number of open research challenges that would motivate further study in this area.",
+  "first_date": "2023-02-13",
+  "date_source": "https://arxiv.org/abs/2302.06114v1",
+  "version_url": "https://arxiv.org/html/2302.06114v1",
+  "provenance": [
+    "d6e35b8172cbef2a62c08a43958e9a59f2aed0db9aee7f5a23a2d8b2a0489dec",
+    "36c8243b32139562ab72f13c12954d3b68c7a52cb209f68dc680ddc3c7c20713"
+  ],
+  "arxiv_first_date": "2023-02-13",
+  "abstract_date": "2023-02-13",
+  "evidence_version": "2302.06114v1",
+  "submission_versions": [
+    "1",
+    "2",
+    "3"
+  ],
+  "first_public_date": "2023-02-13",
+  "eligible": true,
+  "id": "2302.06114",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Sorour E Amiri, Bijaya Adhikari, Aditya Bharadwaj, and B Aditya Prakash. Netgist: Learning to generate task-based network summaries. In 2018 IEEE International Conference on Data Mining (ICDM) , pages 857–862. IEEE, 2018.",
+      "title": "Netgist: Learning to generate task-based network summaries",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "inally map the outcomes back. In addition to accelerating existing algorithms, summarization has several other benefits, such as compressing large data, reducing storage requirements, and assisting with graph visualisation and sense-making Amiri et al. (2018) .",
+          "marker": "Amiri et al. (2018)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "There is a blooming line of research on GRL for graph summarization elaborating on using it for evaluating and improving the quality of graph summaries. For example, Amiri et al. (2018) introduced a task-based GRL framework to automatically learn how to generate a summary on a given network. In order to have an optimal solution for finding the best task-based summary, the authors made use of CNN layers in combination with",
+          "marker": "Amiri et al. (2018)",
+          "section": "5 Graph Reinforcement Learning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "y that should be taken for finding the most influential nodes. This indicates that we should develop a unique approach to identify similar patterns for each task. Even while task-based summarization is highly essential with a few successes Amiri et al. (2018) ; Amiri et al. (2020) , this field of study to generate high-quality graph summaries is still underexplored. The open research problems include how to perform task-based summarization on streaming and heterogeneous graphs and how to levera",
+          "marker": "Amiri et al. (2018)",
+          "section": "6 Conclusion and Open Challenges",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Sorour E Amiri, Bijaya Adhikari, John Wenskovitch, Alexander Rodriguez, Michelle Dowling, Chris North, and B Aditya Prakash. Netreact: Interactive learning for network summarization. arXiv preprint arXiv:2012.11821 , 2020.",
+      "title": "Netreact: Interactive learning for network summarization. arXiv preprint arXiv:2012.11821 , 2020",
+      "arxiv_id": "2012.11821",
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "rn how to generate a summary on a given network. In order to have an optimal solution for finding the best task-based summary, the authors made use of CNN layers in combination with an RL technique. To improve the quality of graph summary, Amiri et al. (2020) proposed NetReAct, an interactive learning framework for graph summarization. The model uses human feedback with RL for the summarization and visualisation of document networks. NetReAct also provides summaries with various sizes, allowing",
+          "marker": "Amiri et al. (2020)",
+          "section": "5 Graph Reinforcement Learning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "for finding the most influential nodes. This indicates that we should develop a unique approach to identify similar patterns for each task. Even while task-based summarization is highly essential with a few successes Amiri et al. (2018) ; Amiri et al. (2020) , this field of study to generate high-quality graph summaries is still underexplored. The open research problems include how to perform task-based summarization on streaming and heterogeneous graphs and how to leverage human feedback in t",
+          "marker": "Amiri et al. (2020)",
+          "section": "6 Conclusion and Open Challenges",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by jointly learning to align and translate. arXiv preprint arXiv:1409.0473 , 2014.",
+      "title": "Neural machine translation by jointly learning to align and translate. arXiv preprint arXiv:1409.0473 , 2014",
+      "arxiv_id": "1409.0473",
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "The attention mechanism was initially introduced by Bahdanau et al. (2014) to allow modelling long dependencies in sequential data and improve the performance of autoencoders. The main idea of the mechanism was to enable the decoder to concentrate on the most relevant part of the input sequence with the most rele",
+          "marker": "Bahdanau et al. (2014)",
+          "section": "4.4 GAT-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "Shaked Brody, Uri Alon, and Eran Yahav. How attentive are graph attention networks? arXiv preprint arXiv:2105.14491 , 2021.",
+      "title": "How attentive are graph attention networks? arXiv preprint arXiv:2105.14491 , 2021",
+      "arxiv_id": "2105.14491",
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "d ways to aggregate, select or transform graphs into low dimensional representations Wu et al. (2022) . In this regard, recent successes in graph summarization with GNNs have pointed to promising directions - for example, the GNN models in Brody et al. (2021) ; Goyal et al. (2020) for the representation of dynamic graphs in low dimensions.",
+          "marker": "Brody et al. (2021)",
+          "section": "3 Why GNN for Graph Summarization?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Today, GAT is considered the most advanced model for learning with large-scale graphs. However, recently Brody et al. (2021) argued how attentive GAT are and discussed that GAT does not actually compute dynamic attention and it only computes a restricted static form of attention. Instead, they introduced GATv2, a new version of the attention network, which is ca",
+          "marker": "Brody et al. (2021)",
+          "section": "4.4 GAT-based Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "roaches modify the aggregation process through the attention mechanism. Due to recent advancements in this area, we expect more research in using GATs for presenting a condensed representation of static Veličković et al. (2017) and dynamic Brody et al. (2021) graphs or manifold structures in the future.",
+          "marker": "Brody et al. (2021)",
+          "section": "4.4.1 Remarks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "these snapshots which cause a number of challenges with the extraction of dynamic features. Recently, several GNN-based approaches have been developed to tackle the problem by leveraging methods and theories in attention mechanism and GATs Brody et al. (2021) as the most advanced model for learning with dynamic large-scale graphs and manifolds. However, the research is still in its infancy and requires further study on popularizing the model to more complex graph networks.",
+          "marker": "Brody et al. (2021)",
+          "section": "6 Conclusion and Open Challenges",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Hongyun Cai, Vincent W Zheng, and Kevin Chen-Chuan Chang. A comprehensive survey of graph embedding: Problems, techniques, and applications. IEEE Transactions on Knowledge and Data Engineering , 30(9):1616–1637, 2018.",
+      "title": "A comprehensive survey of graph embedding: Problems, techniques, and applications",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "to pairwise similarity computation, these approaches demand considerably high calculations. On the other hand, GNNs are more effective with explicit learning capabilities and powerful in low-dimensional representations of attributed graphs Cai et al. (2018) . Moreover, unlike standard machine learning algorithms, there is no need to traverse all the possible orders of the nodes to represent a graph. Instead, to avoid redundancy in computations, GNNs propagate on each node independently, disre",
+          "marker": "Cai et al. (2018)",
+          "section": "3 Why GNN for Graph Summarization?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "er’s output. Graph Autoencoder or GAE is a type of GNN that can be applied over graph structures. Lately, GAE has gained increasing interest in graph summarization since it has demonstrated significant potential in dimensionality reduction Cai et al. (2018) .",
+          "marker": "Cai et al. (2018)",
+          "section": "4.3 GAE-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "Ercong Cai, Jin Huang, Bosong Huang, Shi Xu, and Jia Zhu. Grae: Graph recurrent autoencoder for multi-view graph clustering. In 2021 4th International Conference on Algorithms, Computing and Artificial Intelligence , pages 1–9, 2021.",
+      "title": "Grae: Graph recurrent autoencoder for multi-view graph clustering",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "There are also several GAE aggregation-based approaches addressing the challenges in graph clustering tasks as a summarization problem. For example, Cai et al. (2021) proposed a graph recurrent autoencoder model for attributed multi-view graph clustering. The fundamental concept behind the approach is to consider both the characteristics that all views have in common and those that make each graph view",
+          "marker": "Cai et al. (2021)",
+          "section": "4.3 GAE-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "Jie Chen, Tengfei Ma, and Cao Xiao. Fastgcn: fast learning with graph convolutional networks via importance sampling. arXiv preprint arXiv:1801.10247 , 2018.",
+      "title": "Fastgcn: fast learning with graph convolutional networks via importance sampling. arXiv preprint arXiv:1801.10247 , 2018",
+      "arxiv_id": "1801.10247",
+      "doi": null,
+      "year": 1801,
+      "contexts": [
+        {
+          "text": "nd Welling (2016a) , GraphSAGE extended the framework to the inductive setting Hamilton et al. (2017) . GraphSAGE was the first to introduce node-wise sampling coupled with minibatch training for node embeddings using spatial convolutions. Chen et al. (2018) also proposed a similar node-wise sampling approach named FASTGCN which is enhanced with importance sampling method. Later, Huang et al. (2018) and Zeng et al. (2019) introduced layer-wise and graph-wise sampling methods to enhance the per",
+          "marker": "Chen et al. (2018)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "Michaël Defferrard, Xavier Bresson, and Pierre Vandergheynst. Convolutional neural networks on graphs with fast localized spectral filtering. Advances in neural information processing systems , 29, 2016.",
+      "title": "Convolutional neural networks on graphs with fast localized spectral filtering",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "aphs, one solution is to check only a limited number of neighbours using the Chebyshev theory Hammond et al. (2011) . This theory leads to several other research around applying approximation to the spectral graph convolution. For example, Defferrard et al. (2016) generalized the CNNs to graphs by designing localised convolutional filters on graphs. They also introduced a graph summarization procedure that groups together similar vertices and a graph pooling procedure that focuses on producing highe",
+          "marker": "Defferrard et al. (2016)",
+          "section": "4.2.1 Spectral-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Chenhui Deng, Zhiqiang Zhao, Yongyu Wang, Zhiru Zhang, and Zhuo Feng. Graphzoom: A multi-level spectral approach for accurate and scalable graph embedding. arXiv preprint arXiv:1910.02370 , 2019.",
+      "title": "Graphzoom: A multi-level spectral approach for accurate and scalable graph embedding. arXiv preprint arXiv:1910.02370 , 2019",
+      "arxiv_id": "1910.02370",
+      "doi": null,
+      "year": 1910,
+      "contexts": [
+        {
+          "text": "ation learning for an end-to-end graph classification task. Particularly, they proposed a framework for learning graph feature embeddings while also taking into account the network architecture and relationships between the subjects. Plus, Deng et al. (2019) proposed a multilevel framework to improve the scalability and accuracy of embedding in an unsupervised manner. The model initially generates a new graph that efficiently contains both the information of the node properties and the topolog",
+          "marker": "Deng et al. (2019)",
+          "section": "4.2.1 Spectral-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "Christian Doerr and Norbert Blenn. Metric convergence in social network sampling. In Proceedings of the 5th ACM workshop on HotPlanet , pages 45–50, 2013.",
+      "title": "Metric convergence in social network sampling",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "that uses a stochastic blockmodel to detect clusters or communities in large sparse graphs. Another path for graph summarization focuses more on sampling and obtaining sparse graphs that can be used to obtain a smaller graph. For instance, Doerr and Blenn (2013) proposed a traversal-based sampling method, which begins with a collection of starting points (e.g, nodes or edges) and grows the sampling depending on recent information of the graph objects. However, despite being popular in the past, th",
+          "marker": "Doerr and Blenn (2013)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Kao Ge, Jian-Qiang Zhao, and Yan-Yong Zhao. Gr-gnn: Gated recursion-based graph neural network algorithm. Mathematics , 10(7):1171, 2022.",
+      "title": "Gr-gnn: Gated recursion-based graph neural network algorithm",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2022,
+      "contexts": [
+        {
+          "text": "e and temporal dynamics of a dynamic graph and transform it into a condensed dimension. To this end, the authors first deployed a GRU model to obtain a graph’s topology and then combined it with an LSTM model to learn the graph’s dynamics. Ge et al. (2022) also developed a gated recursive-based algorithm to solve the problems dealing with node aggregation and extracting deeply dependent features between nodes. Here, the GRU was employed to accomplish the aggregation task and structure the fi",
+          "marker": "Ge et al. (2022)",
+          "section": "4.1.2 GRU-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Palash Goyal, Sujit Rokka Chhetri, and Arquimedes Canedo. dyngraph2vec: Capturing network dynamics using dynamic graph representation learning. Knowledge-Based Systems , 187:104816, 2020.",
+      "title": "Knowledge-Based Systems , 187:104816, 2020",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "elect or transform graphs into low dimensional representations Wu et al. (2022) . In this regard, recent successes in graph summarization with GNNs have pointed to promising directions - for example, the GNN models in Brody et al. (2021) ; Goyal et al. (2020) for the representation of dynamic graphs in low dimensions.",
+          "marker": "Goyal et al. (2020)",
+          "section": "3 Why GNN for Graph Summarization?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ty and manifold learning. Particularly, the model continuously updates the nodes’ information by recording the time intervals between edges, the sequential information of edges, and the coherent transmission of information. Another work by Goyal et al. (2020) also presented a method for learning temporal transitions in dynamic graphs utilising a deep architecture consisting mainly of dense and recurrent layers. The authors elaborated on the problem of model size and the number of weights to be",
+          "marker": "Goyal et al. (2020)",
+          "section": "4.1.1 LSTM-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "Ehsan Hajiramezanali, Arman Hasanzadeh, Krishna Narayanan, Nick Duffield, Mingyuan Zhou, and Xiaoning Qian. Variational graph recurrent neural networks. Advances in neural information processing systems , 32, 2019.",
+      "title": "Variational graph recurrent neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ingma and Welling (2013) whose main concept is to embed the input into a distribution rather than a point, and from there, choose a random sample from the distribution rather than having it created by the encoder directly. As an extension, Hajiramezanali et al. (2019) constructed a variational graph recurrent neural network by integrating GRN and GAE to model dynamics of node attributes and topological dependencies. The introduced model aims to learn interpretable latent graph representation as well as",
+          "marker": "Hajiramezanali et al. (2019)",
+          "section": "4.3 GAE-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "Will Hamilton, Zhitao Ying, and Jure Leskovec. Inductive representation learning on large graphs. Advances in neural information processing systems , 30, 2017.",
+      "title": "Inductive representation learning on large graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "As a closely related approach to Kipf and Welling (2016a) , GraphSAGE extended the framework to the inductive setting Hamilton et al. (2017) . GraphSAGE was the first to introduce node-wise sampling coupled with minibatch training for node embeddings using spatial convolutions. Chen et al. (2018) also proposed a similar node-wise sampling approach named FASTGCN which is enhance",
+          "marker": "Hamilton et al. (2017)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "David K Hammond, Pierre Vandergheynst, and Rémi Gribonval. Wavelets on graphs via spectral graph theory. Applied and Computational Harmonic Analysis , 30(2):129–150, 2011.",
+      "title": "Wavelets on graphs via spectral graph theory",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2011,
+      "contexts": [
+        {
+          "text": "nslational properties, it is relatively expensive and the filters are not generally localized. Since the complexity grows with the scale of the graphs, one solution is to check only a limited number of neighbours using the Chebyshev theory Hammond et al. (2011) . This theory leads to several other research around applying approximation to the spectral graph convolution. For example, Defferrard et al. (2016) generalized the CNNs to graphs by designing localised convolutional filters on graphs. The",
+          "marker": "Hammond et al. (2011)",
+          "section": "4.2.1 Spectral-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "Fenyu Hu, Yanqiao Zhu, Shu Wu, Liang Wang, and Tieniu Tan. Hierarchical graph convolutional networks for semi-supervised node classification. arXiv preprint arXiv:1902.06667 , 2019.",
+      "title": "Hierarchical graph convolutional networks for semi-supervised node classification. arXiv preprint arXiv:1902.06667 , 2019",
+      "arxiv_id": "1902.06667",
+      "doi": null,
+      "year": 1902,
+      "contexts": [
+        {
+          "text": "b) proposed a summarization within a GCN for faster training, data denoising and interpretability. The authors used an end-to-end neural network model with a node grouping layer to minimise dimensionality in order to achieve summarization. Hu et al. (2019) took structural similarity into consideration and aggregated nodes that shared a similar structure into hypernodes and then refined the summarized graph to restore each node’s representation. To this end, the authors introduced a deep hier",
+          "marker": "Hu et al. (2019)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Wenbing Huang, Tong Zhang, Yu Rong, and Junzhou Huang. Adaptive sampling towards fast graph representation learning. Advances in neural information processing systems , 31, 2018.",
+      "title": "Adaptive sampling towards fast graph representation learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "de-wise sampling coupled with minibatch training for node embeddings using spatial convolutions. Chen et al. (2018) also proposed a similar node-wise sampling approach named FASTGCN which is enhanced with importance sampling method. Later, Huang et al. (2018) and Zeng et al. (2019) introduced layer-wise and graph-wise sampling methods to enhance the performance of the summarization. While Huang et al. (2018) focused on the redundancy issue of node-wise sampling, GraphSAINT Zeng et al. (2019) el",
+          "marker": "Huang et al. (2018)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "mpling approach named FASTGCN which is enhanced with importance sampling method. Later, Huang et al. (2018) and Zeng et al. (2019) introduced layer-wise and graph-wise sampling methods to enhance the performance of the summarization. While Huang et al. (2018) focused on the redundancy issue of node-wise sampling, GraphSAINT Zeng et al. (2019) elaborated on correcting the bias and variance of the minibatch estimators when sampling subgraphs for training. The most recent variation of GraphSage fo",
+          "marker": "Huang et al. (2018)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "Roberto Interdonato, Matteo Magnani, Diego Perna, Andrea Tagarelli, and Davide Vega. Multilayer network simplification: approaches, models and methods. Computer Science Review , 36:100246, 2020.",
+      "title": "Multilayer network simplification: approaches, models and methods",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "odes). On the other hand, although the transformation approaches, similar to the first two, involve the removal of objects from the original graph, the removed ones are transformed into a different type of objects (e.g., embedding vectors) Interdonato et al. (2020) ; Jin et al. (2021) .",
+          "marker": "Interdonato et al. (2020)",
+          "section": "2 Graph Summarization",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "g bipartite graphs with various inter-layer nodes and edges into simple (single-layer) summarized graphs. And, graph embedding refers to transforming a graph into a lower dimensional representation, preserving the original graph’s topology Interdonato et al. (2020) ; Yang et al. (2021) .",
+          "marker": "Interdonato et al. (2020)",
+          "section": "2 Graph Summarization",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "l methods are not practically suitable for analyzing large-scale multi-layer graphs. In order to make these graphs easier to analyze, a number of GNN-based have been developed to support transformation-based summarization in the literature Interdonato et al. (2020) . However, the current techniques fail to provide an interpretable representation of the layered graphs with properties related to nodes, edges, actors, and layers. Hence, more focus should be given to developing more effective and compreh",
+          "marker": "Interdonato et al. (2020)",
+          "section": "6 Conclusion and Open Challenges",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Hao Jiang, Peng Cao, MingYi Xu, Jinzhu Yang, and Osmar Zaiane. Hi-gcn: a hierarchical graph convolution network for graph embedding learning of brain network and brain disorders prediction. Computers in Biology and Medicine , 127:104096, 2020.",
+      "title": "Hi-gcn: a hierarchical graph convolution network for graph embedding learning of brain network and brain disorders prediction",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Another prominent line of research in spectral-based GCN approaches for graph summarization is around the transformation of graph objects, e.g, embedding. For example, Jiang et al. (2020) introduced a hierarchical GCN for graph embedding. The authors built upon a spectral GCN to provide an effective representation learning for an end-to-end graph classification task. Particularly, they proposed a framework for learning grap",
+          "marker": "Jiang et al. (2020)",
+          "section": "4.2.1 Spectral-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Yu Jin and Joseph F JaJa. Learning graph-level representations with recurrent neural networks. arXiv preprint arXiv:1805.07683 , 2018.",
+      "title": "Learning graph-level representations with recurrent neural networks. arXiv preprint arXiv:1805.07683 , 2018",
+      "arxiv_id": "1805.07683",
+      "doi": null,
+      "year": 1805,
+      "contexts": [
+        {
+          "text": "ing Graph LSTM and GCN to improve Question Answering on knowledge graphs and represent questions and entities/relations as low-dimension vectors, such that the key properties of the relations are well preserved in the vectors. In addition, Jin and JaJa (2018) developed an approach to learn representations of graphs with diverse sizes and encoded graphs into low-dimensional vectors based on the use of Graph LSTM.",
+          "marker": "Jin and JaJa (2018)",
+          "section": "4.1.1 LSTM-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "Wei Jin, Lingxiao Zhao, Shichang Zhang, Yozen Liu, Jiliang Tang, and Neil Shah. Graph condensation for graph neural networks. arXiv preprint arXiv:2110.07580 , 2021.",
+      "title": "Graph condensation for graph neural networks. arXiv preprint arXiv:2110.07580 , 2021",
+      "arxiv_id": "2110.07580",
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "though the transformation approaches, similar to the first two, involve the removal of objects from the original graph, the removed ones are transformed into a different type of objects (e.g., embedding vectors) Interdonato et al. (2020) ; Jin et al. (2021) .",
+          "marker": "Jin et al. (2021)",
+          "section": "2 Graph Summarization",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "Brian Karrer and Mark EJ Newman. Stochastic blockmodels and community structure in networks. Physical review E , 83(1):016107, 2011.",
+      "title": "Stochastic blockmodels and community structure in networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2011,
+      "contexts": [
+        {
+          "text": "s that can be further summarized. Most traditional graph clustering methods measure the closeness of nodes based on connectivity and their structural similarities using conventional machine learning and statistical inference. For instance, Karrer and Newman (2011) introduced a method that uses a stochastic blockmodel to detect clusters or communities in large sparse graphs. Another path for graph summarization focuses more on sampling and obtaining sparse graphs that can be used to obtain a smaller",
+          "marker": "Karrer and Newman (2011)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Diederik P Kingma and Max Welling. Auto-encoding variational bayes. arXiv preprint arXiv:1312.6114 , 2013.",
+      "title": "Auto-encoding variational bayes. arXiv preprint arXiv:1312.6114 , 2013",
+      "arxiv_id": "1312.6114",
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "d Welling (2016b) proposed the variational graph autoencoder (VGAE) using a two-layer GCN model based on their previous work on spectral convolutions Kipf and Welling (2016a) for undirected graphs. VGAE is based on variational autoencoders Kingma and Welling (2013) whose main concept is to embed the input into a distribution rather than a point, and from there, choose a random sample from the distribution rather than having it created by the encoder directly. As an extension, Hajiramezanali et al. (2",
+          "marker": "Kingma and Welling (2013)",
+          "section": "4.3 GAE-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Thomas N Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. arXiv preprint arXiv:1609.02907 , 2016.",
+      "title": "Semi-supervised classification with graph convolutional networks. arXiv preprint arXiv:1609.02907 , 2016",
+      "arxiv_id": "1609.02907",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "r similar vertices and a graph pooling procedure that focuses on producing higher filter resolution. The work has been regarded as the basis of several studies using Chebyshev polynomials to speed up convolution computations. As a variant, Kipf and Welling (2016a) introduced several simplifications to the original framework that improves the performance of classification and scalability in large networks. More recent successful variations of the mentioned methods, S-GCN Wu et al. (2019) and later SI",
+          "marker": "Kipf and Welling (2016a)",
+          "section": "4.2.1 Spectral-based Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "As a closely related approach to Kipf and Welling (2016a) , GraphSAGE extended the framework to the inductive setting Hamilton et al. (2017) . GraphSAGE was the first to introduce node-wise sampling coupled with minibatch training for node embeddings using spatial convolutions. Chen et al. (2018)",
+          "marker": "Kipf and Welling (2016a)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "for graph summarization use combined architectures with GCNs or GRNs. For example, Kipf and Welling (2016b) proposed the variational graph autoencoder (VGAE) using a two-layer GCN model based on their previous work on spectral convolutions Kipf and Welling (2016a) for undirected graphs. VGAE is based on variational autoencoders Kingma and Welling (2013) whose main concept is to embed the input into a distribution rather than a point, and from there, choose a random sample from the distribution rathe",
+          "marker": "Kipf and Welling (2016a)",
+          "section": "4.3 GAE-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "Thomas N Kipf and Max Welling. Variational graph auto-encoders. arXiv preprint arXiv:1611.07308 , 2016.",
+      "title": "Variational graph auto-encoders. arXiv preprint arXiv:1611.07308 , 2016",
+      "arxiv_id": "1611.07308",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Most existing GAE-based approaches for graph summarization use combined architectures with GCNs or GRNs. For example, Kipf and Welling (2016b) proposed the variational graph autoencoder (VGAE) using a two-layer GCN model based on their previous work on spectral convolutions Kipf and Welling (2016a) for undirected graphs. VGAE is based on variational autoencoders Kingma and Wellin",
+          "marker": "Kipf and Welling (2016b)",
+          "section": "4.3 GAE-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "Kristen LeFevre and Evimaria Terzi. Grass: Graph structure summarization. In Proceedings of the 2010 SIAM International Conference on Data Mining , pages 454–465. SIAM, 2010.",
+      "title": "Grass: Graph structure summarization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "aphical representation of the graph Liu et al. (2018) . A popular path for graph summarization is to group the input graph by aggregation of dense subgraphs, which can be effectively used to summarize the original graph. For example, GraSS LeFevre and Terzi (2010) focuses on accurate query handling and proposes formal semantics for answering queries on graph structure summaries based on a random walk model. Graph Cube Zhao et al. (2011) introduces a data warehousing model that integrates both networ",
+          "marker": "LeFevre and Terzi (2010)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Traditional graph summarization approaches are mostly based on conventional machine learning or graph-structured queries such as adjacency, degree, and eigenvector centrality Zhao et al. (2011) ; LeFevre and Terzi (2010) to find a condensed graphical representation of the whole graph. For example, kernel-based machine learning approaches use similarity measures or kernels to implicitly compare the similarity of graph objects for embedding graphs in lower d",
+          "marker": "LeFevre and Terzi (2010)",
+          "section": "3 Why GNN for Graph Summarization?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "Zhao Li, Xin Shen, Yuhang Jiao, Xuming Pan, Pengcheng Zou, Xianling Meng, Chengwei Yao, and Jiajun Bu. Hierarchical bipartite graph neural networks: Towards large-scale e-commerce applications. In 2020 IEEE 36th International Conference on Data Engineering (ICDE) , pages 1677–1688. IEEE, 2020.",
+      "title": "Hierarchical bipartite graph neural networks: Towards large-scale e-commerce applications",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "019) elaborated on correcting the bias and variance of the minibatch estimators when sampling subgraphs for training. The most recent variation of GraphSage for bipartite graphs with various node types and inter-layer edges is presented by Li et al. (2020) . The authors introduced bipartite GraphSAGE on a user-item graph to perform both user and item embedding. In other words, the model embeds the nodes into two different feature spaces which are relevant to users and item nodes’ information",
+          "marker": "Li et al. (2020)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "Sirui Li, Kok Wai Wong, Chun Che Fung, and Dengya Zhu. Improving question answering over knowledge graphs using graph summarization. In International Conference on Neural Information Processing , pages 489–500. Springer, 2021.",
+      "title": "Improving question answering over knowledge graphs using graph summarization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "8) leveraged various methods to generate sequences from a graph structure, including breadth-first search, random walk, and shortest path and finally trained a Graph LSTM model to embed those graph sequences into a continuous vector space. Li et al. (2021) proposed a graph summarization technique using Graph LSTM and GCN to improve Question Answering on knowledge graphs and represent questions and entities/relations as low-dimension vectors, such that the key properties of the relations are",
+          "marker": "Li et al. (2021)",
+          "section": "4.1.1 LSTM-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "Yike Liu, Tara Safavi, Abhilash Dighe, and Danai Koutra. Graph summarization methods and applications: A survey. ACM computing surveys (CSUR) , 51(3):1–34, 2018.",
+      "title": "Graph summarization methods and applications: A survey",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Graph summarization is the process of finding a condensed representation of a graph while preserving its key properties Liu et al. (2018) . For a better understanding, a toy example of a graph summarization process is shown in Figure 1 . The process includes removing the original graph’s objects and replacing them with fewer objects of the same type to attain a condensed rep",
+          "marker": "Liu et al. (2018)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Most existing traditional graph summarization approaches are based on conventional machine learning or graph-structured queries such as adjacency, degree, and eigenvector centrality to find a condensed graphical representation of the graph Liu et al. (2018) . A popular path for graph summarization is to group the input graph by aggregation of dense subgraphs, which can be effectively used to summarize the original graph. For example, GraSS LeFevre and Terzi (2010) focuses on accurate query ha",
+          "marker": "Liu et al. (2018)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "oaches that can be used for graph summarization. Although the primary objective of these approaches is not explicitly summarizing graphs, the outputs of the algorithms may simply be modified into summaries that are not application-specific Liu et al. (2018) .",
+          "marker": "Liu et al. (2018)",
+          "section": "2 Graph Summarization",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "use common evaluation metrics based on a comparison between a novel and an established well-known method. For instance, the metrics that have been used in the literature mostly focus on information loss, ease of visualization, or sparsity Liu et al. (2018) . Further elaboration on evaluation metrics is required for cases where the validation becomes complex and more elements are involved, such as visualization and multi-resolution summaries.",
+          "marker": "Liu et al. (2018)",
+          "section": "6 Conclusion and Open Challenges",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "Fanzhen Liu, Shan Xue, Jia Wu, Chuan Zhou, Wenbin Hu, Cecile Paris, Surya Nepal, Jian Yang, and Philip S Yu. Deep learning for community detection: progress, challenges and opportunities. arXiv preprint arXiv:2005.08225 , 2020.",
+      "title": "Deep learning for community detection: progress, challenges and opportunities. arXiv preprint arXiv:2005.08225 , 2020",
+      "arxiv_id": "2005.08225",
+      "doi": null,
+      "year": 2005,
+      "contexts": [
+        {
+          "text": "The major advantage of GNN models for graph summarization over traditional methods is their ability to represent large graph features by low-dimensional vectors Liu et al. (2020) . Additionally, GNNs are the most successful learning frameworks that can learn the pattern of nodes, neighbours, and sub-graphs using a message-passing mechanism between the nodes of graphs. Moreover, GNNs can be easily trained in semi- o",
+          "marker": "Liu et al. (2020)",
+          "section": "3 Why GNN for Graph Summarization?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "Yao Ma, Ziyi Guo, Zhaocun Ren, Jiliang Tang, and Dawei Yin. Streaming graph neural networks. In Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval , pages 719–728, 2020.",
+      "title": "Streaming graph neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ving patterns of nodes in dynamic graphs. For instance, Zhang et al. (2022) applied Graph LSTM and proposed a one-stage model called DynGNN. The model embeds an RNN into a GNN model to produce a representation in a compact form. Similarly, Ma et al. (2020) introduced a dynamic GRN model using Graph LSTM to model the dynamic information of the evolving graph to reduce dimensionality and manifold learning. Particularly, the model continuously updates the nodes’ information by recording the tim",
+          "marker": "Ma et al. (2020)",
+          "section": "4.1.1 LSTM-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "Nie Mingshuo, Chen Dongming, and Wang Dongqi. Reinforcement learning on graph: A survey. arXiv preprint arXiv:2204.06127 , 2022.",
+      "title": "Reinforcement learning on graph: A survey. arXiv preprint arXiv:2204.06127 , 2022",
+      "arxiv_id": "2204.06127",
+      "doi": null,
+      "year": 2022,
+      "contexts": [
+        {
+          "text": "from its own experiences. Due to the success and fast growth of RL in interdisciplinary fields, recently scholars have been inspired to investigate RL models on graph-structured data as well and named it Graph Reinforcement Learning or GRL Mingshuo et al. (2022) .",
+          "marker": "Mingshuo et al. (2022)",
+          "section": "5 Graph Reinforcement Learning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "Shirui Pan, Ruiqi Hu, Guodong Long, Jing Jiang, Lina Yao, and Chengqi Zhang. Adversarially regularized graph autoencoder for graph embedding. arXiv preprint arXiv:1802.04407 , 2018.",
+      "title": "Adversarially regularized graph autoencoder for graph embedding. arXiv preprint arXiv:1802.04407 , 2018",
+      "arxiv_id": "1802.04407",
+      "doi": null,
+      "year": 1802,
+      "contexts": [
+        {
+          "text": "the reconstruction error and ignoring the data distribution of the latent space. When working with sparse and noisy real-world graph data, this might lead to poor graph summarization. Although there are some works around GAE regularization Pan et al. (2018) , more research is needed in this regard.",
+          "marker": "Pan et al. (2018)",
+          "section": "4.3.1 Remarks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "Emanuele Rossi, Fabrizio Frasca, Ben Chamberlain, Davide Eynard, Michael Bronstein, and Federico Monti. Sign: Scalable inception graph neural networks. arXiv preprint arXiv:2004.11198 , 7:15, 2020.",
+      "title": "Sign: Scalable inception graph neural networks. arXiv preprint arXiv:2004.11198 , 7:15, 2020",
+      "arxiv_id": "2004.11198",
+      "doi": null,
+      "year": 2004,
+      "contexts": [
+        {
+          "text": "troduced several simplifications to the original framework that improves the performance of classification and scalability in large networks. More recent successful variations of the mentioned methods, S-GCN Wu et al. (2019) and later SIGN Rossi et al. (2020) , have been proposed. S-GCN is a simplified GCN model that does not compromise the effectiveness and performance of graph summarization. The idea behind the S-GCN model is to first convert large convolutional filters to small ones and then",
+          "marker": "Rossi et al. (2020)",
+          "section": "4.2.1 Spectral-based Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ise the effectiveness and performance of graph summarization. The idea behind the S-GCN model is to first convert large convolutional filters to small ones and then remove the final non-linear layers. Inspired from the previous GCN models, Rossi et al. (2020) proposed SIGN which scales GCNs to extremely large graphs by combining various amendable graph convolutional filters for faster training and sampling purposes.",
+          "marker": "Rossi et al. (2020)",
+          "section": "4.2.1 Spectral-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "Aynaz Taheri, Kevin Gimpel, and Tanya Berger-Wolf. Learning graph representations with recurrent neural network autoencoders. KDD Deep Learning Day , 2018.",
+      "title": "Learning graph representations with recurrent neural network autoencoders",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "For example, Taheri et al. (2018) leveraged various methods to generate sequences from a graph structure, including breadth-first search, random walk, and shortest path and finally trained a Graph LSTM model to embed those graph sequences into a continuous vector space. Li",
+          "marker": "Taheri et al. (2018)",
+          "section": "4.1.1 LSTM-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "Aynaz Taheri, Kevin Gimpel, and Tanya Berger-Wolf. Learning to represent the evolution of dynamic graphs with recurrent models. In Companion proceedings of the 2019 world wide web conference , pages 301–307, 2019.",
+      "title": "Learning to represent the evolution of dynamic graphs with recurrent models",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "For the purpose of graph summarization, Taheri et al. (2019) proposed the DyGrAE model that is able to learn the structure and temporal dynamics of a dynamic graph and transform it into a condensed dimension. To this end, the authors first deployed a GRU model to obtain a graph’s topology and then c",
+          "marker": "Taheri et al. (2019)",
+          "section": "4.1.2 GRU-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "Ke Tu, Peng Cui, Daixin Wang, Zhiqiang Zhang, Jun Zhou, Yuan Qi, and Wenwu Zhu. Conditional graph attention networks for distilling and refining knowledge graphs in recommendation. In Proceedings of the 30th ACM International Conference on Information & Knowledge Management , pages 1834–1843, 2021.",
+      "title": "Conditional graph attention networks for distilling and refining knowledge graphs in recommendation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1834,
+      "contexts": [
+        {
+          "text": "learning based on attention mechanism in a multi-view manner. The authors focused on a view-based attention approach to aggregate the view-based node representation and integrate various types of relationships in multiple views. Moreover, Tu et al. (2021) discussed a recommendation task using graph summarization and refinement techniques for a bipartite user-item graph. The authors highlighted employing a conditional attention mechanism on task-based sub-graphs to determine users’ preferenc",
+          "marker": "Tu et al. (2021)",
+          "section": "4.4 GAT-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib38",
+      "raw": "Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Lio, and Yoshua Bengio. Graph attention networks. arXiv preprint arXiv:1710.10903 , 2017.",
+      "title": "Graph attention networks. arXiv preprint arXiv:1710.10903 , 2017",
+      "arxiv_id": "1710.10903",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "ormance of autoencoders. The main idea of the mechanism was to enable the decoder to concentrate on the most relevant part of the input sequence with the most relevant vectors receiving the highest weights. Graph Attention Networks or GATs Veličković et al. (2017) is based on the same idea, using attention-based neighbourhood aggregation and providing different weights to various nodes in a neighbourhood. The model is one of the most popular GNN models for node aggregation which is able to reduce th",
+          "marker": "Veličković et al. (2017)",
+          "section": "4.4 GAT-based Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "e neighbours of a node, GAT-based approaches modify the aggregation process through the attention mechanism. Due to recent advancements in this area, we expect more research in using GATs for presenting a condensed representation of static Veličković et al. (2017) and dynamic Brody et al. (2021) graphs or manifold structures in the future.",
+          "marker": "Veličković et al. (2017)",
+          "section": "4.4.1 Remarks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib39",
+      "raw": "Ryan Wickman, Xiaofei Zhang, and Weizi Li. Sparrl: Graph sparsification via deep reinforcement learning. arXiv preprint arXiv:2112.01565 , 2021.",
+      "title": "Sparrl: Graph sparsification via deep reinforcement learning. arXiv preprint arXiv:2112.01565 , 2021",
+      "arxiv_id": "2112.01565",
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "alisation of document networks. NetReAct also provides summaries with various sizes, allowing the user to zoom in on each document group to examine numerous summaries, and so providing a multi-level comprehension of the data. Another work, Wickman et al. (2021) , presented a graph sparsification framework empowered by GRL to be used for any edge sparsification assignment with a specific target for reduction. The model uses the edge reduction ratio as input and uses a learning model to decide how",
+          "marker": "Wickman et al. (2021)",
+          "section": "5 Graph Reinforcement Learning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib40",
+      "raw": "Felix Wu, Amauri Souza, Tianyi Zhang, Christopher Fifty, Tao Yu, and Kilian Weinberger. Simplifying graph convolutional networks. In International conference on machine learning , pages 6861–6871. PMLR, 2019.",
+      "title": "Simplifying graph convolutional networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ant, Kipf and Welling (2016a) introduced several simplifications to the original framework that improves the performance of classification and scalability in large networks. More recent successful variations of the mentioned methods, S-GCN Wu et al. (2019) and later SIGN Rossi et al. (2020) , have been proposed. S-GCN is a simplified GCN model that does not compromise the effectiveness and performance of graph summarization. The idea behind the S-GCN model is to first convert large convoluti",
+          "marker": "Wu et al. (2019)",
+          "section": "4.2.1 Spectral-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib41",
+      "raw": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, and S Yu Philip. A comprehensive survey on graph neural networks. IEEE transactions on neural networks and learning systems , 32(1):4–24, 2020.",
+      "title": "A comprehensive survey on graph neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "dean domains (e.g., graph or manifold structure). GNN as a deep learning approach can operate multi-layer neural networks on graph structure and address graph-related tasks like classification, clustering, pattern mining, and summarization Wu et al. (2020) .",
+          "marker": "Wu et al. (2020)",
+          "section": "3 Why GNN for Graph Summarization?",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "RNs are the pioneer works of GNNs to learn node representations using a generalized RNN (Recurrent Neural Network) architecture. They are based on the exchange of information between nodes and their neighbours to reach a stable equilibrium Wu et al. (2020) . For graph summarization, GRN-based approaches mostly focus on graph sampling and embedding by generating sequences from graphs and embed those sequences into a continuous vector space in lower dimensions. The approaches based on RNNs inc",
+          "marker": "Wu et al. (2020)",
+          "section": "4.1 GRN-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib42",
+      "raw": "Lingfei Wu, Peng Cui, Jian Pei, Liang Zhao, and Le Song. Graph neural networks. In Graph Neural Networks: Foundations, Frontiers, and Applications , pages 27–37. Springer, 2022.",
+      "title": "Graph neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2022,
+      "contexts": [
+        {
+          "text": ". Graph Neural Network (GNN) is the most successful deep learning-based with multi-layer deep neural networks that can achieve reduced dimensionality. Recently, several works on GNNs with various summarization strategies have been proposed Wu et al. (2022) . In this survey, we review new developments in GNNs for graph summarization. Specifically, our contribution is threefold as follows:",
+          "marker": "Wu et al. (2022)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "des, neighbours, and sub-graphs using a message-passing mechanism between the nodes of graphs. Moreover, GNNs can be easily trained in semi- or unsupervised ways to aggregate, select or transform graphs into low dimensional representations Wu et al. (2022) . In this regard, recent successes in graph summarization with GNNs have pointed to promising directions - for example, the GNN models in Brody et al. (2021) ; Goyal et al. (2020) for the representation of dynamic graphs in low dimensions.",
+          "marker": "Wu et al. (2022)",
+          "section": "3 Why GNN for Graph Summarization?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib43",
+      "raw": "Yu Xie, Yuanqiao Zhang, Maoguo Gong, Zedong Tang, and Chao Han. Mgat: Multi-view graph attention networks. Neural Networks , 132:180–189, 2020.",
+      "title": "Mgat: Multi-view graph attention networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "As another variation of GAT, Xie et al. (2020) proposed a novel Multi-view Graph Attention Network named as MGAT to develop low dimensional representation learning based on attention mechanism in a multi-view manner. The authors focused on a view-based attention approach to aggregate t",
+          "marker": "Xie et al. (2020)",
+          "section": "4.4 GAT-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib44",
+      "raw": "Bo Yan, Krzysztof Janowicz, Gengchen Mai, and Rui Zhu. A spatially explicit reinforcement learning model for geographic knowledge graph summarization. Transactions in GIS , 23(3):620–640, 2019.",
+      "title": "A spatially explicit reinforcement learning model for geographic knowledge graph summarization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "gnment with a specific target for reduction. The model uses the edge reduction ratio as input and uses a learning model to decide how best to prune edges and also maintain the required graph structural attribute at the same time. Moreover, Yan et al. (2019a) introduced a GRL approach to summarize geographic knowledge graphs. To obtain a more thorough understanding of the summarising process, the model exploits components with spatial specificity and includes both extrinsic and intrinsic inform",
+          "marker": "Yan et al. (2019a)",
+          "section": "5 Graph Reinforcement Learning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib45",
+      "raw": "Yujun Yan, Jiong Zhu, Marlena Duda, Eric Solarz, Chandra Sripada, and Danai Koutra. Groupinn: Grouping-based interpretable neural network for classification of limited, noisy brain data. In Proceedings of the 25th ACM SIGKDD international conference on knowledge discovery & data mining , pages 772–782, 2019.",
+      "title": "Groupinn: Grouping-based interpretable neural network for classification of limited, noisy brain data",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "y aggregation-based methods have also been introduced to summarize graphs without sacrificing too much information within the original graphs. The summarized graph can assist on further network analysis and graph mining tasks. For example, Yan et al. (2019b) proposed a summarization within a GCN for faster training, data denoising and interpretability. The authors used an end-to-end neural network model with a node grouping layer to minimise dimensionality in order to achieve summarization. Hu",
+          "marker": "Yan et al. (2019b)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib46",
+      "raw": "Jingyanning Yang, Jinguo You, and Xiaorong Wan. Graph embedding via graph summarization. IEEE Access , 9:45163–45174, 2021.",
+      "title": "Graph embedding via graph summarization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "ous inter-layer nodes and edges into simple (single-layer) summarized graphs. And, graph embedding refers to transforming a graph into a lower dimensional representation, preserving the original graph’s topology Interdonato et al. (2020) ; Yang et al. (2021) .",
+          "marker": "Yang et al. (2021)",
+          "section": "2 Graph Summarization",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib47",
+      "raw": "Hanqing Zeng, Hongkuan Zhou, Ajitesh Srivastava, Rajgopal Kannan, and Viktor Prasanna. Graphsaint: Graph sampling based inductive learning method. arXiv preprint arXiv:1907.04931 , 2019.",
+      "title": "Graphsaint: Graph sampling based inductive learning method. arXiv preprint arXiv:1907.04931 , 2019",
+      "arxiv_id": "1907.04931",
+      "doi": null,
+      "year": 1907,
+      "contexts": [
+        {
+          "text": "with minibatch training for node embeddings using spatial convolutions. Chen et al. (2018) also proposed a similar node-wise sampling approach named FASTGCN which is enhanced with importance sampling method. Later, Huang et al. (2018) and Zeng et al. (2019) introduced layer-wise and graph-wise sampling methods to enhance the performance of the summarization. While Huang et al. (2018) focused on the redundancy issue of node-wise sampling, GraphSAINT Zeng et al. (2019) elaborated on correcting",
+          "marker": "Zeng et al. (2019)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": ", Huang et al. (2018) and Zeng et al. (2019) introduced layer-wise and graph-wise sampling methods to enhance the performance of the summarization. While Huang et al. (2018) focused on the redundancy issue of node-wise sampling, GraphSAINT Zeng et al. (2019) elaborated on correcting the bias and variance of the minibatch estimators when sampling subgraphs for training. The most recent variation of GraphSage for bipartite graphs with various node types and inter-layer edges is presented by Li e",
+          "marker": "Zeng et al. (2019)",
+          "section": "4.2.2 Spatial-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib48",
+      "raw": "Si Zhang, Hanghang Tong, Jiejun Xu, and Ross Maciejewski. Graph convolutional networks: a comprehensive review. Computational Social Networks , 6(1):1–23, 2019.",
+      "title": "Graph convolutional networks: a comprehensive review",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ggregates information of each node from its neighbourhood in a convolutional manner. GCN models have demonstrated a strong expressive capacity for learning graph representations and have achieved superior performance in graph summarization Zhang et al. (2019) . The works that have been done in this regard fall into two categories: Spectral-based and Spatial-based methods.",
+          "marker": "Zhang et al. (2019)",
+          "section": "4.2 GCN-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib49",
+      "raw": "Chun-Yang Zhang, Zhi-Liang Yao, Hong-Yu Yao, Feng Huang, and CL Philip Chen. Dynamic representation learning via recurrent graph neural networks. IEEE Transactions on Systems, Man, and Cybernetics: Systems , 2022.",
+      "title": "Dynamic representation learning via recurrent graph neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2022,
+      "contexts": [
+        {
+          "text": "Several studies also focused on evolving patterns of nodes in dynamic graphs. For instance, Zhang et al. (2022) applied Graph LSTM and proposed a one-stage model called DynGNN. The model embeds an RNN into a GNN model to produce a representation in a compact form. Similarly, Ma et al. (2020) introduced a dynamic GRN model using Graph LSTM to model t",
+          "marker": "Zhang et al. (2022)",
+          "section": "4.1.1 LSTM-based Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib50",
+      "raw": "Peixiang Zhao, Xiaolei Li, Dong Xin, and Jiawei Han. Graph cube: on warehousing and olap multidimensional networks. In SIGMOD International Conference on Management of data , pages 853–864, 2011.",
+      "title": "Graph cube: on warehousing and olap multidimensional networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2011,
+      "contexts": [
+        {
+          "text": "used to summarize the original graph. For example, GraSS LeFevre and Terzi (2010) focuses on accurate query handling and proposes formal semantics for answering queries on graph structure summaries based on a random walk model. Graph Cube Zhao et al. (2011) introduces a data warehousing model that integrates both network structure summarization and attribute aggregation. It also supports OLAP queries on large multidimensional networks. Clustering methods also follow the same path partitioning",
+          "marker": "Zhao et al. (2011)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Traditional graph summarization approaches are mostly based on conventional machine learning or graph-structured queries such as adjacency, degree, and eigenvector centrality Zhao et al. (2011) ; LeFevre and Terzi (2010) to find a condensed graphical representation of the whole graph. For example, kernel-based machine learning approaches use similarity measures or kernels to implicitly compare the similarity of graph objects for",
+          "marker": "Zhao et al. (2011)",
+          "section": "3 Why GNN for Graph Summarization?",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib51",
+      "raw": "Daoming Zong and Shiliang Sun. Gnn-xml: graph neural networks for extreme multi-label text classification. arXiv preprint arXiv:2012.05860 , 2020.",
+      "title": "Gnn-xml: graph neural networks for extreme multi-label text classification. arXiv preprint arXiv:2012.05860 , 2020",
+      "arxiv_id": "2012.05860",
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "real world are often naturally multi-label, hence it is required to go beyond the single-label classification and consider the graphs with multiple specific labels on their nodes and edges. Despite a few recent works to achieve scalability Zong and Sun (2020) , it has not been fully investigated how to deal with graphs with multiple labels. In this learning scenario, identifying the shared information among multiple labels is still a challenging task for the purpose of dimensionality reduction.",
+          "marker": "Zong and Sun (2020)",
+          "section": "6 Conclusion and Open Challenges",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "a016c65dcb2cddacff0a0c0b78e46f472fc855b3402d251e8b6836b92ff46b1b",
+  "material_identity_proof": "versioned_article_navigation"
+}

@@ -1,0 +1,796 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2012.06460",
+  "doi": null,
+  "title": "Orthogonal Language and Task Adapters in Zero-Shot Cross-Lingual Transfer",
+  "abstract": "Adapter modules, additional trainable parameters that enable efficient fine-tuning of pretrained transformers, have recently been used for language specialization of multilingual transformers, improving downstream zero-shot cross-lingual transfer. In this work, we propose orthogonal language and task adapters (dubbed orthoadapters) for cross-lingual transfer. They are trained to encode language- and task-specific information that is complementary (i.e., orthogonal) to the knowledge already stored in the pretrained transformer's parameters. Our zero-shot cross-lingual transfer experiments, involving three tasks (POS-tagging, NER, NLI) and a set of 10 diverse languages, 1) point to the usefulness of orthoadapters in cross-lingual transfer, especially for the most complex NLI task, but also 2) indicate that the optimal adapter configuration highly depends on the task and the target language. We hope that our work will motivate a wider investigation of usefulness of orthogonality constraints in language- and task-specific fine-tuning of pretrained transformers.",
+  "first_date": "2020-12-11",
+  "date_source": "https://arxiv.org/abs/2012.06460v1",
+  "version_url": "https://arxiv.org/html/2012.06460v1",
+  "provenance": [
+    "430d27c3cd848bf1ec7a30119cef29bad0bdc9b0d64b0963f46bec7da326c51b",
+    "54558480ae947df8c001ba5c9659a6731bdab34eb6c41e2ec397b5732c2f1fbb"
+  ],
+  "arxiv_first_date": "2020-12-11",
+  "abstract_date": "2020-12-11",
+  "evidence_version": "2012.06460v1",
+  "submission_versions": [
+    "1"
+  ],
+  "first_public_date": "2020-12-11",
+  "eligible": true,
+  "id": "2012.06460",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Konstantinos Bousmalis, George Trigeorgis, Nathan Silberman, Dilip Krishnan, and Dumitru Erhan. 2016. Domain separation networks . In Proceedings of NeurIPS , pages 343–351.",
+      "title": "Domain separation networks",
+      "arxiv_id": "1608.06019",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "rtance of enforcing and controlling what information gets stored in the adapter modules for improved cross-lingual transfer, but it has only scratched the surface. In future work, we will investigate more sophisticated orthogonality losses Bousmalis et al. (2016) ; Liu et al. (2017) and techniques such as gradual adapter unfreezing Howard and Ruder (2018) ; Peters et al. (2019) . We will also explore the usefulness of orthoadapters in other tasks as well as for domain adaption Rücklé et al. (2020)",
+          "marker": "Bousmalis et al. (2016)",
+          "section": "5 Conclusion and Future Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Alexis Conneau, Kartikay Khandelwal, Naman Goyal, Vishrav Chaudhary, Guillaume Wenzek, Francisco Guzmán, Edouard Grave, Myle Ott, Luke Zettlemoyer, and Veselin Stoyanov. 2020. Unsupervised cross-lingual representation learning at scale . In Proceedings of ACL 2020 , pages 8440–8451.",
+      "title": "Unsupervised cross-lingual representation learning at scale",
+      "arxiv_id": "1911.02116",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Massively multilingual transformers (MMTs), pretrained on large multilingual corpora via language modeling (LM) objectives Devlin et al. (2019) ; Conneau et al. (2020) have recently overthrown (static) cross-lingual word embedding spaces Ruder et al. (2019) ; Glavaš et al. (2019) as the state-of-the-art paradigm for zero-shot cross-lingual transfer in NLP. However, MMTs are constrained by the so-called c",
+          "marker": "Conneau et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "owever, MMTs are constrained by the so-called curse of multilinguality , a phenomenon where the quality of language-specific representations starts deteriorating when the number of pretraining languages exceeds the MMT’s parameter capacity Conneau et al. (2020) . Languages with smallest pretraining corpora are most affected: the largest transfer performance drops are observed with those target languages Lauscher et al. (2020) ; Wu and Dredze (2020) .",
+          "marker": "Conneau et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "In all experiments we rely on the pretrained multilingual XLM-R (Base) model Conneau et al. (2020) , which showed state-of-the-art zero-shot performance in a recent comparative empirical study of Hu et al. (2020) , and even stronger results when combined with the adapter-based MAD-X framework Pfeiffer et al. (2020c) . We always treat En",
+          "marker": "Conneau et al. (2020)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ng task orthoadapters, we rely on the standard training portions of our task data in English. 8 8 8 Unlike prior work that effectively violates the zero-shot assumption by doing model selection using development data in the target language Conneau et al. (2020) ; Keung et al. (2020) , we select task (ortho)adapters solely based on the performance on the source language (i.e, English) dev set. We provide the full details of our training and fine-tuning procedures (including the details on hyperpar",
+          "marker": "Conneau et al. (2020)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "Alexis Conneau, Ruty Rinott, Guillaume Lample, Adina Williams, Samuel Bowman, Holger Schwenk, and Veselin Stoyanov. 2018. XNLI: Evaluating cross-lingual sentence representations . In Proceedings of EMNLP 2018 , pages 2475–2485.",
+      "title": "XNLI: Evaluating cross-lingual sentence representations",
+      "arxiv_id": "1809.05053",
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Evaluation Tasks and Data. We evaluate all model variants on standard cross-lingual transfer tasks, relying on established evaluation benchmarks: 1) sentence-pair classification on XNLI Conneau et al. (2018) ); 2) cross-lingual named entity recognition (NER) on the WikiANN dataset Pan et al. (2017) ; 7 7 7 As prior work Pfeiffer et al. (2020c) ; Hu et al. (2020) , we use the data splits provided by Rahimi et al. (2019) . 3) part-of-speech tagg",
+          "marker": "Conneau et al. (2018)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: Pre-training of deep bidirectional transformers for language understanding . In Proceedings of NAACL-HLT 2019 , pages 4171–4186.",
+      "title": "BERT: Pre-training of deep bidirectional transformers for language understanding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "o resource-lean languages without (m)any labeled instances Joshi et al. (2020) . When such a multilingual representation space is defined via parameters of a deep neural language encoder, e.g., a transformer network Vaswani et al. (2017) ; Devlin et al. (2019) , it can be used to transfer knowledge across tasks as well as across languages ( Pruksachatkun et al., 2020 ; Ponti et al., 2020b ; Pfeiffer et al., 2020b ; Phang et al., 2020 , inter alia ) .",
+          "marker": "Devlin et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Massively multilingual transformers (MMTs), pretrained on large multilingual corpora via language modeling (LM) objectives Devlin et al. (2019) ; Conneau et al. (2020) have recently overthrown (static) cross-lingual word embedding spaces Ruder et al. (2019) ; Glavaš et al. (2019) as the state-of-the-art paradigm for zero-shot cross-lingual transfer in NLP. However, MMTs are constr",
+          "marker": "Devlin et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Matthew S. Dryer and Martin Haspelmath, editors. 2013. WALS Online . Max Planck Institute for Evolutionary Anthropology, Leipzig.",
+      "title": "WALS Online",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "(regular, non-orthogonal) are already available online (C3) Pfeiffer et al. (2020b) . The final list of target languages, available in Table 1 with their corresponding language codes, comprises 10 languages from 5 geographical macro-areas Dryer and Haspelmath (2013) ; Ponti et al. (2020a) representing 8 distinct language families and covering at least one language for each broad morphosyntactic language type (isolating, introflexive, fusional, agglutinative), satisfying C1. Finally, in NER evaluations",
+          "marker": "Dryer and Haspelmath (2013)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "Goran Glavaš, Robert Litschko, Sebastian Ruder, and Ivan Vulić. 2019. How to (properly) evaluate cross-lingual word embeddings: On strong baselines, comparative analyses, and some misconceptions . In Proceedings of ACL 2019 , pages 710–721.",
+      "title": "How to (properly) evaluate cross-lingual word embeddings: On strong baselines, comparative analyses, and some misconceptions",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "al transformers (MMTs), pretrained on large multilingual corpora via language modeling (LM) objectives Devlin et al. (2019) ; Conneau et al. (2020) have recently overthrown (static) cross-lingual word embedding spaces Ruder et al. (2019) ; Glavaš et al. (2019) as the state-of-the-art paradigm for zero-shot cross-lingual transfer in NLP. However, MMTs are constrained by the so-called curse of multilinguality , a phenomenon where the quality of language-specific representations starts deterioratin",
+          "marker": "Glavaš et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "Kazuma Hashimoto, Caiming Xiong, Yoshimasa Tsuruoka, and Richard Socher. 2017. A joint many-task model: Growing a neural network for multiple NLP tasks . In Proceedings of EMNLP 2017 , pages 1923–1933.",
+      "title": "A joint many-task model: Growing a neural network for multiple NLP tasks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "bsent from both the original MMT parameters by augmenting the task-specific training objective with the orthogonality loss. Keeping the language knowledge separate from task knowledge, we hope to impede negative interference and forgetting Hashimoto et al. (2017) ; de Masson d’Autume et al. (2019) ; Wang et al. (2020b) . 3 3 3 Note that the task-specific fine-tuning procedure, in which we optimize task orthoadapters, is aware of the source language knowledge from the language orthoadapter. Finally,",
+          "marker": "Hashimoto et al. (2017)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzebski, Bruna Morrone, Quentin De Laroussilhe, Andrea Gesmundo, Mona Attariyan, and Sylvain Gelly. 2019. Parameter-efficient transfer learning for NLP . In Proceedings of ICML 2019 , pages 2790–2799.",
+      "title": "Parameter-efficient transfer learning for NLP",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "As a solution, Pfeiffer et al. (2020c) propose the MAD-X transfer framework: they freeze the original MMT parameters and train only a small number of additional parameters, the so-called adapter modules Rebuffi et al. (2017) ; Houlsby et al. (2019) via language-specific LM-fine-tuning. This approach effectively 1) increases the model capacity, and 2) captures language-specific knowledge in the adapters. 1 1 1 In other words, there is a separate set of adapter parameters for each lang",
+          "marker": "Houlsby et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "on of Pfeiffer et al. (2020a) , where only one adapter module is injected per transformer layer, after the feed-forward sublayer. 4 4 4 Pfeiffer et al. (2020a) found this configuration to perform on a par with the configuration proposed by Houlsby et al. (2019) , who inject two adapter modules per transformer layer (the other one after the multi-head attention sublayer), while being more efficient to train. The concrete adapter architecture we use is the variant of the so-called bottleneck adapte",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Orthogonality Loss. Adapters allow for computationally more efficient fine-tuning Houlsby et al. (2019) , while simultaneously offering task performance comparable to that of standard full fine-tuning of all transformer parameters Pfeiffer et al. (2020a) . However, there is currently no mechanism in adapter-based fine-tuning that would expli",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "n the AdapterHub library Pfeiffer et al. (2020b) built on top of the Transformers library Wolf et al. (2020) in all experiments based on the MAD-X framework. For training language and task adapters we follow the suggestions from prior work Houlsby et al. (2019) ; Pfeiffer et al. (2020c) . For orthogonal language adapters, we conduct MLM-ing on the Wikipedia data of each language. For learning task orthoadapters, we rely on the standard training portions of our task data in English. 8 8 8 Unlike p",
+          "marker": "Houlsby et al. (2019)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Jeremy Howard and Sebastian Ruder. 2018. Universal language model fine-tuning for text classification . In Proceedings of ACL 2018 , pages 328–339.",
+      "title": "Universal language model fine-tuning for text classification",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "proved cross-lingual transfer, but it has only scratched the surface. In future work, we will investigate more sophisticated orthogonality losses Bousmalis et al. (2016) ; Liu et al. (2017) and techniques such as gradual adapter unfreezing Howard and Ruder (2018) ; Peters et al. (2019) . We will also explore the usefulness of orthoadapters in other tasks as well as for domain adaption Rücklé et al. (2020) .",
+          "marker": "Howard and Ruder (2018)",
+          "section": "5 Conclusion and Future Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "Junjie Hu, Sebastian Ruder, Aditya Siddhant, Graham Neubig, Orhan Firat, and Melvin Johnson. 2020. XTREME: A massively multilingual multi-task benchmark for evaluating cross-lingual generalization . In Proceedings of ICML 2020 .",
+      "title": "XTREME: A massively multilingual multi-task benchmark for evaluating cross-lingual generalization",
+      "arxiv_id": "2003.11080",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "on established evaluation benchmarks: 1) sentence-pair classification on XNLI Conneau et al. (2018) ); 2) cross-lingual named entity recognition (NER) on the WikiANN dataset Pan et al. (2017) ; 7 7 7 As prior work Pfeiffer et al. (2020c) ; Hu et al. (2020) , we use the data splits provided by Rahimi et al. (2019) . 3) part-of-speech tagging with universal POS tags from the Universal Depenedencies Nivre et al. (2018) (UD-POS).",
+          "marker": "Hu et al. (2020)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "In all experiments we rely on the pretrained multilingual XLM-R (Base) model Conneau et al. (2020) , which showed state-of-the-art zero-shot performance in a recent comparative empirical study of Hu et al. (2020) , and even stronger results when combined with the adapter-based MAD-X framework Pfeiffer et al. (2020c) . We always treat English ( en ) as our (resource-rich) source language: the pretrained XLM-R model is fine-tuned on the English task",
+          "marker": "Hu et al. (2020)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We processed the data for all tasks using the preprocessing pipeline provided with the XTREME benchmark Hu et al. (2020) . 9 9 9 https://github.com/google-research/xtreme",
+          "marker": "Hu et al. (2020)",
+          "section": "A.1 Task Training Details",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Pratik Joshi, Sebastin Santy, Amar Budhiraja, Kalika Bali, and Monojit Choudhury. 2020. The state and fate of linguistic diversity and inclusion in the NLP world . In Proceedings of ACL 2020 , pages 6282–6293.",
+      "title": "The state and fate of linguistic diversity and inclusion in the NLP world",
+      "arxiv_id": "2004.09095",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "cross language boundaries and that way (at least conceptually) enable cross-lingual transfer of task-specific NLP models from resource-rich languages with large annotated datasets to resource-lean languages without (m)any labeled instances Joshi et al. (2020) . When such a multilingual representation space is defined via parameters of a deep neural language encoder, e.g., a transformer network Vaswani et al. (2017) ; Devlin et al. (2019) , it can be used to transfer knowledge across tasks as we",
+          "marker": "Joshi et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Phillip Keung, Yichao Lu, Julian Salazar, and Vikas Bhardwaj. 2020. Don’t use English dev: On the zero-shot cross-lingual evaluation of contextual embeddings . In Proceedings of EMNLP 2020 , pages 549–554.",
+      "title": "Don’t use English dev: On the zero-shot cross-lingual evaluation of contextual embeddings",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "e rely on the standard training portions of our task data in English. 8 8 8 Unlike prior work that effectively violates the zero-shot assumption by doing model selection using development data in the target language Conneau et al. (2020) ; Keung et al. (2020) , we select task (ortho)adapters solely based on the performance on the source language (i.e, English) dev set. We provide the full details of our training and fine-tuning procedures (including the details on hyperparameter search), in the",
+          "marker": "Keung et al. (2020)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "Diederik P Kingma and Jimmy Ba. 2015. Adam: A method for stochastic optimization . In Proceedings of ICLR .",
+      "title": "Adam: A method for stochastic optimization",
+      "arxiv_id": "1412.6980",
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "mathit{MLM}} . We then alternately update the parameters of language orthoadapters, first by minimizing L MLM \\mathcal{L}_{\\mathit{MLM}} and then by minimizing L ORT \\mathcal{L}_{\\mathit{ORT}} . 5 5 5 We use two independent Adam optimizers Kingma and Ba (2015) , one for each loss. We also experimented with minimizing the joint loss L MLM + λ ⋅ L ORT \\mathcal{L}_{\\mathit{MLM}}+\\lambda\\cdot\\mathcal{L}_{\\mathit{ORT}} but this generally yielded poorer performance although we tried a wide range of va",
+          "marker": "Kingma and Ba (2015)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "Anne Lauscher, Vinit Ravishankar, Ivan Vulić, and Goran Glavaš. 2020. From zero to hero: On the limitations of zero-shot language transfer with multilingual Transformers . In Proceedings of EMNLP 2020 , pages 4483–4499.",
+      "title": "From zero to hero: On the limitations of zero-shot language transfer with multilingual Transformers",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "the number of pretraining languages exceeds the MMT’s parameter capacity Conneau et al. (2020) . Languages with smallest pretraining corpora are most affected: the largest transfer performance drops are observed with those target languages Lauscher et al. (2020) ; Wu and Dredze (2020) .",
+          "marker": "Lauscher et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ter modules, we allow the model to store additional and, more importantly, novel target language information. While the same information is available also for NER and POS tagging, these tasks require ’shallower’ language-specific knowledge Lauscher et al. (2020) and this is why more complex target language-specific knowledge captured in orthoadapters (compared to regular non-orthogonal language adapters) does not make a difference.",
+          "marker": "Lauscher et al. (2020)",
+          "section": "4 Results and Discussion",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "Pengfei Liu, Xipeng Qiu, and Xuanjing Huang. 2017. Adversarial multi-task learning for text classification . In Proceedings of ACL 2017 , pages 1–10.",
+      "title": "Adversarial multi-task learning for text classification",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/P17-1001",
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "h is already captured by the pretrained model. Inspired by the idea of orthogonal text representations introduced in the context of multi-task learning with shared and task-specific (i.e., private) parameters Romera-Paredes et al. (2012) ; Liu et al. (2017) , we introduce an additional orthogonality loss in adapter-based fine-tuning. It explicitly forces the adapters to dedicate their capacity to new knowledge, which should be complementary (i.e., non-redundant) to the knowledge already encod",
+          "marker": "Liu et al. (2017)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ntrolling what information gets stored in the adapter modules for improved cross-lingual transfer, but it has only scratched the surface. In future work, we will investigate more sophisticated orthogonality losses Bousmalis et al. (2016) ; Liu et al. (2017) and techniques such as gradual adapter unfreezing Howard and Ruder (2018) ; Peters et al. (2019) . We will also explore the usefulness of orthoadapters in other tasks as well as for domain adaption Rücklé et al. (2020) .",
+          "marker": "Liu et al. (2017)",
+          "section": "5 Conclusion and Future Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "Cyprien de Masson d’Autume, Sebastian Ruder, Lingpeng Kong, and Dani Yogatama. 2019. Episodic memory in lifelong language learning . In Proceedings of NeurIPS 2019 , pages 13122–13131.",
+      "title": "Episodic memory in lifelong language learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "al MMT parameters by augmenting the task-specific training objective with the orthogonality loss. Keeping the language knowledge separate from task knowledge, we hope to impede negative interference and forgetting Hashimoto et al. (2017) ; de Masson d’Autume et al. (2019) ; Wang et al. (2020b) . 3 3 3 Note that the task-specific fine-tuning procedure, in which we optimize task orthoadapters, is aware of the source language knowledge from the language orthoadapter. Finally, as in the MAD-X framework, we swap",
+          "marker": "de Masson d’Autume et al. (2019)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Vinod Nair and Geoffrey E. Hinton. 2010. Rectified linear units improve restricted Boltzmann machines . In Proceedings of ICML 2010 , pages 807–814.",
+      "title": "Rectified linear units improve restricted Boltzmann machines",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": ") hidden representations to the adapter size d < H d<H , and W u ∈ R d × H \\mathbf{W}_{u}\\in\\mathbb{R}^{d\\times H} up-projects the activated down-projections back to the transformer’s hidden size H H ; g g is the non-linear ReLU activation Nair and Hinton (2010) .",
+          "marker": "Nair and Hinton (2010)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "Joakim Nivre, Mitchell Abrams, Željko Agić, Lars Ahrenberg, Lene Antonsen, Maria Jesus Aranzabe, Gashaw Arutie, Masayuki Asahara, Luma Ateyah, Mohammed Attia, et al. 2018. Universal Dependencies 2.2.",
+      "title": "Universal Dependencies 2",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "kiANN dataset Pan et al. (2017) ; 7 7 7 As prior work Pfeiffer et al. (2020c) ; Hu et al. (2020) , we use the data splits provided by Rahimi et al. (2019) . 3) part-of-speech tagging with universal POS tags from the Universal Depenedencies Nivre et al. (2018) (UD-POS).",
+          "marker": "Nivre et al. (2018)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Xiaoman Pan, Boliang Zhang, Jonathan May, Joel Nothman, Kevin Knight, and Heng Ji. 2017. Cross-lingual name tagging and linking for 282 languages . In Proceedings of ACL 2017 , pages 1946–1958.",
+      "title": "Cross-lingual name tagging and linking for 282 languages",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "model variants on standard cross-lingual transfer tasks, relying on established evaluation benchmarks: 1) sentence-pair classification on XNLI Conneau et al. (2018) ); 2) cross-lingual named entity recognition (NER) on the WikiANN dataset Pan et al. (2017) ; 7 7 7 As prior work Pfeiffer et al. (2020c) ; Hu et al. (2020) , we use the data splits provided by Rahimi et al. (2019) . 3) part-of-speech tagging with universal POS tags from the Universal Depenedencies Nivre et al. (2018) (UD-POS).",
+          "marker": "Pan et al. (2017)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Matthew E. Peters, Sebastian Ruder, and Noah A. Smith. 2019. To tune or not to tune? Adapting pretrained representations to diverse tasks . In Proceedings of the 4th Workshop on Representation Learning for NLP , pages 7–14.",
+      "title": "To tune or not to tune? Adapting pretrained representations to diverse tasks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "fer, but it has only scratched the surface. In future work, we will investigate more sophisticated orthogonality losses Bousmalis et al. (2016) ; Liu et al. (2017) and techniques such as gradual adapter unfreezing Howard and Ruder (2018) ; Peters et al. (2019) . We will also explore the usefulness of orthoadapters in other tasks as well as for domain adaption Rücklé et al. (2020) .",
+          "marker": "Peters et al. (2019)",
+          "section": "5 Conclusion and Future Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "Jonas Pfeiffer, Aishwarya Kamath, Andreas Rücklé, Kyunghyun Cho, and Iryna Gurevych. 2020a. AdapterFusion: Non-destructive task composition for transfer learning . arXiv preprint arXiv:2005.00247 .",
+      "title": "AdapterFusion: Non-destructive task composition for transfer learning",
+      "arxiv_id": "2005.00247",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Adapter Architecture. We adopt the well-performing and lightweight adapter configuration of Pfeiffer et al. (2020a) , where only one adapter module is injected per transformer layer, after the feed-forward sublayer. 4 4 4 Pfeiffer et al. (2020a) found this configuration to perform on a par with the configuration proposed by Houlsby et al. (2019) , who i",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Adapter Architecture. We adopt the well-performing and lightweight adapter configuration of Pfeiffer et al. (2020a) , where only one adapter module is injected per transformer layer, after the feed-forward sublayer. 4 4 4 Pfeiffer et al. (2020a) found this configuration to perform on a par with the configuration proposed by Houlsby et al. (2019) , who inject two adapter modules per transformer layer (the other one after the multi-head attention sublayer), while being more efficien",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "who inject two adapter modules per transformer layer (the other one after the multi-head attention sublayer), while being more efficient to train. The concrete adapter architecture we use is the variant of the so-called bottleneck adapter Pfeiffer et al. (2020a) :",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Orthogonality Loss. Adapters allow for computationally more efficient fine-tuning Houlsby et al. (2019) , while simultaneously offering task performance comparable to that of standard full fine-tuning of all transformer parameters Pfeiffer et al. (2020a) . However, there is currently no mechanism in adapter-based fine-tuning that would explicitly prevent adapter parameters from learning redundant information which is already captured by the pretrained model. Inspired by the idea of orthogo",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "transfer experiments, i.e., excluding English test scores as the non-transfer experiment (the AVG z column). A starting observation based on the comparison with the full fine-tuning variant ( full-ft ) confirms findings from previous work Pfeiffer et al. (2020a) , further validating the use of the more efficient adapter-based fine-tuning: the scores with adapter-based variants are on a par with or even higher than the scores reported with full-ft across the board.",
+          "marker": "Pfeiffer et al. (2020a)",
+          "section": "4 Results and Discussion",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "Jonas Pfeiffer, Andreas Rücklé, Clifton Poth, Aishwarya Kamath, Ivan Vulić, Sebastian Ruder, Kyunghyun Cho, and Iryna Gurevych. 2020b. AdapterHub: A framework for adapting transformers . In Proceedings of EMNLP 2020: System Demonstrations , pages 46–54.",
+      "title": "AdapterHub: A framework for adapting transformers",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "f a deep neural language encoder, e.g., a transformer network Vaswani et al. (2017) ; Devlin et al. (2019) , it can be used to transfer knowledge across tasks as well as across languages ( Pruksachatkun et al., 2020 ; Ponti et al., 2020b ; Pfeiffer et al., 2020b ; Phang et al., 2020 , inter alia ) .",
+          "marker": "Pfeiffer et al., 2020b",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": ")adapter while relying on exactly the same task adapter fine-tuned with the labeled source language data, stacked on top of the language adapters (see part c of Figure 1 ). We refer the reader to the original work Pfeiffer et al. (2020c) ; Pfeiffer et al. (2020b) for further technical details.",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ttleneck is MLM-ing for learning language adapters, we have started from the subset of languages represented in our evaluation datasets (C2) for which pretrained language adapters (regular, non-orthogonal) are already available online (C3) Pfeiffer et al. (2020b) . The final list of target languages, available in Table 1 with their corresponding language codes, comprises 10 languages from 5 geographical macro-areas Dryer and Haspelmath (2013) ; Ponti et al. (2020a) representing 8 distinct language",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Training and Evaluation: Technical Details. We rely on the AdapterHub library Pfeiffer et al. (2020b) built on top of the Transformers library Wolf et al. (2020) in all experiments based on the MAD-X framework. For training language and task adapters we follow the suggestions from prior work Houlsby et al. (2019) ; Pfeiffer et al. (2020c)",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "For the more complex multi-adapter setup based on the MAD-X framework (i.e., with both language and task adapters), we utilized the Adapter-Transformers library and the underlying AdapterHub service Pfeiffer et al. (2020b) .",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "A.3 Full Experimental Setup",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Regular Language Adapters. We utilized the pretrained language adapters readily available via the AdapterHub service Pfeiffer et al. (2020b) . These language adapters have the dimensionality of 384. They were trained (while the rest of the model was frozen) by executing the MLM-ing for 250.000 iterations on the Wikipedia data in the target language.",
+          "marker": "Pfeiffer et al. (2020b)",
+          "section": "A.3 Full Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Jonas Pfeiffer, Ivan Vulić, Iryna Gurevych, and Sebastian Ruder. 2020c. MAD-X: An Adapter-Based Framework for Multi-Task Cross-Lingual Transfer . In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP) , pages 7654–7673, Online. Association for Computational Linguistics.",
+      "title": "MAD-X: An Adapter-Based Framework for Multi-Task Cross-Lingual Transfer",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "As a solution, Pfeiffer et al. (2020c) propose the MAD-X transfer framework: they freeze the original MMT parameters and train only a small number of additional parameters, the so-called adapter modules Rebuffi et al. (2017) ; Houlsby et al. (2019) via language-specific LM-fine",
+          "marker": "Pfeiffer et al. (2020c)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Two-Step Orthoadapter Training. In the first step (see part a of Figure 1 ), we train language orthoadapters, independently for each language. This way we aim to extend the language knowledge captured by the pretrained MMT. As in MAD-X Pfeiffer et al. (2020c) , we use masked LM-ing (cross-entropy loss) as the main training objective L MLM \\mathcal{L}_{\\mathit{MLM}} . We then alternately update the parameters of language orthoadapters, first by minimizing L MLM \\mathcal{L}_{\\mathit{MLM}} and the",
+          "marker": "Pfeiffer et al. (2020c)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Zero-Shot Cross-Lingual Transfer then proceeds in the same vein as in the MAD-X framework Pfeiffer et al. (2020c) . The source-to-target transfer is conducted by simply replacing the source language (ortho)adapter with the target language (ortho)adapter while relying on exactly the same task adapter fine-tuned with the labeled source language data, st",
+          "marker": "Pfeiffer et al. (2020c)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "the target language (ortho)adapter while relying on exactly the same task adapter fine-tuned with the labeled source language data, stacked on top of the language adapters (see part c of Figure 1 ). We refer the reader to the original work Pfeiffer et al. (2020c) ; Pfeiffer et al. (2020b) for further technical details.",
+          "marker": "Pfeiffer et al. (2020c)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "l transfer tasks, relying on established evaluation benchmarks: 1) sentence-pair classification on XNLI Conneau et al. (2018) ); 2) cross-lingual named entity recognition (NER) on the WikiANN dataset Pan et al. (2017) ; 7 7 7 As prior work Pfeiffer et al. (2020c) ; Hu et al. (2020) , we use the data splits provided by Rahimi et al. (2019) . 3) part-of-speech tagging with universal POS tags from the Universal Depenedencies Nivre et al. (2018) (UD-POS).",
+          "marker": "Pfeiffer et al. (2020c)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ual XLM-R (Base) model Conneau et al. (2020) , which showed state-of-the-art zero-shot performance in a recent comparative empirical study of Hu et al. (2020) , and even stronger results when combined with the adapter-based MAD-X framework Pfeiffer et al. (2020c) . We always treat English ( en ) as our (resource-rich) source language: the pretrained XLM-R model is fine-tuned on the English task data, and then evaluated in the zero-shot setting on different target languages. For completeness, we als",
+          "marker": "Pfeiffer et al. (2020c)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Pfeiffer et al. (2020b) built on top of the Transformers library Wolf et al. (2020) in all experiments based on the MAD-X framework. For training language and task adapters we follow the suggestions from prior work Houlsby et al. (2019) ; Pfeiffer et al. (2020c) . For orthogonal language adapters, we conduct MLM-ing on the Wikipedia data of each language. For learning task orthoadapters, we rely on the standard training portions of our task data in English. 8 8 8 Unlike prior work that effectively",
+          "marker": "Pfeiffer et al. (2020c)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "dapters is useful for some languages and some model variants, there is still a substantial variance in the results. We partially attribute it to the documented volatility of the WikiAnn evaluation set, especially for low-resource languages Pfeiffer et al. (2020c) .",
+          "marker": "Pfeiffer et al. (2020c)",
+          "section": "4 Results and Discussion",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Task Adapters and Orthoadapters. We followed the recommendation from the original paper Pfeiffer et al. (2020c) . We utilized the Pfeiffer configuration found in the Adapter-Transformers library with the adapter dimensionality of 48. Due to the computational constraints, the learning rate grid search took into account best settings observed in the b",
+          "marker": "Pfeiffer et al. (2020c)",
+          "section": "A.3 Full Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Jason Phang, Iacer Calixto, Phu Mon Htut, Yada Pruksachatkun, Haokun Liu, Clara Vania, Katharina Kann, and Samuel R. Bowman. 2020. English intermediate-task training improves zero-shot cross-lingual transfer too . In Proceedings of AACL-IJCNLP 2020 , pages 557–575.",
+      "title": "English intermediate-task training improves zero-shot cross-lingual transfer too",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "encoder, e.g., a transformer network Vaswani et al. (2017) ; Devlin et al. (2019) , it can be used to transfer knowledge across tasks as well as across languages ( Pruksachatkun et al., 2020 ; Ponti et al., 2020b ; Pfeiffer et al., 2020b ; Phang et al., 2020 , inter alia ) .",
+          "marker": "Phang et al., 2020",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "Edoardo M. Ponti, Goran Glavaš, Olga Majewska, Qianchu Liu, Ivan Vulić, and Anna Korhonen. 2020a. XCOPA: A multilingual dataset for causal commonsense reasoning . In Proceedings of EMNLP 2020 , pages 2362–2376.",
+      "title": "XCOPA: A multilingual dataset for causal commonsense reasoning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Additional LM training of a pretrained MMT on monolingual corpora of an underrepresented target language (i.e., target language LM-fine-tuning ) is a partial remedy towards satisfactory downstream transfer Wang et al. (2020a) ; Ponti et al. (2020a) . However, this approach does not increase the MMT capacity and, consequently, might deteriorate its representation quality for other languages.",
+          "marker": "Ponti et al. (2020a)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "already available online (C3) Pfeiffer et al. (2020b) . The final list of target languages, available in Table 1 with their corresponding language codes, comprises 10 languages from 5 geographical macro-areas Dryer and Haspelmath (2013) ; Ponti et al. (2020a) representing 8 distinct language families and covering at least one language for each broad morphosyntactic language type (isolating, introflexive, fusional, agglutinative), satisfying C1. Finally, in NER evaluations we include three truly",
+          "marker": "Ponti et al. (2020a)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "Edoardo M. Ponti, Ivan Vulić, Ryan Cotterell, Marinela Parovic, Roi Reichart, and Anna Korhonen. 2020b. Parameter space factorization for zero-shot learning across tasks and languages . Transactions of the ACL .",
+      "title": "Parameter space factorization for zero-shot learning across tasks and languages",
+      "arxiv_id": "2001.11453",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "fined via parameters of a deep neural language encoder, e.g., a transformer network Vaswani et al. (2017) ; Devlin et al. (2019) , it can be used to transfer knowledge across tasks as well as across languages ( Pruksachatkun et al., 2020 ; Ponti et al., 2020b ; Pfeiffer et al., 2020b ; Phang et al., 2020 , inter alia ) .",
+          "marker": "Ponti et al., 2020b",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "Yada Pruksachatkun, Jason Phang, Haokun Liu, Phu Mon Htut, Xiaoyi Zhang, Richard Yuanzhe Pang, Clara Vania, Katharina Kann, and Samuel R Bowman. 2020. Intermediate-task transfer learning with pretrained models for natural language understanding: When and why does it work? In Proceedings of ACL 2020 , pages 5231–5247.",
+      "title": "Intermediate-task transfer learning with pretrained models for natural language understanding: When and why does it work? In Proceedings of ACL 2020 , pages 5231–5247",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "al representation space is defined via parameters of a deep neural language encoder, e.g., a transformer network Vaswani et al. (2017) ; Devlin et al. (2019) , it can be used to transfer knowledge across tasks as well as across languages ( Pruksachatkun et al., 2020 ; Ponti et al., 2020b ; Pfeiffer et al., 2020b ; Phang et al., 2020 , inter alia ) .",
+          "marker": "Pruksachatkun et al., 2020",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "Afshin Rahimi, Yuan Li, and Trevor Cohn. 2019. Massively multilingual transfer for NER . In Proceedings of ACL 2019 , pages 151–164.",
+      "title": "Massively multilingual transfer for NER",
+      "arxiv_id": null,
+      "doi": "10.18653/v1/p19-1015",
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "classification on XNLI Conneau et al. (2018) ); 2) cross-lingual named entity recognition (NER) on the WikiANN dataset Pan et al. (2017) ; 7 7 7 As prior work Pfeiffer et al. (2020c) ; Hu et al. (2020) , we use the data splits provided by Rahimi et al. (2019) . 3) part-of-speech tagging with universal POS tags from the Universal Depenedencies Nivre et al. (2018) (UD-POS).",
+          "marker": "Rahimi et al. (2019)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "Sylvestre-Alvise Rebuffi, Hakan Bilen, and Andrea Vedaldi. 2017. Learning multiple visual domains with residual adapters . In Proceedings of NeurIPS 2017 , pages 506–516.",
+      "title": "Learning multiple visual domains with residual adapters",
+      "arxiv_id": "1705.08045",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "As a solution, Pfeiffer et al. (2020c) propose the MAD-X transfer framework: they freeze the original MMT parameters and train only a small number of additional parameters, the so-called adapter modules Rebuffi et al. (2017) ; Houlsby et al. (2019) via language-specific LM-fine-tuning. This approach effectively 1) increases the model capacity, and 2) captures language-specific knowledge in the adapters. 1 1 1 In other words, there is a separate set of adapter",
+          "marker": "Rebuffi et al. (2017)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "Bernardino Romera-Paredes, Andreas Argyriou, Nadia Berthouze, and Massimiliano Pontil. 2012. Exploiting unrelated tasks in multi-task learning . In Proceedings of AISTATS 2012 , pages 951–959.",
+      "title": "Exploiting unrelated tasks in multi-task learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "ning redundant information which is already captured by the pretrained model. Inspired by the idea of orthogonal text representations introduced in the context of multi-task learning with shared and task-specific (i.e., private) parameters Romera-Paredes et al. (2012) ; Liu et al. (2017) , we introduce an additional orthogonality loss in adapter-based fine-tuning. It explicitly forces the adapters to dedicate their capacity to new knowledge, which should be complementary (i.e., non-redundant) to the kno",
+          "marker": "Romera-Paredes et al. (2012)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "Andreas Rücklé, Jonas Pfeiffer, and Iryna Gurevych. 2020. MultiCQA: Zero-shot transfer of self-supervised text matching models on a massive scale . In Proceedings of EMNLP 2020 , pages 2471–2486.",
+      "title": "MultiCQA: Zero-shot transfer of self-supervised text matching models on a massive scale",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "usmalis et al. (2016) ; Liu et al. (2017) and techniques such as gradual adapter unfreezing Howard and Ruder (2018) ; Peters et al. (2019) . We will also explore the usefulness of orthoadapters in other tasks as well as for domain adaption Rücklé et al. (2020) .",
+          "marker": "Rücklé et al. (2020)",
+          "section": "5 Conclusion and Future Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "Sebastian Ruder, Ivan Vulić, and Anders Søgaard. 2019. A survey of cross-lingual embedding models . Journal of Artificial Intelligence Research , 65:569–631.",
+      "title": "A survey of cross-lingual embedding models",
+      "arxiv_id": null,
+      "doi": "10.1613/jair.1.11640",
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Massively multilingual transformers (MMTs), pretrained on large multilingual corpora via language modeling (LM) objectives Devlin et al. (2019) ; Conneau et al. (2020) have recently overthrown (static) cross-lingual word embedding spaces Ruder et al. (2019) ; Glavaš et al. (2019) as the state-of-the-art paradigm for zero-shot cross-lingual transfer in NLP. However, MMTs are constrained by the so-called curse of multilinguality , a phenomenon where the quality of language-specific representati",
+          "marker": "Ruder et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need . Proceedings of NeurIPS 2017 , pages 5998–6008.",
+      "title": "Attention is all you need",
+      "arxiv_id": "1706.03762",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "rge annotated datasets to resource-lean languages without (m)any labeled instances Joshi et al. (2020) . When such a multilingual representation space is defined via parameters of a deep neural language encoder, e.g., a transformer network Vaswani et al. (2017) ; Devlin et al. (2019) , it can be used to transfer knowledge across tasks as well as across languages ( Pruksachatkun et al., 2020 ; Ponti et al., 2020b ; Pfeiffer et al., 2020b ; Phang et al., 2020 , inter alia ) .",
+          "marker": "Vaswani et al. (2017)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "Zihan Wang, Karthikeyan K, Stephen Mayhew, and Dan Roth. 2020a. Extending multilingual BERT to low-resource languages . In Findings of EMNLP 2020 , pages 2649–2656.",
+      "title": "Extending multilingual BERT to low-resource languages",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Additional LM training of a pretrained MMT on monolingual corpora of an underrepresented target language (i.e., target language LM-fine-tuning ) is a partial remedy towards satisfactory downstream transfer Wang et al. (2020a) ; Ponti et al. (2020a) . However, this approach does not increase the MMT capacity and, consequently, might deteriorate its representation quality for other languages.",
+          "marker": "Wang et al. (2020a)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "Zirui Wang, Zachary C. Lipton, and Yulia Tsvetkov. 2020b. On negative interference in multilingual models: Findings and a meta-learning treatment . In Proceedings of EMNLP 2020 , pages 4438–4450.",
+      "title": "On negative interference in multilingual models: Findings and a meta-learning treatment",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "task-specific training objective with the orthogonality loss. Keeping the language knowledge separate from task knowledge, we hope to impede negative interference and forgetting Hashimoto et al. (2017) ; de Masson d’Autume et al. (2019) ; Wang et al. (2020b) . 3 3 3 Note that the task-specific fine-tuning procedure, in which we optimize task orthoadapters, is aware of the source language knowledge from the language orthoadapter. Finally, as in the MAD-X framework, we swap the source-language a",
+          "marker": "Wang et al. (2020b)",
+          "section": "2 Orthogonal Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue, Anthony Moi, Pierric Cistac, Tim Rault, Remi Louf, Morgan Funtowicz, Joe Davison, Sam Shleifer, Patrick von Platen, Clara Ma, Yacine Jernite, Julien Plu, Canwen Xu, Teven Le Scao, Sylvain Gugger, Mariama Drame, Quentin Lhoest, and Alexander Rush. 2020. Transformers: State-of-the-Art Natural Language Processing . In Proceedings of EMNLP 2020: System Demonstrations , pages 38–45.",
+      "title": "Transformers: State-of-the-Art Natural Language Processing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Training and Evaluation: Technical Details. We rely on the AdapterHub library Pfeiffer et al. (2020b) built on top of the Transformers library Wolf et al. (2020) in all experiments based on the MAD-X framework. For training language and task adapters we follow the suggestions from prior work Houlsby et al. (2019) ; Pfeiffer et al. (2020c) . For orthogonal language adapters, we conduct MLM-ing on th",
+          "marker": "Wolf et al. (2020)",
+          "section": "3 Experimental Setup",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "Shijie Wu and Mark Dredze. 2020. Are all languages created equal in multilingual BERT? In Proceedings of the 5th Workshop on Representation Learning for NLP , pages 120–130.",
+      "title": "Are all languages created equal in multilingual BERT? In Proceedings of the 5th Workshop on Representation Learning for NLP , pages 120–130",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "languages exceeds the MMT’s parameter capacity Conneau et al. (2020) . Languages with smallest pretraining corpora are most affected: the largest transfer performance drops are observed with those target languages Lauscher et al. (2020) ; Wu and Dredze (2020) .",
+          "marker": "Wu and Dredze (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "cd9c571ef3e79dafbd92709569dd5262ce1d187829a7bc0674478044008266a0",
+  "material_identity_proof": "versioned_article_navigation"
+}

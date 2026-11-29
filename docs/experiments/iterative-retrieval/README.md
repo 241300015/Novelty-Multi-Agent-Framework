@@ -2,6 +2,10 @@
 
 日期：2026-11-29。分支为 `experiment/iterative-retrieval`，本地独立工作树位于 `/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-iterative-retrieval`。项目通用约定见[分支管理规范](../../git-branch-management.md)。
 
+## 后续实验交付
+
+[H1–H5 综合报告和离线复核入口](REPORT.md) · [实验 I：反馈式检索](feedback/REPORT.md) · [实验 II：递归引文检索](citation/CT-REPORT.md)。以下内容记录分支初始化时的状态。
+
 ## 本地开发进度与正式基线
 
 | 对象 | 初始化时的状态 |

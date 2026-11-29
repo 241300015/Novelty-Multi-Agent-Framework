@@ -1,0 +1,516 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "1801.10247",
+  "doi": null,
+  "title": "FastGCN: Fast Learning with Graph Convolutional Networks via Importance Sampling",
+  "abstract": "The graph convolutional networks (GCN) recently proposed by Kipf and Welling are an effective graph model for semi-supervised learning. This model, however, was originally designed to be learned with the presence of both training and test data. Moreover, the recursive neighborhood expansion across layers poses time and memory challenges for training with large, dense graphs. To relax the requirement of simultaneous availability of test data, we interpret graph convolutions as integral transforms of embedding functions under probability measures. Such an interpretation allows for the use of Monte Carlo approaches to consistently estimate the integrals, which in turn leads to a batched training scheme as we propose in this work---FastGCN. Enhanced with importance sampling, FastGCN not only is efficient for training but also generalizes well for inference. We show a comprehensive set of experiments to demonstrate its effectiveness compared with GCN and related models. In particular, training is orders of magnitude more efficient while predictions remain comparably accurate.",
+  "first_date": "2018-01-30",
+  "date_source": "https://arxiv.org/abs/1801.10247v1",
+  "version_url": "https://arxiv.org/html/1801.10247v1",
+  "provenance": [
+    "b4901c96c27642e8615791978bfb6583dc2849de5644b2fa27036166d30f7058",
+    "e2bbdfff5ed54ac595c7de14be24d365790b9edd4dc8531c1dfaeb670838030c"
+  ],
+  "arxiv_first_date": "2018-01-30",
+  "abstract_date": "2018-01-30",
+  "evidence_version": "1801.10247v1",
+  "submission_versions": [
+    "1"
+  ],
+  "first_public_date": "2018-01-30",
+  "eligible": true,
+  "id": "1801.10247",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Amr Ahmed, Nino Shervashidze, Shravan Narayanamurthy, Vanja Josifovski, and Alexander J. Smola. Distributed large-scale natural graph factorization. In Proceedings of the 22Nd International Conference on World Wide Web , WWW ’13, pp. 37–48, 2013. ISBN 978-1-4503-2035-1.",
+      "title": "ISBN 978-1-4503-2035-1",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "urvey that covers comprehensively several categories of methods. A major category consists of factorization based algorithms that yield the embedding through matrix factorizations; see, e.g., Roweis & Saul (2000) ; Belkin & Niyogi (2001) ; Ahmed et al. (2013) ; Cao et al. (2015) ; Ou et al. (2016) . These methods learn the representations of training and test data jointly. Another category is random walk based methods ( Perozzi et al., 2014 ; Grover & Leskovec, 2016 ) that compute node represen",
+          "marker": "Ahmed et al. (2013)",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Mikhail Belkin and Partha Niyogi. Laplacian eigenmaps and spectral techniques for embedding and clustering. In Proceedings of the 14th International Conference on Neural Information Processing Systems: Natural and Synthetic , NIPS’01, pp. 585–591, 2001.",
+      "title": "Laplacian eigenmaps and spectral techniques for embedding and clustering",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2001,
+      "contexts": [
+        {
+          "text": "rara (2017) is a recent survey that covers comprehensively several categories of methods. A major category consists of factorization based algorithms that yield the embedding through matrix factorizations; see, e.g., Roweis & Saul (2000) ; Belkin & Niyogi (2001) ; Ahmed et al. (2013) ; Cao et al. (2015) ; Ou et al. (2016) . These methods learn the representations of training and test data jointly. Another category is random walk based methods ( Perozzi et al., 2014 ; Grover & Leskovec, 2016 ) that",
+          "marker": "Belkin & Niyogi (2001)",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "Joan Bruna, Wojciech Zaremba, Arthur Szlam, and Yann LeCun. Spectral networks and locally connected networks on graphs. CoRR , abs/1312.6203, 2013.",
+      "title": "Spectral networks and locally connected networks on graphs",
+      "arxiv_id": "1312.6203",
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "s, such as node classification and link prediction, recently much effort is made to extend well-established network architectures, including recurrent neural networks (RNN) and convolutional neural networks (CNN), to graph data; see, e.g., Bruna et al. (2013) ; Duvenaud et al. (2015) ; Li et al. (2015) ; Jain et al. (2015) ; Henaff et al. (2015) ; Niepert et al. (2016) ; Kipf & Welling (2016a) ; Kipf & Welling (2016b) .",
+          "marker": "Bruna et al. (2013)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "everal graph-based convolution network models emerged for addressing applications of graph-structured data, such as the representation of molecules ( Duvenaud et al., 2015 ) . An important stream of work is built on spectral graph theory ( Bruna et al., 2013 ; Henaff et al., 2015 ; Defferrard et al., 2016 ) . They define parameterized filters in the spectral domain, inspired by graph Fourier transform. These approaches learn a feature representation for the whole graph and may be used for grap",
+          "marker": "Bruna et al., 2013",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "Shaosheng Cao, Wei Lu, and Qiongkai Xu. Grarep: Learning graph representations with global structural information. In Proceedings of the 24th ACM International on Conference on Information and Knowledge Management , CIKM ’15, pp. 891–900, 2015. ISBN 978-1-4503-3794-6.",
+      "title": "ISBN 978-1-4503-3794-6",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "rehensively several categories of methods. A major category consists of factorization based algorithms that yield the embedding through matrix factorizations; see, e.g., Roweis & Saul (2000) ; Belkin & Niyogi (2001) ; Ahmed et al. (2013) ; Cao et al. (2015) ; Ou et al. (2016) . These methods learn the representations of training and test data jointly. Another category is random walk based methods ( Perozzi et al., 2014 ; Grover & Leskovec, 2016 ) that compute node representations through expl",
+          "marker": "Cao et al. (2015)",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Michaël Defferrard, Xavier Bresson, and Pierre Vandergheynst. Convolutional neural networks on graphs with fast localized spectral filtering. CoRR , abs/1606.09375, 2016.",
+      "title": "Convolutional neural networks on graphs with fast localized spectral filtering",
+      "arxiv_id": "1606.09375",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "ls emerged for addressing applications of graph-structured data, such as the representation of molecules ( Duvenaud et al., 2015 ) . An important stream of work is built on spectral graph theory ( Bruna et al., 2013 ; Henaff et al., 2015 ; Defferrard et al., 2016 ) . They define parameterized filters in the spectral domain, inspired by graph Fourier transform. These approaches learn a feature representation for the whole graph and may be used for graph classification.",
+          "marker": "Defferrard et al., 2016",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "David K Duvenaud, Dougal Maclaurin, Jorge Iparraguirre, Rafael Bombarell, Timothy Hirzel, Alan Aspuru-Guzik, and Ryan P Adams. Convolutional networks on graphs for learning molecular fingerprints. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett (eds.), Advances in Neural Information Processing Systems 28 , pp. 2224–2232. Curran Associates, Inc., 2015.",
+      "title": "Convolutional networks on graphs for learning molecular fingerprints",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "fication and link prediction, recently much effort is made to extend well-established network architectures, including recurrent neural networks (RNN) and convolutional neural networks (CNN), to graph data; see, e.g., Bruna et al. (2013) ; Duvenaud et al. (2015) ; Li et al. (2015) ; Jain et al. (2015) ; Henaff et al. (2015) ; Niepert et al. (2016) ; Kipf & Welling (2016a) ; Kipf & Welling (2016b) .",
+          "marker": "Duvenaud et al. (2015)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Over the past few years, several graph-based convolution network models emerged for addressing applications of graph-structured data, such as the representation of molecules ( Duvenaud et al., 2015 ) . An important stream of work is built on spectral graph theory ( Bruna et al., 2013 ; Henaff et al., 2015 ; Defferrard et al., 2016 ) . They define parameterized filters in the spectral domain, inspired by graph Fourier transform. These",
+          "marker": "Duvenaud et al., 2015",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "J. Gilmer, S.S. Schoenholz, P.F. Riley, O. Vinyals, and G.E. Dahl. Neural message passing for quantum chemistry. In ICML , 2017.",
+      "title": "Neural message passing for quantum chemistry",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "els whose formulations are based on first-order neighborhoods, examples of which include MoNet that applies to (meshed) manifolds ( Monti et al., 2017 ) , as well as many message-passing neural networks (see e.g., Scarselli et al. (2009) ; Gilmer et al. (2017) ). The proposed work elucidates the basic Monte Carlo ingredients for consistently estimating the integrals. When generalizing to other networks aforementioned, an additional effort is to investigate whether and how variance reduction may",
+          "marker": "Gilmer et al. (2017)",
+          "section": "5 Conclusions",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "Palash Goyal and Emilio Ferrara. Graph embedding techniques, applications, and performance: A survey. CoRR , abs/1705.02801, 2017.",
+      "title": "Graph embedding techniques, applications, and performance: A survey",
+      "arxiv_id": "1705.02801",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Another line of work learns embeddings for graph vertices, for which Goyal & Ferrara (2017) is a recent survey that covers comprehensively several categories of methods. A major category consists of factorization based algorithms that yield the embedding through matrix factorizations; see, e.g., Roweis & Saul (2000) ; Belkin & Ni",
+          "marker": "Goyal & Ferrara (2017)",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Aditya Grover and Jure Leskovec. Node2vec: Scalable feature learning for networks. In Proceedings of the 22Nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , KDD ’16, pp. 855–864, 2016. ISBN 978-1-4503-4232-2.",
+      "title": "ISBN 978-1-4503-4232-2",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "2000) ; Belkin & Niyogi (2001) ; Ahmed et al. (2013) ; Cao et al. (2015) ; Ou et al. (2016) . These methods learn the representations of training and test data jointly. Another category is random walk based methods ( Perozzi et al., 2014 ; Grover & Leskovec, 2016 ) that compute node representations through exploration of neighborhoods. LINE ( Tang et al., 2015 ) is also such a technique that is motivated by the preservation of the first and second-order proximities. Meanwhile, there appear a few de",
+          "marker": "Grover & Leskovec, 2016",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "William L. Hamilton, Rex Ying, and Jure Leskovec. Inductive representation learning on large graphs. CoRR , abs/1706.02216, 2017.",
+      "title": "Inductive representation learning on large graphs",
+      "arxiv_id": "1706.02216",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "The proposed approach, coined FastGCN, not only rids the reliance on the test data but also yields a controllable cost for per-batch computation. At the time of writing, we notice a newly published work GraphSAGE ( Hamilton et al., 2017 ) that proposes also the use of sampling to reduce the computational footprint of GCN. Our sampling scheme is more economic, resulting in a substantial saving in the gradient computation, as will be analyzed in more detail in Section 3.3 .",
+          "marker": "Hamilton et al., 2017",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "The most relevant work to our approach is GraphSAGE ( Hamilton et al., 2017 ) , which learns node representations through aggregation of neighborhood information. One of the proposed aggregators employs the GCN architecture. The authors also acknowledge the memory bottleneck of GCN and hence propose an ad hoc samp",
+          "marker": "Hamilton et al., 2017",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "GraphSAGE ( Hamilton et al., 2017 ) is a newly proposed architecture for generating vertex embeddings through aggregating neighborhood information. It shares the same memory bottleneck with GCN, caused by recursive neighborhood expansion. To reduce the computational footpr",
+          "marker": "Hamilton et al., 2017",
+          "section": "3.3 Comparison with GraphSAGE",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We follow the experiment setup in Kipf & Welling (2016a) and Hamilton et al. (2017) to demonstrate the effective use of FastGCN, comparing with the original GCN model as well as GraphSAGE, on the following benchmark tasks: (1) classifying research topics using the Cora citation data set ( McCallum et al., 2000 ) ; (2) cat",
+          "marker": "Hamilton et al. (2017)",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Figure 3: Per-batch training time in seconds (left) and prediction accuracy (right). For timing, GraphSAGE refers to GraphSAGE-GCN in Hamilton et al. (2017) . The timings of using other aggregators, such as GraphSAGE-mean, are similar. GCN refers to using batched learning, as opposed to the original version that is nonbatched; for more details of the implementation, see the appendix. The nonba",
+          "marker": "Hamilton et al. (2017)",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "the reformulation of the loss and the gradient, well justified through an alternative view of graph convoluntions in the form of integral transforms of embedding functions. We have compared the proposed method with additionally GraphSAGE ( Hamilton et al., 2017 ) , a newly published work that also proposes using sampling to restrict the neighborhood size, although the two sampling schemes substantially differ in both algorithm and cost. Experimental results indicate that our approach is orders of",
+          "marker": "Hamilton et al., 2017",
+          "section": "5 Conclusions",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "the aggregator. It is also the fastest version among all choices of the aggregators. For accuracy comparison, we also compared with GraphSAGE-mean. We used the codes from https://github.com/williamleif/GraphSAGE . Following the setting of Hamilton et al. (2017) , we use two layers with neighborhood sample sizes S 1 = 25 S_{1}=25 and S 2 = 10 S_{2}=10 . For fair comparison with our method, the batch size is set to be the same as FastGCN, and the hidden dimension is 128.",
+          "marker": "Hamilton et al. (2017)",
+          "section": "B.1 Baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Mikael Henaff, Joan Bruna, and Yann LeCun. Deep convolutional networks on graph-structured data. CoRR , abs/1506.05163, 2015.",
+      "title": "Deep convolutional networks on graph-structured data",
+      "arxiv_id": "1506.05163",
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "end well-established network architectures, including recurrent neural networks (RNN) and convolutional neural networks (CNN), to graph data; see, e.g., Bruna et al. (2013) ; Duvenaud et al. (2015) ; Li et al. (2015) ; Jain et al. (2015) ; Henaff et al. (2015) ; Niepert et al. (2016) ; Kipf & Welling (2016a) ; Kipf & Welling (2016b) .",
+          "marker": "Henaff et al. (2015)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "nvolution network models emerged for addressing applications of graph-structured data, such as the representation of molecules ( Duvenaud et al., 2015 ) . An important stream of work is built on spectral graph theory ( Bruna et al., 2013 ; Henaff et al., 2015 ; Defferrard et al., 2016 ) . They define parameterized filters in the spectral domain, inspired by graph Fourier transform. These approaches learn a feature representation for the whole graph and may be used for graph classification.",
+          "marker": "Henaff et al., 2015",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Ashesh Jain, Amir Roshan Zamir, Silvio Savarese, and Ashutosh Saxena. Structural-rnn: Deep learning on spatio-temporal graphs. CoRR , abs/1511.05298, 2015.",
+      "title": "Structural-rnn: Deep learning on spatio-temporal graphs",
+      "arxiv_id": "1511.05298",
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "effort is made to extend well-established network architectures, including recurrent neural networks (RNN) and convolutional neural networks (CNN), to graph data; see, e.g., Bruna et al. (2013) ; Duvenaud et al. (2015) ; Li et al. (2015) ; Jain et al. (2015) ; Henaff et al. (2015) ; Niepert et al. (2016) ; Kipf & Welling (2016a) ; Kipf & Welling (2016b) .",
+          "marker": "Jain et al. (2015)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. CoRR , abs/1609.02907, 2016a.",
+      "title": "Semi-supervised classification with graph convolutional networks",
+      "arxiv_id": "1609.02907",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "luding recurrent neural networks (RNN) and convolutional neural networks (CNN), to graph data; see, e.g., Bruna et al. (2013) ; Duvenaud et al. (2015) ; Li et al. (2015) ; Jain et al. (2015) ; Henaff et al. (2015) ; Niepert et al. (2016) ; Kipf & Welling (2016a) ; Kipf & Welling (2016b) .",
+          "marker": "Kipf & Welling (2016a)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "tions for graphs is an important subject among this effort, here, we focus on the feature representations for graph vertices. In this vein, the closest work that applies a convolution architecture is the graph convolutional network (GCN) ( Kipf & Welling, 2016a ; Kipf & Welling, 2016b ) . Borrowing the concept of a convolution filter for image pixels or a linear array of signals, GCN uses the connectivity structure of the graph as the filter to perform neighborhood mixing. The architecture may be",
+          "marker": "Kipf & Welling, 2016a",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "preservation of the first and second-order proximities. Meanwhile, there appear a few deep neural network architectures, which better capture the nonlinearity within graphs, such as SDNE ( Wang et al., 2016 ) . As motivated earlier, GCN ( Kipf & Welling, 2016a ) is the model on which our work is based.",
+          "marker": "Kipf & Welling, 2016a",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We follow the experiment setup in Kipf & Welling (2016a) and Hamilton et al. (2017) to demonstrate the effective use of FastGCN, comparing with the original GCN model as well as GraphSAGE, on the following benchmark tasks: (1) classifying research topics using the Cora citation data set ( McCall",
+          "marker": "Kipf & Welling (2016a)",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "training/validation/test split of Cora and Pubmed to align with the supervised learning scenario. Specifically, all labels of the training examples are used for training, as opposed to only a small portion in the semi-supervised setting ( Kipf & Welling, 2016a ) . Such a split is coherent with that of the other data set, Reddit, used in the work of GraphSAGE. Additional experiments using the original split of Cora and Pubmed are reported in the appendix.",
+          "marker": "Kipf & Welling, 2016a",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We have presented FastGCN, a fast improvement of the GCN model recently proposed by Kipf & Welling (2016a) for learning graph embeddings. It generalizes transductive training to an inductive manner and also addresses the memory bottleneck issue of GCN caused by recursive expansion of neighborhoods. The crucial ingredient is a sampling scheme in",
+          "marker": "Kipf & Welling (2016a)",
+          "section": "5 Conclusions",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "The results for GCN are consistent with those reported by Kipf & Welling (2016a) . Because labeled data are scarce, the training of GCN is quite fast. FastGCN beats it only on Pubmed. The accuracy results of FastGCN are inferior to GCN, also because of the limited number of training labels. The transductive version Fas",
+          "marker": "Kipf & Welling (2016a)",
+          "section": "C.2 Original Data Split for Cora and Pubmed",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "One may note a subtlety that the training of GCN (original) is slower than what is reported in Table 4 , even though fewer labels are used here. The reason is that we adopt the same hyperparameters as in Kipf & Welling (2016a) to reproduce the F1 scores of their work, whereas for Table 4 , a better learning rate is found that boosts the performance on the new split of the data, in which case GCN (original) converges faster.",
+          "marker": "Kipf & Welling (2016a)",
+          "section": "C.2 Original Data Split for Cora and Pubmed",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "TN. Kipf and M. Welling. Variational graph auto-encoders. In NIPS Workshop on Bayesian Deep Learning . 2016b.",
+      "title": "Variational graph auto-encoders",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "etworks (RNN) and convolutional neural networks (CNN), to graph data; see, e.g., Bruna et al. (2013) ; Duvenaud et al. (2015) ; Li et al. (2015) ; Jain et al. (2015) ; Henaff et al. (2015) ; Niepert et al. (2016) ; Kipf & Welling (2016a) ; Kipf & Welling (2016b) .",
+          "marker": "Kipf & Welling (2016b)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "mportant subject among this effort, here, we focus on the feature representations for graph vertices. In this vein, the closest work that applies a convolution architecture is the graph convolutional network (GCN) ( Kipf & Welling, 2016a ; Kipf & Welling, 2016b ) . Borrowing the concept of a convolution filter for image pixels or a linear array of signals, GCN uses the connectivity structure of the graph as the filter to perform neighborhood mixing. The architecture may be elegantly summarized by",
+          "marker": "Kipf & Welling, 2016b",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "Yujia Li, Daniel Tarlow, Marc Brockschmidt, and Richard S. Zemel. Gated graph sequence neural networks. CoRR , abs/1511.05493, 2015.",
+      "title": "Gated graph sequence neural networks",
+      "arxiv_id": "1511.05493",
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "ion, recently much effort is made to extend well-established network architectures, including recurrent neural networks (RNN) and convolutional neural networks (CNN), to graph data; see, e.g., Bruna et al. (2013) ; Duvenaud et al. (2015) ; Li et al. (2015) ; Jain et al. (2015) ; Henaff et al. (2015) ; Niepert et al. (2016) ; Kipf & Welling (2016a) ; Kipf & Welling (2016b) .",
+          "marker": "Li et al. (2015)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "Andrew Kachites McCallum, Kamal Nigam, Jason Rennie, and Kristie Seymore. Automating the construction of internet portals with machine learning. Inf. Retr. , 3(2):127–163, July 2000. ISSN 1386-4564.",
+      "title": "ISSN 1386-4564",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2000,
+      "contexts": [
+        {
+          "text": "2016a) and Hamilton et al. (2017) to demonstrate the effective use of FastGCN, comparing with the original GCN model as well as GraphSAGE, on the following benchmark tasks: (1) classifying research topics using the Cora citation data set ( McCallum et al., 2000 ) ; (2) categorizing academic papers with the Pubmed database; and (3) predicting the community structure of a social network modeled with Reddit posts. These data sets are downloaded from the accompany websites of the aforementioned refer",
+          "marker": "McCallum et al., 2000",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "F. Monti, D. Boscaini, J. Masci, E. Rodala, J. Svoboda, and M.M. Bronstein. Geometric deep learning on graphs and manifolds using mixture model CNNs. In CVPR , 2017.",
+      "title": "Geometric deep learning on graphs and manifolds using mixture model CNNs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "ation of graph convolutions in terms of integral transforms. Such a view, yet, generalizes to many graph models whose formulations are based on first-order neighborhoods, examples of which include MoNet that applies to (meshed) manifolds ( Monti et al., 2017 ) , as well as many message-passing neural networks (see e.g., Scarselli et al. (2009) ; Gilmer et al. (2017) ). The proposed work elucidates the basic Monte Carlo ingredients for consistently estimating the integrals. When generalizing to",
+          "marker": "Monti et al., 2017",
+          "section": "5 Conclusions",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "Mathias Niepert, Mohamed Ahmed, and Konstantin Kutzkov. Learning convolutional neural networks for graphs. CoRR , abs/1605.05273, 2016.",
+      "title": "Learning convolutional neural networks for graphs",
+      "arxiv_id": "1605.05273",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "twork architectures, including recurrent neural networks (RNN) and convolutional neural networks (CNN), to graph data; see, e.g., Bruna et al. (2013) ; Duvenaud et al. (2015) ; Li et al. (2015) ; Jain et al. (2015) ; Henaff et al. (2015) ; Niepert et al. (2016) ; Kipf & Welling (2016a) ; Kipf & Welling (2016b) .",
+          "marker": "Niepert et al. (2016)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Mingdong Ou, Peng Cui, Jian Pei, Ziwei Zhang, and Wenwu Zhu. Asymmetric transitivity preserving graph embedding. In Proceedings of the 22Nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , KDD ’16, pp. 1105–1114, 2016. ISBN 978-1-4503-4232-2.",
+      "title": "ISBN 978-1-4503-4232-2",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "categories of methods. A major category consists of factorization based algorithms that yield the embedding through matrix factorizations; see, e.g., Roweis & Saul (2000) ; Belkin & Niyogi (2001) ; Ahmed et al. (2013) ; Cao et al. (2015) ; Ou et al. (2016) . These methods learn the representations of training and test data jointly. Another category is random walk based methods ( Perozzi et al., 2014 ; Grover & Leskovec, 2016 ) that compute node representations through exploration of neighbor",
+          "marker": "Ou et al. (2016)",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Bryan Perozzi, Rami Al-Rfou, and Steven Skiena. Deepwalk: Online learning of social representations. In Proceedings of the 20th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , KDD ’14, pp. 701–710, 2014. ISBN 978-1-4503-2956-9.",
+      "title": "ISBN 978-1-4503-2956-9",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": ", e.g., Roweis & Saul (2000) ; Belkin & Niyogi (2001) ; Ahmed et al. (2013) ; Cao et al. (2015) ; Ou et al. (2016) . These methods learn the representations of training and test data jointly. Another category is random walk based methods ( Perozzi et al., 2014 ; Grover & Leskovec, 2016 ) that compute node representations through exploration of neighborhoods. LINE ( Tang et al., 2015 ) is also such a technique that is motivated by the preservation of the first and second-order proximities. Meanwh",
+          "marker": "Perozzi et al., 2014",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "Sam T. Roweis and Lawrence K. Saul. Nonlinear dimensionality reduction by locally linear embedding. Science , 290(5500):2323–2326, 2000. ISSN 0036-8075. doi: 10.1126/science.290.5500.2323 .",
+      "title": "ISSN 0036-8075",
+      "arxiv_id": null,
+      "doi": "10.1126/science.290.5500.2323",
+      "year": 2000,
+      "contexts": [
+        {
+          "text": ", for which Goyal & Ferrara (2017) is a recent survey that covers comprehensively several categories of methods. A major category consists of factorization based algorithms that yield the embedding through matrix factorizations; see, e.g., Roweis & Saul (2000) ; Belkin & Niyogi (2001) ; Ahmed et al. (2013) ; Cao et al. (2015) ; Ou et al. (2016) . These methods learn the representations of training and test data jointly. Another category is random walk based methods ( Perozzi et al., 2014 ; Grove",
+          "marker": "Roweis & Saul (2000)",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "F. Scarselli, M. Gori, A.C. Tsoi, M. Hagenbuchner, and G. Monfardini. The graph neural network model. IEEE Transactions on Neural Networks , 20, 2009.",
+      "title": "The graph neural network model",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2009,
+      "contexts": [
+        {
+          "text": "eralizes to many graph models whose formulations are based on first-order neighborhoods, examples of which include MoNet that applies to (meshed) manifolds ( Monti et al., 2017 ) , as well as many message-passing neural networks (see e.g., Scarselli et al. (2009) ; Gilmer et al. (2017) ). The proposed work elucidates the basic Monte Carlo ingredients for consistently estimating the integrals. When generalizing to other networks aforementioned, an additional effort is to investigate whether and how",
+          "marker": "Scarselli et al. (2009)",
+          "section": "5 Conclusions",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Jian Tang, Meng Qu, Mingzhe Wang, Ming Zhang, Jun Yan, and Qiaozhu Mei. Line: Large-scale information network embedding. In Proceedings of the 24th International Conference on World Wide Web , WWW ’15, pp. 1067–1077, 2015. ISBN 978-1-4503-3469-3.",
+      "title": "ISBN 978-1-4503-3469-3",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "ds learn the representations of training and test data jointly. Another category is random walk based methods ( Perozzi et al., 2014 ; Grover & Leskovec, 2016 ) that compute node representations through exploration of neighborhoods. LINE ( Tang et al., 2015 ) is also such a technique that is motivated by the preservation of the first and second-order proximities. Meanwhile, there appear a few deep neural network architectures, which better capture the nonlinearity within graphs, such as SDNE",
+          "marker": "Tang et al., 2015",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Daixin Wang, Peng Cui, and Wenwu Zhu. Structural deep network embedding. In Proceedings of the 22Nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , KDD ’16, pp. 1225–1234, 2016. ISBN 978-1-4503-4232-2.",
+      "title": "ISBN 978-1-4503-4232-2",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "is also such a technique that is motivated by the preservation of the first and second-order proximities. Meanwhile, there appear a few deep neural network architectures, which better capture the nonlinearity within graphs, such as SDNE ( Wang et al., 2016 ) . As motivated earlier, GCN ( Kipf & Welling, 2016a ) is the model on which our work is based.",
+          "marker": "Wang et al., 2016",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "5669b0d40578b7abd0e6205e66966f09a6d406ac7cdc4b058833dcc36175fa2e",
+  "material_identity_proof": "versioned_article_navigation"
+}

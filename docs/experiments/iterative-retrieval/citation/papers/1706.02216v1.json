@@ -1,0 +1,995 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "1706.02216",
+  "doi": null,
+  "title": "Inductive Representation Learning on Large Graphs",
+  "abstract": "Low-dimensional embeddings of nodes in large graphs have proved extremely useful in a variety of prediction tasks, from content recommendation to identifying protein functions. However, most existing approaches require that all nodes in the graph are present during training of the embeddings; these previous approaches are inherently transductive and do not naturally generalize to unseen nodes. Here we present GraphSAGE, a general, inductive framework that leverages node feature information (e.g., text attributes) to efficiently generate node embeddings for previously unseen data. Instead of training individual embeddings for each node, we learn a function that generates embeddings by sampling and aggregating features from a node's local neighborhood. Our algorithm outperforms strong baselines on three inductive node-classification benchmarks: we classify the category of unseen nodes in evolving information graphs based on citation and Reddit post data, and we show that our algorithm generalizes to completely unseen graphs using a multi-graph dataset of protein-protein interactions.",
+  "first_date": "2017-06-07",
+  "date_source": "https://arxiv.org/abs/1706.02216v1",
+  "version_url": "https://arxiv.org/html/1706.02216v1",
+  "provenance": [
+    "8de551516712f261d4b97fe6286842a5699bbfa6aceb9c65ad361e9b99126db3",
+    "26008587a136a931b0cf9ac73bb5113f0dcb0d437ed5fddc707172c3d98323ab"
+  ],
+  "arxiv_first_date": "2017-06-07",
+  "abstract_date": "2017-06-07",
+  "evidence_version": "1706.02216v1",
+  "submission_versions": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "first_public_date": "2017-06-07",
+  "eligible": true,
+  "id": "1706.02216",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "M. Abadi, A. Agarwal, P. Barham, E. Brevdo, Z. Chen, C. Citro, G. S. Corrado, A. Davis, J. Dean, M. Devin, et al. Tensorflow: Large-scale machine learning on heterogeneous distributed systems. arXiv preprint arXiv:1603.04467 , 2016.",
+      "title": "Tensorflow: Large-scale machine learning on heterogeneous distributed systems. arXiv preprint arXiv:1603.04467 , 2016",
+      "arxiv_id": "1603.04467",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "All models were implemented in Tensorflow [ 1 ] with the Adam optimizer [ 14 ] (except DeepWalk, which performed better with the vanilla gradient descent optimizer). In order to provide a fair comparison, all models share an identical implementation of their minibatch iterators, loss",
+          "marker": "1",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "S. Arora, Y. Liang, and T. Ma. A simple but tough-to-beat baseline for sentence embeddings. In ICLR , 2017.",
+      "title": "A simple but tough-to-beat baseline for sentence embeddings",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "erage degree of 9.15. We train all the algorithms on the 2000-2004 data and use the 2005 data for testing (with 30% used for validation). For features, we used node degrees and processed the paper abstracts according Arora et al (2017)’s [ 2 ] sentence embedding approach, with 300-dimensional word vectors trained using the GenSim word2vec implementation [ 28 ] .",
+          "marker": "2",
+          "section": "4.1 Inductive learning on evolving graphs: Citation and Reddit data",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "A. R. Benson, D. F. Gleich, and J. Leskovec. Higher-order organization of complex networks. Science , 353(6295):163–166, 2016.",
+      "title": "Higher-order organization of complex networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "that are closed within the node’s 1-hop neighborhood [ 35 ] . The clustering coefficient is a popular measure of how clustered a node’s local neighborhood is, and it serves as a building block for many more complicated structural motifs [ 3 ] . We can show that Algorithm is capable of approximating clustering coefficients to an arbitrary degree of precision:",
+          "marker": "3",
+          "section": "5 Theoretical analysis",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "J. Bruna, W. Zaremba, A. Szlam, and Y. LeCun. Spectral networks and locally connected networks on graphs. In ICLR , 2014.",
+      "title": "Spectral networks and locally connected networks on graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "Graph convolutional networks . In recent years, several convolutional neural network architectures for learning over graphs have been proposed (e.g., [ 4 , 8 , 7 , 15 , 22 ] ). The majority of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GC",
+          "marker": "4",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "convolutional neural network architectures for learning over graphs have been proposed (e.g., [ 4 , 8 , 7 , 15 , 22 ] ). The majority of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), introduced by Kipf et al. [ 15 , 16 ] . The original GCN algorithm [ 15 ] is designed for semi-supervised learning in a transductive settin",
+          "marker": "4",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "S. Cao, W. Lu, and Q. Xu. Grarep: Learning graph representations with global structural information. In KDD , 2015.",
+      "title": "Grarep: Learning graph representations with global structural information",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "Low-dimensional vector embeddings of nodes in large graphs have proved extremely useful as feature inputs for a wide variety of prediction and graph analysis tasks [ 5 , 10 , 26 , 32 , 33 ] . The basic idea behind node embedding approaches is to use dimensionality reduction techniques to distill the high-dimensional information about a node’s neighborhood into a dense vector embedding. These node embeddi",
+          "marker": "5",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "e. The majority of these approaches directly optimize the embeddings for each node using matrix-factorization-based objectives, and do not naturally generalize to unseen data, since they make predictions on nodes in a single, fixed graph [ 5 , 10 , 21 , 26 , 32 , 33 , 34 , 36 ] . These approaches can be modified to operate in an inductive setting (e.g., [ 26 ] ), but these modifications tend to be computationally expensive, requiring additional rounds of gradient descent befor",
+          "marker": "5",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Factorization-based embedding approaches . There are a number of recent node embedding approaches that learn low-dimensional embeddings using random walk statistics and matrix factorization-based learning objectives [ 5 , 10 , 26 , 32 , 33 ] . These methods also bear close relationships to more classic approaches to spectral clustering [ 21 ] , multi-dimensional scaling [ 17 ] , as well as the PageRank algorithm [ 23 ] . Since these embedding algorithms d",
+          "marker": "5",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "H. Dai, B. Dai, and L. Song. Discriminative embeddings of latent variable models for structured data. In ICML , 2016.",
+      "title": "Discriminative embeddings of latent variable models for structured data",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "ernel-based approaches, where feature vectors for graphs are derived from various graph kernels (see [ 30 ] and references therein). There are also a number of recent neural network approaches to supervised learning over graph structures [ 6 , 9 , 19 , 29 ] . Our approach is conceptually inspired by a number of these algorithms. However, whereas these previous approaches attempt to classify entire graphs (or subgraphs), the focus of this work is generating useful representatio",
+          "marker": "6",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "M. Defferrard, X. Bresson, and P. Vandergheynst. Convolutional neural networks on graphs with fast localized spectral filtering. In NIPS , 2016.",
+      "title": "Convolutional neural networks on graphs with fast localized spectral filtering",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Graph convolutional networks . In recent years, several convolutional neural network architectures for learning over graphs have been proposed (e.g., [ 4 , 8 , 7 , 15 , 22 ] ). The majority of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), intr",
+          "marker": "7",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "tional neural network architectures for learning over graphs have been proposed (e.g., [ 4 , 8 , 7 , 15 , 22 ] ). The majority of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), introduced by Kipf et al. [ 15 , 16 ] . The original GCN algorithm [ 15 ] is designed for semi-supervised learning in a transductive setting, and t",
+          "marker": "7",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "D. K. Duvenaud, D. Maclaurin, J. Iparraguirre, R. Bombarell, T. Hirzel, A. Aspuru-Guzik, and R. P. Adams. Convolutional networks on graphs for learning molecular fingerprints. In NIPS , 2015.",
+      "title": "Convolutional networks on graphs for learning molecular fingerprints",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "Graph convolutional networks . In recent years, several convolutional neural network architectures for learning over graphs have been proposed (e.g., [ 4 , 8 , 7 , 15 , 22 ] ). The majority of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN),",
+          "marker": "8",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "volutional neural network architectures for learning over graphs have been proposed (e.g., [ 4 , 8 , 7 , 15 , 22 ] ). The majority of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), introduced by Kipf et al. [ 15 , 16 ] . The original GCN algorithm [ 15 ] is designed for semi-supervised learning in a transductive setting, a",
+          "marker": "8",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "M. Gori, G. Monfardini, and F. Scarselli. A new model for learning in graph domains. In IEEE International Joint Conference on Neural Networks , volume 2, pages 729–734, 2005.",
+      "title": "A new model for learning in graph domains",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2005,
+      "contexts": [
+        {
+          "text": "l-based approaches, where feature vectors for graphs are derived from various graph kernels (see [ 30 ] and references therein). There are also a number of recent neural network approaches to supervised learning over graph structures [ 6 , 9 , 19 , 29 ] . Our approach is conceptually inspired by a number of these algorithms. However, whereas these previous approaches attempt to classify entire graphs (or subgraphs), the focus of this work is generating useful representations f",
+          "marker": "9",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "A. Grover and J. Leskovec. node2vec: Scalable feature learning for networks. In KDD , 2016.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Low-dimensional vector embeddings of nodes in large graphs have proved extremely useful as feature inputs for a wide variety of prediction and graph analysis tasks [ 5 , 10 , 26 , 32 , 33 ] . The basic idea behind node embedding approaches is to use dimensionality reduction techniques to distill the high-dimensional information about a node’s neighborhood into a dense vector embedding. These node embeddings c",
+          "marker": "10",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "dimensional information about a node’s neighborhood into a dense vector embedding. These node embeddings can then be fed to downstream machine learning systems and aid in tasks such as node classification, clustering, and link prediction [ 10 , 26 , 32 ] .",
+          "marker": "10",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "he majority of these approaches directly optimize the embeddings for each node using matrix-factorization-based objectives, and do not naturally generalize to unseen data, since they make predictions on nodes in a single, fixed graph [ 5 , 10 , 21 , 26 , 32 , 33 , 34 , 36 ] . These approaches can be modified to operate in an inductive setting (e.g., [ 26 ] ), but these modifications tend to be computationally expensive, requiring additional rounds of gradient descent before new",
+          "marker": "10",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Factorization-based embedding approaches . There are a number of recent node embedding approaches that learn low-dimensional embeddings using random walk statistics and matrix factorization-based learning objectives [ 5 , 10 , 26 , 32 , 33 ] . These methods also bear close relationships to more classic approaches to spectral clustering [ 21 ] , multi-dimensional scaling [ 17 ] , as well as the PageRank algorithm [ 23 ] . Since these embedding algorithms direct",
+          "marker": "10",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "r individual nodes, they are inherently transductive and, at the very least, require expensive additional training (e.g., via stochastic gradient descent) to make predictions on new nodes. In addition, for many of these approaches (e.g., [ 10 , 26 , 32 , 33 ] ) the objective function is invariant to orthogonal transformations of the embeddings, which means that the embedding space does not naturally generalize between graphs and can drift during re-training. One notable excepti",
+          "marker": "10",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "fied linear units as a non-linear activation function. All the unsupervised GraphSAGE models and DeepWalk used 20 negative samples with context distribution smoothing over node degrees using a smoothing parameter of 0.75 0.75 , following [ 10 , 20 , 26 ] . Initial experiments revealed that DeepWalk performed much better with large learning rates, so we swept over rates in the set { 0.2 , 0.4 , 0.8 } \\{0.2,0.4,0.8\\} . For the supervised GraphSAGE methods, we ran 10 epochs for al",
+          "marker": "10",
+          "section": "Hyperparameter selection",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Existing DeepWalk implementations [ 26 , 10 ] are simply wrappers around dedicated word2vec code, and they do not easily support embedding new nodes and other variations. Moreover, this makes it difficult to compare runtimes and other statistics for these approaches. For this reason",
+          "marker": "10",
+          "section": "Notes on the DeepWalk implementation",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Note that DeepWalk is also equivalent to the node2vec model [ 10 ] with p = q = 1 p=q=1 .",
+          "marker": "10",
+          "section": "Notes on the DeepWalk implementation",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "DeepWalk [ 26 ] , node2vec [ 10 ] , and other recent successful node embedding approaches employ objective functions of the form:",
+          "marker": "10",
+          "section": "Appendix D Alignment Issues and Orthogonal Invariance for DeepWalk and Related Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ses, in the actual code implementations used by the authors of these approaches, nodes are associated with two unique embedding vectors and the arguments to the dot products in f f and g g are drawn for distinct embedding look-ups (e.g., [ 10 , 26 ] ); however, this does not fundamentally alter the learning algorithm. The majority of approaches also normalize the learned embeddings to unit length, so we assume this post-processing as well.",
+          "marker": "10",
+          "section": "Appendix D Alignment Issues and Orthogonal Invariance for DeepWalk and Related Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "W. L. Hamilton, J. Leskovec, and D. Jurafsky. Diachronic word embeddings reveal statistical laws of semantic change. In ACL , 2016.",
+      "title": "Diachronic word embeddings reveal statistical laws of semantic change",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "se graphs are completely disjoint. Of course, if we had a way to match “similar” nodes between the graphs, then it could be possible to use an alignment procedure to share information between the graphs, such as the procedure proposed by [ 11 ] for aligning the output of word embedding algorithms. Investigating such alignment procedures is an interesting direction for future work; though these approaches will inevitably be slow run on new data, compared to approaches like Graph",
+          "marker": "11",
+          "section": "Appendix D Alignment Issues and Orthogonal Invariance for DeepWalk and Related Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "S. Hochreiter and J. Schmidhuber. Long short-term memory. Neural Computation , 9(8):1735–1780, 1997.",
+      "title": "Long short-term memory",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1997,
+      "contexts": [
+        {
+          "text": "LSTM aggregator . We also examined a more complex aggregator based on an LSTM architecture [ 12 ] . Compared to the mean aggregator, LSTMs have the advantage of larger expressive capability. However, it is important to note that LSTMs are not inherently symmetric (i.e., they are not permutation invariant), since they process their in",
+          "marker": "12",
+          "section": "3.3 Aggregator Architectures",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "K. Hornik. Approximation capabilities of multilayer feedforward networks. Neural Networks , 4(2):251–257, 1991.",
+      "title": "Approximation capabilities of multilayer feedforward networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1991,
+      "contexts": [
+        {
+          "text": "hat these proofs are conservative in the sense that clustering coefficients may be in fact identifiable in fewer iterations, or with less restrictions, than we impose. Moreover, due to our reliance on two universal approximation theorems [ 13 , 27 ] , the required dimensionality is in principle O ⁡ ( | V | ) O(|\\mathcal{V}|) . We can provide a more informative bound on the required output dimension of some particular layers (e..g., Lemma 3); however, in the worst case this iden",
+          "marker": "13",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "This is a direct consequence of Theorem 2 in [ 13 ] . ∎",
+          "marker": "13",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "3 \\mathbf{h}^{3}_{v} , we can approximate it to an arbitrary ε \\epsilon precision with a single-layer MLP (or equivalently, one more iteration of Algorithm 1, ignoring neighborhood information). Again this last step follows directly from [ 13 ] . ∎",
+          "marker": "13",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "D. Kingma and J. Ba. Adam: A method for stochastic optimization. In ICLR , 2015.",
+      "title": "Adam: A method for stochastic optimization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "All models were implemented in Tensorflow [ 1 ] with the Adam optimizer [ 14 ] (except DeepWalk, which performed better with the vanilla gradient descent optimizer). In order to provide a fair comparison, all models share an identical implementation of their minibatch iterators, loss function and neighborhood sampl",
+          "marker": "14",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "T. N. Kipf and M. Welling. Semi-supervised classification with graph convolutional networks. In ICLR , 2016.",
+      "title": "Semi-supervised classification with graph convolutional networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "expensive, requiring additional rounds of gradient descent before new predictions can be made. There are also recent approaches to learning over graph structures using convolution operators that offer promise as an embedding methodology [ 15 ] . So far, graph convolutional networks (GCNs) have only been applied in the transductive setting with fixed graphs [ 15 , 16 ] . In this work we both extend GCNs to the task of inductive unsupervised learning and propose a framework that",
+          "marker": "15",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "oaches to learning over graph structures using convolution operators that offer promise as an embedding methodology [ 15 ] . So far, graph convolutional networks (GCNs) have only been applied in the transductive setting with fixed graphs [ 15 , 16 ] . In this work we both extend GCNs to the task of inductive unsupervised learning and propose a framework that generalizes the GCN approach to use trainable aggregation functions (beyond simple convolutions).",
+          "marker": "15",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ne taking ∼ 100 × {\\sim}100\\times longer to run on unseen nodes. We also show that the new aggregator architectures we propose provide significant gains (7.4% on average) compared to an aggregator inspired by graph convolutional networks [ 15 ] . Lastly, we probe the expressive capability of our approach and show, through theoretical analysis, that GraphSAGE is capable of learning structural information about a node’s role in a graph, despite the fact that it is inherently base",
+          "marker": "15",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Graph convolutional networks . In recent years, several convolutional neural network architectures for learning over graphs have been proposed (e.g., [ 4 , 8 , 7 , 15 , 22 ] ). The majority of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), introduce",
+          "marker": "15",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "rity of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), introduced by Kipf et al. [ 15 , 16 ] . The original GCN algorithm [ 15 ] is designed for semi-supervised learning in a transductive setting, and the exact algorithm requires that the full graph Laplacian is known during training. A simple variant of our algorithm can b",
+          "marker": "15",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ge graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), introduced by Kipf et al. [ 15 , 16 ] . The original GCN algorithm [ 15 ] is designed for semi-supervised learning in a transductive setting, and the exact algorithm requires that the full graph Laplacian is known during training. A simple variant of our algorithm can be viewed as an extension of the GCN frame",
+          "marker": "15",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "elementwise mean of the vectors in { h u k − 1 , ∀ u ∈ N ( v ) } \\{\\mathbf{h}_{u}^{k-1},\\forall u\\in\\mathcal{N}(v)\\} . The mean aggregator is nearly equivalent to the convolutional propagation rule used in the transductive GCN framework [ 15 ] . In particular, we can derive an inductive variant of the GCN approach by replacing lines 4 and 5 in Algorithm with the following:",
+          "marker": "15",
+          "section": "3.3 Aggregator Architectures",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We call this modified mean-based aggregator convolutional since it is a rough, linear approximation of a localized spectral convolution [ 15 ] .",
+          "marker": "15",
+          "section": "3.3 Aggregator Architectures",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "DeepWalk embeddings. We also compare four variants of GraphSAGE that use the different aggregator functions (Section ). Since, the “convolutional” variant of GraphSAGE is an extended, inductive version of Kipf et al’s semi-supervised GCN [ 15 ] , we term this variant GraphSAGE-GCN. We test unsupervised variants of GraphSAGE trained according to the loss in Equation ( ), as well as supervised variants that are trained directly on classification cross-entropy loss. For all the Gr",
+          "marker": "15",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "orming variant. Note that despite DeepWalk’s poor performance on the inductive task, it is far more competitive when tested in the transductive setting, where it can be extensively trained on a single, fixed graph. (That said, Kipf et al [ 15 ] [ 16 ] found that GCN-based approach consistently outperformed DeepWalk, even in the transductive setting on link prediction, a task that theoretically favors DeepWalk.) We did observe DeepWalk’s performance could improve with further tr",
+          "marker": "15",
+          "section": "Notes on the DeepWalk implementation",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "on having a dimension of O ⁡ ( | V | ) O(|\\mathcal{V}|) . It is worth noting, however, that Kipf et al’s “featureless” GCN approach has parameter dimension O ⁡ ( | V | ) O(|\\mathcal{V}|) , so this requirement is not entirely unreasonable [ 15 , 16 ] .",
+          "marker": "15",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "T. N. Kipf and M. Welling. Variational graph auto-encoders. In NIPS Workshop on Bayesian Deep Learning , 2016.",
+      "title": "Variational graph auto-encoders",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "s to learning over graph structures using convolution operators that offer promise as an embedding methodology [ 15 ] . So far, graph convolutional networks (GCNs) have only been applied in the transductive setting with fixed graphs [ 15 , 16 ] . In this work we both extend GCNs to the task of inductive unsupervised learning and propose a framework that generalizes the GCN approach to use trainable aggregation functions (beyond simple convolutions).",
+          "marker": "16",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), introduced by Kipf et al. [ 15 , 16 ] . The original GCN algorithm [ 15 ] is designed for semi-supervised learning in a transductive setting, and the exact algorithm requires that the full graph Laplacian is known during training. A simple variant of our algorithm can be vie",
+          "marker": "16",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "variant. Note that despite DeepWalk’s poor performance on the inductive task, it is far more competitive when tested in the transductive setting, where it can be extensively trained on a single, fixed graph. (That said, Kipf et al [ 15 ] [ 16 ] found that GCN-based approach consistently outperformed DeepWalk, even in the transductive setting on link prediction, a task that theoretically favors DeepWalk.) We did observe DeepWalk’s performance could improve with further training,",
+          "marker": "16",
+          "section": "Notes on the DeepWalk implementation",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ving a dimension of O ⁡ ( | V | ) O(|\\mathcal{V}|) . It is worth noting, however, that Kipf et al’s “featureless” GCN approach has parameter dimension O ⁡ ( | V | ) O(|\\mathcal{V}|) , so this requirement is not entirely unreasonable [ 15 , 16 ] .",
+          "marker": "16",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "J. B. Kruskal. Multidimensional scaling by optimizing goodness of fit to a nonmetric hypothesis. Psychometrika , 29(1):1–27, 1964.",
+      "title": "Multidimensional scaling by optimizing goodness of fit to a nonmetric hypothesis",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1964,
+      "contexts": [
+        {
+          "text": "using random walk statistics and matrix factorization-based learning objectives [ 5 , 10 , 26 , 32 , 33 ] . These methods also bear close relationships to more classic approaches to spectral clustering [ 21 ] , multi-dimensional scaling [ 17 ] , as well as the PageRank algorithm [ 23 ] . Since these embedding algorithms directly train node embeddings for individual nodes, they are inherently transductive and, at the very least, require expensive additional training (e.g., via",
+          "marker": "17",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "O. Levy and Y. Goldberg. Neural word embedding as implicit matrix factorization. In NIPS , 2014.",
+      "title": "Neural word embedding as implicit matrix factorization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "By connection to word embedding approaches and the arguments of [ 18 ] , these approaches can also be viewed as stochastic, implicit matrix factorizations where we are trying to learn a matrix Z ∈ R | V | × d \\mathbf{Z}\\in\\mathbb{R}^{|\\mathcal{V}|\\times d} such that",
+          "marker": "18",
+          "section": "Appendix D Alignment Issues and Orthogonal Invariance for DeepWalk and Related Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Y. Li, D. Tarlow, M. Brockschmidt, and R. Zemel. Gated graph sequence neural networks. In ICLR , 2015.",
+      "title": "Gated graph sequence neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "sed approaches, where feature vectors for graphs are derived from various graph kernels (see [ 30 ] and references therein). There are also a number of recent neural network approaches to supervised learning over graph structures [ 6 , 9 , 19 , 29 ] . Our approach is conceptually inspired by a number of these algorithms. However, whereas these previous approaches attempt to classify entire graphs (or subgraphs), the focus of this work is generating useful representations for in",
+          "marker": "19",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "T. Mikolov, I. Sutskever, K. Chen, G. S. Corrado, and J. Dean. Distributed representations of words and phrases and their compositionality. In NIPS , 2013.",
+      "title": "Distributed representations of words and phrases and their compositionality",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "linear units as a non-linear activation function. All the unsupervised GraphSAGE models and DeepWalk used 20 negative samples with context distribution smoothing over node degrees using a smoothing parameter of 0.75 0.75 , following [ 10 , 20 , 26 ] . Initial experiments revealed that DeepWalk performed much better with large learning rates, so we swept over rates in the set { 0.2 , 0.4 , 0.8 } \\{0.2,0.4,0.8\\} . For the supervised GraphSAGE methods, we ran 10 epochs for all mod",
+          "marker": "20",
+          "section": "Hyperparameter selection",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "A. Y. Ng, M. I. Jordan, Y. Weiss, et al. On spectral clustering: Analysis and an algorithm. In NIPS , 2001.",
+      "title": "On spectral clustering: Analysis and an algorithm",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2001,
+      "contexts": [
+        {
+          "text": "jority of these approaches directly optimize the embeddings for each node using matrix-factorization-based objectives, and do not naturally generalize to unseen data, since they make predictions on nodes in a single, fixed graph [ 5 , 10 , 21 , 26 , 32 , 33 , 34 , 36 ] . These approaches can be modified to operate in an inductive setting (e.g., [ 26 ] ), but these modifications tend to be computationally expensive, requiring additional rounds of gradient descent before new pred",
+          "marker": "21",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "at learn low-dimensional embeddings using random walk statistics and matrix factorization-based learning objectives [ 5 , 10 , 26 , 32 , 33 ] . These methods also bear close relationships to more classic approaches to spectral clustering [ 21 ] , multi-dimensional scaling [ 17 ] , as well as the PageRank algorithm [ 23 ] . Since these embedding algorithms directly train node embeddings for individual nodes, they are inherently transductive and, at the very least, require expens",
+          "marker": "21",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "M. Niepert, M. Ahmed, and K. Kutzkov. Learning convolutional neural networks for graphs. In ICML , 2016.",
+      "title": "Learning convolutional neural networks for graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Graph convolutional networks . In recent years, several convolutional neural network architectures for learning over graphs have been proposed (e.g., [ 4 , 8 , 7 , 15 , 22 ] ). The majority of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), introduced by",
+          "marker": "22",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "al neural network architectures for learning over graphs have been proposed (e.g., [ 4 , 8 , 7 , 15 , 22 ] ). The majority of these methods do not scale to large graphs or are designed for whole-graph classification (or both) [ 4 , 8 , 7 , 22 ] . However, our approach is closely related to the graph convolutional network (GCN), introduced by Kipf et al. [ 15 , 16 ] . The original GCN algorithm [ 15 ] is designed for semi-supervised learning in a transductive setting, and the ex",
+          "marker": "22",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "L. Page, S. Brin, R. Motwani, and T. Winograd. The pagerank citation ranking: Bringing order to the web. Technical report, Stanford InfoLab, 1999.",
+      "title": "The pagerank citation ranking: Bringing order to the web",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1999,
+      "contexts": [
+        {
+          "text": "ctorization-based learning objectives [ 5 , 10 , 26 , 32 , 33 ] . These methods also bear close relationships to more classic approaches to spectral clustering [ 21 ] , multi-dimensional scaling [ 17 ] , as well as the PageRank algorithm [ 23 ] . Since these embedding algorithms directly train node embeddings for individual nodes, they are inherently transductive and, at the very least, require expensive additional training (e.g., via stochastic gradient descent) to make predic",
+          "marker": "23",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion, O. Grisel, M. Blondel, P. Prettenhofer, R. Weiss, V. Dubourg, J. Vanderplas, A. Passos, D. Cournapeau, M. Brucher, M. Perrot, and E. Duchesnay. Scikit-learn: Machine learning in Python. Journal of Machine Learning Research , 12:2825–2830, 2011.",
+      "title": "Scikit-learn: Machine learning in Python",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2011,
+      "contexts": [
+        {
+          "text": "For the feature only model and to make predictions on the embeddings output from the unsupervised models, we used the logistic SGDClassifier from the scikit-learn Python package [ 24 ] , with all default settings. Note that this model is always optimized only on the training nodes and it is not fine-tuned on the embeddings that are generated for the test data.",
+          "marker": "24",
+          "section": "Logistic regression model",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "J. Pennington, R. Socher, and C. D. Manning. Glove: Global vectors for word representation. In EMNLP , 2014.",
+      "title": "Glove: Global vectors for word representation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "tains 232,965 posts with an average degree of 492. We use the first 20 days for training and the remaining days for testing (with 30% used for validation). For features, we use off-the-shelf 300-dimensional GloVe CommonCrawl word vectors [ 25 ] ; for each post, we concatenated (i) the average embedding of the post title, (ii) the average embedding of all the post’s comments (iii) the post’s score, and (iv) the number of comments made on the post.",
+          "marker": "25",
+          "section": "4.1 Inductive learning on evolving graphs: Citation and Reddit data",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "B. Perozzi, R. Al-Rfou, and S. Skiena. Deepwalk: Online learning of social representations. In KDD , 2014.",
+      "title": "Deepwalk: Online learning of social representations",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "Low-dimensional vector embeddings of nodes in large graphs have proved extremely useful as feature inputs for a wide variety of prediction and graph analysis tasks [ 5 , 10 , 26 , 32 , 33 ] . The basic idea behind node embedding approaches is to use dimensionality reduction techniques to distill the high-dimensional information about a node’s neighborhood into a dense vector embedding. These node embeddings can th",
+          "marker": "26",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "sional information about a node’s neighborhood into a dense vector embedding. These node embeddings can then be fed to downstream machine learning systems and aid in tasks such as node classification, clustering, and link prediction [ 10 , 26 , 32 ] .",
+          "marker": "26",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "y of these approaches directly optimize the embeddings for each node using matrix-factorization-based objectives, and do not naturally generalize to unseen data, since they make predictions on nodes in a single, fixed graph [ 5 , 10 , 21 , 26 , 32 , 33 , 34 , 36 ] . These approaches can be modified to operate in an inductive setting (e.g., [ 26 ] ), but these modifications tend to be computationally expensive, requiring additional rounds of gradient descent before new predictio",
+          "marker": "26",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "jectives, and do not naturally generalize to unseen data, since they make predictions on nodes in a single, fixed graph [ 5 , 10 , 21 , 26 , 32 , 33 , 34 , 36 ] . These approaches can be modified to operate in an inductive setting (e.g., [ 26 ] ), but these modifications tend to be computationally expensive, requiring additional rounds of gradient descent before new predictions can be made. There are also recent approaches to learning over graph structures using convolution ope",
+          "marker": "26",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "aselines by a significant margin: across domains, our supervised approach improves classification F1-scores by an average of 51% compared to using node features alone and GraphSAGE consistently outperforms a strong, transductive baseline [ 26 ] , despite this baseline taking ∼ 100 × {\\sim}100\\times longer to run on unseen nodes. We also show that the new aggregator architectures we propose provide significant gains (7.4% on average) compared to an aggregator inspired by graph c",
+          "marker": "26",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Factorization-based embedding approaches . There are a number of recent node embedding approaches that learn low-dimensional embeddings using random walk statistics and matrix factorization-based learning objectives [ 5 , 10 , 26 , 32 , 33 ] . These methods also bear close relationships to more classic approaches to spectral clustering [ 21 ] , multi-dimensional scaling [ 17 ] , as well as the PageRank algorithm [ 23 ] . Since these embedding algorithms directly tr",
+          "marker": "26",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ividual nodes, they are inherently transductive and, at the very least, require expensive additional training (e.g., via stochastic gradient descent) to make predictions on new nodes. In addition, for many of these approaches (e.g., [ 10 , 26 , 32 , 33 ] ) the objective function is invariant to orthogonal transformations of the embeddings, which means that the embedding space does not naturally generalize between graphs and can drift during re-training. One notable exception to",
+          "marker": "26",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "tal set-up . To contextualize the empirical results on our inductive benchmarks, we compare against four baselines: a random classifer, a logistic regression feature-based classifier (that ignores graph structure), the DeepWalk algorithm [ 26 ] as a representative factorization-based approach, and a concatenation of the raw features and DeepWalk embeddings. We also compare four variants of GraphSAGE that use the different aggregator functions (Section ). Since, the “convolution",
+          "marker": "26",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "For the Reddit and citation datasets, we use “online” training for DeepWalk as described in [ 26 ] , where we run a new round of SGD optimization to embed the new test nodes before making predictions (see the Appendix for details). In the multi-graph setting, we cannot apply DeepWalk, since the embedding spaces generated by running th",
+          "marker": "26",
+          "section": "4 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "50 random walks of length 5 from each node in order to obtain the pairs needed for the unsupervised loss (Equation ). Our implementation of the random walks is in pure Python and is based directly on Python code provided by Perozzi et al [ 26 ] .",
+          "marker": "26",
+          "section": "Random walks for the unsupervised objective",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "r units as a non-linear activation function. All the unsupervised GraphSAGE models and DeepWalk used 20 negative samples with context distribution smoothing over node degrees using a smoothing parameter of 0.75 0.75 , following [ 10 , 20 , 26 ] . Initial experiments revealed that DeepWalk performed much better with large learning rates, so we swept over rates in the set { 0.2 , 0.4 , 0.8 } \\{0.2,0.4,0.8\\} . For the supervised GraphSAGE methods, we ran 10 epochs for all models.",
+          "marker": "26",
+          "section": "Hyperparameter selection",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Existing DeepWalk implementations [ 26 , 10 ] are simply wrappers around dedicated word2vec code, and they do not easily support embedding new nodes and other variations. Moreover, this makes it difficult to compare runtimes and other statistics for these approaches. For this r",
+          "marker": "26",
+          "section": "Notes on the DeepWalk implementation",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "DeepWalk [ 26 ] , node2vec [ 10 ] , and other recent successful node embedding approaches employ objective functions of the form:",
+          "marker": "26",
+          "section": "Appendix D Alignment Issues and Orthogonal Invariance for DeepWalk and Related Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "in the actual code implementations used by the authors of these approaches, nodes are associated with two unique embedding vectors and the arguments to the dot products in f f and g g are drawn for distinct embedding look-ups (e.g., [ 10 , 26 ] ); however, this does not fundamentally alter the learning algorithm. The majority of approaches also normalize the learned embeddings to unit length, so we assume this post-processing as well.",
+          "marker": "26",
+          "section": "Appendix D Alignment Issues and Orthogonal Invariance for DeepWalk and Related Approaches",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "of the old nodes, then the embedding space for the new nodes can essentially become rotated with respect to the original embedding space. Moreover, if we update all embeddings during training (not just for the new nodes), as suggested by [ 26 ] ’s streaming approach to DeepWalk, then the embedding space can arbitrarily rotate compared to the embedding space that we trained our classifier on, which only further exasperates the problem.",
+          "marker": "26",
+          "section": "Appendix D Alignment Issues and Orthogonal Invariance for DeepWalk and Related Approaches",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "C. R. Qi, H. Su, K. Mo, and L. J. Guibas. Pointnet: Deep learning on point sets for 3d classification and segmentation. In CVPR , 2017.",
+      "title": "Pointnet: Deep learning on point sets for 3d classification and segmentation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "can be an arbitrarily deep multi-layer perceptron, but we focus on simple single-layer architectures in this work. This approach is inspired by recent advancements in applying neural network architectures to learn over general point sets [ 27 ] . Intuitively, the multi-layer perceptron can be thought of as a set of functions that compute features for each of the node representations in the neighbor set. By applying the max-pooling operator to each of the computed features, the",
+          "marker": "27",
+          "section": "3.3 Aggregator Architectures",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We also rely on fact that the max-pooling operator (with at least one hidden layer) is capable of approximating any Hausdorff continuous, symmetric function to an arbitrary ε \\epsilon precision [ 27 ] .",
+          "marker": "27",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "hese proofs are conservative in the sense that clustering coefficients may be in fact identifiable in fewer iterations, or with less restrictions, than we impose. Moreover, due to our reliance on two universal approximation theorems [ 13 , 27 ] , the required dimensionality is in principle O ⁡ ( | V | ) O(|\\mathcal{V}|) . We can provide a more informative bound on the required output dimension of some particular layers (e..g., Lemma 3); however, in the worst case this identifia",
+          "marker": "27",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "the pooling aggregator at all depths. For clarity and we ignore issues related to vector normalization and we use the fact that the pooling aggregator can approximate any Hausdorff continuous function to an arbitrary ε \\epsilon precision [ 27 ] . Note that we can always account for normalization constants (line 7 in Algorithm 1) by having aggregators prepend a unit value to all output representations; the normalization constant can then be recovered at later layers by taking th",
+          "marker": "27",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "is prepended value. Note also that almost certainly exist settings where the symmetric functions described below can be computed exactly by the pooling aggregator (or a variant of it), but the symmetric universal approximation theorem of [ 27 ] along with Lipschitz continuity arguments suffice for the purposes of proving identifiability of clustering coefficients (up to an arbitrary precision). In particular, the functions described below, that we need approximate to compute cl",
+          "marker": "27",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "R. Řehůřek and P. Sojka. Software Framework for Topic Modelling with Large Corpora. In LREC , 2010.",
+      "title": "Software Framework for Topic Modelling with Large Corpora",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "ed for validation). For features, we used node degrees and processed the paper abstracts according Arora et al (2017)’s [ 2 ] sentence embedding approach, with 300-dimensional word vectors trained using the GenSim word2vec implementation [ 28 ] .",
+          "marker": "28",
+          "section": "4.1 Inductive learning on evolving graphs: Citation and Reddit data",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "F. Scarselli, M. Gori, A. C. Tsoi, M. Hagenbuchner, and G. Monfardini. The graph neural network model. IEEE Transactions on Neural Networks , 20(1):61–80, 2009.",
+      "title": "The graph neural network model",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2009,
+      "contexts": [
+        {
+          "text": "pproaches, where feature vectors for graphs are derived from various graph kernels (see [ 30 ] and references therein). There are also a number of recent neural network approaches to supervised learning over graph structures [ 6 , 9 , 19 , 29 ] . Our approach is conceptually inspired by a number of these algorithms. However, whereas these previous approaches attempt to classify entire graphs (or subgraphs), the focus of this work is generating useful representations for individ",
+          "marker": "29",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "N. Shervashidze, P. Schweitzer, E. J. v. Leeuwen, K. Mehlhorn, and K. M. Borgwardt. Weisfeiler-lehman graph kernels. Journal of Machine Learning Research , 12:2539–2561, 2011.",
+      "title": "Leeuwen, K. Mehlhorn, and K. M. Borgwardt",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2011,
+      "contexts": [
+        {
+          "text": "ode embedding approaches, there is a rich literature on supervised learning over graph-structured data. This includes a wide variety of kernel-based approaches, where feature vectors for graphs are derived from various graph kernels (see [ 30 ] and references therein). There are also a number of recent neural network approaches to supervised learning over graph structures [ 6 , 9 , 19 , 29 ] . Our approach is conceptually inspired by a number of these algorithms. However, where",
+          "marker": "30",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "e weight matrices as the identity, and (iii) use an appropriate hash function as an aggregator (with no non-linearity), then Algorithm is an instance of the Weisfeiler-Lehman (WL) isomorphism test, also known as “naive vertex refinement” [ 30 ] . If the set of representations { z v , ∀ v ∈ V } \\{\\mathbf{z}_{v},\\forall v\\in\\mathcal{V}\\} output by Algorithm for two subgraphs are identical then the WL test declares the two subgraphs to be isomorphic. This test is known to fail in",
+          "marker": "30",
+          "section": "3.1 Embedding generation (i.e., forward propagation) algorithm",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "\\mathbf{z}_{v},\\forall v\\in\\mathcal{V}\\} output by Algorithm for two subgraphs are identical then the WL test declares the two subgraphs to be isomorphic. This test is known to fail in some cases, but is valid for a broad class of graphs [ 30 ] . GraphSAGE is a continuous approximation to the WL test, where we replace the hash function with trainable neural network aggregators. Of course, we use GraphSAGE to generate useful node representations–not to test graph isomorphism. Ne",
+          "marker": "30",
+          "section": "3.1 Embedding generation (i.e., forward propagation) algorithm",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "A. Subramanian, P. Tamayo, V. K. Mootha, S. Mukherjee, B. L. Ebert, M. A. Gillette, A. Paulovich, S. L. Pomeroy, T. R. Golub, E. S. Lander, et al. Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles. Proceedings of the National Academy of Sciences , 102(43):15545–15550, 2005.",
+      "title": "Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2005,
+      "contexts": [
+        {
+          "text": "ph corresponding to a different human tissue [ 38 ] . We use positional gene sets, motif gene sets and immunological signatures as features and gene ontology sets as labels (121 in total), collected from the Molecular Signatures Database [ 31 ] . The average graph contains 3000 nodes, with an average degree of 28.8. We train all algorithms on 20 graphs and then average prediction F1 scores on two test graphs (with two other graphs used for validation).",
+          "marker": "31",
+          "section": "4.2 Generalizing across graphs: Protein-protein interactions",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "J. Tang, M. Qu, M. Wang, M. Zhang, J. Yan, and Q. Mei. Line: Large-scale information network embedding. In WWW , 2015.",
+      "title": "Line: Large-scale information network embedding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "Low-dimensional vector embeddings of nodes in large graphs have proved extremely useful as feature inputs for a wide variety of prediction and graph analysis tasks [ 5 , 10 , 26 , 32 , 33 ] . The basic idea behind node embedding approaches is to use dimensionality reduction techniques to distill the high-dimensional information about a node’s neighborhood into a dense vector embedding. These node embeddings can then be",
+          "marker": "32",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "l information about a node’s neighborhood into a dense vector embedding. These node embeddings can then be fed to downstream machine learning systems and aid in tasks such as node classification, clustering, and link prediction [ 10 , 26 , 32 ] .",
+          "marker": "32",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "these approaches directly optimize the embeddings for each node using matrix-factorization-based objectives, and do not naturally generalize to unseen data, since they make predictions on nodes in a single, fixed graph [ 5 , 10 , 21 , 26 , 32 , 33 , 34 , 36 ] . These approaches can be modified to operate in an inductive setting (e.g., [ 26 ] ), but these modifications tend to be computationally expensive, requiring additional rounds of gradient descent before new predictions ca",
+          "marker": "32",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Factorization-based embedding approaches . There are a number of recent node embedding approaches that learn low-dimensional embeddings using random walk statistics and matrix factorization-based learning objectives [ 5 , 10 , 26 , 32 , 33 ] . These methods also bear close relationships to more classic approaches to spectral clustering [ 21 ] , multi-dimensional scaling [ 17 ] , as well as the PageRank algorithm [ 23 ] . Since these embedding algorithms directly train n",
+          "marker": "32",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "al nodes, they are inherently transductive and, at the very least, require expensive additional training (e.g., via stochastic gradient descent) to make predictions on new nodes. In addition, for many of these approaches (e.g., [ 10 , 26 , 32 , 33 ] ) the objective function is invariant to orthogonal transformations of the embeddings, which means that the embedding space does not naturally generalize between graphs and can drift during re-training. One notable exception to this",
+          "marker": "32",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "D. Wang, P. Cui, and W. Zhu. Structural deep network embedding. In KDD , 2016.",
+      "title": "Structural deep network embedding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Low-dimensional vector embeddings of nodes in large graphs have proved extremely useful as feature inputs for a wide variety of prediction and graph analysis tasks [ 5 , 10 , 26 , 32 , 33 ] . The basic idea behind node embedding approaches is to use dimensionality reduction techniques to distill the high-dimensional information about a node’s neighborhood into a dense vector embedding. These node embeddings can then be fed",
+          "marker": "33",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "approaches directly optimize the embeddings for each node using matrix-factorization-based objectives, and do not naturally generalize to unseen data, since they make predictions on nodes in a single, fixed graph [ 5 , 10 , 21 , 26 , 32 , 33 , 34 , 36 ] . These approaches can be modified to operate in an inductive setting (e.g., [ 26 ] ), but these modifications tend to be computationally expensive, requiring additional rounds of gradient descent before new predictions can be",
+          "marker": "33",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Factorization-based embedding approaches . There are a number of recent node embedding approaches that learn low-dimensional embeddings using random walk statistics and matrix factorization-based learning objectives [ 5 , 10 , 26 , 32 , 33 ] . These methods also bear close relationships to more classic approaches to spectral clustering [ 21 ] , multi-dimensional scaling [ 17 ] , as well as the PageRank algorithm [ 23 ] . Since these embedding algorithms directly train node e",
+          "marker": "33",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "des, they are inherently transductive and, at the very least, require expensive additional training (e.g., via stochastic gradient descent) to make predictions on new nodes. In addition, for many of these approaches (e.g., [ 10 , 26 , 32 , 33 ] ) the objective function is invariant to orthogonal transformations of the embeddings, which means that the embedding space does not naturally generalize between graphs and can drift during re-training. One notable exception to this tren",
+          "marker": "33",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "X. Wang, P. Cui, J. Wang, J. Pei, W. Zhu, and S. Yang. Community preserving network embedding. In AAAI , 2017.",
+      "title": "Community preserving network embedding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "oaches directly optimize the embeddings for each node using matrix-factorization-based objectives, and do not naturally generalize to unseen data, since they make predictions on nodes in a single, fixed graph [ 5 , 10 , 21 , 26 , 32 , 33 , 34 , 36 ] . These approaches can be modified to operate in an inductive setting (e.g., [ 26 ] ), but these modifications tend to be computationally expensive, requiring additional rounds of gradient descent before new predictions can be made.",
+          "marker": "34",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "D. J. Watts and S. H. Strogatz. Collective dynamics of ‘small-world’ networks. Nature , 393(6684):440–442, 1998.",
+      "title": "Collective dynamics of ‘small-world’ networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1998,
+      "contexts": [
+        {
+          "text": "en though it is inherently based on features. As a case-study, we consider whether GraphSAGE can learn to predict the clustering coefficient of a node, i.e. the proportion of triangles that are closed within the node’s 1-hop neighborhood [ 35 ] . The clustering coefficient is a popular measure of how clustered a node’s local neighborhood is, and it serves as a building block for many more complicated structural motifs [ 3 ] . We can show that Algorithm is capable of approximati",
+          "marker": "35",
+          "section": "5 Theoretical analysis",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "where z v ∈ R z_{v}\\in\\mathbb{R} are final output values generated by Algorithm 1 and c v c_{v} are node clustering coefficients, as defined in [ 35 ] .",
+          "marker": "35",
+          "section": "Appendix E Proof of Theorem 1",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "L. Xu, X. Wei, J. Cao, and P. S. Yu. Embedding identity and interest for social networks. In WWW , 2017.",
+      "title": "Embedding identity and interest for social networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "s directly optimize the embeddings for each node using matrix-factorization-based objectives, and do not naturally generalize to unseen data, since they make predictions on nodes in a single, fixed graph [ 5 , 10 , 21 , 26 , 32 , 33 , 34 , 36 ] . These approaches can be modified to operate in an inductive setting (e.g., [ 26 ] ), but these modifications tend to be computationally expensive, requiring additional rounds of gradient descent before new predictions can be made. Ther",
+          "marker": "36",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "Z. Yang, W. Cohen, and R. Salakhutdinov. Revisiting semi-supervised learning with graph embeddings. In ICML , 2016.",
+      "title": "Revisiting semi-supervised learning with graph embeddings",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "hogonal transformations of the embeddings, which means that the embedding space does not naturally generalize between graphs and can drift during re-training. One notable exception to this trend is the Planetoid-I algorithm introduced by [ 37 ] , which is an inductive, embedding-based approach to semi-supervised learning. However, Planetoid-I does not use any graph structural information during inference; instead, it uses the graph structure as a form of regularization during t",
+          "marker": "37",
+          "section": "2 Related work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib38",
+      "raw": "M. Zitnik and J. Leskovec. Predicting multicellular function through multi-layer tissue networks. Bioinformatics , 2017.",
+      "title": "Predicting multicellular function through multi-layer tissue networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "node roles rather than community structure. We classify protein roles—in terms of their cellular functions from gene ontology—in various protein-protein interaction (PPI) graphs, with each graph corresponding to a different human tissue [ 38 ] . We use positional gene sets, motif gene sets and immunological signatures as features and gene ontology sets as labels (121 in total), collected from the Molecular Signatures Database [ 31 ] . The average graph contains 3000 nodes, wit",
+          "marker": "38",
+          "section": "4.2 Generalizing across graphs: Protein-protein interactions",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "aff695654176329fc81a82d8708af59b16a31136ce29217ccc4de82a0efe84e1",
+  "material_identity_proof": "versioned_article_navigation"
+}

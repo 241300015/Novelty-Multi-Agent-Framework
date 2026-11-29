@@ -1,0 +1,1279 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2106.04647",
+  "doi": null,
+  "title": "Compacter: Efficient Low-Rank Hypercomplex Adapter Layers",
+  "abstract": "Adapting large-scale pretrained language models to downstream tasks via fine-tuning is the standard method for achieving state-of-the-art performance on NLP benchmarks. However, fine-tuning all weights of models with millions or billions of parameters is sample-inefficient, unstable in low-resource settings, and wasteful as it requires storing a separate copy of the model for each task. Recent work has developed parameter-efficient fine-tuning methods, but these approaches either still require a relatively large number of parameters or underperform standard fine-tuning. In this work, we propose Compacter, a method for fine-tuning large-scale language models with a better trade-off between task performance and the number of trainable parameters than prior work. Compacter accomplishes this by building on top of ideas from adapters, low-rank optimization, and parameterized hypercomplex multiplication layers. Specifically, Compacter inserts task-specific weight matrices into a pretrained model's weights, which are computed efficiently as a sum of Kronecker products between shared ``slow'' weights and ``fast'' rank-one matrices defined per Compacter layer. By only training 0.047% of a pretrained model's parameters, Compacter performs on par with standard fine-tuning on GLUE and outperforms fine-tuning in low-resource settings. Our code is publicly available in https://github.com/rabeehk/compacter/",
+  "first_date": "2021-06-08",
+  "date_source": "https://arxiv.org/abs/2106.04647v1",
+  "version_url": "https://arxiv.org/html/2106.04647v1",
+  "provenance": [
+    "05ce391f55510012cfc1ab2acaa1ed42a2d18149acffd807a38af962747ffb49",
+    "37a08f58be951ff6ba6f07980b7f42e1c32e5e50376db62198921d1c6edb04cc"
+  ],
+  "arxiv_first_date": "2021-06-08",
+  "abstract_date": "2021-06-08",
+  "evidence_version": "2106.04647v1",
+  "submission_versions": [
+    "1",
+    "2"
+  ],
+  "first_public_date": "2021-06-08",
+  "eligible": true,
+  "id": "2106.04647",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzebski, Bruna Morrone, Quentin de Laroussilhe, Andrea Gesmundo, Mona Attariyan, and Sylvain Gelly. Parameter-efficient transfer learning for nlp. In ICML , 2019.",
+      "title": "Parameter-efficient transfer learning for nlp",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Figure 2: Left: Adapter integration in a pretrained transformer model. Right: Adapter architecture. Following Houlsby et al. [1] , we include adapters after the attention and feed-forward modules. During training, we only update layer normalizations and adapters (shown in yellow), while the pretrained model is fixed.",
+          "marker": "Houlsby et al. [1]",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "a low-dimensional subspace using random projections [ 13 , 14 ] . However, storing the random projection matrices causes substantial memory overhead and leads to slow training times. At the other end of the spectrum, adapter methods [ 15 , 1 ] that insert trainable transformations at different layers of the pretrained model require more parameters than the aforementioned approaches but are more memory-efficient and obtain performance comparable to full fine-tuning [ 1 , 16 ] .",
+          "marker": "1",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "s [ 15 , 1 ] that insert trainable transformations at different layers of the pretrained model require more parameters than the aforementioned approaches but are more memory-efficient and obtain performance comparable to full fine-tuning [ 1 , 16 ] .",
+          "marker": "1",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "fine-tuning large-scale language models with an excellent trade-off between the number of trainable parameters, task performance, and memory footprint, compared to existing methods (see Figure 2 ). Compacter builds on ideas from adapters [ 1 ] , low-rank methods [ 13 ] , as well as recent hypercomplex multiplication layers [ 17 ] . Similar to adapters, Compacter inserts task-specific weight matrices into a pretrained model’s weights. Each Compacter weight matrix is computed as",
+          "marker": "1",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We start by introducing the required background on the Kronecker product and adapter layers [ 1 , 15 ] .",
+          "marker": "1",
+          "section": "2 Background",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Recent work has shown that fine-tuning all parameters of a language model can lead to a sub-optimal solution, particularly for low-resource datasets [ 6 ] . As an alternative, Rebuffi et al. [15] and Houlsby et al. [1] propose to transfer a model to new tasks by inserting small task-specific modules called adapter layers within the layers of a pretrained model, as depicted in Figure 2 . They then only train adapters and layer normalizations, while the re",
+          "marker": "Houlsby et al. [1]",
+          "section": "2.2 Adapter Layers",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Each layer of a transformer model is composed of two primary modules: a) an attention block, and b) a feed-forward block. Both modules are followed by a skip connection. As shown in Figure 2 , Houlsby et al. [1] suggest to insert an adapter layer after each of these blocks before the skip connection.",
+          "marker": "Houlsby et al. [1]",
+          "section": "2.2 Adapter Layers",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "s that some of the information captured in pretrained models can be ignored for transfer [ 20 , 21 ] . Similarly, redundancies have been observed in the information captured by adapters, with adapters in lower layers being less important [ 1 ] . In addition, sharing adapters across layers leads to a comparatively small drop of performance for some tasks [ 22 ] . Motivated by these insights, we propose the following two extensions to make hypercomplex adapters more efficient.",
+          "marker": "1",
+          "section": "3.2 Beyond Hypercomplex Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Adapters parameters In the standard setting, two adapters are added per layer of a transformer model [ 1 ] . Each adapter layer consists of 2 ​ k ​ d 2kd parameters for the down and up-projection matrices ( U l \\bm{U^{l}} , D l \\bm{D^{l}} ) respectively where k k is the size of the input dimension and d d is the adapter’s bottleneck dimension",
+          "marker": "1",
+          "section": "4 Parameter Efficiency",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "BASE . Tasks are formulated in a text-to-text format so the model can be applied to them without learning a new output layer [ 3 ] . We note that this is in contrast to the original adapter setting, which used an encoder-only masked PLM [ 1 ] . We show the results with fine-tuning the output layer in Appendix C . Following Houlsby et al. [1] , we update the layer normalization parameters for all methods where applicable. 6 6 6 For BitFit , we only update the biases. For Promp",
+          "marker": "1",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "hem without learning a new output layer [ 3 ] . We note that this is in contrast to the original adapter setting, which used an encoder-only masked PLM [ 1 ] . We show the results with fine-tuning the output layer in Appendix C . Following Houlsby et al. [1] , we update the layer normalization parameters for all methods where applicable. 6 6 6 For BitFit , we only update the biases. For Prompt Tuning , the entire model is frozen.",
+          "marker": "Houlsby et al. [1]",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Adapter We compare to a strong adapter baseline [ 1 ] , which adds adapters for each task after the feed-forward and attention modules in each transformer block of T5.",
+          "marker": "1",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Adapters Adapters have recently emerged as a new paradigm for fine-tuning pretrained language models [ 1 ] . In another line of work, Üstün et al. [36] proposed a multilingual dependency parsing method based on adapters and contextual parameter generator networks [ 37 ] , where they generate adapter parameters conditioned on trained input lan",
+          "marker": "1",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. Bert: Pre-training of deep bidirectional transformers for language understanding. In NAACL , 2019.",
+      "title": "Bert: Pre-training of deep bidirectional transformers for language understanding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "NLP benchmarks [ 2 , 3 , 4 ] . These models are generally applied to downstream tasks via fine-tuning [ 5 ] , which requires updating all parameters and storing one copy of the fine-tuned model per task. This causes substantial storage and deployment costs a",
+          "marker": "2",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ark [ 18 ] . This benchmark covers multiple tasks of paraphrase detection (MRPC, QQP), sentiment classification (SST-2), natural language inference (MNLI, RTE, QNLI), and linguistic acceptability (CoLA). 4 4 4 Following Raffel et al. [3] , Devlin et al. [2] , as a common practice, we do not experiment with WNLI [ 25 ] due to its adversarial nature with respect to the training set. As the original test sets are not publicly available, we follow Zhang et al. [26] and split off 1k samples from t",
+          "marker": "Devlin et al. [2]",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. JMLR , 2020.",
+      "title": "Exploring the limits of transfer learning with a unified text-to-text transformer",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "NLP benchmarks [ 2 , 3 , 4 ] . These models are generally applied to downstream tasks via fine-tuning [ 5 ] , which requires updating all parameters and storing one copy of the fine-tuned model per task. This causes substantial storage and deployment costs and h",
+          "marker": "3",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "}}\\}_{i=1}^{n} for all layers remain constant in Compacter with a total of n 3 n^{3} parameters while this scales linearly with the number of layers L L for PHM and adapter layers. As an example, in the T5 BASE model with 222M parameters [ 3 ] , Compacter only learns 0.047 % 0.047\\% of the parameters, and maintains comparable performance to full fine-tuning .",
+          "marker": "3",
+          "section": "4 Parameter Efficiency",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Datasets Following Raffel et al. [3] , we evaluate the performance of the models on the GLUE benchmark [ 18 ] . This benchmark covers multiple tasks of paraphrase detection (MRPC, QQP), sentiment classification (SST-2), natural language inference (MNLI, RTE, QNLI), and lingui",
+          "marker": "Raffel et al. [3]",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "s on the GLUE benchmark [ 18 ] . This benchmark covers multiple tasks of paraphrase detection (MRPC, QQP), sentiment classification (SST-2), natural language inference (MNLI, RTE, QNLI), and linguistic acceptability (CoLA). 4 4 4 Following Raffel et al. [3] , Devlin et al. [2] , as a common practice, we do not experiment with WNLI [ 25 ] due to its adversarial nature with respect to the training set. As the original test sets are not publicly available, we follow Zhang et al. [26] and split o",
+          "marker": "Raffel et al. [3]",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Experimental details We use the state-of-the-art encoder-decoder T5 model [ 3 ] as the underlying model for all methods in our experiments. For computational efficiency, we report all results on T5 BASE models (12 encoder and decoder layers and 222M parameters). We use its HuggingFace PyTorch implementation [ 27 ] .",
+          "marker": "3",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "across all methods. 5 5 5 This is much more efficient as the output layer includes 11.1% of the parameters of T5 BASE . Tasks are formulated in a text-to-text format so the model can be applied to them without learning a new output layer [ 3 ] . We note that this is in contrast to the original adapter setting, which used an encoder-only masked PLM [ 1 ] . We show the results with fine-tuning the output layer in Appendix C . Following Houlsby et al. [1] , we update the layer no",
+          "marker": "3",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "f all models on the GLUE tasks. For each method, we report the total number of parameters across all tasks and the number of parameters that are trained for each task as a multiple and proportion respectively of the corresponding T5 BASE [ 3 ] model. For MNLI, we report accuracy on the matched validation set. For MRPC and QQP, we report accuracy and F1. For STS-B, we report Pearson and Spearman correlation coefficients. For CoLA, we report Matthews correlation. For all other t",
+          "marker": "3",
+          "section": "5.3 Results on the GLUE Benchmark",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Overall, given the size of large-scale transformer models with millions and billions of parameters, such as T5 [ 3 ] , efficient memory usage is of paramount importance for practical applications. Compacter and Compacter ++ offer a great trade-off in terms of performance, memory usage, and training time. With regard to our inspiration of von Neumann’s",
+          "marker": "3",
+          "section": "5.4 Efficiency Evaluation",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Following Raffel et al. [3] , we cast all datasets into a sequence-to-sequence format. We recast STS-B as a 21-class classification task by rounding its target scores to their nearest increment of 0.2.",
+          "marker": "Raffel et al. [3]",
+          "section": "Data pre-processing:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "lues of hyper-parameters. For each method, we report the total number of parameters across all tasks and the number of parameters that are trained for each task as a multiple and proportion respectively of the corresponding T5 BASE model [ 3 ] . For MNLI, we report accuracy on the matched validation set. For MRPC and QQP, we report accuracy and F1. For STS-B, we report Pearson and Spearman correlation coefficients. For CoLA, we report Matthews correlation. For all other tasks,",
+          "marker": "3",
+          "section": "Impact of n n on Compacter :",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "the output layer is tuned. For each method, we report the total number of parameters across all tasks and the percentage of parameters that are trained for each task as a multiple and proportion respectively of the corresponding T5 BASE [ 3 ] model. For MNLI, we report accuracy on the matched validation set. For MRPC and QQP, we report accuracy and F1. For STS-B, we report Pearson and Spearman correlation coefficients. For CoLA, we report Matthews correlation. For all other t",
+          "marker": "3",
+          "section": "Appendix C Results with Fine-tuning the Output Layer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Mandar Joshi, Danqi Chen, Omer Levy, Mike Lewis, Luke Zettlemoyer, and Veselin Stoyanov. Roberta: A robustly optimized bert pretraining approach. arXiv preprint arXiv:1907.11692 , 2019.",
+      "title": "Roberta: A robustly optimized bert pretraining approach. arXiv preprint arXiv:1907.11692 , 2019",
+      "arxiv_id": "1907.11692",
+      "doi": null,
+      "year": 1907,
+      "contexts": [
+        {
+          "text": "NLP benchmarks [ 2 , 3 , 4 ] . These models are generally applied to downstream tasks via fine-tuning [ 5 ] , which requires updating all parameters and storing one copy of the fine-tuned model per task. This causes substantial storage and deployment costs and hinde",
+          "marker": "4",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Jeremy Howard and Sebastian Ruder. Universal Language Model Fine-tuning for Text Classification. In ACL , 2018.",
+      "title": "Universal Language Model Fine-tuning for Text Classification",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "NLP benchmarks [ 2 , 3 , 4 ] . These models are generally applied to downstream tasks via fine-tuning [ 5 ] , which requires updating all parameters and storing one copy of the fine-tuned model per task. This causes substantial storage and deployment costs and hinders the applicability of large-scale PLMs to real-world applications. Additional",
+          "marker": "5",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "Matthew E Peters, Sebastian Ruder, and Noah A Smith. To tune or not to tune? adapting pretrained representations to diverse tasks. In RepL4NLP , 2019.",
+      "title": "To tune or not to tune? adapting pretrained representations to diverse tasks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "and hinders the applicability of large-scale PLMs to real-world applications. Additionally, fine-tuning of over-parameterized models on low-resource datasets has been shown to be subject to instabilities and may lead to poor performance [ 6 , 7 ] .",
+          "marker": "6",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Recent work has shown that fine-tuning all parameters of a language model can lead to a sub-optimal solution, particularly for low-resource datasets [ 6 ] . As an alternative, Rebuffi et al. [15] and Houlsby et al. [1] propose to transfer a model to new tasks by inserting small task-specific modules called adapter layers within the layers of a pretrained model, as depicted in Figure 2 . Th",
+          "marker": "6",
+          "section": "2.2 Adapter Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "Jesse Dodge, Gabriel Ilharco, Roy Schwartz, Ali Farhadi, Hannaneh Hajishirzi, and Noah Smith. Fine-Tuning Pretrained Language Models: Weight Initializations, Data Orders, and Early Stopping. arXiv preprint arXiv:2002.06305 , 2020.",
+      "title": "Fine-Tuning Pretrained Language Models: Weight Initializations, Data Orders, and Early Stopping. arXiv preprint arXiv:2002.06305 , 2020",
+      "arxiv_id": "2002.06305",
+      "doi": null,
+      "year": 2002,
+      "contexts": [
+        {
+          "text": "hinders the applicability of large-scale PLMs to real-world applications. Additionally, fine-tuning of over-parameterized models on low-resource datasets has been shown to be subject to instabilities and may lead to poor performance [ 6 , 7 ] .",
+          "marker": "7",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler, Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. Language models are few-shot learners. In NeurIPS , 2020.",
+      "title": "Language models are few-shot learners",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ers with task performance. At one end of the spectrum, prompts , i.e. natural language descriptions of a task, together with demonstrations have been used to achieve reasonable performance without any parameter updates on some benchmarks [ 8 ] but their performance generally lags behind fine-tuned models. They also require huge models to work well but choosing good prompts becomes harder with larger model sizes [ 9 ] . Soft prompt methods treat prompts as trainable continuous",
+          "marker": "8",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Ethan Perez, Douwe Kiela, and Kyunghyun Cho. True Few-Shot Learning with Language Models. arXiv preprint arXiv:2105.11447 , 2021. URL http://arxiv.org/abs/2105.11447 .",
+      "title": "URL http://arxiv",
+      "arxiv_id": "2105.11447",
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "performance without any parameter updates on some benchmarks [ 8 ] but their performance generally lags behind fine-tuned models. They also require huge models to work well but choosing good prompts becomes harder with larger model sizes [ 9 ] . Soft prompt methods treat prompts as trainable continuous parameters, which are prepended to the inputs at the input layer or intermediate layers [ 10 , 11 , 12 ] . Such methods, however, often require large models to achieve good perf",
+          "marker": "9",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "Xiang Lisa Li and Percy Liang. Prefix-tuning: Optimizing continuous prompts for generation. arXiv preprint arXiv:2101.00190 , 2021.",
+      "title": "Prefix-tuning: Optimizing continuous prompts for generation. arXiv preprint arXiv:2101.00190 , 2021",
+      "arxiv_id": "2101.00190",
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "odels to work well but choosing good prompts becomes harder with larger model sizes [ 9 ] . Soft prompt methods treat prompts as trainable continuous parameters, which are prepended to the inputs at the input layer or intermediate layers [ 10 , 11 , 12 ] . Such methods, however, often require large models to achieve good performance and are very sensitive to initialization and unstable during training.",
+          "marker": "10",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Prompt Tuning Prompt tuning [ 12 ] is the successor variant of Li and Liang [10] , which prepends a randomly initialized continuous prompt to the input ( Prompt Tuning-R ). We also compare to a variant, which initializes prompts using token embeddings of the pretrained language model’s vocabulary ( Prompt Tuning-T ) [",
+          "marker": "Li and Liang [10]",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Prompt tuning and BitFit For Prompt Tuning , we observe high sensitivity to initialization and learning rate, as also confirmed in [ 10 ] . We experimented with multiple random seeds but performance lags behind fine-tuning substantially, in particular on low-resource datasets. This can be explained by the low flexibility of such methods as all the information needs to be c",
+          "marker": "10",
+          "section": "5.3 Results on the GLUE Benchmark",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Karen Hambardzumyan, Hrant Khachatrian, and Jonathan May. Warp: Word-level adversarial reprogramming. arXiv preprint arXiv:2101.00121 , 2021.",
+      "title": "Warp: Word-level adversarial reprogramming. arXiv preprint arXiv:2101.00121 , 2021",
+      "arxiv_id": "2101.00121",
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "to work well but choosing good prompts becomes harder with larger model sizes [ 9 ] . Soft prompt methods treat prompts as trainable continuous parameters, which are prepended to the inputs at the input layer or intermediate layers [ 10 , 11 , 12 ] . Such methods, however, often require large models to achieve good performance and are very sensitive to initialization and unstable during training.",
+          "marker": "11",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Brian Lester, Rami Al-Rfou, and Noah Constant. The power of scale for parameter-efficient prompt tuning. arXiv preprint arXiv:2104.08691 , 2021.",
+      "title": "The power of scale for parameter-efficient prompt tuning. arXiv preprint arXiv:2104.08691 , 2021",
+      "arxiv_id": "2104.08691",
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "ork well but choosing good prompts becomes harder with larger model sizes [ 9 ] . Soft prompt methods treat prompts as trainable continuous parameters, which are prepended to the inputs at the input layer or intermediate layers [ 10 , 11 , 12 ] . Such methods, however, often require large models to achieve good performance and are very sensitive to initialization and unstable during training.",
+          "marker": "12",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Prompt Tuning Prompt tuning [ 12 ] is the successor variant of Li and Liang [10] , which prepends a randomly initialized continuous prompt to the input ( Prompt Tuning-R ). We also compare to a variant, which initializes prompts using token embeddings of the pretrained la",
+          "marker": "12",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": ", which prepends a randomly initialized continuous prompt to the input ( Prompt Tuning-R ). We also compare to a variant, which initializes prompts using token embeddings of the pretrained language model’s vocabulary ( Prompt Tuning-T ) [ 12 ] .",
+          "marker": "12",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ained by the low flexibility of such methods as all the information needs to be contained in the prefixes. As a result, the method only allows limited interaction with the rest of the model and good performance requires very large models [ 12 ] . In addition, increasing the sequence length leads to memory overhead (see § 5.4 ) and the number of prompt tokens is limited by the number of tokens that can fit in the model’s maximum input length, which makes such methods less flexib",
+          "marker": "12",
+          "section": "5.3 Results on the GLUE Benchmark",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "Chunyuan Li, Heerad Farkhoor, Rosanne Liu, and Jason Yosinski. Measuring the intrinsic dimension of objective landscapes. In ICLR , 2018.",
+      "title": "Measuring the intrinsic dimension of objective landscapes",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "The theoretically motivated low-rank methods train a small number of parameters that lie in a low-dimensional subspace using random projections [ 13 , 14 ] . However, storing the random projection matrices causes substantial memory overhead and leads to slow training times. At the other end of the spectrum, adapter methods [ 15 , 1 ] that insert trainable transformations at different l",
+          "marker": "13",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "anguage models with an excellent trade-off between the number of trainable parameters, task performance, and memory footprint, compared to existing methods (see Figure 2 ). Compacter builds on ideas from adapters [ 1 ] , low-rank methods [ 13 ] , as well as recent hypercomplex multiplication layers [ 17 ] . Similar to adapters, Compacter inserts task-specific weight matrices into a pretrained model’s weights. Each Compacter weight matrix is computed as the sum of Kronecker prod",
+          "marker": "13",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Low-rank parameterization Low-rank methods [ 13 , 14 ] have demonstrated that strong performance can be achieved by optimizing a task in a low-rank subspace. Similarly, we hypothesize that a model can also be effectively adapted by learning transformations in a low-rank subspace. To thi",
+          "marker": "13",
+          "section": "3.2 Beyond Hypercomplex Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Other parameter-efficient models Li et al. [13] and Aghajanyan et al. [14] study training models in a low-dimensional randomly oriented subspace instead of their original parameter space. Another recent line of work has shown that pretrained models such as BERT are redundant in their ca",
+          "marker": "Li et al. [13]",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "Armen Aghajanyan, Luke Zettlemoyer, and Sonal Gupta. Intrinsic dimensionality explains the effectiveness of language model fine-tuning. arXiv preprint arXiv:2012.13255 , 2020.",
+      "title": "Intrinsic dimensionality explains the effectiveness of language model fine-tuning. arXiv preprint arXiv:2012.13255 , 2020",
+      "arxiv_id": "2012.13255",
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "The theoretically motivated low-rank methods train a small number of parameters that lie in a low-dimensional subspace using random projections [ 13 , 14 ] . However, storing the random projection matrices causes substantial memory overhead and leads to slow training times. At the other end of the spectrum, adapter methods [ 15 , 1 ] that insert trainable transformations at different layers",
+          "marker": "14",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Low-rank parameterization Low-rank methods [ 13 , 14 ] have demonstrated that strong performance can be achieved by optimizing a task in a low-rank subspace. Similarly, we hypothesize that a model can also be effectively adapted by learning transformations in a low-rank subspace. To this end",
+          "marker": "14",
+          "section": "3.2 Beyond Hypercomplex Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Intrinsic-SAID The Structure Aware Intrinsic Dimension [ 14 ] fine-tunes the model by reparameterizing the parameters in a lower-dimensional subspace θ d ′ \\bm{\\theta^{d^{\\prime}}} ( d ′ ≪ D d^{\\prime}\\ll D ): θ i D = θ i , 0 D + λ i ​ P ​ θ i d ′ − m \\bm{\\theta_{i}^{D}}=\\bm{\\theta^{D}_{i,0}}+\\lamb",
+          "marker": "14",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "dom projection matrices results in a substantial memory overhead; b) it is very slow to train (see § 5.4 ). Despite this, Intrinsic-SAID provides insights regarding the effectiveness of low-rank optimization of pretrained language models [ 14 ] , which motivate the development of parameter-efficient methods such as Compacter .",
+          "marker": "14",
+          "section": "5.3 Results on the GLUE Benchmark",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Other parameter-efficient models Li et al. [13] and Aghajanyan et al. [14] study training models in a low-dimensional randomly oriented subspace instead of their original parameter space. Another recent line of work has shown that pretrained models such as BERT are redundant in their capacity, allowing for signif",
+          "marker": "Aghajanyan et al. [14]",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Impact of dimension ( d ′ d^{\\prime} ) on Intrinsic-SAID Increasing the dimension d ′ d^{\\prime} for Intrinsic-SAID method often improves results. Though, as discussed in [ 14 ] , d ′ d^{\\prime} is task-dependent so needs to be tuned for every new dataset to achieve optimal performance.",
+          "marker": "14",
+          "section": "Appendix B Impact of Hyper-parameters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "Sylvestre-Alvise Rebuffi, Hakan Bilen, and Andrea Vedaldi. Efficient parametrization of multi-domain deep neural networks. In CVPR , 2018.",
+      "title": "Efficient parametrization of multi-domain deep neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "e in a low-dimensional subspace using random projections [ 13 , 14 ] . However, storing the random projection matrices causes substantial memory overhead and leads to slow training times. At the other end of the spectrum, adapter methods [ 15 , 1 ] that insert trainable transformations at different layers of the pretrained model require more parameters than the aforementioned approaches but are more memory-efficient and obtain performance comparable to full fine-tuning [ 1 , 16",
+          "marker": "15",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We start by introducing the required background on the Kronecker product and adapter layers [ 1 , 15 ] .",
+          "marker": "15",
+          "section": "2 Background",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Recent work has shown that fine-tuning all parameters of a language model can lead to a sub-optimal solution, particularly for low-resource datasets [ 6 ] . As an alternative, Rebuffi et al. [15] and Houlsby et al. [1] propose to transfer a model to new tasks by inserting small task-specific modules called adapter layers within the layers of a pretrained model, as depicted in Figure 2 . They then only train adapters and layer norma",
+          "marker": "Rebuffi et al. [15]",
+          "section": "2.2 Adapter Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "Zhaojiang Lin, Andrea Madotto, and Pascale Fung. Exploring versatile generative language model via parameter-efficient transfer learning. In “Findings of ACL: EMNLP 2020 , 2020.",
+      "title": "Exploring versatile generative language model via parameter-efficient transfer learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "15 , 1 ] that insert trainable transformations at different layers of the pretrained model require more parameters than the aforementioned approaches but are more memory-efficient and obtain performance comparable to full fine-tuning [ 1 , 16 ] .",
+          "marker": "16",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Aston Zhang, Yi Tay, SHUAI Zhang, Alvin Chan, Anh Tuan Luu, Siu Hui, and Jie Fu. Beyond fully-connected layers with quaternions: Parameterization of hypercomplex multiplications with 1/n parameters. In ICLR , 2021a.",
+      "title": "Beyond fully-connected layers with quaternions: Parameterization of hypercomplex multiplications with 1/n parameters",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "of trainable parameters, task performance, and memory footprint, compared to existing methods (see Figure 2 ). Compacter builds on ideas from adapters [ 1 ] , low-rank methods [ 13 ] , as well as recent hypercomplex multiplication layers [ 17 ] . Similar to adapters, Compacter inserts task-specific weight matrices into a pretrained model’s weights. Each Compacter weight matrix is computed as the sum of Kronecker products between shared “slow” weights and “fast” rank-one matrice",
+          "marker": "17",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "In this section, we introduce an efficient version of adapter layers, building on top of recent advances in parameterized hypercomplex multiplication layers (PHM) [ 17 ] . To the best of our knowledge, we are the first to exploit PHM layers for efficient fine-tuning of large-scale transformer models. The PHM layer has a similar form as a fully-connected layer, which converts an input x ∈ R k \\bm{x}\\in\\ma",
+          "marker": "17",
+          "section": "3.1 Compact and Efficient Adapter Layers",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "n\\mathbb{R}^{n\\times n} and B i ∈ R k n × d n \\bm{B_{i}}\\in\\mathbb{R}^{\\frac{k}{n}\\times\\frac{d}{n}} . The PHM layer has a parameter complexity of O ⁡ ( k ​ d n ) \\mathcal{O}(\\frac{kd}{n}) , reducing parameters by at most 1 n \\frac{1}{n} [ 17 ] (see § 4 ).",
+          "marker": "17",
+          "section": "3.1 Compact and Efficient Adapter Layers",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "PHM-Adapter parameters In the conventional PHM layer [ 17 ] , as depicted in Eq. ( 4 ), parameters of A i ∈ R n × n \\bm{A_{i}}\\in\\mathbb{R}^{n\\times n} and B i ∈ R k n × d n \\bm{B_{i}}\\in\\mathbb{R}^{\\frac{k}{n}\\times\\frac{d}{n}} define the degree of freedom for W \\bm{W} as n ⁡ ( k ​ d n 2 + n 2 )",
+          "marker": "17",
+          "section": "4 Parameter Efficiency",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "PHM-Adapter We learn the weights of adapters using PHM layers as in ( 4 ). To our knowledge, we are the first who exploit the idea of PHM [ 17 ] for efficient fine-tuning of large-scale language models.",
+          "marker": "17",
+          "section": "5.2 Our Methods",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "1 , 42 ] . Replacing matrix multiplications in standard networks with Hamilton products that have fewer degrees of freedom offers up to a 4 × \\times saving of parameter size in a single multiplication operation [ 40 , 42 ] . Very recently, Zhang et al. [17] extend such methods in a way that they could reduce the parameters of a fully connected layer under a mild assumption to 1 / n 1/n , where n n is a user-specified parameter. To the best of our knowledge, there is no previous work that atte",
+          "marker": "Zhang et al. [17]",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "Alex Wang, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel R. Bowman. GLUE: A multi-task benchmark and analysis platform for natural language understanding. In ICLR , 2019.",
+      "title": "GLUE: A multi-task benchmark and analysis platform for natural language understanding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": ") \\mathcal{O}(kd) for regular adapters, where the adapters are of size k × d k\\!{\\times}\\!d and n n is the number of Kronecker products. In practice, Compacter trains 0.047 % 0.047\\% of a PLM’s parameters. On the standard GLUE benchmark [ 18 ] , Compacter outperforms other parameter-efficient fine-tuning methods and obtains performance on par with full fine-tuning. On low-resource settings, Compacter outperforms standard fine-tuning.",
+          "marker": "18",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Datasets Following Raffel et al. [3] , we evaluate the performance of the models on the GLUE benchmark [ 18 ] . This benchmark covers multiple tasks of paraphrase detection (MRPC, QQP), sentiment classification (SST-2), natural language inference (MNLI, RTE, QNLI), and linguistic acceptability (CoLA). 4 4 4 Following Raffel et al. [3] , Devlin e",
+          "marker": "18",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We run all experiments on the standard GLUE benchmark [ 18 ] with Creative Commons license (CC BY 4.0). This benchmark consists of multiple datasets: CoLA [ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ]",
+          "marker": "18",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Dan Hendrycks and Kevin Gimpel. Gaussian error linear units (gelus). arXiv preprint arXiv:1606.08415 , 2016.",
+      "title": "Gaussian error linear units (gelus). arXiv preprint arXiv:1606.08415 , 2016",
+      "arxiv_id": "1606.08415",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "ar to their input, they cause no change to the structure or parameters of the original model. The adapter layer A l A^{l} for layer l l consists of a down-projection, D l ∈ R k × d \\bm{D^{l}}\\in\\mathbb{R}^{k\\times d} , GeLU non-linearity [ 19 ] , and up-projection U l ∈ R d × k \\bm{U^{l}}\\in\\mathbb{R}^{d\\times k} , where k k is the input dimension, and d d is the bottleneck dimension for the adapter layer. Adapters are defined as:",
+          "marker": "19",
+          "section": "2.2 Adapter Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Tianyi Zhang, Felix Wu, Arzoo Katiyar, Kilian Q Weinberger, and Yoav Artzi. Revisiting Few-sample BERT Fine-tuning. In ICLR , 2021b.",
+      "title": "Revisiting Few-sample BERT Fine-tuning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "Prior work indicates that some of the information captured in pretrained models can be ignored for transfer [ 20 , 21 ] . Similarly, redundancies have been observed in the information captured by adapters, with adapters in lower layers being less important [ 1 ] . In addition, sharing adapters across layers leads to a comparatively small drop of perf",
+          "marker": "20",
+          "section": "3.2 Beyond Hypercomplex Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "Hyung Won Chung, Thibault Févry, Henry Tsai, Melvin Johnson, and Sebastian Ruder. Rethinking Embedding Coupling in Pre-trained Language Models. In ICLR , 2021.",
+      "title": "Rethinking Embedding Coupling in Pre-trained Language Models",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "Prior work indicates that some of the information captured in pretrained models can be ignored for transfer [ 20 , 21 ] . Similarly, redundancies have been observed in the information captured by adapters, with adapters in lower layers being less important [ 1 ] . In addition, sharing adapters across layers leads to a comparatively small drop of performan",
+          "marker": "21",
+          "section": "3.2 Beyond Hypercomplex Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "Andreas Rücklé, Gregor Geigle, Max Glockner, Tilman Beck, Jonas Pfeiffer, Nils Reimers, and Iryna Gurevych. AdapterDrop: On the Efficiency of Adapters in Transformers. arXiv preprint arXiv:2010.11918 , 2020.",
+      "title": "AdapterDrop: On the Efficiency of Adapters in Transformers. arXiv preprint arXiv:2010.11918 , 2020",
+      "arxiv_id": "2010.11918",
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "ndancies have been observed in the information captured by adapters, with adapters in lower layers being less important [ 1 ] . In addition, sharing adapters across layers leads to a comparatively small drop of performance for some tasks [ 22 ] . Motivated by these insights, we propose the following two extensions to make hypercomplex adapters more efficient.",
+          "marker": "22",
+          "section": "3.2 Beyond Hypercomplex Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Sharing information across adapters Sharing all adapter parameters across layers is overall too restrictive and is not able to perform on par with fine-tuning or using regular adapters [ 22 ] ; however, our decomposition of adapters into A i \\bm{A_{i}} and B i \\bm{B_{i}} matrices as in Eq. ( 4 ) allows us to be more flexible. Consequently, we divide our adaptation weights into shared parameters that capture general informatio",
+          "marker": "22",
+          "section": "3.2 Beyond Hypercomplex Adapters",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "AdapterDrop We apply the method of Rücklé et al. [22] , which drops the adapters from lower transformer layers for a better training efficiency to T5 with Adapter . Consequently, we drop adapters from the first five layers of both the encoder and the decoder in T5 BASE .",
+          "marker": "Rücklé et al. [22]",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Sanjeev Arora, Nadav Cohen, and Elad Hazan. On the optimization of deep networks: Implicit acceleration by overparameterization. In International Conference on Machine Learning , pages 244–253. PMLR, 2018.",
+      "title": "On the optimization of deep networks: Implicit acceleration by overparameterization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "= 1 r=1 so that B i \\bm{B_{i}} is a rank-one matrix. Depending on the complexity of the target task, r r can be set to a higher value. 2 2 2 If factors are over-parameterized, Compacter can be used for overcomplete knowledge distillation [ 23 ] . Figure 3 illustrates our method. Overall, the LPHM layer reduces complexity further to O ⁡ ( k + d n ) \\mathcal{O}(\\frac{k+d}{n}) (see § 4 ). The LPHM layer can also be seen as leveraging “slow” weights A i \\bm{A_{i}} that are shared a",
+          "marker": "23",
+          "section": "3.2 Beyond Hypercomplex Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Yeming Wen, Dustin Tran, and Jimmy Ba. BatchEnsemble: An Alternative Approach to Efficient Ensemble and Lifelong Learning. In ICLR , 2020.",
+      "title": "BatchEnsemble: An Alternative Approach to Efficient Ensemble and Lifelong Learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "an also be seen as leveraging “slow” weights A i \\bm{A_{i}} that are shared across adapters and capture general information and “fast” weights B i \\bm{B_{i}} that learn adapter-specific information for adaptation of each individual layer [ 24 ] .",
+          "marker": "24",
+          "section": "3.2 Beyond Hypercomplex Adapters",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "Hector Levesque, Ernest Davis, and Leora Morgenstern. The winograd schema challenge. In KR , 2012.",
+      "title": "The winograd schema challenge",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "MRPC, QQP), sentiment classification (SST-2), natural language inference (MNLI, RTE, QNLI), and linguistic acceptability (CoLA). 4 4 4 Following Raffel et al. [3] , Devlin et al. [2] , as a common practice, we do not experiment with WNLI [ 25 ] due to its adversarial nature with respect to the training set. As the original test sets are not publicly available, we follow Zhang et al. [26] and split off 1k samples from the training set that we use for validation, while we use the",
+          "marker": "25",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "Tianyi Zhang, Felix Wu, Arzoo Katiyar, Kilian Q Weinberger, and Yoav Artzi. Revisiting few-sample bert fine-tuning. In ICLR , 2021c.",
+      "title": "Revisiting few-sample bert fine-tuning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "4 Following Raffel et al. [3] , Devlin et al. [2] , as a common practice, we do not experiment with WNLI [ 25 ] due to its adversarial nature with respect to the training set. As the original test sets are not publicly available, we follow Zhang et al. [26] and split off 1k samples from the training set that we use for validation, while we use the original validation data as the test set. For datasets with fewer than 10k samples (RTE, MRPC, STS-B, CoLA), we divide the original validation set",
+          "marker": "Zhang et al. [26]",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "and 222M parameters). We use its HuggingFace PyTorch implementation [ 27 ] . We fine-tune all methods for 3 epochs on large datasets and 20 epochs for low-resource datasets of GLUE (MRPC, CoLA, STS-B, RTE) to allow the models to converge [ 26 ] . For all adapter-based methods, we experiment with adapters of bottleneck size of { 96 , 48 , 24 } \\{96,48,24\\} . We save a checkpoint every epoch for all models and report the results for the hyper-parameters performing the best on the",
+          "marker": "26",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue, Anthony Moi, Pierric Cistac, Tim Rault, Rémi Louf, Morgan Funtowicz, Joe Davison, Sam Shleifer, Patrick von Platen, Clara Ma, Yacine Jernite, Julien Plu, Canwen Xu, Teven Le Scao, Sylvain Gugger, Mariama Drame, Quentin Lhoest, and Alexander M. Rush. Transformers: State-of-the-art natural language processing. In EMNLP: System Demonstrations , 2020a.",
+      "title": "Transformers: State-of-the-art natural language processing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "el [ 3 ] as the underlying model for all methods in our experiments. For computational efficiency, we report all results on T5 BASE models (12 encoder and decoder layers and 222M parameters). We use its HuggingFace PyTorch implementation [ 27 ] . We fine-tune all methods for 3 epochs on large datasets and 20 epochs for low-resource datasets of GLUE (MRPC, CoLA, STS-B, RTE) to allow the models to converge [ 26 ] . For all adapter-based methods, we experiment with adapters of bot",
+          "marker": "27",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "l selected learning rate for each method. For the method variants where we also fine-tune the final output layer, we report the selected learning rate in Table 4 . We train all models with the AdamW optimizer from the HuggingFace library [ 27 ] with default hyper-parameters of β 1 = 0.9 \\beta_{1}=0.9 , β 2 = 0.999 \\beta_{2}=0.999 , ε = 1 ​ e − 8 \\epsilon=1\\mathrm{e}{-8} . We set warm-up steps to 500 for all methods.",
+          "marker": "27",
+          "section": "Training hyper-parameters:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "Tuan Le, Marco Bertolini, Frank Noé, and Djork-Arné Clevert. Parameterized hypercomplex graph neural networks for graph classification. arXiv preprint arXiv:2103.16584 , 2021.",
+      "title": "Parameterized hypercomplex graph neural networks for graph classification. arXiv preprint arXiv:2103.16584 , 2021",
+      "arxiv_id": "2103.16584",
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "96 , 48 , 24 } \\{96,48,24\\} . We save a checkpoint every epoch for all models and report the results for the hyper-parameters performing the best on the validation set for each task. For the PHM layers, we use the PyTorch implementation of Le et al. [28] . We include low-level details in Appendix A . For our methods, we experiment with n = { 4 , 8 , 12 } n=\\{4,8,12\\} and report the model performing the best. We include the results for all values of n n in Appendix B .",
+          "marker": "Le et al. [28]",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "Rabeeh Karimi Mahabadi, Sebastian Ruder, Mostafa Dehghani, and James Henderson. Parameter-efficient multi-task fine-tuning for transformers via shared hypernetworks. In ACL , 2021.",
+      "title": "Parameter-efficient multi-task fine-tuning for transformers via shared hypernetworks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "Following Mahabadi et al. [29] , we freeze the output layer of the pretrained model for all tasks across all methods. 5 5 5 This is much more efficient as the output layer includes 11.1% of the parameters of T5 BASE . Tasks are formulated in a text-to-text format so the",
+          "marker": "Mahabadi et al. [29]",
+          "section": "5 Experiments",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "l parameter generator networks [ 37 ] , where they generate adapter parameters conditioned on trained input language embeddings. This, however, leads to a large number of additional parameters compared to the base model. Contemporaneously, Mahabadi et al. [29] use a single compact hypernetwork allowing to generate adapter weights efficiently conditioned on multiple tasks and layers of a transformer model. The aforementioned work is complementary to Compacter , and one could potentially combine C",
+          "marker": "Mahabadi et al. [29]",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ditioned on multiple tasks and layers of a transformer model. The aforementioned work is complementary to Compacter , and one could potentially combine Compacter with contextual parameter generation to generate adapter modules. Compared to Mahabadi et al. [29] , Compacter ++ reduces the parameters by 6.2 × \\times .",
+          "marker": "Mahabadi et al. [29]",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "Jonas Pfeiffer, Aishwarya Kamath, Andreas Rückĺe, Cho Kyunghyun, and Iryna Gurevych. AdapterFusion: Non-destructive task composition for transfer learning. In EACL , 2021.",
+      "title": "AdapterFusion: Non-destructive task composition for transfer learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "Pfeiffer-Adapter Pfeiffer et al. [30] propose a more efficient adapter variant, which keeps only one of the adapters in each layer for better training efficiency. We experimented with keeping either adapter and found keeping the adapter after the self-attention module in each",
+          "marker": "Pfeiffer et al. [30]",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "Quoc Le, Tamás Sarlós, and Alex Smola. Fastfood-approximating kernel expansions in loglinear time. In ICML , 2013.",
+      "title": "Fastfood-approximating kernel expansions in loglinear time",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "d^{\\prime}-m}_{i}} where parameter θ i , 0 D \\bm{\\theta^{D}_{i,0}} are the pretrained model’s parameters and P ∈ R d ′ − m → R D \\bm{P}\\in\\mathbb{R}^{d^{\\prime}-m}\\to\\mathbb{R}^{D} is a random linear projection via the Fastfood transform [ 31 ] . They then consider the total number of weight matrices in the PLM, m m , and attribute a weight to each of them, resulting in λ ∈ R m \\bm{\\lambda}\\in\\mathbb{R}^{m} in total by trading m m parameters from the low dimensional space θ d ′",
+          "marker": "31",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "om projection matrices, which limits the application of Intrinsic-SAID for fine-tuning large-scale PLMs. Moreover, computing projections via FastFood transform, although theoretically possible in O ⁡ ( D ​ log ⁡ d ′ ) O(D\\log d^{\\prime}) [ 31 ] , is slow in practice even with a CUDA implementation. For pretrained language models with a large number of parameters, allocating random projections for the full parameter space is intractable. While using Fastfood transform partially",
+          "marker": "31",
+          "section": "5.4 Efficiency Evaluation",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "Han Cai, Chuang Gan, Ligeng Zhu, and Song Han. Tinytl: Reduce memory, not parameters for efficient on-device learning. NeurIPS , 2020.",
+      "title": "Tinytl: Reduce memory, not parameters for efficient on-device learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "BitFit Cai et al. [32] propose to freeze the weights and only train the biases. By not storing intermediate activations, this method enables substantial memory savings. Ravfogel et al. [33] study a similar method for PLMs that fine-tunes only the biases and the",
+          "marker": "Cai et al. [32]",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "Shauli Ravfogel, Elad Ben-Zaken, and Yoav Goldberg. Bitfit: Simple parameter-efficient fine-tuning for transformer-based masked languagemodels. 2021.",
+      "title": "Bitfit: Simple parameter-efficient fine-tuning for transformer-based masked languagemodels. 2021",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "BitFit Cai et al. [32] propose to freeze the weights and only train the biases. By not storing intermediate activations, this method enables substantial memory savings. Ravfogel et al. [33] study a similar method for PLMs that fine-tunes only the biases and the final output layer. 7 7 7 Note that in the HuggingFace T5 implementation, the biases in layer normalizations, linear layers, the output layer and self-attention layers",
+          "marker": "Ravfogel et al. [33]",
+          "section": "5.1 Baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "Andrew Brock, Soham De, Samuel L Smith, and Karen Simonyan. High-performance large-scale image recognition without normalization. arXiv preprint arXiv:2102.06171 , 2021.",
+      "title": "High-performance large-scale image recognition without normalization. arXiv preprint arXiv:2102.06171 , 2021",
+      "arxiv_id": "2102.06171",
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "ormance, while reducing the parameters to 0.047%. Adaptation without updating the layer normalization can be a promising direction to reduce the parameters further, for instance by building on recent advances in normalization-free models [ 34 ] , which we leave to future work.",
+          "marker": "34",
+          "section": "5.3 Results on the GLUE Benchmark",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "r with 0.239% of trainable parameters, LN and B make up only 8.63% and 7.12% respectively of its parameters. Consequently, simply removing biases from adapters, and exploring ideas of training language models without layer normalizations [ 34 ] can be promising directions on reducing parameters further, which we leave to future work.",
+          "marker": "34",
+          "section": "Impact of n n on Compacter :",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "Sinong Wang, Belinda Li, Madian Khabsa, Han Fang, and Hao Ma. Linformer: Self-attention with linear complexity. arXiv preprint arXiv:2006.04768 , 2020.",
+      "title": "Linformer: Self-attention with linear complexity. arXiv preprint arXiv:2006.04768 , 2020",
+      "arxiv_id": "2006.04768",
+      "doi": null,
+      "year": 2006,
+      "contexts": [
+        {
+          "text": "1 ). For Prompt Tuning , high memory costs are due to the fact that the computational complexity of self-attention, which requires storing the full attention matrix for gradient computation, scales quadratically with the sequence length [ 35 ] . For Intrinsic-SAID , the high memory requirement is due to storing large random projection matrices, which limits the application of Intrinsic-SAID for fine-tuning large-scale PLMs. Moreover, computing projections via FastFood transfor",
+          "marker": "35",
+          "section": "5.4 Efficiency Evaluation",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "Ahmet Üstün, Arianna Bisazza, Gosse Bouma, and Gertjan van Noord. Udapter: Language adaptation for truly universal dependency parsing. In EMNLP , 2020.",
+      "title": "Udapter: Language adaptation for truly universal dependency parsing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Adapters Adapters have recently emerged as a new paradigm for fine-tuning pretrained language models [ 1 ] . In another line of work, Üstün et al. [36] proposed a multilingual dependency parsing method based on adapters and contextual parameter generator networks [ 37 ] , where they generate adapter parameters conditioned on trained input language embeddings. This, however, leads to a lar",
+          "marker": "Üstün et al. [36]",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "Emmanouil Antonios Platanios, Mrinmaya Sachan, Graham Neubig, and Tom Mitchell. Contextual parameter generation for universal neural machine translation. In EMNLP , 2018.",
+      "title": "Contextual parameter generation for universal neural machine translation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "ently emerged as a new paradigm for fine-tuning pretrained language models [ 1 ] . In another line of work, Üstün et al. [36] proposed a multilingual dependency parsing method based on adapters and contextual parameter generator networks [ 37 ] , where they generate adapter parameters conditioned on trained input language embeddings. This, however, leads to a large number of additional parameters compared to the base model. Contemporaneously, Mahabadi et al. [29] use a single c",
+          "marker": "37",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib38",
+      "raw": "Chase J Gaudet and Anthony S Maida. Deep quaternion networks. In IJCNN , 2018.",
+      "title": "Deep quaternion networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Hypercomplex representations Deep learning advances in the hypercomplex domain are in a nascent stage, and most work is fairly recent [ 38 , 39 , 40 , 41 , 42 ] . Replacing matrix multiplications in standard networks with Hamilton products that have fewer degrees of freedom offers up to a 4 × \\times saving of parameter size in a single multiplication operation [ 40 , 42 ] . V",
+          "marker": "38",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib39",
+      "raw": "Titouan Parcollet, Ying Zhang, Mohamed Morchid, Chiheb Trabelsi, Georges Linarès, Renato de Mori, and Yoshua Bengio. Quaternion convolutional neural networks for end-to-end automatic speech recognition. In Interspeech , 2018a.",
+      "title": "Quaternion convolutional neural networks for end-to-end automatic speech recognition",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Hypercomplex representations Deep learning advances in the hypercomplex domain are in a nascent stage, and most work is fairly recent [ 38 , 39 , 40 , 41 , 42 ] . Replacing matrix multiplications in standard networks with Hamilton products that have fewer degrees of freedom offers up to a 4 × \\times saving of parameter size in a single multiplication operation [ 40 , 42 ] . Very r",
+          "marker": "39",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib40",
+      "raw": "Titouan Parcollet, Mirco Ravanelli, Mohamed Morchid, Georges Linarès, Chiheb Trabelsi, Renato De Mori, and Yoshua Bengio. Quaternion recurrent neural networks. In ICLR , 2018b.",
+      "title": "Quaternion recurrent neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Hypercomplex representations Deep learning advances in the hypercomplex domain are in a nascent stage, and most work is fairly recent [ 38 , 39 , 40 , 41 , 42 ] . Replacing matrix multiplications in standard networks with Hamilton products that have fewer degrees of freedom offers up to a 4 × \\times saving of parameter size in a single multiplication operation [ 40 , 42 ] . Very recent",
+          "marker": "40",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "y recent [ 38 , 39 , 40 , 41 , 42 ] . Replacing matrix multiplications in standard networks with Hamilton products that have fewer degrees of freedom offers up to a 4 × \\times saving of parameter size in a single multiplication operation [ 40 , 42 ] . Very recently, Zhang et al. [17] extend such methods in a way that they could reduce the parameters of a fully connected layer under a mild assumption to 1 / n 1/n , where n n is a user-specified parameter. To the best of our know",
+          "marker": "40",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib41",
+      "raw": "Xuanyu Zhu, Yi Xu, Hongteng Xu, and Changjian Chen. Quaternion convolutional neural networks. In ECCV , 2018.",
+      "title": "Quaternion convolutional neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Hypercomplex representations Deep learning advances in the hypercomplex domain are in a nascent stage, and most work is fairly recent [ 38 , 39 , 40 , 41 , 42 ] . Replacing matrix multiplications in standard networks with Hamilton products that have fewer degrees of freedom offers up to a 4 × \\times saving of parameter size in a single multiplication operation [ 40 , 42 ] . Very recently, Z",
+          "marker": "41",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib42",
+      "raw": "Yi Tay, Aston Zhang, Anh Tuan Luu, Jinfeng Rao, Shuai Zhang, Shuohang Wang, Jie Fu, and Siu Cheung Hui. Lightweight and efficient neural natural language processing with quaternion networks. In ACL , 2019.",
+      "title": "Lightweight and efficient neural natural language processing with quaternion networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Hypercomplex representations Deep learning advances in the hypercomplex domain are in a nascent stage, and most work is fairly recent [ 38 , 39 , 40 , 41 , 42 ] . Replacing matrix multiplications in standard networks with Hamilton products that have fewer degrees of freedom offers up to a 4 × \\times saving of parameter size in a single multiplication operation [ 40 , 42 ] . Very recently, Zhang",
+          "marker": "42",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ent [ 38 , 39 , 40 , 41 , 42 ] . Replacing matrix multiplications in standard networks with Hamilton products that have fewer degrees of freedom offers up to a 4 × \\times saving of parameter size in a single multiplication operation [ 40 , 42 ] . Very recently, Zhang et al. [17] extend such methods in a way that they could reduce the parameters of a fully connected layer under a mild assumption to 1 / n 1/n , where n n is a user-specified parameter. To the best of our knowledge",
+          "marker": "42",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib43",
+      "raw": "Tianlong Chen, Jonathan Frankle, Shiyu Chang, Sijia Liu, Yang Zhang, Zhangyang Wang, and Michael Carbin. The lottery ticket hypothesis for pre-trained bert networks. NeurIPS , 2020.",
+      "title": "The lottery ticket hypothesis for pre-trained bert networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ubspace instead of their original parameter space. Another recent line of work has shown that pretrained models such as BERT are redundant in their capacity, allowing for significant sparsification without much degradation in end metrics [ 43 , 44 , 45 ] . Such methods, however, remain not well supported by current hardware and often perform worse compared to dedicated efficient architectures [ 46 ] .",
+          "marker": "43",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib44",
+      "raw": "Sai Prasanna, Anna Rogers, and Anna Rumshisky. When BERT Plays the Lottery, All Tickets Are Winning. In EMNLP , 2020.",
+      "title": "When BERT Plays the Lottery, All Tickets Are Winning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ce instead of their original parameter space. Another recent line of work has shown that pretrained models such as BERT are redundant in their capacity, allowing for significant sparsification without much degradation in end metrics [ 43 , 44 , 45 ] . Such methods, however, remain not well supported by current hardware and often perform worse compared to dedicated efficient architectures [ 46 ] .",
+          "marker": "44",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib45",
+      "raw": "Shrey Desai, Hongyuan Zhan, and Ahmed Aly. Evaluating lottery tickets under distributional shifts. In DeepLo , 2019.",
+      "title": "Evaluating lottery tickets under distributional shifts",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "stead of their original parameter space. Another recent line of work has shown that pretrained models such as BERT are redundant in their capacity, allowing for significant sparsification without much degradation in end metrics [ 43 , 44 , 45 ] . Such methods, however, remain not well supported by current hardware and often perform worse compared to dedicated efficient architectures [ 46 ] .",
+          "marker": "45",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib46",
+      "raw": "Davis Blalock, Jose Javier Gonzalez Ortiz, Jonathan Frankle, and John Guttag. What is the state of neural network pruning? arXiv preprint arXiv:2003.03033 , 2020.",
+      "title": "What is the state of neural network pruning? arXiv preprint arXiv:2003.03033 , 2020",
+      "arxiv_id": "2003.03033",
+      "doi": null,
+      "year": 2003,
+      "contexts": [
+        {
+          "text": "allowing for significant sparsification without much degradation in end metrics [ 43 , 44 , 45 ] . Such methods, however, remain not well supported by current hardware and often perform worse compared to dedicated efficient architectures [ 46 ] .",
+          "marker": "46",
+          "section": "6 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib47",
+      "raw": "Alex Warstadt, Amanpreet Singh, and Samuel R. Bowman. Neural network acceptability judgments. TACL , 2019.",
+      "title": "Neural network acceptability judgments",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "We run all experiments on the standard GLUE benchmark [ 18 ] with Creative Commons license (CC BY 4.0). This benchmark consists of multiple datasets: CoLA [ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ]",
+          "marker": "47",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib48",
+      "raw": "Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher D. Manning, Andrew Ng, and Christopher Potts. Recursive deep models for semantic compositionality over a sentiment treebank. In EMNLP , 2013.",
+      "title": "Recursive deep models for semantic compositionality over a sentiment treebank",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "We run all experiments on the standard GLUE benchmark [ 18 ] with Creative Commons license (CC BY 4.0). This benchmark consists of multiple datasets: CoLA [ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56",
+          "marker": "48",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib49",
+      "raw": "William B. Dolan and Chris Brockett. Automatically constructing a corpus of sentential paraphrases. In IWP , 2005.",
+      "title": "Automatically constructing a corpus of sentential paraphrases",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2005,
+      "contexts": [
+        {
+          "text": "We run all experiments on the standard GLUE benchmark [ 18 ] with Creative Commons license (CC BY 4.0). This benchmark consists of multiple datasets: CoLA [ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56 ] . We downlo",
+          "marker": "49",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib50",
+      "raw": "Daniel Cer, Mona Diab, Eneko Agirre, Iñigo Lopez-Gazpio, and Lucia Specia. SemEval-2017 task 1: Semantic textual similarity multilingual and crosslingual focused evaluation. In SemEval , 2017.",
+      "title": "SemEval-2017 task 1: Semantic textual similarity multilingual and crosslingual focused evaluation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "GLUE benchmark [ 18 ] with Creative Commons license (CC BY 4.0). This benchmark consists of multiple datasets: CoLA [ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56 ] . We download all datasets from the HuggingFace Datasets library [ 57 ] .",
+          "marker": "50",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib51",
+      "raw": "Adina Williams, Nikita Nangia, and Samuel Bowman. A broad-coverage challenge corpus for sentence understanding through inference. In NAACL , 2018.",
+      "title": "A broad-coverage challenge corpus for sentence understanding through inference",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "[ 18 ] with Creative Commons license (CC BY 4.0). This benchmark consists of multiple datasets: CoLA [ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56 ] . We download all datasets from the HuggingFace Datasets library [ 57 ] .",
+          "marker": "51",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib52",
+      "raw": "Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang. SQuAD: 100,000+ questions for machine comprehension of text. In EMNLP , 2016.",
+      "title": "SQuAD: 100,000+ questions for machine comprehension of text",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "reative Commons license (CC BY 4.0). This benchmark consists of multiple datasets: CoLA [ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56 ] . We download all datasets from the HuggingFace Datasets library [ 57 ] .",
+          "marker": "52",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib53",
+      "raw": "Ido Dagan, Oren Glickman, and Bernardo Magnini. The pascal recognising textual entailment challenge. In Machine Learning Challenges Workshop , 2005.",
+      "title": "The pascal recognising textual entailment challenge",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2005,
+      "contexts": [
+        {
+          "text": "s of multiple datasets: CoLA [ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56 ] . We download all datasets from the HuggingFace Datasets library [ 57 ] .",
+          "marker": "53",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib54",
+      "raw": "Roy Bar-Haim, Ido Dagan, Bill Dolan, Lisa Ferro, and Danilo Giampiccolo. The second pascal recognising textual entailment challenge. Second PASCAL Challenges Workshop on Recognising Textual Entailment , 2006.",
+      "title": "The second pascal recognising textual entailment challenge",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2006,
+      "contexts": [
+        {
+          "text": "datasets: CoLA [ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56 ] . We download all datasets from the HuggingFace Datasets library [ 57 ] .",
+          "marker": "54",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib55",
+      "raw": "Danilo Giampiccolo, Bernardo Magnini, Ido Dagan, and Bill Dolan. The third PASCAL recognizing textual entailment challenge. In ACL-PASCAL Workshop on Textual Entailment and Paraphrasing , 2007.",
+      "title": "The third PASCAL recognizing textual entailment challenge",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2007,
+      "contexts": [
+        {
+          "text": "[ 47 ] , SST-2 [ 48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56 ] . We download all datasets from the HuggingFace Datasets library [ 57 ] .",
+          "marker": "55",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib56",
+      "raw": "Luisa Bentivogli, Ido Dagan, Hoa Trang Dang, Danilo Giampiccolo, and Bernardo Magnini. The fifth pascal recognizing textual entailment challenge. In TAC , 2009.",
+      "title": "The fifth pascal recognizing textual entailment challenge",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2009,
+      "contexts": [
+        {
+          "text": "48 ] , MRPC [ 49 ] , QQP 9 9 9 https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56 ] . We download all datasets from the HuggingFace Datasets library [ 57 ] .",
+          "marker": "56",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib57",
+      "raw": "Thomas Wolf, Quentin Lhoest, Patrick von Platen, Yacine Jernite, Mariama Drame, Julien Plu, Julien Chaumond, Clement Delangue, Clara Ma, Abhishek Thakur, Suraj Patil, Joe Davison, Teven Le Scao, Victor Sanh, Canwen Xu, Nicolas Patry, Angie McMillan-Major, Simon Brandeis, Sylvain Gugger, François Lagunas, Lysandre Debut, Morgan Funtowicz, Anthony Moi, Sasha Rush, Philipp Schmidd, Pierric Cistac, Victor Muštar, Jeff Boudier, and Anna Tordjmann. Datasets. GitHub. Note: https://github.com/huggingface/datasets , 2020b.",
+      "title": null,
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "t-Release-Question-Pairs , STS-B [ 50 ] , MNLI [ 51 ] , QNLI [ 52 ] , and RTE, which is a combination of data from RTE1 [ 53 ] , RTE2 [ 54 ] , RTE3 [ 55 ] , and RTE5 [ 56 ] . We download all datasets from the HuggingFace Datasets library [ 57 ] .",
+          "marker": "57",
+          "section": "Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "61f1c72f004f55a108b38f80e1e5b60b9bd8fa58432d313d66e1bd57ff4cabbd",
+  "material_identity_proof": "versioned_article_navigation"
+}

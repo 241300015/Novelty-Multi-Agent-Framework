@@ -1,0 +1,800 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2009.10273",
+  "doi": null,
+  "title": "Sub-graph Contrast for Scalable Self-Supervised Graph Representation Learning",
+  "abstract": "Graph representation learning has attracted lots of attention recently. Existing graph neural networks fed with the complete graph data are not scalable due to limited computation and memory costs. Thus, it remains a great challenge to capture rich information in large-scale graph data. Besides, these methods mainly focus on supervised learning and highly depend on node label information, which is expensive to obtain in the real world. As to unsupervised network embedding approaches, they overemphasize node proximity instead, whose learned representations can hardly be used in downstream application tasks directly. In recent years, emerging self-supervised learning provides a potential solution to address the aforementioned problems. However, existing self-supervised works also operate on the complete graph data and are biased to fit either global or very local (1-hop neighborhood) graph structures in defining the mutual information based loss terms. In this paper, a novel self-supervised representation learning method via Subgraph Contrast, namely \\textsc{Subg-Con}, is proposed by utilizing the strong correlation between central nodes and their sampled subgraphs to capture regional structure information. Instead of learning on the complete input graph data, with a novel data augmentation strategy, \\textsc{Subg-Con} learns node representations through a contrastive loss defined based on subgraphs sampled from the original graph instead. Compared with existing graph representation learning approaches, \\textsc{Subg-Con} has prominent performance advantages in weaker supervision requirements, model learning scalability, and parallelization. Extensive experiments verify both the effectiveness and the efficiency of our work compared with both classic and state-of-the-art graph representation learning approaches on multiple real-world large-scale benchmark datasets from different domains.",
+  "first_date": "2020-09-22",
+  "date_source": "https://arxiv.org/abs/2009.10273v1",
+  "version_url": "https://arxiv.org/html/2009.10273v1",
+  "provenance": [
+    "03c57a7520781c0ca0afa9bcfd491c9edc42a36b45bd6857dfdcab7c89545348",
+    "e480bc642ad38129987788239552597109dc43e2ad6fee75e08ead956c2e59b3"
+  ],
+  "arxiv_first_date": "2020-09-22",
+  "abstract_date": "2020-09-22",
+  "evidence_version": "2009.10273v1",
+  "submission_versions": [
+    "1",
+    "2",
+    "3"
+  ],
+  "first_public_date": "2020-09-22",
+  "eligible": true,
+  "id": "2009.10273",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "W. L. Hamilton, R. Ying, and J. Leskovec, “Representation learning on graphs: Methods and applications,” arXiv preprint arXiv:1709.05584 , 2017.",
+      "title": "Representation learning on graphs: Methods and applications",
+      "arxiv_id": "1709.05584",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Graph representation learning [ 1 ] has attracted much attention recently. Its basic idea is to extract the high-dimensional information in graph-structured data and embed it into low-dimensional vector representations. These node representation vectors can be potentially",
+          "marker": "1",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "tedious and expensive, which becomes infeasible for large-scale graphs. To overcome this challenge, some works try unsupervised learning settings instead. They optimize models with objective functions defined for capturing node proximity [ 1 ] or reconstructing graph structures [ 12 ] . However, detached from supervision information, representations learned by such unsupervised approaches can hardly work well in downstream applications with specific task objectives [ 13 ] .",
+          "marker": "1",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "T. N. Kipf and M. Welling, “Semi-supervised classification with graph convolutional networks,” arXiv preprint arXiv:1609.02907 , 2016.",
+      "title": "Semi-supervised classification with graph convolutional networks",
+      "arxiv_id": "1609.02907",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "extract the high-dimensional information in graph-structured data and embed it into low-dimensional vector representations. These node representation vectors can be potentially used in various downstream tasks such as node classification [ 2 ] , link prediction [ 3 ] , graph classification [ 4 ] , and graph alignment [ 5 ] . Graph representation learning problems have been studied on graph data from many different domains such as social networks [ 6 ] , chemical molecular grap",
+          "marker": "2",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Most existing successful methods are based on graph neural networks (GNNs) [ 2 , 9 , 10 , 11 ] , which learn nodes’ contextualized representations via effective neighborhood information aggregation. These methods usually take a complete graph as the input, which can hardly be applied to large-scale graph data, e.g.,",
+          "marker": "2",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "esentation of a node by aggregating representations of its neighboring nodes and combining with its representations [ 18 ] . Existing graph neural networks have led to advances in multiple successful applications across different domains [ 2 , 9 , 18 , 19 ] . However, they usually take a complete graph as input. Thus, they can hardly be applied to large-scale graph data. What’s more, the inter-connected graph structure also prevents parallel graph representation learning, whic",
+          "marker": "2",
+          "section": "II-A Graph Neural Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "To assess the effectiveness of the representation learned by our work, we conduct experiments on multiple real-world datasets from different domains. We choose three popular small-scale datasets wide used in related works [ 2 ] (Cora, Citeseer and Pubmed) and three large-scale datasets to verify the scalability of our approach (PPI, Flickr, and Reddit) [ 2 , 29 ] . It includes three citation networks, two social networks, and a protein network. All datasets fol",
+          "marker": "2",
+          "section": "IV-A Datasets",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "datasets from different domains. We choose three popular small-scale datasets wide used in related works [ 2 ] (Cora, Citeseer and Pubmed) and three large-scale datasets to verify the scalability of our approach (PPI, Flickr, and Reddit) [ 2 , 29 ] . It includes three citation networks, two social networks, and a protein network. All datasets follow “fixed-partition” splits. Further information on the datasets can be found in Table I .",
+          "marker": "2",
+          "section": "IV-A Datasets",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "with these representations. This is performed by directly using these representations to train and test a simple linear (logistic regression) classifier. In preprocessing, we perform row normalization on Cora, Citeseer, PubMed following [ 2 ] , and apply the processing strategy in [ 20 ] on Reddit, PPI, and Flickr. Especially, for PPI, suggested by [ 16 ] , we standardize the learned embeddings before feeding them into the logistic regression classifier. During training, we u",
+          "marker": "2",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "d as Unsup-GraphSAGE) [ 20 ] are also compared with our model. Specially, we provide results for training the logistic regression on raw input features. Besides, we report experiment results on three supervised graph neural networks, GCN [ 2 ] , GAT [ 9 ] , FastGCN [ 6 ] and supervised GraphSAGE [ 20 ] . Notably, we reuse the metrics already reported in original papers or choose optimal hyper-parameters carefully after reproducing the code for different baselines in this paper",
+          "marker": "2",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "A. Grover and J. Leskovec, “node2vec: Scalable feature learning for networks,” in Proceedings of the 22nd ACM SIGKDD international conference on Knowledge discovery and data mining . ACM, 2016, pp. 855–864.",
+      "title": "node2vec: Scalable feature learning for networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "onal information in graph-structured data and embed it into low-dimensional vector representations. These node representation vectors can be potentially used in various downstream tasks such as node classification [ 2 ] , link prediction [ 3 ] , graph classification [ 4 ] , and graph alignment [ 5 ] . Graph representation learning problems have been studied on graph data from many different domains such as social networks [ 6 ] , chemical molecular graphs [ 7 ] , and bio-medic",
+          "marker": "3",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "There is abundant literature in traditional unsupervised representation learning of nodes within graphs. Existing methods optimize models with random walk-based objectives [ 21 , 3 , 22 ] or reconstructing graph structures [ 20 , 12 ] . The underlying intuition is to train an encoder network so that nodes that are close in the input graph are also close in the representation space. Although these methods claim to cap",
+          "marker": "3",
+          "section": "II-B Unsupervised Node Representation Learning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "J. Lee, I. Lee, and J. Kang, “Self-attention graph pooling,” arXiv preprint arXiv:1904.08082 , 2019.",
+      "title": "Self-attention graph pooling",
+      "arxiv_id": "1904.08082",
+      "doi": null,
+      "year": 1904,
+      "contexts": [
+        {
+          "text": "uctured data and embed it into low-dimensional vector representations. These node representation vectors can be potentially used in various downstream tasks such as node classification [ 2 ] , link prediction [ 3 ] , graph classification [ 4 ] , and graph alignment [ 5 ] . Graph representation learning problems have been studied on graph data from many different domains such as social networks [ 6 ] , chemical molecular graphs [ 7 ] , and bio-medical brain graphs [ 8 ] .",
+          "marker": "4",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Y. Jiao, Y. Xiong, J. Zhang, and Y. Zhu, “Collective link prediction oriented network embedding with hierarchical graph attention,” in Proceedings of the 28th ACM International Conference on Information and Knowledge Management , 2019, pp. 419–428.",
+      "title": "Collective link prediction oriented network embedding with hierarchical graph attention",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "to low-dimensional vector representations. These node representation vectors can be potentially used in various downstream tasks such as node classification [ 2 ] , link prediction [ 3 ] , graph classification [ 4 ] , and graph alignment [ 5 ] . Graph representation learning problems have been studied on graph data from many different domains such as social networks [ 6 ] , chemical molecular graphs [ 7 ] , and bio-medical brain graphs [ 8 ] .",
+          "marker": "5",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "J. Chen, T. Ma, and C. Xiao, “Fastgcn: Fast learning with graph convolutional networks via importance sampling,” arXiv preprint arXiv:1801.10247 , 2018.",
+      "title": "Fastgcn: Fast learning with graph convolutional networks via importance sampling",
+      "arxiv_id": "1801.10247",
+      "doi": null,
+      "year": 1801,
+      "contexts": [
+        {
+          "text": "ch as node classification [ 2 ] , link prediction [ 3 ] , graph classification [ 4 ] , and graph alignment [ 5 ] . Graph representation learning problems have been studied on graph data from many different domains such as social networks [ 6 ] , chemical molecular graphs [ 7 ] , and bio-medical brain graphs [ 8 ] .",
+          "marker": "6",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "cal for large-sized graph data. To handle these issues, sampling-based methods are proposed to train GNNs based on mini-batch of nodes, which only aggregate the representations of a subset of randomly sampled nodes in the mini-batch [ 20 , 6 ] . Although this kind of approaches reduces the computation cost in each aggregation operation, the total cost can still be large. Besides, these graph neural networks mainly focus on supervised learning and require the supervision of lab",
+          "marker": "6",
+          "section": "II-A Graph Neural Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "are also compared with our model. Specially, we provide results for training the logistic regression on raw input features. Besides, we report experiment results on three supervised graph neural networks, GCN [ 2 ] , GAT [ 9 ] , FastGCN [ 6 ] and supervised GraphSAGE [ 20 ] . Notably, we reuse the metrics already reported in original papers or choose optimal hyper-parameters carefully after reproducing the code for different baselines in this paper to ensure the fairness of c",
+          "marker": "6",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "R. Liao, Z. Zhao, R. Urtasun, and R. S. Zemel, “Lanczosnet: Multi-scale deep graph convolutional networks,” arXiv preprint arXiv:1901.01484 , 2019.",
+      "title": "Lanczosnet: Multi-scale deep graph convolutional networks",
+      "arxiv_id": "1901.01484",
+      "doi": null,
+      "year": 1901,
+      "contexts": [
+        {
+          "text": "link prediction [ 3 ] , graph classification [ 4 ] , and graph alignment [ 5 ] . Graph representation learning problems have been studied on graph data from many different domains such as social networks [ 6 ] , chemical molecular graphs [ 7 ] , and bio-medical brain graphs [ 8 ] .",
+          "marker": "7",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "S. Wang, L. He, B. Cao, C.-T. Lu, P. S. Yu, and A. B. Ragin, “Structural deep brain network mining,” in Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , 2017, pp. 475–484.",
+      "title": "Structural deep brain network mining",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "ication [ 4 ] , and graph alignment [ 5 ] . Graph representation learning problems have been studied on graph data from many different domains such as social networks [ 6 ] , chemical molecular graphs [ 7 ] , and bio-medical brain graphs [ 8 ] .",
+          "marker": "8",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "P. Velickovic, G. Cucurull, A. Casanova, A. Romero, P. Liò, and Y. Bengio, “Graph attention networks,” CoRR , vol. abs/1710.10903, 2017. [Online]. Available: http://arxiv.org/abs/1710.10903",
+      "title": "Graph attention networks",
+      "arxiv_id": "1710.10903",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Most existing successful methods are based on graph neural networks (GNNs) [ 2 , 9 , 10 , 11 ] , which learn nodes’ contextualized representations via effective neighborhood information aggregation. These methods usually take a complete graph as the input, which can hardly be applied to large-scale graph data, e.g., Face",
+          "marker": "9",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "tation of a node by aggregating representations of its neighboring nodes and combining with its representations [ 18 ] . Existing graph neural networks have led to advances in multiple successful applications across different domains [ 2 , 9 , 18 , 19 ] . However, they usually take a complete graph as input. Thus, they can hardly be applied to large-scale graph data. What’s more, the inter-connected graph structure also prevents parallel graph representation learning, which is",
+          "marker": "9",
+          "section": "II-A Graph Neural Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "raphSAGE) [ 20 ] are also compared with our model. Specially, we provide results for training the logistic regression on raw input features. Besides, we report experiment results on three supervised graph neural networks, GCN [ 2 ] , GAT [ 9 ] , FastGCN [ 6 ] and supervised GraphSAGE [ 20 ] . Notably, we reuse the metrics already reported in original papers or choose optimal hyper-parameters carefully after reproducing the code for different baselines in this paper to ensure t",
+          "marker": "9",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ncoder. We choose four different graph neural networks as the encoder to learn node representation, including graph convolutional network (GCN), graph convolutional network with skip connection (GCN + Skip), graph attention network (GAT) [ 9 ] , graph isomorphism network (GIN) [ 18 ] . The experimental results are listed in Table IV .",
+          "marker": "9",
+          "section": "IV-D 1 Design of Encoder",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "F. Wu, A. H. Souza Jr, T. Zhang, C. Fifty, T. Yu, and K. Q. Weinberger, “Simplifying graph convolutional networks,” in ICML , 2019.",
+      "title": "Simplifying graph convolutional networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Most existing successful methods are based on graph neural networks (GNNs) [ 2 , 9 , 10 , 11 ] , which learn nodes’ contextualized representations via effective neighborhood information aggregation. These methods usually take a complete graph as the input, which can hardly be applied to large-scale graph data, e.g., Facebook",
+          "marker": "10",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "M. Qu, Y. Bengio, and J. Tang, “Gmnn: Graph markov neural networks,” in International Conference on Machine Learning , 2019, pp. 5241–5250.",
+      "title": "Gmnn: Graph markov neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Most existing successful methods are based on graph neural networks (GNNs) [ 2 , 9 , 10 , 11 ] , which learn nodes’ contextualized representations via effective neighborhood information aggregation. These methods usually take a complete graph as the input, which can hardly be applied to large-scale graph data, e.g., Facebook and T",
+          "marker": "11",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "T. N. Kipf and M. Welling, “Variational graph auto-encoders,” arXiv preprint arXiv:1611.07308 , 2016.",
+      "title": "Variational graph auto-encoders",
+      "arxiv_id": "1611.07308",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "asible for large-scale graphs. To overcome this challenge, some works try unsupervised learning settings instead. They optimize models with objective functions defined for capturing node proximity [ 1 ] or reconstructing graph structures [ 12 ] . However, detached from supervision information, representations learned by such unsupervised approaches can hardly work well in downstream applications with specific task objectives [ 13 ] .",
+          "marker": "12",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "There is abundant literature in traditional unsupervised representation learning of nodes within graphs. Existing methods optimize models with random walk-based objectives [ 21 , 3 , 22 ] or reconstructing graph structures [ 20 , 12 ] . The underlying intuition is to train an encoder network so that nodes that are close in the input graph are also close in the representation space. Although these methods claim to capture node proximity, they still suffer from some lim",
+          "marker": "12",
+          "section": "II-B Unsupervised Node Representation Learning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "L. Meng, J. yang Bai, and J. Zhang, “Latte: Application oriented social network embedding,” 2019 IEEE International Conference on Big Data (Big Data) , pp. 1169–1174, 2019.",
+      "title": "Latte: Application oriented social network embedding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "imity [ 1 ] or reconstructing graph structures [ 12 ] . However, detached from supervision information, representations learned by such unsupervised approaches can hardly work well in downstream applications with specific task objectives [ 13 ] .",
+          "marker": "13",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "L. Jing and Y. Tian, “Self-supervised visual feature learning with deep neural networks: A survey,” IEEE Transactions on Pattern Analysis and Machine Intelligence , 2020.",
+      "title": "Self-supervised visual feature learning with deep neural networks: A survey",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Self-supervised learning [ 14 ] has recently emerged as a promising approach to overcome the dilemma of lacking available supervision. Its key idea is defining an annotation-free pretext task and generating surrogate training samples automatically to train an encoder f",
+          "marker": "14",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "C. Shorten and T. M. Khoshgoftaar, “A survey on image data augmentation for deep learning,” Journal of Big Data , vol. 6, no. 1, p. 60, 2019.",
+      "title": "A survey on image data augmentation for deep learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "g available supervision. Its key idea is defining an annotation-free pretext task and generating surrogate training samples automatically to train an encoder for representation learning. In the field of computer vision, data augmentation [ 15 ] , such as flipping or cropping, is commonly used for training sample generation, which can improve the generalization of self-supervised learning. However, due to the unordered vertexes and extensive connections in graph data, such exist",
+          "marker": "15",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "P. Veličković, W. Fedus, W. L. Hamilton, P. Liò, Y. Bengio, and R. D. Hjelm, “Deep graph infomax,” arXiv preprint arXiv:1809.10341 , 2018.",
+      "title": "Deep graph infomax",
+      "arxiv_id": "1809.10341",
+      "doi": null,
+      "year": 1809,
+      "contexts": [
+        {
+          "text": "Self-supervised graph representation learning is a new research problem, but there’re still existing some prior works on this topic, e.g., Deep Graph Infomax [ 16 ] and Graphical Mutual Information [ 17 ] (even though these approaches pose themselves as unsupervised models initially). Deep Graph Infomax (DGI) [ 16 ] introduces a global level pretext task to discriminate actual node representations f",
+          "marker": "16",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "but there’re still existing some prior works on this topic, e.g., Deep Graph Infomax [ 16 ] and Graphical Mutual Information [ 17 ] (even though these approaches pose themselves as unsupervised models initially). Deep Graph Infomax (DGI) [ 16 ] introduces a global level pretext task to discriminate actual node representations from the corrupted ones based on the global graph representation. Graphical Mutual Information (GMI) [ 17 ] is centered about local structures by maximizi",
+          "marker": "16",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ide variety of pretext tasks have been proposed for visual representation learning [ 23 , 24 , 25 ] . However, there are a few works of literature about self-supervised methods for graph representation learning so far. Deep graph infomax [ 16 ] aims to train a node encoder that maximizes mutual information between node representations and the pooled global graph representation. Graphical mutual information [ 17 ] proposes to maximize the mutual information between the hidden re",
+          "marker": "16",
+          "section": "II-C Self-supervised Learning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "As to the objective, related works use a noise-contrastive type objective with a standard binary cross-entropy loss between positive examples and negative examples [ 16 ] . However, as these context subgraphs are extracted from the same original graph and overlap with each other, we suppose that it can be harmful for representation learning if positive and negative examples to be distinguished absolutely.",
+          "marker": "16",
+          "section": "III-D Contrastive Learning via Central Node and Context Subgraph",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "linear (logistic regression) classifier. In preprocessing, we perform row normalization on Cora, Citeseer, PubMed following [ 2 ] , and apply the processing strategy in [ 20 ] on Reddit, PPI, and Flickr. Especially, for PPI, suggested by [ 16 ] , we standardize the learned embeddings before feeding them into the logistic regression classifier. During training, we use Adam optimizer [ 36 ] with an initial learning rate of 0.001 (specially, 10 − 5 {10}^{-5} on Citeseer and Reddit",
+          "marker": "16",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Baselines. We choose two state-of-art self-supervised methods, DGI [ 16 ] and GMI [ 17 ] , which both learn graph embeddings by leveraging mutual information maximization. Two traditional unsupervised methods, DeepWalk [ 21 ] and unsupervised variants of GraphSAGE (abbreviated as Unsup-GraphSAGE) [ 20 ] are al",
+          "marker": "16",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Evaluation metrics. For the classification task, we provide the learned embeddings across the training set to the logistic regression classifier and give the results on the validation and test nodes [ 17 ] . Followed [ 16 ] , we adopt the mean classification accuracy to evaluate the performance for three benchmark datasets (Cora, Citeseer, and Pubmed), while the micro-averaged F1 score averaged is used for the other three larger datasets (PPI, Flickr, and R",
+          "marker": "16",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Z. Peng, W. Huang, M. Luo, Q. Zheng, Y. Rong, T. Xu, and J. Huang, “Graph representation learning via graphical mutual information maximization,” in Proceedings of The Web Conference 2020 , 2020, pp. 259–270.",
+      "title": "Graph representation learning via graphical mutual information maximization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Self-supervised graph representation learning is a new research problem, but there’re still existing some prior works on this topic, e.g., Deep Graph Infomax [ 16 ] and Graphical Mutual Information [ 17 ] (even though these approaches pose themselves as unsupervised models initially). Deep Graph Infomax (DGI) [ 16 ] introduces a global level pretext task to discriminate actual node representations from the corrupted ones based on the glob",
+          "marker": "17",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ed models initially). Deep Graph Infomax (DGI) [ 16 ] introduces a global level pretext task to discriminate actual node representations from the corrupted ones based on the global graph representation. Graphical Mutual Information (GMI) [ 17 ] is centered about local structures by maximizing mutual information between the hidden representation of each node and the original features of its directly adjacent neighbors. As illustrated in the left of Fig. 1 , these works tend to b",
+          "marker": "17",
+          "section": "I Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "hods for graph representation learning so far. Deep graph infomax [ 16 ] aims to train a node encoder that maximizes mutual information between node representations and the pooled global graph representation. Graphical mutual information [ 17 ] proposes to maximize the mutual information between the hidden representation of each node and the original features of its 1-hop neighbors. These works tend to be biased in fitting either the overall or very local (1-hop neighbor) graph",
+          "marker": "17",
+          "section": "II-C Self-supervised Learning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Baselines. We choose two state-of-art self-supervised methods, DGI [ 16 ] and GMI [ 17 ] , which both learn graph embeddings by leveraging mutual information maximization. Two traditional unsupervised methods, DeepWalk [ 21 ] and unsupervised variants of GraphSAGE (abbreviated as Unsup-GraphSAGE) [ 20 ] are also compared wit",
+          "marker": "17",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Evaluation metrics. For the classification task, we provide the learned embeddings across the training set to the logistic regression classifier and give the results on the validation and test nodes [ 17 ] . Followed [ 16 ] , we adopt the mean classification accuracy to evaluate the performance for three benchmark datasets (Cora, Citeseer, and Pubmed), while the micro-averaged F1 score averaged is used for the other three larger datasets (",
+          "marker": "17",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "K. Xu, W. Hu, J. Leskovec, and S. Jegelka, “How powerful are graph neural networks?” arXiv preprint arXiv:1810.00826 , 2018.",
+      "title": "How powerful are graph neural networks?",
+      "arxiv_id": "1810.00826",
+      "doi": null,
+      "year": 1810,
+      "contexts": [
+        {
+          "text": "n vectors. Existing graph neural networks follow a neighborhood aggregation strategy, which we iteratively update the representation of a node by aggregating representations of its neighboring nodes and combining with its representations [ 18 ] . Existing graph neural networks have led to advances in multiple successful applications across different domains [ 2 , 9 , 18 , 19 ] . However, they usually take a complete graph as input. Thus, they can hardly be applied to large-scal",
+          "marker": "18",
+          "section": "II-A Graph Neural Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "on of a node by aggregating representations of its neighboring nodes and combining with its representations [ 18 ] . Existing graph neural networks have led to advances in multiple successful applications across different domains [ 2 , 9 , 18 , 19 ] . However, they usually take a complete graph as input. Thus, they can hardly be applied to large-scale graph data. What’s more, the inter-connected graph structure also prevents parallel graph representation learning, which is espe",
+          "marker": "18",
+          "section": "II-A Graph Neural Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "eural networks as the encoder to learn node representation, including graph convolutional network (GCN), graph convolutional network with skip connection (GCN + Skip), graph attention network (GAT) [ 9 ] , graph isomorphism network (GIN) [ 18 ] . The experimental results are listed in Table IV .",
+          "marker": "18",
+          "section": "IV-D 1 Design of Encoder",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "S. Abu-El-Haija, B. Perozzi, A. Kapoor, N. Alipourfard, K. Lerman, H. Harutyunyan, G. V. Steeg, and A. Galstyan, “Mixhop: Higher-order graph convolutional architectures via sparsified neighborhood mixing,” arXiv preprint arXiv:1905.00067 , 2019.",
+      "title": "Mixhop: Higher-order graph convolutional architectures via sparsified neighborhood mixing",
+      "arxiv_id": "1905.00067",
+      "doi": null,
+      "year": 1905,
+      "contexts": [
+        {
+          "text": "a node by aggregating representations of its neighboring nodes and combining with its representations [ 18 ] . Existing graph neural networks have led to advances in multiple successful applications across different domains [ 2 , 9 , 18 , 19 ] . However, they usually take a complete graph as input. Thus, they can hardly be applied to large-scale graph data. What’s more, the inter-connected graph structure also prevents parallel graph representation learning, which is especiall",
+          "marker": "19",
+          "section": "II-A Graph Neural Networks",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "W. Hamilton, Z. Ying, and J. Leskovec, “Inductive representation learning on large graphs,” in Advances in neural information processing systems , 2017, pp. 1024–1034.",
+      "title": "Inductive representation learning on large graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "critical for large-sized graph data. To handle these issues, sampling-based methods are proposed to train GNNs based on mini-batch of nodes, which only aggregate the representations of a subset of randomly sampled nodes in the mini-batch [ 20 , 6 ] . Although this kind of approaches reduces the computation cost in each aggregation operation, the total cost can still be large. Besides, these graph neural networks mainly focus on supervised learning and require the supervision of",
+          "marker": "20",
+          "section": "II-A Graph Neural Networks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "There is abundant literature in traditional unsupervised representation learning of nodes within graphs. Existing methods optimize models with random walk-based objectives [ 21 , 3 , 22 ] or reconstructing graph structures [ 20 , 12 ] . The underlying intuition is to train an encoder network so that nodes that are close in the input graph are also close in the representation space. Although these methods claim to capture node proximity, they still suffer from som",
+          "marker": "20",
+          "section": "II-B Unsupervised Node Representation Learning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "d by directly using these representations to train and test a simple linear (logistic regression) classifier. In preprocessing, we perform row normalization on Cora, Citeseer, PubMed following [ 2 ] , and apply the processing strategy in [ 20 ] on Reddit, PPI, and Flickr. Especially, for PPI, suggested by [ 16 ] , we standardize the learned embeddings before feeding them into the logistic regression classifier. During training, we use Adam optimizer [ 36 ] with an initial learn",
+          "marker": "20",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "s, DGI [ 16 ] and GMI [ 17 ] , which both learn graph embeddings by leveraging mutual information maximization. Two traditional unsupervised methods, DeepWalk [ 21 ] and unsupervised variants of GraphSAGE (abbreviated as Unsup-GraphSAGE) [ 20 ] are also compared with our model. Specially, we provide results for training the logistic regression on raw input features. Besides, we report experiment results on three supervised graph neural networks, GCN [ 2 ] , GAT [ 9 ] , FastGCN",
+          "marker": "20",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "el. Specially, we provide results for training the logistic regression on raw input features. Besides, we report experiment results on three supervised graph neural networks, GCN [ 2 ] , GAT [ 9 ] , FastGCN [ 6 ] and supervised GraphSAGE [ 20 ] . Notably, we reuse the metrics already reported in original papers or choose optimal hyper-parameters carefully after reproducing the code for different baselines in this paper to ensure the fairness of comparison experiments.",
+          "marker": "20",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "B. Perozzi, R. Al-Rfou, and S. Skiena, “Deepwalk: Online learning of social representations,” in Proceedings of the 20th ACM SIGKDD international conference on Knowledge discovery and data mining . ACM, 2014, pp. 701–710.",
+      "title": "Deepwalk: Online learning of social representations",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "There is abundant literature in traditional unsupervised representation learning of nodes within graphs. Existing methods optimize models with random walk-based objectives [ 21 , 3 , 22 ] or reconstructing graph structures [ 20 , 12 ] . The underlying intuition is to train an encoder network so that nodes that are close in the input graph are also close in the representation space. Although these methods claim to",
+          "marker": "21",
+          "section": "II-B Unsupervised Node Representation Learning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Baselines. We choose two state-of-art self-supervised methods, DGI [ 16 ] and GMI [ 17 ] , which both learn graph embeddings by leveraging mutual information maximization. Two traditional unsupervised methods, DeepWalk [ 21 ] and unsupervised variants of GraphSAGE (abbreviated as Unsup-GraphSAGE) [ 20 ] are also compared with our model. Specially, we provide results for training the logistic regression on raw input features. Besides, we report experiment resu",
+          "marker": "21",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "J. Tang, M. Qu, M. Wang, M. Zhang, J. Yan, and Q. Mei, “Line: Large-scale information network embedding,” in Proceedings of the 24th international conference on world wide web , 2015, pp. 1067–1077.",
+      "title": "Line: Large-scale information network embedding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "There is abundant literature in traditional unsupervised representation learning of nodes within graphs. Existing methods optimize models with random walk-based objectives [ 21 , 3 , 22 ] or reconstructing graph structures [ 20 , 12 ] . The underlying intuition is to train an encoder network so that nodes that are close in the input graph are also close in the representation space. Although these methods claim to capture",
+          "marker": "22",
+          "section": "II-B Unsupervised Node Representation Learning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "S. Gidaris, P. Singh, and N. Komodakis, “Unsupervised representation learning by predicting image rotations,” arXiv preprint arXiv:1803.07728 , 2018.",
+      "title": "Unsupervised representation learning by predicting image rotations",
+      "arxiv_id": "1803.07728",
+      "doi": null,
+      "year": 1803,
+      "contexts": [
+        {
+          "text": "ea is defining an annotation free pretext task and generating surrogate training samples automatically to train an encoder for representation learning. A wide variety of pretext tasks have been proposed for visual representation learning [ 23 , 24 , 25 ] . However, there are a few works of literature about self-supervised methods for graph representation learning so far. Deep graph infomax [ 16 ] aims to train a node encoder that maximizes mutual information between node repres",
+          "marker": "23",
+          "section": "II-C Self-supervised Learning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Y. M. Asano, C. Rupprecht, and A. Vedaldi, “A critical analysis of self-supervision, or what we can learn from a single image,” arXiv preprint arXiv:1904.13132 , 2019.",
+      "title": "A critical analysis of self-supervision, or what we can learn from a single image",
+      "arxiv_id": "1904.13132",
+      "doi": null,
+      "year": 1904,
+      "contexts": [
+        {
+          "text": "defining an annotation free pretext task and generating surrogate training samples automatically to train an encoder for representation learning. A wide variety of pretext tasks have been proposed for visual representation learning [ 23 , 24 , 25 ] . However, there are a few works of literature about self-supervised methods for graph representation learning so far. Deep graph infomax [ 16 ] aims to train a node encoder that maximizes mutual information between node representat",
+          "marker": "24",
+          "section": "II-C Self-supervised Learning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "T. Chen, S. Kornblith, M. Norouzi, and G. Hinton, “A simple framework for contrastive learning of visual representations,” arXiv preprint arXiv:2002.05709 , 2020.",
+      "title": "A simple framework for contrastive learning of visual representations",
+      "arxiv_id": "2002.05709",
+      "doi": null,
+      "year": 2002,
+      "contexts": [
+        {
+          "text": "ning an annotation free pretext task and generating surrogate training samples automatically to train an encoder for representation learning. A wide variety of pretext tasks have been proposed for visual representation learning [ 23 , 24 , 25 ] . However, there are a few works of literature about self-supervised methods for graph representation learning so far. Deep graph infomax [ 16 ] aims to train a node encoder that maximizes mutual information between node representations",
+          "marker": "25",
+          "section": "II-C Self-supervised Learning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "G. Jeh and J. Widom, “Scaling personalized web search,” in Proceedings of the 12th international conference on World Wide Web , 2003, pp. 271–279.",
+      "title": "Scaling personalized web search",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2003,
+      "contexts": [
+        {
+          "text": "issue now is to sample a context subgraph, which can provide sufficient structure information for learning a high-quality representation for the central node. Here we follow the subgraph sampling based on personalized pagerank algorithm [ 26 ] as introduced in [ 27 ] . Considering the importance of different neighbors varies, for a specific node i i , the subgraph sampler S \\mathcal{S} first measures the importance scores of other neighbor nodes by personalized pagerank algori",
+          "marker": "26",
+          "section": "III-B Subgraph Sampling Based Data Augmentation",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "J. Zhang, H. Zhang, L. Sun, and C. Xia, “Graph-bert: Only attention is needed for learning graph representations,” arXiv preprint arXiv:2001.05140 , 2020.",
+      "title": "Graph-bert: Only attention is needed for learning graph representations",
+      "arxiv_id": "2001.05140",
+      "doi": null,
+      "year": 2001,
+      "contexts": [
+        {
+          "text": "a context subgraph, which can provide sufficient structure information for learning a high-quality representation for the central node. Here we follow the subgraph sampling based on personalized pagerank algorithm [ 26 ] as introduced in [ 27 ] . Considering the importance of different neighbors varies, for a specific node i i , the subgraph sampler S \\mathcal{S} first measures the importance scores of other neighbor nodes by personalized pagerank algorithm. Given the relationa",
+          "marker": "27",
+          "section": "III-B Subgraph Sampling Based Data Augmentation",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "F. Schroff, D. Kalenichenko, and J. Philbin, “Facenet: A unified embedding for face recognition and clustering,” in Proceedings of the IEEE conference on computer vision and pattern recognition , 2015, pp. 815–823.",
+      "title": "Facenet: A unified embedding for face recognition and clustering",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "extracted from the same original graph and overlap with each other, we suppose that it can be harmful for representation learning if positive and negative examples to be distinguished absolutely. Therefore, we use the margin triplet loss [ 28 ] for model optimization so that positive and negative samples can be well-discriminated to some extent and high-quality representations can be obtained. The loss is denoted as",
+          "marker": "28",
+          "section": "III-D Contrastive Learning via Central Node and Context Subgraph",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Objective functions. We compare the margin loss [ 28 ] against other commonly used contrastive loss functions, such as logistic loss [ 32 ] , and bayesian personalized ranking (BPR) loss [ 33 ] . Table III shows these three objective function. Their impacts will be discussed later.",
+          "marker": "28",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "H. Zeng, H. Zhou, A. Srivastava, R. Kannan, and V. Prasanna, “Graphsaint: Graph sampling based inductive learning method,” arXiv preprint arXiv:1907.04931 , 2019.",
+      "title": "Graphsaint: Graph sampling based inductive learning method",
+      "arxiv_id": "1907.04931",
+      "doi": null,
+      "year": 1907,
+      "contexts": [
+        {
+          "text": "sets from different domains. We choose three popular small-scale datasets wide used in related works [ 2 ] (Cora, Citeseer and Pubmed) and three large-scale datasets to verify the scalability of our approach (PPI, Flickr, and Reddit) [ 2 , 29 ] . It includes three citation networks, two social networks, and a protein network. All datasets follow “fixed-partition” splits. Further information on the datasets can be found in Table I .",
+          "marker": "29",
+          "section": "IV-A Datasets",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "J. Zhang and L. Meng, “Gresnet: Graph residual network for reviving deep gnns from suspended animation,” ArXiv, abs/1909.05729 , 2019.",
+      "title": "Gresnet: Graph residual network for reviving deep gnns from suspended animation",
+      "arxiv_id": "1909.05729",
+      "doi": null,
+      "year": 1909,
+      "contexts": [
+        {
+          "text": "For Cora, Citeseer, Pubmed and PPI, we adopt a one-layer Graph Convolutional Network (GCN) with skip connections [ 30 ] as our encoder, with the following propagation rule:",
+          "marker": "30",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "K. He, X. Zhang, S. Ren, and J. Sun, “Delving deep into rectifiers: Surpassing human-level performance on imagenet classification,” in Proceedings of the IEEE international conference on computer vision , 2015, pp. 1026–1034.",
+      "title": "Delving deep into rectifiers: Surpassing human-level performance on imagenet classification",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "\\hat{\\mathbf{A}}}={\\mathbf{A}}+{\\mathbf{I}_{N}} is the adjacency matrix with inserted self-loops and D ^ {\\hat{\\mathbf{D}}} is its corresponding degree matrix. For the nonlinearity σ \\sigma , we apply the perametric ReLU (PReLU) function [ 31 ] . W {\\mathbf{W}} is a learnable linear transformation applied to every node and W s ​ k ​ i ​ p {\\mathbf{W}_{skip}} is a learnable projection matrix for skip connections.",
+          "marker": "31",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "T. Mikolov, K. Chen, G. Corrado, and J. Dean, “Efficient estimation of word representations in vector space,” arXiv preprint arXiv:1301.3781 , 2013.",
+      "title": "Efficient estimation of word representations in vector space",
+      "arxiv_id": "1301.3781",
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "Objective functions. We compare the margin loss [ 28 ] against other commonly used contrastive loss functions, such as logistic loss [ 32 ] , and bayesian personalized ranking (BPR) loss [ 33 ] . Table III shows these three objective function. Their impacts will be discussed later.",
+          "marker": "32",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "S. Rendle, C. Freudenthaler, Z. Gantner, and L. Schmidt-Thieme, “Bpr: Bayesian personalized ranking from implicit feedback,” arXiv preprint arXiv:1205.2618 , 2012.",
+      "title": "Bpr: Bayesian personalized ranking from implicit feedback",
+      "arxiv_id": "1205.2618",
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "Objective functions. We compare the margin loss [ 28 ] against other commonly used contrastive loss functions, such as logistic loss [ 32 ] , and bayesian personalized ranking (BPR) loss [ 33 ] . Table III shows these three objective function. Their impacts will be discussed later.",
+          "marker": "33",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "N. Ketkar, “Introduction to pytorch,” in Deep learning with python . Springer, 2017, pp. 195–208.",
+      "title": "Introduction to pytorch",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "Implementation details. All experiments are implemented in PyTorch [ 34 ] with Glorot initialization [ 35 ] and conducted on 8 NVIDIA TITAN Xp GPUs. Subg-Con is used to learn node representations in a fully unsupervised manner, followed by evaluating the node-level classification with these representations. Th",
+          "marker": "34",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "X. Glorot and Y. Bengio, “Understanding the difficulty of training deep feedforward neural networks,” in Proceedings of the thirteenth international conference on artificial intelligence and statistics , 2010, pp. 249–256.",
+      "title": "Understanding the difficulty of training deep feedforward neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "Implementation details. All experiments are implemented in PyTorch [ 34 ] with Glorot initialization [ 35 ] and conducted on 8 NVIDIA TITAN Xp GPUs. Subg-Con is used to learn node representations in a fully unsupervised manner, followed by evaluating the node-level classification with these representations. This is performed by directly using",
+          "marker": "35",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "D. P. Kingma and J. Ba, “Adam: A method for stochastic optimization,” arXiv preprint arXiv:1412.6980 , 2014.",
+      "title": "Adam: A method for stochastic optimization",
+      "arxiv_id": "1412.6980",
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "rocessing strategy in [ 20 ] on Reddit, PPI, and Flickr. Especially, for PPI, suggested by [ 16 ] , we standardize the learned embeddings before feeding them into the logistic regression classifier. During training, we use Adam optimizer [ 36 ] with an initial learning rate of 0.001 (specially, 10 − 5 {10}^{-5} on Citeseer and Reddit). The subgraph size is no more than 20 (specially, the subgraph size is 10 on Citeseer due to better performance). The dimension of node represent",
+          "marker": "36",
+          "section": "IV-B Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "7e2ace74cc24d16aaa88f65e4a0e02ea0c36178db732b36fbaba5eaadf525221",
+  "material_identity_proof": "versioned_article_navigation"
+}

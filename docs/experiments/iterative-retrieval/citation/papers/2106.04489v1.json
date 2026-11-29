@@ -1,0 +1,1030 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2106.04489",
+  "doi": null,
+  "title": "Parameter-efficient Multi-task Fine-tuning for Transformers via Shared Hypernetworks",
+  "abstract": "State-of-the-art parameter-efficient fine-tuning methods rely on introducing adapter modules between the layers of a pretrained language model. However, such modules are trained separately for each task and thus do not enable sharing information across tasks. In this paper, we show that we can learn adapter parameters for all layers and tasks by generating them using shared hypernetworks, which condition on task, adapter position, and layer id in a transformer model. This parameter-efficient multi-task learning framework allows us to achieve the best of both worlds by sharing knowledge across tasks via hypernetworks while enabling the model to adapt to each individual task through task-specific adapters. Experiments on the well-known GLUE benchmark show improved performance in multi-task learning while adding only 0.29% parameters per task. We additionally demonstrate substantial performance improvements in few-shot domain generalization across a variety of tasks. Our code is publicly available in https://github.com/rabeehk/hyperformer.",
+  "first_date": "2021-06-08",
+  "date_source": "https://arxiv.org/abs/2106.04489v1",
+  "version_url": "https://arxiv.org/html/2106.04489v1",
+  "provenance": [
+    "678c3e39b75aea0bf5096c706fcab94f85b99de1c0f7ba5870bf68aff68d6db9",
+    "67ca674f67f98a3d4dc854a3e1e78cfb588d5219cbbf0fa6a69b475a70befc1e"
+  ],
+  "arxiv_first_date": "2021-06-08",
+  "abstract_date": "2021-06-08",
+  "evidence_version": "2106.04489v1",
+  "submission_versions": [
+    "1"
+  ],
+  "first_public_date": "2021-06-08",
+  "eligible": true,
+  "id": "2106.04489",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Naveen Arivazhagan, Ankur Bapna, Orhan Firat, Dmitry Lepikhin, Melvin Johnson, Maxim Krikun, Mia Xu Chen, Yuan Cao, George Foster, Colin Cherry, et al. 2019. Massively multilingual neural machine translation in the wild: Findings and challenges. arXiv preprint arXiv:1907.05019 .",
+      "title": "Massively multilingual neural machine translation in the wild: Findings and challenges",
+      "arxiv_id": "1907.05019",
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "learning improves the performance compared to individually trained models ( Liu et al., 2019a ; Ratner et al., 2018 ) . However, multi-task fine-tuning can result in models underperforming on high-resource tasks due to constrained capacity Arivazhagan et al. (2019) ; McCann et al. (2018) . An additional issue with multi-task fine-tuning is the potential for task interference or negative transfer , where achieving good performance on one task can hinder performance on another ( Wang et al., 2019c ) .",
+          "marker": "Arivazhagan et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "hallenging problem in NLP. It requires addressing multiple challenges such as catastrophic forgetting, and handling disproportionate task sizes resulting in a model overfitting in low-resource tasks while underfitting in high-resource ones Arivazhagan et al. (2019) . Liu et al. (2019a) proposed Multi-Task Deep Neural Network (MTDNN) for learning from multiple NLU tasks. Although MTDNN obtains impressive results on GLUE, it applies multi-task learning as a form of pretraining followed by task-specific",
+          "marker": "Arivazhagan et al. (2019)",
+          "section": "Multi-task learning:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. 2016. Layer normalization. arXiv preprint arXiv:1607.06450 .",
+      "title": "Layer normalization",
+      "arxiv_id": "1607.06450",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Conventional layer normalization Ba et al. (2016) is defined as:",
+          "marker": "Ba et al. (2016)",
+          "section": "2.2 Task Conditional Layer Normalization",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "Jason Baldridge, Luheng He, and Yuan Zhang. 2019. Paws: Paraphrase adversaries from word scrambling. In NAACL .",
+      "title": "Paws: Paraphrase adversaries from word scrambling",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "et al., 2019a ) 2) the question answering (QA) dataset BoolQ ( Clark et al., 2019a ) ; 3) the sentiment analysis datasets IMDB ( Maas et al., 2011 ) and Yelp Polarity ( Zhang et al., 2015 ) ; and 4) the paraphrase detection dataset PAWS ( Baldridge et al., 2019 ) ; 5) the question classification dataset TREC ( Li and Roth, 2002 ) .",
+          "marker": "Baldridge et al., 2019",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "Trapit Bansal, Rishikesh Jha, and Andrew McCallum. 2020. Learning to Few-Shot Learn Across Diverse Natural Language Classification Tasks. In COLING .",
+      "title": "Learning to Few-Shot Learn Across Diverse Natural Language Classification Tasks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Prior work also proposed meta-learning or Bayesian approaches to generate softmax layer parameters for new settings Bansal et al. (2020) ; Ponti et al. (2020) . Meta-learning approaches are notoriously slow to train. In addition, generating softmax parameters requires a substantially higher number of parameters, leaves the method unable to adapt the lower layers of the mode",
+          "marker": "Bansal et al. (2020)",
+          "section": "Hypernetworks and contextual parameter generation:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Ankur Bapna and Orhan Firat. 2019. Simple, scalable adaptation for neural machine translation. In EMNLP .",
+      "title": "Simple, scalable adaptation for neural machine translation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ns over both the T5 BASE model as well as adapters ( Houlsby et al., 2019 ) . To our knowledge, this is the first time that adapters have been successfully integrated into a state-of-the-art encoder-decoder model beyond machine translation Bapna and Firat (2019) , demonstrating that our method effectively balances sharing information across tasks while minimizing negative transfer.",
+          "marker": "Bapna and Firat (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "Christopher Clark, Kenton Lee, Ming-Wei Chang, Tom Kwiatkowski, Michael Collins, and Kristina Toutanova. 2019a. Boolq: Exploring the surprising difficulty of natural yes/no questions. In NAACL .",
+      "title": "Boolq: Exploring the surprising difficulty of natural yes/no questions",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "datasets. In particular, we consider 1) the natural language inference (NLI) datasets SciTail ( Khot et al., 2018 ) , and CB ( De Marneffe et al., 2019 ) from SuperGLUE ( Wang et al., 2019a ) 2) the question answering (QA) dataset BoolQ ( Clark et al., 2019a ) ; 3) the sentiment analysis datasets IMDB ( Maas et al., 2011 ) and Yelp Polarity ( Zhang et al., 2015 ) ; and 4) the paraphrase detection dataset PAWS ( Baldridge et al., 2019 ) ; 5) the question classification dataset TREC ( Li and Rot",
+          "marker": "Clark et al., 2019a",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "Kevin Clark, Minh-Thang Luong, Urvashi Khandelwal, Christopher D Manning, and Quoc Le. 2019b. Bam! born-again multi-task networks for natural language understanding. In ACL .",
+      "title": "Bam! born-again multi-task networks for natural language understanding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "fic fine-tuning. Concurrently with us, Tay et al. (2021) propose a multi-task learning method by training task-conditioned hyper networks; however, their method is 43x less parameter efficient compared to ours. In another line of research, Clark et al. (2019b) proposed to learn multi-task models with knowledge distillation. Houlsby et al. (2019) trained adapters for each task separately, keeping the model fixed. Stickland and Murray (2019) share the model parameters across tasks and introduce ta",
+          "marker": "Clark et al. (2019b)",
+          "section": "Multi-task learning:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "Alexis Conneau and Douwe Kiela. 2018. Senteval: An evaluation toolkit for universal sentence representations. In LREC .",
+      "title": "Senteval: An evaluation toolkit for universal sentence representations",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "ng respectively trained on the most similar GLUE task for initialization, i.e. MNLI for NLI, QNLI for QA, SST-2 for sentiment analysis, and QQP for paraphrase detection. Following prior evidence of positive transfer from NLI to other tasks Conneau and Kiela (2018) ; Yin et al. (2020) ; Phang et al. (2018) , we initialize the out-of-domain TREC from MNLI. We show the results of full fine-tuning of all model’s parameters, Adapters † \\dagger , and HyperFormer ++ 4 4 4 We finetune hypernetworks and task",
+          "marker": "Conneau and Kiela (2018)",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Marie-Catherine De Marneffe, Mandy Simons, and Judith Tonhauser. 2019. The commitmentbank: Investigating projection in naturally occurring discourse. In proceedings of Sinn und Bedeutung .",
+      "title": "The commitmentbank: Investigating projection in naturally occurring discourse",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": ", we assess how well a trained HyperFormer can generalize to new tasks. We evaluate performance on 5 tasks and 7 datasets. In particular, we consider 1) the natural language inference (NLI) datasets SciTail ( Khot et al., 2018 ) , and CB ( De Marneffe et al., 2019 ) from SuperGLUE ( Wang et al., 2019a ) 2) the question answering (QA) dataset BoolQ ( Clark et al., 2019a ) ; 3) the sentiment analysis datasets IMDB ( Maas et al., 2011 ) and Yelp Polarity ( Zhang et al., 2015 ) ; and 4) the paraphrase d",
+          "marker": "De Marneffe et al., 2019",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "Harm De Vries, Florian Strub, Jérémie Mary, Hugo Larochelle, Olivier Pietquin, and Aaron C Courville. 2017. Modulating early visual processing by language. In NeurIPS .",
+      "title": "Modulating early visual processing by language",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "To allow the layer normalization inside adapters to adapt to each task, inspired by Perez et al. (2018) ; De Vries et al. (2017) , we generate γ τ l \\bm{\\gamma^{l}_{\\tau}} , β τ l \\bm{\\beta^{l}_{\\tau}} via a hypernetwork as a function of task embeddings (§ 2.3 ).",
+          "marker": "De Vries et al. (2017)",
+          "section": "2.2 Task Conditional Layer Normalization",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. Bert: Pre-training of deep bidirectional transformers for language understanding. In NAACL .",
+      "title": "Bert: Pre-training of deep bidirectional transformers for language understanding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Transfer learning from pretrained large-scale language models yields state-of-the-art results in a variety of tasks ( Devlin et al., 2019 ; Radford et al., 2018 ; Liu et al., 2019b ) . As a highly expressive and abstract framework, Raffel et al. (2020) explored the landscape of transfer learning by converting text-based natural language processing (NLP) problems into a seque",
+          "marker": "Devlin et al., 2019",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "2019b ) . This benchmark covers multiple tasks of paraphrase detection (MRPC, QQP), sentiment classification (SST-2), natural language inference (MNLI, RTE, QNLI), and linguistic acceptability (CoLA). 2 2 2 Following Raffel et al. (2020) ; Devlin et al. (2019) , as a common practice, due to the adversarial nature of WNLI with respect to the training set, we do not experiment with WNLI. The original test sets are not publicly available, and following Zhang et al. (2021) , for datasets fewer than",
+          "marker": "Devlin et al. (2019)",
+          "section": "Datasets:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "David Ha, Andrew Dai, and Quoc V. Le. 2017. Hypernetworks. In ICLR .",
+      "title": "Hypernetworks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "To address this problem and to enable sharing information across tasks while reaping the benefits of adapter layers, as depicted in Figure 1 , we propose HyperFormer ++ , which employs a compact hypernetwork Ha et al. (2017) ; Oswald et al. (2020) shared across tasks and layers. The hypernetwork learns to generate task and layer-specific adapter parameters, conditioned on task and layer id embeddings. The hypernetwork is jointly learned between all tasks and i",
+          "marker": "Ha et al. (2017)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "In this work, we propose conditional adapter modules, in which we generate the adapters weights based on input task embeddings using shared hypernetworks ( Ha et al., 2017 ) , which capture information across tasks that can be used to positively transfer to other relevant tasks.",
+          "marker": "Ha et al., 2017",
+          "section": "2.1 Task Conditional Adapter Layers",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ation while being able to adapt to each individual task, we generate the parameters of task conditional adapter layers and layer normalization using hypernetworks. A hypernetwork is a network that generates the weights of another network ( Ha et al., 2017 ) .",
+          "marker": "Ha et al., 2017",
+          "section": "2.3 Task Conditioned Hypernetworks",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Our work is closely related to hypernetworks ( Ha et al., 2017 ) . In a continual learning setup, where tasks are learned sequentially, Oswald et al. (2020) proposed a task-conditioned hypernetwork to generate all the weights of the target model. Our method is substantially more efficient as we do not",
+          "marker": "Ha et al., 2017",
+          "section": "Hypernetworks and contextual parameter generation:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "Dan Hendrycks and Kevin Gimpel. 2016. Gaussian error linear units (gelus). arXiv preprint arXiv:1606.08415 .",
+      "title": "Gaussian error linear units (gelus)",
+      "arxiv_id": "1606.08415",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "onal adapter layer after each block before the skip connection. The conditional adapter layer A τ l A_{\\tau}^{l} for layer l l consists of a down-projection, D τ l ∈ R h × d \\bm{D_{\\tau}^{l}}\\in\\mathbb{R}^{h\\times d} , GeLU non-linearity ( Hendrycks and Gimpel, 2016 ) , and up-projection U τ l ∈ R d × h \\bm{U^{l}_{\\tau}}\\in\\mathbb{R}^{d\\times h} , where h h is the input dimension, and d d is the bottleneck dimension for the adapter layer, mathematically defined as:",
+          "marker": "Hendrycks and Gimpel, 2016",
+          "section": "2.1 Task Conditional Adapter Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzebski, Bruna Morrone, Quentin de Laroussilhe, Andrea Gesmundo, Mona Attariyan, and Sylvain Gelly. 2019. Parameter-efficient transfer learning for nlp. In ICML .",
+      "title": "Parameter-efficient transfer learning for nlp",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Figure 1: Left: Adapter integration in the T5 model. Right: Our HyperFormer adapter architecture. Following Houlsby et al. (2019) , we include adapter modules after the two feed-forward layers. The Adapter hypernetwork h A l h_{A}^{l} produces the weights ( U τ l \\bm{U_{\\tau}^{l}} and D τ l \\bm{D_{\\tau}^{l}} ) for task-specific adapter modules conditioned on an input",
+          "marker": "Houlsby et al. (2019)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "As an alternative to fine-tuning Howard and Ruder (2018) , adapter layers ( Houlsby et al., 2019 ) insert a small number of additional parameters per task into the model. During fine-tuning, only the adapter modules, layer normalizations, and parameters of the final classification layer are updated, while the original pretrained model",
+          "marker": "Houlsby et al., 2019",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "se the encoder-decoder T5 model ( Raffel et al., 2020 ) as the underlying model for our experiments and evaluate on the standard GLUE benchmark Wang et al. (2019b) . We achieve strong gains over both the T5 BASE model as well as adapters ( Houlsby et al., 2019 ) . To our knowledge, this is the first time that adapters have been successfully integrated into a state-of-the-art encoder-decoder model beyond machine translation Bapna and Firat (2019) , demonstrating that our method effectively balanc",
+          "marker": "Houlsby et al., 2019",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ure 1 , is to learn a parametric task embedding { I τ } τ = 1 T \\{\\bm{I_{\\tau}}\\}_{\\tau=1}^{T} for each task, and then feed these task embeddings to hypernetworks parameterized by ν \\bm{\\nu} that generate the task-specific adapter layers ( Houlsby et al., 2019 ) . We insert adapter modules within the layers of a pretrained model, making the final model of X ν ​ ( x τ i , θ , I τ ) \\mathcal{X}_{\\bm{\\nu}}(\\bm{x_{\\tau}^{i}},\\bm{\\theta},\\bm{I_{\\tau}}) parameterized by ν \\bm{\\nu} that computes the ou",
+          "marker": "Houlsby et al., 2019",
+          "section": "Problem formulation:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "work has shown that fine-tuning all parameters of the model can result in a sub-optimal solution, particularly for resource-limited datasets ( Peters et al., 2019 ) . As an alternative to fine-tuning all the model’s parameters, prior work Houlsby et al. (2019) ; Rebuffi et al. (2018) ; Stickland and Murray (2019) inserted small modules called adapter layers within layers of a pretrained model, as shown in Figure 1 . Adapters introduce no change to the structure or parameters of the original mode",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2.1 Task Conditional Adapter Layers",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Each layer of a transformer model consists of an attention block and a feed-forward block, each followed by a skip connection. Following Houlsby et al. (2019) , as depicted in Figure 1 , we introduce a conditional adapter layer after each block before the skip connection. The conditional adapter layer A τ l A_{\\tau}^{l} for layer l l consists of a down-projection, D τ l ∈ R h × d \\bm{D_{\\tau}^{l",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2.1 Task Conditional Adapter Layers",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "r normalizations. Our HyperFormer ++ ​ obtains a better score on average compared to full fine-tuning and Adapters † \\dagger ​​, while being more parameter-efficient. ♠: Our re-implementation of Raffel et al. (2020) , ❣: Applying method of Houlsby et al. (2019) on T5. Bold fonts indicate the best results in each block.",
+          "marker": "Houlsby et al. (2019)",
+          "section": "2.4 HyperFormer ++",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "t, we focus on the more realistic setting where we report the results on a single checkpoint with the highest average validation performance across all tasks. The hyperparameters are selected in the same manner. In contrast to prior work ( Houlsby et al., 2019 ) , we do not learn a separate output layer for each task but instead share a frozen output layer for all the tasks, which makes our setting more parameter-efficient than prior work and is an advantage of multi-task learning with encoder-d",
+          "marker": "Houlsby et al., 2019",
+          "section": "Experimental details:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We compare to the strong adapter baseline ( Houlsby et al., 2019 ) . Following Houlsby et al. (2019) , we add adapters modules for each task after the two feed-forward modules in each transformer block of the T5 model. As suggested in Houlsby et al. (2019) , we train the layer normalization parameters i",
+          "marker": "Houlsby et al., 2019",
+          "section": "Baselines:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We compare to the strong adapter baseline ( Houlsby et al., 2019 ) . Following Houlsby et al. (2019) , we add adapters modules for each task after the two feed-forward modules in each transformer block of the T5 model. As suggested in Houlsby et al. (2019) , we train the layer normalization parameters inside the T5 model, per task. We ref",
+          "marker": "Houlsby et al. (2019)",
+          "section": "Baselines:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We compare to the strong adapter baseline ( Houlsby et al., 2019 ) . Following Houlsby et al. (2019) , we add adapters modules for each task after the two feed-forward modules in each transformer block of the T5 model. As suggested in Houlsby et al. (2019) , we train the layer normalization parameters inside the T5 model, per task. We refer to this method as Adapters . We additionally propose a variant of this model, in which we share all layer normalization parameters (T5 and adapters) acro",
+          "marker": "Houlsby et al. (2019)",
+          "section": "Baselines:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Our variant of Adapters † \\dagger , which shares layer norms across tasks, outperforms prior work ( Houlsby et al., 2019 ) , which does not share such information (80.85 versus 79.53 for T5 SMALL and 85.83 versus 84.88 for T5 BASE ). This demonstrates that in encoder-decoder models such as T5 more sharing of information across tasks is beneficial.",
+          "marker": "Houlsby et al., 2019",
+          "section": "3.1 Results on the GLUE Benchmark",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "le parameters per task. Note that by keeping the output layer frozen for Adapters SMALL and Adapters BASE , they require 5.51 × 5.51\\times and 2.53 × 2.53\\times fewer parameters respectively compared to a direct application of prior work ( Houlsby et al., 2019 ) . Despite using more efficient baselines, compared to Adapters BASE , HyperFormer ++ BASE requires 3 × 3\\times fewer trainable parameters.",
+          "marker": "Houlsby et al., 2019",
+          "section": "3.1 Results on the GLUE Benchmark",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "The standard setting Houlsby et al. (2019) employs two adapters per layer for each task. Each adapter layer has 2 ​ h ​ d 2hd parameters for projection matrices ( U τ l \\bm{U_{\\tau}^{l}} and D τ l \\bm{D_{\\tau}^{l}} ) and 2 ​ h 2h parameters for the layer normalization. The total nu",
+          "marker": "Houlsby et al. (2019)",
+          "section": "Adapters parameters:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "method by training task-conditioned hyper networks; however, their method is 43x less parameter efficient compared to ours. In another line of research, Clark et al. (2019b) proposed to learn multi-task models with knowledge distillation. Houlsby et al. (2019) trained adapters for each task separately, keeping the model fixed. Stickland and Murray (2019) share the model parameters across tasks and introduce task-specific adapter parameters, which is more parameter-inefficient than our method.",
+          "marker": "Houlsby et al. (2019)",
+          "section": "Multi-task learning:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Similar to ( Houlsby et al., 2019 ) , adapter’s reduction factor needs to be set per dataset. Table 7 shows the validation performance of HyperFormer ++ ​ on the GLUE tasks for different adapters’ reduction factors. While the pattern may not be always consistent, generally",
+          "marker": "Houlsby et al., 2019",
+          "section": "Impact of adapter’s bottleneck size on the performance",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "Jeremy Howard and Sebastian Ruder. 2018. Universal Language Model Fine-tuning for Text Classification. In ACL .",
+      "title": "Universal Language Model Fine-tuning for Text Classification",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "As an alternative to fine-tuning Howard and Ruder (2018) , adapter layers ( Houlsby et al., 2019 ) insert a small number of additional parameters per task into the model. During fine-tuning, only the adapter modules, layer normalizations, and parameters of the final classification layer are upda",
+          "marker": "Howard and Ruder (2018)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "Tian Jin, Zhun Liu, Shengjia Yan, Alexandre Eichenberger, and Louis-Philippe Morency. 2020. Language to network: Conditional parameter adaptation with natural language descriptions. In ACL .",
+      "title": "Language to network: Conditional parameter adaptation with natural language descriptions",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "del. Our method is substantially more efficient as we do not generate all the weights of the target model but a very small number of parameters for adapter modules to allow the model to adapt to each individual task efficiently. Similarly, Jin et al. (2020) generate the full model from task-specific descriptions in different domains whereas we efficiently generate only small adapter modules for each task.",
+          "marker": "Jin et al. (2020)",
+          "section": "Hypernetworks and contextual parameter generation:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Tushar Khot, Ashish Sabharwal, and Peter Clark. 2018. Scitail: A textual entailment dataset from science question answering. In AAAI .",
+      "title": "Scitail: A textual entailment dataset from science question answering",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Finally, we assess how well a trained HyperFormer can generalize to new tasks. We evaluate performance on 5 tasks and 7 datasets. In particular, we consider 1) the natural language inference (NLI) datasets SciTail ( Khot et al., 2018 ) , and CB ( De Marneffe et al., 2019 ) from SuperGLUE ( Wang et al., 2019a ) 2) the question answering (QA) dataset BoolQ ( Clark et al., 2019a ) ; 3) the sentiment analysis datasets IMDB ( Maas et al., 2011 ) and Yelp Polarity ( Zhang et",
+          "marker": "Khot et al., 2018",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "Xin Li and Dan Roth. 2002. Learning question classifiers. In COLING .",
+      "title": "Learning question classifiers",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2002,
+      "contexts": [
+        {
+          "text": "al., 2019a ) ; 3) the sentiment analysis datasets IMDB ( Maas et al., 2011 ) and Yelp Polarity ( Zhang et al., 2015 ) ; and 4) the paraphrase detection dataset PAWS ( Baldridge et al., 2019 ) ; 5) the question classification dataset TREC ( Li and Roth, 2002 ) .",
+          "marker": "Li and Roth, 2002",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Xiaodong Liu, Pengcheng He, Weizhu Chen, and Jianfeng Gao. 2019a. Multi-task deep neural networks for natural language understanding. In ACL .",
+      "title": "Multi-task deep neural networks for natural language understanding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ing information between the different tasks and positive transfer to other related tasks. Specifically, when target datasets have limited training data, multi-task learning improves the performance compared to individually trained models ( Liu et al., 2019a ; Ratner et al., 2018 ) . However, multi-task fine-tuning can result in models underperforming on high-resource tasks due to constrained capacity Arivazhagan et al. (2019) ; McCann et al. (2018) . An additional issue with multi-task fine-t",
+          "marker": "Liu et al., 2019a",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "t requires addressing multiple challenges such as catastrophic forgetting, and handling disproportionate task sizes resulting in a model overfitting in low-resource tasks while underfitting in high-resource ones Arivazhagan et al. (2019) . Liu et al. (2019a) proposed Multi-Task Deep Neural Network (MTDNN) for learning from multiple NLU tasks. Although MTDNN obtains impressive results on GLUE, it applies multi-task learning as a form of pretraining followed by task-specific fine-tuning. Concurr",
+          "marker": "Liu et al. (2019a)",
+          "section": "Multi-task learning:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Mandar Joshi, Danqi Chen, Omer Levy, Mike Lewis, Luke Zettlemoyer, and Veselin Stoyanov. 2019b. Roberta: A robustly optimized bert pretraining approach. arXiv preprint arXiv:1907.11692 .",
+      "title": "Roberta: A robustly optimized bert pretraining approach",
+      "arxiv_id": "1907.11692",
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Transfer learning from pretrained large-scale language models yields state-of-the-art results in a variety of tasks ( Devlin et al., 2019 ; Radford et al., 2018 ; Liu et al., 2019b ) . As a highly expressive and abstract framework, Raffel et al. (2020) explored the landscape of transfer learning by converting text-based natural language processing (NLP) problems into a sequence-to-sequence format to train a unified m",
+          "marker": "Liu et al., 2019b",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "Andrew L. Maas, Raymond E. Daly, Peter T. Pham, Dan Huang, Andrew Y. Ng, and Christopher Potts. 2011. Learning word vectors for sentiment analysis. In ACL .",
+      "title": "Learning word vectors for sentiment analysis",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2011,
+      "contexts": [
+        {
+          "text": "rence (NLI) datasets SciTail ( Khot et al., 2018 ) , and CB ( De Marneffe et al., 2019 ) from SuperGLUE ( Wang et al., 2019a ) 2) the question answering (QA) dataset BoolQ ( Clark et al., 2019a ) ; 3) the sentiment analysis datasets IMDB ( Maas et al., 2011 ) and Yelp Polarity ( Zhang et al., 2015 ) ; and 4) the paraphrase detection dataset PAWS ( Baldridge et al., 2019 ) ; 5) the question classification dataset TREC ( Li and Roth, 2002 ) .",
+          "marker": "Maas et al., 2011",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "Bryan McCann, Nitish Shirish Keskar, Caiming Xiong, and Richard Socher. 2018. The natural language decathlon: Multitask learning as question answering. arXiv preprint arXiv:1806.08730 .",
+      "title": "The natural language decathlon: Multitask learning as question answering",
+      "arxiv_id": "1806.08730",
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "mance compared to individually trained models ( Liu et al., 2019a ; Ratner et al., 2018 ) . However, multi-task fine-tuning can result in models underperforming on high-resource tasks due to constrained capacity Arivazhagan et al. (2019) ; McCann et al. (2018) . An additional issue with multi-task fine-tuning is the potential for task interference or negative transfer , where achieving good performance on one task can hinder performance on another ( Wang et al., 2019c ) .",
+          "marker": "McCann et al. (2018)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Johannes Von Oswald, Christian Henning, João Sacramento, and Benjamin F Grewe. 2020. Continual learning with hypernetworks. In ICLR .",
+      "title": "Continual learning with hypernetworks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "To address this problem and to enable sharing information across tasks while reaping the benefits of adapter layers, as depicted in Figure 1 , we propose HyperFormer ++ , which employs a compact hypernetwork Ha et al. (2017) ; Oswald et al. (2020) shared across tasks and layers. The hypernetwork learns to generate task and layer-specific adapter parameters, conditioned on task and layer id embeddings. The hypernetwork is jointly learned between all tasks and is thus able to share in",
+          "marker": "Oswald et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Our work is closely related to hypernetworks ( Ha et al., 2017 ) . In a continual learning setup, where tasks are learned sequentially, Oswald et al. (2020) proposed a task-conditioned hypernetwork to generate all the weights of the target model. Our method is substantially more efficient as we do not generate all the weights of the target model but a very small number of parameters for adapte",
+          "marker": "Oswald et al. (2020)",
+          "section": "Hypernetworks and contextual parameter generation:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Ethan Perez, Florian Strub, Harm De Vries, Vincent Dumoulin, and Aaron Courville. 2018. Film: Visual reasoning with a general conditioning layer. In AAAI .",
+      "title": "Film: Visual reasoning with a general conditioning layer",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "To allow the layer normalization inside adapters to adapt to each task, inspired by Perez et al. (2018) ; De Vries et al. (2017) , we generate γ τ l \\bm{\\gamma^{l}_{\\tau}} , β τ l \\bm{\\beta^{l}_{\\tau}} via a hypernetwork as a function of task embeddings (§ 2.3 ).",
+          "marker": "Perez et al. (2018)",
+          "section": "2.2 Task Conditional Layer Normalization",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "Matthew E Peters, Sebastian Ruder, and Noah A Smith. 2019. To tune or not to tune? adapting pretrained representations to diverse tasks. In RepL4NLP .",
+      "title": "To tune or not to tune? adapting pretrained representations to diverse tasks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "Prior work has shown that fine-tuning all parameters of the model can result in a sub-optimal solution, particularly for resource-limited datasets ( Peters et al., 2019 ) . As an alternative to fine-tuning all the model’s parameters, prior work Houlsby et al. (2019) ; Rebuffi et al. (2018) ; Stickland and Murray (2019) inserted small modules called adapter layers within layers of a pretrained model, as sh",
+          "marker": "Peters et al., 2019",
+          "section": "2.1 Task Conditional Adapter Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "Jonas Pfeiffer, Andreas Rücklé, Clifton Poth, Aishwarya Kamath, Ivan Vulić, Sebastian Ruder, Kyunghyun Cho, and Iryna Gurevych. 2020. AdapterHub: A framework for adapting transformers. In EMNLP: System Demonstrations .",
+      "title": "AdapterHub: A framework for adapting transformers",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ations, and parameters of the final classification layer are updated, while the original pretrained model parameters remain frozen. Such task-specific adapters eliminate negative task interference by encapsulating task-specific information Pfeiffer et al. (2020) . However, so far there has not been an effective and parameter-efficient way to share information across multiple adapters to enable positive transfer to low-resource and related tasks.",
+          "marker": "Pfeiffer et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "Jason Phang, Thibault Févry, and Samuel R Bowman. 2018. Sentence encoders on stilts: Supplementary training on intermediate labeled-data tasks. arXiv preprint arXiv:1811.01088 .",
+      "title": "Sentence encoders on stilts: Supplementary training on intermediate labeled-data tasks",
+      "arxiv_id": "1811.01088",
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "E task for initialization, i.e. MNLI for NLI, QNLI for QA, SST-2 for sentiment analysis, and QQP for paraphrase detection. Following prior evidence of positive transfer from NLI to other tasks Conneau and Kiela (2018) ; Yin et al. (2020) ; Phang et al. (2018) , we initialize the out-of-domain TREC from MNLI. We show the results of full fine-tuning of all model’s parameters, Adapters † \\dagger , and HyperFormer ++ 4 4 4 We finetune hypernetworks and task embeddings parameters. We also tried only",
+          "marker": "Phang et al. (2018)",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "Emmanouil Antonios Platanios, Mrinmaya Sachan, Graham Neubig, and Tom Mitchell. 2018. Contextual parameter generation for universal neural machine translation. In EMNLP .",
+      "title": "Contextual parameter generation for universal neural machine translation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "In contemporaneous work, Üstün et al. (2020) proposed a multilingual dependency parsing method based on adapters and contextual parameter generator networks ( Platanios et al., 2018 ) where they generate adapter parameters conditioned on trained input language embeddings. Their study is limited to multilingual dependency parsing, while our work studies multi-task learning and applies to several tasks thanks to the gen",
+          "marker": "Platanios et al., 2018",
+          "section": "Hypernetworks and contextual parameter generation:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib29",
+      "raw": "Edoardo M Ponti, Ivan Vulić, Ryan Cotterell, Marinela Parovic, Roi Reichart, and Anna Korhonen. 2020. Parameter space factorization for zero-shot learning across tasks and languages. arXiv preprint arXiv:2001.11453 .",
+      "title": "Parameter space factorization for zero-shot learning across tasks and languages",
+      "arxiv_id": "2001.11453",
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Prior work also proposed meta-learning or Bayesian approaches to generate softmax layer parameters for new settings Bansal et al. (2020) ; Ponti et al. (2020) . Meta-learning approaches are notoriously slow to train. In addition, generating softmax parameters requires a substantially higher number of parameters, leaves the method unable to adapt the lower layers of the model, and restricts their",
+          "marker": "Ponti et al. (2020)",
+          "section": "Hypernetworks and contextual parameter generation:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib30",
+      "raw": "Alec Radford, Karthik Narasimhan, Tim Salimans, and Ilya Sutskever. 2018. Improving language understanding by generative pre-training.",
+      "title": "Improving language understanding by generative pre-training",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "Transfer learning from pretrained large-scale language models yields state-of-the-art results in a variety of tasks ( Devlin et al., 2019 ; Radford et al., 2018 ; Liu et al., 2019b ) . As a highly expressive and abstract framework, Raffel et al. (2020) explored the landscape of transfer learning by converting text-based natural language processing (NLP) problems into a sequence-to-sequence format",
+          "marker": "Radford et al., 2018",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib31",
+      "raw": "Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. 2020. Exploring the limits of transfer learning with a unified text-to-text transformer. JMLR .",
+      "title": "Exploring the limits of transfer learning with a unified text-to-text transformer",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "Transfer learning from pretrained large-scale language models yields state-of-the-art results in a variety of tasks ( Devlin et al., 2019 ; Radford et al., 2018 ; Liu et al., 2019b ) . As a highly expressive and abstract framework, Raffel et al. (2020) explored the landscape of transfer learning by converting text-based natural language processing (NLP) problems into a sequence-to-sequence format to train a unified model on several tasks simultaneously. Multi-task learning with pretraine",
+          "marker": "Raffel et al. (2020)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We use the encoder-decoder T5 model ( Raffel et al., 2020 ) as the underlying model for our experiments and evaluate on the standard GLUE benchmark Wang et al. (2019b) . We achieve strong gains over both the T5 BASE model as well as adapters ( Houlsby et al., 2019 ) . To our knowledge, this is th",
+          "marker": "Raffel et al., 2020",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "All of our models are built on top of the state-of-the-art T5 transformer model ( Raffel et al., 2020 ) . This model frames text-based language tasks as sequence-to-sequence problems. T5 consists of an encoder-decoder Transformer ( Vaswani et al., 2017 ) with minor modifications ( Raffel et al., 2020 ) . The model is trained simultaneously",
+          "marker": "Raffel et al., 2020",
+          "section": "Base model:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "state-of-the-art T5 transformer model ( Raffel et al., 2020 ) . This model frames text-based language tasks as sequence-to-sequence problems. T5 consists of an encoder-decoder Transformer ( Vaswani et al., 2017 ) with minor modifications ( Raffel et al., 2020 ) . The model is trained simultaneously on multiple tasks, obtaining state-of-the-art performance across a diverse set of tasks. We use the T5 framework as it enables training a universal model that interfaces with many language tasks. Our",
+          "marker": "Raffel et al., 2020",
+          "section": "Base model:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "proposed variant of adapters with shared layer normalizations. Our HyperFormer ++ ​ obtains a better score on average compared to full fine-tuning and Adapters † \\dagger ​​, while being more parameter-efficient. ♠: Our re-implementation of Raffel et al. (2020) , ❣: Applying method of Houlsby et al. (2019) on T5. Bold fonts indicate the best results in each block.",
+          "marker": "Raffel et al. (2020)",
+          "section": "2.4 HyperFormer ++",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Following Raffel et al. (2020) , we evaluate the performance of the models on the GLUE benchmark ( Wang et al., 2019b ) . This benchmark covers multiple tasks of paraphrase detection (MRPC, QQP), sentiment classification (SST-2), natural language inference (MNLI, RTE, Q",
+          "marker": "Raffel et al. (2020)",
+          "section": "Datasets:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "nchmark ( Wang et al., 2019b ) . This benchmark covers multiple tasks of paraphrase detection (MRPC, QQP), sentiment classification (SST-2), natural language inference (MNLI, RTE, QNLI), and linguistic acceptability (CoLA). 2 2 2 Following Raffel et al. (2020) ; Devlin et al. (2019) , as a common practice, due to the adversarial nature of WNLI with respect to the training set, we do not experiment with WNLI. The original test sets are not publicly available, and following Zhang et al. (2021) , f",
+          "marker": "Raffel et al. (2020)",
+          "section": "Datasets:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We use the HuggingFace implementation ( Wolf et al., 2020a ) of the T5 model Raffel et al. (2020) . We fine-tune all models with a constant learning rate of 0.0003 0.0003 and following Raffel et al. (2020) , we use 2 18 = 262144 2^{18}=262144 steps in all experiments. We save a checkpoint every 1000 1000 steps for all models (see also",
+          "marker": "Raffel et al. (2020)",
+          "section": "Experimental details:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We use the HuggingFace implementation ( Wolf et al., 2020a ) of the T5 model Raffel et al. (2020) . We fine-tune all models with a constant learning rate of 0.0003 0.0003 and following Raffel et al. (2020) , we use 2 18 = 262144 2^{18}=262144 steps in all experiments. We save a checkpoint every 1000 1000 steps for all models (see also § A ). Raffel et al. (2020) report the results based on the best checkpoint for each task independently. In",
+          "marker": "Raffel et al. (2020)",
+          "section": "Experimental details:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ine-tune all models with a constant learning rate of 0.0003 0.0003 and following Raffel et al. (2020) , we use 2 18 = 262144 2^{18}=262144 steps in all experiments. We save a checkpoint every 1000 1000 steps for all models (see also § A ). Raffel et al. (2020) report the results based on the best checkpoint for each task independently. In contrast, we focus on the more realistic setting where we report the results on a single checkpoint with the highest average validation performance across all",
+          "marker": "Raffel et al. (2020)",
+          "section": "Experimental details:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "1 / T p_{\\tau}^{1/T} where p τ = N τ ∑ i = 1 T N ​ τ p_{\\tau}=\\frac{N_{\\tau}}{\\sum_{i=1}^{T}N{\\tau}} and N τ N_{\\tau} is the number of training samples for the τ \\tau -th task. We did not experiment with more complex sampling strategies ( Raffel et al., 2020 ) or tuning of T T .",
+          "marker": "Raffel et al., 2020",
+          "section": "Sampling tasks:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We download all datasets from the HuggingFace Datasets library Wolf et al. (2020b) . Following Raffel et al. (2020) , we cast all datasets into a sequence-to-sequence format, and recast STS-B as a 21-class classification task by rounding its target scores to their nearest increment of 0.2.",
+          "marker": "Raffel et al. (2020)",
+          "section": "Data pre-processing:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib32",
+      "raw": "Alex Ratner, Braden Hancock, Jared Dunnmon, Roger Goldman, and Christopher Ré. 2018. Snorkel metal: Weak supervision for multi-task learning. In DEEM workshop .",
+      "title": "Snorkel metal: Weak supervision for multi-task learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "een the different tasks and positive transfer to other related tasks. Specifically, when target datasets have limited training data, multi-task learning improves the performance compared to individually trained models ( Liu et al., 2019a ; Ratner et al., 2018 ) . However, multi-task fine-tuning can result in models underperforming on high-resource tasks due to constrained capacity Arivazhagan et al. (2019) ; McCann et al. (2018) . An additional issue with multi-task fine-tuning is the potential",
+          "marker": "Ratner et al., 2018",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib33",
+      "raw": "Sylvestre-Alvise Rebuffi, Hakan Bilen, and Andrea Vedaldi. 2018. Efficient parametrization of multi-domain deep neural networks. In CVPR .",
+      "title": "Efficient parametrization of multi-domain deep neural networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "e-tuning all parameters of the model can result in a sub-optimal solution, particularly for resource-limited datasets ( Peters et al., 2019 ) . As an alternative to fine-tuning all the model’s parameters, prior work Houlsby et al. (2019) ; Rebuffi et al. (2018) ; Stickland and Murray (2019) inserted small modules called adapter layers within layers of a pretrained model, as shown in Figure 1 . Adapters introduce no change to the structure or parameters of the original model.",
+          "marker": "Rebuffi et al. (2018)",
+          "section": "2.1 Task Conditional Adapter Layers",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib34",
+      "raw": "Sebastian Ruder. 2017. An Overview of Multi-Task Learning in Deep Neural Networks . In arXiv preprint arXiv:1706.05098 .",
+      "title": "An Overview of Multi-Task Learning in Deep Neural Networks",
+      "arxiv_id": "1706.05098",
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "scape of transfer learning by converting text-based natural language processing (NLP) problems into a sequence-to-sequence format to train a unified model on several tasks simultaneously. Multi-task learning with pretrained language models Ruder (2017) is appealing for multiple reasons: 1) Training individual models per task results in higher computational costs, which hinders deployment and maintenance. These costs are substantially reduced by training a single model. 2) Fine-tuning the",
+          "marker": "Ruder (2017)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib35",
+      "raw": "Asa Cooper Stickland and Iain Murray. 2019. Bert and pals: Projected attention layers for efficient adaptation in multi-task learning. In ICML .",
+      "title": "Bert and pals: Projected attention layers for efficient adaptation in multi-task learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "of the model can result in a sub-optimal solution, particularly for resource-limited datasets ( Peters et al., 2019 ) . As an alternative to fine-tuning all the model’s parameters, prior work Houlsby et al. (2019) ; Rebuffi et al. (2018) ; Stickland and Murray (2019) inserted small modules called adapter layers within layers of a pretrained model, as shown in Figure 1 . Adapters introduce no change to the structure or parameters of the original model.",
+          "marker": "Stickland and Murray (2019)",
+          "section": "2.1 Task Conditional Adapter Layers",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ameter efficient compared to ours. In another line of research, Clark et al. (2019b) proposed to learn multi-task models with knowledge distillation. Houlsby et al. (2019) trained adapters for each task separately, keeping the model fixed. Stickland and Murray (2019) share the model parameters across tasks and introduce task-specific adapter parameters, which is more parameter-inefficient than our method.",
+          "marker": "Stickland and Murray (2019)",
+          "section": "Multi-task learning:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib36",
+      "raw": "Yi Tay, Zhe Zhao, Dara Bahri, Don Metzler, and Da-Cheng Juan. 2021. Hypergrid transformers: Towards a single model for multiple tasks. In ICLR .",
+      "title": "Hypergrid transformers: Towards a single model for multiple tasks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "-Task Deep Neural Network (MTDNN) for learning from multiple NLU tasks. Although MTDNN obtains impressive results on GLUE, it applies multi-task learning as a form of pretraining followed by task-specific fine-tuning. Concurrently with us, Tay et al. (2021) propose a multi-task learning method by training task-conditioned hyper networks; however, their method is 43x less parameter efficient compared to ours. In another line of research, Clark et al. (2019b) proposed to learn multi-task models",
+          "marker": "Tay et al. (2021)",
+          "section": "Multi-task learning:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib37",
+      "raw": "Ahmet Üstün, Arianna Bisazza, Gosse Bouma, and Gertjan van Noord. 2020. Udapter: Language adaptation for truly universal dependency parsing. In EMNLP .",
+      "title": "Udapter: Language adaptation for truly universal dependency parsing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "In contemporaneous work, Üstün et al. (2020) proposed a multilingual dependency parsing method based on adapters and contextual parameter generator networks ( Platanios et al., 2018 ) where they generate adapter parameters conditioned on trained input language embeddings. Their study",
+          "marker": "Üstün et al. (2020)",
+          "section": "Hypernetworks and contextual parameter generation:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib38",
+      "raw": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need. In NeurIPS .",
+      "title": "Attention is all you need",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "All of our models are built on top of the state-of-the-art T5 transformer model ( Raffel et al., 2020 ) . This model frames text-based language tasks as sequence-to-sequence problems. T5 consists of an encoder-decoder Transformer ( Vaswani et al., 2017 ) with minor modifications ( Raffel et al., 2020 ) . The model is trained simultaneously on multiple tasks, obtaining state-of-the-art performance across a diverse set of tasks. We use the T5 framework as it enables training a universal mo",
+          "marker": "Vaswani et al., 2017",
+          "section": "Base model:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib39",
+      "raw": "Tu Vu, Tong Wang, Tsendsuren Munkhdalai, Alessandro Sordoni, Adam Trischler, Andrew Mattarella-Micke, Subhransu Maji, and Mohit Iyyer. 2020. Exploring and predicting transferability across NLP tasks. In EMNLP .",
+      "title": "Exploring and predicting transferability across NLP tasks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "where z τ ∈ R t ′ \\bm{z_{\\tau}}\\in\\mathbb{R}^{t^{\\prime}} can be a learnable parameter or any pretrained task features ( Vu et al., 2020 ) , and the task projector network h I ( . ) h_{I}(.) learns a suitable compressed task embedding from input task features. In this work, we consider a parametric z τ \\bm{z_{\\tau}} to allow end-to-end training which is convenient in practi",
+          "marker": "Vu et al., 2020",
+          "section": "Learned task embedding:",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ompressed task embedding from input task features. In this work, we consider a parametric z τ \\bm{z_{\\tau}} to allow end-to-end training which is convenient in practice. 1 1 1 We ran some pilot experiments with pretrained task embeddings ( Vu et al., 2020 ) , but did not observe extra benefits.",
+          "marker": "Vu et al., 2020",
+          "section": "Learned task embedding:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib40",
+      "raw": "Alex Wang, Yada Pruksachatkun, Nikita Nangia, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel R Bowman. 2019a. Superglue: A stickier benchmark for general-purpose language understanding systems. In NeurIPS .",
+      "title": "Superglue: A stickier benchmark for general-purpose language understanding systems",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "an generalize to new tasks. We evaluate performance on 5 tasks and 7 datasets. In particular, we consider 1) the natural language inference (NLI) datasets SciTail ( Khot et al., 2018 ) , and CB ( De Marneffe et al., 2019 ) from SuperGLUE ( Wang et al., 2019a ) 2) the question answering (QA) dataset BoolQ ( Clark et al., 2019a ) ; 3) the sentiment analysis datasets IMDB ( Maas et al., 2011 ) and Yelp Polarity ( Zhang et al., 2015 ) ; and 4) the paraphrase detection dataset PAWS ( Baldridge et a",
+          "marker": "Wang et al., 2019a",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib41",
+      "raw": "Alex Wang, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel R. Bowman. 2019b. GLUE: A multi-task benchmark and analysis platform for natural language understanding. In ICLR .",
+      "title": "GLUE: A multi-task benchmark and analysis platform for natural language understanding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "We use the encoder-decoder T5 model ( Raffel et al., 2020 ) as the underlying model for our experiments and evaluate on the standard GLUE benchmark Wang et al. (2019b) . We achieve strong gains over both the T5 BASE model as well as adapters ( Houlsby et al., 2019 ) . To our knowledge, this is the first time that adapters have been successfully integrated into a state-of-the-art encoder-decoder model bey",
+          "marker": "Wang et al. (2019b)",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Following Raffel et al. (2020) , we evaluate the performance of the models on the GLUE benchmark ( Wang et al., 2019b ) . This benchmark covers multiple tasks of paraphrase detection (MRPC, QQP), sentiment classification (SST-2), natural language inference (MNLI, RTE, QNLI), and linguistic acceptability (CoLA). 2 2 2 Following Raffel et al. (2020) ; Devli",
+          "marker": "Wang et al., 2019b",
+          "section": "Datasets:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib42",
+      "raw": "Zirui Wang, Zihang Dai, Barnabás Póczos, and Jaime Carbonell. 2019c. Characterizing and avoiding negative transfer. In CVPR .",
+      "title": "Characterizing and avoiding negative transfer",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "ivazhagan et al. (2019) ; McCann et al. (2018) . An additional issue with multi-task fine-tuning is the potential for task interference or negative transfer , where achieving good performance on one task can hinder performance on another ( Wang et al., 2019c ) .",
+          "marker": "Wang et al., 2019c",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib43",
+      "raw": "Alex Warstadt, Amanpreet Singh, and Samuel R. Bowman. 2019. Neural network acceptability judgments. TACL .",
+      "title": "Neural network acceptability judgments",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "The T5 model prepends task-specific prefixes to the input sequence for conditioning. For instance, when training on CoLA ( Warstadt et al., 2019 ) , cola sentence: is prepended to each sample. Instead, we remove task prefixes and use task embeddings for conditioning.",
+          "marker": "Warstadt et al., 2019",
+          "section": "Removing task prefixes:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib44",
+      "raw": "Svante Wold, Kim Esbensen, and Paul Geladi. 1987. Principal component analysis. Chemometrics and intelligent laboratory systems .",
+      "title": "Principal component analysis",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1987,
+      "contexts": [
+        {
+          "text": "bout the relations between different tasks, we visualize the learned task embeddings for the models trained with the largest number of samples in Table 1 and 2 . Figure 3 illustrates the 2D vector projections of task embeddings using PCA ( Wold et al., 1987 ) . Interestingly, the observed groupings correspond to similar tasks. This shows that learned task embeddings by HyperFormer ++ BASE are meaningful. For CB, an NLI dataset despite being initialized from MNLI, after few-shot training the t",
+          "marker": "Wold et al., 1987",
+          "section": "4.4 Visualization of Task Embeddings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib45",
+      "raw": "Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue, Anthony Moi, Pierric Cistac, Tim Rault, Rémi Louf, Morgan Funtowicz, Joe Davison, Sam Shleifer, Patrick von Platen, Clara Ma, Yacine Jernite, Julien Plu, Canwen Xu, Teven Le Scao, Sylvain Gugger, Mariama Drame, Quentin Lhoest, and Alexander M. Rush. 2020a. Transformers: State-of-the-art natural language processing. In EMNLP: System Demonstrations .",
+      "title": "Transformers: State-of-the-art natural language processing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "We use the HuggingFace implementation ( Wolf et al., 2020a ) of the T5 model Raffel et al. (2020) . We fine-tune all models with a constant learning rate of 0.0003 0.0003 and following Raffel et al. (2020) , we use 2 18 = 262144 2^{18}=262144 steps in all experiments. We save a checkpoint every 10",
+          "marker": "Wolf et al., 2020a",
+          "section": "Experimental details:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib46",
+      "raw": "Thomas Wolf, Quentin Lhoest, Patrick von Platen, Yacine Jernite, Mariama Drame, Julien Plu, Julien Chaumond, Clement Delangue, Clara Ma, Abhishek Thakur, Suraj Patil, Joe Davison, Teven Le Scao, Victor Sanh, Canwen Xu, Nicolas Patry, Angie McMillan-Major, Simon Brandeis, Sylvain Gugger, François Lagunas, Lysandre Debut, Morgan Funtowicz, Anthony Moi, Sasha Rush, Philipp Schmidd, Pierric Cistac, Victor Muštar, Jeff Boudier, and Anna Tordjmann. 2020b. Datasets. GitHub. Note: https://github.com/huggingface/datasets .",
+      "title": "Datasets",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "We download all datasets from the HuggingFace Datasets library Wolf et al. (2020b) . Following Raffel et al. (2020) , we cast all datasets into a sequence-to-sequence format, and recast STS-B as a 21-class classification task by rounding its target scores to their nearest increment of 0.2.",
+          "marker": "Wolf et al. (2020b)",
+          "section": "Data pre-processing:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib47",
+      "raw": "Wenpeng Yin, Nazneen Fatema Rajani, Dragomir Radev, Richard Socher, and Caiming Xiong. 2020. Universal natural language processing with limited annotations: Try few-shot textual entailment as a start. In EMNLP .",
+      "title": "Universal natural language processing with limited annotations: Try few-shot textual entailment as a start",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "the most similar GLUE task for initialization, i.e. MNLI for NLI, QNLI for QA, SST-2 for sentiment analysis, and QQP for paraphrase detection. Following prior evidence of positive transfer from NLI to other tasks Conneau and Kiela (2018) ; Yin et al. (2020) ; Phang et al. (2018) , we initialize the out-of-domain TREC from MNLI. We show the results of full fine-tuning of all model’s parameters, Adapters † \\dagger , and HyperFormer ++ 4 4 4 We finetune hypernetworks and task embeddings paramete",
+          "marker": "Yin et al. (2020)",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib48",
+      "raw": "Tianyi Zhang, Felix Wu, Arzoo Katiyar, Kilian Q Weinberger, and Yoav Artzi. 2021. Revisiting few-sample bert fine-tuning. In ICLR .",
+      "title": "Revisiting few-sample bert fine-tuning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2021,
+      "contexts": [
+        {
+          "text": "ng Raffel et al. (2020) ; Devlin et al. (2019) , as a common practice, due to the adversarial nature of WNLI with respect to the training set, we do not experiment with WNLI. The original test sets are not publicly available, and following Zhang et al. (2021) , for datasets fewer than 10K samples (RTE, MRPC, STS-B, CoLA), we divide the original validation set in half, using one half for validation and the other for the test. For the other larger datasets, we split 1k samples from the training s",
+          "marker": "Zhang et al. (2021)",
+          "section": "Datasets:",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib49",
+      "raw": "Xiang Zhang, Junbo Zhao, and Yann Lecun. 2015. Character-level convolutional networks for text classification. In NeurIPS .",
+      "title": "Character-level convolutional networks for text classification",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "l., 2018 ) , and CB ( De Marneffe et al., 2019 ) from SuperGLUE ( Wang et al., 2019a ) 2) the question answering (QA) dataset BoolQ ( Clark et al., 2019a ) ; 3) the sentiment analysis datasets IMDB ( Maas et al., 2011 ) and Yelp Polarity ( Zhang et al., 2015 ) ; and 4) the paraphrase detection dataset PAWS ( Baldridge et al., 2019 ) ; 5) the question classification dataset TREC ( Li and Roth, 2002 ) .",
+          "marker": "Zhang et al., 2015",
+          "section": "3.2 Few-shot Domain Transfer",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "fbfd745114f0ba1fbc8b2c57017b4ccff6fb892c5d93890cf5810210f3ed707c",
+  "material_identity_proof": "versioned_article_navigation"
+}

@@ -1,0 +1,584 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "1902.01543",
+  "doi": "10.1145/3290688.3290711",
+  "title": "Window-based Streaming Graph Partitioning Algorithm",
+  "abstract": "In the recent years, the scale of graph datasets has increased to such a degree that a single machine is not capable of efficiently processing large graphs. Thereby, efficient graph partitioning is necessary for those large graph applications. Traditional graph partitioning generally loads the whole graph data into the memory before performing partitioning; this is not only a time consuming task but it also creates memory bottlenecks. These issues of memory limitation and enormous time complexity can be resolved using stream-based graph partitioning. A streaming graph partitioning algorithm reads vertices once and assigns that vertex to a partition accordingly. This is also called an one-pass algorithm. This paper proposes an efficient window-based streaming graph partitioning algorithm called WStream. The WStream algorithm is an edge-cut partitioning algorithm, which distributes a vertex among the partitions. Our results suggest that the WStream algorithm is able to partition large graph data efficiently while keeping the load balanced across different partitions, and communication to a minimum. Evaluation results with real workloads also prove the effectiveness of our proposed algorithm, and it achieves a significant reduction in load imbalance and edge-cut with different ranges of dataset.",
+  "first_date": "2019-02-05",
+  "date_source": "https://arxiv.org/abs/1902.01543v1",
+  "version_url": "https://arxiv.org/html/1902.01543v1",
+  "provenance": [
+    "1d0da949a24e78efa97ed3d342e4fed1d7cb2a5f08fe2a0b37804445c46ba010",
+    "dbdb9a658e089c3fefe4c5029a6453552456df7526a9cae0fa8f7c09fbad5f9f"
+  ],
+  "arxiv_first_date": "2019-02-05",
+  "abstract_date": "2019-02-05",
+  "evidence_version": "1902.01543v1",
+  "submission_versions": [
+    "1"
+  ],
+  "first_public_date": "2019-02-05",
+  "eligible": true,
+  "id": "1902.01543",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "B. Zheng, H. Su, W. Hua, K. Zheng, X. Zhou, and G. Li. Efficient clue-based route search on road networks. IEEE Transactions on Knowledge and Data Engineering , 29(9):1846–1859, Sept 2017.",
+      "title": "Efficient clue-based route search on road networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1846,
+      "contexts": [
+        {
+          "text": "of graph data is becoming larger and the trend will continue to grow rapidly with the emergence of different applications (e.g. web-graph, social networks, road networks and biological networks) that deal with massive inter-connectivity [ 1 ] . Consequently, most real-world applications require distributed computation due to the emergence of these large graphs. To complete the distributed computation of any application, we need to partition an entire graph across machines in",
+          "marker": "1",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Grzegorz Malewicz, Matthew H. Austern, Aart J.C Bik, James C. Dehnert, Ilan Horn, Naty Leiser, and Grzegorz Czajkowski. Pregel: A system for large-scale graph processing. In Proceedings of the 2010 ACM SIGMOD International Conference on Management of Data , SIGMOD ’10, pages 135–146, New York, NY, USA, 2010. ACM.",
+      "title": "Pregel: A system for large-scale graph processing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "In traditional graph partitioning [ 2 , 3 ] , the entire graph must be loaded into memory for partitioning and processing. This potentially requires huge storage/memory capacities due to the large-scale of the data, which in some cases may increase continuously over time. Cons",
+          "marker": "2",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "D. A. Bader and K. Madduri. Snap, small-world network analysis and partitioning: An open-source parallel graph framework for the exploration of large-scale networks. In 2008 IEEE International Symposium on Parallel and Distributed Processing , pages 1–12, 2008.",
+      "title": "Snap, small-world network analysis and partitioning: An open-source parallel graph framework for the exploration of large-scale networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2008,
+      "contexts": [
+        {
+          "text": "In traditional graph partitioning [ 2 , 3 ] , the entire graph must be loaded into memory for partitioning and processing. This potentially requires huge storage/memory capacities due to the large-scale of the data, which in some cases may increase continuously over time. Conseque",
+          "marker": "3",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "Isabelle Stanton and Gabriel Kliot. Streaming graph partitioning for large distributed graphs. In Proceedings of the 18th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , KDD ’12, pages 1222–1230, New York, NY, USA, 2012. ACM.",
+      "title": "Streaming graph partitioning for large distributed graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "volving graph datasets. The streaming partitioning technique is also known as a single pass algorithm, as the data can be seen only once in this partitioning algorithm. The streaming graph partitioning algorithm was introduced by Stanton [ 4 ] . It aims to provide efficient graph processing by reducing memory bottlenecks by allocating the graph data as it arrives rather than loading the entire graph into memory. It was a welcomed approach, as graph datasets are rapidly growing",
+          "marker": "4",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Several studies have been conducted on streaming graph partitioning [ 4 , 5 , 6 , 7 , 8 ] , however, many of the studies use a synthetic dataset to evaluate algorithm performance rather than real-world graphs. The studies also assume that the graphs are already localized on the disk and the stream of data will",
+          "marker": "4",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "the communication cost for query processing. A workload streaming partitioning technique [ 18 ] was proposed to reduce inter-partition network communication. This technique is based on a well-known streaming graph partitioning heuristic [ 4 ] that allocates vertices according to the maximum number of edges of a vertex in a partition. The technique overcame a few issues faced by previous algorithms, for example, inter-partition traversals when executing and pattern matching qu",
+          "marker": "4",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Stanton [ 4 ] proposed a few heuristics for partitioning a large-scale graph in a streaming manner. Linear Deterministic Greedy (LDG) was the best performing heuristic of those heuristics. This algorithm is a Greedy heuristic, which is linear. It has",
+          "marker": "4",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "hm is a well established streaming graph partitioning algorithm and is a state-of-the-art one-pass edge-cut partitioning algorithm. Therefore, in this study, we compared our one-pass edge-cut partitioning algorithm with the LDG algorithm [ 4 ] .",
+          "marker": "4",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Algorithm Features Vertex-cut Edge-cut Distributed Window based Linear Deterministic Greedy(LDG) [ 4 ] No Yes Yes No Natural Graph Factorization [ 6 ] Yes No Yes No LOOM [ 18 ] No Yes Yes No STINGER [ 16 ] No Yes No No Planted Partition [ 17 ] No Yes No No HDRF [ 11 ] Yes No Yes No HoVerCut [ 13 ] Yes No Yes Yes Vertex Migration [ 8 ] No",
+          "marker": "4",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "We implemented our proposed WStream algorithm and the LDG algorithm [ 4 ] by using JAVA programming language. We then compared these two algorithms by using two synthetic and five real-world graph datasets. Three performance metrics are used in this comparison. We also use the METIS graph partitioning algorith",
+          "marker": "4",
+          "section": "4.1 Experimental Settings",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "In this evaluation, we also compared the performance of our algorithm with the best streaming graph partitioning heuristic currently in the field, the LDG algorithm [ 4 ] . This algorithm employs a state-of-the-art streaming graph partitioning technique. A few studies have been done on streaming graph partitioning, however, most have not used the one-pass streaming in their implementation. The LDG algorit",
+          "marker": "4",
+          "section": "4.4 Evaluation Scenario",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "f the different datasets using different scenarios such as a different number of stream windows, a different number of partitions and different balancing parameters. We also compare our evaluated results with a state-of-the-art algorithm [ 4 ] for streaming graph partitioning.",
+          "marker": "4",
+          "section": "5 Results Analysis",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Isabelle Stanton. Streaming balanced graph partitioning algorithms for random graphs. In Proceedings of the Twenty-fifth Annual ACM-SIAM Symposium on Discrete Algorithms , SODA ’14, pages 1287–1301, Philadelphia, PA, USA, 2014. Society for Industrial and Applied Mathematics.",
+      "title": "Society for Industrial and Applied Mathematics",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "Several studies have been conducted on streaming graph partitioning [ 4 , 5 , 6 , 7 , 8 ] , however, many of the studies use a synthetic dataset to evaluate algorithm performance rather than real-world graphs. The studies also assume that the graphs are already localized on the disk and the stream of data will be",
+          "marker": "5",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "Amr Ahmed, Nino Shervashidze, Shravan Narayanamurthy, Vanja Josifovski, and Alexander J. Smola. Distributed large-scale natural graph factorization. In Proceedings of the 22Nd International Conference on World Wide Web , WWW ’13, pages 37–48, New York, NY, USA, 2013. ACM.",
+      "title": "Distributed large-scale natural graph factorization",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "Several studies have been conducted on streaming graph partitioning [ 4 , 5 , 6 , 7 , 8 ] , however, many of the studies use a synthetic dataset to evaluate algorithm performance rather than real-world graphs. The studies also assume that the graphs are already localized on the disk and the stream of data will be in a",
+          "marker": "6",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Algorithm Features Vertex-cut Edge-cut Distributed Window based Linear Deterministic Greedy(LDG) [ 4 ] No Yes Yes No Natural Graph Factorization [ 6 ] Yes No Yes No LOOM [ 18 ] No Yes Yes No STINGER [ 16 ] No Yes No No Planted Partition [ 17 ] No Yes No No HDRF [ 11 ] Yes No Yes No HoVerCut [ 13 ] Yes No Yes Yes Vertex Migration [ 8 ] No Yes Yes No",
+          "marker": "6",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "Charalampos Tsourakakis, Christos Gkantsidis, Bozidar Radunovic, and Milan Vojnovic. Fennel: Streaming graph partitioning for massive scale graphs. In Proceedings of the 7th ACM International Conference on Web Search and Data Mining , WSDM ’14, pages 333–342, New York, NY, USA, 2014. ACM.",
+      "title": "Fennel: Streaming graph partitioning for massive scale graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "Several studies have been conducted on streaming graph partitioning [ 4 , 5 , 6 , 7 , 8 ] , however, many of the studies use a synthetic dataset to evaluate algorithm performance rather than real-world graphs. The studies also assume that the graphs are already localized on the disk and the stream of data will be in a par",
+          "marker": "7",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "A. Abdolrashidi and L. Ramaswamy. Continual and cost-effective partitioning of dynamic graphs for optimizing big graph processing systems. In 2016 IEEE International Congress on Big Data (BigData Congress) , pages 18–25, 2016.",
+      "title": "Continual and cost-effective partitioning of dynamic graphs for optimizing big graph processing systems",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Several studies have been conducted on streaming graph partitioning [ 4 , 5 , 6 , 7 , 8 ] , however, many of the studies use a synthetic dataset to evaluate algorithm performance rather than real-world graphs. The studies also assume that the graphs are already localized on the disk and the stream of data will be in a particu",
+          "marker": "8",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "DG) [ 4 ] No Yes Yes No Natural Graph Factorization [ 6 ] Yes No Yes No LOOM [ 18 ] No Yes Yes No STINGER [ 16 ] No Yes No No Planted Partition [ 17 ] No Yes No No HDRF [ 11 ] Yes No Yes No HoVerCut [ 13 ] Yes No Yes Yes Vertex Migration [ 8 ] No Yes Yes No",
+          "marker": "8",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Brian W. Kernighan and S. Lin. An efficient heuristic procedure for partitioning graphs. The Bell System Technical Journal , 49:291–307, 1970 1970.",
+      "title": "An efficient heuristic procedure for partitioning graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1970,
+      "contexts": [
+        {
+          "text": "ecause the graph loader or partitioner does the partitioning task while receiving the graph data in a streaming manner. A near-optimal traditional graph partitioning algorithm called METIS was proposed in the early graph-partitioning era [ 9 ] . METIS is the de facto standard for near-optimal partitioning in distributed graph partitioning. METIS can reduce the communication costs among distributed machines despite having a lengthy processing time for small graphs. However, MET",
+          "marker": "9",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "n distributed graph partitioning. METIS can reduce the communication costs among distributed machines despite having a lengthy processing time for small graphs. However, METIS is not suitable for processing medium or large graph datasets [ 9 ] .",
+          "marker": "9",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "R. Wang and K. Chiu. A stream partitioning approach to processing large scale distributed graph datasets. In 2013 IEEE International Conference on Big Data , pages 537–542, 2013.",
+      "title": "A stream partitioning approach to processing large scale distributed graph datasets",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "A scalable streaming partitioning approach was proposed by Wang and Chiu [ 10 ] with the aim of achieving a low complexity system. This partitioning technique aim to reduce the number of edges between partitions, and consequently reduces the communication cost of query processing. A streaming vertex-cut partitioning",
+          "marker": "10",
+          "section": "2.1 Vertex-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ult, it achieved negligible computational cost and it significantly improved the partition quality. Wang and Chiu proposed a scalable streaming partitioning approach, aiming to achieve a low complexity system. This partitioning technique [ 10 ] aims to reduce the edges between partitions, and thus reduce the communication cost for query processing. A workload streaming partitioning technique [ 18 ] was proposed to reduce inter-partition network communication. This technique is",
+          "marker": "10",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Fabio Petroni, Leonardo Querzoni, Khuzaima Daudjee, Shahin Kamali, and Giorgio Iacoboni. Hdrf: Stream-based partitioning for power-law graphs. In Proceedings of the 24th ACM International on Conference on Information and Knowledge Management , CIKM ’15, pages 243–252, New York, NY, USA, 2015. ACM.",
+      "title": "Hdrf: Stream-based partitioning for power-law graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "aim to reduce the number of edges between partitions, and consequently reduces the communication cost of query processing. A streaming vertex-cut partitioning algorithm, High Degree Replicated First (HDRF), was proposed by Petroni et al. [ 11 ] to utilise the vertex characteristics. The study used a Greedy vertex-cut approach, in which the high-degree (number of edges of a vertex) vertices replicate first to minimize and avoid unnecessary vertex replication. This algorithm achi",
+          "marker": "11",
+          "section": "2.1 Vertex-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "x-cut Edge-cut Distributed Window based Linear Deterministic Greedy(LDG) [ 4 ] No Yes Yes No Natural Graph Factorization [ 6 ] Yes No Yes No LOOM [ 18 ] No Yes Yes No STINGER [ 16 ] No Yes No No Planted Partition [ 17 ] No Yes No No HDRF [ 11 ] Yes No Yes No HoVerCut [ 13 ] Yes No Yes Yes Vertex Migration [ 8 ] No Yes Yes No",
+          "marker": "11",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Yucheng Low, Danny Bickson, Joseph Gonzalez, Carlos Guestrin, Aapo Kyrola, and Joseph M. Hellerstein. Distributed graphlab: A framework for machine learning and data mining in the cloud. Proc. VLDB Endow. , 5(8):716–727, 2012.",
+      "title": "Distributed graphlab: A framework for machine learning and data mining in the cloud",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "h the high-degree (number of edges of a vertex) vertices replicate first to minimize and avoid unnecessary vertex replication. This algorithm achieved a significant improvement in stream-based partitioning compared to previous algorithms [ 12 ] . HDRF achieves nearly 2x the speedup than traditional Greedy placement and almost three times faster than using a constrained solution. Sajjad et al. proposed a scalable streaming graph partitioning technique called HoVerCut [ 13 ] , wh",
+          "marker": "12",
+          "section": "2.1 Vertex-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "H. P. Sajjad, A. H. Payberah, F. Rahimian, V. Vlassov, and S. Haridi. Boosting vertex-cut partitioning for streaming graphs. In 2016 IEEE International Congress on Big Data (BigData Congress) , pages 1–8, June 2016.",
+      "title": "Boosting vertex-cut partitioning for streaming graphs",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "thms [ 12 ] . HDRF achieves nearly 2x the speedup than traditional Greedy placement and almost three times faster than using a constrained solution. Sajjad et al. proposed a scalable streaming graph partitioning technique called HoVerCut [ 13 ] , which provided horizontal and vertical scalability for the graph partitioning system. HoVerCut used multi-threading with a windowing technique to share incoming edges between the threads. However, in that the window that contains the e",
+          "marker": "13",
+          "section": "2.1 Vertex-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "dow based Linear Deterministic Greedy(LDG) [ 4 ] No Yes Yes No Natural Graph Factorization [ 6 ] Yes No Yes No LOOM [ 18 ] No Yes Yes No STINGER [ 16 ] No Yes No No Planted Partition [ 17 ] No Yes No No HDRF [ 11 ] Yes No Yes No HoVerCut [ 13 ] Yes No Yes Yes Vertex Migration [ 8 ] No Yes Yes No",
+          "marker": "13",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "Joseph E. Gonzalez, Yucheng Low, Haijie Gu, Danny Bickson, and Carlos Guestrin. Powergraph: Distributed graph-parallel computation on natural graphs. In Proceedings of the 10th USENIX Conference on Operating Systems Design and Implementation , OSDI’12, pages 17–30, Berkeley, CA, USA, 2012. USENIX Association.",
+      "title": "USENIX Association",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2012,
+      "contexts": [
+        {
+          "text": "Real-world graphs, for example, social networks, typically follow a power-law degree distribution. Partitioning power-law graphs is very difficult. PowerGraph [ 14 ] aims to reduce inter-partition communication by computing edges over vertices of power-law graphs. It follows the GAS (Gather, Apply, and Scatter) model and uses a vertex-cut partitioning technique. It distributes replicas of vertices in",
+          "marker": "14",
+          "section": "2.1 Vertex-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "Cong Xie, Wu-Jun Li, and Zhihua Zhang. S-powergraph: Streaming graph partitioning for natural graphs by vertex-cut. CoRR , abs/1511.02586, 2015.",
+      "title": "S-powergraph: Streaming graph partitioning for natural graphs by vertex-cut",
+      "arxiv_id": "1511.02586",
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "Another variant of PowerGraph streaming partitioning was proposed by Xie et al [ 15 ] called S-PowerGraph. S-PowerGraph also used vertex-cut partitioning. This method is suitable for partitioning skewed natural graphs and was found to outperform algorithms in previous studies with regard to the acceptable imbalance factor",
+          "marker": "15",
+          "section": "2.1 Vertex-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "Jason Riedy and David A. Bader. Massive streaming data analytics: A graph-based approach. XRDS , 19(3):37–43, 2013.",
+      "title": "Massive streaming data analytics: A graph-based approach",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "STINGER [ 16 ] , a framework to analyze streaming graph structured data, was proposed to facilitate portability, productivity, and performance for the research and development of big data. Its motivation was based on contemporary issues, which can be f",
+          "marker": "16",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Algorithm Features Vertex-cut Edge-cut Distributed Window based Linear Deterministic Greedy(LDG) [ 4 ] No Yes Yes No Natural Graph Factorization [ 6 ] Yes No Yes No LOOM [ 18 ] No Yes Yes No STINGER [ 16 ] No Yes No No Planted Partition [ 17 ] No Yes No No HDRF [ 11 ] Yes No Yes No HoVerCut [ 13 ] Yes No Yes Yes Vertex Migration [ 8 ] No Yes Yes No",
+          "marker": "16",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Charalampos Tsourakakis. Streaming graph partitioning in the planted partition model. In Proceedings of the 2015 ACM on Conference on Online Social Networks , COSN ’15, pages 27–35, New York, NY, USA, 2015. ACM.",
+      "title": "Streaming graph partitioning in the planted partition model",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "wn as the dynamic spatio-temporal graph problem. STINGER supports insertion and deletion of edges from scale-free graphs. Consequently, it allows fast query processing. Another streaming partitioning algorithm was proposed by Tsourakakis [ 17 ] called the planted partition model. This model uses higher length walks for graph partitioning. As a result, it achieved negligible computational cost and it significantly improved the partition quality. Wang and Chiu proposed a scalable",
+          "marker": "17",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Algorithm Features Vertex-cut Edge-cut Distributed Window based Linear Deterministic Greedy(LDG) [ 4 ] No Yes Yes No Natural Graph Factorization [ 6 ] Yes No Yes No LOOM [ 18 ] No Yes Yes No STINGER [ 16 ] No Yes No No Planted Partition [ 17 ] No Yes No No HDRF [ 11 ] Yes No Yes No HoVerCut [ 13 ] Yes No Yes Yes Vertex Migration [ 8 ] No Yes Yes No",
+          "marker": "17",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "Hugo Firth and Paolo Missier. Workload-aware streaming graph partitioning.",
+      "title": "Workload-aware streaming graph partitioning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": null,
+      "contexts": [
+        {
+          "text": "approach, aiming to achieve a low complexity system. This partitioning technique [ 10 ] aims to reduce the edges between partitions, and thus reduce the communication cost for query processing. A workload streaming partitioning technique [ 18 ] was proposed to reduce inter-partition network communication. This technique is based on a well-known streaming graph partitioning heuristic [ 4 ] that allocates vertices according to the maximum number of edges of a vertex in a partitio",
+          "marker": "18",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Algorithm Features Vertex-cut Edge-cut Distributed Window based Linear Deterministic Greedy(LDG) [ 4 ] No Yes Yes No Natural Graph Factorization [ 6 ] Yes No Yes No LOOM [ 18 ] No Yes Yes No STINGER [ 16 ] No Yes No No Planted Partition [ 17 ] No Yes No No HDRF [ 11 ] Yes No Yes No HoVerCut [ 13 ] Yes No Yes Yes Vertex Migration [ 8 ] No Yes Yes No",
+          "marker": "18",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Joel Nishimura and Johan Ugander. Restreaming graph partitioning: Simple versatile algorithms for advanced balancing. In Proceedings of the 19th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , KDD ’13, pages 1106–1114, New York, NY, USA, 2013. ACM.",
+      "title": "Restreaming graph partitioning: Simple versatile algorithms for advanced balancing",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "A re-streaming algorithm [ 19 ] proposed by Nishimura et al. considered the scenario where the same datasets routinely streamed. This re-streaming technique performed well when same datasets repeatedly comes over in an application. However, drawback of this study is it",
+          "marker": "19",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "F. Rahimian, A. H. Payberah, S. Girdzijauskas, M. Jelasity, and S. Haridi. Ja-be-ja: A distributed algorithm for balanced graph partitioning. In 2013 IEEE 7th International Conference on Self-Adaptive and Self-Organizing Systems , pages 51–60, Sept 2013.",
+      "title": "Ja-be-ja: A distributed algorithm for balanced graph partitioning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "A distributed vertex swapping technique called Ja-be-ja [ 20 ] was proposed by Rahiman et al. this vertices swapping technique made uses to reduce the communication. Ja-be-ja was built based local search and Simulated Annealing(SA) method. SA method uses the statistical mechanism which is not suitab",
+          "marker": "20",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "Roy D. Williams. Performance of dynamic load balancing algorithms for unstructured mesh calculations. Concurrency: Pract. Exper. , 3(5):457–481, October 1991.",
+      "title": "Performance of dynamic load balancing algorithms for unstructured mesh calculations",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1991,
+      "contexts": [
+        {
+          "text": "t al. this vertices swapping technique made uses to reduce the communication. Ja-be-ja was built based local search and Simulated Annealing(SA) method. SA method uses the statistical mechanism which is not suitable for the sparse network [ 21 ]",
+          "marker": "21",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "Matei Zaharia, Mosharaf Chowdhury, Michael J. Franklin, Scott Shenker, and Ion Stoica. Spark: Cluster computing with working sets. In Proceedings of the 2Nd USENIX Conference on Hot Topics in Cloud Computing , HotCloud’10, pages 10–10, Berkeley, CA, USA, 2010. USENIX Association.",
+      "title": "USENIX Association",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "p to 16 partitions. It makes heuristics scale with the size and number of graph partitions. Based on PageRank computations, the method yielded a significant speed up achievement for large social networks by 18%-39% when compared to Spark [ 22 ] . However, there are drawbacks in this study, which have addressed in our study. LDG receives the input data in a certain order, which is not suitable for any real-world streaming graph application whereas, WStream algorithm receives the",
+          "marker": "22",
+          "section": "2.2 Edge-cut Partitioning",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Nectar cloud - nectar. https://nectar.org.au/research-cloud/ , 2017. (Accessed on 15/12/2017).",
+      "title": "(Accessed on 15/12/2017)",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "itioning algorithm to compare the partitioning performance. We consider different experimental scenarios to evaluate the WStream algorithm. We run our experiments on the Linux operating system using virtual machines from the Nectar cloud [ 23 ] service. The device has 12 GB of RAM and 4 VCPUs.",
+          "marker": "23",
+          "section": "4.1 Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "M. E. J. Newman and Juyong Park. Why social networks are different from other types of networks. Physical review. E, Statistical, nonlinear, and soft matter physics , 68 3 Pt 2:036122, 2003.",
+      "title": "Why social networks are different from other types of networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2003,
+      "contexts": [
+        {
+          "text": "context of scalability. Different structure and volumes of data make differences in partitioning behavior and performance. For example, the degree of adjacent vertices of social networks data is positively correlated than another dataset [ 24 ] .",
+          "marker": "24",
+          "section": "4.2 Dataset",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "Christopher Walshaw. The graph partitioning archive. http://http://chriswalshaw.co.uk/partition/ , 2016.",
+      "title": "The graph partitioning archive. http://http://chriswalshaw.co.uk/partition/ , 2016",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "Characteristics of dataset Name of Dataset | V | |V| | E | |E| Type Source 3elt (Synthetic) 4200 13722 Finite-element mashes [ 25 ] GrQc 5242 14496 Collaboration Network [ 26 ] Wiki-vote 7,115 99,291 Social [ 26 ] 4elt (Synthetic) 15,606 45,878 Finite-element mashes [ 25 ] AstroPh 18,772 198,110 Citation [ 26 ] Email-enron 36,692 183,831 Communication [ 26 ] Twitter",
+          "marker": "25",
+          "section": "4.2 Dataset",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "me of Dataset | V | |V| | E | |E| Type Source 3elt (Synthetic) 4200 13722 Finite-element mashes [ 25 ] GrQc 5242 14496 Collaboration Network [ 26 ] Wiki-vote 7,115 99,291 Social [ 26 ] 4elt (Synthetic) 15,606 45,878 Finite-element mashes [ 25 ] AstroPh 18,772 198,110 Citation [ 26 ] Email-enron 36,692 183,831 Communication [ 26 ] Twitter 81,306 1,768,149 Social [ 26 ] com-DBLP 317,080 1,049,866 Citation [ 26 ]",
+          "marker": "25",
+          "section": "4.2 Dataset",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "Jure Leskovec and Andrej Krevl. SNAP Datasets: Stanford large network dataset collection. http://snap.stanford.edu/data , 2014.",
+      "title": "SNAP Datasets: Stanford large network dataset collection. http://snap.stanford.edu/data , 2014",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "Characteristics of dataset Name of Dataset | V | |V| | E | |E| Type Source 3elt (Synthetic) 4200 13722 Finite-element mashes [ 25 ] GrQc 5242 14496 Collaboration Network [ 26 ] Wiki-vote 7,115 99,291 Social [ 26 ] 4elt (Synthetic) 15,606 45,878 Finite-element mashes [ 25 ] AstroPh 18,772 198,110 Citation [ 26 ] Email-enron 36,692 183,831 Communication [ 26 ] Twitter 81,306 1,768,149 Social [ 26 ] com-DBLP 317,0",
+          "marker": "26",
+          "section": "4.2 Dataset",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Characteristics of dataset Name of Dataset | V | |V| | E | |E| Type Source 3elt (Synthetic) 4200 13722 Finite-element mashes [ 25 ] GrQc 5242 14496 Collaboration Network [ 26 ] Wiki-vote 7,115 99,291 Social [ 26 ] 4elt (Synthetic) 15,606 45,878 Finite-element mashes [ 25 ] AstroPh 18,772 198,110 Citation [ 26 ] Email-enron 36,692 183,831 Communication [ 26 ] Twitter 81,306 1,768,149 Social [ 26 ] com-DBLP 317,080 1,049,866 Citation [ 26 ]",
+          "marker": "26",
+          "section": "4.2 Dataset",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Source 3elt (Synthetic) 4200 13722 Finite-element mashes [ 25 ] GrQc 5242 14496 Collaboration Network [ 26 ] Wiki-vote 7,115 99,291 Social [ 26 ] 4elt (Synthetic) 15,606 45,878 Finite-element mashes [ 25 ] AstroPh 18,772 198,110 Citation [ 26 ] Email-enron 36,692 183,831 Communication [ 26 ] Twitter 81,306 1,768,149 Social [ 26 ] com-DBLP 317,080 1,049,866 Citation [ 26 ]",
+          "marker": "26",
+          "section": "4.2 Dataset",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "t mashes [ 25 ] GrQc 5242 14496 Collaboration Network [ 26 ] Wiki-vote 7,115 99,291 Social [ 26 ] 4elt (Synthetic) 15,606 45,878 Finite-element mashes [ 25 ] AstroPh 18,772 198,110 Citation [ 26 ] Email-enron 36,692 183,831 Communication [ 26 ] Twitter 81,306 1,768,149 Social [ 26 ] com-DBLP 317,080 1,049,866 Citation [ 26 ]",
+          "marker": "26",
+          "section": "4.2 Dataset",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ration Network [ 26 ] Wiki-vote 7,115 99,291 Social [ 26 ] 4elt (Synthetic) 15,606 45,878 Finite-element mashes [ 25 ] AstroPh 18,772 198,110 Citation [ 26 ] Email-enron 36,692 183,831 Communication [ 26 ] Twitter 81,306 1,768,149 Social [ 26 ] com-DBLP 317,080 1,049,866 Citation [ 26 ]",
+          "marker": "26",
+          "section": "4.2 Dataset",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "1 Social [ 26 ] 4elt (Synthetic) 15,606 45,878 Finite-element mashes [ 25 ] AstroPh 18,772 198,110 Citation [ 26 ] Email-enron 36,692 183,831 Communication [ 26 ] Twitter 81,306 1,768,149 Social [ 26 ] com-DBLP 317,080 1,049,866 Citation [ 26 ]",
+          "marker": "26",
+          "section": "4.2 Dataset",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "6b3a902a302c25e7889a1be49e9ff7fa509d50fef2a4fb6960573ba25ca49d32",
+  "material_identity_proof": "versioned_article_navigation"
+}

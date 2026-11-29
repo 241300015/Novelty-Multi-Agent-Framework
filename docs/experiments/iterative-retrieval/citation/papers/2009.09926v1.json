@@ -1,0 +1,640 @@
+{
+  "identity_status": "resolved",
+  "arxiv_id": "2009.09926",
+  "doi": null,
+  "title": "Cross-Modal Alignment with Mixture Experts Neural Network for Intral-City Retail Recommendation",
+  "abstract": "In this paper, we introduce Cross-modal Alignment with mixture experts Neural Network (CameNN) recommendation model for intral-city retail industry, which aims to provide fresh foods and groceries retailing within 5 hours delivery service arising for the outbreak of Coronavirus disease (COVID-19) pandemic around the world. We propose CameNN, which is a multi-task model with three tasks including Image to Text Alignment (ITA) task, Text to Image Alignment (TIA) task and CVR prediction task. We use pre-trained BERT to generate the text embedding and pre-trained InceptionV4 to generate image patch embedding (each image is split into small patches with the same pixels and treat each patch as an image token). Softmax gating networks follow to learn the weight of each transformer expert output and choose only a subset of experts conditioned on the input. Then transformer encoder is applied as the share-bottom layer to learn all input features' shared interaction. Next, mixture of transformer experts (MoE) layer is implemented to model different aspects of tasks. At top of the MoE layer, we deploy a transformer layer for each task as task tower to learn task-specific information. On the real word intra-city dataset, experiments demonstrate CameNN outperform baselines and achieve significant improvements on the image and text representation. In practice, we applied CameNN on CVR prediction in our intra-city recommender system which is one of the leading intra-city platforms operated in China.",
+  "first_date": "2020-09-17",
+  "date_source": "https://arxiv.org/abs/2009.09926v1",
+  "version_url": "https://arxiv.org/html/2009.09926v1",
+  "provenance": [
+    "27d88626e8b1d096526ca06e2f5cc287ada308ab8e75c59fba704d39077e1666",
+    "f6654baec9286a8e55737cc1bd896a200f1804de9075e4b8edbce26bacfebf71"
+  ],
+  "arxiv_first_date": "2020-09-17",
+  "abstract_date": "2020-09-17",
+  "evidence_version": "2009.09926v1",
+  "submission_versions": [
+    "1"
+  ],
+  "first_public_date": "2020-09-17",
+  "eligible": true,
+  "id": "2009.09926",
+  "extraction_revision": 2,
+  "materials_status": "available",
+  "references": [
+    {
+      "ref_id": "bib.bib1",
+      "raw": "Bahdanau, D.; Cho, K.; and Bengio, Y. 2014. Neural machine translation by jointly learning to align and translate. arXiv preprint arXiv:1409.0473 .",
+      "title": "Neural machine translation by jointly learning to align and translate",
+      "arxiv_id": "1409.0473",
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "de, such as Field-aware FM (FFM) ( Juan et al. 2016 ) was proposed to learn different interaction with features from different fields and Attentional Factorization Machines (AFM) ( Xiao et al. 2017 ) was designed to use attention network ( Bahdanau, Cho, and Bengio 2014 ) to learn the importance of each feature interaction. However, all these linear extensions of FM still focus on modeling the second-order feature interactions and impractical to deal with real-word non-linear structure data.",
+          "marker": "Bahdanau, Cho, and Bengio 2014",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib2",
+      "raw": "Caruana, R. 1993. Multitask learning: A knowledge-based source of inductive bias. Google AI Language.",
+      "title": "Multitask learning: A knowledge-based source of inductive bias",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1993,
+      "contexts": [
+        {
+          "text": "For Multi-task learning models, a shared-bottom model structure is proposed by Caruana ( Caruana 1993 ) including bottom hidden layers shared across tasks. However, the task differences may cause optimization conflicts in this structure since all tasks share the same set of parameter of the shared-bottom layers. To avoid sharing same param",
+          "marker": "Caruana 1993",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib3",
+      "raw": "Christian, S.; Vincent, V.; Sergey, I.; and Alex, A. 2016. Inception-v4, Inception-ResNet and the Impact of Residual Connections on Learning. University College London.",
+      "title": "Inception-v4, Inception-ResNet and the Impact of Residual Connections on Learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "as image token. Meanwhile, text tokens are tokenized according to ( Yonghui et al. 2016 ) into token sequences with adopting the standard BERT vocabulary. Pre-trained Chinese version BERT ( Jacob et al. 2018 ) and pre-trained InceptionV4 ( Christian et al. 2016 ) are implemented to generate text representation and image representation correspondingly. Then, we use mixture of transformer experts (MoE) layer to model different aspects of tasks with softmax gating networks which are designed to lear",
+          "marker": "Christian et al. 2016",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Next, we implement a pre-trained image model InceptionV4 ( Christian et al. 2016 ) as the main model to generate patch embedding with embedding dimension size of n E n_{E} . The pre-trained model could be any other pre-trained image model such as VGG-16 ( Karen and Andrew 2015 ) or ResNeXt ( Saining et al. 2017 ) . Seg",
+          "marker": "Christian et al. 2016",
+          "section": "3.3 Image Representation Net",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib4",
+      "raw": "David, E.; Marc’Aurelio, R.; and Ilya, S. 2014. Learning Factored Representations in a Deep Mixture of Experts. Facebook AI Group.",
+      "title": "Learning Factored Representations in a Deep Mixture of Experts",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "Developed from MoE model which was introduced by Robert et al ( Robert A et al. 1991 ) as ensemble learning approach for multiple individual models, Eigen et al ( David, Marc’Aurelio, and Ilya 2014 ) use the same structure as the MoE model turning it into MoE layer which can consume the previous layer outputs as inputs.",
+          "marker": "David, Marc’Aurelio, and Ilya 2014",
+          "section": "3.6 Mixture of Transformer Experts (MoE) Layer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib5",
+      "raw": "Dehong, G.; Linbo, J.; Ben, C.; Minghui, Q.; Peng, L.; Yi, W.; Yi, H.; and Hao, W. 2020. FashionBERT: Text and Image Matching with Adaptive Loss for Cross-modal Retrieval. In Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval . SIGIR.",
+      "title": "FashionBERT: Text and Image Matching with Adaptive Loss for Cross-modal Retrieval",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "nment with mixture experts Neural Network (CameNN) to solve the above problems. Three tasks including Text Alignment (ITA) task, Text to Image Alignment (TIA) task and CVR prediction task are introduced in CameNN. Inspired by FashionBERT ( Dehong et al. 2020 ) , we split each image into small patches with the same pixels and treat each patch as image token. Meanwhile, text tokens are tokenized according to ( Yonghui et al. 2016 ) into token sequences with adopting the standard BERT vocabulary.",
+          "marker": "Dehong et al. 2020",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "s ( Girshick 2013 ) and use these RoIs as ’image tokens’ which is shown in Figure 2 . In intra-city domain, item images are small and lack of detected RoIs. RoIs method is not effective in this industry. We apply another pioneer approach ( Dehong et al. 2020 ) to extract image patches as image tokens. To keep the rawer pixel feature than object-level RoIs of images, we split each image x i ​ m ​ g x_{img} into small patches with the same pixels and treat each patch as an image token. Image pat",
+          "marker": "Dehong et al. 2020",
+          "section": "3.3 Image Representation Net",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "FashionBERT ( Dehong et al. 2020 ) introduces an innovative method to implement text and image matching and cross-modal retrieval, consisting of pre-train BERT ( Jacob et al. 2018 ) as the matching backbone network and an adaptive loss to trade off multi-tasks.",
+          "marker": "Dehong et al. 2020",
+          "section": "4.3 Ablation Studies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib6",
+      "raw": "Girshick, R. 2013. Fast R-CNN. In Proceedings of IEEE International Conference on Computer Vision . IEEE.",
+      "title": "Fast R-CNN",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2013,
+      "contexts": [
+        {
+          "text": "The state-of-art method to extract semantic information from images is RoIs detection such as ( Girshick 2013 ) and use these RoIs as ’image tokens’ which is shown in Figure 2 . In intra-city domain, item images are small and lack of detected RoIs. RoIs method is not effective in this industry. We apply another pioneer approach ( Dehong et al. 202",
+          "marker": "Girshick 2013",
+          "section": "3.3 Image Representation Net",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib7",
+      "raw": "Guo, H.; Tang, R.; Ye, Y.; Li, Z.; and He, X. 2017. DeepFM: a factorization-machine based neural network for CTR prediction.",
+      "title": "DeepFM: a factorization-machine based neural network for CTR prediction",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "riables. Further extensions of FMs are also made to include field information (field-aware factorization machines (FFM); ( Juan et al. 2016 ) ), attention mechanism (attention FM; ( Xiao et al. 2017 ) ), and even deep component (deep FM; ( Guo et al. 2017 ) ). However, other than deep FM, most FM-family models fail to include higher-order terms and the choice of second-order term requires domain expertise. Recently, deep learning models such as Wide & Deep ( Heng-Tze et al. 2016 ) ,xDeepFM",
+          "marker": "Guo et al. 2017",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "prediction. For example, Wide & Deep ( Heng-Tze et al. 2016 ) model is designed to learn high-order feature interaction. Take advantage of higher-order feature learning of Wide & Deep model and the second-order factorization power of FM ( Guo et al. 2017 ) , an integration of Wide & Deep model and FM model has been developed. Furthermore,extreme Deep factorization machine (xDeepFM) ( Lian et al. 2018 ) is established to exploit the modelling power of feed-forward neural networks. Ability t",
+          "marker": "Guo et al. 2017",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "DeepFM ( Guo et al. 2017 ) : DeepFM combines the power of factorization machines for recommendation and deep learning for feature learning in the same neural network.",
+          "marker": "Guo et al. 2017",
+          "section": "4.2 Evaluations with baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib8",
+      "raw": "Guorui, Z.; Chengru, S.; Xiaoqiang, Z.; Ying, F.; Han, Z.; Xiao, M.; Yanghui, Y.; Junqi, J.; Han, L.; and Kun, G. 2018. Deep Interest Network for Click-Through Rate Prediction. Alibaba Group.",
+      "title": "Deep Interest Network for Click-Through Rate Prediction",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "els fail to include higher-order terms and the choice of second-order term requires domain expertise. Recently, deep learning models such as Wide & Deep ( Heng-Tze et al. 2016 ) ,xDeepFM ( Lian et al. 2018 ) , deep interest network (DIN) ( Guorui et al. 2018 ) and Behavior Sequence Transformer (BST) ( Qiwei et al. 2019 ) have been developed to learn the higher-order feature interactions. These deep models are bestowed with greater capacity of modeling user preference and capturing user behavio",
+          "marker": "Guorui et al. 2018",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "ion machine (xDeepFM) ( Lian et al. 2018 ) is established to exploit the modelling power of feed-forward neural networks. Ability to tackle sequential data is required to improve performance of CTR prediction, deep interest network (DIN) ( Guorui et al. 2018 ) and Behavior Sequence Transformer ( Qiwei et al. 2019 ) are proposed to capture the dependencies between users’ sequential behaviors that may reflect the interest behind historical behaviors. But above-mentioned models can’t achieve good",
+          "marker": "Guorui et al. 2018",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "DIN ( Guorui et al. 2018 ) : With attention mechanism to deal with the users’ behavior sequences, DIN model try to capture different similarities between previously clicked items and target item.",
+          "marker": "Guorui et al. 2018",
+          "section": "4.2 Evaluations with baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib9",
+      "raw": "Heng-Tze, C.; Levent, K.; Jeremiah, H.; Tal, S.; Tushar, C.; Hrishi, A.; Glen, A.; Greg, C.; Wei, C.; Mustafa, I.; et al. 2016. Wide & deep learning for recommender systems. In Proceedings of the 1st workshop on deep learning for recommender systems , 7–10.",
+      "title": "Wide & deep learning for recommender systems",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "nent (deep FM; ( Guo et al. 2017 ) ). However, other than deep FM, most FM-family models fail to include higher-order terms and the choice of second-order term requires domain expertise. Recently, deep learning models such as Wide & Deep ( Heng-Tze et al. 2016 ) ,xDeepFM ( Lian et al. 2018 ) , deep interest network (DIN) ( Guorui et al. 2018 ) and Behavior Sequence Transformer (BST) ( Qiwei et al. 2019 ) have been developed to learn the higher-order feature interactions. These deep models are be",
+          "marker": "Heng-Tze et al. 2016",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "In recent few years, benefiting from the booming of neural networks, models that are able to learn high-order features interaction has significantly improved the performance on CTR prediction. For example, Wide & Deep ( Heng-Tze et al. 2016 ) model is designed to learn high-order feature interaction. Take advantage of higher-order feature learning of Wide & Deep model and the second-order factorization power of FM ( Guo et al. 2017 ) , an integration of Wide & Deep model and",
+          "marker": "Heng-Tze et al. 2016",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Wide&Deep ( Heng-Tze et al. 2016 ) : Wide&Deep uses jointly training feed-forward neural networks with embeddings and linear model with feature transformations.",
+          "marker": "Heng-Tze et al. 2016",
+          "section": "4.2 Evaluations with baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib10",
+      "raw": "Hochreiter, S.; and Schmidhuber, J. 1997. Long Short-Term Memory. Neural Computation 9(8): 1735–1780. ISSN 08997667.",
+      "title": "Long Short-Term Memory",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1997,
+      "contexts": [
+        {
+          "text": "r the model with ability to model user sequential behaviors, Zhen et al. ( Zhen et al. 2020 ) developed a model named Multitask Mixture of Sequential Experts (MoSE) by replacing all the functional ReLu MLP layers in MMoE with LSTM layers ( Hochreiter and Schmidhuber 1997 ) which can learn better sequential representations. However, MoSE did not explicitly handle cross-modality data such as images or text inputs.",
+          "marker": "Hochreiter and Schmidhuber 1997",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "tasks by sharing subsets of experts. All the experts are fully connect layer with ReLU activation. MoSE ( Zhen et al. 2020 ) : MoSE applies the same frame as MMoE and replace the ReLU experts and ReLU shared-bottom layer with LSTM layer ( Hochreiter and Schmidhuber 1997 ) to capture sequential features.",
+          "marker": "Hochreiter and Schmidhuber 1997",
+          "section": "4.3 Ablation Studies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib11",
+      "raw": "Ishan, M.; Abhinav, S.; Abhinav, G.; and Martial, H. 2016. Cross-stitch networks for multi-task learning.",
+      "title": "Cross-stitch networks for multi-task learning",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "ame set of parameter of the shared-bottom layers. To avoid sharing same parameters, Duong et al. ( Long et al. 2015 ) add L-2 constraints between two set of parameters for two tasks. Meanwhile, Misra et al. adapt the cross-stitch network ( Ishan et al. 2016 ) to learn a unique combination of task-specific embeddings and Yang et al. ( Yongxin and Timothy 2016 ) implement a tensor model to generate task-specific hidden parameters. All of these models require huge amounts of data to train and ar",
+          "marker": "Ishan et al. 2016",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib12",
+      "raw": "Jacob, D.; Ming-Wei, C.; Kenton, L.; and Kristina, T. 2018. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. Google AI Language.",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "patches with the same pixels and treat each patch as image token. Meanwhile, text tokens are tokenized according to ( Yonghui et al. 2016 ) into token sequences with adopting the standard BERT vocabulary. Pre-trained Chinese version BERT ( Jacob et al. 2018 ) and pre-trained InceptionV4 ( Christian et al. 2016 ) are implemented to generate text representation and image representation correspondingly. Then, we use mixture of transformer experts (MoE) layer to model different aspects of tasks w",
+          "marker": "Jacob et al. 2018",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "BERT ( Jacob et al. 2018 ) language model has been shown to be effective for various of natural language processing tasks. By using the standard prepossessing method of BERT, we tokenize the a item text x t ​ x ​ t x_{txt} according to ( Yonghui et al. 2016 ) into",
+          "marker": "Jacob et al. 2018",
+          "section": "3.2 Text Representation Net",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "FashionBERT ( Dehong et al. 2020 ) introduces an innovative method to implement text and image matching and cross-modal retrieval, consisting of pre-train BERT ( Jacob et al. 2018 ) as the matching backbone network and an adaptive loss to trade off multi-tasks.",
+          "marker": "Jacob et al. 2018",
+          "section": "4.3 Ablation Studies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib13",
+      "raw": "Jiaqi, M.; Zhe, Z.; Xinyang, Y.; Jilin, C.; Lichan, H.; and Ed, H. 2018. Modeling Task Relationships in Multi-task Learning with Multi-gate Mixture-of-Experts. ACM.",
+      "title": "Modeling Task Relationships in Multi-task Learning with Multi-gate Mixture-of-Experts",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "gs and Yang et al. ( Yongxin and Timothy 2016 ) implement a tensor model to generate task-specific hidden parameters. All of these models require huge amounts of data to train and are inefficient for large-scale implementation. Ma et al. ( Jiaqi et al. 2018 ) proposed Multi-gate Mixture-of-Experts (MMoE) model using softmax gating networks and mixture of identical multilayers perceptrons (MLP) with ReLU activations experts to accomplish multi-tasks more efficiently. To empower the model with",
+          "marker": "Jiaqi et al. 2018",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "MMoE ( Jiaqi et al. 2018 ) : MMoE adapts Mixture-of-Experts(MoE) and softmax gating network to implement multi-task learning across tasks by sharing subsets of experts. All the experts are fully connect layer with ReLU activation. MoSE ( Zhen et al. 2020 ) : MoSE",
+          "marker": "Jiaqi et al. 2018",
+          "section": "4.3 Ablation Studies",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib14",
+      "raw": "Juan, Y.; Zhuang, Y.; Chin, W.-S.; and Lin, C.-J. 2016. Field-aware factorization machines for CTR prediction. In Proceedings of the 10th ACM Conference on Recommender Systems , 43–50.",
+      "title": "Field-aware factorization machines for CTR prediction",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "ned to extend logistic regression (LR) with including second-order terms by allowing pairwise interactions between variables. Further extensions of FMs are also made to include field information (field-aware factorization machines (FFM); ( Juan et al. 2016 ) ), attention mechanism (attention FM; ( Xiao et al. 2017 ) ), and even deep component (deep FM; ( Guo et al. 2017 ) ). However, other than deep FM, most FM-family models fail to include higher-order terms and the choice of second-order t",
+          "marker": "Juan et al. 2016",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "( Steffen 2010 ) has been proven to be effective in recommendation systems. However, its modelling capacity is limited by its low complexity. To extend the ability of FM model, lots of efforts have been made, such as Field-aware FM (FFM) ( Juan et al. 2016 ) was proposed to learn different interaction with features from different fields and Attentional Factorization Machines (AFM) ( Xiao et al. 2017 ) was designed to use attention network ( Bahdanau, Cho, and Bengio 2014 ) to learn the impor",
+          "marker": "Juan et al. 2016",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "FFM ( Juan et al. 2016 ) : FFM models fine-grained interactions between features from different fields",
+          "marker": "Juan et al. 2016",
+          "section": "4.2 Evaluations with baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib15",
+      "raw": "Karen, S.; and Andrew, Z. 2015. Very Deep Convolutional Networks for Large-Scale Image Recognition. University of Oxford.",
+      "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "nt a pre-trained image model InceptionV4 ( Christian et al. 2016 ) as the main model to generate patch embedding with embedding dimension size of n E n_{E} . The pre-trained model could be any other pre-trained image model such as VGG-16 ( Karen and Andrew 2015 ) or ResNeXt ( Saining et al. 2017 ) . Segmantion token ’I’ is implemented for image patch tokens. Place each patches in nature order, we represent the spatial information of patches by position embedding. Finally, image patches are repres",
+          "marker": "Karen and Andrew 2015",
+          "section": "3.3 Image Representation Net",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib16",
+      "raw": "Kingma, D. P.; and Ba, J. 2014. Adam: A method for stochastic optimization. arXiv preprint arXiv:1412.6980 .",
+      "title": "Adam: A method for stochastic optimization",
+      "arxiv_id": "1412.6980",
+      "doi": null,
+      "year": 2014,
+      "contexts": [
+        {
+          "text": "xperiments are conducted with Tensorflow and trained with 4 NVIDIA TITAN-V GPUs. For the transformer encoders used in CameNN, the encoders contain 8 heads and 1 transformer encoder block. All experimental models are trained with the Adam ( Kingma and Ba 2014 ) optimizer with a learning rate of 4 ⋅ 10 − 4 4\\cdot 10^{-4} with β ​ 1 \\beta 1 = 0.95, β ​ 2 \\beta 2 = 0.999 and weight decay of 1e-4. Early stopping method is also implemented to avoid over-fitting.",
+          "marker": "Kingma and Ba 2014",
+          "section": "4.1 Experimental Settings",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib17",
+      "raw": "Lian, J.; Zhou, X.; Zhang, F.; Chen, Z.; Xie, X.; and Sun, G. 2018. xdeepfm: Combining explicit and implicit feature interactions for recommender systems. In Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining , 1754–1763.",
+      "title": "xdeepfm: Combining explicit and implicit feature interactions for recommender systems",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2018,
+      "contexts": [
+        {
+          "text": "). However, other than deep FM, most FM-family models fail to include higher-order terms and the choice of second-order term requires domain expertise. Recently, deep learning models such as Wide & Deep ( Heng-Tze et al. 2016 ) ,xDeepFM ( Lian et al. 2018 ) , deep interest network (DIN) ( Guorui et al. 2018 ) and Behavior Sequence Transformer (BST) ( Qiwei et al. 2019 ) have been developed to learn the higher-order feature interactions. These deep models are bestowed with greater capacity o",
+          "marker": "Lian et al. 2018",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "rder feature learning of Wide & Deep model and the second-order factorization power of FM ( Guo et al. 2017 ) , an integration of Wide & Deep model and FM model has been developed. Furthermore,extreme Deep factorization machine (xDeepFM) ( Lian et al. 2018 ) is established to exploit the modelling power of feed-forward neural networks. Ability to tackle sequential data is required to improve performance of CTR prediction, deep interest network (DIN) ( Guorui et al. 2018 ) and Behavior Sequen",
+          "marker": "Lian et al. 2018",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "xDeepFM ( Lian et al. 2018 ) : xDeepFM uses compressed Interaction Network to take outer product of stacked feature matrix at vector-wise level.",
+          "marker": "Lian et al. 2018",
+          "section": "4.2 Evaluations with baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib18",
+      "raw": "Long, D.; Trevor, C.; Steven, B.; and Paul, C. 2015. Low Resource Dependency Parsing: Cross-lingual Parameter Sharing in a Neural Network Parser.",
+      "title": "Low Resource Dependency Parsing: Cross-lingual Parameter Sharing in a Neural Network Parser",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2015,
+      "contexts": [
+        {
+          "text": "dden layers shared across tasks. However, the task differences may cause optimization conflicts in this structure since all tasks share the same set of parameter of the shared-bottom layers. To avoid sharing same parameters, Duong et al. ( Long et al. 2015 ) add L-2 constraints between two set of parameters for two tasks. Meanwhile, Misra et al. adapt the cross-stitch network ( Ishan et al. 2016 ) to learn a unique combination of task-specific embeddings and Yang et al. ( Yongxin and Timothy",
+          "marker": "Long et al. 2015",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib19",
+      "raw": "Organization, W. H. 2020. Considerations for public health and social measures in the workplace in the context of COVID-19. Considerations in adjusting public health and social measures in the context of COVID-19 2.",
+      "title": "Considerations for public health and social measures in the workplace in the context of COVID-19",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "With the outbreak of Coronavirus disease (COVID-19) pandemic around the world, this newly discovered coronavirus has caused more than half millions of death and tens millions of confirmed cases. According to WHO report ( Organization 2020 ) , keep ’physical distancing’ is one of the most effective measures to prevent the spread of COVID-19. The COVID-19 pandemic totally changed the life of most people in this planet, such as most companies require their staffs to work from",
+          "marker": "Organization 2020",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib20",
+      "raw": "Qiwei, C.; Huan, Z.; Wei, L.; Pipei, H.; and Wenwu, O. 2019. Behavior Sequence Transformer for E-commerce Recommendation in Alibaba. Alibaba Search&Recommendation.",
+      "title": "Behavior Sequence Transformer for E-commerce Recommendation in Alibaba",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2019,
+      "contexts": [
+        {
+          "text": "-order term requires domain expertise. Recently, deep learning models such as Wide & Deep ( Heng-Tze et al. 2016 ) ,xDeepFM ( Lian et al. 2018 ) , deep interest network (DIN) ( Guorui et al. 2018 ) and Behavior Sequence Transformer (BST) ( Qiwei et al. 2019 ) have been developed to learn the higher-order feature interactions. These deep models are bestowed with greater capacity of modeling user preference and capturing user behaviors. Whereas, for issues above-mentioned in intra-city retailin",
+          "marker": "Qiwei et al. 2019",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "to exploit the modelling power of feed-forward neural networks. Ability to tackle sequential data is required to improve performance of CTR prediction, deep interest network (DIN) ( Guorui et al. 2018 ) and Behavior Sequence Transformer ( Qiwei et al. 2019 ) are proposed to capture the dependencies between users’ sequential behaviors that may reflect the interest behind historical behaviors. But above-mentioned models can’t achieve good performance on CVR prediction with consuming misleading",
+          "marker": "Qiwei et al. 2019",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "equential representation of data. The structure of transformer encoder is shown in the Figure 1 . In addition to the fact that transformer has been proved to be natural fit for sequential data ( Vaswani et al. 2017 ) , recent application ( Qiwei et al. 2019 ) shows that transformer encoder is able to model well high-order interaction between features in recommender system.",
+          "marker": "Qiwei et al. 2019",
+          "section": "3.4 Shared-bottom Transformer Layer",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "BST ( Qiwei et al. 2019 ) : BST takes advantage of Transformer’s powerful abilities to capture sequential relations so that model be able to learn deeper representation for items in user’ behavior sequences.",
+          "marker": "Qiwei et al. 2019",
+          "section": "4.2 Evaluations with baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib21",
+      "raw": "Robert A, J.; Michael I, J.; Steven J, N.; and Geoffrey E, H. 1991. Adaptive mixtures of local experts. Neural Compution 3 79–87.",
+      "title": "Adaptive mixtures of local experts",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 1991,
+      "contexts": [
+        {
+          "text": "Developed from MoE model which was introduced by Robert et al ( Robert A et al. 1991 ) as ensemble learning approach for multiple individual models, Eigen et al ( David, Marc’Aurelio, and Ilya 2014 ) use the same structure as the MoE model turning it into MoE layer which can consume the previous layer outputs as inputs.",
+          "marker": "Robert A et al. 1991",
+          "section": "3.6 Mixture of Transformer Experts (MoE) Layer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib22",
+      "raw": "Saining, X.; Ross, G.; Piotr, D.; Zhuowen, T.; and Kaiming, H. 2017. Aggregated Residual Transformations for Deep Neural Networks. Facebook AI Research.",
+      "title": "Aggregated Residual Transformations for Deep Neural Networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "nV4 ( Christian et al. 2016 ) as the main model to generate patch embedding with embedding dimension size of n E n_{E} . The pre-trained model could be any other pre-trained image model such as VGG-16 ( Karen and Andrew 2015 ) or ResNeXt ( Saining et al. 2017 ) . Segmantion token ’I’ is implemented for image patch tokens. Place each patches in nature order, we represent the spatial information of patches by position embedding. Finally, image patches are represented as the sum of patch embedding",
+          "marker": "Saining et al. 2017",
+          "section": "3.3 Image Representation Net",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib23",
+      "raw": "Steffen, R. 2010. Factorization machines. In 2010 IEEE International Conference on Data Mining , 995–1000. IEEE.",
+      "title": "Factorization machines",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2010,
+      "contexts": [
+        {
+          "text": "actical, models used in CVR prediction are similar with models of Click-through Rate (CTR) prediction that is predicting a user’s click probability of candidate items based on user’s historical behaviors. The factorization machines (FMs) ( Steffen 2010 ) is a typical CTR model designed to extend logistic regression (LR) with including second-order terms by allowing pairwise interactions between variables. Further extensions of FMs are also made to include field information (field-aware f",
+          "marker": "Steffen 2010",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Traditional non-linear CTR models such as factorization machines (FMs) ( Steffen 2010 ) has been proven to be effective in recommendation systems. However, its modelling capacity is limited by its low complexity. To extend the ability of FM model, lots of efforts have been made, such as Field-aware FM (FFM) ( Juan et al. 20",
+          "marker": "Steffen 2010",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "FM ( Steffen 2010 ) : FM takes advantage of factorization mechanism to model second-order feature interactions.",
+          "marker": "Steffen 2010",
+          "section": "4.2 Evaluations with baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib24",
+      "raw": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; Kaiser, Ł.; and Polosukhin, I. 2017. Attention is all you need. In Advances in neural information processing systems , 5998–6008.",
+      "title": "Attention is all you need",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "ich is able to learn explicit and effective sequential representation of data. The structure of transformer encoder is shown in the Figure 1 . In addition to the fact that transformer has been proved to be natural fit for sequential data ( Vaswani et al. 2017 ) , recent application ( Qiwei et al. 2019 ) shows that transformer encoder is able to model well high-order interaction between features in recommender system.",
+          "marker": "Vaswani et al. 2017",
+          "section": "3.4 Shared-bottom Transformer Layer",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib25",
+      "raw": "Xiao, J.; Ye, H.; He, X.; Zhang, H.; Wu, F.; and Chua, T.-S. 2017. Attentional factorization machines: Learning the weight of feature interactions via attention networks.",
+      "title": "Attentional factorization machines: Learning the weight of feature interactions via attention networks",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2017,
+      "contexts": [
+        {
+          "text": "d-order terms by allowing pairwise interactions between variables. Further extensions of FMs are also made to include field information (field-aware factorization machines (FFM); ( Juan et al. 2016 ) ), attention mechanism (attention FM; ( Xiao et al. 2017 ) ), and even deep component (deep FM; ( Guo et al. 2017 ) ). However, other than deep FM, most FM-family models fail to include higher-order terms and the choice of second-order term requires domain expertise. Recently, deep learning mode",
+          "marker": "Xiao et al. 2017",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "xtend the ability of FM model, lots of efforts have been made, such as Field-aware FM (FFM) ( Juan et al. 2016 ) was proposed to learn different interaction with features from different fields and Attentional Factorization Machines (AFM) ( Xiao et al. 2017 ) was designed to use attention network ( Bahdanau, Cho, and Bengio 2014 ) to learn the importance of each feature interaction. However, all these linear extensions of FM still focus on modeling the second-order feature interactions and im",
+          "marker": "Xiao et al. 2017",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "AFM ( Xiao et al. 2017 ) : AFM extends FM by using attention mechanism to determine the different importance of second-order combinatiorial features to capture second-order feature interaction.",
+          "marker": "Xiao et al. 2017",
+          "section": "4.2 Evaluations with baselines",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib26",
+      "raw": "Yonghui, W.; Mike, S.; Zhifeng, C.; Quoc V., L.; and Mohammad, N. 2016. Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation. 2. Google AI Language.",
+      "title": "Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "prediction task are introduced in CameNN. Inspired by FashionBERT ( Dehong et al. 2020 ) , we split each image into small patches with the same pixels and treat each patch as image token. Meanwhile, text tokens are tokenized according to ( Yonghui et al. 2016 ) into token sequences with adopting the standard BERT vocabulary. Pre-trained Chinese version BERT ( Jacob et al. 2018 ) and pre-trained InceptionV4 ( Christian et al. 2016 ) are implemented to generate text representation and image repre",
+          "marker": "Yonghui et al. 2016",
+          "section": "1 Introduction",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "BERT ( Jacob et al. 2018 ) language model has been shown to be effective for various of natural language processing tasks. By using the standard prepossessing method of BERT, we tokenize the a item text x t ​ x ​ t x_{txt} according to ( Yonghui et al. 2016 ) into token sequences with adopting the standard BERT vocabulary. Then we apply pre-trained BERT Chinese version with 12-layer ,768- hidden, 12-heads and 110M parameters to generate the token embedding with dimension size n E n_{E} . For",
+          "marker": "Yonghui et al. 2016",
+          "section": "3.2 Text Representation Net",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib27",
+      "raw": "Yongxin, Y.; and Timothy, H. 2016. Deep multi-task representation learning: A tensor factorisation approach. arXiv preprint arXiv:1605.06391.",
+      "title": "Deep multi-task representation learning: A tensor factorisation approach",
+      "arxiv_id": "1605.06391",
+      "doi": null,
+      "year": 2016,
+      "contexts": [
+        {
+          "text": "( Long et al. 2015 ) add L-2 constraints between two set of parameters for two tasks. Meanwhile, Misra et al. adapt the cross-stitch network ( Ishan et al. 2016 ) to learn a unique combination of task-specific embeddings and Yang et al. ( Yongxin and Timothy 2016 ) implement a tensor model to generate task-specific hidden parameters. All of these models require huge amounts of data to train and are inefficient for large-scale implementation. Ma et al. ( Jiaqi et al. 2018 ) proposed Multi-gate Mixtu",
+          "marker": "Yongxin and Timothy 2016",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        }
+      ]
+    },
+    {
+      "ref_id": "bib.bib28",
+      "raw": "Zhen, Q.; Yicheng, C.; Zhe, Z.; Zhe, C.; Donald, M.; and Jingzheng, Q. 2020. Multitask Mixture of Sequential Experts for User Activity Streams. ACM.",
+      "title": "Multitask Mixture of Sequential Experts for User Activity Streams",
+      "arxiv_id": null,
+      "doi": null,
+      "year": 2020,
+      "contexts": [
+        {
+          "text": "ng softmax gating networks and mixture of identical multilayers perceptrons (MLP) with ReLU activations experts to accomplish multi-tasks more efficiently. To empower the model with ability to model user sequential behaviors, Zhen et al. ( Zhen et al. 2020 ) developed a model named Multitask Mixture of Sequential Experts (MoSE) by replacing all the functional ReLu MLP layers in MMoE with LSTM layers ( Hochreiter and Schmidhuber 1997 ) which can learn better sequential representations. Howeve",
+          "marker": "Zhen et al. 2020",
+          "section": "2 Related Work",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "Inspired by the work of Zhen et al ( Zhen et al. 2020 ) , we apply softmax gating networks to learn the weight of each transformer expert output and choose only a subset of experts conditioned on the input data for the task. The gating network can model the relationships of tasks by use diffe",
+          "marker": "Zhen et al. 2020",
+          "section": "3.5 Gating Network",
+          "match_method": "html_fragment"
+        },
+        {
+          "text": "MMoE ( Jiaqi et al. 2018 ) : MMoE adapts Mixture-of-Experts(MoE) and softmax gating network to implement multi-task learning across tasks by sharing subsets of experts. All the experts are fully connect layer with ReLU activation. MoSE ( Zhen et al. 2020 ) : MoSE applies the same frame as MMoE and replace the ReLU experts and ReLU shared-bottom layer with LSTM layer ( Hochreiter and Schmidhuber 1997 ) to capture sequential features.",
+          "marker": "Zhen et al. 2020",
+          "section": "4.3 Ablation Studies",
+          "match_method": "html_fragment"
+        }
+      ]
+    }
+  ],
+  "format": "html",
+  "sha256": "34fda0265fe62053c7656afbe839873681d83975bbd6322149655a227d018639",
+  "material_identity_proof": "versioned_article_navigation"
+}

@@ -151,6 +151,8 @@ class ReferenceReadResult(StrictModel):
     work_id: NonEmptyStr
     artifact_id: NonEmptyStr
     role: ArtifactRole
+    # Verified artifact extent at read time. Older Reader receipts omit this field.
+    content_extent: ContentExtent | None = None
     char_start: int = Field(ge=0)
     char_end: int = Field(ge=0)
     text: str

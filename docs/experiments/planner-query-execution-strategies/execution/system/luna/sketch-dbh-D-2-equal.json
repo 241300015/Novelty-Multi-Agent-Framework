@@ -1,0 +1,153 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "sketch-dbh",
+  "strategy": "D",
+  "rep": 2,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": true,
+  "planner_source": "../planner-group-ablation/data/plans/sketch-dbh-B-2.json",
+  "decision_source": "model-runs/luna/D/sketch-dbh-2.json",
+  "ranked_ids": [
+    "2303.13775",
+    "2206.00057",
+    "2111.05894",
+    "2010.05337"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier graph-stream partitioning methods that use estimated node degrees and high-degree-node tracking to decide which subgraph receives each arriving edge.",
+      "groups": [
+        [
+          "graph stream partitioning"
+        ],
+        [
+          "Count-Min Sketch",
+          "degree estimation"
+        ],
+        [
+          "min-heap",
+          "high-degree vertices"
+        ]
+      ],
+      "verify_on_read": "Check whether the method maintains degree estimates and a high-degree-node structure such as a min-heap, and whether these guide online edge-to-subgraph assignment. Confirm the graph-stream setting and partitioning objective.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Does the method track high-degree vertices with a structure such as a min-heap, and does that tracking guide online edge assignment?",
+          "purpose": "Find graph-stream partitioning methods that use Count-Min Sketch or degree estimation to assign arriving edges to subgraphs.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "b8847e372c96029b1b43c7d3",
+          "query": "all:\"graph stream partitioning\" AND (all:\"Count-Min Sketch\" OR all:\"degree estimation\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+stream+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22Count-Min+Sketch%22+OR+%22degree+estimation%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:24:05.792109+00:00",
+          "source_finished": "2026-11-29T10:24:13.744523+00:00",
+          "source_seconds": 7.952414
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find reusable streaming components that estimate graph-node degrees and identify heavy or high-degree nodes, even when used for a task other than graph partitioning.",
+      "groups": [
+        [
+          "Count-Min Sketch"
+        ],
+        [
+          "heavy hitters",
+          "frequent items"
+        ],
+        [
+          "graph stream",
+          "degree estimation"
+        ]
+      ],
+      "verify_on_read": "Check the data structure and update procedure used on arriving edges, how degree or frequency estimates are maintained, and how heavy nodes are selected or tracked. Note whether the component can support online edge assignment, regardless of the paper's application.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "Does the method use a heavy-hitter or frequent-item mechanism to select or track high-degree nodes?",
+          "purpose": "Find graph-stream methods that estimate node degrees, potentially using Count-Min Sketch, and identify high-degree nodes.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "2aa4ee33a2417952115c55b5",
+          "query": "all:\"Count-Min Sketch\" AND (all:\"graph stream\" OR all:\"degree estimation\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+stream%22+OR+%22degree+estimation%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:36:53.880263+00:00",
+          "source_finished": "2026-11-29T10:37:01.955224+00:00",
+          "source_seconds": 8.074961
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative graph-partitioning or distributed-training methods that reduce missing neighborhoods, feature-transfer overhead, or edge-load imbalance across subgraphs.",
+      "groups": [
+        [
+          "graph partitioning"
+        ],
+        [
+          "distributed graph training",
+          "graph neural network training"
+        ],
+        [
+          "communication overhead",
+          "load balancing"
+        ]
+      ],
+      "verify_on_read": "Check what partitioning, replication, neighborhood restoration, or feature-placement operation is performed; determine whether it reduces cross-partition communication or restores missing edges, and measure its effect on edge-load balance or training overhead.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "Does the method specifically use graph partitioning, and does it restore missing neighborhoods or edges?",
+          "purpose": "Find distributed graph-training methods that reduce communication overhead or improve load balancing.",
+          "trigger": "primary",
+          "hits": [
+            "2303.13775",
+            "2206.00057",
+            "2111.05894",
+            "2010.05337"
+          ],
+          "page_key": "347e09906288ff820ca55a98",
+          "query": "(all:\"distributed graph training\" OR all:\"graph neural network training\") AND (all:\"communication overhead\" OR all:\"load balancing\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+training%22+OR+%22graph+neural+network+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22communication+overhead%22+OR+%22load+balancing%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:44:54.586946+00:00",
+          "source_finished": "2026-11-29T09:45:03.156790+00:00",
+          "source_seconds": 8.569844
+        }
+      ]
+    }
+  ]
+}

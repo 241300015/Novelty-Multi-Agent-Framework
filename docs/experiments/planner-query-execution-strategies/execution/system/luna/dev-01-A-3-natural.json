@@ -1,0 +1,166 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dev-01",
+  "strategy": "A",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dev-01-A-3.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2008.03143",
+    "2009.09926",
+    "2010.05864",
+    "2006.01342",
+    "2008.09304",
+    "1910.02785",
+    "2008.00542",
+    "1902.00236",
+    "2007.00584",
+    "1804.01552",
+    "2006.15366",
+    "1711.00117",
+    "2006.09437",
+    "1704.05072",
+    "2006.03589",
+    "1511.06394",
+    "2004.03109"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier work that represents an image as fixed-size patches, linearly embeds the patches as tokens, and uses a Transformer for whole-image classification.",
+      "groups": [
+        [
+          "vision transformer",
+          "image transformer"
+        ],
+        [
+          "image classification",
+          "patch embedding"
+        ]
+      ],
+      "verify_on_read": "Check whether the method splits the input image into fixed-size patches, maps each flattened patch to a token embedding, applies Transformer self-attention across patch tokens, and predicts an image-level class.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether the method splits the input image into fixed-size patches, maps each flattened patch to a token embedding, applies Transformer self-attention across patch tokens, and predicts an image-level class.",
+          "purpose": "Find earlier work that represents an image as fixed-size patches, linearly embeds the patches as tokens, and uses a Transformer for whole-image classification.",
+          "trigger": "primary",
+          "hits": [
+            "2008.03143",
+            "2006.01342",
+            "1910.02785",
+            "1902.00236",
+            "1804.01552",
+            "1711.00117",
+            "1704.05072",
+            "1511.06394"
+          ],
+          "page_key": "6c75e97bb8a14bd4b41223e8",
+          "query": "(all:\"vision transformer\" OR all:\"image transformer\") AND (all:\"image classification\" OR all:\"patch embedding\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22vision+transformer%22+OR+%22image+transformer%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+classification%22+OR+%22patch+embedding%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:22:13.742671+00:00",
+          "source_finished": "2026-11-29T10:22:24.100637+00:00",
+          "source_seconds": 10.357966
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work using Transformer self-attention to model relationships among image patches or visual tokens, regardless of its downstream task.",
+      "groups": [
+        [
+          "visual tokens",
+          "image patches"
+        ],
+        [
+          "global self-attention",
+          "Transformer encoder"
+        ]
+      ],
+      "verify_on_read": "Check how image regions become tokens and whether global self-attention relates tokens across the image; note whether the method uses fixed patches and linear projection, even if its task is not classification.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check how image regions become tokens and whether global self-attention relates tokens across the image; note whether the method uses fixed patches and linear projection, even if its task is not classification.",
+          "purpose": "Find work using Transformer self-attention to model relationships among image patches or visual tokens, regardless of its downstream task.",
+          "trigger": "primary",
+          "hits": [
+            "2009.09926"
+          ],
+          "page_key": "7d4ff28dabcbed4de6e53ba9",
+          "query": "(all:\"visual tokens\" OR all:\"image patches\") AND (all:\"global self-attention\" OR all:\"Transformer encoder\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22visual+tokens%22+OR+%22image+patches%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22global+self-attention%22+OR+%22Transformer+encoder%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:40:06.487363+00:00",
+          "source_finished": "2026-11-29T09:40:14.638325+00:00",
+          "source_seconds": 8.150962
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative methods that capture long-range relationships among image regions to support whole-image classification.",
+      "groups": [
+        [
+          "image classification"
+        ],
+        [
+          "non-local neural networks",
+          "relation networks",
+          "graph neural networks"
+        ]
+      ],
+      "verify_on_read": "Check whether the method models interactions or dependencies across spatially separated image regions and uses that context for an image-level classification prediction; record its non-Transformer mechanism.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether the method models interactions or dependencies across spatially separated image regions and uses that context for an image-level classification prediction; record its non-Transformer mechanism.",
+          "purpose": "Find alternative methods that capture long-range relationships among image regions to support whole-image classification.",
+          "trigger": "primary",
+          "hits": [
+            "2010.05864",
+            "2008.09304",
+            "2008.00542",
+            "2007.00584",
+            "2006.15366",
+            "2006.09437",
+            "2006.03589",
+            "2004.03109"
+          ],
+          "page_key": "2b79bcf26d2bcc85c3c50aff",
+          "query": "all:\"image classification\" AND (all:\"non-local neural networks\" OR all:\"relation networks\" OR all:\"graph neural networks\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22non-local+neural+networks%22+OR+%22relation+networks%22+OR+%22graph+neural+networks%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:01:36.334088+00:00",
+          "source_finished": "2026-11-29T10:01:44.003567+00:00",
+          "source_seconds": 7.669479
+        }
+      ]
+    }
+  ]
+}

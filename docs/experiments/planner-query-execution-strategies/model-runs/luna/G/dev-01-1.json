@@ -1,0 +1,152 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:36:57.134191+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"similar_mechanism\", \"purpose\": \"Find work establishing the building block of representing image regions as tokens and using global self-attention to model relationships among them, even when the work uses a different task or method name.\", \"verify_on_read\": \"Check how image regions or patches are tokenized and embedded, whether attention connects tokens globally rather than only locally, and what relationships among image regions the attention operation models.\", \"groups\": [[\"image tokens\", \"visual tokens\"], [\"global self-attention\", \"self-attention\"], [\"image patches\", \"image regions\"]], \"observed\": {\"query\": \"(all:\\\"image tokens\\\" OR all:\\\"visual tokens\\\") AND (all:\\\"global self-attention\\\" OR all:\\\"self-attention\\\") AND (all:\\\"image patches\\\" OR all:\\\"image regions\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2020-10-21\"}}, {\"level\": \"similar_effect\", \"purpose\": \"Find alternative approaches that relate spatial regions across an image to support whole-image classification, providing evidence for the effect of modeling inter-region relationships without requiring patch-token Transformers.\", \"verify_on_read\": \"Check whether the method explicitly models relationships or dependencies among spatial image regions and uses that information to produce a whole-image classification result; note the alternative mechanism used.\", \"groups\": [[\"image classification\"], [\"spatial relationships\", \"region relationships\"], [\"non-local neural networks\", \"relation networks\"]], \"observed\": {\"query\": \"all:\\\"image classification\\\" AND (all:\\\"spatial relationships\\\" OR all:\\\"region relationships\\\") AND (all:\\\"non-local neural networks\\\" OR all:\\\"relation networks\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2020-10-21\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 705,
+    "completion_tokens": 452,
+    "total_tokens": 1157,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"similar_mechanism\",\"reason\":\"The primary query returned a confirmed zero for image/visual tokens, self-attention, and image patches/regions. The core mechanism is still worth probing with two-group searches because the exact combined terminology may be too restrictive; retain the patch and attention concepts first, then test token terminology with each.\",\"options\":[{\"keep\":[1,2],\"purpose\":\"Search for work connecting image patches or regions with self-attention without requiring the phrase image tokens.\",\"check\":\"Are image patches or regions represented as inputs to self-attention, and does attention connect them globally?\"},{\"keep\":[0,1],\"purpose\":\"Search for visual or image tokens used with self-attention, allowing abstracts to describe the token source without naming patches or regions.\",\"check\":\"How are the image or visual tokens formed, and does self-attention model relationships across the image?\"},{\"keep\":[0,2],\"purpose\":\"Search for image or visual tokens associated with patches or regions, even if the abstract does not use self-attention terminology.\",\"check\":\"Are patches or regions converted into tokens, and what role do those tokens play in the method?\"}]},{\"level\":\"similar_effect\",\"reason\":\"The confirmed zero combines image classification, spatial or region relationships, and non-local or relation networks. Since the route seeks alternative mechanisms for the same effect, try the classification-plus-relationship pair first, then test each mechanism family against classification.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find classification methods that explicitly describe spatial or region relationships without requiring the named network families.\",\"check\":\"Does the method model relationships among spatial image regions and use them for whole-image classification?\"},{\"keep\":[0,2],\"purpose\":\"Find non-local or relation-network approaches used for image classification, even if abstracts do not call their operation spatial or region relationships.\",\"check\":\"What relationships does the network model, and does it produce an image-level classification result?\"},{\"keep\":[1,2],\"purpose\":\"Find non-local or relation-network methods that model spatial or region relationships, even if image classification is not stated in the abstract.\",\"check\":\"Does the method explicitly relate image regions, and what task or output does it support?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXVC7R3x5jCj8Xz1bDGAXMfXHdpW",
+    "object": "chat.completion",
+    "created": 1795952218,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"similar_mechanism\",\"reason\":\"The primary query returned a confirmed zero for image/visual tokens, self-attention, and image patches/regions. The core mechanism is still worth probing with two-group searches because the exact combined terminology may be too restrictive; retain the patch and attention concepts first, then test token terminology with each.\",\"options\":[{\"keep\":[1,2],\"purpose\":\"Search for work connecting image patches or regions with self-attention without requiring the phrase image tokens.\",\"check\":\"Are image patches or regions represented as inputs to self-attention, and does attention connect them globally?\"},{\"keep\":[0,1],\"purpose\":\"Search for visual or image tokens used with self-attention, allowing abstracts to describe the token source without naming patches or regions.\",\"check\":\"How are the image or visual tokens formed, and does self-attention model relationships across the image?\"},{\"keep\":[0,2],\"purpose\":\"Search for image or visual tokens associated with patches or regions, even if the abstract does not use self-attention terminology.\",\"check\":\"Are patches or regions converted into tokens, and what role do those tokens play in the method?\"}]},{\"level\":\"similar_effect\",\"reason\":\"The confirmed zero combines image classification, spatial or region relationships, and non-local or relation networks. Since the route seeks alternative mechanisms for the same effect, try the classification-plus-relationship pair first, then test each mechanism family against classification.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find classification methods that explicitly describe spatial or region relationships without requiring the named network families.\",\"check\":\"Does the method model relationships among spatial image regions and use them for whole-image classification?\"},{\"keep\":[0,2],\"purpose\":\"Find non-local or relation-network approaches used for image classification, even if abstracts do not call their operation spatial or region relationships.\",\"check\":\"What relationships does the network model, and does it produce an image-level classification result?\"},{\"keep\":[1,2],\"purpose\":\"Find non-local or relation-network methods that model spatial or region relationships, even if image classification is not stated in the abstract.\",\"check\":\"Does the method explicitly relate image regions, and what task or output does it support?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 705,
+      "completion_tokens": 452,
+      "total_tokens": 1157,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 4.585,
+  "strategy": "G",
+  "case": "dev-01",
+  "rep": 1,
+  "source": "dev-01-B-1.json",
+  "eligible_levels": [
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {
+    "similar_mechanism": {
+      "page": "b976dce36ea0d980b5101930",
+      "sha256": "452ad06f41183efd70e8c01f8c210dd51258863ae36befcf9f7c8d67e9aa70f7"
+    },
+    "similar_effect": {
+      "page": "2129b1641116f8f761d4d29b",
+      "sha256": "add2fd6b5608957efdd4d8c273485e744b989fbf836811f6b6a2bab146620a28"
+    }
+  },
+  "routes": [
+    {
+      "level": "similar_mechanism",
+      "reason": "The primary query returned a confirmed zero for image/visual tokens, self-attention, and image patches/regions. The core mechanism is still worth probing with two-group searches because the exact combined terminology may be too restrictive; retain the patch and attention concepts first, then test token terminology with each.",
+      "options": [
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Search for work connecting image patches or regions with self-attention without requiring the phrase image tokens.",
+          "check": "Are image patches or regions represented as inputs to self-attention, and does attention connect them globally?"
+        },
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for visual or image tokens used with self-attention, allowing abstracts to describe the token source without naming patches or regions.",
+          "check": "How are the image or visual tokens formed, and does self-attention model relationships across the image?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for image or visual tokens associated with patches or regions, even if the abstract does not use self-attention terminology.",
+          "check": "Are patches or regions converted into tokens, and what role do those tokens play in the method?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "The confirmed zero combines image classification, spatial or region relationships, and non-local or relation networks. Since the route seeks alternative mechanisms for the same effect, try the classification-plus-relationship pair first, then test each mechanism family against classification.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find classification methods that explicitly describe spatial or region relationships without requiring the named network families.",
+          "check": "Does the method model relationships among spatial image regions and use them for whole-image classification?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find non-local or relation-network approaches used for image classification, even if abstracts do not call their operation spatial or region relationships.",
+          "check": "What relationships does the network model, and does it produce an image-level classification result?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Find non-local or relation-network methods that model spatial or region relationships, even if image classification is not stated in the abstract.",
+          "check": "Does the method explicitly relate image regions, and what task or output does it support?"
+        }
+      ]
+    }
+  ]
+}

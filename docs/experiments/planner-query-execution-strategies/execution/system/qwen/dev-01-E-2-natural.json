@@ -1,0 +1,332 @@
+{
+  "cohort": "system",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "E",
+  "rep": 2,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/local-data/plans/dev-01-B-2.json",
+  "decision_source": null,
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "To find studies that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.",
+      "groups": [
+        [
+          "image cutting",
+          "image segmentation"
+        ],
+        [
+          "fixed-size patches",
+          "patches of fixed size"
+        ],
+        [
+          "token mapping",
+          "patch embedding"
+        ]
+      ],
+      "verify_on_read": "image cutting, fixed-size patches, token mapping, self-attention mechanism",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "image cutting, fixed-size patches, token mapping, self-attention mechanism",
+          "purpose": "To find studies that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "b0236f7f1792977b28dd05f7",
+          "query": "(all:\"image cutting\" OR all:\"image segmentation\") AND (all:\"fixed-size patches\" OR all:\"patches of fixed size\") AND (all:\"token mapping\" OR all:\"patch embedding\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+cutting%22+OR+%22image+segmentation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22fixed-size+patches%22+OR+%22patches+of+fixed+size%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22token+mapping%22+OR+%22patch+embedding%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:08:37.573037+00:00",
+          "source_finished": "2026-11-29T10:08:45.765227+00:00",
+          "source_seconds": 8.19219
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "token mapping OR patch embedding",
+          "purpose": "To find studies that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "0ebade6ce335a823cd752e83",
+          "query": "(all:\"image cutting\" OR all:\"image segmentation\") AND (all:\"fixed-size patches\" OR all:\"patches of fixed size\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+cutting%22+OR+%22image+segmentation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22fixed-size+patches%22+OR+%22patches+of+fixed+size%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:04:54.953641+00:00",
+          "source_finished": "2026-11-29T10:05:02.974145+00:00",
+          "source_seconds": 8.020504
+        },
+        {
+          "order": 7,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "fixed-size patches OR patches of fixed size",
+          "purpose": "To find studies that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "8315c4c61eed19fbbdac44d4",
+          "query": "(all:\"image cutting\" OR all:\"image segmentation\") AND (all:\"token mapping\" OR all:\"patch embedding\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+cutting%22+OR+%22image+segmentation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22token+mapping%22+OR+%22patch+embedding%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:58:22.969348+00:00",
+          "source_finished": "2026-11-29T09:58:30.944099+00:00",
+          "source_seconds": 7.974751
+        },
+        {
+          "order": 10,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "image cutting OR image segmentation",
+          "purpose": "To find studies that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "b7ed84cc9e29c78d95677084",
+          "query": "(all:\"fixed-size patches\" OR all:\"patches of fixed size\") AND (all:\"token mapping\" OR all:\"patch embedding\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22fixed-size+patches%22+OR+%22patches+of+fixed+size%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22token+mapping%22+OR+%22patch+embedding%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:27:17.716754+00:00",
+          "source_finished": "2026-11-29T10:27:25.700083+00:00",
+          "source_seconds": 7.983329
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "To identify works that perform a comparable technical operation of modeling relationships between image patches using self-attention mechanisms.",
+      "groups": [
+        [
+          "self-attention mechanism",
+          "global self-attention"
+        ],
+        [
+          "patch-based modeling",
+          "patch-level modeling"
+        ],
+        [
+          "image patch relationships",
+          "inter-patch relationships"
+        ]
+      ],
+      "verify_on_read": "self-attention mechanism, patch-based modeling, image patch relationships",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "self-attention mechanism, patch-based modeling, image patch relationships",
+          "purpose": "To identify works that perform a comparable technical operation of modeling relationships between image patches using self-attention mechanisms.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "db5221b64f4857a6a9a48cde",
+          "query": "(all:\"self-attention mechanism\" OR all:\"global self-attention\") AND (all:\"patch-based modeling\" OR all:\"patch-level modeling\") AND (all:\"image patch relationships\" OR all:\"inter-patch relationships\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22self-attention+mechanism%22+OR+%22global+self-attention%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22patch-based+modeling%22+OR+%22patch-level+modeling%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22image+patch+relationships%22+OR+%22inter-patch+relationships%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:28:37.764703+00:00",
+          "source_finished": "2026-11-29T10:28:45.679341+00:00",
+          "source_seconds": 7.914638
+        },
+        {
+          "order": 5,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "image patch relationships OR inter-patch relationships",
+          "purpose": "To identify works that perform a comparable technical operation of modeling relationships between image patches using self-attention mechanisms.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "a782fa6eb93436b500041c1f",
+          "query": "(all:\"self-attention mechanism\" OR all:\"global self-attention\") AND (all:\"patch-based modeling\" OR all:\"patch-level modeling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22self-attention+mechanism%22+OR+%22global+self-attention%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22patch-based+modeling%22+OR+%22patch-level+modeling%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:53:03.036243+00:00",
+          "source_finished": "2026-11-29T09:53:11.542169+00:00",
+          "source_seconds": 8.505926
+        },
+        {
+          "order": 8,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "patch-based modeling OR patch-level modeling",
+          "purpose": "To identify works that perform a comparable technical operation of modeling relationships between image patches using self-attention mechanisms.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "872b69b4395aa954d6f4b3e7",
+          "query": "(all:\"self-attention mechanism\" OR all:\"global self-attention\") AND (all:\"image patch relationships\" OR all:\"inter-patch relationships\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22self-attention+mechanism%22+OR+%22global+self-attention%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patch+relationships%22+OR+%22inter-patch+relationships%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:49:33.783936+00:00",
+          "source_finished": "2026-11-29T10:49:41.700758+00:00",
+          "source_seconds": 7.916822
+        },
+        {
+          "order": 11,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "self-attention mechanism OR global self-attention",
+          "purpose": "To identify works that perform a comparable technical operation of modeling relationships between image patches using self-attention mechanisms.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "5428902b1924dcccc1baad6c",
+          "query": "(all:\"patch-based modeling\" OR all:\"patch-level modeling\") AND (all:\"image patch relationships\" OR all:\"inter-patch relationships\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22patch-based+modeling%22+OR+%22patch-level+modeling%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patch+relationships%22+OR+%22inter-patch+relationships%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:44:45.721746+00:00",
+          "source_finished": "2026-11-29T10:44:53.801722+00:00",
+          "source_seconds": 8.079976
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "To locate papers that achieve a comparable effect of whole-image classification through different approaches.",
+      "groups": [
+        [
+          "whole-image classification",
+          "full-image classification"
+        ],
+        [
+          "patch-based classification",
+          "classification based on patches"
+        ],
+        [
+          "multi-scale feature extraction",
+          "feature extraction across scales"
+        ]
+      ],
+      "verify_on_read": "whole-image classification, patch-based classification, multi-scale feature extraction",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "whole-image classification, patch-based classification, multi-scale feature extraction",
+          "purpose": "To locate papers that achieve a comparable effect of whole-image classification through different approaches.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "a0b5d7b83c2179252b0124e0",
+          "query": "(all:\"whole-image classification\" OR all:\"full-image classification\") AND (all:\"patch-based classification\" OR all:\"classification based on patches\") AND (all:\"multi-scale feature extraction\" OR all:\"feature extraction across scales\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22whole-image+classification%22+OR+%22full-image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22patch-based+classification%22+OR+%22classification+based+on+patches%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22multi-scale+feature+extraction%22+OR+%22feature+extraction+across+scales%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:21:25.693656+00:00",
+          "source_finished": "2026-11-29T10:21:33.721725+00:00",
+          "source_seconds": 8.028069
+        },
+        {
+          "order": 6,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "multi-scale feature extraction OR feature extraction across scales",
+          "purpose": "To locate papers that achieve a comparable effect of whole-image classification through different approaches.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "ae7bf7e95a7a0749395508aa",
+          "query": "(all:\"whole-image classification\" OR all:\"full-image classification\") AND (all:\"patch-based classification\" OR all:\"classification based on patches\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22whole-image+classification%22+OR+%22full-image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22patch-based+classification%22+OR+%22classification+based+on+patches%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:50:45.715404+00:00",
+          "source_finished": "2026-11-29T10:50:53.764225+00:00",
+          "source_seconds": 8.048821
+        },
+        {
+          "order": 9,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "patch-based classification OR classification based on patches",
+          "purpose": "To locate papers that achieve a comparable effect of whole-image classification through different approaches.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "f56f581add097cb6a32a260d",
+          "query": "(all:\"whole-image classification\" OR all:\"full-image classification\") AND (all:\"multi-scale feature extraction\" OR all:\"feature extraction across scales\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22whole-image+classification%22+OR+%22full-image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22multi-scale+feature+extraction%22+OR+%22feature+extraction+across+scales%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:47:18.694761+00:00",
+          "source_finished": "2026-11-29T10:47:25.844149+00:00",
+          "source_seconds": 7.149388
+        },
+        {
+          "order": 12,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "whole-image classification OR full-image classification",
+          "purpose": "To locate papers that achieve a comparable effect of whole-image classification through different approaches.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "5577c6216b06b40429571cd4",
+          "query": "(all:\"patch-based classification\" OR all:\"classification based on patches\") AND (all:\"multi-scale feature extraction\" OR all:\"feature extraction across scales\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22patch-based+classification%22+OR+%22classification+based+on+patches%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22multi-scale+feature+extraction%22+OR+%22feature+extraction+across+scales%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:06:47.004742+00:00",
+          "source_finished": "2026-11-29T10:06:55.036068+00:00",
+          "source_seconds": 8.031326
+        }
+      ]
+    }
+  ]
+}

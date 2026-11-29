@@ -1,0 +1,152 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:37:11.392741+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier graph-stream partitioning methods that use estimated node degrees and high-degree-node tracking to decide which subgraph receives each arriving edge.\", \"verify_on_read\": \"Check whether the method maintains degree estimates and a high-degree-node structure such as a min-heap, and whether these guide online edge-to-subgraph assignment. Confirm the graph-stream setting and partitioning objective.\", \"groups\": [[\"graph stream partitioning\"], [\"Count-Min Sketch\", \"degree estimation\"], [\"min-heap\", \"high-degree vertices\"]], \"observed\": {\"query\": \"all:\\\"graph stream partitioning\\\" AND (all:\\\"Count-Min Sketch\\\" OR all:\\\"degree estimation\\\") AND (all:\\\"min-heap\\\" OR all:\\\"high-degree vertices\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}, {\"level\": \"similar_mechanism\", \"purpose\": \"Find reusable streaming components that estimate graph-node degrees and identify heavy or high-degree nodes, even when used for a task other than graph partitioning.\", \"verify_on_read\": \"Check the data structure and update procedure used on arriving edges, how degree or frequency estimates are maintained, and how heavy nodes are selected or tracked. Note whether the component can support online edge assignment, regardless of the paper's application.\", \"groups\": [[\"Count-Min Sketch\"], [\"heavy hitters\", \"frequent items\"], [\"graph stream\", \"degree estimation\"]], \"observed\": {\"query\": \"all:\\\"Count-Min Sketch\\\" AND (all:\\\"heavy hitters\\\" OR all:\\\"frequent items\\\") AND (all:\\\"graph stream\\\" OR all:\\\"degree estimation\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 795,
+    "completion_tokens": 488,
+    "total_tokens": 1283,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The exact three-way search returned zero, but this route targets the central mechanism: graph-stream partitioning guided by degree estimates and high-degree-node tracking. Broader pair searches can reveal papers that omit one specific term or use different terminology for the heap or degree estimator.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find graph-stream partitioning methods using Count-Min Sketch or other degree estimation, without requiring the abstract to mention a min-heap or high-degree vertices.\",\"check\":\"Does the method use estimated node degrees to assign arriving edges to subgraphs, and does it separately track high-degree nodes?\"},{\"keep\":[0,2],\"purpose\":\"Find graph-stream partitioning methods that track high-degree vertices, even if their degree-estimation structure is not called Count-Min Sketch or degree estimation.\",\"check\":\"Does the method maintain a min-heap or another high-degree-node structure and use it to guide online edge-to-subgraph assignment?\"},{\"keep\":[1,2],\"purpose\":\"Find methods combining degree estimation with high-degree-node tracking that may apply to graph streams without describing themselves as graph-stream partitioning.\",\"check\":\"Are degree estimates and a min-heap or equivalent used together to identify high-degree graph nodes, and could that mechanism inform streamed edge assignment?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"The exact search for Count-Min Sketch, heavy hitters, and graph-stream or degree-estimation terminology returned zero. The component-level search remains worthwhile because papers may describe the sketch and heavy-node selection without using the exact heavy-hitter or graph-stream phrases.\",\"options\":[{\"keep\":[0,2],\"purpose\":\"Find graph-stream degree-estimation work using Count-Min Sketch, without requiring the phrase heavy hitters or frequent items.\",\"check\":\"How are sketch estimates updated from arriving graph edges, and are high-degree nodes selected or tracked?\"},{\"keep\":[0,1],\"purpose\":\"Find Count-Min Sketch heavy-hitter methods without requiring graph-stream or degree-estimation terminology in the abstract.\",\"check\":\"Does the method estimate graph-node degrees or frequencies from a stream, and how does it identify heavy nodes?\"},{\"keep\":[1,2],\"purpose\":\"Find graph-stream methods that identify heavy or frequent nodes without requiring Count-Min Sketch by name.\",\"check\":\"What structure maintains node degree or frequency information, and how are heavy nodes selected as edges arrive?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXVQ0SY8S0U6OA6KtA02qv99w9ou",
+    "object": "chat.completion",
+    "created": 1795952232,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The exact three-way search returned zero, but this route targets the central mechanism: graph-stream partitioning guided by degree estimates and high-degree-node tracking. Broader pair searches can reveal papers that omit one specific term or use different terminology for the heap or degree estimator.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find graph-stream partitioning methods using Count-Min Sketch or other degree estimation, without requiring the abstract to mention a min-heap or high-degree vertices.\",\"check\":\"Does the method use estimated node degrees to assign arriving edges to subgraphs, and does it separately track high-degree nodes?\"},{\"keep\":[0,2],\"purpose\":\"Find graph-stream partitioning methods that track high-degree vertices, even if their degree-estimation structure is not called Count-Min Sketch or degree estimation.\",\"check\":\"Does the method maintain a min-heap or another high-degree-node structure and use it to guide online edge-to-subgraph assignment?\"},{\"keep\":[1,2],\"purpose\":\"Find methods combining degree estimation with high-degree-node tracking that may apply to graph streams without describing themselves as graph-stream partitioning.\",\"check\":\"Are degree estimates and a min-heap or equivalent used together to identify high-degree graph nodes, and could that mechanism inform streamed edge assignment?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"The exact search for Count-Min Sketch, heavy hitters, and graph-stream or degree-estimation terminology returned zero. The component-level search remains worthwhile because papers may describe the sketch and heavy-node selection without using the exact heavy-hitter or graph-stream phrases.\",\"options\":[{\"keep\":[0,2],\"purpose\":\"Find graph-stream degree-estimation work using Count-Min Sketch, without requiring the phrase heavy hitters or frequent items.\",\"check\":\"How are sketch estimates updated from arriving graph edges, and are high-degree nodes selected or tracked?\"},{\"keep\":[0,1],\"purpose\":\"Find Count-Min Sketch heavy-hitter methods without requiring graph-stream or degree-estimation terminology in the abstract.\",\"check\":\"Does the method estimate graph-node degrees or frequencies from a stream, and how does it identify heavy nodes?\"},{\"keep\":[1,2],\"purpose\":\"Find graph-stream methods that identify heavy or frequent nodes without requiring Count-Min Sketch by name.\",\"check\":\"What structure maintains node degree or frequency information, and how are heavy nodes selected as edges arrive?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 795,
+      "completion_tokens": 488,
+      "total_tokens": 1283,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 4.957,
+  "strategy": "G",
+  "case": "sketch-dbh",
+  "rep": 2,
+  "source": "sketch-dbh-B-2.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "7e9be3d483a5931fa91ddc86",
+      "sha256": "bf4685d5dc71aafd2e951027edb0d7911b7c4ea09a6a3eb275003768769cfbe8"
+    },
+    "similar_mechanism": {
+      "page": "7ab039831a4fd2668fec07fc",
+      "sha256": "39f52f0a1469cb16d3a83199ac08f73b99f66d7bbb1a53285218a87e8e618cba"
+    }
+  },
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "The exact three-way search returned zero, but this route targets the central mechanism: graph-stream partitioning guided by degree estimates and high-degree-node tracking. Broader pair searches can reveal papers that omit one specific term or use different terminology for the heap or degree estimator.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find graph-stream partitioning methods using Count-Min Sketch or other degree estimation, without requiring the abstract to mention a min-heap or high-degree vertices.",
+          "check": "Does the method use estimated node degrees to assign arriving edges to subgraphs, and does it separately track high-degree nodes?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find graph-stream partitioning methods that track high-degree vertices, even if their degree-estimation structure is not called Count-Min Sketch or degree estimation.",
+          "check": "Does the method maintain a min-heap or another high-degree-node structure and use it to guide online edge-to-subgraph assignment?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Find methods combining degree estimation with high-degree-node tracking that may apply to graph streams without describing themselves as graph-stream partitioning.",
+          "check": "Are degree estimates and a min-heap or equivalent used together to identify high-degree graph nodes, and could that mechanism inform streamed edge assignment?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "The exact search for Count-Min Sketch, heavy hitters, and graph-stream or degree-estimation terminology returned zero. The component-level search remains worthwhile because papers may describe the sketch and heavy-node selection without using the exact heavy-hitter or graph-stream phrases.",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find graph-stream degree-estimation work using Count-Min Sketch, without requiring the phrase heavy hitters or frequent items.",
+          "check": "How are sketch estimates updated from arriving graph edges, and are high-degree nodes selected or tracked?"
+        },
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find Count-Min Sketch heavy-hitter methods without requiring graph-stream or degree-estimation terminology in the abstract.",
+          "check": "Does the method estimate graph-node degrees or frequencies from a stream, and how does it identify heavy nodes?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Find graph-stream methods that identify heavy or frequent nodes without requiring Count-Min Sketch by name.",
+          "check": "What structure maintains node degree or frequency information, and how are heavy nodes selected as edges arrive?"
+        }
+      ]
+    }
+  ]
+}

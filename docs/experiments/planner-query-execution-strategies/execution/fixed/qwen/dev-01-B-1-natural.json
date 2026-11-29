@@ -1,0 +1,151 @@
+{
+  "cohort": "fixed",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "B",
+  "rep": 1,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/local-data/plans/dev-01-B-1.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "1508.05306",
+    "2004.05234",
+    "1912.00969"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Cutting images into fixed-size patches and using global self-attention mechanism in Transformers for image classification.",
+      "groups": [
+        [
+          "image patching",
+          "fixed-size blocks"
+        ],
+        [
+          "global self-attention",
+          "Transformer"
+        ],
+        [
+          "image classification"
+        ]
+      ],
+      "verify_on_read": "image patching, fixed-size blocks, global self-attention, Transformer, image classification",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "image patching, fixed-size blocks, global self-attention, Transformer, image classification",
+          "purpose": "Cutting images into fixed-size patches and using global self-attention mechanism in Transformers for image classification.",
+          "trigger": "primary",
+          "hits": [
+            "1508.05306"
+          ],
+          "page_key": "cae16327f58f46524d603833",
+          "query": "(all:\"image patching\" OR all:\"fixed-size blocks\") AND (all:\"global self-attention\" OR all:\"Transformer\") AND all:\"image classification\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patching%22+OR+%22fixed-size+blocks%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22global+self-attention%22+OR+%22Transformer%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22image+classification%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:18:05.975176+00:00",
+          "source_finished": "2026-11-29T10:18:13.883173+00:00",
+          "source_seconds": 7.907997
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Using self-attention mechanisms in deep learning models for image processing tasks.",
+      "groups": [
+        [
+          "self-attention mechanism",
+          "multi-head attention"
+        ],
+        [
+          "deep learning",
+          "neural networks"
+        ],
+        [
+          "image processing",
+          "feature extraction"
+        ]
+      ],
+      "verify_on_read": "self-attention mechanism, deep learning, image processing, feature extraction, multi-head attention",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "self-attention mechanism, deep learning, image processing, feature extraction, multi-head attention",
+          "purpose": "Using self-attention mechanisms in deep learning models for image processing tasks.",
+          "trigger": "primary",
+          "hits": [
+            "2004.05234",
+            "1912.00969"
+          ],
+          "page_key": "2368778ccb04ed8d60104def",
+          "query": "(all:\"self-attention mechanism\" OR all:\"multi-head attention\") AND (all:\"deep learning\" OR all:\"neural networks\") AND (all:\"image processing\" OR all:\"feature extraction\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22self-attention+mechanism%22+OR+%22multi-head+attention%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22deep+learning%22+OR+%22neural+networks%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22image+processing%22+OR+%22feature+extraction%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:48:39.228287+00:00",
+          "source_finished": "2026-11-29T09:48:47.235337+00:00",
+          "source_seconds": 8.00705
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Alternative methods for modeling spatial relationships between image patches without explicit patching steps.",
+      "groups": [
+        [
+          "spatial relationship modeling",
+          "local self-attention"
+        ],
+        [
+          "image patches",
+          "patch embedding"
+        ],
+        [
+          "convolutional neural networks",
+          "CNN"
+        ]
+      ],
+      "verify_on_read": "spatial relationship modeling, image patches, convolutional neural networks, local self-attention, patch embedding",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "spatial relationship modeling, image patches, convolutional neural networks, local self-attention, patch embedding",
+          "purpose": "Alternative methods for modeling spatial relationships between image patches without explicit patching steps.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "f8cbd145f2502324ad60d9f3",
+          "query": "(all:\"spatial relationship modeling\" OR all:\"local self-attention\") AND (all:\"image patches\" OR all:\"patch embedding\") AND (all:\"convolutional neural networks\" OR all:\"CNN\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22spatial+relationship+modeling%22+OR+%22local+self-attention%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patches%22+OR+%22patch+embedding%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22convolutional+neural+networks%22+OR+%22CNN%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:53:58.890171+00:00",
+          "source_finished": "2026-11-29T09:54:06.981064+00:00",
+          "source_seconds": 8.090893
+        }
+      ]
+    }
+  ]
+}

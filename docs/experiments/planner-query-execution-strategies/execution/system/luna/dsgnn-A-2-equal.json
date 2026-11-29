@@ -1,0 +1,138 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dsgnn",
+  "strategy": "A",
+  "rep": 2,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dsgnn-A-2.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2111.05694",
+    "2107.06876",
+    "2012.08974"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier distributed GNN training frameworks that partition a graph across workers, train on graph sketches or summaries, and combine sketch-level losses to address topology omitted from each sketch.",
+      "groups": [
+        [
+          "distributed GNN training",
+          "distributed graph neural network"
+        ],
+        [
+          "graph sketch",
+          "graph summarization",
+          "graph sampling"
+        ]
+      ],
+      "verify_on_read": "Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are used as mini-batches, how sketch-level losses are weighted or aggregated, and whether a leader coordinates gradient aggregation and synchronous parameter updates.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are used as mini-batches, how sketch-level losses are weighted or aggregated, and whether a leader coordinates gradient aggregation and synchronous parameter updates.",
+          "purpose": "Find earlier distributed GNN training frameworks that partition a graph across workers, train on graph sketches or summaries, and combine sketch-level losses to address topology omitted from each sketch.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "6270d3b813f3657a50c1197e",
+          "query": "(all:\"distributed GNN training\" OR all:\"distributed graph neural network\") AND (all:\"graph sketch\" OR all:\"graph summarization\" OR all:\"graph sampling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+GNN+training%22+OR+%22distributed+graph+neural+network%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketch%22+OR+%22graph+summarization%22+OR+%22graph+sampling%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:34:05.797669+00:00",
+          "source_finished": "2026-11-29T10:34:13.686365+00:00",
+          "source_seconds": 7.888696
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work using SimHash or locality-sensitive hashing to create graph sketches or samples for mini-batch GNN training, regardless of its application task or distributed architecture.",
+      "groups": [
+        [
+          "SimHash",
+          "locality-sensitive hashing"
+        ],
+        [
+          "graph neural network",
+          "mini-batch training"
+        ]
+      ],
+      "verify_on_read": "Check the hashing procedure, including whether pairwise-independent SimHash functions generate multiple graph sketches, what graph objects are sampled or summarized, and how those outputs become GNN training batches.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check the hashing procedure, including whether pairwise-independent SimHash functions generate multiple graph sketches, what graph objects are sampled or summarized, and how those outputs become GNN training batches.",
+          "purpose": "Find work using SimHash or locality-sensitive hashing to create graph sketches or samples for mini-batch GNN training, regardless of its application task or distributed architecture.",
+          "trigger": "primary",
+          "hits": [
+            "2111.05694",
+            "2107.06876",
+            "2012.08974"
+          ],
+          "page_key": "d4589a0bc161c0c08bc857f0",
+          "query": "(all:\"SimHash\" OR all:\"locality-sensitive hashing\") AND (all:\"graph neural network\" OR all:\"mini-batch training\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22SimHash%22+OR+%22locality-sensitive+hashing%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+neural+network%22+OR+%22mini-batch+training%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:22:46.349947+00:00",
+          "source_finished": "2026-11-29T10:22:53.829449+00:00",
+          "source_seconds": 7.479502
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative methods that use attention to weight losses or training signals from graph views, subgraphs, or sampled batches, producing a combined objective that compensates for incomplete graph structure.",
+      "groups": [
+        [
+          "attention-based loss aggregation",
+          "attention-weighted loss"
+        ],
+        [
+          "graph views",
+          "graph subgraphs",
+          "graph sampling"
+        ]
+      ],
+      "verify_on_read": "Check whether attention weights are learned from per-view or per-subgraph losses, how the losses are combined, and whether the resulting objective is intended to mitigate information or topology missing from individual graph views.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether attention weights are learned from per-view or per-subgraph losses, how the losses are combined, and whether the resulting objective is intended to mitigate information or topology missing from individual graph views.",
+          "purpose": "Find alternative methods that use attention to weight losses or training signals from graph views, subgraphs, or sampled batches, producing a combined objective that compensates for incomplete graph structure.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "d43ce196b9b1b0d6ae7bbc55",
+          "query": "(all:\"attention-based loss aggregation\" OR all:\"attention-weighted loss\") AND (all:\"graph views\" OR all:\"graph subgraphs\" OR all:\"graph sampling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22attention-based+loss+aggregation%22+OR+%22attention-weighted+loss%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+views%22+OR+%22graph+subgraphs%22+OR+%22graph+sampling%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:49:10.962028+00:00",
+          "source_finished": "2026-11-29T09:49:18.892400+00:00",
+          "source_seconds": 7.930372
+        }
+      ]
+    }
+  ]
+}

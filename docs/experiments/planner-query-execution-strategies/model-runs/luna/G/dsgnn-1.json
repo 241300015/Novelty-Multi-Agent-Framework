@@ -1,0 +1,187 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:36:59.819931+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph-derived mini-batches, and synchronize model updates across workers.\", \"verify_on_read\": \"Check whether the method assigns graph partitions or subgraphs to workers, how workers form training batches, and whether a coordinator aggregates gradients or losses and synchronously updates or broadcasts model parameters.\", \"groups\": [[\"distributed graph neural network training\", \"distributed GNN training\"], [\"graph partitioning\", \"subgraph sampling\"], [\"synchronous parameter update\", \"gradient aggregation\"]], \"observed\": {\"query\": \"(all:\\\"distributed graph neural network training\\\" OR all:\\\"distributed GNN training\\\") AND (all:\\\"graph partitioning\\\" OR all:\\\"subgraph sampling\\\") AND (all:\\\"synchronous parameter update\\\" OR all:\\\"gradient aggregation\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}, {\"level\": \"similar_mechanism\", \"purpose\": \"Find work using graph sketching or SimHash to turn graph structure into multiple sampled representations for mini-batch learning, regardless of the downstream task.\", \"verify_on_read\": \"Check how sketches are constructed from graph structure, whether SimHash or another locality-sensitive hashing method is used, and whether multiple sketches serve as training samples or mini-batches.\", \"groups\": [[\"graph sketching\", \"graph sketches\", \"graph summarization\"], [\"SimHash\", \"locality-sensitive hashing\"], [\"mini-batch training\", \"graph neural network\"]], \"observed\": {\"query\": \"(all:\\\"graph sketching\\\" OR all:\\\"graph sketches\\\" OR all:\\\"graph summarization\\\") AND (all:\\\"SimHash\\\" OR all:\\\"locality-sensitive hashing\\\") AND (all:\\\"mini-batch training\\\" OR all:\\\"graph neural network\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}, {\"level\": \"similar_effect\", \"purpose\": \"Find alternative methods that compensate for information or topology lost in graph samples by weighting or combining sample-specific training losses.\", \"verify_on_read\": \"Check whether the method learns attention or other adaptive weights from per-sample losses, combines those losses into an objective, and shows that this improves training when sampled subgraphs omit original-graph context.\", \"groups\": [[\"attention-based loss aggregation\", \"loss weighting\"], [\"sampled subgraphs\", \"graph sampling\"], [\"topology preservation\", \"structural information\"]], \"observed\": {\"query\": \"(all:\\\"attention-based loss aggregation\\\" OR all:\\\"loss weighting\\\") AND (all:\\\"sampled subgraphs\\\" OR all:\\\"graph sampling\\\") AND (all:\\\"topology preservation\\\" OR all:\\\"structural information\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1042,
+    "completion_tokens": 674,
+    "total_tokens": 1716,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1039,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The verified zero for the full query does not rule out direct precedents: the three concepts may be described with different terminology. Try pairs to find distributed GNN work combining graph partitioning or subgraph sampling with coordinated updates, or distributed training that uses graph partitions.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find distributed GNN training that assigns graph partitions or sampled subgraphs to workers, even if synchronization terminology differs.\",\"check\":\"Does the method assign graph partitions or subgraphs to workers, and how are worker models or results coordinated?\"},{\"keep\":[0,2],\"purpose\":\"Find distributed GNN training with gradient aggregation or synchronous updates, even if graph partitioning is described differently.\",\"check\":\"Does a coordinator aggregate gradients or losses and synchronously update or broadcast model parameters across workers?\"},{\"keep\":[1,2],\"purpose\":\"Find graph-partitioned or subgraph-sampled training with coordinated updates, even if the work does not call itself distributed GNN training.\",\"check\":\"Are graph partitions or sampled subgraphs assigned across workers, and are their updates synchronized?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"The full query returned zero, but the combination of graph-sketch terminology, SimHash, and mini-batch GNN training may be too restrictive. Pairwise searches can test whether graph sketches are used as training samples or whether SimHash is used for graph representations without requiring the exact downstream terminology.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for graph sketching or summarization using SimHash or related locality-sensitive hashing, without requiring mini-batch GNN terminology.\",\"check\":\"How are the graph sketches constructed, and are SimHash or another locality-sensitive hashing method used?\"},{\"keep\":[0,2],\"purpose\":\"Find graph sketches or summaries used in mini-batch training, even if the hashing method is not named.\",\"check\":\"Do multiple graph sketches serve as training samples or mini-batches?\"},{\"keep\":[1,2],\"purpose\":\"Find SimHash or locality-sensitive hashing used in mini-batch or GNN training, even if the work does not call its representations graph sketches.\",\"check\":\"Does hashing produce multiple graph-derived representations that are used as training samples or mini-batches?\"}]},{\"level\":\"similar_effect\",\"reason\":\"The verified zero may reflect the narrow combination of attention-based loss aggregation, sampled subgraphs, and topology-preservation language. Pairwise searches can identify adaptive loss weighting for graph samples or methods addressing structural information lost through sampling.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find attention or other adaptive loss weighting across sampled subgraphs without requiring explicit topology-preservation terminology.\",\"check\":\"Are weights learned from sample-specific losses and used to combine losses from sampled subgraphs?\"},{\"keep\":[0,2],\"purpose\":\"Find attention-based loss aggregation or loss weighting motivated by preserving structural information, even if sampled subgraphs are not named.\",\"check\":\"Does the method use attention or adaptive loss weights to address missing graph topology or structural information?\"},{\"keep\":[1,2],\"purpose\":\"Find graph-sampling methods that address lost topology or structural information, even if they do not describe the remedy as attention-based loss aggregation.\",\"check\":\"How does the method compensate for structural information omitted by sampled subgraphs?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXVEV7A0Xwxc0kYmjyp74H91nfWN",
+    "object": "chat.completion",
+    "created": 1795952220,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The verified zero for the full query does not rule out direct precedents: the three concepts may be described with different terminology. Try pairs to find distributed GNN work combining graph partitioning or subgraph sampling with coordinated updates, or distributed training that uses graph partitions.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find distributed GNN training that assigns graph partitions or sampled subgraphs to workers, even if synchronization terminology differs.\",\"check\":\"Does the method assign graph partitions or subgraphs to workers, and how are worker models or results coordinated?\"},{\"keep\":[0,2],\"purpose\":\"Find distributed GNN training with gradient aggregation or synchronous updates, even if graph partitioning is described differently.\",\"check\":\"Does a coordinator aggregate gradients or losses and synchronously update or broadcast model parameters across workers?\"},{\"keep\":[1,2],\"purpose\":\"Find graph-partitioned or subgraph-sampled training with coordinated updates, even if the work does not call itself distributed GNN training.\",\"check\":\"Are graph partitions or sampled subgraphs assigned across workers, and are their updates synchronized?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"The full query returned zero, but the combination of graph-sketch terminology, SimHash, and mini-batch GNN training may be too restrictive. Pairwise searches can test whether graph sketches are used as training samples or whether SimHash is used for graph representations without requiring the exact downstream terminology.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for graph sketching or summarization using SimHash or related locality-sensitive hashing, without requiring mini-batch GNN terminology.\",\"check\":\"How are the graph sketches constructed, and are SimHash or another locality-sensitive hashing method used?\"},{\"keep\":[0,2],\"purpose\":\"Find graph sketches or summaries used in mini-batch training, even if the hashing method is not named.\",\"check\":\"Do multiple graph sketches serve as training samples or mini-batches?\"},{\"keep\":[1,2],\"purpose\":\"Find SimHash or locality-sensitive hashing used in mini-batch or GNN training, even if the work does not call its representations graph sketches.\",\"check\":\"Does hashing produce multiple graph-derived representations that are used as training samples or mini-batches?\"}]},{\"level\":\"similar_effect\",\"reason\":\"The verified zero may reflect the narrow combination of attention-based loss aggregation, sampled subgraphs, and topology-preservation language. Pairwise searches can identify adaptive loss weighting for graph samples or methods addressing structural information lost through sampling.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find attention or other adaptive loss weighting across sampled subgraphs without requiring explicit topology-preservation terminology.\",\"check\":\"Are weights learned from sample-specific losses and used to combine losses from sampled subgraphs?\"},{\"keep\":[0,2],\"purpose\":\"Find attention-based loss aggregation or loss weighting motivated by preserving structural information, even if sampled subgraphs are not named.\",\"check\":\"Does the method use attention or adaptive loss weights to address missing graph topology or structural information?\"},{\"keep\":[1,2],\"purpose\":\"Find graph-sampling methods that address lost topology or structural information, even if they do not describe the remedy as attention-based loss aggregation.\",\"check\":\"How does the method compensate for structural information omitted by sampled subgraphs?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1042,
+      "completion_tokens": 674,
+      "total_tokens": 1716,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 1039,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 5.839,
+  "strategy": "G",
+  "case": "dsgnn",
+  "rep": 1,
+  "source": "dsgnn-B-1.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "e92be8edcd674698380e184c",
+      "sha256": "546bb3034af74c466aa9582243e6926bb5c9b0add3b9e645fa6f2de532dd895a"
+    },
+    "similar_mechanism": {
+      "page": "38c7e2bea495dcd8b32f4b8e",
+      "sha256": "0987c3a844644538483a0d87b54d49d3f0aa1de5282b3385cd2ec2998b16a616"
+    },
+    "similar_effect": {
+      "page": "562478e33900958e6e583a4e",
+      "sha256": "bb57f824a6fd916977f836eec85b02d184c79c1c314e71a3521359380743ff6f"
+    }
+  },
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "The verified zero for the full query does not rule out direct precedents: the three concepts may be described with different terminology. Try pairs to find distributed GNN work combining graph partitioning or subgraph sampling with coordinated updates, or distributed training that uses graph partitions.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find distributed GNN training that assigns graph partitions or sampled subgraphs to workers, even if synchronization terminology differs.",
+          "check": "Does the method assign graph partitions or subgraphs to workers, and how are worker models or results coordinated?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find distributed GNN training with gradient aggregation or synchronous updates, even if graph partitioning is described differently.",
+          "check": "Does a coordinator aggregate gradients or losses and synchronously update or broadcast model parameters across workers?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Find graph-partitioned or subgraph-sampled training with coordinated updates, even if the work does not call itself distributed GNN training.",
+          "check": "Are graph partitions or sampled subgraphs assigned across workers, and are their updates synchronized?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "The full query returned zero, but the combination of graph-sketch terminology, SimHash, and mini-batch GNN training may be too restrictive. Pairwise searches can test whether graph sketches are used as training samples or whether SimHash is used for graph representations without requiring the exact downstream terminology.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for graph sketching or summarization using SimHash or related locality-sensitive hashing, without requiring mini-batch GNN terminology.",
+          "check": "How are the graph sketches constructed, and are SimHash or another locality-sensitive hashing method used?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find graph sketches or summaries used in mini-batch training, even if the hashing method is not named.",
+          "check": "Do multiple graph sketches serve as training samples or mini-batches?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Find SimHash or locality-sensitive hashing used in mini-batch or GNN training, even if the work does not call its representations graph sketches.",
+          "check": "Does hashing produce multiple graph-derived representations that are used as training samples or mini-batches?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "The verified zero may reflect the narrow combination of attention-based loss aggregation, sampled subgraphs, and topology-preservation language. Pairwise searches can identify adaptive loss weighting for graph samples or methods addressing structural information lost through sampling.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find attention or other adaptive loss weighting across sampled subgraphs without requiring explicit topology-preservation terminology.",
+          "check": "Are weights learned from sample-specific losses and used to combine losses from sampled subgraphs?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find attention-based loss aggregation or loss weighting motivated by preserving structural information, even if sampled subgraphs are not named.",
+          "check": "Does the method use attention or adaptive loss weights to address missing graph topology or structural information?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Find graph-sampling methods that address lost topology or structural information, even if they do not describe the remedy as attention-based loss aggregation.",
+          "check": "How does the method compensate for structural information omitted by sampled subgraphs?"
+        }
+      ]
+    }
+  ]
+}

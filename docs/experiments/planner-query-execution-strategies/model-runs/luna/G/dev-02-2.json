@@ -1,0 +1,117 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:37:10.671719+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"适配预训练语言模型时冻结原有权重矩阵 W₀，在 Transformer 的线性投影中，用两个可训练矩阵的乘积 BA 表示低秩加性权重更新，使有效权重变为 W₀ + BA。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier work that adapts pretrained language models by freezing the original weights and adding a trainable low-rank update to Transformer linear projections.\", \"verify_on_read\": \"Check that the method keeps the pretrained matrix W₀ frozen, learns two smaller matrices A and B, and uses their product BA additively so the effective projection is W₀ + BA; confirm application to Transformer projections during pretrained-model adaptation.\", \"groups\": [[\"low-rank adaptation\"], [\"frozen pretrained weights\", \"Transformer\"], [\"linear projection\", \"weight update\"]], \"observed\": {\"query\": \"all:\\\"low-rank adaptation\\\" AND (all:\\\"frozen pretrained weights\\\" OR all:\\\"Transformer\\\") AND (all:\\\"linear projection\\\" OR all:\\\"weight update\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2021-06-16\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 541,
+    "completion_tokens": 245,
+    "total_tokens": 786,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The primary query returned a confirmed zero despite a successful search. The route’s concepts describe a specific direct-precedent target: low-rank adaptation of Transformers with frozen pretrained weights and an additive update to a linear projection. Try focused pairs to see whether requiring all three groups caused the zero.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for low-rank adaptation that explicitly involves frozen pretrained weights or Transformers, without requiring the linear-projection wording.\",\"check\":\"Does the abstract describe adapting a pretrained Transformer with its original weights frozen and a trainable low-rank update?\"},{\"keep\":[0,2],\"purpose\":\"Search for low-rank adaptation paired with linear projections or weight updates, without requiring the frozen-weight or Transformer terms.\",\"check\":\"Does the abstract apply a low-rank update additively to a model’s linear projection weights?\"},{\"keep\":[1,2],\"purpose\":\"Search for frozen pretrained weights in Transformer linear projections or weight updates, without requiring the phrase low-rank adaptation.\",\"check\":\"Does the abstract specify a trainable low-rank additive update while keeping the pretrained projection weights frozen?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXVPZ0AG9x2gZcXX2iQIcrXuddI2",
+    "object": "chat.completion",
+    "created": 1795952231,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The primary query returned a confirmed zero despite a successful search. The route’s concepts describe a specific direct-precedent target: low-rank adaptation of Transformers with frozen pretrained weights and an additive update to a linear projection. Try focused pairs to see whether requiring all three groups caused the zero.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for low-rank adaptation that explicitly involves frozen pretrained weights or Transformers, without requiring the linear-projection wording.\",\"check\":\"Does the abstract describe adapting a pretrained Transformer with its original weights frozen and a trainable low-rank update?\"},{\"keep\":[0,2],\"purpose\":\"Search for low-rank adaptation paired with linear projections or weight updates, without requiring the frozen-weight or Transformer terms.\",\"check\":\"Does the abstract apply a low-rank update additively to a model’s linear projection weights?\"},{\"keep\":[1,2],\"purpose\":\"Search for frozen pretrained weights in Transformer linear projections or weight updates, without requiring the phrase low-rank adaptation.\",\"check\":\"Does the abstract specify a trainable low-rank additive update while keeping the pretrained projection weights frozen?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 541,
+      "completion_tokens": 245,
+      "total_tokens": 786,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 3.136,
+  "strategy": "G",
+  "case": "dev-02",
+  "rep": 2,
+  "source": "dev-02-B-2.json",
+  "eligible_levels": [
+    "direct_precedent"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "ea0172ce3bb8e649b819bee9",
+      "sha256": "a664888cff2d211f53aaeac29a5d4b53fa2fede20c55feaf614f4c5d7784008a"
+    }
+  },
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "The primary query returned a confirmed zero despite a successful search. The route’s concepts describe a specific direct-precedent target: low-rank adaptation of Transformers with frozen pretrained weights and an additive update to a linear projection. Try focused pairs to see whether requiring all three groups caused the zero.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for low-rank adaptation that explicitly involves frozen pretrained weights or Transformers, without requiring the linear-projection wording.",
+          "check": "Does the abstract describe adapting a pretrained Transformer with its original weights frozen and a trainable low-rank update?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for low-rank adaptation paired with linear projections or weight updates, without requiring the frozen-weight or Transformer terms.",
+          "check": "Does the abstract apply a low-rank update additively to a model’s linear projection weights?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Search for frozen pretrained weights in Transformer linear projections or weight updates, without requiring the phrase low-rank adaptation.",
+          "check": "Does the abstract specify a trainable low-rank additive update while keeping the pretrained projection weights frozen?"
+        }
+      ]
+    }
+  ]
+}

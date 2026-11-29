@@ -1,0 +1,403 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "sketch-dbh",
+  "strategy": "F",
+  "rep": 1,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "model-runs/luna/F/sketch-dbh-1.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2204.00650",
+    "2303.13775",
+    "2203.14549",
+    "2206.00057",
+    "2111.02759",
+    "2111.05894",
+    "2010.05337"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier streaming graph-partitioning methods that use approximate node-degree tracking and heavy-node prioritization to assign arriving edges to subgraphs.",
+      "groups": [
+        [
+          "graph stream partitioning",
+          "streaming graph partitioning"
+        ],
+        [
+          "Count-Min Sketch",
+          "count min sketch"
+        ],
+        [
+          "min-heap",
+          "heavy hitters"
+        ]
+      ],
+      "verify_on_read": "Check whether the method processes edges online, estimates node degrees with Count-Min Sketch or a comparable sketch, maintains high-degree nodes in a min-heap or equivalent structure, and uses this information to choose edge partitions.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve streaming graph partitioners using sketch-based degree estimates even if the abstract omits the heap structure.",
+          "check": "Check whether high-degree nodes are separately tracked or prioritized with a heap or equivalent mechanism."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve streaming partitioners that prioritize heavy nodes even if the abstract does not name the sketch.",
+          "check": "Check whether node degree is estimated approximately, specifically with Count-Min Sketch or a comparable sketch."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve sketch-and-heap methods for identifying frequent or high-degree items, including building blocks used outside graph partitioning.",
+          "check": "Check whether the method operates on streamed graph edges and uses the information to assign edges to subgraphs."
+        }
+      ],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether the method processes edges online, estimates node degrees with Count-Min Sketch or a comparable sketch, maintains high-degree nodes in a min-heap or equivalent structure, and uses this information to choose edge partitions.",
+          "purpose": "Find earlier streaming graph-partitioning methods that use approximate node-degree tracking and heavy-node prioritization to assign arriving edges to subgraphs.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "9c9b2189eda95eaee43d1d6a",
+          "query": "(all:\"graph stream partitioning\" OR all:\"streaming graph partitioning\") AND (all:\"Count-Min Sketch\" OR all:\"count min sketch\") AND (all:\"min-heap\" OR all:\"heavy hitters\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+stream+partitioning%22+OR+%22streaming+graph+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22Count-Min+Sketch%22+OR+%22count+min+sketch%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22min-heap%22+OR+%22heavy+hitters%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:38:53.133098+00:00",
+          "source_finished": "2026-11-29T11:38:53.980829+00:00",
+          "source_seconds": 0.847731
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Check whether high-degree nodes are separately tracked or prioritized with a heap or equivalent mechanism.",
+          "purpose": "Retrieve streaming graph partitioners using sketch-based degree estimates even if the abstract omits the heap structure.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "d1510c1d8d926ca88e056bcc",
+          "query": "(all:\"graph stream partitioning\" OR all:\"streaming graph partitioning\") AND (all:\"Count-Min Sketch\" OR all:\"count min sketch\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+stream+partitioning%22+OR+%22streaming+graph+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22Count-Min+Sketch%22+OR+%22count+min+sketch%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:39:10.121187+00:00",
+          "source_finished": "2026-11-29T11:39:18.076295+00:00",
+          "source_seconds": 7.955108
+        },
+        {
+          "order": 7,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "Check whether node degree is estimated approximately, specifically with Count-Min Sketch or a comparable sketch.",
+          "purpose": "Retrieve streaming partitioners that prioritize heavy nodes even if the abstract does not name the sketch.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "544354f392df2a6da565247d",
+          "query": "(all:\"graph stream partitioning\" OR all:\"streaming graph partitioning\") AND (all:\"min-heap\" OR all:\"heavy hitters\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+stream+partitioning%22+OR+%22streaming+graph+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22min-heap%22+OR+%22heavy+hitters%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:39:34.040569+00:00",
+          "source_finished": "2026-11-29T11:39:42.130309+00:00",
+          "source_seconds": 8.08974
+        },
+        {
+          "order": 10,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "Check whether the method operates on streamed graph edges and uses the information to assign edges to subgraphs.",
+          "purpose": "Retrieve sketch-and-heap methods for identifying frequent or high-degree items, including building blocks used outside graph partitioning.",
+          "trigger": "verified_zero",
+          "hits": [
+            "2204.00650",
+            "2203.14549",
+            "2111.02759"
+          ],
+          "page_key": "26d023d79764e7e9934a6233",
+          "query": "(all:\"Count-Min Sketch\" OR all:\"count min sketch\") AND (all:\"min-heap\" OR all:\"heavy hitters\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch%22+OR+%22count+min+sketch%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22min-heap%22+OR+%22heavy+hitters%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:39:58.650021+00:00",
+          "source_finished": "2026-11-29T11:40:06.288611+00:00",
+          "source_seconds": 7.63859
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find graph-stream partitioning work that uses node-degree information to decide where each arriving edge is placed, regardless of its specific data structure.",
+      "groups": [
+        [
+          "streaming graph partitioning",
+          "graph stream partitioning"
+        ],
+        [
+          "degree-based partitioning",
+          "degree-aware partitioning"
+        ],
+        [
+          "edge assignment",
+          "edge placement"
+        ]
+      ],
+      "verify_on_read": "Check the edge-placement rule: whether endpoint degrees, degree imbalance, or high-degree-node status influences assignment, and whether the resulting subgraphs are intended for graph processing or training.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve degree-aware streaming partitioners even when abstracts do not explicitly describe the edge-placement operation.",
+          "check": "Check whether the degree information directly determines assignment of each streamed edge to a subgraph."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve streaming graph partitioning papers that describe edge placement without using the phrase degree-aware.",
+          "check": "Check whether node degree or high-degree-node status is an input to the placement rule."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve degree-informed edge-placement methods that may use a different graph-processing setting or terminology.",
+          "check": "Check whether the method handles a graph stream and partitions edges among subgraphs."
+        }
+      ],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check the edge-placement rule: whether endpoint degrees, degree imbalance, or high-degree-node status influences assignment, and whether the resulting subgraphs are intended for graph processing or training.",
+          "purpose": "Find graph-stream partitioning work that uses node-degree information to decide where each arriving edge is placed, regardless of its specific data structure.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "74254f1f7c4be6510587325f",
+          "query": "(all:\"streaming graph partitioning\" OR all:\"graph stream partitioning\") AND (all:\"degree-based partitioning\" OR all:\"degree-aware partitioning\") AND (all:\"edge assignment\" OR all:\"edge placement\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22streaming+graph+partitioning%22+OR+%22graph+stream+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22degree-based+partitioning%22+OR+%22degree-aware+partitioning%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22edge+assignment%22+OR+%22edge+placement%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:38:53.981337+00:00",
+          "source_finished": "2026-11-29T11:39:02.056749+00:00",
+          "source_seconds": 8.075412
+        },
+        {
+          "order": 5,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Check whether the degree information directly determines assignment of each streamed edge to a subgraph.",
+          "purpose": "Retrieve degree-aware streaming partitioners even when abstracts do not explicitly describe the edge-placement operation.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "d77e784989d22451b2c84b6c",
+          "query": "(all:\"streaming graph partitioning\" OR all:\"graph stream partitioning\") AND (all:\"degree-based partitioning\" OR all:\"degree-aware partitioning\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22streaming+graph+partitioning%22+OR+%22graph+stream+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22degree-based+partitioning%22+OR+%22degree-aware+partitioning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:39:18.077903+00:00",
+          "source_finished": "2026-11-29T11:39:26.036804+00:00",
+          "source_seconds": 7.958901
+        },
+        {
+          "order": 8,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "Check whether node degree or high-degree-node status is an input to the placement rule.",
+          "purpose": "Retrieve streaming graph partitioning papers that describe edge placement without using the phrase degree-aware.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "d7ab923c4f9b05a71a7e9b3e",
+          "query": "(all:\"streaming graph partitioning\" OR all:\"graph stream partitioning\") AND (all:\"edge assignment\" OR all:\"edge placement\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22streaming+graph+partitioning%22+OR+%22graph+stream+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22edge+assignment%22+OR+%22edge+placement%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:39:42.130788+00:00",
+          "source_finished": "2026-11-29T11:39:50.013944+00:00",
+          "source_seconds": 7.883156
+        },
+        {
+          "order": 11,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "Check whether the method handles a graph stream and partitions edges among subgraphs.",
+          "purpose": "Retrieve degree-informed edge-placement methods that may use a different graph-processing setting or terminology.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "34127aa5cb30aa16496ffc65",
+          "query": "(all:\"degree-based partitioning\" OR all:\"degree-aware partitioning\") AND (all:\"edge assignment\" OR all:\"edge placement\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22degree-based+partitioning%22+OR+%22degree-aware+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22edge+assignment%22+OR+%22edge+placement%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:40:06.289191+00:00",
+          "source_finished": "2026-11-29T11:40:14.197876+00:00",
+          "source_seconds": 7.908685
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative partitioning or training-time methods that reduce missing high-degree-node neighborhoods and the resulting edge-load imbalance or feature-transfer overhead.",
+      "groups": [
+        [
+          "graph neural network training",
+          "distributed graph training"
+        ],
+        [
+          "neighborhood replication",
+          "edge replication"
+        ],
+        [
+          "communication overhead",
+          "load balancing"
+        ]
+      ],
+      "verify_on_read": "Check whether the approach restores or replicates missing edges or neighborhoods for high-degree nodes, balances edge loads across subgraphs, or reduces cross-partition node-feature communication during training; note which effect it demonstrates and how it measures it.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve training methods that replicate neighborhoods or edges to address partition-induced missing context, even if communication or balance is not highlighted.",
+          "check": "Check whether replication improves edge-load balance or reduces feature-transfer or communication overhead."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve distributed graph-training work focused on communication or load balance that may use a different remedy.",
+          "check": "Check whether the method restores missing neighborhoods or edges, particularly for high-degree nodes."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve replication and balancing techniques that may be presented outside the graph-neural-network training label.",
+          "check": "Check whether the approach is applied during graph training and reduces feature-transfer or communication overhead."
+        }
+      ],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether the approach restores or replicates missing edges or neighborhoods for high-degree nodes, balances edge loads across subgraphs, or reduces cross-partition node-feature communication during training; note which effect it demonstrates and how it measures it.",
+          "purpose": "Find alternative partitioning or training-time methods that reduce missing high-degree-node neighborhoods and the resulting edge-load imbalance or feature-transfer overhead.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "782c44183f1a109a7793e794",
+          "query": "(all:\"graph neural network training\" OR all:\"distributed graph training\") AND (all:\"neighborhood replication\" OR all:\"edge replication\") AND (all:\"communication overhead\" OR all:\"load balancing\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+neural+network+training%22+OR+%22distributed+graph+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22neighborhood+replication%22+OR+%22edge+replication%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22communication+overhead%22+OR+%22load+balancing%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:39:02.057299+00:00",
+          "source_finished": "2026-11-29T11:39:10.120678+00:00",
+          "source_seconds": 8.063379
+        },
+        {
+          "order": 6,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Check whether replication improves edge-load balance or reduces feature-transfer or communication overhead.",
+          "purpose": "Retrieve training methods that replicate neighborhoods or edges to address partition-induced missing context, even if communication or balance is not highlighted.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "a1228d3df3b967cf34ad1971",
+          "query": "(all:\"graph neural network training\" OR all:\"distributed graph training\") AND (all:\"neighborhood replication\" OR all:\"edge replication\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+neural+network+training%22+OR+%22distributed+graph+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22neighborhood+replication%22+OR+%22edge+replication%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:39:26.037337+00:00",
+          "source_finished": "2026-11-29T11:39:34.040030+00:00",
+          "source_seconds": 8.002693
+        },
+        {
+          "order": 9,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "Check whether the method restores missing neighborhoods or edges, particularly for high-degree nodes.",
+          "purpose": "Retrieve distributed graph-training work focused on communication or load balance that may use a different remedy.",
+          "trigger": "verified_zero",
+          "hits": [
+            "2303.13775",
+            "2206.00057",
+            "2111.05894",
+            "2010.05337"
+          ],
+          "page_key": "d7bd1e2c23aed05970888477",
+          "query": "(all:\"graph neural network training\" OR all:\"distributed graph training\") AND (all:\"communication overhead\" OR all:\"load balancing\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+neural+network+training%22+OR+%22distributed+graph+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22communication+overhead%22+OR+%22load+balancing%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:39:50.014507+00:00",
+          "source_finished": "2026-11-29T11:39:58.649453+00:00",
+          "source_seconds": 8.634946
+        }
+      ]
+    }
+  ]
+}

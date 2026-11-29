@@ -1,0 +1,221 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dsgnn",
+  "strategy": "F",
+  "rep": 3,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "model-runs/luna/F/dsgnn-3.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2112.08541",
+    "2010.05337"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier distributed GNN training frameworks that partition a graph across workers and coordinate mini-batch training and model updates through a leader or parameter server.",
+      "groups": [
+        [
+          "distributed graph neural network training",
+          "distributed GNN training"
+        ],
+        [
+          "graph partitioning",
+          "graph partition"
+        ],
+        [
+          "synchronous parameter update",
+          "synchronous distributed training"
+        ]
+      ],
+      "verify_on_read": "Check whether the graph is partitioned into assigned subgraphs, workers train on local graph samples, and a coordinator aggregates training signals or gradients and synchronizes model parameters. Note whether graph sketches and attention-weighted loss aggregation are also implemented.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve distributed GNN systems using graph partitions even if abstracts do not describe their update schedule.",
+          "check": "Check whether workers exchange gradients or model parameters synchronously, and whether a leader coordinates updates."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve distributed GNN training with synchronized updates even when graph partitioning is described using different terminology.",
+          "check": "Check whether the system assigns graph partitions or subgraphs to workers."
+        }
+      ],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether the graph is partitioned into assigned subgraphs, workers train on local graph samples, and a coordinator aggregates training signals or gradients and synchronizes model parameters. Note whether graph sketches and attention-weighted loss aggregation are also implemented.",
+          "purpose": "Find earlier distributed GNN training frameworks that partition a graph across workers and coordinate mini-batch training and model updates through a leader or parameter server.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "76c0daa13342a4d851bce84e",
+          "query": "(all:\"distributed graph neural network training\" OR all:\"distributed GNN training\") AND (all:\"graph partitioning\" OR all:\"graph partition\") AND (all:\"synchronous parameter update\" OR all:\"synchronous distributed training\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+neural+network+training%22+OR+%22distributed+GNN+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+partitioning%22+OR+%22graph+partition%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22synchronous+parameter+update%22+OR+%22synchronous+distributed+training%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:46:14.096287+00:00",
+          "source_finished": "2026-11-29T11:46:22.040678+00:00",
+          "source_seconds": 7.944391
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Check whether workers exchange gradients or model parameters synchronously, and whether a leader coordinates updates.",
+          "purpose": "Retrieve distributed GNN systems using graph partitions even if abstracts do not describe their update schedule.",
+          "trigger": "verified_zero",
+          "hits": [
+            "2112.08541",
+            "2010.05337"
+          ],
+          "page_key": "34f27b31757141f7b1f0833c",
+          "query": "(all:\"distributed graph neural network training\" OR all:\"distributed GNN training\") AND (all:\"graph partitioning\" OR all:\"graph partition\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+neural+network+training%22+OR+%22distributed+GNN+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+partitioning%22+OR+%22graph+partition%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:46:38.205301+00:00",
+          "source_finished": "2026-11-29T11:46:46.367473+00:00",
+          "source_seconds": 8.162172
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work using SimHash or graph sketching to create compact graph samples or mini-batches, regardless of whether the application is distributed GNN training.",
+      "groups": [
+        [
+          "SimHash",
+          "similarity hashing"
+        ],
+        [
+          "graph sketching",
+          "graph sketches"
+        ],
+        [
+          "graph neural network",
+          "graph mini-batch"
+        ]
+      ],
+      "verify_on_read": "Check how sketches are generated from graph structure, whether multiple hash functions or pairwise-independent hashes are used, and whether the resulting sketches serve as training samples or mini-batches for a graph model.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve graph-sketching methods based on hashing even when the paper does not mention GNNs or mini-batches.",
+          "check": "Check whether the sketches are used as samples for graph-model training, rather than only for indexing, similarity search, or estimation."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve graph-model training with sketch-based sampling even when the hashing family is not named in the abstract.",
+          "check": "Check whether SimHash or another similarity-hashing procedure generates the graph sketches."
+        }
+      ],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check how sketches are generated from graph structure, whether multiple hash functions or pairwise-independent hashes are used, and whether the resulting sketches serve as training samples or mini-batches for a graph model.",
+          "purpose": "Find work using SimHash or graph sketching to create compact graph samples or mini-batches, regardless of whether the application is distributed GNN training.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "63e1beb31fa1a4229eec26e0",
+          "query": "(all:\"SimHash\" OR all:\"similarity hashing\") AND (all:\"graph sketching\" OR all:\"graph sketches\") AND (all:\"graph neural network\" OR all:\"graph mini-batch\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22SimHash%22+OR+%22similarity+hashing%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketching%22+OR+%22graph+sketches%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22graph+neural+network%22+OR+%22graph+mini-batch%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:46:22.041444+00:00",
+          "source_finished": "2026-11-29T11:46:30.107199+00:00",
+          "source_seconds": 8.065755
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative methods that compensate for information lost when training on incomplete graph samples by weighting or combining sample-level losses.",
+      "groups": [
+        [
+          "attention-based loss aggregation",
+          "attention weighted loss"
+        ],
+        [
+          "graph sampling",
+          "subgraph sampling"
+        ],
+        [
+          "sampling bias correction",
+          "incomplete graph"
+        ]
+      ],
+      "verify_on_read": "Check whether the method learns attention or other adaptive weights from individual sample losses and combines those losses to address missing topology, sampling bias, or incomplete graph context. Compare its objective and effect with attention-weighted aggregation across graph sketches.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve attention-weighted loss methods applied to graph samples even when the paper does not explicitly frame the problem as bias correction.",
+          "check": "Check whether the weighting or aggregation compensates for topology or context omitted by the sampled subgraphs."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve methods addressing bias or missing information in graph sampling even when attention-based loss aggregation is not named.",
+          "check": "Check whether the method adaptively weights or combines losses from individual samples or subgraphs."
+        }
+      ],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether the method learns attention or other adaptive weights from individual sample losses and combines those losses to address missing topology, sampling bias, or incomplete graph context. Compare its objective and effect with attention-weighted aggregation across graph sketches.",
+          "purpose": "Find alternative methods that compensate for information lost when training on incomplete graph samples by weighting or combining sample-level losses.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "f0c06b6238a42f06849d11b8",
+          "query": "(all:\"attention-based loss aggregation\" OR all:\"attention weighted loss\") AND (all:\"graph sampling\" OR all:\"subgraph sampling\") AND (all:\"sampling bias correction\" OR all:\"incomplete graph\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22attention-based+loss+aggregation%22+OR+%22attention+weighted+loss%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sampling%22+OR+%22subgraph+sampling%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22sampling+bias+correction%22+OR+%22incomplete+graph%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:46:30.107825+00:00",
+          "source_finished": "2026-11-29T11:46:38.204734+00:00",
+          "source_seconds": 8.096909
+        }
+      ]
+    }
+  ]
+}

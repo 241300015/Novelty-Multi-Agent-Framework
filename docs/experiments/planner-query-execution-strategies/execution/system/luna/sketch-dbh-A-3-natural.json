@@ -1,0 +1,151 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "sketch-dbh",
+  "strategy": "A",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/sketch-dbh-A-3.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2204.00650",
+    "2001.09645",
+    "2203.14549",
+    "1907.06768",
+    "2111.02759",
+    "1902.01543",
+    "1811.12742",
+    "1806.06576",
+    "1801.10016",
+    "1801.03347",
+    "1711.00231"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier graph-stream partitioning methods that use approximate node-degree estimates and high-degree-node tracking to choose a subgraph for each arriving edge.",
+      "groups": [
+        [
+          "graph stream partitioning",
+          "streaming graph partitioning"
+        ],
+        [
+          "Count-Min Sketch",
+          "min-heap"
+        ]
+      ],
+      "verify_on_read": "Check whether the method processes edges online, estimates node degrees with Count-Min Sketch or a comparable sketch, maintains high-degree nodes in a min-heap or similar structure, and uses this information to assign edges to subgraphs.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether the method processes edges online, estimates node degrees with Count-Min Sketch or a comparable sketch, maintains high-degree nodes in a min-heap or similar structure, and uses this information to assign edges to subgraphs.",
+          "purpose": "Find earlier graph-stream partitioning methods that use approximate node-degree estimates and high-degree-node tracking to choose a subgraph for each arriving edge.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "11f3f4913a094045d18acc0e",
+          "query": "(all:\"graph stream partitioning\" OR all:\"streaming graph partitioning\") AND (all:\"Count-Min Sketch\" OR all:\"min-heap\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+stream+partitioning%22+OR+%22streaming+graph+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22Count-Min+Sketch%22+OR+%22min-heap%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:51:44.366559+00:00",
+          "source_finished": "2026-11-29T10:51:49.267281+00:00",
+          "source_seconds": 4.900722
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work on the building block of estimating graph-node frequencies or degrees from a stream and tracking heavy hitters, regardless of its application to partitioning.",
+      "groups": [
+        [
+          "Count-Min Sketch"
+        ],
+        [
+          "heavy hitters",
+          "frequent items"
+        ]
+      ],
+      "verify_on_read": "Check what stream items and node statistics are tracked, how the sketch estimates frequency or degree, and how heavy hitters are identified or maintained; note whether the method supports online updates and whether a heap is used.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check what stream items and node statistics are tracked, how the sketch estimates frequency or degree, and how heavy hitters are identified or maintained; note whether the method supports online updates and whether a heap is used.",
+          "purpose": "Find work on the building block of estimating graph-node frequencies or degrees from a stream and tracking heavy hitters, regardless of its application to partitioning.",
+          "trigger": "primary",
+          "hits": [
+            "2204.00650",
+            "2203.14549",
+            "2111.02759"
+          ],
+          "page_key": "460ca852cae8d4ef6d66cbe1",
+          "query": "all:\"Count-Min Sketch\" AND (all:\"heavy hitters\" OR all:\"frequent items\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22heavy+hitters%22+OR+%22frequent+items%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:29:04.558720+00:00",
+          "source_finished": "2026-11-29T10:29:11.179815+00:00",
+          "source_seconds": 6.621095
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative graph-partitioning approaches that reduce edge-load imbalance by accounting for high-degree vertices or their neighborhoods.",
+      "groups": [
+        [
+          "graph partitioning"
+        ],
+        [
+          "load balancing",
+          "high-degree vertices"
+        ]
+      ],
+      "verify_on_read": "Check how the approach assigns or replicates edges or vertices, whether it treats high-degree vertices or missing neighborhoods specially, and whether it measures edge-load balance or training-time communication and feature-transfer overhead.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check how the approach assigns or replicates edges or vertices, whether it treats high-degree vertices or missing neighborhoods specially, and whether it measures edge-load balance or training-time communication and feature-transfer overhead.",
+          "purpose": "Find alternative graph-partitioning approaches that reduce edge-load imbalance by accounting for high-degree vertices or their neighborhoods.",
+          "trigger": "primary",
+          "hits": [
+            "2001.09645",
+            "1907.06768",
+            "1902.01543",
+            "1811.12742",
+            "1806.06576",
+            "1801.10016",
+            "1801.03347",
+            "1711.00231"
+          ],
+          "page_key": "8a37bff0d4c3a80c0a845a4b",
+          "query": "all:\"graph partitioning\" AND (all:\"load balancing\" OR all:\"high-degree vertices\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22load+balancing%22+OR+%22high-degree+vertices%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:30:21.805496+00:00",
+          "source_finished": "2026-11-29T10:30:30.234277+00:00",
+          "source_seconds": 8.428781
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "cohort": "fixed",
+  "model": "qwen",
+  "case": "sketch-dbh",
+  "strategy": "G",
+  "rep": 2,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": true,
+  "planner_source": "../planner-group-ablation/local-data/plans/sketch-dbh-B-2.json",
+  "decision_source": "model-runs/qwen/G/sketch-dbh-2.json",
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain a min-heap for high-frequency nodes.",
+      "groups": [
+        [
+          "Count-Min Sketch AND node-degree estimation"
+        ],
+        [
+          "min-heap AND high-frequency nodes"
+        ],
+        [
+          "graph stream processing AND edge-partitioning"
+        ]
+      ],
+      "verify_on_read": "Count-Min Sketch, node-degree estimation, min-heap, high-frequency nodes, graph stream processing",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Count-Min Sketch, node-degree estimation, min-heap, high-frequency nodes, graph stream processing",
+          "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain a min-heap for high-frequency nodes.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "907d52f132f562b442f9d599",
+          "query": "all:\"Count-Min Sketch AND node-degree estimation\" AND all:\"min-heap AND high-frequency nodes\" AND all:\"graph stream processing AND edge-partitioning\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch+AND+node-degree+estimation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22min-heap+AND+high-frequency+nodes%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22graph+stream+processing+AND+edge-partitioning%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:27:09.718204+00:00",
+          "source_finished": "2026-11-29T10:27:17.716553+00:00",
+          "source_seconds": 7.998349
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Does any document discuss the use of Count-Min Sketch for node-degree estimation in graph stream processing?",
+          "purpose": "To identify any existing work that uses Count-Min Sketch for node-degree estimation without necessarily involving a min-heap for high-frequency nodes, which could provide insights into the effectiveness of the Count-Min Sketch alone.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "4c35de3f4e0099cc7c0806f8",
+          "query": "all:\"Count-Min Sketch AND node-degree estimation\" AND all:\"min-heap AND high-frequency nodes\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch+AND+node-degree+estimation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22min-heap+AND+high-frequency+nodes%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:02:54.945743+00:00",
+          "source_finished": "2026-11-29T10:03:03.011588+00:00",
+          "source_seconds": 8.065845
+        },
+        {
+          "order": 5,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "Are there any studies on edge-partitioning algorithms that utilize Count-Min Sketch for node-degree estimation?",
+          "purpose": "To explore if there are any algorithms that use Count-Min Sketch for node-degree estimation in the context of edge-partitioning, even if they do not explicitly mention a min-heap for high-frequency nodes.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "f8ce062fb598b18077e330b1",
+          "query": "all:\"Count-Min Sketch AND node-degree estimation\" AND all:\"graph stream processing AND edge-partitioning\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch+AND+node-degree+estimation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+stream+processing+AND+edge-partitioning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:50:29.734262+00:00",
+          "source_finished": "2026-11-29T10:50:37.737578+00:00",
+          "source_seconds": 8.003316
+        },
+        {
+          "order": 6,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "Can any document be found that discusses maintaining a min-heap of high-frequency nodes in edge-partitioning algorithms?",
+          "purpose": "To investigate if there are any works that maintain a min-heap of high-frequency nodes in the context of edge-partitioning, even if they do not specifically mention using Count-Min Sketch for node-degree estimation.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "03be365fcdd1ad0be6c0a7f9",
+          "query": "all:\"min-heap AND high-frequency nodes\" AND all:\"graph stream processing AND edge-partitioning\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22min-heap+AND+high-frequency+nodes%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+stream+processing+AND+edge-partitioning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:47:26.956510+00:00",
+          "source_finished": "2026-11-29T09:47:35.185995+00:00",
+          "source_seconds": 8.229485
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "To identify techniques that use approximate counting methods for node-degree estimation in graph streams.",
+      "groups": [
+        [
+          "approximate counting AND node-degree estimation"
+        ],
+        [
+          "sketching technique AND graph stream"
+        ]
+      ],
+      "verify_on_read": "approximate counting, node-degree estimation, graph stream, sketching technique",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "approximate counting, node-degree estimation, graph stream, sketching technique",
+          "purpose": "To identify techniques that use approximate counting methods for node-degree estimation in graph streams.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "ef3f0f48981b43af95b34d69",
+          "query": "all:\"approximate counting AND node-degree estimation\" AND all:\"sketching technique AND graph stream\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22approximate+counting+AND+node-degree+estimation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22sketching+technique+AND+graph+stream%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:56:47.625648+00:00",
+          "source_finished": "2026-11-29T09:56:54.932259+00:00",
+          "source_seconds": 7.306611
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "To explore methods that address edge-load imbalance in graph streams.",
+      "groups": [
+        [
+          "edge-load imbalance AND graph partitioning"
+        ],
+        [
+          "load balancing AND streaming graphs"
+        ]
+      ],
+      "verify_on_read": "edge-load imbalance, graph partitioning, load balancing, streaming graphs",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "edge-load imbalance, graph partitioning, load balancing, streaming graphs",
+          "purpose": "To explore methods that address edge-load imbalance in graph streams.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "e706411f7362047eb2a1b20a",
+          "query": "all:\"edge-load imbalance AND graph partitioning\" AND all:\"load balancing AND streaming graphs\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22edge-load+imbalance+AND+graph+partitioning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22load+balancing+AND+streaming+graphs%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:00:46.878667+00:00",
+          "source_finished": "2026-11-29T10:00:54.927687+00:00",
+          "source_seconds": 8.04902
+        }
+      ]
+    }
+  ]
+}

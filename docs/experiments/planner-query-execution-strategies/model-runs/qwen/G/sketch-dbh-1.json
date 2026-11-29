@@ -1,0 +1,98 @@
+{
+  "calls": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T11:35:38.820971+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.\", \"verify_on_read\": \"Count-Min Sketch, node-degree estimation, high-frequency nodes, min-heap\", \"groups\": [[\"Count-Min Sketch AND node-degree estimation\"], [\"high-frequency nodes AND min-heap\"], [\"graph stream processing AND edge-partitioning\"]], \"observed\": {\"query\": \"all:\\\"Count-Min Sketch AND node-degree estimation\\\" AND all:\\\"high-frequency nodes AND min-heap\\\" AND all:\\\"graph stream processing AND edge-partitioning\\\"\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 588,
+    "total_tokens": 873,
+    "completion_tokens": 285,
+    "prompt_tokens_details": null
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"The initial query combined all three technical features but still returned zero hits, indicating that the combination might be too specific or not well-documented in the literature. To refine the search, we should consider splitting the groups to explore more general aspects of the novelty point.\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"To find algorithms that use Count-Min Sketch for node-degree estimation and maintain high-frequency nodes in a data structure, which are key components of the novelty point.\", \"check\": \"Does the paper discuss using Count-Min Sketch for node-degree estimation and a min-heap for high-frequency nodes?\"}, {\"keep\": [0, 2], \"purpose\": \"To identify algorithms that use Count-Min Sketch for node-degree estimation in the context of graph stream processing, which is another critical aspect of the novelty point.\", \"check\": \"Is Count-Min Sketch used for node-degree estimation in graph stream processing?\"}, {\"keep\": [1, 2], \"purpose\": \"To look for methods that maintain high-frequency nodes in a min-heap during graph stream processing and address edge-partitioning issues, which are also important parts of the novelty point.\", \"check\": \"Does the method involve maintaining high-frequency nodes in a min-heap for edge-partitioning?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-131770ed59fd4b20a7934caa08185b19",
+    "object": "chat.completion",
+    "created": 1795952138,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"The initial query combined all three technical features but still returned zero hits, indicating that the combination might be too specific or not well-documented in the literature. To refine the search, we should consider splitting the groups to explore more general aspects of the novelty point.\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"To find algorithms that use Count-Min Sketch for node-degree estimation and maintain high-frequency nodes in a data structure, which are key components of the novelty point.\", \"check\": \"Does the paper discuss using Count-Min Sketch for node-degree estimation and a min-heap for high-frequency nodes?\"}, {\"keep\": [0, 2], \"purpose\": \"To identify algorithms that use Count-Min Sketch for node-degree estimation in the context of graph stream processing, which is another critical aspect of the novelty point.\", \"check\": \"Is Count-Min Sketch used for node-degree estimation in graph stream processing?\"}, {\"keep\": [1, 2], \"purpose\": \"To look for methods that maintain high-frequency nodes in a min-heap during graph stream processing and address edge-partitioning issues, which are also important parts of the novelty point.\", \"check\": \"Does the method involve maintaining high-frequency nodes in a min-heap for edge-partitioning?\"}]}]}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 588,
+      "total_tokens": 873,
+      "completion_tokens": 285,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "seconds": 6.903,
+  "strategy": "G",
+  "case": "sketch-dbh",
+  "rep": 1,
+  "source": "sketch-dbh-B-1.json",
+  "eligible_levels": [
+    "direct_precedent"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "0778c738568194c2d62abd50",
+      "sha256": "3f00987e6223a7e083518f4e512416751e9461e0407166e8d41b366c2297bd64"
+    }
+  },
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "The initial query combined all three technical features but still returned zero hits, indicating that the combination might be too specific or not well-documented in the literature. To refine the search, we should consider splitting the groups to explore more general aspects of the novelty point.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "To find algorithms that use Count-Min Sketch for node-degree estimation and maintain high-frequency nodes in a data structure, which are key components of the novelty point.",
+          "check": "Does the paper discuss using Count-Min Sketch for node-degree estimation and a min-heap for high-frequency nodes?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "To identify algorithms that use Count-Min Sketch for node-degree estimation in the context of graph stream processing, which is another critical aspect of the novelty point.",
+          "check": "Is Count-Min Sketch used for node-degree estimation in graph stream processing?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "To look for methods that maintain high-frequency nodes in a min-heap during graph stream processing and address edge-partitioning issues, which are also important parts of the novelty point.",
+          "check": "Does the method involve maintaining high-frequency nodes in a min-heap for edge-partitioning?"
+        }
+      ]
+    }
+  ]
+}

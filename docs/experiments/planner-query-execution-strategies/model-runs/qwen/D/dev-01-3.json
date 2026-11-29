@@ -1,0 +1,68 @@
+{
+  "calls": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T11:35:34.399169+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are selecting search groups in advance, before any retrieval. For EACH input route choose exactly one unordered pair of group indices. Prioritize technically informative and searchable conditions for this route's purpose. Use meaning, not just position. Preserve the remaining group's meaning as a verification question for document reading. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Cutting images into fixed-size patches and using linear mapping to convert patches into tokens for image classification.\", \"verify_on_read\": \"image patching, tokenization, transformer model, image classification\", \"groups\": [[\"image patching\", \"cutting images\"], [\"tokenization\", \"linear mapping\"], [\"transformer model\", \"global self-attention\"]]}, {\"level\": \"similar_mechanism\", \"purpose\": \"Using self-attention mechanisms to model relationships between image patches.\", \"verify_on_read\": \"self-attention mechanism, image patch relationships, transformer architecture\", \"groups\": [[\"self-attention mechanism\", \"global self-attention\"], [\"image patch relationships\", \"patch interaction modeling\"], [\"transformer architecture\", \"transformer network\"]]}, {\"level\": \"similar_effect\", \"purpose\": \"Achieving image classification through patch-based approaches without explicit tokenization.\", \"verify_on_read\": \"patch-based classification, image segmentation, feature extraction\", \"groups\": [[\"patch-based classification\", \"image classification with patches\"], [\"image segmentation\", \"patch-based image processing\"], [\"feature extraction\", \"patch-level feature learning\"]]}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 538,
+    "total_tokens": 639,
+    "completion_tokens": 101,
+    "prompt_tokens_details": null
+  },
+  "valid": false,
+  "retries": 0,
+  "raw_text": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"直接前例搜索，寻找直接使用图像切块和线性映射为tokens的方法及其应用。\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"寻找直接使用图像切块并进行线性映射的方法，以验证是否已有类似技术实现。\", \"check\": \"是否有研究直接将图像切块并进行线性映射为tokens\"}]}]}",
+  "response": {
+    "id": "chatcmpl-6535e5e670a142429fa9f471c3c18e47",
+    "object": "chat.completion",
+    "created": 1795952134,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"直接前例搜索，寻找直接使用图像切块和线性映射为tokens的方法及其应用。\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"寻找直接使用图像切块并进行线性映射的方法，以验证是否已有类似技术实现。\", \"check\": \"是否有研究直接将图像切块并进行线性映射为tokens\"}]}]}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 538,
+      "total_tokens": 639,
+      "completion_tokens": 101,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "seconds": 2.466,
+  "strategy": "D",
+  "case": "dev-01",
+  "rep": 3,
+  "source": "dev-01-B-3.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {},
+  "routes": [],
+  "error": {
+    "type": "ValueError",
+    "message": "Must cover all and only the submitted route levels exactly once"
+  }
+}

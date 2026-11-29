@@ -1,0 +1,230 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dev-02",
+  "strategy": "F",
+  "rep": 3,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "model-runs/luna/F/dev-02-3.json",
+  "decision_source": null,
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier work implementing low-rank adaptation of pretrained language models by adding a trainable low-rank update to frozen weights.",
+      "groups": [
+        [
+          "low-rank adaptation"
+        ],
+        [
+          "pretrained language models"
+        ],
+        [
+          "frozen weights"
+        ]
+      ],
+      "verify_on_read": "Check whether the method freezes pretrained weights and represents an additive update to Transformer linear projections as the product of two trainable low-rank matrices, yielding an effective weight W₀ + BA.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve low-rank adaptation work on pretrained language models even if abstracts do not mention frozen weights.",
+          "check": "Confirm in the method whether original weights are frozen while the low-rank update is trained."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve low-rank adaptation methods that explicitly freeze weights, including work not framed around language models.",
+          "check": "Check whether the frozen weights belong to a pretrained language model and whether the update is additive."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve parameter-efficient adaptation of pretrained language models that explicitly freezes weights, even if it uses different terminology for the update.",
+          "check": "Check whether the adaptation is a low-rank additive update formed from two trainable matrices."
+        }
+      ],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether the method freezes pretrained weights and represents an additive update to Transformer linear projections as the product of two trainable low-rank matrices, yielding an effective weight W₀ + BA.",
+          "purpose": "Find earlier work implementing low-rank adaptation of pretrained language models by adding a trainable low-rank update to frozen weights.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "3c5c7b26292a042312bea6d7",
+          "query": "all:\"low-rank adaptation\" AND all:\"pretrained language models\" AND all:\"frozen weights\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+adaptation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pretrained+language+models%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22frozen+weights%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:37:29.128860+00:00",
+          "source_finished": "2026-11-29T11:37:36.539189+00:00",
+          "source_seconds": 7.410329
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Confirm in the method whether original weights are frozen while the low-rank update is trained.",
+          "purpose": "Retrieve low-rank adaptation work on pretrained language models even if abstracts do not mention frozen weights.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "2a4a4d6fdfb3972be41b0cfc",
+          "query": "all:\"low-rank adaptation\" AND all:\"pretrained language models\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+adaptation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pretrained+language+models%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:34:38.835036+00:00",
+          "source_finished": "2026-11-29T09:34:46.322658+00:00",
+          "source_seconds": 7.487622
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work using low-rank matrix factorization as a trainable additive update to a frozen or fixed weight matrix, regardless of the task or the authors' method name.",
+      "groups": [
+        [
+          "low-rank matrix factorization"
+        ],
+        [
+          "additive weight update"
+        ],
+        [
+          "frozen weights"
+        ]
+      ],
+      "verify_on_read": "Check that the target is a weight matrix, the base matrix remains fixed, and the learned update is additive and factorized into two low-rank matrices; note whether this is used in a neural-network linear layer.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve factorized additive weight updates even when abstracts omit whether the base weights are frozen.",
+          "check": "Verify that the original matrix is fixed during learning and that the factorized term is the learned update."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve low-rank factorization methods for fixed weights even when the update is not described as additive in the abstract.",
+          "check": "Check whether the factorized component is added to the fixed matrix rather than replacing it."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve additive updates to frozen weights even when authors do not call the factorization low-rank.",
+          "check": "Check whether the update is represented as a product of two trainable low-rank matrices."
+        }
+      ],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check that the target is a weight matrix, the base matrix remains fixed, and the learned update is additive and factorized into two low-rank matrices; note whether this is used in a neural-network linear layer.",
+          "purpose": "Find work using low-rank matrix factorization as a trainable additive update to a frozen or fixed weight matrix, regardless of the task or the authors' method name.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "876aa7187b8599a33e41b307",
+          "query": "all:\"low-rank matrix factorization\" AND all:\"additive weight update\" AND all:\"frozen weights\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+matrix+factorization%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22additive+weight+update%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22frozen+weights%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:37:36.539892+00:00",
+          "source_finished": "2026-11-29T11:37:44.431611+00:00",
+          "source_seconds": 7.891719
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative parameter-efficient fine-tuning approaches that adapt pretrained language models while keeping most or all original parameters fixed, potentially achieving adaptation with fewer trainable parameters.",
+      "groups": [
+        [
+          "parameter-efficient fine-tuning"
+        ],
+        [
+          "pretrained language models"
+        ],
+        [
+          "frozen parameters"
+        ]
+      ],
+      "verify_on_read": "Identify the alternative mechanism and compare its effect with the claim: determine which parameters are frozen, what is trained, and whether it provides parameter-efficient adaptation without the claimed additive BA update.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve parameter-efficient fine-tuning of pretrained language models when abstracts do not state whether original parameters are frozen.",
+          "check": "Determine which original parameters remain fixed and how many new parameters are trained."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve parameter-efficient methods explicitly freezing parameters, including work whose abstracts omit the pretrained-language-model context.",
+          "check": "Check whether the method adapts a pretrained language model and identify its adaptation mechanism."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve frozen-parameter adaptation of pretrained language models even when the work uses different terminology for parameter efficiency.",
+          "check": "Assess whether the method reduces trainable parameters and whether it uses a mechanism distinct from an additive low-rank weight update."
+        }
+      ],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Identify the alternative mechanism and compare its effect with the claim: determine which parameters are frozen, what is trained, and whether it provides parameter-efficient adaptation without the claimed additive BA update.",
+          "purpose": "Find alternative parameter-efficient fine-tuning approaches that adapt pretrained language models while keeping most or all original parameters fixed, potentially achieving adaptation with fewer trainable parameters.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "30af03ac805588d2d9268273",
+          "query": "all:\"parameter-efficient fine-tuning\" AND all:\"pretrained language models\" AND all:\"frozen parameters\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22parameter-efficient+fine-tuning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pretrained+language+models%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22frozen+parameters%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:37:44.432112+00:00",
+          "source_finished": "2026-11-29T11:37:52.493438+00:00",
+          "source_seconds": 8.061326
+        }
+      ]
+    }
+  ]
+}

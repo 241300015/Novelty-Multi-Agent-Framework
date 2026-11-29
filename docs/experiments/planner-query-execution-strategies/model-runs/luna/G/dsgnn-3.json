@@ -1,0 +1,187 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:37:13.810333+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and combine sketch-level losses to address information lost from the original graph.\", \"verify_on_read\": \"Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are used as GNN training batches, and whether learned attention weights aggregate their losses to compensate for missing topology. Confirm the leader-worker arrangement and the timing of loss aggregation.\", \"groups\": [[\"distributed GNN training\", \"distributed graph neural network\"], [\"graph sketch\", \"graph summarization\"], [\"attention-based loss aggregation\", \"graph mini-batch training\"]], \"observed\": {\"query\": \"(all:\\\"distributed GNN training\\\" OR all:\\\"distributed graph neural network\\\") AND (all:\\\"graph sketch\\\" OR all:\\\"graph summarization\\\") AND (all:\\\"attention-based loss aggregation\\\" OR all:\\\"graph mini-batch training\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}, {\"level\": \"similar_mechanism\", \"purpose\": \"Find work on the building block of generating graph sketches with pairwise-independent SimHash and using those sketches as samples, even when the work addresses a different task from distributed GNN training.\", \"verify_on_read\": \"Check the sketch-generation procedure, including whether SimHash or locality-sensitive hashing uses pairwise-independent hash functions, what graph objects or features are sketched, and how the resulting sketches are sampled or used. Do not require a distributed-training application.\", \"groups\": [[\"SimHash\", \"locality-sensitive hashing\"], [\"pairwise independent hash\", \"pairwise-independent hashing\"], [\"graph sketch\", \"graph sampling\"]], \"observed\": {\"query\": \"(all:\\\"SimHash\\\" OR all:\\\"locality-sensitive hashing\\\") AND (all:\\\"pairwise independent hash\\\" OR all:\\\"pairwise-independent hashing\\\") AND (all:\\\"graph sketch\\\" OR all:\\\"graph sampling\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}, {\"level\": \"similar_effect\", \"purpose\": \"Find alternative distributed graph-training methods that preserve or recover useful original-graph topology across partitioned subgraphs, reducing the training impact of missing cross-partition structure.\", \"verify_on_read\": \"Check what information is lost at graph partitions, how the method restores or approximates cross-partition dependencies during training, and whether this improves model training compared with isolated subgraph training. Note whether it uses a mechanism distinct from attention-weighted sketch-loss aggregation.\", \"groups\": [[\"distributed graph learning\", \"distributed GNN training\"], [\"graph partitioning\", \"subgraph training\"], [\"cross-partition dependencies\", \"boundary information\"]], \"observed\": {\"query\": \"(all:\\\"distributed graph learning\\\" OR all:\\\"distributed GNN training\\\") AND (all:\\\"graph partitioning\\\" OR all:\\\"subgraph training\\\") AND (all:\\\"cross-partition dependencies\\\" OR all:\\\"boundary information\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1100,
+    "completion_tokens": 806,
+    "total_tokens": 1906,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1097,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The verified zero for the full query gives no direct precedent matching distributed GNN training, graph sketches or summarization, and attention-based loss aggregation or graph mini-batch training together. A narrower pair search is worthwhile to test whether the distinctive sketch-and-attention mechanism appears without the distributed-training terminology; the leader-worker arrangement and loss-aggregation timing can then be checked in any results.\",\"options\":[{\"keep\":[1,2],\"purpose\":\"Search for graph-sketch or summarization methods combined with attention-based loss aggregation or graph mini-batch training, without requiring distributed GNN terminology.\",\"check\":\"Do workers use multiple graph sketches as GNN training batches and learn attention weights to aggregate sketch-level losses to compensate for topology missing from the original graph?\"},{\"keep\":[0,1],\"purpose\":\"Search for distributed GNN training that uses graph sketches or summarization, without requiring the specific attention-loss terminology.\",\"check\":\"Are sketches generated from worker-assigned subgraphs and used as mini-batches, and does the leader aggregate worker losses and synchronize model updates?\"},{\"keep\":[0,2],\"purpose\":\"Search for distributed GNN training with attention-based loss aggregation or graph mini-batch training, without requiring graph-sketch terminology.\",\"check\":\"Does the method aggregate losses from worker subgraphs or batches with learned attention, and is that intended to compensate for missing original-graph topology?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"The verified zero for the full query means the combination of SimHash or locality-sensitive hashing, pairwise-independent hashing, and graph sketch or sampling terminology did not retrieve results. The most informative next step is to retain the two distinctive hashing concepts while relaxing the graph-specific requirement, then test whether the hashes are applied to graph objects or features.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find work combining SimHash or locality-sensitive hashing with pairwise-independent hash functions, without requiring graph-sketch terminology.\",\"check\":\"Are pairwise-independent hash functions used in the SimHash or locality-sensitive hashing procedure, and are graph objects or features among the items being sketched?\"},{\"keep\":[0,2],\"purpose\":\"Find graph-sketch or graph-sampling work using SimHash or locality-sensitive hashing, without requiring pairwise independence.\",\"check\":\"Does the method generate multiple graph sketches or samples with SimHash or locality-sensitive hashing, and how are those sketches used?\"},{\"keep\":[1,2],\"purpose\":\"Find graph sketching or sampling work involving pairwise-independent hashing, without requiring SimHash terminology.\",\"check\":\"Are pairwise-independent hash functions used to construct graph sketches or samples, and are the resulting sketches used as training samples?\"}]},{\"level\":\"similar_effect\",\"reason\":\"The verified zero for the full query shows that the chosen terminology for distributed graph learning, partitioning or subgraph training, and cross-partition dependencies or boundary information did not co-occur in retrieved records. A pair search can test whether partitioned training literature describes the topology-preservation effect using different terminology; any result should be checked for how it handles information lost across partitions.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for distributed graph learning with graph partitioning or subgraph training, without requiring explicit cross-partition terminology.\",\"check\":\"How does the method handle information or dependencies lost between partitioned subgraphs during training?\"},{\"keep\":[1,2],\"purpose\":\"Search for graph partitioning or subgraph training methods that address cross-partition dependencies or boundary information, without requiring distributed-learning terminology.\",\"check\":\"Does the method restore or approximate cross-partition structure during training, and how does it affect training compared with isolated subgraph training?\"},{\"keep\":[0,2],\"purpose\":\"Search for distributed graph learning methods addressing cross-partition dependencies or boundary information, without requiring graph-partitioning terminology.\",\"check\":\"What information is lost across partitions, and what mechanism does the method use to preserve or recover it during training?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXVSE25JpjQqsPPRLP8v8WvqeKU6",
+    "object": "chat.completion",
+    "created": 1795952234,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The verified zero for the full query gives no direct precedent matching distributed GNN training, graph sketches or summarization, and attention-based loss aggregation or graph mini-batch training together. A narrower pair search is worthwhile to test whether the distinctive sketch-and-attention mechanism appears without the distributed-training terminology; the leader-worker arrangement and loss-aggregation timing can then be checked in any results.\",\"options\":[{\"keep\":[1,2],\"purpose\":\"Search for graph-sketch or summarization methods combined with attention-based loss aggregation or graph mini-batch training, without requiring distributed GNN terminology.\",\"check\":\"Do workers use multiple graph sketches as GNN training batches and learn attention weights to aggregate sketch-level losses to compensate for topology missing from the original graph?\"},{\"keep\":[0,1],\"purpose\":\"Search for distributed GNN training that uses graph sketches or summarization, without requiring the specific attention-loss terminology.\",\"check\":\"Are sketches generated from worker-assigned subgraphs and used as mini-batches, and does the leader aggregate worker losses and synchronize model updates?\"},{\"keep\":[0,2],\"purpose\":\"Search for distributed GNN training with attention-based loss aggregation or graph mini-batch training, without requiring graph-sketch terminology.\",\"check\":\"Does the method aggregate losses from worker subgraphs or batches with learned attention, and is that intended to compensate for missing original-graph topology?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"The verified zero for the full query means the combination of SimHash or locality-sensitive hashing, pairwise-independent hashing, and graph sketch or sampling terminology did not retrieve results. The most informative next step is to retain the two distinctive hashing concepts while relaxing the graph-specific requirement, then test whether the hashes are applied to graph objects or features.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find work combining SimHash or locality-sensitive hashing with pairwise-independent hash functions, without requiring graph-sketch terminology.\",\"check\":\"Are pairwise-independent hash functions used in the SimHash or locality-sensitive hashing procedure, and are graph objects or features among the items being sketched?\"},{\"keep\":[0,2],\"purpose\":\"Find graph-sketch or graph-sampling work using SimHash or locality-sensitive hashing, without requiring pairwise independence.\",\"check\":\"Does the method generate multiple graph sketches or samples with SimHash or locality-sensitive hashing, and how are those sketches used?\"},{\"keep\":[1,2],\"purpose\":\"Find graph sketching or sampling work involving pairwise-independent hashing, without requiring SimHash terminology.\",\"check\":\"Are pairwise-independent hash functions used to construct graph sketches or samples, and are the resulting sketches used as training samples?\"}]},{\"level\":\"similar_effect\",\"reason\":\"The verified zero for the full query shows that the chosen terminology for distributed graph learning, partitioning or subgraph training, and cross-partition dependencies or boundary information did not co-occur in retrieved records. A pair search can test whether partitioned training literature describes the topology-preservation effect using different terminology; any result should be checked for how it handles information lost across partitions.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for distributed graph learning with graph partitioning or subgraph training, without requiring explicit cross-partition terminology.\",\"check\":\"How does the method handle information or dependencies lost between partitioned subgraphs during training?\"},{\"keep\":[1,2],\"purpose\":\"Search for graph partitioning or subgraph training methods that address cross-partition dependencies or boundary information, without requiring distributed-learning terminology.\",\"check\":\"Does the method restore or approximate cross-partition structure during training, and how does it affect training compared with isolated subgraph training?\"},{\"keep\":[0,2],\"purpose\":\"Search for distributed graph learning methods addressing cross-partition dependencies or boundary information, without requiring graph-partitioning terminology.\",\"check\":\"What information is lost across partitions, and what mechanism does the method use to preserve or recover it during training?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1100,
+      "completion_tokens": 806,
+      "total_tokens": 1906,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 1097,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 6.571,
+  "strategy": "G",
+  "case": "dsgnn",
+  "rep": 3,
+  "source": "dsgnn-B-3.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "866d79c2e8e91d73a0f8c717",
+      "sha256": "16b4ec5b27042cd8208f536e9713a498747c8c8976d985c7a7d1735b897bbf34"
+    },
+    "similar_mechanism": {
+      "page": "5dd244f2a0d7e2c3ae6b6c96",
+      "sha256": "6086998a612b6729564e0f674dc248eaa6f80d974d18708de408fa8b95962db2"
+    },
+    "similar_effect": {
+      "page": "3dff7b95679c51902c73d29f",
+      "sha256": "70c652d6a7b7fc2cbe0302576ac38037f82a92a12b37e52965eff24bac99c637"
+    }
+  },
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "The verified zero for the full query gives no direct precedent matching distributed GNN training, graph sketches or summarization, and attention-based loss aggregation or graph mini-batch training together. A narrower pair search is worthwhile to test whether the distinctive sketch-and-attention mechanism appears without the distributed-training terminology; the leader-worker arrangement and loss-aggregation timing can then be checked in any results.",
+      "options": [
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Search for graph-sketch or summarization methods combined with attention-based loss aggregation or graph mini-batch training, without requiring distributed GNN terminology.",
+          "check": "Do workers use multiple graph sketches as GNN training batches and learn attention weights to aggregate sketch-level losses to compensate for topology missing from the original graph?"
+        },
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for distributed GNN training that uses graph sketches or summarization, without requiring the specific attention-loss terminology.",
+          "check": "Are sketches generated from worker-assigned subgraphs and used as mini-batches, and does the leader aggregate worker losses and synchronize model updates?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for distributed GNN training with attention-based loss aggregation or graph mini-batch training, without requiring graph-sketch terminology.",
+          "check": "Does the method aggregate losses from worker subgraphs or batches with learned attention, and is that intended to compensate for missing original-graph topology?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "The verified zero for the full query means the combination of SimHash or locality-sensitive hashing, pairwise-independent hashing, and graph sketch or sampling terminology did not retrieve results. The most informative next step is to retain the two distinctive hashing concepts while relaxing the graph-specific requirement, then test whether the hashes are applied to graph objects or features.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find work combining SimHash or locality-sensitive hashing with pairwise-independent hash functions, without requiring graph-sketch terminology.",
+          "check": "Are pairwise-independent hash functions used in the SimHash or locality-sensitive hashing procedure, and are graph objects or features among the items being sketched?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find graph-sketch or graph-sampling work using SimHash or locality-sensitive hashing, without requiring pairwise independence.",
+          "check": "Does the method generate multiple graph sketches or samples with SimHash or locality-sensitive hashing, and how are those sketches used?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Find graph sketching or sampling work involving pairwise-independent hashing, without requiring SimHash terminology.",
+          "check": "Are pairwise-independent hash functions used to construct graph sketches or samples, and are the resulting sketches used as training samples?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "The verified zero for the full query shows that the chosen terminology for distributed graph learning, partitioning or subgraph training, and cross-partition dependencies or boundary information did not co-occur in retrieved records. A pair search can test whether partitioned training literature describes the topology-preservation effect using different terminology; any result should be checked for how it handles information lost across partitions.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for distributed graph learning with graph partitioning or subgraph training, without requiring explicit cross-partition terminology.",
+          "check": "How does the method handle information or dependencies lost between partitioned subgraphs during training?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Search for graph partitioning or subgraph training methods that address cross-partition dependencies or boundary information, without requiring distributed-learning terminology.",
+          "check": "Does the method restore or approximate cross-partition structure during training, and how does it affect training compared with isolated subgraph training?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for distributed graph learning methods addressing cross-partition dependencies or boundary information, without requiring graph-partitioning terminology.",
+          "check": "What information is lost across partitions, and what mechanism does the method use to preserve or recover it during training?"
+        }
+      ]
+    }
+  ]
+}

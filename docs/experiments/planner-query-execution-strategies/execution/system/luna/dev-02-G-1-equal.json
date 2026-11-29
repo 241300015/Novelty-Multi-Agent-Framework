@@ -1,0 +1,157 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dev-02",
+  "strategy": "G",
+  "rep": 1,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": true,
+  "planner_source": "../planner-group-ablation/data/plans/dev-02-B-1.json",
+  "decision_source": "model-runs/luna/G/dev-02-1.json",
+  "ranked_ids": [
+    "2106.04647",
+    "2106.04489"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier work applying low-rank additive updates to pretrained language models, where the original weights are frozen and the update is learned through a product of two trainable matrices.",
+      "groups": [
+        [
+          "low-rank adaptation",
+          "LoRA"
+        ],
+        [
+          "pretrained language models"
+        ],
+        [
+          "frozen weights",
+          "weight update"
+        ]
+      ],
+      "verify_on_read": "Check that the method freezes the pretrained weight matrix W₀, trains matrices A and B whose product BA is a low-rank update, and uses W₀ + BA as the effective weight in Transformer linear projections.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check that the method freezes the pretrained weight matrix W₀, trains matrices A and B whose product BA is a low-rank update, and uses W₀ + BA as the effective weight in Transformer linear projections.",
+          "purpose": "Find earlier work applying low-rank additive updates to pretrained language models, where the original weights are frozen and the update is learned through a product of two trainable matrices.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "091556590b8aaa65169cf813",
+          "query": "(all:\"low-rank adaptation\" OR all:\"LoRA\") AND all:\"pretrained language models\" AND (all:\"frozen weights\" OR all:\"weight update\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+adaptation%22+OR+%22LoRA%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pretrained+language+models%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22frozen+weights%22+OR+%22weight+update%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:17:33.782479+00:00",
+          "source_finished": "2026-11-29T10:17:41.671271+00:00",
+          "source_seconds": 7.888792
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Does the abstract describe freezing the pretrained weights and learning a low-rank additive update?",
+          "purpose": "Search for low-rank adaptation of pretrained language models without requiring the exact frozen-weight/update wording.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "268bb1470d26c094d2385984",
+          "query": "(all:\"low-rank adaptation\" OR all:\"LoRA\") AND all:\"pretrained language models\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+adaptation%22+OR+%22LoRA%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pretrained+language+models%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:37:01.955484+00:00",
+          "source_finished": "2026-11-29T10:37:09.849267+00:00",
+          "source_seconds": 7.893783
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work on the building block of representing a matrix update as a product of trainable low-rank factors, regardless of the task or model in which it is used.",
+      "groups": [
+        [
+          "low-rank matrix factorization"
+        ],
+        [
+          "matrix update",
+          "weight update"
+        ]
+      ],
+      "verify_on_read": "Check whether a matrix is parameterized or updated using two lower-dimensional factors whose product gives a rank-constrained additive change; note whether the base matrix is fixed or also trained.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether a matrix is parameterized or updated using two lower-dimensional factors whose product gives a rank-constrained additive change; note whether the base matrix is fixed or also trained.",
+          "purpose": "Find work on the building block of representing a matrix update as a product of trainable low-rank factors, regardless of the task or model in which it is used.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "66e21c5e4c1934e953a0406b",
+          "query": "all:\"low-rank matrix factorization\" AND (all:\"matrix update\" OR all:\"weight update\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+matrix+factorization%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22matrix+update%22+OR+%22weight+update%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:42:05.809663+00:00",
+          "source_finished": "2026-11-29T10:42:13.943167+00:00",
+          "source_seconds": 8.133504
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative parameter-efficient fine-tuning methods that reduce the number of trainable parameters while adapting a pretrained language model, providing a comparable efficiency effect through a different operation.",
+      "groups": [
+        [
+          "parameter-efficient fine-tuning",
+          "efficient fine-tuning"
+        ],
+        [
+          "pretrained language models"
+        ]
+      ],
+      "verify_on_read": "Check which parameters are trained and which are frozen, how the method changes model behavior, and whether it reduces trainable parameters without using a low-rank additive matrix product in linear projections.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check which parameters are trained and which are frozen, how the method changes model behavior, and whether it reduces trainable parameters without using a low-rank additive matrix product in linear projections.",
+          "purpose": "Find alternative parameter-efficient fine-tuning methods that reduce the number of trainable parameters while adapting a pretrained language model, providing a comparable efficiency effect through a different operation.",
+          "trigger": "primary",
+          "hits": [
+            "2106.04647",
+            "2106.04489"
+          ],
+          "page_key": "b7bd752d96911d23adbc068f",
+          "query": "(all:\"parameter-efficient fine-tuning\" OR all:\"efficient fine-tuning\") AND all:\"pretrained language models\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22parameter-efficient+fine-tuning%22+OR+%22efficient+fine-tuning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pretrained+language+models%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:26:06.752548+00:00",
+          "source_finished": "2026-11-29T10:26:14.247239+00:00",
+          "source_seconds": 7.494691
+        }
+      ]
+    }
+  ]
+}

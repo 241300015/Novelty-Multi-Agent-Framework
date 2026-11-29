@@ -1,0 +1,176 @@
+{
+  "cohort": "system",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "F",
+  "rep": 3,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "model-runs/qwen/F/dev-01-3.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2009.11085",
+    "2009.09926",
+    "2010.12575",
+    "2008.01860",
+    "2010.11692",
+    "2008.05028",
+    "2008.00697",
+    "2010.11682",
+    "2004.13947",
+    "2006.04928",
+    "2010.09593",
+    "2004.03324",
+    "2004.11886",
+    "2010.08515",
+    "2004.01647",
+    "2004.02331",
+    "2010.08031",
+    "2002.11004",
+    "2003.08811",
+    "2010.07621"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find papers that directly cut images into fixed-size patches and use linear mapping to transform these patches into tokens.",
+      "groups": [
+        [
+          "image patch",
+          "fixed size"
+        ],
+        [
+          "linear transformation",
+          "token"
+        ]
+      ],
+      "verify_on_read": "Look for methods that explicitly describe cutting images into patches and then applying linear transformations to map these patches into tokens.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Look for methods that explicitly describe cutting images into patches and then applying linear transformations to map these patches into tokens.",
+          "purpose": "Find papers that directly cut images into fixed-size patches and use linear mapping to transform these patches into tokens.",
+          "trigger": "primary",
+          "hits": [
+            "2009.11085",
+            "2009.09926",
+            "2008.05028",
+            "2004.13947",
+            "2004.03324",
+            "2004.01647",
+            "2002.11004",
+            "2002.03184"
+          ],
+          "page_key": "6a665aff80913791d1ba00d2",
+          "query": "(all:\"image patch\" OR all:\"fixed size\") AND (all:\"linear transformation\" OR all:\"token\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patch%22+OR+%22fixed+size%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22linear+transformation%22+OR+%22token%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:37:04.444785+00:00",
+          "source_finished": "2026-11-29T11:37:12.929793+00:00",
+          "source_seconds": 8.485008
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Identify papers that use similar mechanisms to model relationships between image patches using self-attention mechanisms.",
+      "groups": [
+        [
+          "image patch",
+          "relationship modeling"
+        ],
+        [
+          "self-attention mechanism",
+          "transformer"
+        ]
+      ],
+      "verify_on_read": "Check if the papers use self-attention mechanisms to model relationships between image patches, even if they do not mention linear transformations or tokenization explicitly.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check if the papers use self-attention mechanisms to model relationships between image patches, even if they do not mention linear transformations or tokenization explicitly.",
+          "purpose": "Identify papers that use similar mechanisms to model relationships between image patches using self-attention mechanisms.",
+          "trigger": "primary",
+          "hits": [
+            "2009.09926",
+            "2008.01860",
+            "2008.00697",
+            "2006.04928",
+            "2004.11886",
+            "2004.02331",
+            "2003.08811",
+            "2003.04696"
+          ],
+          "page_key": "73b786c21d09298cbc9da896",
+          "query": "(all:\"image patch\" OR all:\"relationship modeling\") AND (all:\"self-attention mechanism\" OR all:\"transformer\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patch%22+OR+%22relationship+modeling%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22self-attention+mechanism%22+OR+%22transformer%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:37:12.930497+00:00",
+          "source_finished": "2026-11-29T11:37:21.024266+00:00",
+          "source_seconds": 8.093769
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Locate papers that achieve similar effects by using different approaches to classify images without explicitly using linear transformations or tokenization.",
+      "groups": [
+        [
+          "image classification",
+          "patch relationship"
+        ],
+        [
+          "convolutional neural network",
+          "attention mechanism"
+        ]
+      ],
+      "verify_on_read": "Examine if the papers use different methods to classify images based on relationships between patches, such as convolutional neural networks or other types of attention mechanisms.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Examine if the papers use different methods to classify images based on relationships between patches, such as convolutional neural networks or other types of attention mechanisms.",
+          "purpose": "Locate papers that achieve similar effects by using different approaches to classify images without explicitly using linear transformations or tokenization.",
+          "trigger": "primary",
+          "hits": [
+            "2010.12575",
+            "2010.11692",
+            "2010.11682",
+            "2010.09593",
+            "2010.08515",
+            "2010.08031",
+            "2010.07621",
+            "2010.07468"
+          ],
+          "page_key": "e86730744b28ecbaddf021fa",
+          "query": "(all:\"image classification\" OR all:\"patch relationship\") AND (all:\"convolutional neural network\" OR all:\"attention mechanism\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+classification%22+OR+%22patch+relationship%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22convolutional+neural+network%22+OR+%22attention+mechanism%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:37:21.024938+00:00",
+          "source_finished": "2026-11-29T11:37:29.114853+00:00",
+          "source_seconds": 8.089915
+        }
+      ]
+    }
+  ]
+}

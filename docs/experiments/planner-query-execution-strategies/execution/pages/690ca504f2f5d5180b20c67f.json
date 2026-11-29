@@ -1,0 +1,68 @@
+{
+  "case": "dsgnn",
+  "query": "(all:\"graph sketch\" OR all:\"graph summarization\" OR all:\"graph sampling\") AND (all:\"mini-batch training\" OR all:\"mini-batch learning\")",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"graph sketch\" OR \"graph summarization\" OR \"graph sampling\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"mini-batch training\" OR \"mini-batch learning\"",
+    "terms-1-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2023-04-07",
+    "date-date_type": "submitted_date_first"
+  },
+  "notes": [],
+  "started": "2026-11-29T11:43:50.105969+00:00",
+  "hits": [
+    {
+      "id": "2211.03021",
+      "version": "2211.03021v1",
+      "title": "Characterizing the Efficiency of Graph Neural Network Frameworks with a Magnifying Glass",
+      "abstract": "Graph neural networks (GNNs) have received great attention due to their success in various graph-related learning tasks. Several GNN frameworks have then been developed for fast and easy implementation of GNN models. Despite their popularity, they are not well documented, and their implementations and system performance have not been well understood. In particular, unlike the traditional GNNs that are trained based on the entire graph in a full-batch manner, recent GNNs have been developed with different graph sampling techniques for mini-batch training of GNNs on large graphs. While they improve the scalability, their training times still depend on the implementations in the frameworks as sampling and its associated operations can introduce non-negligible overhead and computational cost. In addition, it is unknown how much the frameworks are 'eco-friendly' from a green computing perspective. In this paper, we provide an in-depth study of two mainstream GNN frameworks along with three state-of-the-art GNNs to analyze their performance in terms of runtime and power/energy consumption. We conduct extensive benchmark experiments at several different levels and present detailed analysis results and observations, which could be helpful for further improvement and optimization.",
+      "year": 2022
+    }
+  ],
+  "finished": "2026-11-29T11:43:58.223622+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+sketch%22+OR+%22graph+summarization%22+OR+%22graph+sampling%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22mini-batch+training%22+OR+%22mini-batch+learning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+  "http_status": 200,
+  "provider_events": [
+    {
+      "event_type": "logical_request",
+      "provider": "arxiv",
+      "transport": "web",
+      "operation": "search",
+      "task_id": null,
+      "logical_request_id": "236ad3db30f04db092a04773ab84ddd4"
+    },
+    {
+      "event_type": "physical_request",
+      "provider": "arxiv",
+      "transport": "web",
+      "operation": "search",
+      "task_id": null,
+      "request_id": "43330c0449ef4b9fae26cbaa1cc3890b",
+      "physical_request_id": "43330c0449ef4b9fae26cbaa1cc3890b",
+      "logical_request_ids": [
+        "236ad3db30f04db092a04773ab84ddd4"
+      ],
+      "dispatch_at": "2026-11-29T11:43:57.153474+00:00",
+      "previous_request_interval_ms": 8000.146555998072,
+      "min_interval_seconds": 8.0,
+      "interval_violation": false,
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_ms": 1069.261593002011,
+      "queue_wait_ms": 7047.331993999251,
+      "retry_after": null,
+      "backoff_ms": 0.0,
+      "error_type": null
+    }
+  ]
+}

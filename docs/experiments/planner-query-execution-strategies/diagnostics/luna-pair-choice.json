@@ -1,0 +1,4199 @@
+{
+  "summary": {
+    "D": {
+      "eligible": 28,
+      "status": {
+        "selected": 27,
+        "invalid": 1
+      },
+      "option_count_distribution": {
+        "1": 27
+      },
+      "selection_counts": {
+        "01": 22,
+        "02": 4,
+        "12": 1
+      },
+      "positive_win_vs_first_two": 1,
+      "positive_tie_vs_first_two": 23,
+      "positive_loss_vs_first_two": 3,
+      "positive_slots_first_two": 43,
+      "positive_slots_selected": 38,
+      "positive_slots_at_best": 85,
+      "selected_pair_tied_for_best": 14,
+      "routes_with_different_pair_yields": 20,
+      "routes_with_some_positive": 20,
+      "full_positive_rank_slots_missing_in_selected": 2,
+      "full_direct_rank_slots_missing_in_selected": 1
+    },
+    "G": {
+      "eligible": 24,
+      "status": {
+        "selected": 24
+      },
+      "option_count_distribution": {
+        "3": 18,
+        "2": 6
+      },
+      "selection_counts": {
+        "12": 3,
+        "01": 18,
+        "02": 3
+      },
+      "positive_win_vs_first_two": 2,
+      "positive_tie_vs_first_two": 20,
+      "positive_loss_vs_first_two": 2,
+      "positive_slots_first_two": 30,
+      "positive_slots_selected": 35,
+      "positive_slots_at_best": 55,
+      "selected_pair_tied_for_best": 17,
+      "routes_with_different_pair_yields": 16,
+      "routes_with_some_positive": 16,
+      "full_positive_rank_slots_missing_in_selected": 0,
+      "full_direct_rank_slots_missing_in_selected": 0
+    }
+  },
+  "routes": [
+    {
+      "stage": "D",
+      "case": "dev-01",
+      "rep": 1,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "b976dce36ea0d980b5101930",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "8649dc4ed9d97fb72c9f6918",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "7126e184712c4fb2c7491a2c",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2009.09926"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "c21927bec7402495b0268711",
+          "count": 8,
+          "direct": [
+            "2005.12991"
+          ],
+          "positive": [
+            "2009.04177",
+            "2009.00726",
+            "2006.10079",
+            "2005.12991",
+            "1912.01521",
+            "1908.03557",
+            "1906.12165"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Prioritize the defining combination of patch-based image regions, token representations, and global self-attention.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for work combining visual tokens with global self-attention, a distinctive mechanism even if the tokens are not explicitly described as image patches.",
+        "check": "Are the tokens formed from fixed-size image patches or regions, and how are they embedded?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 7,
+      "headroom": 7,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-01",
+      "rep": 1,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "2129b1641116f8f761d4d29b",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "f4767b5fdaf9a194f3d78bc2",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "1906.03607",
+            "1902.11274",
+            "1807.10552",
+            "1704.01740"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "ce2a9429aae24fc7eab07f02",
+          "count": 4,
+          "direct": [],
+          "positive": [
+            "2008.00542"
+          ],
+          "unknown": [
+            "2006.09437",
+            "1907.07274"
+          ]
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "623112f9d8de63e4b016e866",
+          "count": 2,
+          "direct": [],
+          "positive": [
+            "2006.06668",
+            "1906.06892"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Prioritize whole-image classification and explicit relationships among spatial regions; the mechanism group can verify alternative approaches.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find classification methods that model spatial or region-level relationships, without restricting the search to particular network families.",
+        "check": "Does the method use non-local neural networks or relation networks, and what alternative mechanism models the region relationships?"
+      },
+      "positive": 4,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 4,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-01",
+      "rep": 2,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "0ed9fbabfd946bcaebdb3ee7",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "9da2ce432beeea3680ea4728",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "8233f6b2db8d0bf605628d16",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "ddca727466f4619dc45e3636",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2007.15444",
+            "2005.13298",
+            "1910.04473"
+          ],
+          "unknown": [
+            "2005.03868"
+          ]
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search for the named Vision Transformer approach together with its image-classification task and patch-based representation.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find Vision Transformer work explicitly applied to image classification.",
+        "check": "Does the method split images into fixed-size patches and linearly project them into tokens?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 3,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-01",
+      "rep": 2,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "50c504d2ccc755beea937dfe",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "f0ab2a8788d9af565c04e3f0",
+          "count": 3,
+          "direct": [
+            "2005.12991"
+          ],
+          "positive": [
+            "2009.00726",
+            "2005.12991",
+            "1912.01521"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "d37064f8a93dd9cad3bd631d",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2009.09926"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "fada6d9dfa38ce99f76e6038",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Prioritize the core mechanism—patch tokens connected by self-attention—while retaining patch representation as a searchable anchor.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find work combining image patches or image tokens with self-attention, including mechanisms beyond the exact linear-projection implementation.",
+        "check": "Does the method use a linear projection or patch embedding to form its tokens?"
+      },
+      "positive": 3,
+      "direct": 1,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-01",
+      "rep": 2,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "4c4f6a7b8dcde21dde3950a7",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "f4767b5fdaf9a194f3d78bc2",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "1906.03607",
+            "1902.11274",
+            "1807.10552",
+            "1704.01740"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "4dcb6f44d6ed48388be4d967",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2008.00542",
+            "2007.00584"
+          ],
+          "unknown": [
+            "2008.09304"
+          ]
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "673dcb1f9f64dec15f86d57c",
+          "count": 2,
+          "direct": [],
+          "positive": [
+            "2009.12473",
+            "2006.06668"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search for image classification methods that model relationships among spatial regions, alongside alternative mechanisms that may implement this effect.",
+      "choice": {
+        "keep": [
+          0,
+          2
+        ],
+        "purpose": "Find classification work using non-local or graph-based methods to model relationships across image regions.",
+        "check": "Does the method explicitly model spatial or region relationships to produce an image-level classification?"
+      },
+      "positive": 2,
+      "direct": 0,
+      "unknown": 1,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": -2,
+      "positives_at_best_pair": 4,
+      "headroom": 2,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-01",
+      "rep": 3,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "f0174adcee6cf5ce64a9a46c",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "174f5cd1870983afd69552a4",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "dfc67e4f538aab4bbb6c4d0c",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "ddca727466f4619dc45e3636",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2007.15444",
+            "2005.13298",
+            "1910.04473"
+          ],
+          "unknown": [
+            "2005.03868"
+          ]
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search for the named Vision Transformer approach together with its image-classification task and patch-token representation.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find ViT work explicitly applied to image classification.",
+        "check": "Does the method form tokens from fixed-size image patches and use Transformer self-attention for image-level prediction?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 3,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-01",
+      "rep": 3,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "ecb1fc14f3920efa07593c6d",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "224430bac6435de94c1c4bf8",
+          "count": 3,
+          "direct": [
+            "2005.12991"
+          ],
+          "positive": [
+            "2009.00726",
+            "2005.12991",
+            "1912.01521"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "f404a72aa0d9b5e0ce857527",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2009.09926"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "3c3ea71ab023995ebf59eefb",
+          "count": 8,
+          "direct": [
+            "2010.03019"
+          ],
+          "positive": [
+            "2010.03019",
+            "2004.09144"
+          ],
+          "unknown": [
+            "2004.06193"
+          ]
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair patch-token representation with self-attention to find work sharing the core mechanism, regardless of model label or downstream task.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find methods that represent image patches as tokens and relate them through self-attention.",
+        "check": "Does attention operate globally across image tokens, as opposed to only locally or within windows?"
+      },
+      "positive": 3,
+      "direct": 1,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-01",
+      "rep": 3,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "6e547824e680aa2a10065b4e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "a4d274d6d050bf24a81fd433",
+          "count": 7,
+          "direct": [],
+          "positive": [
+            "2008.00542",
+            "2007.15897",
+            "2005.11977",
+            "2004.07570",
+            "1907.11824",
+            "1903.04104",
+            "1808.09892"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "86499c396c92264548610369",
+          "count": 8,
+          "direct": [
+            "1905.02793"
+          ],
+          "positive": [
+            "2009.09196",
+            "2006.15102",
+            "1911.01059",
+            "1910.05577",
+            "1905.02793"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "924ddeb10439ecf1d2aa8204",
+          "count": 4,
+          "direct": [],
+          "positive": [
+            "2009.05907",
+            "1908.07678",
+            "1711.07971"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair image classification with spatial attention to find alternative mechanisms for relating image regions in whole-image prediction.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find classification methods using spatial attention or non-local operations to aggregate information across regions.",
+        "check": "Does the method capture global context or long-range dependencies among regions for image-level classification?"
+      },
+      "positive": 7,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 7,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-02",
+      "rep": 1,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "091556590b8aaa65169cf813",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "268bb1470d26c094d2385984",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "22126ec7339e8c7b35664a52",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "dbad7dd4a81cd28a1ea84738",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair the distinctive LoRA/low-rank adaptation terminology with pretrained language models to find direct prior work in the relevant model setting.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for LoRA or low-rank adaptation applied to pretrained language models.",
+        "check": "Does the document explicitly freeze the original weights and learn a low-rank weight update?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-02",
+      "rep": 2,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "ea0172ce3bb8e649b819bee9",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "6f440c102a21204204dd9141",
+          "count": 1,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "e3a9a28c5083beb06707ff25",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "ee6e8790d6df474243593103",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2009.09139"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search for the defining low-rank adaptation method together with frozen pretrained weights and Transformer context.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find work on low-rank adaptation of Transformers that freezes pretrained weights.",
+        "check": "Does the document specify a linear projection weight update?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 1,
+      "headroom": 1,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dev-02",
+      "rep": 3,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "3536f45ead7246f01ac42b1e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "2a4a4d6fdfb3972be41b0cfc",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "3e8c89870fc5c8b6e954ee82",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "6539d9cfb5a13645e7763f66",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "invalid",
+      "option_count": null,
+      "reason": null
+    },
+    {
+      "stage": "D",
+      "case": "dsgnn",
+      "rep": 1,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "e92be8edcd674698380e184c",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "73dc2918e4093d5203883dc9",
+          "count": 2,
+          "direct": [
+            "2010.05337"
+          ],
+          "positive": [
+            "2112.08541",
+            "2010.05337"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "889f167838c1f7cc58ebdc27",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "d971d19f8b1fc9e2051f0cf1",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Prioritize distributed GNN training and graph partitioning, the core framework and worker-assignment setup; retain synchronization as a document-reading check.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for distributed GNN training frameworks that assign graph partitions or subgraphs to workers.",
+        "check": "Does the method aggregate gradients or losses and synchronously update or broadcast model parameters?"
+      },
+      "positive": 2,
+      "direct": 1,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 2,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dsgnn",
+      "rep": 1,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "38c7e2bea495dcd8b32f4b8e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "77eb950aabdcc96ae1c69fb8",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "45ad6503313188936e08f447",
+          "count": 4,
+          "direct": [],
+          "positive": [
+            "2302.06114",
+            "2203.05919",
+            "2010.01450"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "56db4ff008869af0f40298b5",
+          "count": 3,
+          "direct": [],
+          "positive": [
+            "2111.05694"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair graph sketching with SimHash to target the distinctive sketch-generation mechanism; retain mini-batch use for verification.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find methods that construct graph sketches using SimHash or related locality-sensitive hashing.",
+        "check": "Are multiple sketches used as training samples or mini-batches?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 3,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dsgnn",
+      "rep": 1,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "562478e33900958e6e583a4e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "17e30200b4373b684ec2a829",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "5ea7ba737c4232fea46e4ed4",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "3b8199e77b79cc463fb8974f",
+          "count": 2,
+          "direct": [],
+          "positive": [
+            "2009.10273"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair adaptive loss weighting with sampled subgraphs to find methods addressing sample-specific training on incomplete graph context; retain topology preservation as a verification question.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for loss weighting or aggregation methods applied to sampled subgraphs.",
+        "check": "Does the method preserve or compensate for topology or structural information missing from the samples?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 1,
+      "headroom": 1,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dsgnn",
+      "rep": 2,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "43296b3aef30e63af7e0286d",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "c01b06b425af7c1c4b5a859b",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "d1c3571f27d251849e1c71a6",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "13ead9c559cb63b24c5d4f8b",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search for distributed GNN training tied to graph sketches and sketch-level mini-batch or attention-based loss aggregation, the most distinctive combination in the claim.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find distributed GNN training work that uses graph sketches or graph summarization as part of its training approach.",
+        "check": "Do workers use attention weights to aggregate per-sketch losses and compensate for topology omitted from each sketch?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dsgnn",
+      "rep": 2,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "775aef087ca28a12cce044ed",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "3ea7afbb21aa1d0f87bb26ab",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "f64b069642266adca905d729",
+          "count": 1,
+          "direct": [
+            "2112.01035"
+          ],
+          "positive": [
+            "2112.01035"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "44c45f5d70d22e108d1ab7bf",
+          "count": 7,
+          "direct": [],
+          "positive": [
+            "2108.06004",
+            "2012.05396",
+            "2005.06728",
+            "1911.02516",
+            "1908.04207",
+            "1712.09388",
+            "1611.04581"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search for distributed GNN training with synchronous updates and leader-worker or parameter-server coordination, which captures the claimed coordination effect.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find distributed GNN methods that synchronously update a shared model across nodes.",
+        "check": "Does the method use a parameter server or leader-worker architecture to coordinate workers?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 7,
+      "headroom": 7,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dsgnn",
+      "rep": 3,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "866d79c2e8e91d73a0f8c717",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "c01b06b425af7c1c4b5a859b",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "5b8bf91c02ab0ba1a227e9af",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "d055ffb466f272be9f8fe01d",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair distributed GNN training with graph sketches to target frameworks combining the same training setting and sketch-based mini-batches.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for distributed GNN systems that train on graph sketches or summaries, a focused route to direct framework precedents.",
+        "check": "Do workers use attention-weighted aggregation of sketch-level losses to compensate for topology missing from the original graph?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dsgnn",
+      "rep": 3,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "5dd244f2a0d7e2c3ae6b6c96",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "a15539a7d74e9c4cc7db3ffc",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "95dc1cece374c5c3a8752499",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "557aeee6a0ea908cf1c0a1ef",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair the specific hash family with graph sketches to find technically relevant sketch-generation methods without requiring a distributed-training application.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for graph-sketch methods using SimHash or locality-sensitive hashing with pairwise-independent hash functions.",
+        "check": "Are the resulting sketches used as graph samples, and what graph objects or features are sketched?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "dsgnn",
+      "rep": 3,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "3dff7b95679c51902c73d29f",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "b2e81beb99483821e4867859",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2112.08541"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "049c2ffe1b6f57e4b97b56cf",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "b9ed83f0c27bdeb2f78df93b",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair distributed graph training with partitioning and subgraph training to find methods addressing topology loss in the same training context.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for distributed training over partitioned subgraphs, where missing cross-partition structure may affect learning.",
+        "check": "Does the method explicitly preserve or recover cross-partition dependencies or boundary information during training?"
+      },
+      "positive": 1,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 1,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "sketch-dbh",
+      "rep": 1,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "87ec17a562e88001fb8ac052",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "5d10aa379b89609fbc28e3a5",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "d62f154db72102ddc8582bae",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "b86cb791557cf5a9e953a865",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Combine the target task with its distinctive degree-estimation and high-degree-node tracking mechanisms to find direct algorithmic precedents.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for graph-stream partitioning methods that use Count-Min Sketch or degree estimation to guide edge assignment.",
+        "check": "Does the method maintain a min-heap or another structure for high-degree vertices, and does it address missing neighborhoods or edge-load imbalance?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "sketch-dbh",
+      "rep": 1,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "29873e29e864f3cb09bf895e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "460ca852cae8d4ef6d66cbe1",
+          "count": 3,
+          "direct": [],
+          "positive": [
+            "2204.00650",
+            "2203.14549",
+            "2111.02759"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "3a5491d7280425c9ee065a81",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2106.04486"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "d8e52e8f12bd79c33413fb2a",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair the sketch mechanism with the streaming-graph setting to find reusable degree or frequency-estimation techniques.",
+      "choice": {
+        "keep": [
+          0,
+          2
+        ],
+        "purpose": "Search for Count-Min Sketch methods applied to streaming graphs, including degree or frequency estimation.",
+        "check": "Does the method identify or maintain heavy hitters, and how does it update and query those candidates?"
+      },
+      "positive": 1,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": -2,
+      "positives_at_best_pair": 3,
+      "headroom": 2,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "sketch-dbh",
+      "rep": 1,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "554859ddf16d256bf2b3daf7",
+        "count": 4,
+        "direct": [
+          "1902.01543",
+          "1310.8211"
+        ],
+        "positive": [
+          "1902.01543",
+          "1312.0285",
+          "1310.8211"
+        ],
+        "unknown": [
+          "1709.08563"
+        ]
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "c3bbb5368248d15880ba6cb0",
+          "count": 8,
+          "direct": [
+            "2202.00394",
+            "2110.15669"
+          ],
+          "positive": [
+            "2212.05009",
+            "2203.10983",
+            "2202.00394",
+            "2110.15669",
+            "2105.00578",
+            "2010.09007",
+            "2007.16192"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "d99d09cd60e96c21ca106e4f",
+          "count": 8,
+          "direct": [
+            "1902.01543"
+          ],
+          "positive": [
+            "2001.09645",
+            "1907.06768",
+            "1902.01543",
+            "1811.12742",
+            "1806.06576",
+            "1801.10016",
+            "1711.00231"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "fc61a049ea294c36eeb55797",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2112.15345"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair partitioning with load balancing and distributed training to target approaches addressing the same training and balance outcomes.",
+      "choice": {
+        "keep": [
+          0,
+          2
+        ],
+        "purpose": "Search for graph-partitioning approaches that improve load balance or distributed graph training.",
+        "check": "Does the approach reduce edge cut, communication cost, or feature movement, and how does it assign vertices or edges?"
+      },
+      "positive": 7,
+      "direct": 1,
+      "unknown": 0,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 7,
+      "headroom": 0,
+      "positive_missing_from_full": [
+        "1310.8211",
+        "1312.0285"
+      ],
+      "direct_missing_from_full": [
+        "1310.8211"
+      ]
+    },
+    {
+      "stage": "D",
+      "case": "sketch-dbh",
+      "rep": 2,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "7e9be3d483a5931fa91ddc86",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "b8847e372c96029b1b43c7d3",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "15778aaa97512cb7337789fa",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "b86cb791557cf5a9e953a865",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search the core graph-stream partitioning setting together with the distinctive degree-estimation mechanism to find online edge-assignment precedents.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find graph-stream partitioning methods that use Count-Min Sketch or degree estimation to assign arriving edges to subgraphs.",
+        "check": "Does the method track high-degree vertices with a structure such as a min-heap, and does that tracking guide online edge assignment?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "sketch-dbh",
+      "rep": 2,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "7ab039831a4fd2668fec07fc",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "460ca852cae8d4ef6d66cbe1",
+          "count": 3,
+          "direct": [],
+          "positive": [
+            "2204.00650",
+            "2203.14549",
+            "2111.02759"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "2aa4ee33a2417952115c55b5",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "0dbee82ed67fed7cf6e01666",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Pair the graph-stream context with degree estimation to locate streaming methods that maintain node degrees, including those not explicitly framed as heavy-hitter algorithms.",
+      "choice": {
+        "keep": [
+          0,
+          2
+        ],
+        "purpose": "Find graph-stream methods that estimate node degrees, potentially using Count-Min Sketch, and identify high-degree nodes.",
+        "check": "Does the method use a heavy-hitter or frequent-item mechanism to select or track high-degree nodes?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": -3,
+      "positives_at_best_pair": 3,
+      "headroom": 3,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "sketch-dbh",
+      "rep": 2,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "0ce7b30e695c3581065d578c",
+        "count": 1,
+        "direct": [],
+        "positive": [
+          "2010.05337"
+        ],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "c0753d4941567c1cd502864d",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2010.05337"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "c7760d386799909e0813b553",
+          "count": 8,
+          "direct": [
+            "2103.12594",
+            "1902.01543"
+          ],
+          "positive": [
+            "2103.12594",
+            "2010.05337",
+            "2001.09645",
+            "1907.06768",
+            "1902.01543",
+            "1812.04380",
+            "1811.12742",
+            "1806.06576"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "347e09906288ff820ca55a98",
+          "count": 4,
+          "direct": [],
+          "positive": [
+            "2303.13775",
+            "2206.00057",
+            "2010.05337"
+          ],
+          "unknown": [
+            "2111.05894"
+          ]
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Combine distributed graph training with communication and load-balance outcomes to find methods addressing the downstream partitioning costs.",
+      "choice": {
+        "keep": [
+          1,
+          2
+        ],
+        "purpose": "Find distributed graph-training methods that reduce communication overhead or improve load balancing.",
+        "check": "Does the method specifically use graph partitioning, and does it restore missing neighborhoods or edges?"
+      },
+      "positive": 3,
+      "direct": 0,
+      "unknown": 1,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": 2,
+      "positives_at_best_pair": 8,
+      "headroom": 5,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "sketch-dbh",
+      "rep": 3,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "87ec17a562e88001fb8ac052",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "5d10aa379b89609fbc28e3a5",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "d62f154db72102ddc8582bae",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "b86cb791557cf5a9e953a865",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search for graph-stream partitioning together with degree estimation and high-degree-node tracking to identify methods that assign arriving edges using these signals.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find streaming graph-partitioning methods that estimate node degrees and use those estimates in edge assignment.",
+        "check": "Does the method maintain high-degree vertices in a min-heap or an equivalent structure?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "sketch-dbh",
+      "rep": 3,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "c053530496077548bcf90dd7",
+        "count": 1,
+        "direct": [],
+        "positive": [
+          "2204.00650"
+        ],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "460ca852cae8d4ef6d66cbe1",
+          "count": 3,
+          "direct": [],
+          "positive": [
+            "2204.00650",
+            "2203.14549",
+            "2111.02759"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "65a1ef6116f5ddcc7ab622be",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2204.00650"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "9303a60cc444ecd28dc4e37a",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2301.05605",
+            "2211.01726",
+            "2204.09136",
+            "2204.00650",
+            "2109.01635",
+            "2105.11338",
+            "2011.07471"
+          ],
+          "unknown": [
+            "2207.08075"
+          ]
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search for streaming heavy-hitter methods that combine Count-Min Sketch with candidate tracking, directly informing high-frequency-node detection.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find methods that pair Count-Min Sketch frequency estimates with heavy-hitter identification.",
+        "check": "Does the method specifically support streaming updates?"
+      },
+      "positive": 3,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 7,
+      "headroom": 4,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "D",
+      "case": "sketch-dbh",
+      "rep": 3,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "464fae4f76c5074781e4b7cc",
+        "count": 1,
+        "direct": [],
+        "positive": [
+          "2010.05337"
+        ],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "cf5af864fcaee9bd98894b3d",
+          "count": 2,
+          "direct": [],
+          "positive": [
+            "2112.08541",
+            "2010.05337"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "666b89ed7f08922505292cea",
+          "count": 8,
+          "direct": [
+            "2103.12594",
+            "1902.01543"
+          ],
+          "positive": [
+            "2103.12594",
+            "2010.05337",
+            "2001.09645",
+            "1907.06768",
+            "1902.01543",
+            "1812.04380",
+            "1811.12742",
+            "1806.06576"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "a83715059ede55a33e08efd2",
+          "count": 3,
+          "direct": [],
+          "positive": [
+            "2303.01277",
+            "2206.00057",
+            "2010.05337"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 1,
+      "reason": "Search distributed GNN work on graph partitioning and communication overhead to find comparable training-efficiency approaches.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find distributed GNN partitioning methods that reduce communication overhead.",
+        "check": "Does the method address load balancing?"
+      },
+      "positive": 2,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 8,
+      "headroom": 6,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-01",
+      "rep": 1,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "b976dce36ea0d980b5101930",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "8649dc4ed9d97fb72c9f6918",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "7126e184712c4fb2c7491a2c",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2009.09926"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "c21927bec7402495b0268711",
+          "count": 8,
+          "direct": [
+            "2005.12991"
+          ],
+          "positive": [
+            "2009.04177",
+            "2009.00726",
+            "2006.10079",
+            "2005.12991",
+            "1912.01521",
+            "1908.03557",
+            "1906.12165"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The primary query returned a confirmed zero for image/visual tokens, self-attention, and image patches/regions. The core mechanism is still worth probing with two-group searches because the exact combined terminology may be too restrictive; retain the patch and attention concepts first, then test token terminology with each.",
+      "choice": {
+        "keep": [
+          1,
+          2
+        ],
+        "purpose": "Search for work connecting image patches or regions with self-attention without requiring the phrase image tokens.",
+        "check": "Are image patches or regions represented as inputs to self-attention, and does attention connect them globally?"
+      },
+      "positive": 7,
+      "direct": 1,
+      "unknown": 0,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": 7,
+      "positives_at_best_pair": 7,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-01",
+      "rep": 1,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "2129b1641116f8f761d4d29b",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "f4767b5fdaf9a194f3d78bc2",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "1906.03607",
+            "1902.11274",
+            "1807.10552",
+            "1704.01740"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "ce2a9429aae24fc7eab07f02",
+          "count": 4,
+          "direct": [],
+          "positive": [
+            "2008.00542"
+          ],
+          "unknown": [
+            "2006.09437",
+            "1907.07274"
+          ]
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "623112f9d8de63e4b016e866",
+          "count": 2,
+          "direct": [],
+          "positive": [
+            "2006.06668",
+            "1906.06892"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The confirmed zero combines image classification, spatial or region relationships, and non-local or relation networks. Since the route seeks alternative mechanisms for the same effect, try the classification-plus-relationship pair first, then test each mechanism family against classification.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find classification methods that explicitly describe spatial or region relationships without requiring the named network families.",
+        "check": "Does the method model relationships among spatial image regions and use them for whole-image classification?"
+      },
+      "positive": 4,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 4,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-01",
+      "rep": 2,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "0ed9fbabfd946bcaebdb3ee7",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "9da2ce432beeea3680ea4728",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "8233f6b2db8d0bf605628d16",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "ddca727466f4619dc45e3636",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2007.15444",
+            "2005.13298",
+            "1910.04473"
+          ],
+          "unknown": [
+            "2005.03868"
+          ]
+        }
+      ],
+      "status": "selected",
+      "option_count": 2,
+      "reason": "The primary query returned a confirmed zero despite combining “vision transformer,” “image classification,” and patch terminology. The direct-precedent route is still worth narrowing: the exact phrase “vision transformer” may be absent even when the patch-token classification method is present.",
+      "choice": {
+        "keep": [
+          1,
+          2
+        ],
+        "purpose": "Search for image classification work using image patches or patch embeddings without requiring the phrase “vision transformer.”",
+        "check": "Does the work split images into fixed-size patches, map them to tokens, use Transformer self-attention, and predict an image-level class?"
+      },
+      "positive": 3,
+      "direct": 0,
+      "unknown": 1,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": 3,
+      "positives_at_best_pair": 3,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-01",
+      "rep": 2,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "50c504d2ccc755beea937dfe",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "f0ab2a8788d9af565c04e3f0",
+          "count": 3,
+          "direct": [
+            "2005.12991"
+          ],
+          "positive": [
+            "2009.00726",
+            "2005.12991",
+            "1912.01521"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "d37064f8a93dd9cad3bd631d",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2009.09926"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "fada6d9dfa38ce99f76e6038",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 2,
+      "reason": "The confirmed zero for the query combining image patches or tokens, self-attention, and linear projection suggests this terminology combination did not retrieve results. A narrower search can test whether the patch representation and attention mechanism are described without an explicit projection term.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for patch or image-token representations connected by self-attention, without requiring linear-projection terminology.",
+        "check": "Are image patches or regions represented as tokens and connected by global self-attention, and what task is addressed?"
+      },
+      "positive": 3,
+      "direct": 1,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-01",
+      "rep": 2,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "4c4f6a7b8dcde21dde3950a7",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "f4767b5fdaf9a194f3d78bc2",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "1906.03607",
+            "1902.11274",
+            "1807.10552",
+            "1704.01740"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "4dcb6f44d6ed48388be4d967",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2008.00542",
+            "2007.00584"
+          ],
+          "unknown": [
+            "2008.09304"
+          ]
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "673dcb1f9f64dec15f86d57c",
+          "count": 2,
+          "direct": [],
+          "positive": [
+            "2009.12473",
+            "2006.06668"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 2,
+      "reason": "The confirmed zero for image classification combined with spatial or region relationships and non-local or graph neural networks indicates that this terminology set did not find alternative region-interaction methods. A pairwise search can check whether either the task or the interaction terminology was too restrictive.",
+      "choice": {
+        "keep": [
+          0,
+          2
+        ],
+        "purpose": "Search for image classification with non-local or graph neural networks without requiring explicit spatial-relationship wording.",
+        "check": "Does the method model interactions among image regions and produce a single image-level classification?"
+      },
+      "positive": 2,
+      "direct": 0,
+      "unknown": 1,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": -2,
+      "positives_at_best_pair": 4,
+      "headroom": 2,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-01",
+      "rep": 3,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "f0174adcee6cf5ce64a9a46c",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "174f5cd1870983afd69552a4",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "dfc67e4f538aab4bbb6c4d0c",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "ddca727466f4619dc45e3636",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2007.15444",
+            "2005.13298",
+            "1910.04473"
+          ],
+          "unknown": [
+            "2005.03868"
+          ]
+        }
+      ],
+      "status": "selected",
+      "option_count": 2,
+      "reason": "The successful search returned zero for the direct combination of Vision Transformer/ViT, image classification, and image patches/patch embeddings. The claim is specifically about patch-token Transformer classification, so try narrower pairs that retain the central method while relaxing one term at a time.",
+      "choice": {
+        "keep": [
+          0,
+          2
+        ],
+        "purpose": "Search for Vision Transformer work using image patches or patch embeddings without requiring the exact phrase image classification.",
+        "check": "Does the work linearly map fixed-size image patches to tokens, use Transformer self-attention, and predict a whole-image class?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 3,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-01",
+      "rep": 3,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "ecb1fc14f3920efa07593c6d",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "224430bac6435de94c1c4bf8",
+          "count": 3,
+          "direct": [
+            "2005.12991"
+          ],
+          "positive": [
+            "2009.00726",
+            "2005.12991",
+            "1912.01521"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "f404a72aa0d9b5e0ce857527",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2009.09926"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "3c3ea71ab023995ebf59eefb",
+          "count": 8,
+          "direct": [
+            "2010.03019"
+          ],
+          "positive": [
+            "2010.03019",
+            "2004.09144"
+          ],
+          "unknown": [
+            "2004.06193"
+          ]
+        }
+      ],
+      "status": "selected",
+      "option_count": 2,
+      "reason": "The successful search found zero for image patches/patch tokens, self-attention, and Transformer encoder/global attention together. Since this route seeks the mechanism beyond a particular task or model name, try pairs that preserve patch tokens with attention, then attention with global Transformer processing.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Look for work connecting image patch tokens directly to self-attention without requiring the terms Transformer encoder or global attention.",
+        "check": "Does self-attention operate across all image patch tokens, or is it restricted to local regions or windows?"
+      },
+      "positive": 3,
+      "direct": 1,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-01",
+      "rep": 3,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "6e547824e680aa2a10065b4e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "a4d274d6d050bf24a81fd433",
+          "count": 7,
+          "direct": [],
+          "positive": [
+            "2008.00542",
+            "2007.15897",
+            "2005.11977",
+            "2004.07570",
+            "1907.11824",
+            "1903.04104",
+            "1808.09892"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "86499c396c92264548610369",
+          "count": 8,
+          "direct": [
+            "1905.02793"
+          ],
+          "positive": [
+            "2009.09196",
+            "2006.15102",
+            "1911.01059",
+            "1910.05577",
+            "1905.02793"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "924ddeb10439ecf1d2aa8204",
+          "count": 4,
+          "direct": [],
+          "positive": [
+            "2009.05907",
+            "1908.07678",
+            "1711.07971"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 2,
+      "reason": "The successful search returned zero for image classification combined with spatial attention/non-local networks and global context/long-range dependencies. This route concerns the effect rather than the specific patch-token mechanism, so try pairs that retain classification and one alternative relationship-modeling concept.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for image classification using spatial attention or non-local networks without requiring the global-context terminology.",
+        "check": "Does the method relate spatial regions and aggregate them into an image-level classification prediction?"
+      },
+      "positive": 7,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 7,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-02",
+      "rep": 1,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "091556590b8aaa65169cf813",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "268bb1470d26c094d2385984",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "22126ec7339e8c7b35664a52",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "dbad7dd4a81cd28a1ea84738",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The primary query returned a confirmed zero, but the route targets a direct precedent and combines the specific LoRA terminology with both pretrained-language-model and frozen-weight/update terms. The zero may reflect terminology variation, so a pairwise search is warranted.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for low-rank adaptation of pretrained language models without requiring the exact frozen-weight/update wording.",
+        "check": "Does the abstract describe freezing the pretrained weights and learning a low-rank additive update?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-02",
+      "rep": 2,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "ea0172ce3bb8e649b819bee9",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "6f440c102a21204204dd9141",
+          "count": 1,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "e3a9a28c5083beb06707ff25",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "ee6e8790d6df474243593103",
+          "count": 8,
+          "direct": [],
+          "positive": [
+            "2009.09139"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The primary query returned a confirmed zero despite a successful search. The route’s concepts describe a specific direct-precedent target: low-rank adaptation of Transformers with frozen pretrained weights and an additive update to a linear projection. Try focused pairs to see whether requiring all three groups caused the zero.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for low-rank adaptation that explicitly involves frozen pretrained weights or Transformers, without requiring the linear-projection wording.",
+        "check": "Does the abstract describe adapting a pretrained Transformer with its original weights frozen and a trainable low-rank update?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 1,
+      "headroom": 1,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dev-02",
+      "rep": 3,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "3536f45ead7246f01ac42b1e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "2a4a4d6fdfb3972be41b0cfc",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "3e8c89870fc5c8b6e954ee82",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "6539d9cfb5a13645e7763f66",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The primary query returned a confirmed zero, but the route targets a direct precedent and its three groups capture distinct parts of the claim. Try pairs to see whether one group’s wording is suppressing relevant results; the search cutoff is 2021-06-16.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for low-rank adaptation in pretrained language models without requiring the exact frozen-weight or projection wording.",
+        "check": "Does the abstract describe freezing the original weights and adding a trainable low-rank update to Transformer projections?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dsgnn",
+      "rep": 1,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "e92be8edcd674698380e184c",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "73dc2918e4093d5203883dc9",
+          "count": 2,
+          "direct": [
+            "2010.05337"
+          ],
+          "positive": [
+            "2112.08541",
+            "2010.05337"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "889f167838c1f7cc58ebdc27",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "d971d19f8b1fc9e2051f0cf1",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The verified zero for the full query does not rule out direct precedents: the three concepts may be described with different terminology. Try pairs to find distributed GNN work combining graph partitioning or subgraph sampling with coordinated updates, or distributed training that uses graph partitions.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find distributed GNN training that assigns graph partitions or sampled subgraphs to workers, even if synchronization terminology differs.",
+        "check": "Does the method assign graph partitions or subgraphs to workers, and how are worker models or results coordinated?"
+      },
+      "positive": 2,
+      "direct": 1,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 2,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dsgnn",
+      "rep": 1,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "38c7e2bea495dcd8b32f4b8e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "77eb950aabdcc96ae1c69fb8",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "45ad6503313188936e08f447",
+          "count": 4,
+          "direct": [],
+          "positive": [
+            "2302.06114",
+            "2203.05919",
+            "2010.01450"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "56db4ff008869af0f40298b5",
+          "count": 3,
+          "direct": [],
+          "positive": [
+            "2111.05694"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The full query returned zero, but the combination of graph-sketch terminology, SimHash, and mini-batch GNN training may be too restrictive. Pairwise searches can test whether graph sketches are used as training samples or whether SimHash is used for graph representations without requiring the exact downstream terminology.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for graph sketching or summarization using SimHash or related locality-sensitive hashing, without requiring mini-batch GNN terminology.",
+        "check": "How are the graph sketches constructed, and are SimHash or another locality-sensitive hashing method used?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 3,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dsgnn",
+      "rep": 1,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "562478e33900958e6e583a4e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "17e30200b4373b684ec2a829",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "5ea7ba737c4232fea46e4ed4",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "3b8199e77b79cc463fb8974f",
+          "count": 2,
+          "direct": [],
+          "positive": [
+            "2009.10273"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The verified zero may reflect the narrow combination of attention-based loss aggregation, sampled subgraphs, and topology-preservation language. Pairwise searches can identify adaptive loss weighting for graph samples or methods addressing structural information lost through sampling.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find attention or other adaptive loss weighting across sampled subgraphs without requiring explicit topology-preservation terminology.",
+        "check": "Are weights learned from sample-specific losses and used to combine losses from sampled subgraphs?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 1,
+      "headroom": 1,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dsgnn",
+      "rep": 2,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "43296b3aef30e63af7e0286d",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "c01b06b425af7c1c4b5a859b",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "d1c3571f27d251849e1c71a6",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "13ead9c559cb63b24c5d4f8b",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The verified zero for the exact combination of distributed GNN training, graph sketches or summarization, and attention-based sketch-loss aggregation does not rule out direct precedents described with different terminology. Broaden the search while retaining the distinctive sketch and attention concepts.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find distributed GNN training that uses graph sketches or summarization, without requiring the exact phrase “attention-based loss aggregation.”",
+        "check": "Do workers train on multiple sketches as mini-batches, and are per-sketch losses combined with learned attention weights to compensate for topology missing from the original graph?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dsgnn",
+      "rep": 2,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "775aef087ca28a12cce044ed",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "3ea7afbb21aa1d0f87bb26ab",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "f64b069642266adca905d729",
+          "count": 1,
+          "direct": [
+            "2112.01035"
+          ],
+          "positive": [
+            "2112.01035"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "44c45f5d70d22e108d1ab7bf",
+          "count": 7,
+          "direct": [],
+          "positive": [
+            "2108.06004",
+            "2012.05396",
+            "2005.06728",
+            "1911.02516",
+            "1908.04207",
+            "1712.09388",
+            "1611.04581"
+          ],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The exact search for distributed GNN training, synchronous updates, and parameter-server or leader-worker terminology returned zero. A pairwise search can test whether distributed GNN work describes synchronization differently, while preserving the coordination concepts that distinguish this route.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find distributed GNN training with synchronous updates without requiring parameter-server or leader-worker terminology.",
+        "check": "How are worker losses or gradients combined, and are model parameters synchronously updated across nodes?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 7,
+      "headroom": 7,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dsgnn",
+      "rep": 3,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "866d79c2e8e91d73a0f8c717",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "c01b06b425af7c1c4b5a859b",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "5b8bf91c02ab0ba1a227e9af",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "d055ffb466f272be9f8fe01d",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The verified zero for the full query gives no direct precedent matching distributed GNN training, graph sketches or summarization, and attention-based loss aggregation or graph mini-batch training together. A narrower pair search is worthwhile to test whether the distinctive sketch-and-attention mechanism appears without the distributed-training terminology; the leader-worker arrangement and loss-aggregation timing can then be checked in any results.",
+      "choice": {
+        "keep": [
+          1,
+          2
+        ],
+        "purpose": "Search for graph-sketch or summarization methods combined with attention-based loss aggregation or graph mini-batch training, without requiring distributed GNN terminology.",
+        "check": "Do workers use multiple graph sketches as GNN training batches and learn attention weights to aggregate sketch-level losses to compensate for topology missing from the original graph?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dsgnn",
+      "rep": 3,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "5dd244f2a0d7e2c3ae6b6c96",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "a15539a7d74e9c4cc7db3ffc",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "95dc1cece374c5c3a8752499",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "557aeee6a0ea908cf1c0a1ef",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The verified zero for the full query means the combination of SimHash or locality-sensitive hashing, pairwise-independent hashing, and graph sketch or sampling terminology did not retrieve results. The most informative next step is to retain the two distinctive hashing concepts while relaxing the graph-specific requirement, then test whether the hashes are applied to graph objects or features.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find work combining SimHash or locality-sensitive hashing with pairwise-independent hash functions, without requiring graph-sketch terminology.",
+        "check": "Are pairwise-independent hash functions used in the SimHash or locality-sensitive hashing procedure, and are graph objects or features among the items being sketched?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "dsgnn",
+      "rep": 3,
+      "level": "similar_effect",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "3dff7b95679c51902c73d29f",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "b2e81beb99483821e4867859",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2112.08541"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "049c2ffe1b6f57e4b97b56cf",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "b9ed83f0c27bdeb2f78df93b",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The verified zero for the full query shows that the chosen terminology for distributed graph learning, partitioning or subgraph training, and cross-partition dependencies or boundary information did not co-occur in retrieved records. A pair search can test whether partitioned training literature describes the topology-preservation effect using different terminology; any result should be checked for how it handles information lost across partitions.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for distributed graph learning with graph partitioning or subgraph training, without requiring explicit cross-partition terminology.",
+        "check": "How does the method handle information or dependencies lost between partitioned subgraphs during training?"
+      },
+      "positive": 1,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 1,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "sketch-dbh",
+      "rep": 1,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "87ec17a562e88001fb8ac052",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "5d10aa379b89609fbc28e3a5",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "d62f154db72102ddc8582bae",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "b86cb791557cf5a9e953a865",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The verified zero for the query combining graph-stream partitioning, Count-Min Sketch or degree estimation, and min-heap or high-degree vertices gives no direct precedent matching the full mechanism. A pairwise search can test whether the partitioning and degree-estimation combination appears without requiring the specific high-degree structure; the remaining group can then be checked in the abstract.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Look for streaming graph partitioning methods that use Count-Min Sketch or degree estimates, without requiring a min-heap or explicit high-degree-vertex terminology.",
+        "check": "Does the method use degree estimates to assign each arriving edge to a subgraph, and does it describe a separate structure for tracking high-degree nodes?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "sketch-dbh",
+      "rep": 1,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "29873e29e864f3cb09bf895e",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "460ca852cae8d4ef6d66cbe1",
+          "count": 3,
+          "direct": [],
+          "positive": [
+            "2204.00650",
+            "2203.14549",
+            "2111.02759"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "3a5491d7280425c9ee065a81",
+          "count": 1,
+          "direct": [],
+          "positive": [
+            "2106.04486"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "d8e52e8f12bd79c33413fb2a",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The verified zero for the combination of Count-Min Sketch, heavy hitters or frequent items, and streaming-graph terminology does not establish that the reusable mechanism is absent: relevant work may omit one of those terms. Pairwise searches can test for sketch-based heavy-hitter methods and graph-stream methods separately.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find Count-Min Sketch methods for heavy hitters or frequent items without requiring the work to be described as a streaming-graph method.",
+        "check": "How does the method update the sketch and maintain or query frequent items, and could it identify high-frequency graph vertices?"
+      },
+      "positive": 3,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 3,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "sketch-dbh",
+      "rep": 2,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "7e9be3d483a5931fa91ddc86",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "b8847e372c96029b1b43c7d3",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "15778aaa97512cb7337789fa",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "b86cb791557cf5a9e953a865",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The exact three-way search returned zero, but this route targets the central mechanism: graph-stream partitioning guided by degree estimates and high-degree-node tracking. Broader pair searches can reveal papers that omit one specific term or use different terminology for the heap or degree estimator.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Find graph-stream partitioning methods using Count-Min Sketch or other degree estimation, without requiring the abstract to mention a min-heap or high-degree vertices.",
+        "check": "Does the method use estimated node degrees to assign arriving edges to subgraphs, and does it separately track high-degree nodes?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "sketch-dbh",
+      "rep": 2,
+      "level": "similar_mechanism",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "7ab039831a4fd2668fec07fc",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "460ca852cae8d4ef6d66cbe1",
+          "count": 3,
+          "direct": [],
+          "positive": [
+            "2204.00650",
+            "2203.14549",
+            "2111.02759"
+          ],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "2aa4ee33a2417952115c55b5",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "0dbee82ed67fed7cf6e01666",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The exact search for Count-Min Sketch, heavy hitters, and graph-stream or degree-estimation terminology returned zero. The component-level search remains worthwhile because papers may describe the sketch and heavy-node selection without using the exact heavy-hitter or graph-stream phrases.",
+      "choice": {
+        "keep": [
+          0,
+          2
+        ],
+        "purpose": "Find graph-stream degree-estimation work using Count-Min Sketch, without requiring the phrase heavy hitters or frequent items.",
+        "check": "How are sketch estimates updated from arriving graph edges, and are high-degree nodes selected or tracked?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": false,
+      "positive_delta_vs_first_two": -3,
+      "positives_at_best_pair": 3,
+      "headroom": 3,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    },
+    {
+      "stage": "G",
+      "case": "sketch-dbh",
+      "rep": 3,
+      "level": "direct_precedent",
+      "full": {
+        "keep": [
+          0,
+          1,
+          2
+        ],
+        "page": "87ec17a562e88001fb8ac052",
+        "count": 0,
+        "direct": [],
+        "positive": [],
+        "unknown": []
+      },
+      "pairs": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "page": "5d10aa379b89609fbc28e3a5",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "page": "d62f154db72102ddc8582bae",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "page": "b86cb791557cf5a9e953a865",
+          "count": 0,
+          "direct": [],
+          "positive": [],
+          "unknown": []
+        }
+      ],
+      "status": "selected",
+      "option_count": 3,
+      "reason": "The primary query returned a confirmed zero for graph-stream partitioning combined with degree estimation and min-heap/high-degree-vertex terminology. The full three-way query may be too restrictive, so test pairs that retain the central edge-partitioning relationship while relaxing one implementation detail.",
+      "choice": {
+        "keep": [
+          0,
+          1
+        ],
+        "purpose": "Search for streaming graph partitioning methods that use Count-Min Sketch or degree estimation, without requiring a min-heap or explicit high-degree-vertex terminology.",
+        "check": "Does the method estimate node degrees online and use those estimates to assign arriving edges to subgraphs or partitions?"
+      },
+      "positive": 0,
+      "direct": 0,
+      "unknown": 0,
+      "matches_first_two": true,
+      "positive_delta_vs_first_two": 0,
+      "positives_at_best_pair": 0,
+      "headroom": 0,
+      "positive_missing_from_full": [],
+      "direct_missing_from_full": []
+    }
+  ]
+}

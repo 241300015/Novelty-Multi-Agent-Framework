@@ -49,6 +49,10 @@ REFERENCES={
 (2,"retain partitioning + estimator"),
 (1,"dynamic graphs and sketch-based degree estimation capture the mechanism"),
 (2,"load balance and targeted edge restoration capture intended effects; neighborhood loss describes motivation")]}
+# Human-readable coding of the returned D decisions. Missing batches are marked X.
+# W = defensible, T = explicit tradeoff, P = poor alignment, X = no decision.
+POST_REVIEW={"luna":"W W T W T T W W W W X W T T W W W P T W T T W T T W W T",
+             "qwen":"X X X T T T X X X P P P T T"}
 def load(path):return json.loads(path.read_text())
 def generate():
     entries=[]
@@ -60,7 +64,9 @@ def generate():
             for route in draft["draft"]["routes"]:
                 if len(route["concepts"])==3:triples.append((draft,route))
         assert len(triples)==len(REFERENCES[model])
-        for (draft,route),(omit,reason) in zip(triples,REFERENCES[model]):
+        grades=POST_REVIEW[model].split()
+        assert len(grades)==len(triples)
+        for (draft,route),(omit,reason),grade in zip(triples,REFERENCES[model],grades):
             case,rep,level=draft["case"],draft["replicate"],route["level"]
             entry=dict(model=model,case=case,rep=rep,level=level,groups=route["concepts"],
                        reference_omit=omit-1,reference_reason=reason)
@@ -71,6 +77,8 @@ def generate():
                 if decision.get("valid") and choice:
                     keep=choice["options"][0]["keep"]
                     entry.update(chosen_omit=next(i for i in range(3) if i not in keep),decision=choice)
+            entry["judgment"]={"W":"合理","T":"有取舍","P":"欠妥","X":"未决策"}[grade]
+            assert (grade=="X")==("chosen_omit" not in entry)
             entries.append(entry)
     return entries
 if __name__=="__main__":

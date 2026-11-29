@@ -1,0 +1,173 @@
+{
+  "cohort": "system",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "A",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/local-data/plans/dev-01-A-3.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2009.09926",
+    "2004.05679",
+    "2010.06235",
+    "2008.01860",
+    "1912.01521",
+    "2010.03045",
+    "2008.00697",
+    "1911.07984",
+    "2010.01939",
+    "2004.02331",
+    "1904.12483",
+    "2010.00795",
+    "2003.04696",
+    "1809.08556",
+    "2009.09196",
+    "2002.03314",
+    "2008.08775",
+    "1912.10489",
+    "2008.01421",
+    "1910.12024"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Cutting images into fixed-size patches and using global self-attention mechanism in Transformers for image classification.",
+      "groups": [
+        [
+          "image patching",
+          "fixed-size blocks"
+        ],
+        [
+          "global self-attention",
+          "Transformer"
+        ]
+      ],
+      "verify_on_read": "image patching, fixed-size blocks, global self-attention, Transformer, image classification",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "image patching, fixed-size blocks, global self-attention, Transformer, image classification",
+          "purpose": "Cutting images into fixed-size patches and using global self-attention mechanism in Transformers for image classification.",
+          "trigger": "primary",
+          "hits": [
+            "2009.09926",
+            "2008.01860",
+            "2008.00697",
+            "2004.02331",
+            "2003.04696",
+            "2002.03314",
+            "1912.10489",
+            "1910.12024"
+          ],
+          "page_key": "bf2bf77f82101c4406778d19",
+          "query": "(all:\"image patching\" OR all:\"fixed-size blocks\") AND (all:\"global self-attention\" OR all:\"Transformer\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patching%22+OR+%22fixed-size+blocks%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22global+self-attention%22+OR+%22Transformer%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:10:05.701665+00:00",
+          "source_finished": "2026-11-29T10:10:14.401108+00:00",
+          "source_seconds": 8.699443
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Using self-attention mechanisms for modeling relationships between image patches.",
+      "groups": [
+        [
+          "self-attention mechanism",
+          "global self-attention"
+        ],
+        [
+          "image patches",
+          "patches"
+        ]
+      ],
+      "verify_on_read": "self-attention mechanism, image patches, relationship modeling, CNN, feature extraction",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "self-attention mechanism, image patches, relationship modeling, CNN, feature extraction",
+          "purpose": "Using self-attention mechanisms for modeling relationships between image patches.",
+          "trigger": "primary",
+          "hits": [
+            "2004.05679",
+            "1912.01521",
+            "1911.07984",
+            "1904.12483",
+            "1809.08556"
+          ],
+          "page_key": "6b33300d591c308136bb7e3f",
+          "query": "(all:\"self-attention mechanism\" OR all:\"global self-attention\") AND (all:\"image patches\" OR all:\"patches\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22self-attention+mechanism%22+OR+%22global+self-attention%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patches%22+OR+%22patches%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:39:57.836639+00:00",
+          "source_finished": "2026-11-29T10:40:06.048588+00:00",
+          "source_seconds": 8.211949
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Alternative methods for achieving image classification without explicit patching but still utilizing attention mechanisms.",
+      "groups": [
+        [
+          "image classification",
+          "whole image classification"
+        ],
+        [
+          "attention mechanism",
+          "self-attention"
+        ]
+      ],
+      "verify_on_read": "image classification, attention mechanism, feature learning, CNN, RNN",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "image classification, attention mechanism, feature learning, CNN, RNN",
+          "purpose": "Alternative methods for achieving image classification without explicit patching but still utilizing attention mechanisms.",
+          "trigger": "primary",
+          "hits": [
+            "2010.06235",
+            "2010.03045",
+            "2010.01939",
+            "2010.00795",
+            "2009.09196",
+            "2008.08775",
+            "2008.01421",
+            "2007.15897"
+          ],
+          "page_key": "a1a584357353dd1469b961e5",
+          "query": "(all:\"image classification\" OR all:\"whole image classification\") AND (all:\"attention mechanism\" OR all:\"self-attention\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+classification%22+OR+%22whole+image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22attention+mechanism%22+OR+%22self-attention%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:30:05.874695+00:00",
+          "source_finished": "2026-11-29T10:30:14.933532+00:00",
+          "source_seconds": 9.058837
+        }
+      ]
+    }
+  ]
+}

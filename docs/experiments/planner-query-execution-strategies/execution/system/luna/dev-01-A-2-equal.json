@@ -1,0 +1,166 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dev-01",
+  "strategy": "A",
+  "rep": 2,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dev-01-A-2.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2010.06777",
+    "2009.09926",
+    "2010.12575",
+    "2007.15444",
+    "2010.11692",
+    "2007.13007",
+    "2010.11682",
+    "2006.15102",
+    "2010.09593",
+    "2006.11767",
+    "2010.08515",
+    "2006.07872",
+    "2010.08031",
+    "2006.03267",
+    "2010.07621",
+    "2005.13298",
+    "2010.07468"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier work that classifies whole images by directly dividing them into fixed-size patches, linearly projecting each patch into a token sequence, and using a Transformer to model relationships among patches through global self-attention.",
+      "groups": [
+        [
+          "vision transformer",
+          "image classification"
+        ],
+        [
+          "image patches",
+          "self-attention"
+        ]
+      ],
+      "verify_on_read": "Check that the method uses raw image patches rather than a convolutional feature map, maps patches to tokens with a learned linear projection, applies Transformer self-attention across the image-wide patch sequence, and predicts an image-level class.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check that the method uses raw image patches rather than a convolutional feature map, maps patches to tokens with a learned linear projection, applies Transformer self-attention across the image-wide patch sequence, and predicts an image-level class.",
+          "purpose": "Find earlier work that classifies whole images by directly dividing them into fixed-size patches, linearly projecting each patch into a token sequence, and using a Transformer to model relationships among patches through global self-attention.",
+          "trigger": "primary",
+          "hits": [
+            "2010.06777",
+            "2007.15444",
+            "2007.13007",
+            "2006.15102",
+            "2006.11767",
+            "2006.07872",
+            "2006.03267",
+            "2005.13298"
+          ],
+          "page_key": "6c96d51cabc52ec37289ffa5",
+          "query": "(all:\"vision transformer\" OR all:\"image classification\") AND (all:\"image patches\" OR all:\"self-attention\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22vision+transformer%22+OR+%22image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patches%22+OR+%22self-attention%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:41:25.756023+00:00",
+          "source_finished": "2026-11-29T10:41:34.390995+00:00",
+          "source_seconds": 8.634972
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work using the established Transformer encoder and global self-attention operation to model relationships among a sequence of image-region tokens, regardless of its task label or whether it uses direct fixed-size patchification.",
+      "groups": [
+        [
+          "Transformer encoder"
+        ],
+        [
+          "image tokens",
+          "visual tokens",
+          "patch embeddings"
+        ]
+      ],
+      "verify_on_read": "Check what forms the tokens and how they are produced; establish that Transformer self-attention operates across tokens from multiple image regions, allowing information or relationships to be modeled globally. The work may address a task other than image classification.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check what forms the tokens and how they are produced; establish that Transformer self-attention operates across tokens from multiple image regions, allowing information or relationships to be modeled globally. The work may address a task other than image classification.",
+          "purpose": "Find work using the established Transformer encoder and global self-attention operation to model relationships among a sequence of image-region tokens, regardless of its task label or whether it uses direct fixed-size patchification.",
+          "trigger": "primary",
+          "hits": [
+            "2009.09926"
+          ],
+          "page_key": "b73e296a83deeb6062ff2201",
+          "query": "all:\"Transformer encoder\" AND (all:\"image tokens\" OR all:\"visual tokens\" OR all:\"patch embeddings\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Transformer+encoder%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+tokens%22+OR+%22visual+tokens%22+OR+%22patch+embeddings%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:05:27.630537+00:00",
+          "source_finished": "2026-11-29T10:05:37.301106+00:00",
+          "source_seconds": 9.670569
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative image-classification approaches that relate spatially separated image regions to produce a whole-image representation and class prediction, without requiring Transformer self-attention.",
+      "groups": [
+        [
+          "image classification"
+        ],
+        [
+          "non-local neural networks",
+          "convolutional neural networks",
+          "attention pooling"
+        ]
+      ],
+      "verify_on_read": "Check that the approach aggregates or communicates information across distinct image regions to form an image-level representation used for classification; identify the alternative operation, such as convolutional feature aggregation or non-Transformer attention, and how it yields the comparable whole-image effect.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check that the approach aggregates or communicates information across distinct image regions to form an image-level representation used for classification; identify the alternative operation, such as convolutional feature aggregation or non-Transformer attention, and how it yields the comparable whole-image effect.",
+          "purpose": "Find alternative image-classification approaches that relate spatially separated image regions to produce a whole-image representation and class prediction, without requiring Transformer self-attention.",
+          "trigger": "primary",
+          "hits": [
+            "2010.12575",
+            "2010.11692",
+            "2010.11682",
+            "2010.09593",
+            "2010.08515",
+            "2010.08031",
+            "2010.07621",
+            "2010.07468"
+          ],
+          "page_key": "3e3a6dbc02b962462320fd5a",
+          "query": "all:\"image classification\" AND (all:\"non-local neural networks\" OR all:\"convolutional neural networks\" OR all:\"attention pooling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22non-local+neural+networks%22+OR+%22convolutional+neural+networks%22+OR+%22attention+pooling%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:14:29.643334+00:00",
+          "source_finished": "2026-11-29T10:14:38.499999+00:00",
+          "source_seconds": 8.856665
+        }
+      ]
+    }
+  ]
+}

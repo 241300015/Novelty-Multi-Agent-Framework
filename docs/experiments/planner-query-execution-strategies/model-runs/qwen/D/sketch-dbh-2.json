@@ -1,0 +1,77 @@
+{
+  "calls": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T11:35:28.016361+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are selecting search groups in advance, before any retrieval. For EACH input route choose exactly one unordered pair of group indices. Prioritize technically informative and searchable conditions for this route's purpose. Use meaning, not just position. Preserve the remaining group's meaning as a verification question for document reading. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"To find algorithms that store node-degree information using Count-Min Sketch and maintain a min-heap for high-frequency nodes.\", \"verify_on_read\": \"Count-Min Sketch, node-degree estimation, min-heap, high-frequency nodes, graph stream processing\", \"groups\": [[\"Count-Min Sketch AND node-degree estimation\"], [\"min-heap AND high-frequency nodes\"], [\"graph stream processing AND edge-partitioning\"]]}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 487,
+    "total_tokens": 588,
+    "completion_tokens": 101,
+    "prompt_tokens_details": null
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"This route focuses on the core technical features related to storing node-degree information and managing high-frequency nodes, which are crucial for understanding the novelty point.\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"To identify algorithms that use similar techniques for node-degree estimation and maintaining high-frequency nodes.\", \"check\": \"What data structure is used alongside Count-Min Sketch for node-degree estimation?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-5742f40ab6674d2eb08886aa3bcbb413",
+    "object": "chat.completion",
+    "created": 1795952127,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"This route focuses on the core technical features related to storing node-degree information and managing high-frequency nodes, which are crucial for understanding the novelty point.\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"To identify algorithms that use similar techniques for node-degree estimation and maintaining high-frequency nodes.\", \"check\": \"What data structure is used alongside Count-Min Sketch for node-degree estimation?\"}]}]}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 487,
+      "total_tokens": 588,
+      "completion_tokens": 101,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "seconds": 2.428,
+  "strategy": "D",
+  "case": "sketch-dbh",
+  "rep": 2,
+  "source": "sketch-dbh-B-2.json",
+  "eligible_levels": [
+    "direct_precedent"
+  ],
+  "receipts": {},
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "This route focuses on the core technical features related to storing node-degree information and managing high-frequency nodes, which are crucial for understanding the novelty point.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "To identify algorithms that use similar techniques for node-degree estimation and maintaining high-frequency nodes.",
+          "check": "What data structure is used alongside Count-Min Sketch for node-degree estimation?"
+        }
+      ]
+    }
+  ]
+}

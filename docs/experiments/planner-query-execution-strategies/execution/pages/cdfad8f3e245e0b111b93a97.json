@@ -1,0 +1,82 @@
+{
+  "case": "sketch-dbh",
+  "query": "(all:\"distributed graph neural network training\" OR all:\"distributed GNN training\") AND (all:\"communication overhead\" OR all:\"load balancing\")",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"distributed graph neural network training\" OR \"distributed GNN training\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"communication overhead\" OR \"load balancing\"",
+    "terms-1-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2023-04-07",
+    "date-date_type": "submitted_date_first"
+  },
+  "notes": [],
+  "started": "2026-11-29T11:42:46.028880+00:00",
+  "hits": [
+    {
+      "id": "2303.01277",
+      "version": "2303.01277v1",
+      "title": "Boosting Distributed Full-graph GNN Training with Asynchronous One-bit Communication",
+      "abstract": "Training Graph Neural Networks (GNNs) on large graphs is challenging due to the conflict between the high memory demand and limited GPU memory. Recently, distributed full-graph GNN training has been widely adopted to tackle this problem. However, the substantial inter-GPU communication overhead can cause severe throughput degradation. Existing communication compression techniques mainly focus on traditional DNN training, whose bottleneck lies in synchronizing gradients and parameters. We find they do not work well in distributed GNN training as the barrier is the layer-wise communication of features during the forward pass & feature gradients during the backward pass. To this end, we propose an efficient distributed GNN training framework Sylvie, which employs one-bit quantization technique in GNNs and further pipelines the curtailed communication with computation to enormously shrink the overhead while maintaining the model quality. In detail, Sylvie provides a lightweight Low-bit Module to quantize the sent data and dequantize the received data back to full precision values in each layer. Additionally, we propose a Bounded Staleness Adaptor to control the introduced staleness to achieve further performance enhancement. We conduct theoretical convergence analysis and extensive experiments on various models & datasets to demonstrate Sylvie can considerably boost the training throughput by up to 28.1x.",
+      "year": 2023
+    },
+    {
+      "id": "2206.00057",
+      "version": "2206.00057v2",
+      "title": "Distributed Graph Neural Network Training with Periodic Stale Representation Synchronization",
+      "abstract": "Despite the recent success of Graph Neural Networks, it remains challenging to train a GNN on large graphs with millions of nodes and billions of edges, which are prevalent in many graph-based applications. Traditional sampling-based methods accelerate GNN training by dropping edges and nodes, which impairs the graph integrity and model performance. Differently, distributed GNN algorithms accelerate GNN training by utilizing multiple computing devices and can be classified into two types: \"partition-based\" methods enjoy low communication costs but suffer from information loss due to dropped edges, while \"propagation-based\" methods avoid information loss but suffer from prohibitive communication overhead caused by the neighbor explosion. To jointly address these problems, this paper proposes DIGEST (DIstributed Graph reprEsentation SynchronizaTion), a novel distributed GNN training framework that synergizes the complementary strength of both categories of existing methods. We propose to allow each device to utilize the stale representations of its neighbors in other subgraphs during subgraph parallel training. This way, our method preserves global graph information from neighbors to avoid information loss and reduce communication costs. Our convergence analysis demonstrates that DIGEST enjoys a state-of-the-art convergence rate. Extensive experimental evaluation on large, real-world graph datasets shows that DIGEST achieves up to 21.82 speedups without compromising performance compared to state-of-the-art distributed GNN training frameworks.",
+      "year": 2022
+    },
+    {
+      "id": "2010.05337",
+      "version": "2010.05337v3",
+      "title": "DistDGL: Distributed Graph Neural Network Training for Billion-Scale Graphs",
+      "abstract": "Graph neural networks (GNN) have shown great success in learning from graph-structured data. They are widely used in various applications, such as recommendation, fraud detection, and search. In these domains, the graphs are typically large, containing hundreds of millions of nodes and several billions of edges. To tackle this challenge, we develop DistDGL, a system for training GNNs in a mini-batch fashion on a cluster of machines. DistDGL is based on the Deep Graph Library (DGL), a popular GNN development framework. DistDGL distributes the graph and its associated data (initial features and embeddings) across the machines and uses this distribution to derive a computational decomposition by following an owner-compute rule. DistDGL follows a synchronous training approach and allows ego-networks forming the mini-batches to include non-local nodes. To minimize the overheads associated with distributed computations, DistDGL uses a high-quality and light-weight min-cut graph partitioning algorithm along with multiple balancing constraints. This allows it to reduce communication overheads and statically balance the computations. It further reduces the communication by replicating halo nodes and by using sparse embedding updates. The combination of these design choices allows DistDGL to train high-quality models while achieving high parallel efficiency and memory scalability. We demonstrate our optimizations on both inductive and transductive GNN models. Our results show that DistDGL achieves linear speedup without compromising model accuracy and requires only 13 seconds to complete a training epoch for a graph with 100 million nodes and 3 billion edges on a cluster with 16 machines. DistDGL is now publicly available as part of DGL:https://github.com/dmlc/dgl/tree/master/python/dgl/distributed.",
+      "year": 2021
+    }
+  ],
+  "finished": "2026-11-29T11:42:54.249730+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+neural+network+training%22+OR+%22distributed+GNN+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22communication+overhead%22+OR+%22load+balancing%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+  "http_status": 200,
+  "provider_events": [
+    {
+      "event_type": "logical_request",
+      "provider": "arxiv",
+      "transport": "web",
+      "operation": "search",
+      "task_id": null,
+      "logical_request_id": "dc7acb3dacc84fbaa27484cccb456721"
+    },
+    {
+      "event_type": "physical_request",
+      "provider": "arxiv",
+      "transport": "web",
+      "operation": "search",
+      "task_id": null,
+      "request_id": "04dd34de23ae4ff1b86927afd5e4595e",
+      "physical_request_id": "04dd34de23ae4ff1b86927afd5e4595e",
+      "logical_request_ids": [
+        "dc7acb3dacc84fbaa27484cccb456721"
+      ],
+      "dispatch_at": "2026-11-29T11:42:53.151061+00:00",
+      "previous_request_interval_ms": 8000.0793779981905,
+      "min_interval_seconds": 8.0,
+      "interval_violation": false,
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_ms": 1097.3461950015917,
+      "queue_wait_ms": 7122.037588000239,
+      "retry_after": null,
+      "backoff_ms": 0.0,
+      "error_type": null
+    }
+  ]
+}

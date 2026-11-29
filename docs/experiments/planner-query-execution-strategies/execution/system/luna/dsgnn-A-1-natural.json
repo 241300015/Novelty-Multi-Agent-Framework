@@ -1,0 +1,141 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dsgnn",
+  "strategy": "A",
+  "rep": 1,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dsgnn-A-1.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2301.11608",
+    "2208.13669",
+    "2204.05258",
+    "2201.12876",
+    "2104.04906"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and combine sketch-level losses to address topology omitted from each sketch.",
+      "groups": [
+        [
+          "distributed GNN training",
+          "distributed graph neural network"
+        ],
+        [
+          "graph sketch",
+          "graph summarization",
+          "SimHash"
+        ]
+      ],
+      "verify_on_read": "Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are sampled or formed using pairwise-independent SimHash, whether an attention layer learns weights from per-sketch losses, and whether the weighted losses compensate for missing original-graph topology.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are sampled or formed using pairwise-independent SimHash, whether an attention layer learns weights from per-sketch losses, and whether the weighted losses compensate for missing original-graph topology.",
+          "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and combine sketch-level losses to address topology omitted from each sketch.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "2b172fb868816132d44d3151",
+          "query": "(all:\"distributed GNN training\" OR all:\"distributed graph neural network\") AND (all:\"graph sketch\" OR all:\"graph summarization\" OR all:\"SimHash\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+GNN+training%22+OR+%22distributed+graph+neural+network%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketch%22+OR+%22graph+summarization%22+OR+%22SimHash%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:44:15.071756+00:00",
+          "source_finished": "2026-11-29T09:44:22.479787+00:00",
+          "source_seconds": 7.408031
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work on graph neural networks or other learning tasks that uses SimHash-based graph sketching to create training samples, regardless of the task label or distributed architecture.",
+      "groups": [
+        [
+          "SimHash",
+          "pairwise independent hash"
+        ],
+        [
+          "graph sketch",
+          "graph sampling"
+        ]
+      ],
+      "verify_on_read": "Check how graph sketches are generated from the input graph, whether pairwise-independent hash functions or SimHash are used, and how the resulting sketches serve as mini-batches or training samples.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check how graph sketches are generated from the input graph, whether pairwise-independent hash functions or SimHash are used, and how the resulting sketches serve as mini-batches or training samples.",
+          "purpose": "Find work on graph neural networks or other learning tasks that uses SimHash-based graph sketching to create training samples, regardless of the task label or distributed architecture.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "22753146916bf781ea33983e",
+          "query": "(all:\"SimHash\" OR all:\"pairwise independent hash\") AND (all:\"graph sketch\" OR all:\"graph sampling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22SimHash%22+OR+%22pairwise+independent+hash%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketch%22+OR+%22graph+sampling%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:46:14.064857+00:00",
+          "source_finished": "2026-11-29T10:46:21.732236+00:00",
+          "source_seconds": 7.667379
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative methods that use attention to weight losses from multiple graph views, subgraphs, or samples, producing a combined training objective that accounts for their differing information or quality.",
+      "groups": [
+        [
+          "graph neural network",
+          "graph learning"
+        ],
+        [
+          "attention weighted loss",
+          "multi-view learning"
+        ]
+      ],
+      "verify_on_read": "Check whether attention weights are learned from per-view or per-sample losses, how those losses are aggregated, and whether the aggregation compensates for information or topology missing from individual views or samples.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether attention weights are learned from per-view or per-sample losses, how those losses are aggregated, and whether the aggregation compensates for information or topology missing from individual views or samples.",
+          "purpose": "Find alternative methods that use attention to weight losses from multiple graph views, subgraphs, or samples, producing a combined training objective that accounts for their differing information or quality.",
+          "trigger": "primary",
+          "hits": [
+            "2301.11608",
+            "2208.13669",
+            "2204.05258",
+            "2201.12876",
+            "2104.04906"
+          ],
+          "page_key": "c000dcda19785ed282b220d8",
+          "query": "(all:\"graph neural network\" OR all:\"graph learning\") AND (all:\"attention weighted loss\" OR all:\"multi-view learning\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+neural+network%22+OR+%22graph+learning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22attention+weighted+loss%22+OR+%22multi-view+learning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:46:29.764753+00:00",
+          "source_finished": "2026-11-29T10:46:38.303642+00:00",
+          "source_seconds": 8.538889
+        }
+      ]
+    }
+  ]
+}

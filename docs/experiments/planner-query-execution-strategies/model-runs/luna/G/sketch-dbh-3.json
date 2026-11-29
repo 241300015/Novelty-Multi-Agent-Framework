@@ -1,0 +1,117 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:37:16.350533+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier graph-stream partitioning methods that use estimated node degree and high-degree-node tracking to choose a subgraph for each arriving edge, establishing the edge-assignment relationship.\", \"verify_on_read\": \"Check whether the method processes edges online, estimates degrees with Count-Min Sketch or a comparable sketch, maintains high-degree nodes in a min-heap or equivalent structure, and uses these signals to assign edges to partitions.\", \"groups\": [[\"graph stream partitioning\", \"streaming graph partitioning\"], [\"Count-Min Sketch\", \"degree estimation\"], [\"min-heap\", \"high-degree vertices\"]], \"observed\": {\"query\": \"(all:\\\"graph stream partitioning\\\" OR all:\\\"streaming graph partitioning\\\") AND (all:\\\"Count-Min Sketch\\\" OR all:\\\"degree estimation\\\") AND (all:\\\"min-heap\\\" OR all:\\\"high-degree vertices\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 630,
+    "completion_tokens": 254,
+    "total_tokens": 884,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The primary query returned a confirmed zero for graph-stream partitioning combined with degree estimation and min-heap/high-degree-vertex terminology. The full three-way query may be too restrictive, so test pairs that retain the central edge-partitioning relationship while relaxing one implementation detail.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for streaming graph partitioning methods that use Count-Min Sketch or degree estimation, without requiring a min-heap or explicit high-degree-vertex terminology.\",\"check\":\"Does the method estimate node degrees online and use those estimates to assign arriving edges to subgraphs or partitions?\"},{\"keep\":[0,2],\"purpose\":\"Search for streaming graph partitioning methods that track high-degree vertices with a min-heap or equivalent, without requiring Count-Min Sketch terminology.\",\"check\":\"Does the method process edges online and use its high-degree-node tracking to choose an edge's subgraph?\"},{\"keep\":[1,2],\"purpose\":\"Search for methods combining degree estimation with high-degree-node tracking, even if they do not describe themselves as graph-stream partitioning.\",\"check\":\"Does the method use estimated degrees and a heap-like structure to assign streamed edges to graph partitions?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXVV8sQIgngpRvkHczpLl9VbwB9K",
+    "object": "chat.completion",
+    "created": 1795952237,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The primary query returned a confirmed zero for graph-stream partitioning combined with degree estimation and min-heap/high-degree-vertex terminology. The full three-way query may be too restrictive, so test pairs that retain the central edge-partitioning relationship while relaxing one implementation detail.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for streaming graph partitioning methods that use Count-Min Sketch or degree estimation, without requiring a min-heap or explicit high-degree-vertex terminology.\",\"check\":\"Does the method estimate node degrees online and use those estimates to assign arriving edges to subgraphs or partitions?\"},{\"keep\":[0,2],\"purpose\":\"Search for streaming graph partitioning methods that track high-degree vertices with a min-heap or equivalent, without requiring Count-Min Sketch terminology.\",\"check\":\"Does the method process edges online and use its high-degree-node tracking to choose an edge's subgraph?\"},{\"keep\":[1,2],\"purpose\":\"Search for methods combining degree estimation with high-degree-node tracking, even if they do not describe themselves as graph-stream partitioning.\",\"check\":\"Does the method use estimated degrees and a heap-like structure to assign streamed edges to graph partitions?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 254,
+      "total_tokens": 884,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 3.24,
+  "strategy": "G",
+  "case": "sketch-dbh",
+  "rep": 3,
+  "source": "sketch-dbh-B-3.json",
+  "eligible_levels": [
+    "direct_precedent"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "87ec17a562e88001fb8ac052",
+      "sha256": "07772cc012e787a1643090029cabba757a52052f733ec028f711261cf6a429a5"
+    }
+  },
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "The primary query returned a confirmed zero for graph-stream partitioning combined with degree estimation and min-heap/high-degree-vertex terminology. The full three-way query may be too restrictive, so test pairs that retain the central edge-partitioning relationship while relaxing one implementation detail.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for streaming graph partitioning methods that use Count-Min Sketch or degree estimation, without requiring a min-heap or explicit high-degree-vertex terminology.",
+          "check": "Does the method estimate node degrees online and use those estimates to assign arriving edges to subgraphs or partitions?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for streaming graph partitioning methods that track high-degree vertices with a min-heap or equivalent, without requiring Count-Min Sketch terminology.",
+          "check": "Does the method process edges online and use its high-degree-node tracking to choose an edge's subgraph?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Search for methods combining degree estimation with high-degree-node tracking, even if they do not describe themselves as graph-stream partitioning.",
+          "check": "Does the method use estimated degrees and a heap-like structure to assign streamed edges to graph partitions?"
+        }
+      ]
+    }
+  ]
+}

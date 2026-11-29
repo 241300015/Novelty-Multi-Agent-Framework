@@ -1,0 +1,132 @@
+{
+  "cohort": "system",
+  "model": "qwen",
+  "case": "dsgnn",
+  "strategy": "F",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "model-runs/qwen/F/dsgnn-3.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2112.15345"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find frameworks that implement a leader-worker architecture for distributed GNN training.",
+      "groups": [
+        [
+          "leader-worker architecture",
+          "distributed training"
+        ],
+        [
+          "graph summarization",
+          "mini-batch training"
+        ]
+      ],
+      "verify_on_read": "leader-worker architecture, distributed GNN training, graph summarization, mini-batch training",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "leader-worker architecture, distributed GNN training, graph summarization, mini-batch training",
+          "purpose": "Find frameworks that implement a leader-worker architecture for distributed GNN training.",
+          "trigger": "primary",
+          "hits": [
+            "2112.15345"
+          ],
+          "page_key": "7753c501f12789f412c640dc",
+          "query": "(all:\"leader-worker architecture\" OR all:\"distributed training\") AND (all:\"graph summarization\" OR all:\"mini-batch training\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22leader-worker+architecture%22+OR+%22distributed+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+summarization%22+OR+%22mini-batch+training%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:36:41.157138+00:00",
+          "source_finished": "2026-11-29T11:36:48.560924+00:00",
+          "source_seconds": 7.403786
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Identify mechanisms that use graph sketches for mini-batch training in distributed settings.",
+      "groups": [
+        [
+          "graph sketches",
+          "pairwise-independent SimHash functions"
+        ],
+        [
+          "mini-batch training",
+          "distributed training"
+        ]
+      ],
+      "verify_on_read": "graph sketches, mini-batch training, distributed training, GNN",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "graph sketches, mini-batch training, distributed training, GNN",
+          "purpose": "Identify mechanisms that use graph sketches for mini-batch training in distributed settings.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "dfd5724bf7a20ca60715e152",
+          "query": "(all:\"graph sketches\" OR all:\"pairwise-independent SimHash functions\") AND (all:\"mini-batch training\" OR all:\"distributed training\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+sketches%22+OR+%22pairwise-independent+SimHash+functions%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22mini-batch+training%22+OR+%22distributed+training%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:36:48.561405+00:00",
+          "source_finished": "2026-11-29T11:36:56.542736+00:00",
+          "source_seconds": 7.981331
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Locate methods that learn attention weights from partial data and aggregate losses for model updates.",
+      "groups": [
+        [
+          "attention weights",
+          "loss aggregation"
+        ],
+        [
+          "model synchronization",
+          "partial data"
+        ]
+      ],
+      "verify_on_read": "attention weights, loss aggregation, model synchronization, partial data",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "attention weights, loss aggregation, model synchronization, partial data",
+          "purpose": "Locate methods that learn attention weights from partial data and aggregate losses for model updates.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "b55ae23754ba56416ad19a1b",
+          "query": "(all:\"attention weights\" OR all:\"loss aggregation\") AND (all:\"model synchronization\" OR all:\"partial data\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22attention+weights%22+OR+%22loss+aggregation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22model+synchronization%22+OR+%22partial+data%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:36:56.543199+00:00",
+          "source_finished": "2026-11-29T11:37:04.422349+00:00",
+          "source_seconds": 7.87915
+        }
+      ]
+    }
+  ]
+}

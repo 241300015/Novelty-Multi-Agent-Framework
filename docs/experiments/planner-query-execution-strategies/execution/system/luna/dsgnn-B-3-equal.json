@@ -1,0 +1,143 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dsgnn",
+  "strategy": "B",
+  "rep": 3,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dsgnn-B-3.json",
+  "decision_source": null,
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and combine sketch-level losses to address information lost from the original graph.",
+      "groups": [
+        [
+          "distributed GNN training",
+          "distributed graph neural network"
+        ],
+        [
+          "graph sketch",
+          "graph summarization"
+        ],
+        [
+          "attention-based loss aggregation",
+          "graph mini-batch training"
+        ]
+      ],
+      "verify_on_read": "Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are used as GNN training batches, and whether learned attention weights aggregate their losses to compensate for missing topology. Confirm the leader-worker arrangement and the timing of loss aggregation.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are used as GNN training batches, and whether learned attention weights aggregate their losses to compensate for missing topology. Confirm the leader-worker arrangement and the timing of loss aggregation.",
+          "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and combine sketch-level losses to address information lost from the original graph.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "866d79c2e8e91d73a0f8c717",
+          "query": "(all:\"distributed GNN training\" OR all:\"distributed graph neural network\") AND (all:\"graph sketch\" OR all:\"graph summarization\") AND (all:\"attention-based loss aggregation\" OR all:\"graph mini-batch training\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+GNN+training%22+OR+%22distributed+graph+neural+network%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketch%22+OR+%22graph+summarization%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22attention-based+loss+aggregation%22+OR+%22graph+mini-batch+training%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:43:26.726921+00:00",
+          "source_finished": "2026-11-29T09:43:34.541631+00:00",
+          "source_seconds": 7.81471
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work on the building block of generating graph sketches with pairwise-independent SimHash and using those sketches as samples, even when the work addresses a different task from distributed GNN training.",
+      "groups": [
+        [
+          "SimHash",
+          "locality-sensitive hashing"
+        ],
+        [
+          "pairwise independent hash",
+          "pairwise-independent hashing"
+        ],
+        [
+          "graph sketch",
+          "graph sampling"
+        ]
+      ],
+      "verify_on_read": "Check the sketch-generation procedure, including whether SimHash or locality-sensitive hashing uses pairwise-independent hash functions, what graph objects or features are sketched, and how the resulting sketches are sampled or used. Do not require a distributed-training application.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check the sketch-generation procedure, including whether SimHash or locality-sensitive hashing uses pairwise-independent hash functions, what graph objects or features are sketched, and how the resulting sketches are sampled or used. Do not require a distributed-training application.",
+          "purpose": "Find work on the building block of generating graph sketches with pairwise-independent SimHash and using those sketches as samples, even when the work addresses a different task from distributed GNN training.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "5dd244f2a0d7e2c3ae6b6c96",
+          "query": "(all:\"SimHash\" OR all:\"locality-sensitive hashing\") AND (all:\"pairwise independent hash\" OR all:\"pairwise-independent hashing\") AND (all:\"graph sketch\" OR all:\"graph sampling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22SimHash%22+OR+%22locality-sensitive+hashing%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pairwise+independent+hash%22+OR+%22pairwise-independent+hashing%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22graph+sketch%22+OR+%22graph+sampling%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:52:22.937695+00:00",
+          "source_finished": "2026-11-29T09:52:30.957337+00:00",
+          "source_seconds": 8.019642
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative distributed graph-training methods that preserve or recover useful original-graph topology across partitioned subgraphs, reducing the training impact of missing cross-partition structure.",
+      "groups": [
+        [
+          "distributed graph learning",
+          "distributed GNN training"
+        ],
+        [
+          "graph partitioning",
+          "subgraph training"
+        ],
+        [
+          "cross-partition dependencies",
+          "boundary information"
+        ]
+      ],
+      "verify_on_read": "Check what information is lost at graph partitions, how the method restores or approximates cross-partition dependencies during training, and whether this improves model training compared with isolated subgraph training. Note whether it uses a mechanism distinct from attention-weighted sketch-loss aggregation.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check what information is lost at graph partitions, how the method restores or approximates cross-partition dependencies during training, and whether this improves model training compared with isolated subgraph training. Note whether it uses a mechanism distinct from attention-weighted sketch-loss aggregation.",
+          "purpose": "Find alternative distributed graph-training methods that preserve or recover useful original-graph topology across partitioned subgraphs, reducing the training impact of missing cross-partition structure.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "3dff7b95679c51902c73d29f",
+          "query": "(all:\"distributed graph learning\" OR all:\"distributed GNN training\") AND (all:\"graph partitioning\" OR all:\"subgraph training\") AND (all:\"cross-partition dependencies\" OR all:\"boundary information\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+learning%22+OR+%22distributed+GNN+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+partitioning%22+OR+%22subgraph+training%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22cross-partition+dependencies%22+OR+%22boundary+information%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:39:49.739875+00:00",
+          "source_finished": "2026-11-29T10:39:57.836376+00:00",
+          "source_seconds": 8.096501
+        }
+      ]
+    }
+  ]
+}

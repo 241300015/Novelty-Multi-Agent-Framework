@@ -1,0 +1,152 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:37:06.797753+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier distributed GNN training frameworks that partition a graph into subgraphs, train workers on graph-summary or sketch-based mini-batches, and combine sketch-level losses to compensate for topology omitted from each sketch.\", \"verify_on_read\": \"Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are used as mini-batches for GNN training, and whether learned attention weights aggregate per-sketch losses to address information lost from the original graph.\", \"groups\": [[\"distributed GNN training\", \"distributed graph neural network\"], [\"graph sketch\", \"graph summarization\"], [\"attention-based loss aggregation\", \"graph sketch mini-batch\"]], \"observed\": {\"query\": \"(all:\\\"distributed GNN training\\\" OR all:\\\"distributed graph neural network\\\") AND (all:\\\"graph sketch\\\" OR all:\\\"graph summarization\\\") AND (all:\\\"attention-based loss aggregation\\\" OR all:\\\"graph sketch mini-batch\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}, {\"level\": \"similar_effect\", \"purpose\": \"Find alternative distributed GNN training methods that coordinate workers and a leader or parameter server to aggregate training signals and synchronously update a shared model across nodes.\", \"verify_on_read\": \"Check how workers' losses or gradients are combined, where global gradients are computed, and how updated parameters are synchronized. Compare whether the method achieves coordinated distributed training without sketch-based mini-batches or attention-weighted loss aggregation.\", \"groups\": [[\"distributed GNN training\", \"distributed graph neural network\"], [\"synchronous SGD\", \"synchronous parameter update\"], [\"parameter server\", \"leader-worker architecture\"]], \"observed\": {\"query\": \"(all:\\\"distributed GNN training\\\" OR all:\\\"distributed graph neural network\\\") AND (all:\\\"synchronous SGD\\\" OR all:\\\"synchronous parameter update\\\") AND (all:\\\"parameter server\\\" OR all:\\\"leader-worker architecture\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 870,
+    "completion_tokens": 486,
+    "total_tokens": 1356,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The verified zero for the exact combination of distributed GNN training, graph sketches or summarization, and attention-based sketch-loss aggregation does not rule out direct precedents described with different terminology. Broaden the search while retaining the distinctive sketch and attention concepts.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find distributed GNN training that uses graph sketches or summarization, without requiring the exact phrase “attention-based loss aggregation.”\",\"check\":\"Do workers train on multiple sketches as mini-batches, and are per-sketch losses combined with learned attention weights to compensate for topology missing from the original graph?\"},{\"keep\":[0,2],\"purpose\":\"Find distributed GNN training with attention-based aggregation of sketch-level losses, without requiring the phrase “graph summarization.”\",\"check\":\"Are the worker training samples graph sketches or summaries, and does attention over their losses address topology omitted from each sketch?\"},{\"keep\":[1,2],\"purpose\":\"Search for graph-sketch mini-batch training with attention-weighted loss aggregation, even if the work does not call itself distributed GNN training.\",\"check\":\"Does the method assign subgraphs or workers and train a GNN across nodes, or is the sketch-and-attention mechanism used in a different setting?\"}]},{\"level\":\"similar_effect\",\"reason\":\"The exact search for distributed GNN training, synchronous updates, and parameter-server or leader-worker terminology returned zero. A pairwise search can test whether distributed GNN work describes synchronization differently, while preserving the coordination concepts that distinguish this route.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find distributed GNN training with synchronous updates without requiring parameter-server or leader-worker terminology.\",\"check\":\"How are worker losses or gradients combined, and are model parameters synchronously updated across nodes?\"},{\"keep\":[0,2],\"purpose\":\"Find distributed GNN training using a parameter server or leader-worker arrangement without requiring the exact synchronous-update phrases.\",\"check\":\"Does a leader or parameter server aggregate worker training signals, compute global gradients, and synchronize updated parameters?\"},{\"keep\":[1,2],\"purpose\":\"Search for synchronous parameter updates in leader-worker or parameter-server systems, even when the work does not use the distributed-GNN terminology.\",\"check\":\"Are the workers training a GNN on graph subgraphs, and how are their losses or gradients aggregated before synchronization?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXVLps1QOj3hNqRg3TbxWGOmPbfK",
+    "object": "chat.completion",
+    "created": 1795952227,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The verified zero for the exact combination of distributed GNN training, graph sketches or summarization, and attention-based sketch-loss aggregation does not rule out direct precedents described with different terminology. Broaden the search while retaining the distinctive sketch and attention concepts.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find distributed GNN training that uses graph sketches or summarization, without requiring the exact phrase “attention-based loss aggregation.”\",\"check\":\"Do workers train on multiple sketches as mini-batches, and are per-sketch losses combined with learned attention weights to compensate for topology missing from the original graph?\"},{\"keep\":[0,2],\"purpose\":\"Find distributed GNN training with attention-based aggregation of sketch-level losses, without requiring the phrase “graph summarization.”\",\"check\":\"Are the worker training samples graph sketches or summaries, and does attention over their losses address topology omitted from each sketch?\"},{\"keep\":[1,2],\"purpose\":\"Search for graph-sketch mini-batch training with attention-weighted loss aggregation, even if the work does not call itself distributed GNN training.\",\"check\":\"Does the method assign subgraphs or workers and train a GNN across nodes, or is the sketch-and-attention mechanism used in a different setting?\"}]},{\"level\":\"similar_effect\",\"reason\":\"The exact search for distributed GNN training, synchronous updates, and parameter-server or leader-worker terminology returned zero. A pairwise search can test whether distributed GNN work describes synchronization differently, while preserving the coordination concepts that distinguish this route.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find distributed GNN training with synchronous updates without requiring parameter-server or leader-worker terminology.\",\"check\":\"How are worker losses or gradients combined, and are model parameters synchronously updated across nodes?\"},{\"keep\":[0,2],\"purpose\":\"Find distributed GNN training using a parameter server or leader-worker arrangement without requiring the exact synchronous-update phrases.\",\"check\":\"Does a leader or parameter server aggregate worker training signals, compute global gradients, and synchronize updated parameters?\"},{\"keep\":[1,2],\"purpose\":\"Search for synchronous parameter updates in leader-worker or parameter-server systems, even when the work does not use the distributed-GNN terminology.\",\"check\":\"Are the workers training a GNN on graph subgraphs, and how are their losses or gradients aggregated before synchronization?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 870,
+      "completion_tokens": 486,
+      "total_tokens": 1356,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 4.594,
+  "strategy": "G",
+  "case": "dsgnn",
+  "rep": 2,
+  "source": "dsgnn-B-2.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_effect"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "43296b3aef30e63af7e0286d",
+      "sha256": "af4ede72a72b280c507676d917faca6ac53a6c58de55ea73043e053a19271c77"
+    },
+    "similar_effect": {
+      "page": "775aef087ca28a12cce044ed",
+      "sha256": "c6d4ac3456d40bb769aaebeebdb6e957239b6a99ce222f0966d50709484a1a64"
+    }
+  },
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "The verified zero for the exact combination of distributed GNN training, graph sketches or summarization, and attention-based sketch-loss aggregation does not rule out direct precedents described with different terminology. Broaden the search while retaining the distinctive sketch and attention concepts.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find distributed GNN training that uses graph sketches or summarization, without requiring the exact phrase “attention-based loss aggregation.”",
+          "check": "Do workers train on multiple sketches as mini-batches, and are per-sketch losses combined with learned attention weights to compensate for topology missing from the original graph?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find distributed GNN training with attention-based aggregation of sketch-level losses, without requiring the phrase “graph summarization.”",
+          "check": "Are the worker training samples graph sketches or summaries, and does attention over their losses address topology omitted from each sketch?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Search for graph-sketch mini-batch training with attention-weighted loss aggregation, even if the work does not call itself distributed GNN training.",
+          "check": "Does the method assign subgraphs or workers and train a GNN across nodes, or is the sketch-and-attention mechanism used in a different setting?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "The exact search for distributed GNN training, synchronous updates, and parameter-server or leader-worker terminology returned zero. A pairwise search can test whether distributed GNN work describes synchronization differently, while preserving the coordination concepts that distinguish this route.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find distributed GNN training with synchronous updates without requiring parameter-server or leader-worker terminology.",
+          "check": "How are worker losses or gradients combined, and are model parameters synchronously updated across nodes?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find distributed GNN training using a parameter server or leader-worker arrangement without requiring the exact synchronous-update phrases.",
+          "check": "Does a leader or parameter server aggregate worker training signals, compute global gradients, and synchronize updated parameters?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Search for synchronous parameter updates in leader-worker or parameter-server systems, even when the work does not use the distributed-GNN terminology.",
+          "check": "Are the workers training a GNN on graph subgraphs, and how are their losses or gradients aggregated before synchronization?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "cohort": "fixed",
+  "model": "luna",
+  "case": "dev-02",
+  "strategy": "G",
+  "rep": 2,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": true,
+  "planner_source": "../planner-group-ablation/data/plans/dev-02-B-2.json",
+  "decision_source": "model-runs/luna/G/dev-02-2.json",
+  "ranked_ids": [
+    "1710.00617",
+    "2106.04647"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier work that adapts pretrained language models by freezing the original weights and adding a trainable low-rank update to Transformer linear projections.",
+      "groups": [
+        [
+          "low-rank adaptation"
+        ],
+        [
+          "frozen pretrained weights",
+          "Transformer"
+        ],
+        [
+          "linear projection",
+          "weight update"
+        ]
+      ],
+      "verify_on_read": "Check that the method keeps the pretrained matrix W₀ frozen, learns two smaller matrices A and B, and uses their product BA additively so the effective projection is W₀ + BA; confirm application to Transformer projections during pretrained-model adaptation.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check that the method keeps the pretrained matrix W₀ frozen, learns two smaller matrices A and B, and uses their product BA additively so the effective projection is W₀ + BA; confirm application to Transformer projections during pretrained-model adaptation.",
+          "purpose": "Find earlier work that adapts pretrained language models by freezing the original weights and adding a trainable low-rank update to Transformer linear projections.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "ea0172ce3bb8e649b819bee9",
+          "query": "all:\"low-rank adaptation\" AND (all:\"frozen pretrained weights\" OR all:\"Transformer\") AND (all:\"linear projection\" OR all:\"weight update\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+adaptation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22frozen+pretrained+weights%22+OR+%22Transformer%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22linear+projection%22+OR+%22weight+update%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:03:19.104506+00:00",
+          "source_finished": "2026-11-29T10:03:27.230391+00:00",
+          "source_seconds": 8.125885
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Does the abstract describe adapting a pretrained Transformer with its original weights frozen and a trainable low-rank update?",
+          "purpose": "Search for low-rank adaptation that explicitly involves frozen pretrained weights or Transformers, without requiring the linear-projection wording.",
+          "trigger": "verified_zero",
+          "hits": [
+            "1710.00617"
+          ],
+          "page_key": "6f440c102a21204204dd9141",
+          "query": "all:\"low-rank adaptation\" AND (all:\"frozen pretrained weights\" OR all:\"Transformer\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+adaptation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22frozen+pretrained+weights%22+OR+%22Transformer%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:34:40.087302+00:00",
+          "source_finished": "2026-11-29T10:34:48.925832+00:00",
+          "source_seconds": 8.83853
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work establishing the operation of representing a matrix update as a product of trainable low-rank factors, regardless of the task or model in which the factors are used.",
+      "groups": [
+        [
+          "low-rank matrix factorization"
+        ],
+        [
+          "additive weight update"
+        ]
+      ],
+      "verify_on_read": "Check whether a matrix or parameter update is parameterized as a product of two lower-dimensional trainable matrices, and whether this product is added to an existing matrix or weight. Record the factor dimensions and whether the base matrix is fixed.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether a matrix or parameter update is parameterized as a product of two lower-dimensional trainable matrices, and whether this product is added to an existing matrix or weight. Record the factor dimensions and whether the base matrix is fixed.",
+          "purpose": "Find work establishing the operation of representing a matrix update as a product of trainable low-rank factors, regardless of the task or model in which the factors are used.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "373695723241c946ade64d8b",
+          "query": "all:\"low-rank matrix factorization\" AND all:\"additive weight update\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+matrix+factorization%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22additive+weight+update%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:14:53.862200+00:00",
+          "source_finished": "2026-11-29T10:15:01.593890+00:00",
+          "source_seconds": 7.73169
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative parameter-efficient adaptation methods that achieve the comparable effect of adapting a pretrained model while leaving most original parameters unchanged.",
+      "groups": [
+        [
+          "parameter-efficient fine-tuning"
+        ],
+        [
+          "frozen pretrained model",
+          "trainable parameters"
+        ]
+      ],
+      "verify_on_read": "Check which pretrained parameters remain frozen, which small set of parameters is trained, and whether the method adapts Transformer behavior without updating the original projection matrices. Compare the resulting trainable-parameter reduction with the claimed approach.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check which pretrained parameters remain frozen, which small set of parameters is trained, and whether the method adapts Transformer behavior without updating the original projection matrices. Compare the resulting trainable-parameter reduction with the claimed approach.",
+          "purpose": "Find alternative parameter-efficient adaptation methods that achieve the comparable effect of adapting a pretrained model while leaving most original parameters unchanged.",
+          "trigger": "primary",
+          "hits": [
+            "2106.04647"
+          ],
+          "page_key": "30fc07fb9e7e46fd2b4a02c1",
+          "query": "all:\"parameter-efficient fine-tuning\" AND (all:\"frozen pretrained model\" OR all:\"trainable parameters\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22parameter-efficient+fine-tuning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22frozen+pretrained+model%22+OR+%22trainable+parameters%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:15:01.594561+00:00",
+          "source_finished": "2026-11-29T10:15:09.753701+00:00",
+          "source_seconds": 8.15914
+        }
+      ]
+    }
+  ]
+}

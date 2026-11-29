@@ -1,0 +1,79 @@
+{
+  "cohort": "system",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "D",
+  "rep": 1,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "decision_abort",
+  "decision_valid": false,
+  "planner_source": "../planner-group-ablation/local-data/plans/dev-01-B-1.json",
+  "decision_source": "model-runs/qwen/D/dev-01-1.json",
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Cutting images into fixed-size patches and using global self-attention mechanism in Transformers for image classification.",
+      "groups": [
+        [
+          "image patching",
+          "fixed-size blocks"
+        ],
+        [
+          "global self-attention",
+          "Transformer"
+        ],
+        [
+          "image classification"
+        ]
+      ],
+      "verify_on_read": "image patching, fixed-size blocks, global self-attention, Transformer, image classification",
+      "alternatives": [],
+      "queries": []
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Using self-attention mechanisms in deep learning models for image processing tasks.",
+      "groups": [
+        [
+          "self-attention mechanism",
+          "multi-head attention"
+        ],
+        [
+          "deep learning",
+          "neural networks"
+        ],
+        [
+          "image processing",
+          "feature extraction"
+        ]
+      ],
+      "verify_on_read": "self-attention mechanism, deep learning, image processing, feature extraction, multi-head attention",
+      "alternatives": [],
+      "queries": []
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Alternative methods for modeling spatial relationships between image patches without explicit patching steps.",
+      "groups": [
+        [
+          "spatial relationship modeling",
+          "local self-attention"
+        ],
+        [
+          "image patches",
+          "patch embedding"
+        ],
+        [
+          "convolutional neural networks",
+          "CNN"
+        ]
+      ],
+      "verify_on_read": "spatial relationship modeling, image patches, convolutional neural networks, local self-attention, patch embedding",
+      "alternatives": [],
+      "queries": []
+    }
+  ]
+}

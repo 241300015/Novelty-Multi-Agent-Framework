@@ -1,0 +1,149 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dev-02",
+  "strategy": "A",
+  "rep": 2,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dev-02-A-2.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2008.11931",
+    "2106.04647",
+    "1904.11303",
+    "2106.04489",
+    "1712.08221",
+    "2012.06460",
+    "1710.00617",
+    "2012.03619",
+    "1612.03217"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier work applying low-rank adaptation to pretrained language models by adding a trainable low-rank update to existing Transformer linear projections.",
+      "groups": [
+        [
+          "low-rank adaptation",
+          "LoRA"
+        ],
+        [
+          "pretrained language models",
+          "Transformer"
+        ]
+      ],
+      "verify_on_read": "Check that pretrained weights are frozen, the update is parameterized as a product of two trainable low-rank matrices (such as BA), and the effective projection weight is the original weight plus that update.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check that pretrained weights are frozen, the update is parameterized as a product of two trainable low-rank matrices (such as BA), and the effective projection weight is the original weight plus that update.",
+          "purpose": "Find earlier work applying low-rank adaptation to pretrained language models by adding a trainable low-rank update to existing Transformer linear projections.",
+          "trigger": "primary",
+          "hits": [
+            "2008.11931",
+            "1904.11303",
+            "1712.08221",
+            "1710.00617"
+          ],
+          "page_key": "9694d3d35d8107aada1c8de3",
+          "query": "(all:\"low-rank adaptation\" OR all:\"LoRA\") AND (all:\"pretrained language models\" OR all:\"Transformer\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+adaptation%22+OR+%22LoRA%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pretrained+language+models%22+OR+%22Transformer%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:37:58.509838+00:00",
+          "source_finished": "2026-11-29T09:38:07.138082+00:00",
+          "source_seconds": 8.628244
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work using low-rank matrix factorization as an additive update to a frozen weight matrix, regardless of the task or the method name used by its authors.",
+      "groups": [
+        [
+          "low-rank update",
+          "low-rank matrix factorization"
+        ],
+        [
+          "frozen weights",
+          "fixed weights"
+        ]
+      ],
+      "verify_on_read": "Check whether the method leaves the base matrix fixed and learns a low-rank product added to it; note the matrix being updated, factor dimensions, and whether the operation is applied to linear or projection layers.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether the method leaves the base matrix fixed and learns a low-rank product added to it; note the matrix being updated, factor dimensions, and whether the operation is applied to linear or projection layers.",
+          "purpose": "Find work using low-rank matrix factorization as an additive update to a frozen weight matrix, regardless of the task or the method name used by its authors.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "885c9cf14eb2d4850a728b13",
+          "query": "(all:\"low-rank update\" OR all:\"low-rank matrix factorization\") AND (all:\"frozen weights\" OR all:\"fixed weights\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+update%22+OR+%22low-rank+matrix+factorization%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22frozen+weights%22+OR+%22fixed+weights%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:36:24.067266+00:00",
+          "source_finished": "2026-11-29T09:36:30.550652+00:00",
+          "source_seconds": 6.483386
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative parameter-efficient fine-tuning methods that adapt pretrained models while retaining most original parameters, providing a comparable effect without requiring an additive low-rank matrix update.",
+      "groups": [
+        [
+          "parameter-efficient fine-tuning",
+          "efficient fine-tuning"
+        ],
+        [
+          "pretrained language models",
+          "Transformer"
+        ]
+      ],
+      "verify_on_read": "Check which parameters remain fixed and which are trained, how the method changes model behavior, and whether it achieves adaptation with fewer trainable parameters than full fine-tuning; distinguish its mechanism from additive low-rank updates.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check which parameters remain fixed and which are trained, how the method changes model behavior, and whether it achieves adaptation with fewer trainable parameters than full fine-tuning; distinguish its mechanism from additive low-rank updates.",
+          "purpose": "Find alternative parameter-efficient fine-tuning methods that adapt pretrained models while retaining most original parameters, providing a comparable effect without requiring an additive low-rank matrix update.",
+          "trigger": "primary",
+          "hits": [
+            "2106.04647",
+            "2106.04489",
+            "2012.06460",
+            "2012.03619",
+            "1612.03217"
+          ],
+          "page_key": "160f33aeb24e99ef75d84538",
+          "query": "(all:\"parameter-efficient fine-tuning\" OR all:\"efficient fine-tuning\") AND (all:\"pretrained language models\" OR all:\"Transformer\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22parameter-efficient+fine-tuning%22+OR+%22efficient+fine-tuning%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pretrained+language+models%22+OR+%22Transformer%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:34:22.183492+00:00",
+          "source_finished": "2026-11-29T09:34:31.643174+00:00",
+          "source_seconds": 9.459682
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "cohort": "system",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "F",
+  "rep": 1,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "model-runs/qwen/F/dev-01-1.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2009.11085",
+    "2010.10392",
+    "2010.10428",
+    "2009.09926",
+    "2010.09411",
+    "2010.10058",
+    "2005.07056",
+    "2010.09265",
+    "2010.10036",
+    "2004.13947",
+    "2010.08101",
+    "2010.09196",
+    "2004.03324",
+    "2010.07860",
+    "2010.09099",
+    "2004.01647",
+    "2010.07503",
+    "2010.08662",
+    "2002.11004",
+    "2010.07003"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find papers that directly cut images into fixed-size patches and use linear mapping to transform these patches into tokens.",
+      "groups": [
+        [
+          "image patch",
+          "fixed size"
+        ],
+        [
+          "linear mapping",
+          "token"
+        ]
+      ],
+      "verify_on_read": "Look for methods that explicitly describe cutting images into patches and using linear transformations to map these patches into tokens.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Look for methods that explicitly describe cutting images into patches and using linear transformations to map these patches into tokens.",
+          "purpose": "Find papers that directly cut images into fixed-size patches and use linear mapping to transform these patches into tokens.",
+          "trigger": "primary",
+          "hits": [
+            "2009.11085",
+            "2009.09926",
+            "2005.07056",
+            "2004.13947",
+            "2004.03324",
+            "2004.01647",
+            "2002.11004",
+            "2002.03184"
+          ],
+          "page_key": "d2c10741edcf9b33863bd8fe",
+          "query": "(all:\"image patch\" OR all:\"fixed size\") AND (all:\"linear mapping\" OR all:\"token\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patch%22+OR+%22fixed+size%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22linear+mapping%22+OR+%22token%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:36:16.572109+00:00",
+          "source_finished": "2026-11-29T11:36:24.955030+00:00",
+          "source_seconds": 8.382921
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Identify papers that perform a similar operation of transforming image patches into tokens using non-linear methods.",
+      "groups": [
+        [
+          "image patch",
+          "transform"
+        ],
+        [
+          "token",
+          "non-linear"
+        ]
+      ],
+      "verify_on_read": "Check if the papers use non-linear methods to transform image patches into tokens and compare with the proposed linear mapping.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check if the papers use non-linear methods to transform image patches into tokens and compare with the proposed linear mapping.",
+          "purpose": "Identify papers that perform a similar operation of transforming image patches into tokens using non-linear methods.",
+          "trigger": "primary",
+          "hits": [
+            "2010.10392",
+            "2010.09411",
+            "2010.09265",
+            "2010.08101",
+            "2010.07860",
+            "2010.07503",
+            "2010.07003",
+            "2010.06925"
+          ],
+          "page_key": "2ae7b209525a02322fd3145f",
+          "query": "(all:\"image patch\" OR all:\"transform\") AND (all:\"token\" OR all:\"non-linear\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patch%22+OR+%22transform%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22token%22+OR+%22non-linear%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:36:24.955738+00:00",
+          "source_finished": "2026-11-29T11:36:33.010690+00:00",
+          "source_seconds": 8.054952
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Locate papers that achieve a similar effect of modeling relationships between image patches using self-attention mechanisms.",
+      "groups": [
+        [
+          "image patch",
+          "relationship"
+        ],
+        [
+          "self-attention",
+          "mechanism"
+        ]
+      ],
+      "verify_on_read": "Examine if the papers use self-attention mechanisms to model relationships between image patches and compare with the proposed global self-attention mechanism.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Examine if the papers use self-attention mechanisms to model relationships between image patches and compare with the proposed global self-attention mechanism.",
+          "purpose": "Locate papers that achieve a similar effect of modeling relationships between image patches using self-attention mechanisms.",
+          "trigger": "primary",
+          "hits": [
+            "2010.10428",
+            "2010.10058",
+            "2010.10036",
+            "2010.09196",
+            "2010.09099",
+            "2010.08662",
+            "2010.08649",
+            "2010.08612"
+          ],
+          "page_key": "95c69111814ec56c3f6491ce",
+          "query": "(all:\"image patch\" OR all:\"relationship\") AND (all:\"self-attention\" OR all:\"mechanism\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patch%22+OR+%22relationship%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22self-attention%22+OR+%22mechanism%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:36:33.011391+00:00",
+          "source_finished": "2026-11-29T11:36:41.020249+00:00",
+          "source_seconds": 8.008858
+        }
+      ]
+    }
+  ]
+}

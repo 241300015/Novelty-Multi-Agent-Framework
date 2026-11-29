@@ -1,0 +1,126 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:36:42.209529+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are selecting search groups in advance, before any retrieval. For EACH input route choose exactly one unordered pair of group indices. Prioritize technically informative and searchable conditions for this route's purpose. Use meaning, not just position. Preserve the remaining group's meaning as a verification question for document reading. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph-derived mini-batches, and synchronize model updates across workers.\", \"verify_on_read\": \"Check whether the method assigns graph partitions or subgraphs to workers, how workers form training batches, and whether a coordinator aggregates gradients or losses and synchronously updates or broadcasts model parameters.\", \"groups\": [[\"distributed graph neural network training\", \"distributed GNN training\"], [\"graph partitioning\", \"subgraph sampling\"], [\"synchronous parameter update\", \"gradient aggregation\"]]}, {\"level\": \"similar_mechanism\", \"purpose\": \"Find work using graph sketching or SimHash to turn graph structure into multiple sampled representations for mini-batch learning, regardless of the downstream task.\", \"verify_on_read\": \"Check how sketches are constructed from graph structure, whether SimHash or another locality-sensitive hashing method is used, and whether multiple sketches serve as training samples or mini-batches.\", \"groups\": [[\"graph sketching\", \"graph sketches\", \"graph summarization\"], [\"SimHash\", \"locality-sensitive hashing\"], [\"mini-batch training\", \"graph neural network\"]]}, {\"level\": \"similar_effect\", \"purpose\": \"Find alternative methods that compensate for information or topology lost in graph samples by weighting or combining sample-specific training losses.\", \"verify_on_read\": \"Check whether the method learns attention or other adaptive weights from per-sample losses, combines those losses into an objective, and shows that this improves training when sampled subgraphs omit original-graph context.\", \"groups\": [[\"attention-based loss aggregation\", \"loss weighting\"], [\"sampled subgraphs\", \"graph sampling\"], [\"topology preservation\", \"structural information\"]]}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 762,
+    "completion_tokens": 249,
+    "total_tokens": 1011,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Prioritize distributed GNN training and graph partitioning, the core framework and worker-assignment setup; retain synchronization as a document-reading check.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for distributed GNN training frameworks that assign graph partitions or subgraphs to workers.\",\"check\":\"Does the method aggregate gradients or losses and synchronously update or broadcast model parameters?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Pair graph sketching with SimHash to target the distinctive sketch-generation mechanism; retain mini-batch use for verification.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find methods that construct graph sketches using SimHash or related locality-sensitive hashing.\",\"check\":\"Are multiple sketches used as training samples or mini-batches?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Pair adaptive loss weighting with sampled subgraphs to find methods addressing sample-specific training on incomplete graph context; retain topology preservation as a verification question.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for loss weighting or aggregation methods applied to sampled subgraphs.\",\"check\":\"Does the method preserve or compensate for topology or structural information missing from the samples?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXUwVpfCvmXzMbTs6OgkJCRcZj4k",
+    "object": "chat.completion",
+    "created": 1795952202,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Prioritize distributed GNN training and graph partitioning, the core framework and worker-assignment setup; retain synchronization as a document-reading check.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for distributed GNN training frameworks that assign graph partitions or subgraphs to workers.\",\"check\":\"Does the method aggregate gradients or losses and synchronously update or broadcast model parameters?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Pair graph sketching with SimHash to target the distinctive sketch-generation mechanism; retain mini-batch use for verification.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find methods that construct graph sketches using SimHash or related locality-sensitive hashing.\",\"check\":\"Are multiple sketches used as training samples or mini-batches?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Pair adaptive loss weighting with sampled subgraphs to find methods addressing sample-specific training on incomplete graph context; retain topology preservation as a verification question.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for loss weighting or aggregation methods applied to sampled subgraphs.\",\"check\":\"Does the method preserve or compensate for topology or structural information missing from the samples?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 762,
+      "completion_tokens": 249,
+      "total_tokens": 1011,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 2.921,
+  "strategy": "D",
+  "case": "dsgnn",
+  "rep": 1,
+  "source": "dsgnn-B-1.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {},
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "Prioritize distributed GNN training and graph partitioning, the core framework and worker-assignment setup; retain synchronization as a document-reading check.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for distributed GNN training frameworks that assign graph partitions or subgraphs to workers.",
+          "check": "Does the method aggregate gradients or losses and synchronously update or broadcast model parameters?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "Pair graph sketching with SimHash to target the distinctive sketch-generation mechanism; retain mini-batch use for verification.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find methods that construct graph sketches using SimHash or related locality-sensitive hashing.",
+          "check": "Are multiple sketches used as training samples or mini-batches?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "Pair adaptive loss weighting with sampled subgraphs to find methods addressing sample-specific training on incomplete graph context; retain topology preservation as a verification question.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for loss weighting or aggregation methods applied to sampled subgraphs.",
+          "check": "Does the method preserve or compensate for topology or structural information missing from the samples?"
+        }
+      ]
+    }
+  ]
+}

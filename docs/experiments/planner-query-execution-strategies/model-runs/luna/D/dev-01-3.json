@@ -1,0 +1,126 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:36:53.782323+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are selecting search groups in advance, before any retrieval. For EACH input route choose exactly one unordered pair of group indices. Prioritize technically informative and searchable conditions for this route's purpose. Use meaning, not just position. Preserve the remaining group's meaning as a verification question for document reading. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier work that applies the Vision Transformer approach to image classification: convert fixed-size image patches into tokens and use Transformer self-attention to model relationships among patches for whole-image prediction.\", \"verify_on_read\": \"Check whether the method splits the input image into fixed-size patches, linearly projects flattened patches into token embeddings, adds positional information, processes the tokens with Transformer self-attention, and predicts an image-level class.\", \"groups\": [[\"Vision Transformer\", \"ViT\"], [\"image classification\"], [\"image patches\", \"patch embeddings\"]]}, {\"level\": \"similar_mechanism\", \"purpose\": \"Find evidence for the building block of representing an image as patch tokens and using global self-attention to model relationships among them, even when the work uses a different task or does not call its method a Vision Transformer.\", \"verify_on_read\": \"Check how image regions become tokens and whether self-attention operates across all image tokens, rather than only locally or within windows. Note the attention scope and the relationships it models; the downstream task need not be classification.\", \"groups\": [[\"image patches\", \"patch tokens\"], [\"self-attention\"], [\"Transformer encoder\", \"global attention\"]]}, {\"level\": \"similar_effect\", \"purpose\": \"Find alternative methods that relate spatial regions across an image to produce a whole-image classification, providing evidence for the effect of modeling inter-region relationships without requiring patch-token Transformers.\", \"verify_on_read\": \"Check whether the method aggregates information across spatial regions or locations to capture image-wide relationships and uses that representation for image-level classification. Record the alternative mechanism, such as convolutional feature aggregation or non-Transformer attention.\", \"groups\": [[\"image classification\"], [\"spatial attention\", \"non-local neural network\"], [\"global context\", \"long-range dependencies\"]]}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 671,
+    "completion_tokens": 240,
+    "total_tokens": 911,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Search for the named Vision Transformer approach together with its image-classification task and patch-token representation.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find ViT work explicitly applied to image classification.\",\"check\":\"Does the method form tokens from fixed-size image patches and use Transformer self-attention for image-level prediction?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Pair patch-token representation with self-attention to find work sharing the core mechanism, regardless of model label or downstream task.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find methods that represent image patches as tokens and relate them through self-attention.\",\"check\":\"Does attention operate globally across image tokens, as opposed to only locally or within windows?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Pair image classification with spatial attention to find alternative mechanisms for relating image regions in whole-image prediction.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find classification methods using spatial attention or non-local operations to aggregate information across regions.\",\"check\":\"Does the method capture global context or long-range dependencies among regions for image-level classification?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXV8UzILW4tZAG81JFlKy40AhY5l",
+    "object": "chat.completion",
+    "created": 1795952214,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Search for the named Vision Transformer approach together with its image-classification task and patch-token representation.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find ViT work explicitly applied to image classification.\",\"check\":\"Does the method form tokens from fixed-size image patches and use Transformer self-attention for image-level prediction?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Pair patch-token representation with self-attention to find work sharing the core mechanism, regardless of model label or downstream task.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find methods that represent image patches as tokens and relate them through self-attention.\",\"check\":\"Does attention operate globally across image tokens, as opposed to only locally or within windows?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Pair image classification with spatial attention to find alternative mechanisms for relating image regions in whole-image prediction.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find classification methods using spatial attention or non-local operations to aggregate information across regions.\",\"check\":\"Does the method capture global context or long-range dependencies among regions for image-level classification?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 671,
+      "completion_tokens": 240,
+      "total_tokens": 911,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 2.925,
+  "strategy": "D",
+  "case": "dev-01",
+  "rep": 3,
+  "source": "dev-01-B-3.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {},
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "Search for the named Vision Transformer approach together with its image-classification task and patch-token representation.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find ViT work explicitly applied to image classification.",
+          "check": "Does the method form tokens from fixed-size image patches and use Transformer self-attention for image-level prediction?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "Pair patch-token representation with self-attention to find work sharing the core mechanism, regardless of model label or downstream task.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find methods that represent image patches as tokens and relate them through self-attention.",
+          "check": "Does attention operate globally across image tokens, as opposed to only locally or within windows?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "Pair image classification with spatial attention to find alternative mechanisms for relating image regions in whole-image prediction.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find classification methods using spatial attention or non-local operations to aggregate information across regions.",
+          "check": "Does the method capture global context or long-range dependencies among regions for image-level classification?"
+        }
+      ]
+    }
+  ]
+}

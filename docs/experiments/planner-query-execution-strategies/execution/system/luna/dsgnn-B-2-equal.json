@@ -1,0 +1,138 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dsgnn",
+  "strategy": "B",
+  "rep": 2,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dsgnn-B-2.json",
+  "decision_source": null,
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier distributed GNN training frameworks that partition a graph into subgraphs, train workers on graph-summary or sketch-based mini-batches, and combine sketch-level losses to compensate for topology omitted from each sketch.",
+      "groups": [
+        [
+          "distributed GNN training",
+          "distributed graph neural network"
+        ],
+        [
+          "graph sketch",
+          "graph summarization"
+        ],
+        [
+          "attention-based loss aggregation",
+          "graph sketch mini-batch"
+        ]
+      ],
+      "verify_on_read": "Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are used as mini-batches for GNN training, and whether learned attention weights aggregate per-sketch losses to address information lost from the original graph.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are used as mini-batches for GNN training, and whether learned attention weights aggregate per-sketch losses to address information lost from the original graph.",
+          "purpose": "Find earlier distributed GNN training frameworks that partition a graph into subgraphs, train workers on graph-summary or sketch-based mini-batches, and combine sketch-level losses to compensate for topology omitted from each sketch.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "43296b3aef30e63af7e0286d",
+          "query": "(all:\"distributed GNN training\" OR all:\"distributed graph neural network\") AND (all:\"graph sketch\" OR all:\"graph summarization\") AND (all:\"attention-based loss aggregation\" OR all:\"graph sketch mini-batch\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+GNN+training%22+OR+%22distributed+graph+neural+network%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketch%22+OR+%22graph+summarization%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22attention-based+loss+aggregation%22+OR+%22graph+sketch+mini-batch%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:06:31.102822+00:00",
+          "source_finished": "2026-11-29T10:06:39.059304+00:00",
+          "source_seconds": 7.956482
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work on graph sketching or graph summarization that uses SimHash or locality-sensitive hashing to produce graph samples or compact representations, regardless of its downstream task.",
+      "groups": [
+        [
+          "SimHash",
+          "locality-sensitive hashing"
+        ],
+        [
+          "graph sketch",
+          "graph summarization"
+        ]
+      ],
+      "verify_on_read": "Check the object being sketched, how pairwise-independent or related hash functions generate the sketches, and whether the resulting samples preserve graph structure or support downstream computation. Note whether the method is used for training or another task.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check the object being sketched, how pairwise-independent or related hash functions generate the sketches, and whether the resulting samples preserve graph structure or support downstream computation. Note whether the method is used for training or another task.",
+          "purpose": "Find work on graph sketching or graph summarization that uses SimHash or locality-sensitive hashing to produce graph samples or compact representations, regardless of its downstream task.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "088f5487e54f67fb93f3a99a",
+          "query": "(all:\"SimHash\" OR all:\"locality-sensitive hashing\") AND (all:\"graph sketch\" OR all:\"graph summarization\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22SimHash%22+OR+%22locality-sensitive+hashing%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketch%22+OR+%22graph+summarization%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:43:49.868004+00:00",
+          "source_finished": "2026-11-29T10:43:57.743404+00:00",
+          "source_seconds": 7.8754
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative distributed GNN training methods that coordinate workers and a leader or parameter server to aggregate training signals and synchronously update a shared model across nodes.",
+      "groups": [
+        [
+          "distributed GNN training",
+          "distributed graph neural network"
+        ],
+        [
+          "synchronous SGD",
+          "synchronous parameter update"
+        ],
+        [
+          "parameter server",
+          "leader-worker architecture"
+        ]
+      ],
+      "verify_on_read": "Check how workers' losses or gradients are combined, where global gradients are computed, and how updated parameters are synchronized. Compare whether the method achieves coordinated distributed training without sketch-based mini-batches or attention-weighted loss aggregation.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check how workers' losses or gradients are combined, where global gradients are computed, and how updated parameters are synchronized. Compare whether the method achieves coordinated distributed training without sketch-based mini-batches or attention-weighted loss aggregation.",
+          "purpose": "Find alternative distributed GNN training methods that coordinate workers and a leader or parameter server to aggregate training signals and synchronously update a shared model across nodes.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "775aef087ca28a12cce044ed",
+          "query": "(all:\"distributed GNN training\" OR all:\"distributed graph neural network\") AND (all:\"synchronous SGD\" OR all:\"synchronous parameter update\") AND (all:\"parameter server\" OR all:\"leader-worker architecture\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+GNN+training%22+OR+%22distributed+graph+neural+network%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22synchronous+SGD%22+OR+%22synchronous+parameter+update%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22parameter+server%22+OR+%22leader-worker+architecture%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:38:07.138351+00:00",
+          "source_finished": "2026-11-29T09:38:14.428157+00:00",
+          "source_seconds": 7.289806
+        }
+      ]
+    }
+  ]
+}

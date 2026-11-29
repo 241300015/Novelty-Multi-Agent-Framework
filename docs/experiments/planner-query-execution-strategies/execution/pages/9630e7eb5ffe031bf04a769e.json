@@ -1,0 +1,85 @@
+{
+  "case": "sketch-dbh",
+  "query": "(all:\"graph partitioning\" OR all:\"graph partition\") AND (all:\"neighborhood preservation\" OR all:\"neighbor sampling\" OR all:\"edge cut\") AND (all:\"communication overhead\" OR all:\"load balancing\" OR all:\"distributed graph neural network\")",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"graph partitioning\" OR \"graph partition\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"neighborhood preservation\" OR \"neighbor sampling\" OR \"edge cut\"",
+    "terms-1-field": "all",
+    "terms-2-operator": "AND",
+    "terms-2-term": "\"communication overhead\" OR \"load balancing\" OR \"distributed graph neural network\"",
+    "terms-2-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2023-04-07",
+    "date-date_type": "submitted_date_first"
+  },
+  "notes": [],
+  "started": "2026-11-29T11:45:42.114486+00:00",
+  "hits": [
+    {
+      "id": "1902.01543",
+      "version": "1902.01543v1",
+      "title": "Window-based Streaming Graph Partitioning Algorithm",
+      "abstract": "In the recent years, the scale of graph datasets has increased to such a degree that a single machine is not capable of efficiently processing large graphs. Thereby, efficient graph partitioning is necessary for those large graph applications. Traditional graph partitioning generally loads the whole graph data into the memory before performing partitioning; this is not only a time consuming task but it also creates memory bottlenecks. These issues of memory limitation and enormous time complexity can be resolved using stream-based graph partitioning. A streaming graph partitioning algorithm reads vertices once and assigns that vertex to a partition accordingly. This is also called an one-pass algorithm. This paper proposes an efficient window-based streaming graph partitioning algorithm called WStream. The WStream algorithm is an edge-cut partitioning algorithm, which distributes a vertex among the partitions. Our results suggest that the WStream algorithm is able to partition large graph data efficiently while keeping the load balanced across different partitions, and communication to a minimum. Evaluation results with real workloads also prove the effectiveness of our proposed algorithm, and it achieves a significant reduction in load imbalance and edge-cut with different ranges of dataset.",
+      "year": 2019
+    },
+    {
+      "id": "1812.04380",
+      "version": "1812.04380v2",
+      "title": "DRONE: a Distributed Subgraph-Centric Framework for Processing Large Scale Power-law Graphs",
+      "abstract": "Nowadays, in the big data era, social networks, graph databases, knowledge graphs, electronic commerce etc. demand efficient and scalable capability to process an ever increasing volume of graph-structured data. To meet the challenge, two mainstream distributed programming models, vertex-centric (VC) and subgraph-centric (SC) were proposed. Compared to the VC model, the SC model converges faster with less communication overhead on well-partitioned graphs, and is easy to program due to the \"think like a graph\" philosophy. The edge-cut method is considered as a natural choice of subgraph-centric model for graph partitioning, and has been adopted by Giraph++, Blogel and GRAPE. However, the edge-cut method causes significant performance bottleneck for processing large scale power-law graphs. Thus, the SC model is less competitive in practice. In this paper, we present an innovative distributed graph computing framework, DRONE (Distributed gRaph cOmputiNg Engine). It combines the subgraph-centric model and the vertex-cut graph partitioning strategy. Experiments show that DRONE outperforms the state-of-art distributed graph computing engines on real-world graphs and synthetic power-law graphs. DRONE is capable of scaling up to process one-trillion-edge synthetic power-law graphs, which is orders of magnitude larger than previously reported by existing SC-based frameworks.",
+      "year": 2019
+    },
+    {
+      "id": "1310.8211",
+      "version": "1310.8211v2",
+      "title": "(Re)partitioning for stream-enabled computation",
+      "abstract": "Partitioning an input graph over a set of workers is a complex operation. Objectives are twofold: split the work evenly, so that every worker gets an equal share, and minimize edge cut to achieve a good work locality (i.e. workers can work independently). Partitioning a graph accessible from memory is a notorious NP-complete problem. Motivated by the regain of interest for the stream processing paradigm (where nodes and edges arrive as a flow to the datacenter), we propose in this paper a stream-enabled graph partitioning system that constantly seeks an optimum between those two objectives. We first expose the hardness of partitioning using classic and static methods; we then exhibit the cut versus load balancing tradeoff, from an application point of view. With this tradeoff in mind, our approach translates the online partitioning problem into a standard optimization problem. A greedy algorithm handles the stream of incoming graph updates while optimizations are triggered on demand to improve upon the greedy decisions. Using simulations, we show that this approach is very efficient, turning a basic optimization strategy such as hill climbing into an online partitioning solution that compares favorably to literature's recent stream partitioning solutions.",
+      "year": 2013
+    }
+  ],
+  "finished": "2026-11-29T11:45:50.326297+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+partitioning%22+OR+%22graph+partition%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22neighborhood+preservation%22+OR+%22neighbor+sampling%22+OR+%22edge+cut%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22communication+overhead%22+OR+%22load+balancing%22+OR+%22distributed+graph+neural+network%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+  "http_status": 200,
+  "provider_events": [
+    {
+      "event_type": "logical_request",
+      "provider": "arxiv",
+      "transport": "web",
+      "operation": "search",
+      "task_id": null,
+      "logical_request_id": "0107da09bc354a2bb1b2442c3a1e74d5"
+    },
+    {
+      "event_type": "physical_request",
+      "provider": "arxiv",
+      "transport": "web",
+      "operation": "search",
+      "task_id": null,
+      "request_id": "119ffcb2b7e047c785e6f3c2f52f414c",
+      "physical_request_id": "119ffcb2b7e047c785e6f3c2f52f414c",
+      "logical_request_ids": [
+        "0107da09bc354a2bb1b2442c3a1e74d5"
+      ],
+      "dispatch_at": "2026-11-29T11:45:49.164383+00:00",
+      "previous_request_interval_ms": 8000.438270999439,
+      "min_interval_seconds": 8.0,
+      "interval_violation": false,
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_ms": 1160.9638199988694,
+      "queue_wait_ms": 7049.511101002281,
+      "retry_after": null,
+      "backoff_ms": 0.0,
+      "error_type": null
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dsgnn",
+  "strategy": "F",
+  "rep": 2,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "model-runs/luna/F/dsgnn-2.json",
+  "decision_source": null,
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs and train from graph sketches or summaries as mini-batches.",
+      "groups": [
+        [
+          "distributed graph neural network",
+          "distributed GNN"
+        ],
+        [
+          "graph sketch",
+          "graph summarization",
+          "graph sampling"
+        ],
+        [
+          "mini-batch training",
+          "mini-batch learning"
+        ]
+      ],
+      "verify_on_read": "Check whether workers construct multiple sketches from assigned subgraphs, whether sketches are used as GNN training mini-batches, and whether a leader coordinates workers and model updates. Confirm the sketch-generation method rather than inferring it from the term alone.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve distributed GNN work using graph sketches or summaries even when abstracts do not call them mini-batches.",
+          "check": "Verify that sketches actually serve as training mini-batches and inspect whether workers train on assigned subgraphs."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve distributed GNN mini-batch training that may describe its sampling or summarization procedure without using the word sketch.",
+          "check": "Check whether the mini-batches are graph sketches or summaries generated from worker-assigned subgraphs."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve graph-sketch mini-batch methods that may be presented as single-machine or non-distributed training.",
+          "check": "Check whether the method can be distributed across workers and whether a leader coordinates training."
+        }
+      ],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether workers construct multiple sketches from assigned subgraphs, whether sketches are used as GNN training mini-batches, and whether a leader coordinates workers and model updates. Confirm the sketch-generation method rather than inferring it from the term alone.",
+          "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs and train from graph sketches or summaries as mini-batches.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "46031e8a2f83b5b2d385f5bb",
+          "query": "(all:\"distributed graph neural network\" OR all:\"distributed GNN\") AND (all:\"graph sketch\" OR all:\"graph summarization\" OR all:\"graph sampling\") AND (all:\"mini-batch training\" OR all:\"mini-batch learning\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+neural+network%22+OR+%22distributed+GNN%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketch%22+OR+%22graph+summarization%22+OR+%22graph+sampling%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22mini-batch+training%22+OR+%22mini-batch+learning%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:42:54.276243+00:00",
+          "source_finished": "2026-11-29T11:43:02.071043+00:00",
+          "source_seconds": 7.7948
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Verify that sketches actually serve as training mini-batches and inspect whether workers train on assigned subgraphs.",
+          "purpose": "Retrieve distributed GNN work using graph sketches or summaries even when abstracts do not call them mini-batches.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "047a54c36541d4d6aeb540be",
+          "query": "(all:\"distributed graph neural network\" OR all:\"distributed GNN\") AND (all:\"graph sketch\" OR all:\"graph summarization\" OR all:\"graph sampling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+neural+network%22+OR+%22distributed+GNN%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketch%22+OR+%22graph+summarization%22+OR+%22graph+sampling%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:43:18.071872+00:00",
+          "source_finished": "2026-11-29T11:43:26.089855+00:00",
+          "source_seconds": 8.017983
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work using attention to weight or combine losses from multiple graph views, sketches, or sampled subgraphs, regardless of its task label.",
+      "groups": [
+        [
+          "attention mechanism",
+          "attention weights"
+        ],
+        [
+          "multi-view learning",
+          "graph views",
+          "graph sketches"
+        ],
+        [
+          "loss aggregation",
+          "weighted loss",
+          "loss weighting"
+        ]
+      ],
+      "verify_on_read": "Check that attention weights are learned from per-view or per-sketch losses and used to aggregate those losses; determine whether this compensates for structural information missing from individual views. Note whether the views are produced by SimHash or another method.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve attention-based loss weighting even when the paper does not describe its inputs as graph views or sketches.",
+          "check": "Verify that the weighted losses correspond to multiple graph views, sketches, or sampled subgraphs."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve multi-view or sketch-based loss aggregation even when the weighting mechanism is not named attention.",
+          "check": "Check whether the aggregation weights are learned through an attention mechanism."
+        },
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve attention over multiple graph representations even when abstracts omit explicit loss-aggregation terminology.",
+          "check": "Verify that attention combines training losses, rather than only embeddings, predictions, or features."
+        }
+      ],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check that attention weights are learned from per-view or per-sketch losses and used to aggregate those losses; determine whether this compensates for structural information missing from individual views. Note whether the views are produced by SimHash or another method.",
+          "purpose": "Find work using attention to weight or combine losses from multiple graph views, sketches, or sampled subgraphs, regardless of its task label.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "bcb400f2874e68cc313ed654",
+          "query": "(all:\"attention mechanism\" OR all:\"attention weights\") AND (all:\"multi-view learning\" OR all:\"graph views\" OR all:\"graph sketches\") AND (all:\"loss aggregation\" OR all:\"weighted loss\" OR all:\"loss weighting\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22attention+mechanism%22+OR+%22attention+weights%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22multi-view+learning%22+OR+%22graph+views%22+OR+%22graph+sketches%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22loss+aggregation%22+OR+%22weighted+loss%22+OR+%22loss+weighting%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:43:02.071696+00:00",
+          "source_finished": "2026-11-29T11:43:10.159030+00:00",
+          "source_seconds": 8.087334
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative distributed optimization methods that aggregate worker gradients or updates and synchronize model parameters, producing coordinated training across nodes.",
+      "groups": [
+        [
+          "distributed synchronous SGD",
+          "synchronous distributed training"
+        ],
+        [
+          "parameter server",
+          "centralized parameter server"
+        ],
+        [
+          "gradient aggregation",
+          "model synchronization",
+          "parameter synchronization"
+        ]
+      ],
+      "verify_on_read": "Check whether workers compute local gradients or updates, how a coordinator aggregates them, and whether parameters are synchronized across nodes. Compare the resulting global update with leader-side loss aggregation and gradient computation; the method need not use graph sketches or attention.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve synchronous distributed optimization with gradient aggregation even when the coordinator is not called a parameter server.",
+          "check": "Check whether a leader or equivalent coordinator collects worker results and synchronizes updated parameters."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve parameter-server approaches that aggregate gradients and synchronize models even when synchronous training is not explicit in the abstract.",
+          "check": "Verify that updates are synchronized across workers rather than applied asynchronously."
+        },
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve synchronous parameter-server training even when abstracts do not explicitly mention gradient aggregation or synchronization.",
+          "check": "Check the update protocol for worker-gradient aggregation and model-parameter synchronization."
+        }
+      ],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether workers compute local gradients or updates, how a coordinator aggregates them, and whether parameters are synchronized across nodes. Compare the resulting global update with leader-side loss aggregation and gradient computation; the method need not use graph sketches or attention.",
+          "purpose": "Find alternative distributed optimization methods that aggregate worker gradients or updates and synchronize model parameters, producing coordinated training across nodes.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "fbf826f3ec244a31b2871abc",
+          "query": "(all:\"distributed synchronous SGD\" OR all:\"synchronous distributed training\") AND (all:\"parameter server\" OR all:\"centralized parameter server\") AND (all:\"gradient aggregation\" OR all:\"model synchronization\" OR all:\"parameter synchronization\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+synchronous+SGD%22+OR+%22synchronous+distributed+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22parameter+server%22+OR+%22centralized+parameter+server%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22gradient+aggregation%22+OR+%22model+synchronization%22+OR+%22parameter+synchronization%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:43:10.159676+00:00",
+          "source_finished": "2026-11-29T11:43:18.071267+00:00",
+          "source_seconds": 7.911591
+        }
+      ]
+    }
+  ]
+}

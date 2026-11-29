@@ -1,0 +1,160 @@
+{
+  "cohort": "fixed",
+  "model": "luna",
+  "case": "dev-01",
+  "strategy": "E",
+  "rep": 2,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dev-01-B-2.json",
+  "decision_source": null,
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier work that applies the Vision Transformer approach to whole-image classification: convert fixed-size image patches into tokens and use Transformer self-attention to model relationships among them.",
+      "groups": [
+        [
+          "vision transformer"
+        ],
+        [
+          "image classification"
+        ],
+        [
+          "image patches",
+          "patch embeddings"
+        ]
+      ],
+      "verify_on_read": "Check that the method splits the input image into fixed-size patches, linearly projects flattened patches into tokens, processes them with Transformer self-attention, and predicts an image-level class.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check that the method splits the input image into fixed-size patches, linearly projects flattened patches into tokens, processes them with Transformer self-attention, and predicts an image-level class.",
+          "purpose": "Find earlier work that applies the Vision Transformer approach to whole-image classification: convert fixed-size image patches into tokens and use Transformer self-attention to model relationships among them.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "0ed9fbabfd946bcaebdb3ee7",
+          "query": "all:\"vision transformer\" AND all:\"image classification\" AND (all:\"image patches\" OR all:\"patch embeddings\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22vision+transformer%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+classification%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22image+patches%22+OR+%22patch+embeddings%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:45:42.008584+00:00",
+          "source_finished": "2026-11-29T10:45:49.754913+00:00",
+          "source_seconds": 7.746329
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "image patches OR patch embeddings",
+          "purpose": "Find earlier work that applies the Vision Transformer approach to whole-image classification: convert fixed-size image patches into tokens and use Transformer self-attention to model relationships among them.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "9da2ce432beeea3680ea4728",
+          "query": "all:\"vision transformer\" AND all:\"image classification\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22vision+transformer%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+classification%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:31:33.902176+00:00",
+          "source_finished": "2026-11-29T10:31:41.728536+00:00",
+          "source_seconds": 7.82636
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work establishing the operation of projecting image patches into tokens and using global self-attention to model relationships among those tokens, even when the task is not image classification.",
+      "groups": [
+        [
+          "image patches",
+          "image tokens"
+        ],
+        [
+          "self-attention"
+        ],
+        [
+          "linear projection",
+          "patch embedding"
+        ]
+      ],
+      "verify_on_read": "Check how image regions or patches are represented as tokens, whether a linear projection is used, and whether self-attention connects tokens globally rather than only locally. Note the task and whether the mechanism transfers to whole-image classification.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check how image regions or patches are represented as tokens, whether a linear projection is used, and whether self-attention connects tokens globally rather than only locally. Note the task and whether the mechanism transfers to whole-image classification.",
+          "purpose": "Find work establishing the operation of projecting image patches into tokens and using global self-attention to model relationships among those tokens, even when the task is not image classification.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "50c504d2ccc755beea937dfe",
+          "query": "(all:\"image patches\" OR all:\"image tokens\") AND all:\"self-attention\" AND (all:\"linear projection\" OR all:\"patch embedding\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patches%22+OR+%22image+tokens%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22self-attention%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22linear+projection%22+OR+%22patch+embedding%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:36:54.531537+00:00",
+          "source_finished": "2026-11-29T09:37:02.527010+00:00",
+          "source_seconds": 7.995473
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative methods that relate spatial regions across an image to produce a whole-image classification, providing evidence for the effect of modeling inter-region relationships without requiring patch-token Transformers.",
+      "groups": [
+        [
+          "image classification"
+        ],
+        [
+          "spatial relationships",
+          "region relationships"
+        ],
+        [
+          "non-local neural networks",
+          "graph neural networks"
+        ]
+      ],
+      "verify_on_read": "Check whether the method aggregates information across spatial regions or models their relationships, and whether this supports a single image-level classification. Record the alternative mechanism and how its region-level interactions differ from global Transformer self-attention.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether the method aggregates information across spatial regions or models their relationships, and whether this supports a single image-level classification. Record the alternative mechanism and how its region-level interactions differ from global Transformer self-attention.",
+          "purpose": "Find alternative methods that relate spatial regions across an image to produce a whole-image classification, providing evidence for the effect of modeling inter-region relationships without requiring patch-token Transformers.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "4c4f6a7b8dcde21dde3950a7",
+          "query": "all:\"image classification\" AND (all:\"spatial relationships\" OR all:\"region relationships\") AND (all:\"non-local neural networks\" OR all:\"graph neural networks\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22spatial+relationships%22+OR+%22region+relationships%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22non-local+neural+networks%22+OR+%22graph+neural+networks%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:44:13.900939+00:00",
+          "source_finished": "2026-11-29T10:44:21.812098+00:00",
+          "source_seconds": 7.911159
+        }
+      ]
+    }
+  ]
+}

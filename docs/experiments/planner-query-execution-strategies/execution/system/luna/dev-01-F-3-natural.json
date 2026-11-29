@@ -1,0 +1,288 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dev-01",
+  "strategy": "F",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "model-runs/luna/F/dev-01-3.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2004.02331",
+    "2009.04177",
+    "2005.06892",
+    "2009.00726",
+    "1908.06037",
+    "2006.10079",
+    "1811.12814",
+    "2005.12991",
+    "2004.06165",
+    "1912.01521",
+    "1908.03557",
+    "1906.12165"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier work that classifies whole images by directly converting fixed-size image patches into tokens and applying a Transformer to model relations among them.",
+      "groups": [
+        [
+          "vision transformer",
+          "image transformer"
+        ],
+        [
+          "image patches",
+          "patch embeddings"
+        ],
+        [
+          "image classification",
+          "image recognition"
+        ]
+      ],
+      "verify_on_read": "Check that the method starts from raw images, splits them into fixed-size patches, linearly projects flattened patches into tokens, uses global self-attention across patch tokens, and predicts image-level classes. Distinguish this from methods that first use a convolutional feature extractor.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve patch-token Transformer methods even when the abstract does not state the classification task.",
+          "check": "Confirm image-level classification and direct patch projection, rather than convolutional feature extraction."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve image-classification Transformers even when patch terminology is absent from the abstract.",
+          "check": "Confirm fixed-size raw-image patches are linearly mapped to tokens and globally self-attended."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve patch-based image classifiers even when they do not use the established Vision Transformer name.",
+          "check": "Confirm a Transformer performs global attention over the patch tokens."
+        }
+      ],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check that the method starts from raw images, splits them into fixed-size patches, linearly projects flattened patches into tokens, uses global self-attention across patch tokens, and predicts image-level classes. Distinguish this from methods that first use a convolutional feature extractor.",
+          "purpose": "Find earlier work that classifies whole images by directly converting fixed-size image patches into tokens and applying a Transformer to model relations among them.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "e00d82e29c04ab95451367a8",
+          "query": "(all:\"vision transformer\" OR all:\"image transformer\") AND (all:\"image patches\" OR all:\"patch embeddings\") AND (all:\"image classification\" OR all:\"image recognition\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22vision+transformer%22+OR+%22image+transformer%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patches%22+OR+%22patch+embeddings%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22image+classification%22+OR+%22image+recognition%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:06:07.362598+00:00",
+          "source_finished": "2026-11-29T10:06:14.998057+00:00",
+          "source_seconds": 7.635459
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Confirm image-level classification and direct patch projection, rather than convolutional feature extraction.",
+          "purpose": "Retrieve patch-token Transformer methods even when the abstract does not state the classification task.",
+          "trigger": "verified_zero",
+          "hits": [
+            "2004.02331"
+          ],
+          "page_key": "bae813c8a76814f1e1ab63f5",
+          "query": "(all:\"vision transformer\" OR all:\"image transformer\") AND (all:\"image patches\" OR all:\"patch embeddings\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22vision+transformer%22+OR+%22image+transformer%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patches%22+OR+%22patch+embeddings%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:44:38.575888+00:00",
+          "source_finished": "2026-11-29T09:44:46.560742+00:00",
+          "source_seconds": 7.984854
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find evidence for the building block of representing image regions as tokens and using global self-attention to model relationships among them, regardless of the downstream task.",
+      "groups": [
+        [
+          "image patches",
+          "image regions"
+        ],
+        [
+          "visual tokens",
+          "patch embeddings"
+        ],
+        [
+          "global self-attention",
+          "self-attention"
+        ]
+      ],
+      "verify_on_read": "Check how image patches or regions become tokens, whether attention is global across those tokens, and whether the method models their pairwise or contextual relationships. Classification need not be the task.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve work on global attention over image regions even when tokenization terminology is not explicit.",
+          "check": "Confirm the regions are represented as tokens, not only as convolutional feature maps."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve visual-token attention methods even when the abstract does not specify patches or regions.",
+          "check": "Confirm tokens correspond to image parts and attention is global across them."
+        },
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve image-part tokenization building blocks even when attention is described without the standard self-attention phrase.",
+          "check": "Confirm the method uses global self-attention to relate the resulting tokens."
+        }
+      ],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check how image patches or regions become tokens, whether attention is global across those tokens, and whether the method models their pairwise or contextual relationships. Classification need not be the task.",
+          "purpose": "Find evidence for the building block of representing image regions as tokens and using global self-attention to model relationships among them, regardless of the downstream task.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "c68ef69626e54cd4db30be82",
+          "query": "(all:\"image patches\" OR all:\"image regions\") AND (all:\"visual tokens\" OR all:\"patch embeddings\") AND (all:\"global self-attention\" OR all:\"self-attention\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patches%22+OR+%22image+regions%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22visual+tokens%22+OR+%22patch+embeddings%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22global+self-attention%22+OR+%22self-attention%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:47:18.086243+00:00",
+          "source_finished": "2026-11-29T11:47:26.056390+00:00",
+          "source_seconds": 7.970147
+        },
+        {
+          "order": 5,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "Confirm the regions are represented as tokens, not only as convolutional feature maps.",
+          "purpose": "Retrieve work on global attention over image regions even when tokenization terminology is not explicit.",
+          "trigger": "verified_zero",
+          "hits": [
+            "2009.04177",
+            "2009.00726",
+            "2006.10079",
+            "2005.12991",
+            "2004.06165",
+            "1912.01521",
+            "1908.03557",
+            "1906.12165"
+          ],
+          "page_key": "0e963cef7e2612bb368dd89a",
+          "query": "(all:\"image patches\" OR all:\"image regions\") AND (all:\"global self-attention\" OR all:\"self-attention\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patches%22+OR+%22image+regions%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22global+self-attention%22+OR+%22self-attention%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:47:34.424206+00:00",
+          "source_finished": "2026-11-29T11:47:42.401506+00:00",
+          "source_seconds": 7.9773
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative approaches that aggregate information across image regions to produce a whole-image representation suitable for classification, even without patch-token Transformers.",
+      "groups": [
+        [
+          "image classification",
+          "image recognition"
+        ],
+        [
+          "global image representation",
+          "global pooling"
+        ],
+        [
+          "convolutional neural network",
+          "spatial pyramid pooling"
+        ]
+      ],
+      "verify_on_read": "Check that the method combines information from multiple image regions into a global representation and uses it for image-level classification; note whether aggregation uses convolution, pooling, or another mechanism rather than global self-attention over patch tokens.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve whole-image classification methods that explicitly form a global representation, even if the architecture is not named in the abstract.",
+          "check": "Identify the aggregation mechanism and whether it uses convolution or pooling instead of patch-token global attention."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve established convolutional or spatial-pooling alternatives for image classification.",
+          "check": "Confirm the method aggregates regional information into a whole-image representation."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve convolutional global-aggregation building blocks that may be reported for tasks other than classification.",
+          "check": "Check whether the resulting representation supports image-level classification and compare its aggregation with global patch attention."
+        }
+      ],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check that the method combines information from multiple image regions into a global representation and uses it for image-level classification; note whether aggregation uses convolution, pooling, or another mechanism rather than global self-attention over patch tokens.",
+          "purpose": "Find alternative approaches that aggregate information across image regions to produce a whole-image representation suitable for classification, even without patch-token Transformers.",
+          "trigger": "primary",
+          "hits": [
+            "2005.06892",
+            "1908.06037",
+            "1811.12814"
+          ],
+          "page_key": "636525e2f1dbfd747986533f",
+          "query": "(all:\"image classification\" OR all:\"image recognition\") AND (all:\"global image representation\" OR all:\"global pooling\") AND (all:\"convolutional neural network\" OR all:\"spatial pyramid pooling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+classification%22+OR+%22image+recognition%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22global+image+representation%22+OR+%22global+pooling%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22convolutional+neural+network%22+OR+%22spatial+pyramid+pooling%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:47:26.056949+00:00",
+          "source_finished": "2026-11-29T11:47:34.422367+00:00",
+          "source_seconds": 8.365418
+        }
+      ]
+    }
+  ]
+}

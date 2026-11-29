@@ -1,0 +1,159 @@
+{
+  "cohort": "fixed",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "C",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/local-data/plans/dev-01-B-3.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2009.09926",
+    "1909.12612",
+    "1909.11856",
+    "1805.11123",
+    "1802.05518"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Cutting images into fixed-size patches and using linear mapping to convert patches into tokens for image classification.",
+      "groups": [
+        [
+          "image patching",
+          "cutting images"
+        ],
+        [
+          "tokenization",
+          "linear mapping"
+        ],
+        [
+          "transformer model",
+          "global self-attention"
+        ]
+      ],
+      "verify_on_read": "image patching, tokenization, transformer model, image classification",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "transformer model OR global self-attention",
+          "purpose": "Cutting images into fixed-size patches and using linear mapping to convert patches into tokens for image classification.",
+          "trigger": "primary",
+          "hits": [
+            "2009.09926",
+            "1909.11856",
+            "1805.11123",
+            "1802.05518"
+          ],
+          "page_key": "afb481017a0f10f41a9c45e2",
+          "query": "(all:\"image patching\" OR all:\"cutting images\") AND (all:\"tokenization\" OR all:\"linear mapping\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patching%22+OR+%22cutting+images%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22tokenization%22+OR+%22linear+mapping%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:59:51.111740+00:00",
+          "source_finished": "2026-11-29T09:59:59.100943+00:00",
+          "source_seconds": 7.989203
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Using self-attention mechanisms to model relationships between image patches.",
+      "groups": [
+        [
+          "self-attention mechanism",
+          "global self-attention"
+        ],
+        [
+          "image patch relationships",
+          "patch interaction modeling"
+        ],
+        [
+          "transformer architecture",
+          "transformer network"
+        ]
+      ],
+      "verify_on_read": "self-attention mechanism, image patch relationships, transformer architecture",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "transformer architecture OR transformer network",
+          "purpose": "Using self-attention mechanisms to model relationships between image patches.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "bec7ea8b2936f6ff9876e9b7",
+          "query": "(all:\"self-attention mechanism\" OR all:\"global self-attention\") AND (all:\"image patch relationships\" OR all:\"patch interaction modeling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22self-attention+mechanism%22+OR+%22global+self-attention%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patch+relationships%22+OR+%22patch+interaction+modeling%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:07:19.607775+00:00",
+          "source_finished": "2026-11-29T10:07:27.055754+00:00",
+          "source_seconds": 7.447979
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Achieving image classification through patch-based approaches without explicit tokenization.",
+      "groups": [
+        [
+          "patch-based classification",
+          "image classification with patches"
+        ],
+        [
+          "image segmentation",
+          "patch-based image processing"
+        ],
+        [
+          "feature extraction",
+          "patch-level feature learning"
+        ]
+      ],
+      "verify_on_read": "patch-based classification, image segmentation, feature extraction",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "feature extraction OR patch-level feature learning",
+          "purpose": "Achieving image classification through patch-based approaches without explicit tokenization.",
+          "trigger": "primary",
+          "hits": [
+            "1909.12612"
+          ],
+          "page_key": "4e4ae43fb5f394c6d989dcc3",
+          "query": "(all:\"patch-based classification\" OR all:\"image classification with patches\") AND (all:\"image segmentation\" OR all:\"patch-based image processing\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22patch-based+classification%22+OR+%22image+classification+with+patches%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+segmentation%22+OR+%22patch-based+image+processing%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:31:25.852248+00:00",
+          "source_finished": "2026-11-29T10:31:33.901929+00:00",
+          "source_seconds": 8.049681
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "case": "dev-01",
+  "query": "(all:\"image patches\" OR all:\"image regions\") AND (all:\"visual tokens\" OR all:\"patch embeddings\") AND (all:\"global self-attention\" OR all:\"self-attention\")",
+  "params": {
+    "advanced": "",
+    "classification-include_cross_list": "include",
+    "abstracts": "show",
+    "size": 25,
+    "order": "-announced_date_first",
+    "terms-0-operator": "AND",
+    "terms-0-term": "\"image patches\" OR \"image regions\"",
+    "terms-0-field": "all",
+    "terms-1-operator": "AND",
+    "terms-1-term": "\"visual tokens\" OR \"patch embeddings\"",
+    "terms-1-field": "all",
+    "terms-2-operator": "AND",
+    "terms-2-term": "\"global self-attention\" OR \"self-attention\"",
+    "terms-2-field": "all",
+    "date-filter_by": "date_range",
+    "date-from_date": "1991-01-01",
+    "date-to_date": "2020-10-21",
+    "date-date_type": "submitted_date_first"
+  },
+  "notes": [],
+  "started": "2026-11-29T11:47:18.086243+00:00",
+  "hits": [],
+  "finished": "2026-11-29T11:47:26.056390+00:00",
+  "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patches%22+OR+%22image+regions%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22visual+tokens%22+OR+%22patch+embeddings%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22global+self-attention%22+OR+%22self-attention%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+  "http_status": 200,
+  "provider_events": [
+    {
+      "event_type": "logical_request",
+      "provider": "arxiv",
+      "transport": "web",
+      "operation": "search",
+      "task_id": null,
+      "logical_request_id": "1553339a7d5b470eaebdd6e984c98851"
+    },
+    {
+      "event_type": "physical_request",
+      "provider": "arxiv",
+      "transport": "web",
+      "operation": "search",
+      "task_id": null,
+      "request_id": "7910e2f791a943dcba3e6668e060b3d4",
+      "physical_request_id": "7910e2f791a943dcba3e6668e060b3d4",
+      "logical_request_ids": [
+        "1553339a7d5b470eaebdd6e984c98851"
+      ],
+      "dispatch_at": "2026-11-29T11:47:25.167037+00:00",
+      "previous_request_interval_ms": 8000.403222999012,
+      "min_interval_seconds": 8.0,
+      "interval_violation": false,
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_ms": 888.8705490026041,
+      "queue_wait_ms": 7080.613291000191,
+      "retry_after": null,
+      "backoff_ms": 0.0,
+      "error_type": null
+    }
+  ]
+}

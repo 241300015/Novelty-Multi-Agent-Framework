@@ -1,0 +1,117 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:37:19.591563+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"适配预训练语言模型时冻结原有权重矩阵 W₀，在 Transformer 的线性投影中，用两个可训练矩阵的乘积 BA 表示低秩加性权重更新，使有效权重变为 W₀ + BA。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier work applying low-rank adaptation to pretrained language models by freezing the original weights and adding a trainable low-rank update to Transformer linear projections.\", \"verify_on_read\": \"Check whether the method keeps the pretrained projection matrix W₀ frozen, learns two factor matrices A and B, and uses W₀ + BA as the effective weight in Transformer projections.\", \"groups\": [[\"low-rank adaptation\"], [\"pretrained language models\"], [\"frozen weights\", \"linear projections\"]], \"observed\": {\"query\": \"all:\\\"low-rank adaptation\\\" AND all:\\\"pretrained language models\\\" AND (all:\\\"frozen weights\\\" OR all:\\\"linear projections\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2021-06-16\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 524,
+    "completion_tokens": 233,
+    "total_tokens": 757,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The primary query returned a confirmed zero, but the route targets a direct precedent and its three groups capture distinct parts of the claim. Try pairs to see whether one group’s wording is suppressing relevant results; the search cutoff is 2021-06-16.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for low-rank adaptation in pretrained language models without requiring the exact frozen-weight or projection wording.\",\"check\":\"Does the abstract describe freezing the original weights and adding a trainable low-rank update to Transformer projections?\"},{\"keep\":[0,2],\"purpose\":\"Search for low-rank adaptation with frozen weights or linear projections, without requiring the phrase “pretrained language models.”\",\"check\":\"Does the abstract explicitly apply the method to pretrained language models?\"},{\"keep\":[1,2],\"purpose\":\"Search for pretrained language models with frozen weights or linear projections, without requiring the phrase “low-rank adaptation.”\",\"check\":\"Does the abstract describe a learned update factored into two matrices, yielding an effective weight W₀ + BA?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXVYGZacQ4CT2EImvdFOrCz5IEzi",
+    "object": "chat.completion",
+    "created": 1795952240,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"The primary query returned a confirmed zero, but the route targets a direct precedent and its three groups capture distinct parts of the claim. Try pairs to see whether one group’s wording is suppressing relevant results; the search cutoff is 2021-06-16.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for low-rank adaptation in pretrained language models without requiring the exact frozen-weight or projection wording.\",\"check\":\"Does the abstract describe freezing the original weights and adding a trainable low-rank update to Transformer projections?\"},{\"keep\":[0,2],\"purpose\":\"Search for low-rank adaptation with frozen weights or linear projections, without requiring the phrase “pretrained language models.”\",\"check\":\"Does the abstract explicitly apply the method to pretrained language models?\"},{\"keep\":[1,2],\"purpose\":\"Search for pretrained language models with frozen weights or linear projections, without requiring the phrase “low-rank adaptation.”\",\"check\":\"Does the abstract describe a learned update factored into two matrices, yielding an effective weight W₀ + BA?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 524,
+      "completion_tokens": 233,
+      "total_tokens": 757,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 2.874,
+  "strategy": "G",
+  "case": "dev-02",
+  "rep": 3,
+  "source": "dev-02-B-3.json",
+  "eligible_levels": [
+    "direct_precedent"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "3536f45ead7246f01ac42b1e",
+      "sha256": "b0682a093582b794afedad600a66416ae53b1ca075180232d33863961e026ebe"
+    }
+  },
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "The primary query returned a confirmed zero, but the route targets a direct precedent and its three groups capture distinct parts of the claim. Try pairs to see whether one group’s wording is suppressing relevant results; the search cutoff is 2021-06-16.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for low-rank adaptation in pretrained language models without requiring the exact frozen-weight or projection wording.",
+          "check": "Does the abstract describe freezing the original weights and adding a trainable low-rank update to Transformer projections?"
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for low-rank adaptation with frozen weights or linear projections, without requiring the phrase “pretrained language models.”",
+          "check": "Does the abstract explicitly apply the method to pretrained language models?"
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Search for pretrained language models with frozen weights or linear projections, without requiring the phrase “low-rank adaptation.”",
+          "check": "Does the abstract describe a learned update factored into two matrices, yielding an effective weight W₀ + BA?"
+        }
+      ]
+    }
+  ]
+}

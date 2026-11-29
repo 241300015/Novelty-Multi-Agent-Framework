@@ -1,0 +1,68 @@
+{
+  "calls": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T11:35:24.821065+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are selecting search groups in advance, before any retrieval. For EACH input route choose exactly one unordered pair of group indices. Prioritize technically informative and searchable conditions for this route's purpose. Use meaning, not just position. Preserve the remaining group's meaning as a verification question for document reading. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Cutting images into fixed-size patches and using global self-attention mechanism in Transformers for image classification.\", \"verify_on_read\": \"image patching, fixed-size blocks, global self-attention, Transformer, image classification\", \"groups\": [[\"image patching\", \"fixed-size blocks\"], [\"global self-attention\", \"Transformer\"], [\"image classification\"]]}, {\"level\": \"similar_mechanism\", \"purpose\": \"Using self-attention mechanisms in deep learning models for image processing tasks.\", \"verify_on_read\": \"self-attention mechanism, deep learning, image processing, feature extraction, multi-head attention\", \"groups\": [[\"self-attention mechanism\", \"multi-head attention\"], [\"deep learning\", \"neural networks\"], [\"image processing\", \"feature extraction\"]]}, {\"level\": \"similar_effect\", \"purpose\": \"Alternative methods for modeling spatial relationships between image patches without explicit patching steps.\", \"verify_on_read\": \"spatial relationship modeling, image patches, convolutional neural networks, local self-attention, patch embedding\", \"groups\": [[\"spatial relationship modeling\", \"local self-attention\"], [\"image patches\", \"patch embedding\"], [\"convolutional neural networks\", \"CNN\"]]}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 553,
+    "total_tokens": 655,
+    "completion_tokens": 102,
+    "prompt_tokens_details": null
+  },
+  "valid": false,
+  "retries": 0,
+  "raw_text": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"直接前例，关注将图像切块和使用Transformer全局自注意力机制进行图像分类的方法\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"验证是否直接使用固定大小的图像块和全局自注意力机制进行图像分类\", \"check\": \"是否描述了将原始图像直接切成固定大小的块，并使用Transformer的全局自注意力机制进行图像分类\"}]}]}",
+  "response": {
+    "id": "chatcmpl-73dfcf787c7e40139056f49dc67efb89",
+    "object": "chat.completion",
+    "created": 1795952124,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"直接前例，关注将图像切块和使用Transformer全局自注意力机制进行图像分类的方法\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"验证是否直接使用固定大小的图像块和全局自注意力机制进行图像分类\", \"check\": \"是否描述了将原始图像直接切成固定大小的块，并使用Transformer的全局自注意力机制进行图像分类\"}]}]}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 553,
+      "total_tokens": 655,
+      "completion_tokens": 102,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "seconds": 2.621,
+  "strategy": "D",
+  "case": "dev-01",
+  "rep": 1,
+  "source": "dev-01-B-1.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {},
+  "routes": [],
+  "error": {
+    "type": "ValueError",
+    "message": "Must cover all and only the submitted route levels exactly once"
+  }
+}

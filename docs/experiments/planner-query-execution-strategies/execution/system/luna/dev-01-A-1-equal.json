@@ -1,0 +1,162 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dev-01",
+  "strategy": "A",
+  "rep": 1,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dev-01-A-1.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2010.06777",
+    "2008.00542",
+    "2009.00726",
+    "2007.15897",
+    "2007.15444",
+    "2005.11977",
+    "2006.11767",
+    "2004.07570",
+    "2006.03267",
+    "1910.05577",
+    "2005.13298",
+    "1909.03834",
+    "2005.12991",
+    "1907.11824",
+    "2005.03868",
+    "1905.02793"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier image-classification work that directly represents an image as fixed-size patches, linearly embeds the patches as tokens, and uses a Transformer to model their global relationships.",
+      "groups": [
+        [
+          "vision transformer",
+          "image patches"
+        ],
+        [
+          "image classification",
+          "self-attention"
+        ]
+      ],
+      "verify_on_read": "Check that the method starts from raw images, divides them into fixed-size patches, linearly projects each patch into a token embedding, applies Transformer self-attention across patch tokens, and predicts an image-level class.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check that the method starts from raw images, divides them into fixed-size patches, linearly projects each patch into a token embedding, applies Transformer self-attention across patch tokens, and predicts an image-level class.",
+          "purpose": "Find earlier image-classification work that directly represents an image as fixed-size patches, linearly embeds the patches as tokens, and uses a Transformer to model their global relationships.",
+          "trigger": "primary",
+          "hits": [
+            "2010.06777",
+            "2009.00726",
+            "2007.15444",
+            "2006.11767",
+            "2006.03267",
+            "2005.13298",
+            "2005.12991",
+            "2005.03868"
+          ],
+          "page_key": "4432607cbe7684159d25f293",
+          "query": "(all:\"vision transformer\" OR all:\"image patches\") AND (all:\"image classification\" OR all:\"self-attention\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22vision+transformer%22+OR+%22image+patches%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+classification%22+OR+%22self-attention%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:56:14.983638+00:00",
+          "source_finished": "2026-11-29T09:56:23.881230+00:00",
+          "source_seconds": 8.897592
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work using Transformer self-attention to model relationships among image patches or visual tokens, providing evidence for the global relation-modeling operation even if the task or method name differs.",
+      "groups": [
+        [
+          "visual tokens",
+          "image patches"
+        ],
+        [
+          "Transformer self-attention"
+        ]
+      ],
+      "verify_on_read": "Check that visual regions, patches, or tokens are jointly processed by Transformer self-attention and that attention relates information across the image; note the input representation and whether attention is global rather than restricted to local neighborhoods.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check that visual regions, patches, or tokens are jointly processed by Transformer self-attention and that attention relates information across the image; note the input representation and whether attention is global rather than restricted to local neighborhoods.",
+          "purpose": "Find work using Transformer self-attention to model relationships among image patches or visual tokens, providing evidence for the global relation-modeling operation even if the task or method name differs.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "b38c302963a452edebb52bea",
+          "query": "(all:\"visual tokens\" OR all:\"image patches\") AND all:\"Transformer self-attention\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22visual+tokens%22+OR+%22image+patches%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22Transformer+self-attention%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:47:59.041110+00:00",
+          "source_finished": "2026-11-29T09:48:06.902557+00:00",
+          "source_seconds": 7.861447
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative image-classification approaches that capture relationships across spatial regions to produce a whole-image prediction, offering a comparable effect without requiring patch-token Transformers.",
+      "groups": [
+        [
+          "image classification"
+        ],
+        [
+          "non-local neural networks",
+          "spatial attention",
+          "global context"
+        ]
+      ],
+      "verify_on_read": "Check that the approach aggregates information across multiple image regions or locations to model spatial or contextual relationships, then produces an image-level class prediction; record how its mechanism differs from patch embedding and global Transformer attention.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check that the approach aggregates information across multiple image regions or locations to model spatial or contextual relationships, then produces an image-level class prediction; record how its mechanism differs from patch embedding and global Transformer attention.",
+          "purpose": "Find alternative image-classification approaches that capture relationships across spatial regions to produce a whole-image prediction, offering a comparable effect without requiring patch-token Transformers.",
+          "trigger": "primary",
+          "hits": [
+            "2008.00542",
+            "2007.15897",
+            "2005.11977",
+            "2004.07570",
+            "1910.05577",
+            "1909.03834",
+            "1907.11824",
+            "1905.02793"
+          ],
+          "page_key": "ef895b662410dda54d0ffe9a",
+          "query": "all:\"image classification\" AND (all:\"non-local neural networks\" OR all:\"spatial attention\" OR all:\"global context\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22non-local+neural+networks%22+OR+%22spatial+attention%22+OR+%22global+context%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:28:22.061501+00:00",
+          "source_finished": "2026-11-29T10:28:30.789667+00:00",
+          "source_seconds": 8.728166
+        }
+      ]
+    }
+  ]
+}

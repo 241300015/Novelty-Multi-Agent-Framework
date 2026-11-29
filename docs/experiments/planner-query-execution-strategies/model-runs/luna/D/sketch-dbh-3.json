@@ -1,0 +1,126 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:36:51.157563+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are selecting search groups in advance, before any retrieval. For EACH input route choose exactly one unordered pair of group indices. Prioritize technically informative and searchable conditions for this route's purpose. Use meaning, not just position. Preserve the remaining group's meaning as a verification question for document reading. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier graph-stream partitioning methods that use estimated node degree and high-degree-node tracking to choose a subgraph for each arriving edge, establishing the edge-assignment relationship.\", \"verify_on_read\": \"Check whether the method processes edges online, estimates degrees with Count-Min Sketch or a comparable sketch, maintains high-degree nodes in a min-heap or equivalent structure, and uses these signals to assign edges to partitions.\", \"groups\": [[\"graph stream partitioning\", \"streaming graph partitioning\"], [\"Count-Min Sketch\", \"degree estimation\"], [\"min-heap\", \"high-degree vertices\"]]}, {\"level\": \"similar_mechanism\", \"purpose\": \"Find work on the reusable building block of maintaining approximate frequency or degree estimates and a heavy-hitter set in a stream, regardless of its application, to inform high-frequency-node detection.\", \"verify_on_read\": \"Check the data structure and update procedure: whether a Count-Min Sketch estimates item frequencies or vertex degrees, how candidate heavy hitters are retained or evicted, and whether the method supports streaming updates.\", \"groups\": [[\"Count-Min Sketch\"], [\"heavy hitters\", \"frequent items\"], [\"streaming algorithms\"]]}, {\"level\": \"similar_effect\", \"purpose\": \"Find alternative graph-partitioning or distributed GNN methods that reduce missing neighborhoods, feature-transfer overhead, or edge-load imbalance, establishing comparable training-efficiency effects without requiring the claimed sketch-and-heap approach.\", \"verify_on_read\": \"Check which alternative operation improves the relationship between partition quality and training cost: whether it restores or replicates missing neighborhoods, reduces cross-partition feature communication, or balances edge loads, and how the effect is evaluated.\", \"groups\": [[\"graph partitioning\", \"graph partition\"], [\"distributed graph neural network\", \"distributed GNN\"], [\"communication overhead\", \"load balancing\"]]}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 764,
+    "completion_tokens": 228,
+    "total_tokens": 992,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Search for graph-stream partitioning together with degree estimation and high-degree-node tracking to identify methods that assign arriving edges using these signals.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find streaming graph-partitioning methods that estimate node degrees and use those estimates in edge assignment.\",\"check\":\"Does the method maintain high-degree vertices in a min-heap or an equivalent structure?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Search for streaming heavy-hitter methods that combine Count-Min Sketch with candidate tracking, directly informing high-frequency-node detection.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find methods that pair Count-Min Sketch frequency estimates with heavy-hitter identification.\",\"check\":\"Does the method specifically support streaming updates?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Search distributed GNN work on graph partitioning and communication overhead to find comparable training-efficiency approaches.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find distributed GNN partitioning methods that reduce communication overhead.\",\"check\":\"Does the method address load balancing?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXV5UZv3VpV2sPy3yLhrZ5Ldqsvb",
+    "object": "chat.completion",
+    "created": 1795952211,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Search for graph-stream partitioning together with degree estimation and high-degree-node tracking to identify methods that assign arriving edges using these signals.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find streaming graph-partitioning methods that estimate node degrees and use those estimates in edge assignment.\",\"check\":\"Does the method maintain high-degree vertices in a min-heap or an equivalent structure?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Search for streaming heavy-hitter methods that combine Count-Min Sketch with candidate tracking, directly informing high-frequency-node detection.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find methods that pair Count-Min Sketch frequency estimates with heavy-hitter identification.\",\"check\":\"Does the method specifically support streaming updates?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Search distributed GNN work on graph partitioning and communication overhead to find comparable training-efficiency approaches.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Find distributed GNN partitioning methods that reduce communication overhead.\",\"check\":\"Does the method address load balancing?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 764,
+      "completion_tokens": 228,
+      "total_tokens": 992,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 2.624,
+  "strategy": "D",
+  "case": "sketch-dbh",
+  "rep": 3,
+  "source": "sketch-dbh-B-3.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {},
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "Search for graph-stream partitioning together with degree estimation and high-degree-node tracking to identify methods that assign arriving edges using these signals.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find streaming graph-partitioning methods that estimate node degrees and use those estimates in edge assignment.",
+          "check": "Does the method maintain high-degree vertices in a min-heap or an equivalent structure?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "Search for streaming heavy-hitter methods that combine Count-Min Sketch with candidate tracking, directly informing high-frequency-node detection.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find methods that pair Count-Min Sketch frequency estimates with heavy-hitter identification.",
+          "check": "Does the method specifically support streaming updates?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "Search distributed GNN work on graph partitioning and communication overhead to find comparable training-efficiency approaches.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find distributed GNN partitioning methods that reduce communication overhead.",
+          "check": "Does the method address load balancing?"
+        }
+      ]
+    }
+  ]
+}

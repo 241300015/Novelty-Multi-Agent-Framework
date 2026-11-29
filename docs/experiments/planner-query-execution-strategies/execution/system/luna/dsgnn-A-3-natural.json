@@ -1,0 +1,141 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "dsgnn",
+  "strategy": "A",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/data/plans/dsgnn-A-3.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2301.01404",
+    "2206.08262",
+    "2009.12677",
+    "2001.05724"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and combine sketch-level losses to address topology omitted from each sketch.",
+      "groups": [
+        [
+          "distributed GNN training",
+          "distributed graph neural network"
+        ],
+        [
+          "graph sketching",
+          "graph summarization",
+          "SimHash"
+        ]
+      ],
+      "verify_on_read": "Check whether workers construct multiple graph sketches from assigned subgraphs using pairwise-independent SimHash or a comparable sketching method; whether sketch losses receive learned attention weights; and whether a leader aggregates worker losses, computes gradients, and synchronously updates worker models.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether workers construct multiple graph sketches from assigned subgraphs using pairwise-independent SimHash or a comparable sketching method; whether sketch losses receive learned attention weights; and whether a leader aggregates worker losses, computes gradients, and synchronously updates worker models.",
+          "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and combine sketch-level losses to address topology omitted from each sketch.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "c3db2eb9a16071703f75c7d7",
+          "query": "(all:\"distributed GNN training\" OR all:\"distributed graph neural network\") AND (all:\"graph sketching\" OR all:\"graph summarization\" OR all:\"SimHash\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+GNN+training%22+OR+%22distributed+graph+neural+network%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketching%22+OR+%22graph+summarization%22+OR+%22SimHash%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:41:41.988397+00:00",
+          "source_finished": "2026-11-29T10:41:49.693822+00:00",
+          "source_seconds": 7.705425
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work on the building block of generating graph sketches from graph data with SimHash, regardless of the downstream task, to establish how graph structure is sampled or summarized for mini-batch processing.",
+      "groups": [
+        [
+          "SimHash",
+          "pairwise independent hashing"
+        ],
+        [
+          "graph sketch",
+          "graph sampling",
+          "graph summarization"
+        ]
+      ],
+      "verify_on_read": "Check the object hashed and the sketch-generation procedure, including whether multiple sketches use pairwise-independent SimHash functions, how graph edges or neighborhoods are represented, and whether sketches serve as samples or mini-batches for a graph-learning operation.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check the object hashed and the sketch-generation procedure, including whether multiple sketches use pairwise-independent SimHash functions, how graph edges or neighborhoods are represented, and whether sketches serve as samples or mini-batches for a graph-learning operation.",
+          "purpose": "Find work on the building block of generating graph sketches from graph data with SimHash, regardless of the downstream task, to establish how graph structure is sampled or summarized for mini-batch processing.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "ca718b3513054767255b09f0",
+          "query": "(all:\"SimHash\" OR all:\"pairwise independent hashing\") AND (all:\"graph sketch\" OR all:\"graph sampling\" OR all:\"graph summarization\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22SimHash%22+OR+%22pairwise+independent+hashing%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+sketch%22+OR+%22graph+sampling%22+OR+%22graph+summarization%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:48:54.863917+00:00",
+          "source_finished": "2026-11-29T09:49:02.975593+00:00",
+          "source_seconds": 8.111676
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative methods that combine losses or predictions from multiple graph views or subgraphs to compensate for information lost when each view omits part of the original graph topology.",
+      "groups": [
+        [
+          "graph attention",
+          "attention-based aggregation"
+        ],
+        [
+          "multi-view learning",
+          "subgraph learning",
+          "graph augmentation"
+        ]
+      ],
+      "verify_on_read": "Check whether the method learns attention weights or another adaptive weighting over view-specific losses or predictions, what information is missing from each view, and whether aggregation improves training or prediction by recovering complementary structural information.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "Check whether the method learns attention weights or another adaptive weighting over view-specific losses or predictions, what information is missing from each view, and whether aggregation improves training or prediction by recovering complementary structural information.",
+          "purpose": "Find alternative methods that combine losses or predictions from multiple graph views or subgraphs to compensate for information lost when each view omits part of the original graph topology.",
+          "trigger": "primary",
+          "hits": [
+            "2301.01404",
+            "2206.08262",
+            "2009.12677",
+            "2001.05724"
+          ],
+          "page_key": "3b9b8b31d1b8c94747f8f08b",
+          "query": "(all:\"graph attention\" OR all:\"attention-based aggregation\") AND (all:\"multi-view learning\" OR all:\"subgraph learning\" OR all:\"graph augmentation\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+attention%22+OR+%22attention-based+aggregation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22multi-view+learning%22+OR+%22subgraph+learning%22+OR+%22graph+augmentation%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:43:33.719393+00:00",
+          "source_finished": "2026-11-29T10:43:41.947257+00:00",
+          "source_seconds": 8.227864
+        }
+      ]
+    }
+  ]
+}

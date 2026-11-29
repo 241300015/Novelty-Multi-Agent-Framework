@@ -1,0 +1,80 @@
+{
+  "cohort": "fixed",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "D",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "decision_abort",
+  "decision_valid": false,
+  "planner_source": "../planner-group-ablation/local-data/plans/dev-01-B-3.json",
+  "decision_source": "model-runs/qwen/D/dev-01-3.json",
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Cutting images into fixed-size patches and using linear mapping to convert patches into tokens for image classification.",
+      "groups": [
+        [
+          "image patching",
+          "cutting images"
+        ],
+        [
+          "tokenization",
+          "linear mapping"
+        ],
+        [
+          "transformer model",
+          "global self-attention"
+        ]
+      ],
+      "verify_on_read": "image patching, tokenization, transformer model, image classification",
+      "alternatives": [],
+      "queries": []
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Using self-attention mechanisms to model relationships between image patches.",
+      "groups": [
+        [
+          "self-attention mechanism",
+          "global self-attention"
+        ],
+        [
+          "image patch relationships",
+          "patch interaction modeling"
+        ],
+        [
+          "transformer architecture",
+          "transformer network"
+        ]
+      ],
+      "verify_on_read": "self-attention mechanism, image patch relationships, transformer architecture",
+      "alternatives": [],
+      "queries": []
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Achieving image classification through patch-based approaches without explicit tokenization.",
+      "groups": [
+        [
+          "patch-based classification",
+          "image classification with patches"
+        ],
+        [
+          "image segmentation",
+          "patch-based image processing"
+        ],
+        [
+          "feature extraction",
+          "patch-level feature learning"
+        ]
+      ],
+      "verify_on_read": "patch-based classification, image segmentation, feature extraction",
+      "alternatives": [],
+      "queries": []
+    }
+  ]
+}

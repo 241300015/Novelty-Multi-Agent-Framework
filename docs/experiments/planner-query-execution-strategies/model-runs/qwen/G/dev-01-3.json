@@ -1,0 +1,81 @@
+{
+  "calls": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T11:35:53.029891+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Cutting images into fixed-size patches and using linear mapping to convert patches into tokens for image classification.\", \"verify_on_read\": \"image patching, tokenization, transformer model, image classification\", \"groups\": [[\"image patching\", \"cutting images\"], [\"tokenization\", \"linear mapping\"], [\"transformer model\", \"global self-attention\"]], \"observed\": {\"query\": \"(all:\\\"image patching\\\" OR all:\\\"cutting images\\\") AND (all:\\\"tokenization\\\" OR all:\\\"linear mapping\\\") AND (all:\\\"transformer model\\\" OR all:\\\"global self-attention\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2020-10-21\"}}, {\"level\": \"similar_mechanism\", \"purpose\": \"Using self-attention mechanisms to model relationships between image patches.\", \"verify_on_read\": \"self-attention mechanism, image patch relationships, transformer architecture\", \"groups\": [[\"self-attention mechanism\", \"global self-attention\"], [\"image patch relationships\", \"patch interaction modeling\"], [\"transformer architecture\", \"transformer network\"]], \"observed\": {\"query\": \"(all:\\\"self-attention mechanism\\\" OR all:\\\"global self-attention\\\") AND (all:\\\"image patch relationships\\\" OR all:\\\"patch interaction modeling\\\") AND (all:\\\"transformer architecture\\\" OR all:\\\"transformer network\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2020-10-21\"}}, {\"level\": \"similar_effect\", \"purpose\": \"Achieving image classification through patch-based approaches without explicit tokenization.\", \"verify_on_read\": \"patch-based classification, image segmentation, feature extraction\", \"groups\": [[\"patch-based classification\", \"image classification with patches\"], [\"image segmentation\", \"patch-based image processing\"], [\"feature extraction\", \"patch-level feature learning\"]], \"observed\": {\"query\": \"(all:\\\"patch-based classification\\\" OR all:\\\"image classification with patches\\\") AND (all:\\\"image segmentation\\\" OR all:\\\"patch-based image processing\\\") AND (all:\\\"feature extraction\\\" OR all:\\\"patch-level feature learning\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2020-10-21\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 821,
+    "total_tokens": 967,
+    "completion_tokens": 146,
+    "prompt_tokens_details": null
+  },
+  "valid": false,
+  "retries": 0,
+  "raw_text": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"The initial query directly addresses the novelty point by mentioning image patching, tokenization, and global self-attention, which are key components of the proposed method. However, it returned no hits, suggesting that the combination of these terms might not be well-indexed together or there are other nuances in the literature that need exploration.\", \"options\": [{\"keep\": [0, 2], \"purpose\": \"Exploring variations in the method where image patching and global self-attention are used but tokenization is not explicitly mentioned.\", \"check\": \"Are there studies that use global self-attention on image patches without tokenization?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-a62b7bf57ed7453e8096f2aec20d8b1c",
+    "object": "chat.completion",
+    "created": 1795952152,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"The initial query directly addresses the novelty point by mentioning image patching, tokenization, and global self-attention, which are key components of the proposed method. However, it returned no hits, suggesting that the combination of these terms might not be well-indexed together or there are other nuances in the literature that need exploration.\", \"options\": [{\"keep\": [0, 2], \"purpose\": \"Exploring variations in the method where image patching and global self-attention are used but tokenization is not explicitly mentioned.\", \"check\": \"Are there studies that use global self-attention on image patches without tokenization?\"}]}]}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 821,
+      "total_tokens": 967,
+      "completion_tokens": 146,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "seconds": 3.467,
+  "strategy": "G",
+  "case": "dev-01",
+  "rep": 3,
+  "source": "dev-01-B-3.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "f16795ef79e500f1504efd15",
+      "sha256": "bfc20f8bd415752bea47aa6e71d3e579bb2114afacf6739694e50b47a8c7a4d1"
+    },
+    "similar_mechanism": {
+      "page": "1d0dac6f69eb0d410a14cfd9",
+      "sha256": "bafd1b5cb8dc83a87a0b9a37ceeb69bc645eeae2036365d45920d2e6c7fcc841"
+    },
+    "similar_effect": {
+      "page": "da883acc3fa2dd9921b81ad5",
+      "sha256": "206e438c8b7267b8d2ce9b54eb066430c628fbda48aef6d0b05f10f8e6f76652"
+    }
+  },
+  "routes": [],
+  "error": {
+    "type": "ValueError",
+    "message": "Must cover all and only the submitted route levels exactly once"
+  }
+}

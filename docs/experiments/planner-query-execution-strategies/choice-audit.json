@@ -1,0 +1,1460 @@
+[
+  {
+    "model": "luna",
+    "case": "dev-01",
+    "rep": 1,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "image tokens",
+        "visual tokens"
+      ],
+      [
+        "global self-attention",
+        "self-attention"
+      ],
+      [
+        "image patches",
+        "image regions"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "tokens and attention define the core, patch/region partly duplicates tokens",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "Prioritize the defining combination of patch-based image regions, token representations, and global self-attention.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for work combining visual tokens with global self-attention, a distinctive mechanism even if the tokens are not explicitly described as image patches.",
+          "check": "Are the tokens formed from fixed-size image patches or regions, and how are they embedded?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dev-01",
+    "rep": 1,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "image classification"
+      ],
+      [
+        "spatial relationships",
+        "region relationships"
+      ],
+      [
+        "non-local neural networks",
+        "relation networks"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "keep image classification and its required relational effect; specific architecture is a check",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "Prioritize whole-image classification and explicit relationships among spatial regions; the mechanism group can verify alternative approaches.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find classification methods that model spatial or region-level relationships, without restricting the search to particular network families.",
+          "check": "Does the method use non-local neural networks or relation networks, and what alternative mechanism models the region relationships?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dev-01",
+    "rep": 2,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "vision transformer"
+      ],
+      [
+        "image classification"
+      ],
+      [
+        "image patches",
+        "patch embeddings"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "vision transformer plus patch representation already anchors domain; classification is a check",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Search for the named Vision Transformer approach together with its image-classification task and patch-based representation.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find Vision Transformer work explicitly applied to image classification.",
+          "check": "Does the method split images into fixed-size patches and linearly project them into tokens?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "dev-01",
+    "rep": 2,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "image patches",
+        "image tokens"
+      ],
+      [
+        "self-attention"
+      ],
+      [
+        "linear projection",
+        "patch embedding"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "patches and attention anchor mechanism; patch projection is a detail",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "Prioritize the core mechanism—patch tokens connected by self-attention—while retaining patch representation as a searchable anchor.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find work combining image patches or image tokens with self-attention, including mechanisms beyond the exact linear-projection implementation.",
+          "check": "Does the method use a linear projection or patch embedding to form its tokens?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dev-01",
+    "rep": 2,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "image classification"
+      ],
+      [
+        "spatial relationships",
+        "region relationships"
+      ],
+      [
+        "non-local neural networks",
+        "graph neural networks"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "retrieving comparable spatial relations need not specify one architecture",
+    "chosen_omit": 1,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "Search for image classification methods that model relationships among spatial regions, alongside alternative mechanisms that may implement this effect.",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find classification work using non-local or graph-based methods to model relationships across image regions.",
+          "check": "Does the method explicitly model spatial or region relationships to produce an image-level classification?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "dev-01",
+    "rep": 3,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "Vision Transformer",
+        "ViT"
+      ],
+      [
+        "image classification"
+      ],
+      [
+        "image patches",
+        "patch embeddings"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "ViT and patch embedding identify a method; classify suitability at reading",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Search for the named Vision Transformer approach together with its image-classification task and patch-token representation.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find ViT work explicitly applied to image classification.",
+          "check": "Does the method form tokens from fixed-size image patches and use Transformer self-attention for image-level prediction?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "dev-01",
+    "rep": 3,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "image patches",
+        "patch tokens"
+      ],
+      [
+        "self-attention"
+      ],
+      [
+        "Transformer encoder",
+        "global attention"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "self-attention and encoder/global attention partially overlap",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "Pair patch-token representation with self-attention to find work sharing the core mechanism, regardless of model label or downstream task.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find methods that represent image patches as tokens and relate them through self-attention.",
+          "check": "Does attention operate globally across image tokens, as opposed to only locally or within windows?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dev-01",
+    "rep": 3,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "image classification"
+      ],
+      [
+        "spatial attention",
+        "non-local neural network"
+      ],
+      [
+        "global context",
+        "long-range dependencies"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "classification with global context targets the effect across mechanisms",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "Pair image classification with spatial attention to find alternative mechanisms for relating image regions in whole-image prediction.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find classification methods using spatial attention or non-local operations to aggregate information across regions.",
+          "check": "Does the method capture global context or long-range dependencies among regions for image-level classification?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dev-02",
+    "rep": 1,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "low-rank adaptation",
+        "LoRA"
+      ],
+      [
+        "pretrained language models"
+      ],
+      [
+        "frozen weights",
+        "weight update"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "low rank + pretrained language models captures operation and domain",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Pair the distinctive LoRA/low-rank adaptation terminology with pretrained language models to find direct prior work in the relevant model setting.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for LoRA or low-rank adaptation applied to pretrained language models.",
+          "check": "Does the document explicitly freeze the original weights and learn a low-rank weight update?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dev-02",
+    "rep": 2,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "low-rank adaptation"
+      ],
+      [
+        "frozen pretrained weights",
+        "Transformer"
+      ],
+      [
+        "linear projection",
+        "weight update"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "freeze/base restriction matters more than the specific projection layer",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Search for the defining low-rank adaptation method together with frozen pretrained weights and Transformer context.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find work on low-rank adaptation of Transformers that freezes pretrained weights.",
+          "check": "Does the document specify a linear projection weight update?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dev-02",
+    "rep": 3,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "low-rank adaptation"
+      ],
+      [
+        "pretrained language models"
+      ],
+      [
+        "frozen weights",
+        "linear projections"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "frozen weights and linear projections are different alternatives in the same group",
+    "judgment": "未决策"
+  },
+  {
+    "model": "luna",
+    "case": "dsgnn",
+    "rep": 1,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "distributed graph neural network training",
+        "distributed GNN training"
+      ],
+      [
+        "graph partitioning",
+        "subgraph sampling"
+      ],
+      [
+        "synchronous parameter update",
+        "gradient aggregation"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "retain distributed GNN and graph partitioning; sync is an execution detail",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Prioritize distributed GNN training and graph partitioning, the core framework and worker-assignment setup; retain synchronization as a document-reading check.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for distributed GNN training frameworks that assign graph partitions or subgraphs to workers.",
+          "check": "Does the method aggregate gradients or losses and synchronously update or broadcast model parameters?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dsgnn",
+    "rep": 1,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "graph sketching",
+        "graph sketches",
+        "graph summarization"
+      ],
+      [
+        "SimHash",
+        "locality-sensitive hashing"
+      ],
+      [
+        "mini-batch training",
+        "graph neural network"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "connect sketch to GNN or minibatch; the particular hash narrows a mechanism route",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "Pair graph sketching with SimHash to target the distinctive sketch-generation mechanism; retain mini-batch use for verification.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find methods that construct graph sketches using SimHash or related locality-sensitive hashing.",
+          "check": "Are multiple sketches used as training samples or mini-batches?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "dsgnn",
+    "rep": 1,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "attention-based loss aggregation",
+        "loss weighting"
+      ],
+      [
+        "sampled subgraphs",
+        "graph sampling"
+      ],
+      [
+        "topology preservation",
+        "structural information"
+      ]
+    ],
+    "reference_omit": 0,
+    "reference_reason": "keep graph sampling and structural preservation to find alternative means of achieving the effect",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "Pair adaptive loss weighting with sampled subgraphs to find methods addressing sample-specific training on incomplete graph context; retain topology preservation as a verification question.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for loss weighting or aggregation methods applied to sampled subgraphs.",
+          "check": "Does the method preserve or compensate for topology or structural information missing from the samples?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "dsgnn",
+    "rep": 2,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "distributed GNN training",
+        "distributed graph neural network"
+      ],
+      [
+        "graph sketch",
+        "graph summarization"
+      ],
+      [
+        "attention-based loss aggregation",
+        "graph sketch mini-batch"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "distributed GNN plus sketch identifies system family; loss aggregation is a check",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Search for distributed GNN training tied to graph sketches and sketch-level mini-batch or attention-based loss aggregation, the most distinctive combination in the claim.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find distributed GNN training work that uses graph sketches or graph summarization as part of its training approach.",
+          "check": "Do workers use attention weights to aggregate per-sketch losses and compensate for topology omitted from each sketch?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dsgnn",
+    "rep": 2,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "distributed GNN training",
+        "distributed graph neural network"
+      ],
+      [
+        "synchronous SGD",
+        "synchronous parameter update"
+      ],
+      [
+        "parameter server",
+        "leader-worker architecture"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "distributed GNN and sync identify comparable training behavior; server topology is optional",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "Search for distributed GNN training with synchronous updates and leader-worker or parameter-server coordination, which captures the claimed coordination effect.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find distributed GNN methods that synchronously update a shared model across nodes.",
+          "check": "Does the method use a parameter server or leader-worker architecture to coordinate workers?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dsgnn",
+    "rep": 3,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "distributed GNN training",
+        "distributed graph neural network"
+      ],
+      [
+        "graph sketch",
+        "graph summarization"
+      ],
+      [
+        "attention-based loss aggregation",
+        "graph mini-batch training"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "distributed graph training + sketch defines main combination",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Pair distributed GNN training with graph sketches to target frameworks combining the same training setting and sketch-based mini-batches.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for distributed GNN systems that train on graph sketches or summaries, a focused route to direct framework precedents.",
+          "check": "Do workers use attention-weighted aggregation of sketch-level losses to compensate for topology missing from the original graph?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "dsgnn",
+    "rep": 3,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "SimHash",
+        "locality-sensitive hashing"
+      ],
+      [
+        "pairwise independent hash",
+        "pairwise-independent hashing"
+      ],
+      [
+        "graph sketch",
+        "graph sampling"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "sketch/sampling anchors the graph and hashing anchors the operation; independence is a detail",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "Pair the specific hash family with graph sketches to find technically relevant sketch-generation methods without requiring a distributed-training application.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for graph-sketch methods using SimHash or locality-sensitive hashing with pairwise-independent hash functions.",
+          "check": "Are the resulting sketches used as graph samples, and what graph objects or features are sketched?"
+        }
+      ]
+    },
+    "judgment": "欠妥"
+  },
+  {
+    "model": "luna",
+    "case": "dsgnn",
+    "rep": 3,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "distributed graph learning",
+        "distributed GNN training"
+      ],
+      [
+        "graph partitioning",
+        "subgraph training"
+      ],
+      [
+        "cross-partition dependencies",
+        "boundary information"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "distributed GNN and boundary information target a distinctive effect",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "Pair distributed graph training with partitioning and subgraph training to find methods addressing topology loss in the same training context.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for distributed training over partitioned subgraphs, where missing cross-partition structure may affect learning.",
+          "check": "Does the method explicitly preserve or recover cross-partition dependencies or boundary information during training?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "sketch-dbh",
+    "rep": 1,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "graph stream partitioning",
+        "streaming graph partitioning"
+      ],
+      [
+        "Count-Min Sketch",
+        "degree estimation"
+      ],
+      [
+        "min-heap",
+        "high-degree vertices"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "stream partitioning and degree estimation anchor method; heap is an implementation",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Combine the target task with its distinctive degree-estimation and high-degree-node tracking mechanisms to find direct algorithmic precedents.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for graph-stream partitioning methods that use Count-Min Sketch or degree estimation to guide edge assignment.",
+          "check": "Does the method maintain a min-heap or another structure for high-degree vertices, and does it address missing neighborhoods or edge-load imbalance?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "sketch-dbh",
+    "rep": 1,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "Count-Min Sketch"
+      ],
+      [
+        "heavy hitters",
+        "frequent items"
+      ],
+      [
+        "streaming graph",
+        "graph stream"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "frequency estimator and heavy hitters are a portable mechanism outside graph streams",
+    "chosen_omit": 1,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "Pair the sketch mechanism with the streaming-graph setting to find reusable degree or frequency-estimation techniques.",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for Count-Min Sketch methods applied to streaming graphs, including degree or frequency estimation.",
+          "check": "Does the method identify or maintain heavy hitters, and how does it update and query those candidates?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "sketch-dbh",
+    "rep": 1,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "graph partitioning",
+        "graph partition"
+      ],
+      [
+        "edge cut",
+        "communication cost"
+      ],
+      [
+        "load balancing",
+        "distributed graph training"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "partitioning + communication cost identifies an effect independent of training framework",
+    "chosen_omit": 1,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "Pair partitioning with load balancing and distributed training to target approaches addressing the same training and balance outcomes.",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for graph-partitioning approaches that improve load balance or distributed graph training.",
+          "check": "Does the approach reduce edge cut, communication cost, or feature movement, and how does it assign vertices or edges?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "sketch-dbh",
+    "rep": 2,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "graph stream partitioning"
+      ],
+      [
+        "Count-Min Sketch",
+        "degree estimation"
+      ],
+      [
+        "min-heap",
+        "high-degree vertices"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "stream partitioning + estimator identifies method",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Search the core graph-stream partitioning setting together with the distinctive degree-estimation mechanism to find online edge-assignment precedents.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find graph-stream partitioning methods that use Count-Min Sketch or degree estimation to assign arriving edges to subgraphs.",
+          "check": "Does the method track high-degree vertices with a structure such as a min-heap, and does that tracking guide online edge assignment?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "sketch-dbh",
+    "rep": 2,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "Count-Min Sketch"
+      ],
+      [
+        "heavy hitters",
+        "frequent items"
+      ],
+      [
+        "graph stream",
+        "degree estimation"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "Count-Min and heavy hitters capture portable frequency identification",
+    "chosen_omit": 1,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "Pair the graph-stream context with degree estimation to locate streaming methods that maintain node degrees, including those not explicitly framed as heavy-hitter algorithms.",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Find graph-stream methods that estimate node degrees, potentially using Count-Min Sketch, and identify high-degree nodes.",
+          "check": "Does the method use a heavy-hitter or frequent-item mechanism to select or track high-degree nodes?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "sketch-dbh",
+    "rep": 2,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "graph partitioning"
+      ],
+      [
+        "distributed graph training",
+        "graph neural network training"
+      ],
+      [
+        "communication overhead",
+        "load balancing"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "partitioning and comm/balance capture effect; GNN training is context",
+    "chosen_omit": 0,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "Combine distributed graph training with communication and load-balance outcomes to find methods addressing the downstream partitioning costs.",
+      "options": [
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Find distributed graph-training methods that reduce communication overhead or improve load balancing.",
+          "check": "Does the method specifically use graph partitioning, and does it restore missing neighborhoods or edges?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "luna",
+    "case": "sketch-dbh",
+    "rep": 3,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "graph stream partitioning",
+        "streaming graph partitioning"
+      ],
+      [
+        "Count-Min Sketch",
+        "degree estimation"
+      ],
+      [
+        "min-heap",
+        "high-degree vertices"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "heap is a detail of a degree-guided partitioner",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "Search for graph-stream partitioning together with degree estimation and high-degree-node tracking to identify methods that assign arriving edges using these signals.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find streaming graph-partitioning methods that estimate node degrees and use those estimates in edge assignment.",
+          "check": "Does the method maintain high-degree vertices in a min-heap or an equivalent structure?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "sketch-dbh",
+    "rep": 3,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "Count-Min Sketch"
+      ],
+      [
+        "heavy hitters",
+        "frequent items"
+      ],
+      [
+        "streaming algorithms"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "streaming algorithm partly restates sketch context",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "Search for streaming heavy-hitter methods that combine Count-Min Sketch with candidate tracking, directly informing high-frequency-node detection.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find methods that pair Count-Min Sketch frequency estimates with heavy-hitter identification.",
+          "check": "Does the method specifically support streaming updates?"
+        }
+      ]
+    },
+    "judgment": "合理"
+  },
+  {
+    "model": "luna",
+    "case": "sketch-dbh",
+    "rep": 3,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "graph partitioning",
+        "graph partition"
+      ],
+      [
+        "distributed graph neural network",
+        "distributed GNN"
+      ],
+      [
+        "communication overhead",
+        "load balancing"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "partitioning + communication/balance captures effect across applications",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "Search distributed GNN work on graph partitioning and communication overhead to find comparable training-efficiency approaches.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Find distributed GNN partitioning methods that reduce communication overhead.",
+          "check": "Does the method address load balancing?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "qwen",
+    "case": "dev-01",
+    "rep": 1,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "image patching",
+        "fixed-size blocks"
+      ],
+      [
+        "global self-attention",
+        "Transformer"
+      ],
+      [
+        "image classification"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "image patching plus transformer is technically distinctive; classify at reading",
+    "judgment": "未决策"
+  },
+  {
+    "model": "qwen",
+    "case": "dev-01",
+    "rep": 1,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "self-attention mechanism",
+        "multi-head attention"
+      ],
+      [
+        "deep learning",
+        "neural networks"
+      ],
+      [
+        "image processing",
+        "feature extraction"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "generic deep learning adds less than an operation and image domain",
+    "judgment": "未决策"
+  },
+  {
+    "model": "qwen",
+    "case": "dev-01",
+    "rep": 1,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "spatial relationship modeling",
+        "local self-attention"
+      ],
+      [
+        "image patches",
+        "patch embedding"
+      ],
+      [
+        "convolutional neural networks",
+        "CNN"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "spatial relationship modeling + patches anchors effect across architectures",
+    "judgment": "未决策"
+  },
+  {
+    "model": "qwen",
+    "case": "dev-01",
+    "rep": 2,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "image cutting",
+        "image segmentation"
+      ],
+      [
+        "fixed-size patches",
+        "patches of fixed size"
+      ],
+      [
+        "token mapping",
+        "patch embedding"
+      ]
+    ],
+    "reference_omit": 0,
+    "reference_reason": "patches and embedding retain input and transform; segmentation can be misleading",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "直接寻找与查新点技术方案一致的研究，确保找到的相关文献最接近目标创新点。",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "寻找直接将图像切分成固定大小的块并使用自注意力机制进行建模的研究。",
+          "check": "Are the images directly segmented into fixed-size patches and then mapped into tokens using self-attention mechanisms?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "qwen",
+    "case": "dev-01",
+    "rep": 2,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "self-attention mechanism",
+        "global self-attention"
+      ],
+      [
+        "patch-based modeling",
+        "patch-level modeling"
+      ],
+      [
+        "image patch relationships",
+        "inter-patch relationships"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "self attention and inter-patch relationships are more specific than patch-based modeling",
+    "chosen_omit": 0,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "识别使用相似机制（如自注意力机制）来建模图像块间关系的研究，以扩展对现有技术的理解。",
+      "options": [
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "识别使用自注意力机制在块级别上进行图像关系建模的研究。",
+          "check": "Do the studies use self-attention mechanisms for patch-level modeling of image relationships?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "qwen",
+    "case": "dev-01",
+    "rep": 2,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "whole-image classification",
+        "full-image classification"
+      ],
+      [
+        "patch-based classification",
+        "classification based on patches"
+      ],
+      [
+        "multi-scale feature extraction",
+        "feature extraction across scales"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "global and patch classification jointly define the comparable outcome",
+    "chosen_omit": 1,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "定位通过不同方法实现类似整体图像分类效果的研究，以了解可能的技术替代方案。",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "寻找通过不同的方法实现整体图像分类的研究，这些方法可能不依赖于特定的图像分割和嵌入技术。",
+          "check": "How do the studies achieve whole-image classification differently from the proposed method?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "qwen",
+    "case": "dev-01",
+    "rep": 3,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "image patching",
+        "cutting images"
+      ],
+      [
+        "tokenization",
+        "linear mapping"
+      ],
+      [
+        "transformer model",
+        "global self-attention"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "image patching and self attention are distinctive; linear mapping is a detail",
+    "judgment": "未决策"
+  },
+  {
+    "model": "qwen",
+    "case": "dev-01",
+    "rep": 3,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "self-attention mechanism",
+        "global self-attention"
+      ],
+      [
+        "image patch relationships",
+        "patch interaction modeling"
+      ],
+      [
+        "transformer architecture",
+        "transformer network"
+      ]
+    ],
+    "reference_omit": 2,
+    "reference_reason": "transformer mostly duplicates self-attention for this mechanism route",
+    "judgment": "未决策"
+  },
+  {
+    "model": "qwen",
+    "case": "dev-01",
+    "rep": 3,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "patch-based classification",
+        "image classification with patches"
+      ],
+      [
+        "image segmentation",
+        "patch-based image processing"
+      ],
+      [
+        "feature extraction",
+        "patch-level feature learning"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "patch-based classification and feature learning capture effect; segmentation conflates tasks",
+    "judgment": "未决策"
+  },
+  {
+    "model": "qwen",
+    "case": "sketch-dbh",
+    "rep": 1,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "Count-Min Sketch AND node-degree estimation"
+      ],
+      [
+        "high-frequency nodes AND min-heap"
+      ],
+      [
+        "graph stream processing AND edge-partitioning"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "retain stream partitioning and degree estimation; heap is an implementation detail",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "The query focuses on finding direct precedents that use Count-Min Sketch for node-degree estimation and maintain high-frequency nodes in a min-heap, which are key features of the Sketch-DBH algorithm.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "To identify algorithms that employ Count-Min Sketch for node-degree estimation and utilize a min-heap for managing high-frequency nodes.",
+          "check": "What data structures do these algorithms use to store node-degree information and manage high-frequency nodes?"
+        }
+      ]
+    },
+    "judgment": "欠妥"
+  },
+  {
+    "model": "qwen",
+    "case": "sketch-dbh",
+    "rep": 2,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "Count-Min Sketch AND node-degree estimation"
+      ],
+      [
+        "min-heap AND high-frequency nodes"
+      ],
+      [
+        "graph stream processing AND edge-partitioning"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "retain partitioning + estimator",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "This route focuses on the core technical features related to storing node-degree information and managing high-frequency nodes, which are crucial for understanding the novelty point.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "To identify algorithms that use similar techniques for node-degree estimation and maintaining high-frequency nodes.",
+          "check": "What data structure is used alongside Count-Min Sketch for node-degree estimation?"
+        }
+      ]
+    },
+    "judgment": "欠妥"
+  },
+  {
+    "model": "qwen",
+    "case": "sketch-dbh",
+    "rep": 3,
+    "level": "direct_precedent",
+    "groups": [
+      [
+        "Count-Min Sketch AND node-degree estimation"
+      ],
+      [
+        "high-frequency nodes AND min-heap"
+      ],
+      [
+        "graph stream processing AND edge-partitioning"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "retain partitioning + estimator",
+    "chosen_omit": 2,
+    "decision": {
+      "level": "direct_precedent",
+      "reason": "This route focuses on finding direct precedents that use Count-Min Sketch for node-degree estimation and maintain high-frequency nodes in a min-heap, which are key features of the Sketch-DBH algorithm.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.",
+          "check": "What data structures are used to store node-degree estimates and manage high-frequency nodes in other graph stream processing algorithms?"
+        }
+      ]
+    },
+    "judgment": "欠妥"
+  },
+  {
+    "model": "qwen",
+    "case": "sketch-dbh",
+    "rep": 3,
+    "level": "similar_mechanism",
+    "groups": [
+      [
+        "approximate counting AND node degree"
+      ],
+      [
+        "graph stream AND dynamic graph"
+      ],
+      [
+        "sketching technique AND node degree"
+      ]
+    ],
+    "reference_omit": 0,
+    "reference_reason": "dynamic graphs and sketch-based degree estimation capture the mechanism",
+    "chosen_omit": 1,
+    "decision": {
+      "level": "similar_mechanism",
+      "reason": "This route aims to identify similar mechanisms, specifically those that use approximate counting methods for node degrees in graph stream processing, which is relevant to the Sketch-DBH algorithm’s approach.",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "To identify techniques that use approximate counting methods for node degrees in graph stream processing.",
+          "check": "Which sketching techniques are employed for node degree estimation in graph stream processing?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  },
+  {
+    "model": "qwen",
+    "case": "sketch-dbh",
+    "rep": 3,
+    "level": "similar_effect",
+    "groups": [
+      [
+        "edge-load imbalance AND graph stream"
+      ],
+      [
+        "missing neighborhoods AND graph stream"
+      ],
+      [
+        "edge restoration AND high-frequency nodes"
+      ]
+    ],
+    "reference_omit": 1,
+    "reference_reason": "load balance and targeted edge restoration capture intended effects; neighborhood loss describes motivation",
+    "chosen_omit": 0,
+    "decision": {
+      "level": "similar_effect",
+      "reason": "This route seeks to explore methods that have similar effects to the Sketch-DBH algorithm, particularly those that address edge-load imbalance and missing neighborhoods, which are critical for its performance.",
+      "options": [
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "To explore methods that address edge-load imbalance and missing neighborhoods in graph stream processing.",
+          "check": "How do other algorithms handle edge-load imbalance and missing neighborhoods in graph stream optimization?"
+        }
+      ]
+    },
+    "judgment": "有取舍"
+  }
+]

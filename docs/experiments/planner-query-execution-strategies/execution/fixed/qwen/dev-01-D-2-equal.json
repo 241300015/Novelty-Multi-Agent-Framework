@@ -1,0 +1,146 @@
+{
+  "cohort": "fixed",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "D",
+  "rep": 2,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": true,
+  "planner_source": "../planner-group-ablation/local-data/plans/dev-01-B-2.json",
+  "decision_source": "model-runs/qwen/D/dev-01-2.json",
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "To find studies that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.",
+      "groups": [
+        [
+          "image cutting",
+          "image segmentation"
+        ],
+        [
+          "fixed-size patches",
+          "patches of fixed size"
+        ],
+        [
+          "token mapping",
+          "patch embedding"
+        ]
+      ],
+      "verify_on_read": "image cutting, fixed-size patches, token mapping, self-attention mechanism",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Are the images directly segmented into fixed-size patches and then mapped into tokens using self-attention mechanisms?",
+          "purpose": "寻找直接将图像切分成固定大小的块并使用自注意力机制进行建模的研究。",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "0ebade6ce335a823cd752e83",
+          "query": "(all:\"image cutting\" OR all:\"image segmentation\") AND (all:\"fixed-size patches\" OR all:\"patches of fixed size\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+cutting%22+OR+%22image+segmentation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22fixed-size+patches%22+OR+%22patches+of+fixed+size%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:04:54.953641+00:00",
+          "source_finished": "2026-11-29T10:05:02.974145+00:00",
+          "source_seconds": 8.020504
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "To identify works that perform a comparable technical operation of modeling relationships between image patches using self-attention mechanisms.",
+      "groups": [
+        [
+          "self-attention mechanism",
+          "global self-attention"
+        ],
+        [
+          "patch-based modeling",
+          "patch-level modeling"
+        ],
+        [
+          "image patch relationships",
+          "inter-patch relationships"
+        ]
+      ],
+      "verify_on_read": "self-attention mechanism, patch-based modeling, image patch relationships",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "Do the studies use self-attention mechanisms for patch-level modeling of image relationships?",
+          "purpose": "识别使用自注意力机制在块级别上进行图像关系建模的研究。",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "5428902b1924dcccc1baad6c",
+          "query": "(all:\"patch-based modeling\" OR all:\"patch-level modeling\") AND (all:\"image patch relationships\" OR all:\"inter-patch relationships\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22patch-based+modeling%22+OR+%22patch-level+modeling%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patch+relationships%22+OR+%22inter-patch+relationships%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:44:45.721746+00:00",
+          "source_finished": "2026-11-29T10:44:53.801722+00:00",
+          "source_seconds": 8.079976
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "To locate papers that achieve a comparable effect of whole-image classification through different approaches.",
+      "groups": [
+        [
+          "whole-image classification",
+          "full-image classification"
+        ],
+        [
+          "patch-based classification",
+          "classification based on patches"
+        ],
+        [
+          "multi-scale feature extraction",
+          "feature extraction across scales"
+        ]
+      ],
+      "verify_on_read": "whole-image classification, patch-based classification, multi-scale feature extraction",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "How do the studies achieve whole-image classification differently from the proposed method?",
+          "purpose": "寻找通过不同的方法实现整体图像分类的研究，这些方法可能不依赖于特定的图像分割和嵌入技术。",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "f56f581add097cb6a32a260d",
+          "query": "(all:\"whole-image classification\" OR all:\"full-image classification\") AND (all:\"multi-scale feature extraction\" OR all:\"feature extraction across scales\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22whole-image+classification%22+OR+%22full-image+classification%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22multi-scale+feature+extraction%22+OR+%22feature+extraction+across+scales%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:47:18.694761+00:00",
+          "source_finished": "2026-11-29T10:47:25.844149+00:00",
+          "source_seconds": 7.149388
+        }
+      ]
+    }
+  ]
+}

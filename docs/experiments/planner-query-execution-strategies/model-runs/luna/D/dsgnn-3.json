@@ -1,0 +1,126 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:36:47.587962+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are selecting search groups in advance, before any retrieval. For EACH input route choose exactly one unordered pair of group indices. Prioritize technically informative and searchable conditions for this route's purpose. Use meaning, not just position. Preserve the remaining group's meaning as a verification question for document reading. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph sketches or summaries as mini-batches, and combine sketch-level losses to address information lost from the original graph.\", \"verify_on_read\": \"Check whether workers construct multiple graph sketches from assigned subgraphs, whether sketches are used as GNN training batches, and whether learned attention weights aggregate their losses to compensate for missing topology. Confirm the leader-worker arrangement and the timing of loss aggregation.\", \"groups\": [[\"distributed GNN training\", \"distributed graph neural network\"], [\"graph sketch\", \"graph summarization\"], [\"attention-based loss aggregation\", \"graph mini-batch training\"]]}, {\"level\": \"similar_mechanism\", \"purpose\": \"Find work on the building block of generating graph sketches with pairwise-independent SimHash and using those sketches as samples, even when the work addresses a different task from distributed GNN training.\", \"verify_on_read\": \"Check the sketch-generation procedure, including whether SimHash or locality-sensitive hashing uses pairwise-independent hash functions, what graph objects or features are sketched, and how the resulting sketches are sampled or used. Do not require a distributed-training application.\", \"groups\": [[\"SimHash\", \"locality-sensitive hashing\"], [\"pairwise independent hash\", \"pairwise-independent hashing\"], [\"graph sketch\", \"graph sampling\"]]}, {\"level\": \"similar_effect\", \"purpose\": \"Find alternative distributed graph-training methods that preserve or recover useful original-graph topology across partitioned subgraphs, reducing the training impact of missing cross-partition structure.\", \"verify_on_read\": \"Check what information is lost at graph partitions, how the method restores or approximates cross-partition dependencies during training, and whether this improves model training compared with isolated subgraph training. Note whether it uses a mechanism distinct from attention-weighted sketch-loss aggregation.\", \"groups\": [[\"distributed graph learning\", \"distributed GNN training\"], [\"graph partitioning\", \"subgraph training\"], [\"cross-partition dependencies\", \"boundary information\"]]}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 825,
+    "completion_tokens": 269,
+    "total_tokens": 1094,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Pair distributed GNN training with graph sketches to target frameworks combining the same training setting and sketch-based mini-batches.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for distributed GNN systems that train on graph sketches or summaries, a focused route to direct framework precedents.\",\"check\":\"Do workers use attention-weighted aggregation of sketch-level losses to compensate for topology missing from the original graph?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Pair the specific hash family with graph sketches to find technically relevant sketch-generation methods without requiring a distributed-training application.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for graph-sketch methods using SimHash or locality-sensitive hashing with pairwise-independent hash functions.\",\"check\":\"Are the resulting sketches used as graph samples, and what graph objects or features are sketched?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Pair distributed graph training with partitioning and subgraph training to find methods addressing topology loss in the same training context.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for distributed training over partitioned subgraphs, where missing cross-partition structure may affect learning.\",\"check\":\"Does the method explicitly preserve or recover cross-partition dependencies or boundary information during training?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXV2ONP2fyciL150m4r7xzhfkH1z",
+    "object": "chat.completion",
+    "created": 1795952208,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Pair distributed GNN training with graph sketches to target frameworks combining the same training setting and sketch-based mini-batches.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for distributed GNN systems that train on graph sketches or summaries, a focused route to direct framework precedents.\",\"check\":\"Do workers use attention-weighted aggregation of sketch-level losses to compensate for topology missing from the original graph?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Pair the specific hash family with graph sketches to find technically relevant sketch-generation methods without requiring a distributed-training application.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for graph-sketch methods using SimHash or locality-sensitive hashing with pairwise-independent hash functions.\",\"check\":\"Are the resulting sketches used as graph samples, and what graph objects or features are sketched?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Pair distributed graph training with partitioning and subgraph training to find methods addressing topology loss in the same training context.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for distributed training over partitioned subgraphs, where missing cross-partition structure may affect learning.\",\"check\":\"Does the method explicitly preserve or recover cross-partition dependencies or boundary information during training?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 825,
+      "completion_tokens": 269,
+      "total_tokens": 1094,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 4.465,
+  "strategy": "D",
+  "case": "dsgnn",
+  "rep": 3,
+  "source": "dsgnn-B-3.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {},
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "Pair distributed GNN training with graph sketches to target frameworks combining the same training setting and sketch-based mini-batches.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for distributed GNN systems that train on graph sketches or summaries, a focused route to direct framework precedents.",
+          "check": "Do workers use attention-weighted aggregation of sketch-level losses to compensate for topology missing from the original graph?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "Pair the specific hash family with graph sketches to find technically relevant sketch-generation methods without requiring a distributed-training application.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for graph-sketch methods using SimHash or locality-sensitive hashing with pairwise-independent hash functions.",
+          "check": "Are the resulting sketches used as graph samples, and what graph objects or features are sketched?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "Pair distributed graph training with partitioning and subgraph training to find methods addressing topology loss in the same training context.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for distributed training over partitioned subgraphs, where missing cross-partition structure may affect learning.",
+          "check": "Does the method explicitly preserve or recover cross-partition dependencies or boundary information during training?"
+        }
+      ]
+    }
+  ]
+}

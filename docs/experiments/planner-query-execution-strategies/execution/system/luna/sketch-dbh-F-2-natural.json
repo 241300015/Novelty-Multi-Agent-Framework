@@ -1,0 +1,308 @@
+{
+  "cohort": "system",
+  "model": "luna",
+  "case": "sketch-dbh",
+  "strategy": "F",
+  "rep": 2,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "model-runs/luna/F/sketch-dbh-2.json",
+  "decision_source": null,
+  "ranked_ids": [
+    "2110.15669",
+    "2204.00650",
+    "2303.01277",
+    "2102.09384",
+    "2203.14549",
+    "2206.00057",
+    "1902.01543",
+    "2111.02759",
+    "2010.05337",
+    "1711.06608",
+    "1708.07883",
+    "1708.07481",
+    "1511.02586",
+    "1406.7570"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier graph-stream partitioning work that uses approximate node-degree tracking and high-degree-node state to decide where each arriving edge is assigned.",
+      "groups": [
+        [
+          "graph stream",
+          "streaming graph"
+        ],
+        [
+          "Count-Min Sketch"
+        ],
+        [
+          "edge partitioning",
+          "graph partitioning"
+        ]
+      ],
+      "verify_on_read": "Check whether the method processes edges as a stream, estimates node degrees with Count-Min Sketch, maintains high-frequency nodes in a min-heap, and uses degree information in edge-to-subgraph assignment. Confirm the partitioning objective and whether the combination is implemented, not merely cited.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve streaming graph partitioners even if abstracts omit the specific sketch data structure.",
+          "check": "Check for Count-Min Sketch degree estimates and any maintained high-degree-node structure, including a min-heap."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve sketch-based graph partitioning work even if the streaming setting is not named in the abstract.",
+          "check": "Check whether edges arrive incrementally and whether the sketch tracks node degree to guide assignment."
+        }
+      ],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether the method processes edges as a stream, estimates node degrees with Count-Min Sketch, maintains high-frequency nodes in a min-heap, and uses degree information in edge-to-subgraph assignment. Confirm the partitioning objective and whether the combination is implemented, not merely cited.",
+          "purpose": "Find earlier graph-stream partitioning work that uses approximate node-degree tracking and high-degree-node state to decide where each arriving edge is assigned.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "56884fc0cb587e25cb616a9c",
+          "query": "(all:\"graph stream\" OR all:\"streaming graph\") AND all:\"Count-Min Sketch\" AND (all:\"edge partitioning\" OR all:\"graph partitioning\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+stream%22+OR+%22streaming+graph%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22Count-Min+Sketch%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22edge+partitioning%22+OR+%22graph+partitioning%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:42:22.196010+00:00",
+          "source_finished": "2026-11-29T11:42:31.085446+00:00",
+          "source_seconds": 8.889436
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "Check for Count-Min Sketch degree estimates and any maintained high-degree-node structure, including a min-heap.",
+          "purpose": "Retrieve streaming graph partitioners even if abstracts omit the specific sketch data structure.",
+          "trigger": "verified_zero",
+          "hits": [
+            "2110.15669",
+            "2102.09384",
+            "1902.01543",
+            "1711.06608",
+            "1708.07883",
+            "1708.07481",
+            "1511.02586",
+            "1406.7570"
+          ],
+          "page_key": "aba8d461527462feeed0a7a5",
+          "query": "(all:\"graph stream\" OR all:\"streaming graph\") AND (all:\"edge partitioning\" OR all:\"graph partitioning\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+stream%22+OR+%22streaming+graph%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22edge+partitioning%22+OR+%22graph+partitioning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:34:17.560662+00:00",
+          "source_finished": "2026-11-29T09:34:22.183135+00:00",
+          "source_seconds": 4.622473
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find reusable streaming heavy-hitter mechanisms that summarize high-degree graph nodes and support decisions about incoming edges, even when used for a different graph task.",
+      "groups": [
+        [
+          "Count-Min Sketch"
+        ],
+        [
+          "heavy hitters",
+          "frequent items"
+        ],
+        [
+          "graph stream",
+          "streaming graph"
+        ]
+      ],
+      "verify_on_read": "Check the data structure and update procedure: whether Count-Min Sketch estimates node frequencies or degrees, whether a min-heap tracks top or high-frequency nodes, and how estimates or rankings are used as edges arrive. The paper need not perform graph partitioning.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve sketch-based heavy-hitter methods whose abstracts do not specify graph streams.",
+          "check": "Check whether the tracked items are graph nodes and whether updates correspond to streamed edges or node-degree increments."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve graph-stream sketch methods even if they describe degree tracking without using the heavy-hitter label.",
+          "check": "Check whether the method identifies high-frequency nodes and whether it uses a heap or another top-k maintenance structure."
+        }
+      ],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check the data structure and update procedure: whether Count-Min Sketch estimates node frequencies or degrees, whether a min-heap tracks top or high-frequency nodes, and how estimates or rankings are used as edges arrive. The paper need not perform graph partitioning.",
+          "purpose": "Find reusable streaming heavy-hitter mechanisms that summarize high-degree graph nodes and support decisions about incoming edges, even when used for a different graph task.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "1c38f9d3027ac20bc2605bfa",
+          "query": "all:\"Count-Min Sketch\" AND (all:\"heavy hitters\" OR all:\"frequent items\") AND (all:\"graph stream\" OR all:\"streaming graph\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22heavy+hitters%22+OR+%22frequent+items%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22graph+stream%22+OR+%22streaming+graph%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:23:34.299466+00:00",
+          "source_finished": "2026-11-29T10:23:41.687217+00:00",
+          "source_seconds": 7.387751
+        },
+        {
+          "order": 5,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Check whether the tracked items are graph nodes and whether updates correspond to streamed edges or node-degree increments.",
+          "purpose": "Retrieve sketch-based heavy-hitter methods whose abstracts do not specify graph streams.",
+          "trigger": "verified_zero",
+          "hits": [
+            "2204.00650",
+            "2203.14549",
+            "2111.02759"
+          ],
+          "page_key": "460ca852cae8d4ef6d66cbe1",
+          "query": "all:\"Count-Min Sketch\" AND (all:\"heavy hitters\" OR all:\"frequent items\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22heavy+hitters%22+OR+%22frequent+items%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T10:29:04.558720+00:00",
+          "source_finished": "2026-11-29T10:29:11.179815+00:00",
+          "source_seconds": 6.621095
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative graph-training approaches that reduce the effects of partition-induced missing neighborhoods and cross-partition feature transfer, thereby improving training balance or efficiency.",
+      "groups": [
+        [
+          "distributed graph neural network training",
+          "distributed GNN training"
+        ],
+        [
+          "neighbor sampling",
+          "missing neighbors"
+        ],
+        [
+          "communication overhead",
+          "load balancing"
+        ]
+      ],
+      "verify_on_read": "Check whether the approach restores or samples missing neighbors/edges, reduces remote or cross-partition feature communication, or balances edge workload during distributed GNN training. Establish the mechanism and measured effect; it need not use streaming partitioning, Count-Min Sketch, or a min-heap.",
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve distributed GNN methods addressing neighborhood incompleteness even when communication or balancing is not mentioned in the abstract.",
+          "check": "Check whether the method reduces feature-transfer cost or improves edge/workload balance across partitions."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve distributed GNN methods focused on communication and workload balance even if neighborhood repair is not named.",
+          "check": "Check whether the method handles missing cross-partition neighbors or restores/samples their edges during training."
+        }
+      ],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Check whether the approach restores or samples missing neighbors/edges, reduces remote or cross-partition feature communication, or balances edge workload during distributed GNN training. Establish the mechanism and measured effect; it need not use streaming partitioning, Count-Min Sketch, or a min-heap.",
+          "purpose": "Find alternative graph-training approaches that reduce the effects of partition-induced missing neighborhoods and cross-partition feature transfer, thereby improving training balance or efficiency.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "675b50641e9232624c8eb904",
+          "query": "(all:\"distributed graph neural network training\" OR all:\"distributed GNN training\") AND (all:\"neighbor sampling\" OR all:\"missing neighbors\") AND (all:\"communication overhead\" OR all:\"load balancing\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+neural+network+training%22+OR+%22distributed+GNN+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22neighbor+sampling%22+OR+%22missing+neighbors%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22communication+overhead%22+OR+%22load+balancing%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:42:31.086883+00:00",
+          "source_finished": "2026-11-29T11:42:38.062817+00:00",
+          "source_seconds": 6.975934
+        },
+        {
+          "order": 6,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Check whether the method reduces feature-transfer cost or improves edge/workload balance across partitions.",
+          "purpose": "Retrieve distributed GNN methods addressing neighborhood incompleteness even when communication or balancing is not mentioned in the abstract.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "5eb1b6e05c082ca75e45068d",
+          "query": "(all:\"distributed graph neural network training\" OR all:\"distributed GNN training\") AND (all:\"neighbor sampling\" OR all:\"missing neighbors\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+neural+network+training%22+OR+%22distributed+GNN+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22neighbor+sampling%22+OR+%22missing+neighbors%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T11:42:38.064712+00:00",
+          "source_finished": "2026-11-29T11:42:46.028263+00:00",
+          "source_seconds": 7.963551
+        },
+        {
+          "order": 7,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "Check whether the method handles missing cross-partition neighbors or restores/samples their edges during training.",
+          "purpose": "Retrieve distributed GNN methods focused on communication and workload balance even if neighborhood repair is not named.",
+          "trigger": "verified_zero",
+          "hits": [
+            "2303.01277",
+            "2206.00057",
+            "2010.05337"
+          ],
+          "page_key": "cdfad8f3e245e0b111b93a97",
+          "query": "(all:\"distributed graph neural network training\" OR all:\"distributed GNN training\") AND (all:\"communication overhead\" OR all:\"load balancing\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+neural+network+training%22+OR+%22distributed+GNN+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22communication+overhead%22+OR+%22load+balancing%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T11:42:46.028880+00:00",
+          "source_finished": "2026-11-29T11:42:54.249730+00:00",
+          "source_seconds": 8.22085
+        }
+      ]
+    }
+  ]
+}

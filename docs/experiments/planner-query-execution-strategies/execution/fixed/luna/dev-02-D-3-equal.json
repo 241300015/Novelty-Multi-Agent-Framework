@@ -1,0 +1,67 @@
+{
+  "cohort": "fixed",
+  "model": "luna",
+  "case": "dev-02",
+  "strategy": "D",
+  "rep": 3,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "decision_abort",
+  "decision_valid": false,
+  "planner_source": "../planner-group-ablation/data/plans/dev-02-B-3.json",
+  "decision_source": "model-runs/luna/D/dev-02-3.json",
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier work applying low-rank adaptation to pretrained language models by freezing the original weights and adding a trainable low-rank update to Transformer linear projections.",
+      "groups": [
+        [
+          "low-rank adaptation"
+        ],
+        [
+          "pretrained language models"
+        ],
+        [
+          "frozen weights",
+          "linear projections"
+        ]
+      ],
+      "verify_on_read": "Check whether the method keeps the pretrained projection matrix W₀ frozen, learns two factor matrices A and B, and uses W₀ + BA as the effective weight in Transformer projections.",
+      "alternatives": [],
+      "queries": []
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work establishing the underlying operation of representing a weight-matrix update as a product of trainable low-rank factors, regardless of the task or model family.",
+      "groups": [
+        [
+          "low-rank matrix factorization"
+        ],
+        [
+          "weight update",
+          "matrix perturbation"
+        ]
+      ],
+      "verify_on_read": "Check whether a matrix update is parameterized as a product of two lower-dimensional trainable matrices, and whether that product is added to an existing weight matrix; note any rank constraints and whether the base matrix is fixed.",
+      "alternatives": [],
+      "queries": []
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative parameter-efficient methods that reduce the number of trainable parameters while adapting a pretrained language model, providing a comparable adaptation effect through a different operation.",
+      "groups": [
+        [
+          "parameter-efficient fine-tuning"
+        ],
+        [
+          "pretrained language models"
+        ]
+      ],
+      "verify_on_read": "Check whether the method adapts a pretrained language model with fewer trainable parameters than full fine-tuning, and identify whether it changes activations, inserts modules, or otherwise avoids the additive low-rank weight update.",
+      "alternatives": [],
+      "queries": []
+    }
+  ]
+}

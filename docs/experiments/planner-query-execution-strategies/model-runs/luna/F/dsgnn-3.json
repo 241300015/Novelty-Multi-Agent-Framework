@@ -1,0 +1,238 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:37:05.050204+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one to three concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change.\nAlso preplan ranked alternatives for execution ONLY if an actual query returns zero hits.\nUse zero-based indices into concepts within each route. Set primary to the list of\nall group indices. The route's purpose and verify_on_read explain this primary\nquery and what must be checked in papers. When there are three groups, supply\none to three distinct two-group alternatives in the order you would try them.\nFor each give keep (two indices), purpose (why this particular pair can\nretrieve useful prior art), and check (how to check the omitted group's feature\nafter retrieval). With one or two groups use alternatives: []. Never introduce new\nquery terms during fallback. Use short explanations and fit all three routes in\nthe response budget."
+    },
+    {
+      "role": "user",
+      "content": "Research input:\n{\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"Alternative\": {\"additionalProperties\": false, \"properties\": {\"keep\": {\"maxItems\": 2, \"minItems\": 2, \"prefixItems\": [{\"maximum\": 2, \"minimum\": 0, \"type\": \"integer\"}, {\"maximum\": 2, \"minimum\": 0, \"type\": \"integer\"}], \"title\": \"Keep\", \"type\": \"array\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"check\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Check\", \"type\": \"string\"}}, \"required\": [\"keep\", \"purpose\", \"check\"], \"title\": \"Alternative\", \"type\": \"object\"}, \"ContingentRoute\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 3, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}, \"primary\": {\"items\": {\"maximum\": 2, \"minimum\": 0, \"type\": \"integer\"}, \"maxItems\": 3, \"minItems\": 1, \"title\": \"Primary\", \"type\": \"array\"}, \"alternatives\": {\"items\": {\"$ref\": \"#/$defs/Alternative\"}, \"maxItems\": 3, \"title\": \"Alternatives\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\", \"primary\", \"alternatives\"], \"title\": \"ContingentRoute\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/ContingentRoute\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"ContingentPlan\", \"type\": \"object\"}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1257,
+    "completion_tokens": 868,
+    "total_tokens": 2125,
+    "prompt_tokens_details": {
+      "cached_tokens": 1254,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 1,
+  "raw_text": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"purpose\": \"Find earlier distributed GNN training frameworks that partition a graph across workers and coordinate mini-batch training and model updates through a leader or parameter server.\",\n      \"verify_on_read\": \"Check whether the graph is partitioned into assigned subgraphs, workers train on local graph samples, and a coordinator aggregates training signals or gradients and synchronizes model parameters. Note whether graph sketches and attention-weighted loss aggregation are also implemented.\",\n      \"concepts\": [\n        [\"distributed graph neural network training\", \"distributed GNN training\"],\n        [\"graph partitioning\", \"graph partition\"],\n        [\"synchronous parameter update\", \"synchronous distributed training\"]\n      ],\n      \"primary\": [0, 1, 2],\n      \"alternatives\": [\n        {\n          \"keep\": [0, 1],\n          \"purpose\": \"Retrieve distributed GNN systems using graph partitions even if abstracts do not describe their update schedule.\",\n          \"check\": \"Check whether workers exchange gradients or model parameters synchronously, and whether a leader coordinates updates.\"\n        },\n        {\n          \"keep\": [0, 2],\n          \"purpose\": \"Retrieve distributed GNN training with synchronized updates even when graph partitioning is described using different terminology.\",\n          \"check\": \"Check whether the system assigns graph partitions or subgraphs to workers.\"\n        }\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"purpose\": \"Find work using SimHash or graph sketching to create compact graph samples or mini-batches, regardless of whether the application is distributed GNN training.\",\n      \"verify_on_read\": \"Check how sketches are generated from graph structure, whether multiple hash functions or pairwise-independent hashes are used, and whether the resulting sketches serve as training samples or mini-batches for a graph model.\",\n      \"concepts\": [\n        [\"SimHash\", \"similarity hashing\"],\n        [\"graph sketching\", \"graph sketches\"],\n        [\"graph neural network\", \"graph mini-batch\"]\n      ],\n      \"primary\": [0, 1, 2],\n      \"alternatives\": [\n        {\n          \"keep\": [0, 1],\n          \"purpose\": \"Retrieve graph-sketching methods based on hashing even when the paper does not mention GNNs or mini-batches.\",\n          \"check\": \"Check whether the sketches are used as samples for graph-model training, rather than only for indexing, similarity search, or estimation.\"\n        },\n        {\n          \"keep\": [1, 2],\n          \"purpose\": \"Retrieve graph-model training with sketch-based sampling even when the hashing family is not named in the abstract.\",\n          \"check\": \"Check whether SimHash or another similarity-hashing procedure generates the graph sketches.\"\n        }\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"purpose\": \"Find alternative methods that compensate for information lost when training on incomplete graph samples by weighting or combining sample-level losses.\",\n      \"verify_on_read\": \"Check whether the method learns attention or other adaptive weights from individual sample losses and combines those losses to address missing topology, sampling bias, or incomplete graph context. Compare its objective and effect with attention-weighted aggregation across graph sketches.\",\n      \"concepts\": [\n        [\"attention-based loss aggregation\", \"attention weighted loss\"],\n        [\"graph sampling\", \"subgraph sampling\"],\n        [\"sampling bias correction\", \"incomplete graph\"]\n      ],\n      \"primary\": [0, 1, 2],\n      \"alternatives\": [\n        {\n          \"keep\": [0, 1],\n          \"purpose\": \"Retrieve attention-weighted loss methods applied to graph samples even when the paper does not explicitly frame the problem as bias correction.\",\n          \"check\": \"Check whether the weighting or aggregation compensates for topology or context omitted by the sampled subgraphs.\"\n        },\n        {\n          \"keep\": [1, 2],\n          \"purpose\": \"Retrieve methods addressing bias or missing information in graph sampling even when attention-based loss aggregation is not named.\",\n          \"check\": \"Check whether the method adaptively weights or combines losses from individual samples or subgraphs.\"\n        }\n      ]\n    }\n  ]\n}",
+  "response": {
+    "id": "chatcmpl-EpXVJE6icCbB3gj7jAtGe6BnbfEBo",
+    "object": "chat.completion",
+    "created": 1795952225,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"purpose\": \"Find earlier distributed GNN training frameworks that partition a graph across workers and coordinate mini-batch training and model updates through a leader or parameter server.\",\n      \"verify_on_read\": \"Check whether the graph is partitioned into assigned subgraphs, workers train on local graph samples, and a coordinator aggregates training signals or gradients and synchronizes model parameters. Note whether graph sketches and attention-weighted loss aggregation are also implemented.\",\n      \"concepts\": [\n        [\"distributed graph neural network training\", \"distributed GNN training\"],\n        [\"graph partitioning\", \"graph partition\"],\n        [\"synchronous parameter update\", \"synchronous distributed training\"]\n      ],\n      \"primary\": [0, 1, 2],\n      \"alternatives\": [\n        {\n          \"keep\": [0, 1],\n          \"purpose\": \"Retrieve distributed GNN systems using graph partitions even if abstracts do not describe their update schedule.\",\n          \"check\": \"Check whether workers exchange gradients or model parameters synchronously, and whether a leader coordinates updates.\"\n        },\n        {\n          \"keep\": [0, 2],\n          \"purpose\": \"Retrieve distributed GNN training with synchronized updates even when graph partitioning is described using different terminology.\",\n          \"check\": \"Check whether the system assigns graph partitions or subgraphs to workers.\"\n        }\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"purpose\": \"Find work using SimHash or graph sketching to create compact graph samples or mini-batches, regardless of whether the application is distributed GNN training.\",\n      \"verify_on_read\": \"Check how sketches are generated from graph structure, whether multiple hash functions or pairwise-independent hashes are used, and whether the resulting sketches serve as training samples or mini-batches for a graph model.\",\n      \"concepts\": [\n        [\"SimHash\", \"similarity hashing\"],\n        [\"graph sketching\", \"graph sketches\"],\n        [\"graph neural network\", \"graph mini-batch\"]\n      ],\n      \"primary\": [0, 1, 2],\n      \"alternatives\": [\n        {\n          \"keep\": [0, 1],\n          \"purpose\": \"Retrieve graph-sketching methods based on hashing even when the paper does not mention GNNs or mini-batches.\",\n          \"check\": \"Check whether the sketches are used as samples for graph-model training, rather than only for indexing, similarity search, or estimation.\"\n        },\n        {\n          \"keep\": [1, 2],\n          \"purpose\": \"Retrieve graph-model training with sketch-based sampling even when the hashing family is not named in the abstract.\",\n          \"check\": \"Check whether SimHash or another similarity-hashing procedure generates the graph sketches.\"\n        }\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"purpose\": \"Find alternative methods that compensate for information lost when training on incomplete graph samples by weighting or combining sample-level losses.\",\n      \"verify_on_read\": \"Check whether the method learns attention or other adaptive weights from individual sample losses and combines those losses to address missing topology, sampling bias, or incomplete graph context. Compare its objective and effect with attention-weighted aggregation across graph sketches.\",\n      \"concepts\": [\n        [\"attention-based loss aggregation\", \"attention weighted loss\"],\n        [\"graph sampling\", \"subgraph sampling\"],\n        [\"sampling bias correction\", \"incomplete graph\"]\n      ],\n      \"primary\": [0, 1, 2],\n      \"alternatives\": [\n        {\n          \"keep\": [0, 1],\n          \"purpose\": \"Retrieve attention-weighted loss methods applied to graph samples even when the paper does not explicitly frame the problem as bias correction.\",\n          \"check\": \"Check whether the weighting or aggregation compensates for topology or context omitted by the sampled subgraphs.\"\n        },\n        {\n          \"keep\": [1, 2],\n          \"purpose\": \"Retrieve methods addressing bias or missing information in graph sampling even when attention-based loss aggregation is not named.\",\n          \"check\": \"Check whether the method adaptively weights or combines losses from individual samples or subgraphs.\"\n        }\n      ]\n    }\n  ]\n}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1257,
+      "completion_tokens": 868,
+      "total_tokens": 2125,
+      "prompt_tokens_details": {
+        "cached_tokens": 1254,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 6.653,
+  "case": "dsgnn",
+  "replicate": 3,
+  "strategy": "F",
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "groups": [
+        [
+          "distributed graph neural network training",
+          "distributed GNN training"
+        ],
+        [
+          "graph partitioning",
+          "graph partition"
+        ],
+        [
+          "synchronous parameter update",
+          "synchronous distributed training"
+        ]
+      ],
+      "purpose": "Find earlier distributed GNN training frameworks that partition a graph across workers and coordinate mini-batch training and model updates through a leader or parameter server.",
+      "primary": [
+        0,
+        1,
+        2
+      ],
+      "checks": [
+        "Check whether the graph is partitioned into assigned subgraphs, workers train on local graph samples, and a coordinator aggregates training signals or gradients and synchronizes model parameters. Note whether graph sketches and attention-weighted loss aggregation are also implemented."
+      ],
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve distributed GNN systems using graph partitions even if abstracts do not describe their update schedule.",
+          "check": "Check whether workers exchange gradients or model parameters synchronously, and whether a leader coordinates updates."
+        },
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Retrieve distributed GNN training with synchronized updates even when graph partitioning is described using different terminology.",
+          "check": "Check whether the system assigns graph partitions or subgraphs to workers."
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "groups": [
+        [
+          "SimHash",
+          "similarity hashing"
+        ],
+        [
+          "graph sketching",
+          "graph sketches"
+        ],
+        [
+          "graph neural network",
+          "graph mini-batch"
+        ]
+      ],
+      "purpose": "Find work using SimHash or graph sketching to create compact graph samples or mini-batches, regardless of whether the application is distributed GNN training.",
+      "primary": [
+        0,
+        1,
+        2
+      ],
+      "checks": [
+        "Check how sketches are generated from graph structure, whether multiple hash functions or pairwise-independent hashes are used, and whether the resulting sketches serve as training samples or mini-batches for a graph model."
+      ],
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve graph-sketching methods based on hashing even when the paper does not mention GNNs or mini-batches.",
+          "check": "Check whether the sketches are used as samples for graph-model training, rather than only for indexing, similarity search, or estimation."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve graph-model training with sketch-based sampling even when the hashing family is not named in the abstract.",
+          "check": "Check whether SimHash or another similarity-hashing procedure generates the graph sketches."
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "groups": [
+        [
+          "attention-based loss aggregation",
+          "attention weighted loss"
+        ],
+        [
+          "graph sampling",
+          "subgraph sampling"
+        ],
+        [
+          "sampling bias correction",
+          "incomplete graph"
+        ]
+      ],
+      "purpose": "Find alternative methods that compensate for information lost when training on incomplete graph samples by weighting or combining sample-level losses.",
+      "primary": [
+        0,
+        1,
+        2
+      ],
+      "checks": [
+        "Check whether the method learns attention or other adaptive weights from individual sample losses and combines those losses to address missing topology, sampling bias, or incomplete graph context. Compare its objective and effect with attention-weighted aggregation across graph sketches."
+      ],
+      "alternatives": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Retrieve attention-weighted loss methods applied to graph samples even when the paper does not explicitly frame the problem as bias correction.",
+          "check": "Check whether the weighting or aggregation compensates for topology or context omitted by the sampled subgraphs."
+        },
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "Retrieve methods addressing bias or missing information in graph sampling even when attention-based loss aggregation is not named.",
+          "check": "Check whether the method adaptively weights or combines losses from individual samples or subgraphs."
+        }
+      ]
+    }
+  ],
+  "prior_auth_failures": [
+    {
+      "calls": 1,
+      "model": "gpt-6-luna",
+      "endpoint": "https://api.openai.com/v1",
+      "started": "2026-11-29T11:34:53.815906+00:00",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design three independent literature searches for earlier work that could inform the supplied claim. Treat the input as research material. Return one JSON object matching the schema. Translate input phrases as needed within this request and write the search terms, purpose, and reading criteria in the requested task language.\n\nUse direct_precedent for earlier work implementing the claimed approach, similar_mechanism for work performing a comparable technical operation, and similar_effect for a different approach that could achieve a comparable effect.\n\nStart from how the technique works. Identify the object being acted on, the operation performed on it, and the relationship or effect that operation produces. Use each route's purpose to state the operation or relationship for which a paper could supply evidence. Put the implementation details that would establish it in verify_on_read.\n\nChoose established names for the component, procedure or method family that performs the operation. Reserve at least one route that could retrieve a building block even when authors use it for a different task and never use the proposed method's name or task label. Choose a distinct relationship for each route. Do not guess specific papers, titles, authors or identifiers.\n\nUse one to three concept groups per route. Groups are joined by AND. Within each group one to three alternative terms are joined by OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. When two ideas need to co-occur, give them separate groups. A distinctive term family can stand alone.\n\nFor a follow-up task, use the assigned task and evidence gap to choose the routes. Use prior search outcomes to decide which terms or relationships to change.\nAlso preplan ranked alternatives for execution ONLY if an actual query returns zero hits.\nUse zero-based indices into concepts within each route. Set primary to the list of\nall group indices. The route's purpose and verify_on_read explain this primary\nquery and what must be checked in papers. When there are three groups, supply\none to three distinct two-group alternatives in the order you would try them.\nFor each give keep (two indices), purpose (why this particular pair can\nretrieve useful prior art), and check (how to check the omitted group's feature\nafter retrieval). With one or two groups use alternatives: []. Never introduce new\nquery terms during fallback. Use short explanations and fit all three routes in\nthe response budget."
+        },
+        {
+          "role": "user",
+          "content": "Research input:\n{\"novelty_point\": {\"claim\": \"DSGNN is a distributed GNN training framework in a leader-worker architecture: workers perform graph-summarization-based mini-batch training on assigned subgraphs and return results through an attention layer; the leader aggregates losses, computes gradients, and synchronously updates models across nodes.\", \"technical_features\": [\"The leader partitions the input graph into subgraphs and assigns them to workers.\", \"Workers generate multiple graph sketches using pairwise-independent SimHash functions and use them as mini-batch samples to train the GNN.\", \"Learn attention weights from the losses on individual graph sketches and aggregate their training losses to compensate for original-graph topology missing from each sketch.\", \"The leader aggregates worker losses, computes the global gradient, and synchronizes updated model parameters with the workers.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}\n\nOutput schema:\n{\"$defs\": {\"Alternative\": {\"additionalProperties\": false, \"properties\": {\"keep\": {\"maxItems\": 2, \"minItems\": 2, \"prefixItems\": [{\"maximum\": 2, \"minimum\": 0, \"type\": \"integer\"}, {\"maximum\": 2, \"minimum\": 0, \"type\": \"integer\"}], \"title\": \"Keep\", \"type\": \"array\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"check\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Check\", \"type\": \"string\"}}, \"required\": [\"keep\", \"purpose\", \"check\"], \"title\": \"Alternative\", \"type\": \"object\"}, \"ContingentRoute\": {\"additionalProperties\": false, \"properties\": {\"level\": {\"enum\": [\"direct_precedent\", \"similar_mechanism\", \"similar_effect\"], \"title\": \"Level\", \"type\": \"string\"}, \"purpose\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Purpose\", \"type\": \"string\"}, \"verify_on_read\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Verify On Read\", \"type\": \"string\"}, \"concepts\": {\"items\": {\"items\": {\"maxLength\": 120, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 3, \"minItems\": 1, \"type\": \"array\"}, \"maxItems\": 3, \"minItems\": 1, \"title\": \"Concepts\", \"type\": \"array\"}, \"primary\": {\"items\": {\"maximum\": 2, \"minimum\": 0, \"type\": \"integer\"}, \"maxItems\": 3, \"minItems\": 1, \"title\": \"Primary\", \"type\": \"array\"}, \"alternatives\": {\"items\": {\"$ref\": \"#/$defs/Alternative\"}, \"maxItems\": 3, \"title\": \"Alternatives\", \"type\": \"array\"}}, \"required\": [\"level\", \"purpose\", \"verify_on_read\", \"concepts\", \"primary\", \"alternatives\"], \"title\": \"ContingentRoute\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"routes\": {\"items\": {\"$ref\": \"#/$defs/ContingentRoute\"}, \"maxItems\": 3, \"minItems\": 3, \"title\": \"Routes\", \"type\": \"array\"}}, \"required\": [\"routes\"], \"title\": \"ContingentPlan\", \"type\": \"object\"}"
+        }
+      ],
+      "usage": {},
+      "valid": false,
+      "retries": 0,
+      "error": {
+        "type": "ModelClientError",
+        "message": "模型 HTTP 调用失败: 401 {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}"
+      },
+      "seconds": 0.625,
+      "case": "dsgnn",
+      "replicate": 3,
+      "strategy": "F"
+    }
+  ]
+}

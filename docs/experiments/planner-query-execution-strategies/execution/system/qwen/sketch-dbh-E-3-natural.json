@@ -1,0 +1,323 @@
+{
+  "cohort": "system",
+  "model": "qwen",
+  "case": "sketch-dbh",
+  "strategy": "E",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/local-data/plans/sketch-dbh-B-3.json",
+  "decision_source": null,
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.",
+      "groups": [
+        [
+          "Count-Min Sketch AND node-degree estimation"
+        ],
+        [
+          "high-frequency nodes AND min-heap"
+        ],
+        [
+          "graph stream processing AND edge-partitioning"
+        ]
+      ],
+      "verify_on_read": "Count-Min Sketch, node-degree estimation, high-frequency nodes, min-heap, graph stream processing",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "Count-Min Sketch, node-degree estimation, high-frequency nodes, min-heap, graph stream processing",
+          "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "0778c738568194c2d62abd50",
+          "query": "all:\"Count-Min Sketch AND node-degree estimation\" AND all:\"high-frequency nodes AND min-heap\" AND all:\"graph stream processing AND edge-partitioning\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch+AND+node-degree+estimation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22high-frequency+nodes+AND+min-heap%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22graph+stream+processing+AND+edge-partitioning%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:17:17.724120+00:00",
+          "source_finished": "2026-11-29T10:17:25.664599+00:00",
+          "source_seconds": 7.940479
+        },
+        {
+          "order": 4,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "graph stream processing AND edge-partitioning",
+          "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "c97d0bda259743ef3bd8f6c5",
+          "query": "all:\"Count-Min Sketch AND node-degree estimation\" AND all:\"high-frequency nodes AND min-heap\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch+AND+node-degree+estimation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22high-frequency+nodes+AND+min-heap%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:12:14.418346+00:00",
+          "source_finished": "2026-11-29T10:12:21.802508+00:00",
+          "source_seconds": 7.384162
+        },
+        {
+          "order": 7,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "high-frequency nodes AND min-heap",
+          "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "f8ce062fb598b18077e330b1",
+          "query": "all:\"Count-Min Sketch AND node-degree estimation\" AND all:\"graph stream processing AND edge-partitioning\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22Count-Min+Sketch+AND+node-degree+estimation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+stream+processing+AND+edge-partitioning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:50:29.734262+00:00",
+          "source_finished": "2026-11-29T10:50:37.737578+00:00",
+          "source_seconds": 8.003316
+        },
+        {
+          "order": 10,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "Count-Min Sketch AND node-degree estimation",
+          "purpose": "To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "6e9acce4af421d691cf329ff",
+          "query": "all:\"high-frequency nodes AND min-heap\" AND all:\"graph stream processing AND edge-partitioning\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22high-frequency+nodes+AND+min-heap%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+stream+processing+AND+edge-partitioning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:01:44.003866+00:00",
+          "source_finished": "2026-11-29T10:01:50.938214+00:00",
+          "source_seconds": 6.934348
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "To identify techniques that use approximate counting methods for node degrees in graph stream processing.",
+      "groups": [
+        [
+          "approximate counting AND node degree"
+        ],
+        [
+          "graph stream AND dynamic graph"
+        ],
+        [
+          "sketching technique AND node degree"
+        ]
+      ],
+      "verify_on_read": "approximate counting, node degree, graph stream, dynamic graph, sketching technique",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "approximate counting, node degree, graph stream, dynamic graph, sketching technique",
+          "purpose": "To identify techniques that use approximate counting methods for node degrees in graph stream processing.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "6929ad595e5d1db0af7ba484",
+          "query": "all:\"approximate counting AND node degree\" AND all:\"graph stream AND dynamic graph\" AND all:\"sketching technique AND node degree\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22approximate+counting+AND+node+degree%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+stream+AND+dynamic+graph%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22sketching+technique+AND+node+degree%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:10:29.661602+00:00",
+          "source_finished": "2026-11-29T10:10:37.677896+00:00",
+          "source_seconds": 8.016294
+        },
+        {
+          "order": 5,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "sketching technique AND node degree",
+          "purpose": "To identify techniques that use approximate counting methods for node degrees in graph stream processing.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "a1ff9d02af637a50b88ba52f",
+          "query": "all:\"approximate counting AND node degree\" AND all:\"graph stream AND dynamic graph\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22approximate+counting+AND+node+degree%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+stream+AND+dynamic+graph%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:47:25.844358+00:00",
+          "source_finished": "2026-11-29T10:47:33.898037+00:00",
+          "source_seconds": 8.053679
+        },
+        {
+          "order": 8,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "graph stream AND dynamic graph",
+          "purpose": "To identify techniques that use approximate counting methods for node degrees in graph stream processing.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "34b2f386b0137ecdbc1e783d",
+          "query": "all:\"approximate counting AND node degree\" AND all:\"sketching technique AND node degree\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22approximate+counting+AND+node+degree%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22sketching+technique+AND+node+degree%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:34:13.686580+00:00",
+          "source_finished": "2026-11-29T10:34:21.723188+00:00",
+          "source_seconds": 8.036608
+        },
+        {
+          "order": 11,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "approximate counting AND node degree",
+          "purpose": "To identify techniques that use approximate counting methods for node degrees in graph stream processing.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "290ba2c8e580019268950217",
+          "query": "all:\"graph stream AND dynamic graph\" AND all:\"sketching technique AND node degree\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+stream+AND+dynamic+graph%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22sketching+technique+AND+node+degree%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:31:41.728746+00:00",
+          "source_finished": "2026-11-29T10:31:49.693569+00:00",
+          "source_seconds": 7.964823
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "To explore methods that address edge-load imbalance and missing neighborhoods in graph stream processing.",
+      "groups": [
+        [
+          "edge-load imbalance AND graph stream"
+        ],
+        [
+          "missing neighborhoods AND graph stream"
+        ],
+        [
+          "edge restoration AND high-frequency nodes"
+        ]
+      ],
+      "verify_on_read": "edge-load imbalance, missing neighborhoods, graph stream optimization, edge restoration, high-frequency nodes",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "edge-load imbalance, missing neighborhoods, graph stream optimization, edge restoration, high-frequency nodes",
+          "purpose": "To explore methods that address edge-load imbalance and missing neighborhoods in graph stream processing.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "1328f6c1874b3397005b758b",
+          "query": "all:\"edge-load imbalance AND graph stream\" AND all:\"missing neighborhoods AND graph stream\" AND all:\"edge restoration AND high-frequency nodes\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22edge-load+imbalance+AND+graph+stream%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22missing+neighborhoods+AND+graph+stream%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22edge+restoration+AND+high-frequency+nodes%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:46:47.043090+00:00",
+          "source_finished": "2026-11-29T09:46:54.948668+00:00",
+          "source_seconds": 7.905578
+        },
+        {
+          "order": 6,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "edge restoration AND high-frequency nodes",
+          "purpose": "To explore methods that address edge-load imbalance and missing neighborhoods in graph stream processing.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "5dc7a9a3a2c156408c31ac3d",
+          "query": "all:\"edge-load imbalance AND graph stream\" AND all:\"missing neighborhoods AND graph stream\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22edge-load+imbalance+AND+graph+stream%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22missing+neighborhoods+AND+graph+stream%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:19:25.633198+00:00",
+          "source_finished": "2026-11-29T10:19:33.860571+00:00",
+          "source_seconds": 8.227373
+        },
+        {
+          "order": 9,
+          "selected": [
+            0,
+            2
+          ],
+          "check_indices": [
+            1
+          ],
+          "check": "missing neighborhoods AND graph stream",
+          "purpose": "To explore methods that address edge-load imbalance and missing neighborhoods in graph stream processing.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "467ac0a1eb7e0cbedd82bb70",
+          "query": "all:\"edge-load imbalance AND graph stream\" AND all:\"edge restoration AND high-frequency nodes\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22edge-load+imbalance+AND+graph+stream%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22edge+restoration+AND+high-frequency+nodes%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:01:18.950610+00:00",
+          "source_finished": "2026-11-29T10:01:27.199533+00:00",
+          "source_seconds": 8.248923
+        },
+        {
+          "order": 12,
+          "selected": [
+            1,
+            2
+          ],
+          "check_indices": [
+            0
+          ],
+          "check": "edge-load imbalance AND graph stream",
+          "purpose": "To explore methods that address edge-load imbalance and missing neighborhoods in graph stream processing.",
+          "trigger": "verified_zero",
+          "hits": [],
+          "page_key": "3cec6db2d6cad78360ac7d14",
+          "query": "all:\"missing neighborhoods AND graph stream\" AND all:\"edge restoration AND high-frequency nodes\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22missing+neighborhoods+AND+graph+stream%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22edge+restoration+AND+high-frequency+nodes%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:49:57.967069+00:00",
+          "source_finished": "2026-11-29T10:50:05.735215+00:00",
+          "source_seconds": 7.768146
+        }
+      ]
+    }
+  ]
+}

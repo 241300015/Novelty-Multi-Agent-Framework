@@ -1,0 +1,125 @@
+{
+  "cohort": "system",
+  "model": "qwen",
+  "case": "dev-02",
+  "strategy": "B",
+  "rep": 2,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": null,
+  "planner_source": "../planner-group-ablation/local-data/plans/dev-02-B-2.json",
+  "decision_source": null,
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Freezing original weight matrix during fine-tuning of pre-trained language models",
+      "groups": [
+        [
+          "weight matrix freezing"
+        ],
+        [
+          "pre-trained language model fine-tuning"
+        ]
+      ],
+      "verify_on_read": "fine-tuning pre-trained language model with frozen original weights",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "fine-tuning pre-trained language model with frozen original weights",
+          "purpose": "Freezing original weight matrix during fine-tuning of pre-trained language models",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "96ea7ee24e58fc857c505b18",
+          "query": "all:\"weight matrix freezing\" AND all:\"pre-trained language model fine-tuning\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22weight+matrix+freezing%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22pre-trained+language+model+fine-tuning%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:32:45.735842+00:00",
+          "source_finished": "2026-11-29T10:32:53.755758+00:00",
+          "source_seconds": 8.019916
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Using low-rank additive updates in linear projections of Transformer models",
+      "groups": [
+        [
+          "low-rank additive updates",
+          "low-rank approximation"
+        ],
+        [
+          "linear projection",
+          "Transformer model"
+        ]
+      ],
+      "verify_on_read": "low-rank additive updates in linear projections of Transformer models",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "low-rank additive updates in linear projections of Transformer models",
+          "purpose": "Using low-rank additive updates in linear projections of Transformer models",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "c7602a85dc5462e2e29a0205",
+          "query": "(all:\"low-rank additive updates\" OR all:\"low-rank approximation\") AND (all:\"linear projection\" OR all:\"Transformer model\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22low-rank+additive+updates%22+OR+%22low-rank+approximation%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22linear+projection%22+OR+%22Transformer+model%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:22:24.100954+00:00",
+          "source_finished": "2026-11-29T10:22:29.295973+00:00",
+          "source_seconds": 5.195019
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Representing weight updates as a product of two trainable matrices in neural networks",
+      "groups": [
+        [
+          "trainable matrix product",
+          "matrix multiplication"
+        ],
+        [
+          "neural network weight update"
+        ]
+      ],
+      "verify_on_read": "representing weight updates as a product of two trainable matrices in neural networks",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [],
+          "check": "representing weight updates as a product of two trainable matrices in neural networks",
+          "purpose": "Representing weight updates as a product of two trainable matrices in neural networks",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "27aa8fc55c7bf61950c00a48",
+          "query": "(all:\"trainable matrix product\" OR all:\"matrix multiplication\") AND all:\"neural network weight update\"",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22trainable+matrix+product%22+OR+%22matrix+multiplication%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22neural+network+weight+update%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2021-06-16&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:04:47.228368+00:00",
+          "source_finished": "2026-11-29T10:04:54.953446+00:00",
+          "source_seconds": 7.725078
+        }
+      ]
+    }
+  ]
+}

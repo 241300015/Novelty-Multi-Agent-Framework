@@ -1,0 +1,107 @@
+{
+  "calls": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T11:35:27.443026+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are selecting search groups in advance, before any retrieval. For EACH input route choose exactly one unordered pair of group indices. Prioritize technically informative and searchable conditions for this route's purpose. Use meaning, not just position. Preserve the remaining group's meaning as a verification question for document reading. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"To find studies that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.\", \"verify_on_read\": \"image cutting, fixed-size patches, token mapping, self-attention mechanism\", \"groups\": [[\"image cutting\", \"image segmentation\"], [\"fixed-size patches\", \"patches of fixed size\"], [\"token mapping\", \"patch embedding\"]]}, {\"level\": \"similar_mechanism\", \"purpose\": \"To identify works that perform a comparable technical operation of modeling relationships between image patches using self-attention mechanisms.\", \"verify_on_read\": \"self-attention mechanism, patch-based modeling, image patch relationships\", \"groups\": [[\"self-attention mechanism\", \"global self-attention\"], [\"patch-based modeling\", \"patch-level modeling\"], [\"image patch relationships\", \"inter-patch relationships\"]]}, {\"level\": \"similar_effect\", \"purpose\": \"To locate papers that achieve a comparable effect of whole-image classification through different approaches.\", \"verify_on_read\": \"whole-image classification, patch-based classification, multi-scale feature extraction\", \"groups\": [[\"whole-image classification\", \"full-image classification\"], [\"patch-based classification\", \"classification based on patches\"], [\"multi-scale feature extraction\", \"feature extraction across scales\"]]}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 559,
+    "total_tokens": 851,
+    "completion_tokens": 292,
+    "prompt_tokens_details": null
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"直接寻找与查新点技术方案一致的研究，确保找到的相关文献最接近目标创新点。\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"寻找直接将图像切分成固定大小的块并使用自注意力机制进行建模的研究。\", \"check\": \"Are the images directly segmented into fixed-size patches and then mapped into tokens using self-attention mechanisms?\"}]}, {\"level\": \"similar_mechanism\", \"reason\": \"识别使用相似机制（如自注意力机制）来建模图像块间关系的研究，以扩展对现有技术的理解。\", \"options\": [{\"keep\": [1, 2], \"purpose\": \"识别使用自注意力机制在块级别上进行图像关系建模的研究。\", \"check\": \"Do the studies use self-attention mechanisms for patch-level modeling of image relationships?\"}]}, {\"level\": \"similar_effect\", \"reason\": \"定位通过不同方法实现类似整体图像分类效果的研究，以了解可能的技术替代方案。\", \"options\": [{\"keep\": [2, 0], \"purpose\": \"寻找通过不同的方法实现整体图像分类的研究，这些方法可能不依赖于特定的图像分割和嵌入技术。\", \"check\": \"How do the studies achieve whole-image classification differently from the proposed method?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-ba5f82dcb736484989b769a7b523d3a2",
+    "object": "chat.completion",
+    "created": 1795952127,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"直接寻找与查新点技术方案一致的研究，确保找到的相关文献最接近目标创新点。\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"寻找直接将图像切分成固定大小的块并使用自注意力机制进行建模的研究。\", \"check\": \"Are the images directly segmented into fixed-size patches and then mapped into tokens using self-attention mechanisms?\"}]}, {\"level\": \"similar_mechanism\", \"reason\": \"识别使用相似机制（如自注意力机制）来建模图像块间关系的研究，以扩展对现有技术的理解。\", \"options\": [{\"keep\": [1, 2], \"purpose\": \"识别使用自注意力机制在块级别上进行图像关系建模的研究。\", \"check\": \"Do the studies use self-attention mechanisms for patch-level modeling of image relationships?\"}]}, {\"level\": \"similar_effect\", \"reason\": \"定位通过不同方法实现类似整体图像分类效果的研究，以了解可能的技术替代方案。\", \"options\": [{\"keep\": [2, 0], \"purpose\": \"寻找通过不同的方法实现整体图像分类的研究，这些方法可能不依赖于特定的图像分割和嵌入技术。\", \"check\": \"How do the studies achieve whole-image classification differently from the proposed method?\"}]}]}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 559,
+      "total_tokens": 851,
+      "completion_tokens": 292,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "seconds": 6.955,
+  "strategy": "D",
+  "case": "dev-01",
+  "rep": 2,
+  "source": "dev-01-B-2.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {},
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "直接寻找与查新点技术方案一致的研究，确保找到的相关文献最接近目标创新点。",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "寻找直接将图像切分成固定大小的块并使用自注意力机制进行建模的研究。",
+          "check": "Are the images directly segmented into fixed-size patches and then mapped into tokens using self-attention mechanisms?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "识别使用相似机制（如自注意力机制）来建模图像块间关系的研究，以扩展对现有技术的理解。",
+      "options": [
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "识别使用自注意力机制在块级别上进行图像关系建模的研究。",
+          "check": "Do the studies use self-attention mechanisms for patch-level modeling of image relationships?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "定位通过不同方法实现类似整体图像分类效果的研究，以了解可能的技术替代方案。",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "寻找通过不同的方法实现整体图像分类的研究，这些方法可能不依赖于特定的图像分割和嵌入技术。",
+          "check": "How do the studies achieve whole-image classification differently from the proposed method?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "calls": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T11:35:42.739248+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"将原始图像直接切成固定大小的块，将各块线性映射成 token，用 Transformer 的全局自注意力建模图像块之间的关系，完成整图分类。\", \"technical_features\": []}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"To find studies that directly cut images into fixed-size patches and map them into tokens using self-attention mechanisms.\", \"verify_on_read\": \"image cutting, fixed-size patches, token mapping, self-attention mechanism\", \"groups\": [[\"image cutting\", \"image segmentation\"], [\"fixed-size patches\", \"patches of fixed size\"], [\"token mapping\", \"patch embedding\"]], \"observed\": {\"query\": \"(all:\\\"image cutting\\\" OR all:\\\"image segmentation\\\") AND (all:\\\"fixed-size patches\\\" OR all:\\\"patches of fixed size\\\") AND (all:\\\"token mapping\\\" OR all:\\\"patch embedding\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2020-10-21\"}}, {\"level\": \"similar_mechanism\", \"purpose\": \"To identify works that perform a comparable technical operation of modeling relationships between image patches using self-attention mechanisms.\", \"verify_on_read\": \"self-attention mechanism, patch-based modeling, image patch relationships\", \"groups\": [[\"self-attention mechanism\", \"global self-attention\"], [\"patch-based modeling\", \"patch-level modeling\"], [\"image patch relationships\", \"inter-patch relationships\"]], \"observed\": {\"query\": \"(all:\\\"self-attention mechanism\\\" OR all:\\\"global self-attention\\\") AND (all:\\\"patch-based modeling\\\" OR all:\\\"patch-level modeling\\\") AND (all:\\\"image patch relationships\\\" OR all:\\\"inter-patch relationships\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2020-10-21\"}}, {\"level\": \"similar_effect\", \"purpose\": \"To locate papers that achieve a comparable effect of whole-image classification through different approaches.\", \"verify_on_read\": \"whole-image classification, patch-based classification, multi-scale feature extraction\", \"groups\": [[\"whole-image classification\", \"full-image classification\"], [\"patch-based classification\", \"classification based on patches\"], [\"multi-scale feature extraction\", \"feature extraction across scales\"]], \"observed\": {\"query\": \"(all:\\\"whole-image classification\\\" OR all:\\\"full-image classification\\\") AND (all:\\\"patch-based classification\\\" OR all:\\\"classification based on patches\\\") AND (all:\\\"multi-scale feature extraction\\\" OR all:\\\"feature extraction across scales\\\")\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2020-10-21\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 843,
+    "total_tokens": 1026,
+    "completion_tokens": 183,
+    "prompt_tokens_details": null
+  },
+  "valid": false,
+  "retries": 0,
+  "raw_text": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"第一个查询关注的是直接将图像切分成固定大小的块并使用自注意力机制进行建模的技术细节，这与查新点最为接近。由于两个组别的组合均未命中任何结果，表明可能需要进一步细化搜索以找到相关文献。\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"细化图像切割和固定大小块的描述，以提高搜索精度。\", \"check\": \"Are there any studies that use a specific method for image cutting into fixed-size patches?\"}, {\"keep\": [1, 2], \"purpose\": \"明确使用自注意力机制进行块级嵌入的具体方法，以确保涵盖所有相关技术。\", \"check\": \"Do any studies employ a particular technique for token mapping using self-attention mechanisms?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-ac28f76c6ca943aaa575e73a013673eb",
+    "object": "chat.completion",
+    "created": 1795952142,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\"routes\": [{\"level\": \"direct_precedent\", \"reason\": \"第一个查询关注的是直接将图像切分成固定大小的块并使用自注意力机制进行建模的技术细节，这与查新点最为接近。由于两个组别的组合均未命中任何结果，表明可能需要进一步细化搜索以找到相关文献。\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"细化图像切割和固定大小块的描述，以提高搜索精度。\", \"check\": \"Are there any studies that use a specific method for image cutting into fixed-size patches?\"}, {\"keep\": [1, 2], \"purpose\": \"明确使用自注意力机制进行块级嵌入的具体方法，以确保涵盖所有相关技术。\", \"check\": \"Do any studies employ a particular technique for token mapping using self-attention mechanisms?\"}]}]}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 843,
+      "total_tokens": 1026,
+      "completion_tokens": 183,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "seconds": 4.358,
+  "strategy": "G",
+  "case": "dev-01",
+  "rep": 2,
+  "source": "dev-01-B-2.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "b0236f7f1792977b28dd05f7",
+      "sha256": "8060aeea4e0380c623037e1d24b8124ca3210d9d9f713d40cbbef974f6c1ecf4"
+    },
+    "similar_mechanism": {
+      "page": "db5221b64f4857a6a9a48cde",
+      "sha256": "8ac2a9bede98c5263023167ee147b6f22cc838c7d486bcf54b624b54a399b5c8"
+    },
+    "similar_effect": {
+      "page": "a0b5d7b83c2179252b0124e0",
+      "sha256": "f09ba8d481dc0a61cb6e98ca29cf6364a9fe0c84c15ec6a96d9241c8a27dfb05"
+    }
+  },
+  "routes": [],
+  "error": {
+    "type": "ValueError",
+    "message": "Must cover all and only the submitted route levels exactly once"
+  }
+}

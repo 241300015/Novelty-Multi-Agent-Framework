@@ -1,0 +1,143 @@
+{
+  "cohort": "fixed",
+  "model": "qwen",
+  "case": "dev-01",
+  "strategy": "G",
+  "rep": 3,
+  "budget": "natural",
+  "plan_valid": true,
+  "valid": true,
+  "status": "decision_abort",
+  "decision_valid": false,
+  "planner_source": "../planner-group-ablation/local-data/plans/dev-01-B-3.json",
+  "decision_source": "model-runs/qwen/G/dev-01-3.json",
+  "ranked_ids": [],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Cutting images into fixed-size patches and using linear mapping to convert patches into tokens for image classification.",
+      "groups": [
+        [
+          "image patching",
+          "cutting images"
+        ],
+        [
+          "tokenization",
+          "linear mapping"
+        ],
+        [
+          "transformer model",
+          "global self-attention"
+        ]
+      ],
+      "verify_on_read": "image patching, tokenization, transformer model, image classification",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "image patching, tokenization, transformer model, image classification",
+          "purpose": "Cutting images into fixed-size patches and using linear mapping to convert patches into tokens for image classification.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "f16795ef79e500f1504efd15",
+          "query": "(all:\"image patching\" OR all:\"cutting images\") AND (all:\"tokenization\" OR all:\"linear mapping\") AND (all:\"transformer model\" OR all:\"global self-attention\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22image+patching%22+OR+%22cutting+images%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22tokenization%22+OR+%22linear+mapping%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22transformer+model%22+OR+%22global+self-attention%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:37:09.849505+00:00",
+          "source_finished": "2026-11-29T10:37:17.814678+00:00",
+          "source_seconds": 7.965173
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Using self-attention mechanisms to model relationships between image patches.",
+      "groups": [
+        [
+          "self-attention mechanism",
+          "global self-attention"
+        ],
+        [
+          "image patch relationships",
+          "patch interaction modeling"
+        ],
+        [
+          "transformer architecture",
+          "transformer network"
+        ]
+      ],
+      "verify_on_read": "self-attention mechanism, image patch relationships, transformer architecture",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "self-attention mechanism, image patch relationships, transformer architecture",
+          "purpose": "Using self-attention mechanisms to model relationships between image patches.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "1d0dac6f69eb0d410a14cfd9",
+          "query": "(all:\"self-attention mechanism\" OR all:\"global self-attention\") AND (all:\"image patch relationships\" OR all:\"patch interaction modeling\") AND (all:\"transformer architecture\" OR all:\"transformer network\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22self-attention+mechanism%22+OR+%22global+self-attention%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+patch+relationships%22+OR+%22patch+interaction+modeling%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22transformer+architecture%22+OR+%22transformer+network%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:01:58.952939+00:00",
+          "source_finished": "2026-11-29T10:02:06.995807+00:00",
+          "source_seconds": 8.042868
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Achieving image classification through patch-based approaches without explicit tokenization.",
+      "groups": [
+        [
+          "patch-based classification",
+          "image classification with patches"
+        ],
+        [
+          "image segmentation",
+          "patch-based image processing"
+        ],
+        [
+          "feature extraction",
+          "patch-level feature learning"
+        ]
+      ],
+      "verify_on_read": "patch-based classification, image segmentation, feature extraction",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1,
+            2
+          ],
+          "check_indices": [],
+          "check": "patch-based classification, image segmentation, feature extraction",
+          "purpose": "Achieving image classification through patch-based approaches without explicit tokenization.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "da883acc3fa2dd9921b81ad5",
+          "query": "(all:\"patch-based classification\" OR all:\"image classification with patches\") AND (all:\"image segmentation\" OR all:\"patch-based image processing\") AND (all:\"feature extraction\" OR all:\"patch-level feature learning\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22patch-based+classification%22+OR+%22image+classification+with+patches%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22image+segmentation%22+OR+%22patch-based+image+processing%22&terms-1-field=all&terms-2-operator=AND&terms-2-term=%22feature+extraction%22+OR+%22patch-level+feature+learning%22&terms-2-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2020-10-21&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:54:30.920929+00:00",
+          "source_finished": "2026-11-29T09:54:39.345742+00:00",
+          "source_seconds": 8.424813
+        }
+      ]
+    }
+  ]
+}

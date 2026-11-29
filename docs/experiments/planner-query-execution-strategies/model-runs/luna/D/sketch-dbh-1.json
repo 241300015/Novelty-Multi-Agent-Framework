@@ -1,0 +1,126 @@
+{
+  "calls": 1,
+  "model": "gpt-6-luna",
+  "endpoint": "https://api.openai.com/v1",
+  "started": "2026-11-29T11:36:20.569764+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are selecting search groups in advance, before any retrieval. For EACH input route choose exactly one unordered pair of group indices. Prioritize technically informative and searchable conditions for this route's purpose. Use meaning, not just position. Preserve the remaining group's meaning as a verification question for document reading. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"Find earlier graph-stream partitioning methods that use estimated node degree and high-degree-node tracking to decide which subgraph receives each arriving edge.\", \"verify_on_read\": \"Check whether the method maintains degree estimates and a high-degree-node structure such as a min-heap, how it assigns each streamed edge, and whether it also handles missing neighborhoods or edge-load imbalance.\", \"groups\": [[\"graph stream partitioning\", \"streaming graph partitioning\"], [\"Count-Min Sketch\", \"degree estimation\"], [\"min-heap\", \"high-degree vertices\"]]}, {\"level\": \"similar_mechanism\", \"purpose\": \"Find reusable streaming-graph building blocks for estimating vertex frequencies or degrees and identifying heavy hitters, even when the work does not partition graphs.\", \"verify_on_read\": \"Check the data structure and update procedure used on arriving edges or vertices, how degree or frequency estimates are queried, and how high-frequency vertices are selected or maintained; note whether the method could supply these operations independently of its original task.\", \"groups\": [[\"Count-Min Sketch\"], [\"heavy hitters\", \"frequent items\"], [\"streaming graph\", \"graph stream\"]]}, {\"level\": \"similar_effect\", \"purpose\": \"Find alternative graph-partitioning approaches that reduce cross-partition edges or communication and improve balance, thereby limiting missing neighborhoods and feature-transfer overhead during distributed training.\", \"verify_on_read\": \"Check how the approach assigns vertices or edges to partitions, whether it reduces edge cut, communication, or feature movement, and how it measures partition or edge-load balance and training impact.\", \"groups\": [[\"graph partitioning\", \"graph partition\"], [\"edge cut\", \"communication cost\"], [\"load balancing\", \"distributed graph training\"]]}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 739,
+    "completion_tokens": 267,
+    "total_tokens": 1006,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Combine the target task with its distinctive degree-estimation and high-degree-node tracking mechanisms to find direct algorithmic precedents.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for graph-stream partitioning methods that use Count-Min Sketch or degree estimation to guide edge assignment.\",\"check\":\"Does the method maintain a min-heap or another structure for high-degree vertices, and does it address missing neighborhoods or edge-load imbalance?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Pair the sketch mechanism with the streaming-graph setting to find reusable degree or frequency-estimation techniques.\",\"options\":[{\"keep\":[0,2],\"purpose\":\"Search for Count-Min Sketch methods applied to streaming graphs, including degree or frequency estimation.\",\"check\":\"Does the method identify or maintain heavy hitters, and how does it update and query those candidates?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Pair partitioning with load balancing and distributed training to target approaches addressing the same training and balance outcomes.\",\"options\":[{\"keep\":[0,2],\"purpose\":\"Search for graph-partitioning approaches that improve load balance or distributed graph training.\",\"check\":\"Does the approach reduce edge cut, communication cost, or feature movement, and how does it assign vertices or edges?\"}]}]}",
+  "response": {
+    "id": "chatcmpl-EpXUcGDMUqCY0pTbBucbtzAD83VKH",
+    "object": "chat.completion",
+    "created": 1795952182,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"routes\":[{\"level\":\"direct_precedent\",\"reason\":\"Combine the target task with its distinctive degree-estimation and high-degree-node tracking mechanisms to find direct algorithmic precedents.\",\"options\":[{\"keep\":[0,1],\"purpose\":\"Search for graph-stream partitioning methods that use Count-Min Sketch or degree estimation to guide edge assignment.\",\"check\":\"Does the method maintain a min-heap or another structure for high-degree vertices, and does it address missing neighborhoods or edge-load imbalance?\"}]},{\"level\":\"similar_mechanism\",\"reason\":\"Pair the sketch mechanism with the streaming-graph setting to find reusable degree or frequency-estimation techniques.\",\"options\":[{\"keep\":[0,2],\"purpose\":\"Search for Count-Min Sketch methods applied to streaming graphs, including degree or frequency estimation.\",\"check\":\"Does the method identify or maintain heavy hitters, and how does it update and query those candidates?\"}]},{\"level\":\"similar_effect\",\"reason\":\"Pair partitioning with load balancing and distributed training to target approaches addressing the same training and balance outcomes.\",\"options\":[{\"keep\":[0,2],\"purpose\":\"Search for graph-partitioning approaches that improve load balance or distributed graph training.\",\"check\":\"Does the approach reduce edge cut, communication cost, or feature movement, and how does it assign vertices or edges?\"}]}]}",
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 739,
+      "completion_tokens": 267,
+      "total_tokens": 1006,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  },
+  "seconds": 3.96,
+  "strategy": "D",
+  "case": "sketch-dbh",
+  "rep": 1,
+  "source": "sketch-dbh-B-1.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {},
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "Combine the target task with its distinctive degree-estimation and high-degree-node tracking mechanisms to find direct algorithmic precedents.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "Search for graph-stream partitioning methods that use Count-Min Sketch or degree estimation to guide edge assignment.",
+          "check": "Does the method maintain a min-heap or another structure for high-degree vertices, and does it address missing neighborhoods or edge-load imbalance?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "Pair the sketch mechanism with the streaming-graph setting to find reusable degree or frequency-estimation techniques.",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for Count-Min Sketch methods applied to streaming graphs, including degree or frequency estimation.",
+          "check": "Does the method identify or maintain heavy hitters, and how does it update and query those candidates?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "Pair partitioning with load balancing and distributed training to target approaches addressing the same training and balance outcomes.",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "Search for graph-partitioning approaches that improve load balance or distributed graph training.",
+          "check": "Does the approach reduce edge cut, communication cost, or feature movement, and how does it assign vertices or edges?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "cohort": "fixed",
+  "model": "luna",
+  "case": "dsgnn",
+  "strategy": "D",
+  "rep": 1,
+  "budget": "equal",
+  "plan_valid": true,
+  "valid": true,
+  "status": "completed",
+  "decision_valid": true,
+  "planner_source": "../planner-group-ablation/data/plans/dsgnn-B-1.json",
+  "decision_source": "model-runs/luna/D/dsgnn-1.json",
+  "ranked_ids": [
+    "2112.08541",
+    "2010.05337"
+  ],
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "purpose": "Find earlier distributed GNN training frameworks that partition a graph into worker-assigned subgraphs, train on graph-derived mini-batches, and synchronize model updates across workers.",
+      "groups": [
+        [
+          "distributed graph neural network training",
+          "distributed GNN training"
+        ],
+        [
+          "graph partitioning",
+          "subgraph sampling"
+        ],
+        [
+          "synchronous parameter update",
+          "gradient aggregation"
+        ]
+      ],
+      "verify_on_read": "Check whether the method assigns graph partitions or subgraphs to workers, how workers form training batches, and whether a coordinator aggregates gradients or losses and synchronously updates or broadcasts model parameters.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 1,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Does the method aggregate gradients or losses and synchronously update or broadcast model parameters?",
+          "purpose": "Search for distributed GNN training frameworks that assign graph partitions or subgraphs to workers.",
+          "trigger": "primary",
+          "hits": [
+            "2112.08541",
+            "2010.05337"
+          ],
+          "page_key": "73dc2918e4093d5203883dc9",
+          "query": "(all:\"distributed graph neural network training\" OR all:\"distributed GNN training\") AND (all:\"graph partitioning\" OR all:\"subgraph sampling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22distributed+graph+neural+network+training%22+OR+%22distributed+GNN+training%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22graph+partitioning%22+OR+%22subgraph+sampling%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "hits",
+          "source_started": "2026-11-29T09:43:34.541842+00:00",
+          "source_finished": "2026-11-29T09:43:42.722716+00:00",
+          "source_seconds": 8.180874
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "purpose": "Find work using graph sketching or SimHash to turn graph structure into multiple sampled representations for mini-batch learning, regardless of the downstream task.",
+      "groups": [
+        [
+          "graph sketching",
+          "graph sketches",
+          "graph summarization"
+        ],
+        [
+          "SimHash",
+          "locality-sensitive hashing"
+        ],
+        [
+          "mini-batch training",
+          "graph neural network"
+        ]
+      ],
+      "verify_on_read": "Check how sketches are constructed from graph structure, whether SimHash or another locality-sensitive hashing method is used, and whether multiple sketches serve as training samples or mini-batches.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 2,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Are multiple sketches used as training samples or mini-batches?",
+          "purpose": "Find methods that construct graph sketches using SimHash or related locality-sensitive hashing.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "77eb950aabdcc96ae1c69fb8",
+          "query": "(all:\"graph sketching\" OR all:\"graph sketches\" OR all:\"graph summarization\") AND (all:\"SimHash\" OR all:\"locality-sensitive hashing\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22graph+sketching%22+OR+%22graph+sketches%22+OR+%22graph+summarization%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22SimHash%22+OR+%22locality-sensitive+hashing%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T10:27:01.833006+00:00",
+          "source_finished": "2026-11-29T10:27:09.717960+00:00",
+          "source_seconds": 7.884954
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "purpose": "Find alternative methods that compensate for information or topology lost in graph samples by weighting or combining sample-specific training losses.",
+      "groups": [
+        [
+          "attention-based loss aggregation",
+          "loss weighting"
+        ],
+        [
+          "sampled subgraphs",
+          "graph sampling"
+        ],
+        [
+          "topology preservation",
+          "structural information"
+        ]
+      ],
+      "verify_on_read": "Check whether the method learns attention or other adaptive weights from per-sample losses, combines those losses into an objective, and shows that this improves training when sampled subgraphs omit original-graph context.",
+      "alternatives": [],
+      "queries": [
+        {
+          "order": 3,
+          "selected": [
+            0,
+            1
+          ],
+          "check_indices": [
+            2
+          ],
+          "check": "Does the method preserve or compensate for topology or structural information missing from the samples?",
+          "purpose": "Search for loss weighting or aggregation methods applied to sampled subgraphs.",
+          "trigger": "primary",
+          "hits": [],
+          "page_key": "17e30200b4373b684ec2a829",
+          "query": "(all:\"attention-based loss aggregation\" OR all:\"loss weighting\") AND (all:\"sampled subgraphs\" OR all:\"graph sampling\")",
+          "url": "https://arxiv.org/search/advanced?advanced=&classification-include_cross_list=include&abstracts=show&size=25&order=-announced_date_first&terms-0-operator=AND&terms-0-term=%22attention-based+loss+aggregation%22+OR+%22loss+weighting%22&terms-0-field=all&terms-1-operator=AND&terms-1-term=%22sampled+subgraphs%22+OR+%22graph+sampling%22&terms-1-field=all&date-filter_by=date_range&date-from_date=1991-01-01&date-to_date=2023-04-07&date-date_type=submitted_date_first",
+          "status": "zero",
+          "source_started": "2026-11-29T09:45:27.160968+00:00",
+          "source_finished": "2026-11-29T09:45:34.473024+00:00",
+          "source_seconds": 7.312056
+        }
+      ]
+    }
+  ]
+}

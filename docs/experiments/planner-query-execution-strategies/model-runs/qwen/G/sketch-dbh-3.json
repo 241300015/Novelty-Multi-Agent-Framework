@@ -1,0 +1,120 @@
+{
+  "calls": 1,
+  "model": "qwen2.5-7b-instruct",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "started": "2026-11-29T11:35:47.098991+00:00",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are deciding how to respond to a verified real zero-hit search. For EACH provided route, use the primary query and its observed zero to decide whether to stop or try a pair of groups. You may authorize up to three distinct two-group queries in priority order. A later query will only execute if the previous query had a confirmed zero and budget remains. Return an empty options list to stop. Explain your decision using this route's actual concepts and search feedback. Each input route has exactly three groups, with zero-based indices 0, 1, 2. Copy its level exactly once. Each keep must be a JSON array of two distinct integers in [0,2]. Use only the provided concepts. An unmentioned feature in an abstract is unknown. Return only one JSON object following this structural example (indices illustrative): {\"routes\": [{\"level\": \"<same as input>\", \"reason\": \"<route-specific rationale>\", \"options\": [{\"keep\": [0, 1], \"purpose\": \"<why search this pair>\", \"check\": \"<concrete reading question about omitted group>\"}]}]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"research_input\": {\"novelty_point\": {\"claim\": \"The Sketch-DBH edge-partitioning graph-stream algorithm stores node-degree estimates with Count-Min Sketch and maintains high-frequency-node information in a min-heap to assign streamed edges to subgraphs; it also addresses missing neighborhoods and node-feature transfer overhead during training to restore missing edges of high-frequency nodes and improve edge-load imbalance.\", \"technical_features\": [\"Stores node-degree information using Count-Min Sketch and maintains a min-heap of high-frequency graph-stream nodes.\", \"Uses node-degree information to determine the subgraph assignment for each streamed edge.\", \"Optimizes missing node neighborhoods and feature-transfer overhead after partitioning, addressing missing edges of high-frequency nodes and uneven edge load.\"]}, \"task\": {\"description\": \"针对该查新点执行英文文献检索。\", \"language\": \"en\", \"task_type\": \"literature_search\"}}, \"routes\": [{\"level\": \"direct_precedent\", \"purpose\": \"To find algorithms that store node-degree information using Count-Min Sketch and maintain high-frequency-node information in a data structure.\", \"verify_on_read\": \"Count-Min Sketch, node-degree estimation, high-frequency nodes, min-heap, graph stream processing\", \"groups\": [[\"Count-Min Sketch AND node-degree estimation\"], [\"high-frequency nodes AND min-heap\"], [\"graph stream processing AND edge-partitioning\"]], \"observed\": {\"query\": \"all:\\\"Count-Min Sketch AND node-degree estimation\\\" AND all:\\\"high-frequency nodes AND min-heap\\\" AND all:\\\"graph stream processing AND edge-partitioning\\\"\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}, {\"level\": \"similar_mechanism\", \"purpose\": \"To identify techniques that use approximate counting methods for node degrees in graph stream processing.\", \"verify_on_read\": \"approximate counting, node degree, graph stream, dynamic graph, sketching technique\", \"groups\": [[\"approximate counting AND node degree\"], [\"graph stream AND dynamic graph\"], [\"sketching technique AND node degree\"]], \"observed\": {\"query\": \"all:\\\"approximate counting AND node degree\\\" AND all:\\\"graph stream AND dynamic graph\\\" AND all:\\\"sketching technique AND node degree\\\"\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}, {\"level\": \"similar_effect\", \"purpose\": \"To explore methods that address edge-load imbalance and missing neighborhoods in graph stream processing.\", \"verify_on_read\": \"edge-load imbalance, missing neighborhoods, graph stream optimization, edge restoration, high-frequency nodes\", \"groups\": [[\"edge-load imbalance AND graph stream\"], [\"missing neighborhoods AND graph stream\"], [\"edge restoration AND high-frequency nodes\"]], \"observed\": {\"query\": \"all:\\\"edge-load imbalance AND graph stream\\\" AND all:\\\"missing neighborhoods AND graph stream\\\" AND all:\\\"edge restoration AND high-frequency nodes\\\"\", \"hit_count\": 0, \"provider_status\": \"success\", \"cutoff\": \"2023-04-07\"}}]}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 885,
+    "total_tokens": 1265,
+    "completion_tokens": 380,
+    "prompt_tokens_details": null
+  },
+  "valid": true,
+  "retries": 0,
+  "raw_text": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"reason\": \"The initial query directly targets the specific combination of techniques mentioned in the novelty point, which should ideally return relevant results.\",\n      \"options\": [\n        {\"keep\": [0, 1], \"purpose\": \"To refine the search by focusing on the combination of Count-Min Sketch and high-frequency nodes, while excluding graph stream processing to avoid redundancy.\", \"check\": \"Does the document discuss the use of Count-Min Sketch and high-frequency nodes together without involving graph stream processing?\"}\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"reason\": \"This query looks for similar mechanisms used in approximate counting for node degrees, which could provide alternative approaches or related work.\",\n      \"options\": [\n        {\"keep\": [0, 2], \"purpose\": \"To explore sketching techniques specifically related to node degrees, which might offer insights into the Count-Min Sketch method used in the novelty point.\", \"check\": \"Does the document focus on sketching techniques for node degrees without mentioning graph stream processing or edge-partitioning?\"}\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"reason\": \"This query aims to find methods that address issues similar to those in the novelty point, such as edge-load imbalance and missing neighborhoods, which could provide broader context or related solutions.\",\n      \"options\": [\n        {\"keep\": [1, 2], \"purpose\": \"To narrow down the search to methods that specifically address edge-load imbalance and missing neighborhoods in the context of high-frequency nodes, while excluding approximate counting to avoid overlap.\", \"check\": \"Does the document discuss edge-load imbalance and missing neighborhoods in relation to high-frequency nodes without focusing on approximate counting methods?\"\n        }\n      ]\n    }\n  ]\n}",
+  "response": {
+    "id": "chatcmpl-b4a6bec0bd594a4b93ddebd8e5c1ceaf",
+    "object": "chat.completion",
+    "created": 1795952147,
+    "model": "qwen2.5-7b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "reasoning_content": null,
+          "content": "{\n  \"routes\": [\n    {\n      \"level\": \"direct_precedent\",\n      \"reason\": \"The initial query directly targets the specific combination of techniques mentioned in the novelty point, which should ideally return relevant results.\",\n      \"options\": [\n        {\"keep\": [0, 1], \"purpose\": \"To refine the search by focusing on the combination of Count-Min Sketch and high-frequency nodes, while excluding graph stream processing to avoid redundancy.\", \"check\": \"Does the document discuss the use of Count-Min Sketch and high-frequency nodes together without involving graph stream processing?\"}\n      ]\n    },\n    {\n      \"level\": \"similar_mechanism\",\n      \"reason\": \"This query looks for similar mechanisms used in approximate counting for node degrees, which could provide alternative approaches or related work.\",\n      \"options\": [\n        {\"keep\": [0, 2], \"purpose\": \"To explore sketching techniques specifically related to node degrees, which might offer insights into the Count-Min Sketch method used in the novelty point.\", \"check\": \"Does the document focus on sketching techniques for node degrees without mentioning graph stream processing or edge-partitioning?\"}\n      ]\n    },\n    {\n      \"level\": \"similar_effect\",\n      \"reason\": \"This query aims to find methods that address issues similar to those in the novelty point, such as edge-load imbalance and missing neighborhoods, which could provide broader context or related solutions.\",\n      \"options\": [\n        {\"keep\": [1, 2], \"purpose\": \"To narrow down the search to methods that specifically address edge-load imbalance and missing neighborhoods in the context of high-frequency nodes, while excluding approximate counting to avoid overlap.\", \"check\": \"Does the document discuss edge-load imbalance and missing neighborhoods in relation to high-frequency nodes without focusing on approximate counting methods?\"\n        }\n      ]\n    }\n  ]\n}",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 885,
+      "total_tokens": 1265,
+      "completion_tokens": 380,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null
+  },
+  "seconds": 8.873,
+  "strategy": "G",
+  "case": "sketch-dbh",
+  "rep": 3,
+  "source": "sketch-dbh-B-3.json",
+  "eligible_levels": [
+    "direct_precedent",
+    "similar_mechanism",
+    "similar_effect"
+  ],
+  "receipts": {
+    "direct_precedent": {
+      "page": "0778c738568194c2d62abd50",
+      "sha256": "3f00987e6223a7e083518f4e512416751e9461e0407166e8d41b366c2297bd64"
+    },
+    "similar_mechanism": {
+      "page": "6929ad595e5d1db0af7ba484",
+      "sha256": "7d010cfb75e1b2c7ab97f4222872f385f734b9b704e48dcff512d0ad895d2ec2"
+    },
+    "similar_effect": {
+      "page": "1328f6c1874b3397005b758b",
+      "sha256": "3aaa79a2c49850ef5d8c96b052eea14343f96eb2c8f0b9c9d518460312bee07b"
+    }
+  },
+  "routes": [
+    {
+      "level": "direct_precedent",
+      "reason": "The initial query directly targets the specific combination of techniques mentioned in the novelty point, which should ideally return relevant results.",
+      "options": [
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "purpose": "To refine the search by focusing on the combination of Count-Min Sketch and high-frequency nodes, while excluding graph stream processing to avoid redundancy.",
+          "check": "Does the document discuss the use of Count-Min Sketch and high-frequency nodes together without involving graph stream processing?"
+        }
+      ]
+    },
+    {
+      "level": "similar_mechanism",
+      "reason": "This query looks for similar mechanisms used in approximate counting for node degrees, which could provide alternative approaches or related work.",
+      "options": [
+        {
+          "keep": [
+            0,
+            2
+          ],
+          "purpose": "To explore sketching techniques specifically related to node degrees, which might offer insights into the Count-Min Sketch method used in the novelty point.",
+          "check": "Does the document focus on sketching techniques for node degrees without mentioning graph stream processing or edge-partitioning?"
+        }
+      ]
+    },
+    {
+      "level": "similar_effect",
+      "reason": "This query aims to find methods that address issues similar to those in the novelty point, such as edge-load imbalance and missing neighborhoods, which could provide broader context or related solutions.",
+      "options": [
+        {
+          "keep": [
+            1,
+            2
+          ],
+          "purpose": "To narrow down the search to methods that specifically address edge-load imbalance and missing neighborhoods in the context of high-frequency nodes, while excluding approximate counting to avoid overlap.",
+          "check": "Does the document discuss edge-load imbalance and missing neighborhoods in relation to high-frequency nodes without focusing on approximate counting methods?"
+        }
+      ]
+    }
+  ]
+}

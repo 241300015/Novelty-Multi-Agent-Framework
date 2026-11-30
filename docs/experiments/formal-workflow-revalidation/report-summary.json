@@ -1,0 +1,297 @@
+{
+  "stages": {
+    "P1": {
+      "planned_nominal_minimum": 2,
+      "nominal_mapped": 2,
+      "physical_selected": 4,
+      "distinct_input_cases": 2,
+      "recorded_attempts": 4,
+      "physical_statuses": {
+        "failed": 3,
+        "completed": 1
+      },
+      "nominal_statuses": {
+        "failed": 3,
+        "completed": 1
+      },
+      "complete_review_runs": 0,
+      "verified_run_work_pairs": null,
+      "verified_unique_case_work_pairs": null
+    },
+    "P2": {
+      "planned_nominal_minimum": 48,
+      "nominal_mapped": 48,
+      "physical_selected": 30,
+      "distinct_input_cases": 4,
+      "recorded_attempts": 30,
+      "physical_statuses": {
+        "completed": 23,
+        "budget_truncated": 5,
+        "model_error": 1,
+        "provider_failure": 1
+      },
+      "nominal_statuses": {
+        "completed": 41,
+        "budget_truncated": 5,
+        "model_error": 1,
+        "provider_failure": 1
+      },
+      "complete_review_runs": 23,
+      "verified_run_work_pairs": 95,
+      "verified_unique_case_work_pairs": 32
+    },
+    "P3": {
+      "planned_nominal_minimum": 12,
+      "nominal_mapped": 12,
+      "physical_selected": 12,
+      "distinct_input_cases": 4,
+      "recorded_attempts": 2,
+      "physical_statuses": {
+        "unrun": 10,
+        "provider_failure": 2
+      },
+      "nominal_statuses": {
+        "unrun": 10,
+        "provider_failure": 2
+      },
+      "complete_review_runs": 0,
+      "verified_run_work_pairs": null,
+      "verified_unique_case_work_pairs": null
+    }
+  },
+  "known_core_outside_all_frozen_pools": {
+    "dev-01": [
+      "1911.03584"
+    ],
+    "dev-02": [
+      "1803.10082"
+    ]
+  },
+  "pairs": {
+    "P2:K4→8": {
+      "complete_pair": 5,
+      "unique_complete_run_pairs": 5,
+      "gain": 4,
+      "shared_input": 8,
+      "technical_or_partial": 3,
+      "tie": 1
+    },
+    "P2:K8→16": {
+      "complete_pair": 3,
+      "unique_complete_run_pairs": 3,
+      "gain": 3,
+      "shared_input": 10,
+      "technical_or_partial": 3
+    },
+    "P2:strategy": {
+      "complete_pair": 17,
+      "unique_complete_run_pairs": 11,
+      "loss": 5,
+      "technical_or_partial": 7,
+      "gain": 4,
+      "tie": 2
+    },
+    "P3:strategy": {
+      "unrun_or_pending": 2
+    },
+    "P3:K8→16": {
+      "technical_or_partial": 1,
+      "unrun_or_pending": 1
+    },
+    "P2:historical": {
+      "complete_pair": 41,
+      "unique_complete_run_pairs": 23,
+      "gain": 20,
+      "technical_or_partial": 7,
+      "tie": 3
+    },
+    "P3:model": {
+      "unrun_or_pending": 10,
+      "technical_or_partial": 2
+    }
+  },
+  "historical_event_mapping": {
+    "no_successful_card": {
+      "P2:independently_verified_adoption": 27,
+      "P3:read_without_built_card": 4,
+      "P2:adopted_independent_grade_pending_or_not_supported": 1,
+      "P3:awaiting_run_or_receipts": 10,
+      "P2:verified_partial_gate_retention": 6,
+      "P2:validated_not_finally_adopted": 1
+    },
+    "identity_audit": {
+      "P2:verified_partial_gate_retention": 3,
+      "P3:awaiting_run_or_receipts": 4,
+      "P2:independently_verified_adoption": 3,
+      "P3:read_without_built_card": 1,
+      "P2:interrupted_without_work_stage_evidence": 1
+    }
+  },
+  "historical_distinct_events": {
+    "no_successful_card": 35,
+    "distdgl_rewritten_quote": 1,
+    "identity_audit": 7
+  },
+  "distdgl_offline": true,
+  "real_usage": {
+    "model_transport_elapsed_seconds": 7723.236,
+    "dispatched_outcomes": {
+      "failed": 28,
+      "response_received": 2955,
+      "cancelled": 1
+    },
+    "journaled_model_attempts": 2984,
+    "calls_dispatched": 2984,
+    "calls_prevented": 0,
+    "calls_dispatch_unknown": 0,
+    "retries": 0,
+    "unknown_usage_calls": 28,
+    "usage_unreported_calls": 28,
+    "usage_incomplete_calls": 0,
+    "unpriced_calls": 124,
+    "known_charge_rmb": "32.926510980",
+    "known_charge_usd": "4.573126525",
+    "logical_model_calls": 2984,
+    "logical_calls_admitted": 2984,
+    "model_ids": [
+      "gpt-6-luna",
+      "novelty-qwen3:8b-ctx8k"
+    ],
+    "billed_rmb": null,
+    "input_tokens_known": 36412344,
+    "input_tokens_unreported_calls": 28,
+    "output_tokens_known": 337244,
+    "output_tokens_unreported_calls": 28,
+    "cached_input_tokens_known": 667885,
+    "cached_input_tokens_unreported_calls": 124,
+    "cache_write_input_tokens_known": 35176343,
+    "cache_write_input_tokens_unreported_calls": 124,
+    "reasoning_tokens_known": 0,
+    "reasoning_tokens_unreported_calls": 124
+  },
+  "dispatch_status": {
+    "at": "2026-11-30T03:44:32.127894+00:00",
+    "batch": "subset",
+    "last_receipt": [
+      "provider_failure",
+      "model.request.server_error"
+    ],
+    "phase": "P3",
+    "status": "paused_after_fatal_receipts"
+  },
+  "unattributed_transport_rows": 0,
+  "qwen_compatibility": {
+    "nominal_runs": 12,
+    "physical_statuses": {
+      "interrupted": 1,
+      "unrun": 11
+    },
+    "comparison_statuses": {
+      "technical_or_partial": 1,
+      "unrun_or_pending": 11
+    },
+    "verified_served_token_counts": 0,
+    "runs_with_all_served_token_counts_verified": 0,
+    "real_usage": {
+      "logical_calls": 59,
+      "admitted_logical_calls": 59,
+      "real_dispatches": 59,
+      "not_dispatched": 0,
+      "pre_dispatch_call_limit_rejections": 0,
+      "retry_candidates": 0,
+      "unknown_or_incomplete_usage": 4,
+      "successful_responses": 55,
+      "late_responses": 0,
+      "filtered_or_failed_dispatches": 0,
+      "dispatches_without_usage_estimate": 59,
+      "paid_dispatches_without_usage_estimate": 0,
+      "local_dispatches_unpriced": 59,
+      "usage_estimated_charge_usd_known_subtotal": null,
+      "usage_estimated_charge_cny_scenario_known_subtotal": null,
+      "actual_bill": null,
+      "reported_token_subtotals": {
+        "input_tokens": {
+          "tokens": 322733,
+          "reporting_dispatches": 55
+        },
+        "output_tokens": {
+          "tokens": 5638,
+          "reporting_dispatches": 55
+        },
+        "cached_input_tokens": {
+          "tokens": null,
+          "reporting_dispatches": 0
+        },
+        "cache_write_input_tokens": {
+          "tokens": null,
+          "reporting_dispatches": 0
+        },
+        "reasoning_tokens": {
+          "tokens": null,
+          "reporting_dispatches": 0
+        },
+        "total_tokens": {
+          "tokens": 328371,
+          "reporting_dispatches": 55
+        }
+      }
+    }
+  },
+  "qwen_lab_8000": {
+    "nominal_runs": 12,
+    "physical_statuses": {
+      "completed": 7,
+      "context_limited": 5
+    },
+    "comparison_statuses": {
+      "observed_deployment_pair": 7,
+      "technical_or_partial": 5
+    },
+    "verified_served_token_counts": 521,
+    "runs_with_all_served_token_counts_verified": 12,
+    "real_usage": {
+      "logical_calls": 528,
+      "admitted_logical_calls": 528,
+      "real_dispatches": 521,
+      "not_dispatched": 7,
+      "pre_dispatch_call_limit_rejections": 0,
+      "retry_candidates": 0,
+      "unknown_or_incomplete_usage": 0,
+      "successful_responses": 521,
+      "late_responses": 0,
+      "filtered_or_failed_dispatches": 0,
+      "dispatches_without_usage_estimate": 521,
+      "paid_dispatches_without_usage_estimate": 0,
+      "local_dispatches_unpriced": 521,
+      "usage_estimated_charge_usd_known_subtotal": null,
+      "usage_estimated_charge_cny_scenario_known_subtotal": null,
+      "actual_bill": null,
+      "reported_token_subtotals": {
+        "input_tokens": {
+          "tokens": 5894578,
+          "reporting_dispatches": 521
+        },
+        "output_tokens": {
+          "tokens": 56641,
+          "reporting_dispatches": 521
+        },
+        "cached_input_tokens": {
+          "tokens": null,
+          "reporting_dispatches": 0
+        },
+        "cache_write_input_tokens": {
+          "tokens": null,
+          "reporting_dispatches": 0
+        },
+        "reasoning_tokens": {
+          "tokens": null,
+          "reporting_dispatches": 0
+        },
+        "total_tokens": {
+          "tokens": 5951219,
+          "reporting_dispatches": 521
+        }
+      }
+    }
+  }
+}

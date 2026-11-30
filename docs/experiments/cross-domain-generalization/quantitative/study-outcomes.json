@@ -1,0 +1,6859 @@
+{
+  "budget_recoveries": {
+    "assigned": 6,
+    "dispositions": {
+      "budget_exhausted": 1,
+      "completed": 5
+    },
+    "terminal_physical": 6
+  },
+  "by_language_and_phase": {
+    "en": {
+      "P1": {
+        "assigned": 13,
+        "dispositions": {
+          "budget_exhausted": 5,
+          "completed": 6,
+          "failed": 2
+        },
+        "failures": [
+          {
+            "count": 5,
+            "exception": "ModelCallBudgetExceeded",
+            "reason": "model_budget_exhausted",
+            "status": "budget_exhausted"
+          },
+          {
+            "count": 1,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          },
+          {
+            "count": 1,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 9.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 45
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 15,
+            "observed_n": 11,
+            "positive_n": 10,
+            "sum": 172
+          },
+          "candidate_resolved_work_count": {
+            "median": 16,
+            "observed_n": 11,
+            "positive_n": 10,
+            "sum": 179
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 11,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 1825612.0,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 16264464
+          },
+          "complete_output_tokens": {
+            "median": 19687.5,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 197439
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3.0,
+            "observed_n": 12,
+            "positive_n": 12,
+            "sum": 32
+          },
+          "final_adopted_cards": {
+            "median": 9.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 45
+          },
+          "logical_queries": {
+            "median": 9,
+            "observed_n": 11,
+            "positive_n": 11,
+            "sum": 111
+          },
+          "pdf_parsed": {
+            "median": 1,
+            "observed_n": 13,
+            "positive_n": 13,
+            "sum": 13
+          },
+          "point_review_records": {
+            "median": 2.0,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 14
+          },
+          "query_work_count": {
+            "median": 26,
+            "observed_n": 11,
+            "positive_n": 10,
+            "sum": 282
+          },
+          "read_resolved_work_count": {
+            "median": 16,
+            "observed_n": 11,
+            "positive_n": 10,
+            "sum": 167
+          },
+          "read_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 11,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 153,
+            "observed_n": 13,
+            "positive_n": 13,
+            "sum": 1717
+          },
+          "report_present": {
+            "median": 0,
+            "observed_n": 13,
+            "positive_n": 6,
+            "sum": 6
+          },
+          "run_wall_seconds": {
+            "median": 1398.586,
+            "observed_n": 13,
+            "positive_n": 13,
+            "sum": 17669.826
+          },
+          "unknown_usage_calls": {
+            "median": 0,
+            "observed_n": 13,
+            "positive_n": 3,
+            "sum": 5
+          },
+          "validator_passed_cards": {
+            "median": 9.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 47
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 3,
+            "call_limit_reached": 80,
+            "http_status": 1,
+            "model.transport": 1
+          },
+          "runs_by_reason": {
+            "CancelledError": 1,
+            "call_limit_reached": 5,
+            "http_status": 1,
+            "model.transport": 1
+          },
+          "runs_with_ledger_health": 13
+        },
+        "retrieval": {
+          "failed_queries": 12,
+          "logical": 111,
+          "not_run_queries": 16,
+          "partial_queries": 31,
+          "raw_query_statuses": {
+            "failed": 12,
+            "not_run": 16,
+            "partial": 31,
+            "succeeded": 52
+          },
+          "requires_human_queries": 0,
+          "succeeded": 52,
+          "succeeded_with_classified_hit_count": 52,
+          "success_without_hit_count": 0,
+          "successful_empty": 29,
+          "successful_nonempty": 23
+        },
+        "stages": [],
+        "terminal_noncompleted": 7,
+        "terminal_physical": 13,
+        "terminal_stop_reasons": {
+          "model_budget_exhausted": 5,
+          "no_accepted_evidence": 1,
+          "workflow_stage_failure": 2
+        },
+        "unique_samples": 13
+      },
+      "P2": {
+        "assigned": 4,
+        "dispositions": {
+          "completed": 3,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "count": 1,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 15,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 45
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 3,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 23,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 61
+          },
+          "candidate_resolved_work_count": {
+            "median": 24,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 65
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 3,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 2738777.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 9977330
+          },
+          "complete_output_tokens": {
+            "median": 32597.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 114566
+          },
+          "eligible_supported_features": {
+            "median": 0,
+            "observed_n": 1,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 11
+          },
+          "final_adopted_cards": {
+            "median": 16,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 48
+          },
+          "logical_queries": {
+            "median": 19,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 56
+          },
+          "pdf_parsed": {
+            "median": 1.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 4
+          },
+          "point_review_records": {
+            "median": 3,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 11
+          },
+          "query_work_count": {
+            "median": 28,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 95
+          },
+          "read_resolved_work_count": {
+            "median": 21,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 55
+          },
+          "read_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 3,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 241.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 860
+          },
+          "report_present": {
+            "median": 1.0,
+            "observed_n": 4,
+            "positive_n": 3,
+            "sum": 3
+          },
+          "run_wall_seconds": {
+            "median": 1981.9205000000002,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 7717.103
+          },
+          "unknown_usage_calls": {
+            "median": 0.0,
+            "observed_n": 4,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "validator_passed_cards": {
+            "median": 17,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 49
+          },
+          "verified_work_count": {
+            "median": 0,
+            "observed_n": 1,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {},
+          "runs_by_reason": {},
+          "runs_with_ledger_health": 4
+        },
+        "retrieval": {
+          "failed_queries": 7,
+          "logical": 56,
+          "not_run_queries": 0,
+          "partial_queries": 10,
+          "raw_query_statuses": {
+            "failed": 7,
+            "partial": 10,
+            "succeeded": 39
+          },
+          "requires_human_queries": 0,
+          "succeeded": 39,
+          "succeeded_with_classified_hit_count": 39,
+          "success_without_hit_count": 0,
+          "successful_empty": 22,
+          "successful_nonempty": 17
+        },
+        "stages": [],
+        "terminal_noncompleted": 1,
+        "terminal_physical": 4,
+        "terminal_stop_reasons": {
+          "workflow_stage_failure": 1
+        },
+        "unique_samples": 2
+      },
+      "P3": {
+        "assigned": 13,
+        "dispositions": {
+          "completed": 2,
+          "failed": 11
+        },
+        "failures": [
+          {
+            "count": 6,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          },
+          {
+            "count": 5,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 1,
+            "sum": 2
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 1.5,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 9
+          },
+          "candidate_resolved_work_count": {
+            "median": 2.0,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 15
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 4,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 54516,
+            "observed_n": 7,
+            "positive_n": 7,
+            "sum": 635678
+          },
+          "complete_output_tokens": {
+            "median": 3003,
+            "observed_n": 7,
+            "positive_n": 7,
+            "sum": 22430
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3.0,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 20
+          },
+          "final_adopted_cards": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 1,
+            "sum": 2
+          },
+          "logical_queries": {
+            "median": 9.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 32
+          },
+          "pdf_parsed": {
+            "median": 1,
+            "observed_n": 13,
+            "positive_n": 13,
+            "sum": 13
+          },
+          "point_review_records": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "query_work_count": {
+            "median": 2.0,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 26
+          },
+          "read_resolved_work_count": {
+            "median": 2.0,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 12
+          },
+          "read_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 4,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 6,
+            "observed_n": 13,
+            "positive_n": 13,
+            "sum": 201
+          },
+          "report_present": {
+            "median": 0,
+            "observed_n": 13,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "run_wall_seconds": {
+            "median": 151.158,
+            "observed_n": 13,
+            "positive_n": 13,
+            "sum": 2958.438
+          },
+          "unknown_usage_calls": {
+            "median": 0,
+            "observed_n": 13,
+            "positive_n": 6,
+            "sum": 11
+          },
+          "validator_passed_cards": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 1,
+            "sum": 2
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 11
+          },
+          "runs_by_reason": {
+            "CancelledError": 6
+          },
+          "runs_with_ledger_health": 13
+        },
+        "retrieval": {
+          "failed_queries": 0,
+          "logical": 32,
+          "not_run_queries": 0,
+          "partial_queries": 3,
+          "raw_query_statuses": {
+            "partial": 3,
+            "succeeded": 29
+          },
+          "requires_human_queries": 0,
+          "succeeded": 29,
+          "succeeded_with_classified_hit_count": 29,
+          "success_without_hit_count": 0,
+          "successful_empty": 25,
+          "successful_nonempty": 4
+        },
+        "stages": [],
+        "terminal_noncompleted": 11,
+        "terminal_physical": 13,
+        "terminal_stop_reasons": {
+          "source_returned_no_candidates": 1,
+          "workflow_stage_failure": 11
+        },
+        "unique_samples": 13
+      }
+    },
+    "zh-CN": {
+      "P1": {
+        "assigned": 4,
+        "dispositions": {
+          "budget_exhausted": 1,
+          "completed": 2,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "count": 1,
+            "exception": "ModelCallBudgetExceeded",
+            "reason": "model_budget_exhausted",
+            "status": "budget_exhausted"
+          },
+          {
+            "count": 1,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 16.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 32
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 19,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 56
+          },
+          "candidate_resolved_work_count": {
+            "median": 19,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 57
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 3,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 1847621.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 6726173
+          },
+          "complete_output_tokens": {
+            "median": 23529.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 81353
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 12
+          },
+          "final_adopted_cards": {
+            "median": 16.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 32
+          },
+          "logical_queries": {
+            "median": 9,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 30
+          },
+          "pdf_parsed": {
+            "median": 1.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 4
+          },
+          "point_review_records": {
+            "median": 2.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 5
+          },
+          "query_work_count": {
+            "median": 21,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 69
+          },
+          "read_resolved_work_count": {
+            "median": 19,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 56
+          },
+          "read_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 3,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 188.5,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 644
+          },
+          "report_present": {
+            "median": 0.5,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "run_wall_seconds": {
+            "median": 1305.75,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 4255.067
+          },
+          "unknown_usage_calls": {
+            "median": 0.0,
+            "observed_n": 4,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "validator_passed_cards": {
+            "median": 16.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 33
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 1,
+            "call_limit_reached": 6
+          },
+          "runs_by_reason": {
+            "CancelledError": 1,
+            "call_limit_reached": 1
+          },
+          "runs_with_ledger_health": 4
+        },
+        "retrieval": {
+          "failed_queries": 2,
+          "logical": 30,
+          "not_run_queries": 0,
+          "partial_queries": 4,
+          "raw_query_statuses": {
+            "failed": 2,
+            "partial": 4,
+            "succeeded": 24
+          },
+          "requires_human_queries": 0,
+          "succeeded": 24,
+          "succeeded_with_classified_hit_count": 24,
+          "success_without_hit_count": 0,
+          "successful_empty": 14,
+          "successful_nonempty": 10
+        },
+        "stages": [],
+        "terminal_noncompleted": 2,
+        "terminal_physical": 4,
+        "terminal_stop_reasons": {
+          "model_budget_exhausted": 1,
+          "workflow_stage_failure": 1
+        },
+        "unique_samples": 4
+      },
+      "P2": {
+        "assigned": 6,
+        "dispositions": {
+          "budget_exhausted": 1,
+          "completed": 5
+        },
+        "failures": [
+          {
+            "count": 1,
+            "exception": "ModelCallBudgetExceeded",
+            "reason": "model_budget_exhausted",
+            "status": "budget_exhausted"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 17,
+            "observed_n": 5,
+            "positive_n": 5,
+            "sum": 86
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 5,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 22.0,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 144
+          },
+          "candidate_resolved_work_count": {
+            "median": 23.5,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 148
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 3053082.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 11197286
+          },
+          "complete_output_tokens": {
+            "median": 36289.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 137941
+          },
+          "eligible_supported_features": {
+            "median": 0,
+            "observed_n": 1,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3.0,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 17
+          },
+          "final_adopted_cards": {
+            "median": 17,
+            "observed_n": 5,
+            "positive_n": 5,
+            "sum": 88
+          },
+          "logical_queries": {
+            "median": 16.0,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 88
+          },
+          "pdf_parsed": {
+            "median": 1.0,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 6
+          },
+          "point_review_records": {
+            "median": 3,
+            "observed_n": 5,
+            "positive_n": 5,
+            "sum": 14
+          },
+          "query_work_count": {
+            "median": 30.0,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 198
+          },
+          "read_resolved_work_count": {
+            "median": 21.0,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 140
+          },
+          "read_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 297.5,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 1714
+          },
+          "report_present": {
+            "median": 1.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 5
+          },
+          "run_wall_seconds": {
+            "median": 1730.4180000000001,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 12851.637999999999
+          },
+          "unknown_usage_calls": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "validator_passed_cards": {
+            "median": 18,
+            "observed_n": 5,
+            "positive_n": 5,
+            "sum": 90
+          },
+          "verified_work_count": {
+            "median": 0,
+            "observed_n": 1,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "call_limit_reached": 4,
+            "model.transport": 2
+          },
+          "runs_by_reason": {
+            "call_limit_reached": 1,
+            "model.transport": 2
+          },
+          "runs_with_ledger_health": 6
+        },
+        "retrieval": {
+          "failed_queries": 8,
+          "logical": 88,
+          "not_run_queries": 0,
+          "partial_queries": 18,
+          "raw_query_statuses": {
+            "failed": 8,
+            "partial": 18,
+            "succeeded": 62
+          },
+          "requires_human_queries": 0,
+          "succeeded": 62,
+          "succeeded_with_classified_hit_count": 62,
+          "success_without_hit_count": 0,
+          "successful_empty": 43,
+          "successful_nonempty": 19
+        },
+        "stages": [],
+        "terminal_noncompleted": 1,
+        "terminal_physical": 6,
+        "terminal_stop_reasons": {
+          "model_budget_exhausted": 1
+        },
+        "unique_samples": 3
+      },
+      "P3": {
+        "assigned": 4,
+        "dispositions": {
+          "failed": 4
+        },
+        "failures": [
+          {
+            "count": 2,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          },
+          {
+            "count": 2,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "adopted_unresolved_work_count": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "built_cards": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "candidate_resolved_work_count": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "candidate_unresolved_work_count": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "complete_input_tokens": {
+            "median": 31906.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 63812
+          },
+          "complete_output_tokens": {
+            "median": 2716.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 5432
+          },
+          "eligible_supported_features": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "extracted_points": {
+            "median": 3.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 6
+          },
+          "final_adopted_cards": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "logical_queries": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "pdf_parsed": {
+            "median": 1.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 4
+          },
+          "point_review_records": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "query_work_count": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "read_resolved_work_count": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "read_unresolved_work_count": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "real_model_dispatches": {
+            "median": 5.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 20
+          },
+          "report_present": {
+            "median": 0.0,
+            "observed_n": 4,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "run_wall_seconds": {
+            "median": 125.15350000000001,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 522.39
+          },
+          "unknown_usage_calls": {
+            "median": 0.5,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 3
+          },
+          "validator_passed_cards": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          },
+          "verified_work_count": {
+            "median": null,
+            "observed_n": 0,
+            "positive_n": 0,
+            "sum": null
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 3
+          },
+          "runs_by_reason": {
+            "CancelledError": 2
+          },
+          "runs_with_ledger_health": 4
+        },
+        "retrieval": {
+          "failed_queries": 0,
+          "logical": 0,
+          "not_run_queries": 0,
+          "partial_queries": 0,
+          "raw_query_statuses": {},
+          "requires_human_queries": 0,
+          "succeeded": 0,
+          "succeeded_with_classified_hit_count": 0,
+          "success_without_hit_count": 0,
+          "successful_empty": 0,
+          "successful_nonempty": 0
+        },
+        "stages": [],
+        "terminal_noncompleted": 4,
+        "terminal_physical": 4,
+        "terminal_stop_reasons": {
+          "workflow_stage_failure": 4
+        },
+        "unique_samples": 4
+      }
+    }
+  },
+  "by_phase_actual_cap_and_planner_policy": {
+    "P1": {
+      "210/A": {
+        "assigned": 14,
+        "dispositions": {
+          "budget_exhausted": 6,
+          "completed": 6,
+          "failed": 2
+        },
+        "failures": [
+          {
+            "count": 6,
+            "exception": "ModelCallBudgetExceeded",
+            "reason": "model_budget_exhausted",
+            "status": "budget_exhausted"
+          },
+          {
+            "count": 1,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          },
+          {
+            "count": 1,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 9.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 45
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 16.0,
+            "observed_n": 12,
+            "positive_n": 11,
+            "sum": 191
+          },
+          "candidate_resolved_work_count": {
+            "median": 16.5,
+            "observed_n": 12,
+            "positive_n": 11,
+            "sum": 198
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 12,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 1920203,
+            "observed_n": 11,
+            "positive_n": 11,
+            "sum": 18251143
+          },
+          "complete_output_tokens": {
+            "median": 20450,
+            "observed_n": 11,
+            "positive_n": 11,
+            "sum": 220123
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3,
+            "observed_n": 13,
+            "positive_n": 13,
+            "sum": 35
+          },
+          "final_adopted_cards": {
+            "median": 9.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 45
+          },
+          "logical_queries": {
+            "median": 9.0,
+            "observed_n": 12,
+            "positive_n": 12,
+            "sum": 120
+          },
+          "pdf_parsed": {
+            "median": 1.0,
+            "observed_n": 14,
+            "positive_n": 14,
+            "sum": 14
+          },
+          "point_review_records": {
+            "median": 2.0,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 14
+          },
+          "query_work_count": {
+            "median": 26.0,
+            "observed_n": 12,
+            "positive_n": 11,
+            "sum": 303
+          },
+          "read_resolved_work_count": {
+            "median": 16.5,
+            "observed_n": 12,
+            "positive_n": 11,
+            "sum": 186
+          },
+          "read_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 12,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 155.5,
+            "observed_n": 14,
+            "positive_n": 14,
+            "sum": 1927
+          },
+          "report_present": {
+            "median": 0.0,
+            "observed_n": 14,
+            "positive_n": 6,
+            "sum": 6
+          },
+          "run_wall_seconds": {
+            "median": 1475.1109999999999,
+            "observed_n": 14,
+            "positive_n": 14,
+            "sum": 19221.462
+          },
+          "unknown_usage_calls": {
+            "median": 0.0,
+            "observed_n": 14,
+            "positive_n": 3,
+            "sum": 5
+          },
+          "validator_passed_cards": {
+            "median": 9.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 47
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 3,
+            "call_limit_reached": 86,
+            "http_status": 1,
+            "model.transport": 1
+          },
+          "runs_by_reason": {
+            "CancelledError": 1,
+            "call_limit_reached": 6,
+            "http_status": 1,
+            "model.transport": 1
+          },
+          "runs_with_ledger_health": 14
+        },
+        "retrieval": {
+          "failed_queries": 14,
+          "logical": 120,
+          "not_run_queries": 16,
+          "partial_queries": 32,
+          "raw_query_statuses": {
+            "failed": 14,
+            "not_run": 16,
+            "partial": 32,
+            "succeeded": 58
+          },
+          "requires_human_queries": 0,
+          "succeeded": 58,
+          "succeeded_with_classified_hit_count": 58,
+          "success_without_hit_count": 0,
+          "successful_empty": 32,
+          "successful_nonempty": 26
+        },
+        "stages": [
+          {
+            "attempted": 13,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 13
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "plan",
+            "successful": 13,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 14,
+            "events": {
+              "FAILED": 1,
+              "SUCCESS": 13
+            },
+            "failed": 1,
+            "observed": 14,
+            "stage": "extract_points",
+            "successful": 13,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 13,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 17
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "dispatch_planning_tasks",
+            "successful": 13,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 13,
+            "events": {
+              "FAILED": 4,
+              "NOT_RUN": 1,
+              "SUCCESS": 40
+            },
+            "failed": 1,
+            "observed": 14,
+            "stage": "plan_research_task",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "dispatch_research_tasks",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 40
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "run_research_task",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "validate_evidence",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "review_evidence",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "validate_synthesis_input",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "check_final_evidence_sufficiency",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 10,
+              "SUCCESS": 4
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "plan_supplement",
+            "successful": 4,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "FAILED": 6,
+              "NOT_RUN": 2,
+              "SUCCESS": 6
+            },
+            "failed": 6,
+            "observed": 14,
+            "stage": "synthesize_report",
+            "successful": 6,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 6,
+            "events": {
+              "NOT_RUN": 8,
+              "SUCCESS": 6
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "render_report",
+            "successful": 6,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 6,
+            "events": {
+              "NOT_RUN": 8,
+              "SUCCESS": 6
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "validate_report_integrity",
+            "successful": 6,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 6,
+            "events": {
+              "NOT_RUN": 8,
+              "SUCCESS": 6
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "persist_report",
+            "successful": 6,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 11,
+            "events": {
+              "SUCCESS": 192
+            },
+            "failed": 0,
+            "observed": 11,
+            "stage": "research_card",
+            "successful": 11,
+            "terminal_runs": 14
+          }
+        ],
+        "terminal_noncompleted": 8,
+        "terminal_physical": 14,
+        "terminal_stop_reasons": {
+          "model_budget_exhausted": 6,
+          "no_accepted_evidence": 1,
+          "workflow_stage_failure": 2
+        },
+        "unique_samples": 14
+      },
+      "420/A": {
+        "assigned": 3,
+        "dispositions": {
+          "completed": 2,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "count": 1,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 16.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 32
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 18.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 37
+          },
+          "candidate_resolved_work_count": {
+            "median": 19.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 38
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 1708563,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 4739494
+          },
+          "complete_output_tokens": {
+            "median": 24374,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 58669
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 9
+          },
+          "final_adopted_cards": {
+            "median": 16.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 32
+          },
+          "logical_queries": {
+            "median": 10.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 21
+          },
+          "pdf_parsed": {
+            "median": 1,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 3
+          },
+          "point_review_records": {
+            "median": 2.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 5
+          },
+          "query_work_count": {
+            "median": 24.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 48
+          },
+          "read_resolved_work_count": {
+            "median": 18.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 37
+          },
+          "read_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 167,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 434
+          },
+          "report_present": {
+            "median": 1,
+            "observed_n": 3,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "run_wall_seconds": {
+            "median": 1250.747,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 2703.431
+          },
+          "unknown_usage_calls": {
+            "median": 0,
+            "observed_n": 3,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "validator_passed_cards": {
+            "median": 16.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 33
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 1
+          },
+          "runs_by_reason": {
+            "CancelledError": 1
+          },
+          "runs_with_ledger_health": 3
+        },
+        "retrieval": {
+          "failed_queries": 0,
+          "logical": 21,
+          "not_run_queries": 0,
+          "partial_queries": 3,
+          "raw_query_statuses": {
+            "partial": 3,
+            "succeeded": 18
+          },
+          "requires_human_queries": 0,
+          "succeeded": 18,
+          "succeeded_with_classified_hit_count": 18,
+          "success_without_hit_count": 0,
+          "successful_empty": 11,
+          "successful_nonempty": 7
+        },
+        "stages": [
+          {
+            "attempted": 3,
+            "events": {
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "plan",
+            "successful": 3,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 3,
+            "events": {
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "extract_points",
+            "successful": 3,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 3,
+            "events": {
+              "SUCCESS": 4
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "dispatch_planning_tasks",
+            "successful": 3,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 3,
+            "events": {
+              "FAILED": 2,
+              "SUCCESS": 9
+            },
+            "failed": 1,
+            "observed": 3,
+            "stage": "plan_research_task",
+            "successful": 3,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "dispatch_research_tasks",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 7
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "run_research_task",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "validate_evidence",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "review_evidence",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "validate_synthesis_input",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "check_final_evidence_sufficiency",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 1,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 1
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "plan_supplement",
+            "successful": 1,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "synthesize_report",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "render_report",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "validate_report_integrity",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "persist_report",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "SUCCESS": 37
+            },
+            "failed": 0,
+            "observed": 2,
+            "stage": "research_card",
+            "successful": 2,
+            "terminal_runs": 3
+          }
+        ],
+        "terminal_noncompleted": 1,
+        "terminal_physical": 3,
+        "terminal_stop_reasons": {
+          "workflow_stage_failure": 1
+        },
+        "unique_samples": 3
+      }
+    },
+    "P2": {
+      "420/FB4": {
+        "assigned": 10,
+        "dispositions": {
+          "budget_exhausted": 1,
+          "completed": 8,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "count": 1,
+            "exception": "ModelCallBudgetExceeded",
+            "reason": "model_budget_exhausted",
+            "status": "budget_exhausted"
+          },
+          {
+            "count": 1,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 16.5,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 131
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 8,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 23,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 205
+          },
+          "candidate_resolved_work_count": {
+            "median": 24,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 213
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 9,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 2945809.5,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 21174616
+          },
+          "complete_output_tokens": {
+            "median": 36289.0,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 252507
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 28
+          },
+          "final_adopted_cards": {
+            "median": 16.5,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 136
+          },
+          "logical_queries": {
+            "median": 16,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 144
+          },
+          "pdf_parsed": {
+            "median": 1.0,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 10
+          },
+          "point_review_records": {
+            "median": 3.0,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 25
+          },
+          "query_work_count": {
+            "median": 28,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 293
+          },
+          "read_resolved_work_count": {
+            "median": 21,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 195
+          },
+          "read_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 9,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 297.5,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 2574
+          },
+          "report_present": {
+            "median": 1.0,
+            "observed_n": 10,
+            "positive_n": 8,
+            "sum": 8
+          },
+          "run_wall_seconds": {
+            "median": 1730.4180000000001,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 20568.740999999998
+          },
+          "unknown_usage_calls": {
+            "median": 0.0,
+            "observed_n": 10,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "validator_passed_cards": {
+            "median": 17.5,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 139
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "call_limit_reached": 4,
+            "model.transport": 2
+          },
+          "runs_by_reason": {
+            "call_limit_reached": 1,
+            "model.transport": 2
+          },
+          "runs_with_ledger_health": 10
+        },
+        "retrieval": {
+          "failed_queries": 15,
+          "logical": 144,
+          "not_run_queries": 0,
+          "partial_queries": 28,
+          "raw_query_statuses": {
+            "failed": 15,
+            "partial": 28,
+            "succeeded": 101
+          },
+          "requires_human_queries": 0,
+          "succeeded": 101,
+          "succeeded_with_classified_hit_count": 101,
+          "success_without_hit_count": 0,
+          "successful_empty": 65,
+          "successful_nonempty": 36
+        },
+        "stages": [
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 9
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "plan",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 10,
+            "events": {
+              "FAILED": 1,
+              "SUCCESS": 9
+            },
+            "failed": 1,
+            "observed": 10,
+            "stage": "extract_points",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "dispatch_planning_tasks",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 39
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "plan_research_task",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "dispatch_research_tasks",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 39
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "run_research_task",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "validate_evidence",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "review_evidence",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "validate_synthesis_input",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "check_final_evidence_sufficiency",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 7,
+            "events": {
+              "NOT_RUN": 3,
+              "SUCCESS": 7
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "plan_supplement",
+            "successful": 7,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "FAILED": 1,
+              "NOT_RUN": 1,
+              "SUCCESS": 8
+            },
+            "failed": 1,
+            "observed": 10,
+            "stage": "synthesize_report",
+            "successful": 8,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 8,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 8
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "render_report",
+            "successful": 8,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 8,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 8
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "validate_report_integrity",
+            "successful": 8,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 8,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 8
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "persist_report",
+            "successful": 8,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "SUCCESS": 205
+            },
+            "failed": 0,
+            "observed": 9,
+            "stage": "research_card",
+            "successful": 9,
+            "terminal_runs": 10
+          }
+        ],
+        "terminal_noncompleted": 2,
+        "terminal_physical": 10,
+        "terminal_stop_reasons": {
+          "model_budget_exhausted": 1,
+          "workflow_stage_failure": 1
+        },
+        "unique_samples": 5
+      }
+    },
+    "P3": {
+      "420/FB4": {
+        "assigned": 17,
+        "dispositions": {
+          "completed": 2,
+          "failed": 15
+        },
+        "failures": [
+          {
+            "count": 8,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          },
+          {
+            "count": 7,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 1,
+            "sum": 2
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 1.5,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 9
+          },
+          "candidate_resolved_work_count": {
+            "median": 2.0,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 15
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 4,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 39083,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 699490
+          },
+          "complete_output_tokens": {
+            "median": 3003,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 27862
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3.0,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 26
+          },
+          "final_adopted_cards": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 1,
+            "sum": 2
+          },
+          "logical_queries": {
+            "median": 9.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 32
+          },
+          "pdf_parsed": {
+            "median": 1,
+            "observed_n": 17,
+            "positive_n": 17,
+            "sum": 17
+          },
+          "point_review_records": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "query_work_count": {
+            "median": 2.0,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 26
+          },
+          "read_resolved_work_count": {
+            "median": 2.0,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 12
+          },
+          "read_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 4,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 6,
+            "observed_n": 17,
+            "positive_n": 17,
+            "sum": 221
+          },
+          "report_present": {
+            "median": 0,
+            "observed_n": 17,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "run_wall_seconds": {
+            "median": 144.727,
+            "observed_n": 17,
+            "positive_n": 17,
+            "sum": 3480.828
+          },
+          "unknown_usage_calls": {
+            "median": 0,
+            "observed_n": 17,
+            "positive_n": 8,
+            "sum": 14
+          },
+          "validator_passed_cards": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 1,
+            "sum": 2
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 14
+          },
+          "runs_by_reason": {
+            "CancelledError": 8
+          },
+          "runs_with_ledger_health": 17
+        },
+        "retrieval": {
+          "failed_queries": 0,
+          "logical": 32,
+          "not_run_queries": 0,
+          "partial_queries": 3,
+          "raw_query_statuses": {
+            "partial": 3,
+            "succeeded": 29
+          },
+          "requires_human_queries": 0,
+          "succeeded": 29,
+          "succeeded_with_classified_hit_count": 29,
+          "success_without_hit_count": 0,
+          "successful_empty": 25,
+          "successful_nonempty": 4
+        },
+        "stages": [
+          {
+            "attempted": 10,
+            "events": {
+              "NOT_RUN": 7,
+              "SUCCESS": 10
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "plan",
+            "successful": 10,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 17,
+            "events": {
+              "FAILED": 7,
+              "SUCCESS": 10
+            },
+            "failed": 7,
+            "observed": 17,
+            "stage": "extract_points",
+            "successful": 10,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 10,
+            "events": {
+              "NOT_RUN": 7,
+              "SUCCESS": 13
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "dispatch_planning_tasks",
+            "successful": 10,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 10,
+            "events": {
+              "FAILED": 22,
+              "NOT_RUN": 7,
+              "SUCCESS": 13
+            },
+            "failed": 8,
+            "observed": 17,
+            "stage": "plan_research_task",
+            "successful": 7,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "dispatch_research_tasks",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 10
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "run_research_task",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "validate_evidence",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "review_evidence",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "validate_synthesis_input",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "check_final_evidence_sufficiency",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 3,
+            "events": {
+              "NOT_RUN": 14,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "plan_supplement",
+            "successful": 3,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 15,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "synthesize_report",
+            "successful": 2,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 15,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "render_report",
+            "successful": 2,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 15,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "validate_report_integrity",
+            "successful": 2,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 15,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "persist_report",
+            "successful": 2,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "SUCCESS": 12
+            },
+            "failed": 0,
+            "observed": 2,
+            "stage": "research_card",
+            "successful": 2,
+            "terminal_runs": 17
+          }
+        ],
+        "terminal_noncompleted": 15,
+        "terminal_physical": 17,
+        "terminal_stop_reasons": {
+          "source_returned_no_candidates": 1,
+          "workflow_stage_failure": 15
+        },
+        "unique_samples": 17
+      }
+    }
+  },
+  "by_phase_and_actual_max_calls": {
+    "P1": {
+      "210": {
+        "assigned": 14,
+        "dispositions": {
+          "budget_exhausted": 6,
+          "completed": 6,
+          "failed": 2
+        },
+        "failures": [
+          {
+            "count": 6,
+            "exception": "ModelCallBudgetExceeded",
+            "reason": "model_budget_exhausted",
+            "status": "budget_exhausted"
+          },
+          {
+            "count": 1,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          },
+          {
+            "count": 1,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 9.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 45
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 16.0,
+            "observed_n": 12,
+            "positive_n": 11,
+            "sum": 191
+          },
+          "candidate_resolved_work_count": {
+            "median": 16.5,
+            "observed_n": 12,
+            "positive_n": 11,
+            "sum": 198
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 12,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 1920203,
+            "observed_n": 11,
+            "positive_n": 11,
+            "sum": 18251143
+          },
+          "complete_output_tokens": {
+            "median": 20450,
+            "observed_n": 11,
+            "positive_n": 11,
+            "sum": 220123
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3,
+            "observed_n": 13,
+            "positive_n": 13,
+            "sum": 35
+          },
+          "final_adopted_cards": {
+            "median": 9.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 45
+          },
+          "logical_queries": {
+            "median": 9.0,
+            "observed_n": 12,
+            "positive_n": 12,
+            "sum": 120
+          },
+          "pdf_parsed": {
+            "median": 1.0,
+            "observed_n": 14,
+            "positive_n": 14,
+            "sum": 14
+          },
+          "point_review_records": {
+            "median": 2.0,
+            "observed_n": 6,
+            "positive_n": 6,
+            "sum": 14
+          },
+          "query_work_count": {
+            "median": 26.0,
+            "observed_n": 12,
+            "positive_n": 11,
+            "sum": 303
+          },
+          "read_resolved_work_count": {
+            "median": 16.5,
+            "observed_n": 12,
+            "positive_n": 11,
+            "sum": 186
+          },
+          "read_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 12,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 155.5,
+            "observed_n": 14,
+            "positive_n": 14,
+            "sum": 1927
+          },
+          "report_present": {
+            "median": 0.0,
+            "observed_n": 14,
+            "positive_n": 6,
+            "sum": 6
+          },
+          "run_wall_seconds": {
+            "median": 1475.1109999999999,
+            "observed_n": 14,
+            "positive_n": 14,
+            "sum": 19221.462
+          },
+          "unknown_usage_calls": {
+            "median": 0.0,
+            "observed_n": 14,
+            "positive_n": 3,
+            "sum": 5
+          },
+          "validator_passed_cards": {
+            "median": 9.0,
+            "observed_n": 6,
+            "positive_n": 5,
+            "sum": 47
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 6,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 3,
+            "call_limit_reached": 86,
+            "http_status": 1,
+            "model.transport": 1
+          },
+          "runs_by_reason": {
+            "CancelledError": 1,
+            "call_limit_reached": 6,
+            "http_status": 1,
+            "model.transport": 1
+          },
+          "runs_with_ledger_health": 14
+        },
+        "retrieval": {
+          "failed_queries": 14,
+          "logical": 120,
+          "not_run_queries": 16,
+          "partial_queries": 32,
+          "raw_query_statuses": {
+            "failed": 14,
+            "not_run": 16,
+            "partial": 32,
+            "succeeded": 58
+          },
+          "requires_human_queries": 0,
+          "succeeded": 58,
+          "succeeded_with_classified_hit_count": 58,
+          "success_without_hit_count": 0,
+          "successful_empty": 32,
+          "successful_nonempty": 26
+        },
+        "stages": [
+          {
+            "attempted": 13,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 13
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "plan",
+            "successful": 13,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 14,
+            "events": {
+              "FAILED": 1,
+              "SUCCESS": 13
+            },
+            "failed": 1,
+            "observed": 14,
+            "stage": "extract_points",
+            "successful": 13,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 13,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 17
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "dispatch_planning_tasks",
+            "successful": 13,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 13,
+            "events": {
+              "FAILED": 4,
+              "NOT_RUN": 1,
+              "SUCCESS": 40
+            },
+            "failed": 1,
+            "observed": 14,
+            "stage": "plan_research_task",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "dispatch_research_tasks",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 40
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "run_research_task",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "validate_evidence",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "review_evidence",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "validate_synthesis_input",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 16
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "check_final_evidence_sufficiency",
+            "successful": 12,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 10,
+              "SUCCESS": 4
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "plan_supplement",
+            "successful": 4,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 12,
+            "events": {
+              "FAILED": 6,
+              "NOT_RUN": 2,
+              "SUCCESS": 6
+            },
+            "failed": 6,
+            "observed": 14,
+            "stage": "synthesize_report",
+            "successful": 6,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 6,
+            "events": {
+              "NOT_RUN": 8,
+              "SUCCESS": 6
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "render_report",
+            "successful": 6,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 6,
+            "events": {
+              "NOT_RUN": 8,
+              "SUCCESS": 6
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "validate_report_integrity",
+            "successful": 6,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 6,
+            "events": {
+              "NOT_RUN": 8,
+              "SUCCESS": 6
+            },
+            "failed": 0,
+            "observed": 14,
+            "stage": "persist_report",
+            "successful": 6,
+            "terminal_runs": 14
+          },
+          {
+            "attempted": 11,
+            "events": {
+              "SUCCESS": 192
+            },
+            "failed": 0,
+            "observed": 11,
+            "stage": "research_card",
+            "successful": 11,
+            "terminal_runs": 14
+          }
+        ],
+        "terminal_noncompleted": 8,
+        "terminal_physical": 14,
+        "terminal_stop_reasons": {
+          "model_budget_exhausted": 6,
+          "no_accepted_evidence": 1,
+          "workflow_stage_failure": 2
+        },
+        "unique_samples": 14
+      },
+      "420": {
+        "assigned": 3,
+        "dispositions": {
+          "completed": 2,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "count": 1,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 16.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 32
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 18.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 37
+          },
+          "candidate_resolved_work_count": {
+            "median": 19.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 38
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 1708563,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 4739494
+          },
+          "complete_output_tokens": {
+            "median": 24374,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 58669
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 9
+          },
+          "final_adopted_cards": {
+            "median": 16.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 32
+          },
+          "logical_queries": {
+            "median": 10.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 21
+          },
+          "pdf_parsed": {
+            "median": 1,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 3
+          },
+          "point_review_records": {
+            "median": 2.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 5
+          },
+          "query_work_count": {
+            "median": 24.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 48
+          },
+          "read_resolved_work_count": {
+            "median": 18.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 37
+          },
+          "read_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 167,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 434
+          },
+          "report_present": {
+            "median": 1,
+            "observed_n": 3,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "run_wall_seconds": {
+            "median": 1250.747,
+            "observed_n": 3,
+            "positive_n": 3,
+            "sum": 2703.431
+          },
+          "unknown_usage_calls": {
+            "median": 0,
+            "observed_n": 3,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "validator_passed_cards": {
+            "median": 16.5,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 33
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 1
+          },
+          "runs_by_reason": {
+            "CancelledError": 1
+          },
+          "runs_with_ledger_health": 3
+        },
+        "retrieval": {
+          "failed_queries": 0,
+          "logical": 21,
+          "not_run_queries": 0,
+          "partial_queries": 3,
+          "raw_query_statuses": {
+            "partial": 3,
+            "succeeded": 18
+          },
+          "requires_human_queries": 0,
+          "succeeded": 18,
+          "succeeded_with_classified_hit_count": 18,
+          "success_without_hit_count": 0,
+          "successful_empty": 11,
+          "successful_nonempty": 7
+        },
+        "stages": [
+          {
+            "attempted": 3,
+            "events": {
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "plan",
+            "successful": 3,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 3,
+            "events": {
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "extract_points",
+            "successful": 3,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 3,
+            "events": {
+              "SUCCESS": 4
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "dispatch_planning_tasks",
+            "successful": 3,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 3,
+            "events": {
+              "FAILED": 2,
+              "SUCCESS": 9
+            },
+            "failed": 1,
+            "observed": 3,
+            "stage": "plan_research_task",
+            "successful": 3,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "dispatch_research_tasks",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 7
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "run_research_task",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "validate_evidence",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "review_evidence",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "validate_synthesis_input",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "check_final_evidence_sufficiency",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 1,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 1
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "plan_supplement",
+            "successful": 1,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "synthesize_report",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "render_report",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "validate_report_integrity",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 3,
+            "stage": "persist_report",
+            "successful": 2,
+            "terminal_runs": 3
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "SUCCESS": 37
+            },
+            "failed": 0,
+            "observed": 2,
+            "stage": "research_card",
+            "successful": 2,
+            "terminal_runs": 3
+          }
+        ],
+        "terminal_noncompleted": 1,
+        "terminal_physical": 3,
+        "terminal_stop_reasons": {
+          "workflow_stage_failure": 1
+        },
+        "unique_samples": 3
+      }
+    },
+    "P2": {
+      "420": {
+        "assigned": 10,
+        "dispositions": {
+          "budget_exhausted": 1,
+          "completed": 8,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "count": 1,
+            "exception": "ModelCallBudgetExceeded",
+            "reason": "model_budget_exhausted",
+            "status": "budget_exhausted"
+          },
+          {
+            "count": 1,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 16.5,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 131
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 8,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 23,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 205
+          },
+          "candidate_resolved_work_count": {
+            "median": 24,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 213
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 9,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 2945809.5,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 21174616
+          },
+          "complete_output_tokens": {
+            "median": 36289.0,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 252507
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 28
+          },
+          "final_adopted_cards": {
+            "median": 16.5,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 136
+          },
+          "logical_queries": {
+            "median": 16,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 144
+          },
+          "pdf_parsed": {
+            "median": 1.0,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 10
+          },
+          "point_review_records": {
+            "median": 3.0,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 25
+          },
+          "query_work_count": {
+            "median": 28,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 293
+          },
+          "read_resolved_work_count": {
+            "median": 21,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 195
+          },
+          "read_unresolved_work_count": {
+            "median": 0,
+            "observed_n": 9,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 297.5,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 2574
+          },
+          "report_present": {
+            "median": 1.0,
+            "observed_n": 10,
+            "positive_n": 8,
+            "sum": 8
+          },
+          "run_wall_seconds": {
+            "median": 1730.4180000000001,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 20568.740999999998
+          },
+          "unknown_usage_calls": {
+            "median": 0.0,
+            "observed_n": 10,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "validator_passed_cards": {
+            "median": 17.5,
+            "observed_n": 8,
+            "positive_n": 8,
+            "sum": 139
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "call_limit_reached": 4,
+            "model.transport": 2
+          },
+          "runs_by_reason": {
+            "call_limit_reached": 1,
+            "model.transport": 2
+          },
+          "runs_with_ledger_health": 10
+        },
+        "retrieval": {
+          "failed_queries": 15,
+          "logical": 144,
+          "not_run_queries": 0,
+          "partial_queries": 28,
+          "raw_query_statuses": {
+            "failed": 15,
+            "partial": 28,
+            "succeeded": 101
+          },
+          "requires_human_queries": 0,
+          "succeeded": 101,
+          "succeeded_with_classified_hit_count": 101,
+          "success_without_hit_count": 0,
+          "successful_empty": 65,
+          "successful_nonempty": 36
+        },
+        "stages": [
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 9
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "plan",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 10,
+            "events": {
+              "FAILED": 1,
+              "SUCCESS": 9
+            },
+            "failed": 1,
+            "observed": 10,
+            "stage": "extract_points",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "dispatch_planning_tasks",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 39
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "plan_research_task",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "dispatch_research_tasks",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 39
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "run_research_task",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "validate_evidence",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "review_evidence",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "validate_synthesis_input",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "NOT_RUN": 1,
+              "SUCCESS": 15
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "check_final_evidence_sufficiency",
+            "successful": 9,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 7,
+            "events": {
+              "NOT_RUN": 3,
+              "SUCCESS": 7
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "plan_supplement",
+            "successful": 7,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "FAILED": 1,
+              "NOT_RUN": 1,
+              "SUCCESS": 8
+            },
+            "failed": 1,
+            "observed": 10,
+            "stage": "synthesize_report",
+            "successful": 8,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 8,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 8
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "render_report",
+            "successful": 8,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 8,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 8
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "validate_report_integrity",
+            "successful": 8,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 8,
+            "events": {
+              "NOT_RUN": 2,
+              "SUCCESS": 8
+            },
+            "failed": 0,
+            "observed": 10,
+            "stage": "persist_report",
+            "successful": 8,
+            "terminal_runs": 10
+          },
+          {
+            "attempted": 9,
+            "events": {
+              "SUCCESS": 205
+            },
+            "failed": 0,
+            "observed": 9,
+            "stage": "research_card",
+            "successful": 9,
+            "terminal_runs": 10
+          }
+        ],
+        "terminal_noncompleted": 2,
+        "terminal_physical": 10,
+        "terminal_stop_reasons": {
+          "model_budget_exhausted": 1,
+          "workflow_stage_failure": 1
+        },
+        "unique_samples": 5
+      }
+    },
+    "P3": {
+      "420": {
+        "assigned": 17,
+        "dispositions": {
+          "completed": 2,
+          "failed": 15
+        },
+        "failures": [
+          {
+            "count": 8,
+            "exception": "SearchPlannerExhaustedError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          },
+          {
+            "count": 7,
+            "exception": "WorkflowExecutionError",
+            "reason": "workflow_stage_failure",
+            "status": "failed"
+          }
+        ],
+        "metrics": {
+          "adopted_resolved_work_count": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 1,
+            "sum": 2
+          },
+          "adopted_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "built_cards": {
+            "median": 1.5,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 9
+          },
+          "candidate_resolved_work_count": {
+            "median": 2.0,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 15
+          },
+          "candidate_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 4,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "complete_input_tokens": {
+            "median": 39083,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 699490
+          },
+          "complete_output_tokens": {
+            "median": 3003,
+            "observed_n": 9,
+            "positive_n": 9,
+            "sum": 27862
+          },
+          "eligible_supported_features": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "extracted_points": {
+            "median": 3.0,
+            "observed_n": 10,
+            "positive_n": 10,
+            "sum": 26
+          },
+          "final_adopted_cards": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 1,
+            "sum": 2
+          },
+          "logical_queries": {
+            "median": 9.0,
+            "observed_n": 4,
+            "positive_n": 4,
+            "sum": 32
+          },
+          "pdf_parsed": {
+            "median": 1,
+            "observed_n": 17,
+            "positive_n": 17,
+            "sum": 17
+          },
+          "point_review_records": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "query_work_count": {
+            "median": 2.0,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 26
+          },
+          "read_resolved_work_count": {
+            "median": 2.0,
+            "observed_n": 4,
+            "positive_n": 2,
+            "sum": 12
+          },
+          "read_unresolved_work_count": {
+            "median": 0.0,
+            "observed_n": 4,
+            "positive_n": 0,
+            "sum": 0
+          },
+          "real_model_dispatches": {
+            "median": 6,
+            "observed_n": 17,
+            "positive_n": 17,
+            "sum": 221
+          },
+          "report_present": {
+            "median": 0,
+            "observed_n": 17,
+            "positive_n": 2,
+            "sum": 2
+          },
+          "run_wall_seconds": {
+            "median": 144.727,
+            "observed_n": 17,
+            "positive_n": 17,
+            "sum": 3480.828
+          },
+          "unknown_usage_calls": {
+            "median": 0,
+            "observed_n": 17,
+            "positive_n": 8,
+            "sum": 14
+          },
+          "validator_passed_cards": {
+            "median": 1.0,
+            "observed_n": 2,
+            "positive_n": 1,
+            "sum": 2
+          },
+          "verified_work_count": {
+            "median": 0.0,
+            "observed_n": 2,
+            "positive_n": 0,
+            "sum": 0
+          }
+        },
+        "model_failure_reason_runs": {
+          "event_counts_by_reason": {
+            "CancelledError": 14
+          },
+          "runs_by_reason": {
+            "CancelledError": 8
+          },
+          "runs_with_ledger_health": 17
+        },
+        "retrieval": {
+          "failed_queries": 0,
+          "logical": 32,
+          "not_run_queries": 0,
+          "partial_queries": 3,
+          "raw_query_statuses": {
+            "partial": 3,
+            "succeeded": 29
+          },
+          "requires_human_queries": 0,
+          "succeeded": 29,
+          "succeeded_with_classified_hit_count": 29,
+          "success_without_hit_count": 0,
+          "successful_empty": 25,
+          "successful_nonempty": 4
+        },
+        "stages": [
+          {
+            "attempted": 10,
+            "events": {
+              "NOT_RUN": 7,
+              "SUCCESS": 10
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "plan",
+            "successful": 10,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 17,
+            "events": {
+              "FAILED": 7,
+              "SUCCESS": 10
+            },
+            "failed": 7,
+            "observed": 17,
+            "stage": "extract_points",
+            "successful": 10,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 10,
+            "events": {
+              "NOT_RUN": 7,
+              "SUCCESS": 13
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "dispatch_planning_tasks",
+            "successful": 10,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 10,
+            "events": {
+              "FAILED": 22,
+              "NOT_RUN": 7,
+              "SUCCESS": 13
+            },
+            "failed": 8,
+            "observed": 17,
+            "stage": "plan_research_task",
+            "successful": 7,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "dispatch_research_tasks",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 10
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "run_research_task",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "validate_evidence",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "review_evidence",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "validate_synthesis_input",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 4,
+            "events": {
+              "NOT_RUN": 13,
+              "SUCCESS": 5
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "check_final_evidence_sufficiency",
+            "successful": 4,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 3,
+            "events": {
+              "NOT_RUN": 14,
+              "SUCCESS": 3
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "plan_supplement",
+            "successful": 3,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 15,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "synthesize_report",
+            "successful": 2,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 15,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "render_report",
+            "successful": 2,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 15,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "validate_report_integrity",
+            "successful": 2,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "NOT_RUN": 15,
+              "SUCCESS": 2
+            },
+            "failed": 0,
+            "observed": 17,
+            "stage": "persist_report",
+            "successful": 2,
+            "terminal_runs": 17
+          },
+          {
+            "attempted": 2,
+            "events": {
+              "SUCCESS": 12
+            },
+            "failed": 0,
+            "observed": 2,
+            "stage": "research_card",
+            "successful": 2,
+            "terminal_runs": 17
+          }
+        ],
+        "terminal_noncompleted": 15,
+        "terminal_physical": 17,
+        "terminal_stop_reasons": {
+          "source_returned_no_candidates": 1,
+          "workflow_stage_failure": 15
+        },
+        "unique_samples": 17
+      }
+    }
+  },
+  "evaluator_records_without_published_terminal": [],
+  "input_sha256": {
+    "assignments.jsonl": "aa556c24f476cc0e2e67aecd34b01b874ba826a9f02f806f118d54d72c516b39",
+    "budget-adjustments.jsonl": "334d4bb68520fe6a4de93daa085c81058c7f4130ad1221aaa51f444777d5cd08",
+    "budget-recovery-assignments.jsonl": "aa5b2c9daab30ad27c3f3a0e6374b231b23697e6c502ec106acc9a7bb3caa573",
+    "budget-recovery-runs.jsonl": "eef801c0e6f7f3d1b268ce8ce1057b7ea21025995149c1c77ba744d0954ab399",
+    "evidence-runs.jsonl": "adf1db75d197174be188a556bc4ad16d676b3d731f8bcc609c8c96fe556f0a7b",
+    "evidence-supplement-runs.jsonl": "3678d2af7c89eb5969431c7df1232b10bf4e81950988542532ef1f26eab394fb",
+    "runs.jsonl": "d13edacd56a2ba06aaaa46d1187b2b2b45937004fb0fca055b2ffe861549a78e",
+    "sample-manifest.json": "17c9aabce0f6d7e201d89c129f9a2e712e0a999e1101866fccdea8222771a8f1",
+    "strategy-adjustments.jsonl": "5a747ac723749a4283279245ddd9a172e1116d85f796af3150ff765e5a0c8045"
+  },
+  "matched_p1_p3": {
+    "adopted_resolved_work_count": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "adopted_unresolved_work_count": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "built_cards": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "candidate_resolved_work_count": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "candidate_unresolved_work_count": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "check_final_evidence_sufficiency.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "check_final_evidence_sufficiency.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "check_final_evidence_sufficiency.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "complete_input_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 7,
+      "observed_pairs": 7,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 1,
+      "unequal_cap_observed_pairs": 6,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "complete_output_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 7,
+      "observed_pairs": 7,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 1,
+      "unequal_cap_observed_pairs": 6,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "dispatch_planning_tasks.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "dispatch_planning_tasks.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 2,
+      "unequal_cap_observed_pairs": 7,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "dispatch_planning_tasks.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 2,
+      "unequal_cap_observed_pairs": 7,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "dispatch_research_tasks.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "dispatch_research_tasks.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "dispatch_research_tasks.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "eligible_supported_features": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "extract_points.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "extract_points.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "extract_points.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "extracted_points": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 2,
+      "unequal_cap_observed_pairs": 7,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "final_adopted_cards": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "logical_queries": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "pdf_parsed": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "persist_report.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "persist_report.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "persist_report.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "plan.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "plan.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 2,
+      "unequal_cap_observed_pairs": 7,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "plan.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 2,
+      "unequal_cap_observed_pairs": 7,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "plan_research_task.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "plan_research_task.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 2,
+      "unequal_cap_observed_pairs": 7,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "plan_research_task.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 2,
+      "unequal_cap_observed_pairs": 7,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "plan_supplement.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "plan_supplement.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 1,
+      "observed_pairs": 1,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 1,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "plan_supplement.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 1,
+      "observed_pairs": 1,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 1,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "point_review_records": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "query_work_count": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "read_resolved_work_count": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "read_unresolved_work_count": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "real_model_dispatches": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "render_report.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "render_report.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "render_report.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "report_present": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "research_card.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "research_card.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "research_card.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "review_evidence.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "review_evidence.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "review_evidence.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.coordinator.input_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 0,
+      "observed_pairs": 0,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.coordinator.output_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 0,
+      "observed_pairs": 0,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.coordinator.real_dispatches": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 0,
+      "observed_pairs": 0,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.coordinator.unknown_or_incomplete_usage": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 0,
+      "observed_pairs": 0,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.extractor.input_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 16,
+      "observed_pairs": 16,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 13,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.extractor.output_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 16,
+      "observed_pairs": 16,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 13,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.extractor.real_dispatches": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.extractor.unknown_or_incomplete_usage": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.planner.input_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.planner.output_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.planner.real_dispatches": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 2,
+      "unequal_cap_observed_pairs": 7,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.planner.unknown_or_incomplete_usage": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 2,
+      "unequal_cap_observed_pairs": 7,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.researcher.input_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.researcher.output_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.researcher.real_dispatches": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.researcher.unknown_or_incomplete_usage": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.reviewer.input_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.reviewer.output_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.reviewer.real_dispatches": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.reviewer.unknown_or_incomplete_usage": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.scribe.input_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.scribe.output_tokens": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.scribe.real_dispatches": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "role.scribe.unknown_or_incomplete_usage": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "run_research_task.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "run_research_task.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "run_research_task.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "run_wall_seconds": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "synthesize_report.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "synthesize_report.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "synthesize_report.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "unknown_usage_calls": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validate_evidence.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validate_evidence.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validate_evidence.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validate_report_integrity.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validate_report_integrity.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validate_report_integrity.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validate_synthesis_input.attempted": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 17,
+      "observed_pairs": 17,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 3,
+      "unequal_cap_observed_pairs": 14,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validate_synthesis_input.elapsed_ms_sum_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validate_synthesis_input.failed_among_attempts": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 3,
+      "observed_pairs": 3,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validator_passed_cards": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "verified_work_count": {
+      "assigned_pairs": 17,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 2,
+      "observed_pairs": 2,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 0,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    }
+  },
+  "notes": [
+    "Physical originals only. P2 repeats are not additional independent PDFs. Outside-assignment receipts are disclosed separately.",
+    "Stage failure rate uses attempted physical runs. Stages may have both a successful and a failed per-task event.",
+    "Successful-empty uses only successful queries with observed hit counts. An empty arXiv window does not decide relevance.",
+    "Measured zero and missing are distinct. Per-metric summaries give observed denominator. No quality score is imputed for unexecuted stages.",
+    "Matched original PDFs compare P1 Luna repeat 1 to P3 lab repeat 1. Deltas exclude missing sides. Role costs require both roles to dispatch. Stage elapsed sums may include concurrent tasks; token counts follow each model tokenizer.",
+    "Mixed or unverified physical ceilings and Planner policies are flagged in paired CSVs. Only pairs sharing both controls enter each model or repeat stratum.",
+    "The policy changed at the end of P1. P1 to P3 compares different models and strategies jointly. Within P2 only the two FB4 repeats per PDF share both controls.",
+    "Supplemental budget recoveries have new IDs and do not contribute metrics to any original sample, phase, model or stability comparison.",
+    "Cross-domain strata are the frozen sample labels; language group counts and repeated observations are descriptive."
+  ],
+  "p2_repeat_pairs": {
+    "adopted_resolved_work_count": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 1,
+          "median_right_minus_left": 1,
+          "pairs": 3,
+          "right_larger": 2,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 4,
+      "observed_pairs": 7,
+      "same_cap_and_policy_observed_pairs": 3,
+      "same_cap_observed_pairs": 7,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "adopted_unresolved_work_count": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 0,
+          "median_right_minus_left": 0,
+          "pairs": 3,
+          "right_larger": 0,
+          "ties": 3
+        }
+      },
+      "mixed_policy_observed_pairs": 4,
+      "observed_pairs": 7,
+      "same_cap_and_policy_observed_pairs": 3,
+      "same_cap_observed_pairs": 7,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "built_cards": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 1,
+          "median_right_minus_left": 0.0,
+          "pairs": 4,
+          "right_larger": 1,
+          "ties": 2
+        }
+      },
+      "mixed_policy_observed_pairs": 7,
+      "observed_pairs": 11,
+      "same_cap_and_policy_observed_pairs": 4,
+      "same_cap_observed_pairs": 8,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "candidate_resolved_work_count": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 2,
+          "median_right_minus_left": -1.0,
+          "pairs": 4,
+          "right_larger": 2,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 7,
+      "observed_pairs": 11,
+      "same_cap_and_policy_observed_pairs": 4,
+      "same_cap_observed_pairs": 8,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "candidate_unresolved_work_count": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 0,
+          "median_right_minus_left": 0.0,
+          "pairs": 4,
+          "right_larger": 0,
+          "ties": 4
+        }
+      },
+      "mixed_policy_observed_pairs": 7,
+      "observed_pairs": 11,
+      "same_cap_and_policy_observed_pairs": 4,
+      "same_cap_observed_pairs": 8,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "complete_input_tokens": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 1,
+          "median_right_minus_left": 1286940,
+          "pairs": 3,
+          "right_larger": 2,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 6,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 3,
+      "same_cap_observed_pairs": 7,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "complete_output_tokens": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 1,
+          "median_right_minus_left": 27401,
+          "pairs": 3,
+          "right_larger": 2,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 6,
+      "observed_pairs": 9,
+      "same_cap_and_policy_observed_pairs": 3,
+      "same_cap_observed_pairs": 7,
+      "unequal_cap_observed_pairs": 2,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "eligible_supported_features": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 1,
+      "observed_pairs": 1,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 1,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "extracted_points": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 0,
+          "median_right_minus_left": 0.0,
+          "pairs": 4,
+          "right_larger": 1,
+          "ties": 3
+        }
+      },
+      "mixed_policy_observed_pairs": 9,
+      "observed_pairs": 13,
+      "same_cap_and_policy_observed_pairs": 4,
+      "same_cap_observed_pairs": 10,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "final_adopted_cards": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 1,
+          "median_right_minus_left": 1,
+          "pairs": 3,
+          "right_larger": 2,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 4,
+      "observed_pairs": 7,
+      "same_cap_and_policy_observed_pairs": 3,
+      "same_cap_observed_pairs": 7,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "logical_queries": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 3,
+          "median_right_minus_left": -4.0,
+          "pairs": 4,
+          "right_larger": 1,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 7,
+      "observed_pairs": 11,
+      "same_cap_and_policy_observed_pairs": 4,
+      "same_cap_observed_pairs": 8,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "pdf_parsed": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 0,
+          "median_right_minus_left": 0,
+          "pairs": 5,
+          "right_larger": 0,
+          "ties": 5
+        }
+      },
+      "mixed_policy_observed_pairs": 10,
+      "observed_pairs": 15,
+      "same_cap_and_policy_observed_pairs": 5,
+      "same_cap_observed_pairs": 11,
+      "unequal_cap_observed_pairs": 4,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "point_review_records": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 0,
+          "median_right_minus_left": 0,
+          "pairs": 3,
+          "right_larger": 0,
+          "ties": 3
+        }
+      },
+      "mixed_policy_observed_pairs": 4,
+      "observed_pairs": 7,
+      "same_cap_and_policy_observed_pairs": 3,
+      "same_cap_observed_pairs": 7,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "query_work_count": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 2,
+          "median_right_minus_left": -5.0,
+          "pairs": 4,
+          "right_larger": 2,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 7,
+      "observed_pairs": 11,
+      "same_cap_and_policy_observed_pairs": 4,
+      "same_cap_observed_pairs": 8,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "read_resolved_work_count": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 1,
+          "median_right_minus_left": 1.0,
+          "pairs": 4,
+          "right_larger": 3,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 7,
+      "observed_pairs": 11,
+      "same_cap_and_policy_observed_pairs": 4,
+      "same_cap_observed_pairs": 8,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "read_unresolved_work_count": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 0,
+          "median_right_minus_left": 0.0,
+          "pairs": 4,
+          "right_larger": 0,
+          "ties": 4
+        }
+      },
+      "mixed_policy_observed_pairs": 7,
+      "observed_pairs": 11,
+      "same_cap_and_policy_observed_pairs": 4,
+      "same_cap_observed_pairs": 8,
+      "unequal_cap_observed_pairs": 3,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "real_model_dispatches": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 3,
+          "median_right_minus_left": -23,
+          "pairs": 5,
+          "right_larger": 2,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 10,
+      "observed_pairs": 15,
+      "same_cap_and_policy_observed_pairs": 5,
+      "same_cap_observed_pairs": 11,
+      "unequal_cap_observed_pairs": 4,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "report_present": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 0,
+          "median_right_minus_left": 0,
+          "pairs": 5,
+          "right_larger": 2,
+          "ties": 3
+        }
+      },
+      "mixed_policy_observed_pairs": 10,
+      "observed_pairs": 15,
+      "same_cap_and_policy_observed_pairs": 5,
+      "same_cap_observed_pairs": 11,
+      "unequal_cap_observed_pairs": 4,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "run_wall_seconds": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 3,
+          "median_right_minus_left": -247.0010000000002,
+          "pairs": 5,
+          "right_larger": 2,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 10,
+      "observed_pairs": 15,
+      "same_cap_and_policy_observed_pairs": 5,
+      "same_cap_observed_pairs": 11,
+      "unequal_cap_observed_pairs": 4,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "unknown_usage_calls": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 1,
+          "median_right_minus_left": 0,
+          "pairs": 5,
+          "right_larger": 1,
+          "ties": 3
+        }
+      },
+      "mixed_policy_observed_pairs": 10,
+      "observed_pairs": 15,
+      "same_cap_and_policy_observed_pairs": 5,
+      "same_cap_observed_pairs": 11,
+      "unequal_cap_observed_pairs": 4,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "validator_passed_cards": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {
+        "420/FB4": {
+          "left_larger": 1,
+          "median_right_minus_left": 2,
+          "pairs": 3,
+          "right_larger": 2,
+          "ties": 0
+        }
+      },
+      "mixed_policy_observed_pairs": 4,
+      "observed_pairs": 7,
+      "same_cap_and_policy_observed_pairs": 3,
+      "same_cap_observed_pairs": 7,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    },
+    "verified_work_count": {
+      "assigned_pairs": 15,
+      "by_equal_actual_max_calls_and_policy": {},
+      "mixed_policy_observed_pairs": 1,
+      "observed_pairs": 1,
+      "same_cap_and_policy_observed_pairs": 0,
+      "same_cap_observed_pairs": 1,
+      "unequal_cap_observed_pairs": 0,
+      "unknown_cap_observed_pairs": 0,
+      "unverified_policy_observed_pairs": 0
+    }
+  },
+  "phases": {
+    "P1": {
+      "assigned": 17,
+      "dispositions": {
+        "budget_exhausted": 6,
+        "completed": 8,
+        "failed": 3
+      },
+      "failures": [
+        {
+          "count": 6,
+          "exception": "ModelCallBudgetExceeded",
+          "reason": "model_budget_exhausted",
+          "status": "budget_exhausted"
+        },
+        {
+          "count": 2,
+          "exception": "SearchPlannerExhaustedError",
+          "reason": "workflow_stage_failure",
+          "status": "failed"
+        },
+        {
+          "count": 1,
+          "exception": "WorkflowExecutionError",
+          "reason": "workflow_stage_failure",
+          "status": "failed"
+        }
+      ],
+      "metrics": {
+        "adopted_resolved_work_count": {
+          "median": 11.0,
+          "observed_n": 8,
+          "positive_n": 7,
+          "sum": 77
+        },
+        "adopted_unresolved_work_count": {
+          "median": 0.0,
+          "observed_n": 8,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "built_cards": {
+          "median": 17.5,
+          "observed_n": 14,
+          "positive_n": 13,
+          "sum": 228
+        },
+        "candidate_resolved_work_count": {
+          "median": 18.0,
+          "observed_n": 14,
+          "positive_n": 13,
+          "sum": 236
+        },
+        "candidate_unresolved_work_count": {
+          "median": 0.0,
+          "observed_n": 14,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "complete_input_tokens": {
+          "median": 1825612.0,
+          "observed_n": 14,
+          "positive_n": 14,
+          "sum": 22990637
+        },
+        "complete_output_tokens": {
+          "median": 21567.0,
+          "observed_n": 14,
+          "positive_n": 14,
+          "sum": 278792
+        },
+        "eligible_supported_features": {
+          "median": 0.0,
+          "observed_n": 8,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "extracted_points": {
+          "median": 3.0,
+          "observed_n": 16,
+          "positive_n": 16,
+          "sum": 44
+        },
+        "final_adopted_cards": {
+          "median": 11.0,
+          "observed_n": 8,
+          "positive_n": 7,
+          "sum": 77
+        },
+        "logical_queries": {
+          "median": 9.0,
+          "observed_n": 14,
+          "positive_n": 14,
+          "sum": 141
+        },
+        "pdf_parsed": {
+          "median": 1,
+          "observed_n": 17,
+          "positive_n": 17,
+          "sum": 17
+        },
+        "point_review_records": {
+          "median": 2.0,
+          "observed_n": 8,
+          "positive_n": 8,
+          "sum": 19
+        },
+        "query_work_count": {
+          "median": 26.0,
+          "observed_n": 14,
+          "positive_n": 13,
+          "sum": 351
+        },
+        "read_resolved_work_count": {
+          "median": 17.5,
+          "observed_n": 14,
+          "positive_n": 13,
+          "sum": 223
+        },
+        "read_unresolved_work_count": {
+          "median": 0.0,
+          "observed_n": 14,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "real_model_dispatches": {
+          "median": 158,
+          "observed_n": 17,
+          "positive_n": 17,
+          "sum": 2361
+        },
+        "report_present": {
+          "median": 0,
+          "observed_n": 17,
+          "positive_n": 8,
+          "sum": 8
+        },
+        "run_wall_seconds": {
+          "median": 1360.753,
+          "observed_n": 17,
+          "positive_n": 17,
+          "sum": 21924.893
+        },
+        "unknown_usage_calls": {
+          "median": 0,
+          "observed_n": 17,
+          "positive_n": 3,
+          "sum": 5
+        },
+        "validator_passed_cards": {
+          "median": 11.0,
+          "observed_n": 8,
+          "positive_n": 7,
+          "sum": 80
+        },
+        "verified_work_count": {
+          "median": 0.0,
+          "observed_n": 8,
+          "positive_n": 0,
+          "sum": 0
+        }
+      },
+      "model_failure_reason_runs": {
+        "event_counts_by_reason": {
+          "CancelledError": 4,
+          "call_limit_reached": 86,
+          "http_status": 1,
+          "model.transport": 1
+        },
+        "runs_by_reason": {
+          "CancelledError": 2,
+          "call_limit_reached": 6,
+          "http_status": 1,
+          "model.transport": 1
+        },
+        "runs_with_ledger_health": 17
+      },
+      "retrieval": {
+        "failed_queries": 14,
+        "logical": 141,
+        "not_run_queries": 16,
+        "partial_queries": 35,
+        "raw_query_statuses": {
+          "failed": 14,
+          "not_run": 16,
+          "partial": 35,
+          "succeeded": 76
+        },
+        "requires_human_queries": 0,
+        "succeeded": 76,
+        "succeeded_with_classified_hit_count": 76,
+        "success_without_hit_count": 0,
+        "successful_empty": 43,
+        "successful_nonempty": 33
+      },
+      "stages": [
+        {
+          "attempted": 16,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 16
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "plan",
+          "successful": 16,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 17,
+          "events": {
+            "FAILED": 1,
+            "SUCCESS": 16
+          },
+          "failed": 1,
+          "observed": 17,
+          "stage": "extract_points",
+          "successful": 16,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 16,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 21
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "dispatch_planning_tasks",
+          "successful": 16,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 16,
+          "events": {
+            "FAILED": 6,
+            "NOT_RUN": 1,
+            "SUCCESS": 49
+          },
+          "failed": 2,
+          "observed": 17,
+          "stage": "plan_research_task",
+          "successful": 15,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 14,
+          "events": {
+            "NOT_RUN": 3,
+            "SUCCESS": 19
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "dispatch_research_tasks",
+          "successful": 14,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 14,
+          "events": {
+            "NOT_RUN": 3,
+            "SUCCESS": 47
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "run_research_task",
+          "successful": 14,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 14,
+          "events": {
+            "NOT_RUN": 3,
+            "SUCCESS": 19
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "validate_evidence",
+          "successful": 14,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 14,
+          "events": {
+            "NOT_RUN": 3,
+            "SUCCESS": 19
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "review_evidence",
+          "successful": 14,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 14,
+          "events": {
+            "NOT_RUN": 3,
+            "SUCCESS": 19
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "validate_synthesis_input",
+          "successful": 14,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 14,
+          "events": {
+            "NOT_RUN": 3,
+            "SUCCESS": 19
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "check_final_evidence_sufficiency",
+          "successful": 14,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 5,
+          "events": {
+            "NOT_RUN": 12,
+            "SUCCESS": 5
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "plan_supplement",
+          "successful": 5,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 14,
+          "events": {
+            "FAILED": 6,
+            "NOT_RUN": 3,
+            "SUCCESS": 8
+          },
+          "failed": 6,
+          "observed": 17,
+          "stage": "synthesize_report",
+          "successful": 8,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 8,
+          "events": {
+            "NOT_RUN": 9,
+            "SUCCESS": 8
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "render_report",
+          "successful": 8,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 8,
+          "events": {
+            "NOT_RUN": 9,
+            "SUCCESS": 8
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "validate_report_integrity",
+          "successful": 8,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 8,
+          "events": {
+            "NOT_RUN": 9,
+            "SUCCESS": 8
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "persist_report",
+          "successful": 8,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 13,
+          "events": {
+            "SUCCESS": 229
+          },
+          "failed": 0,
+          "observed": 13,
+          "stage": "research_card",
+          "successful": 13,
+          "terminal_runs": 17
+        }
+      ],
+      "terminal_noncompleted": 9,
+      "terminal_physical": 17,
+      "terminal_stop_reasons": {
+        "model_budget_exhausted": 6,
+        "no_accepted_evidence": 1,
+        "workflow_stage_failure": 3
+      },
+      "unique_samples": 17
+    },
+    "P2": {
+      "assigned": 10,
+      "dispositions": {
+        "budget_exhausted": 1,
+        "completed": 8,
+        "failed": 1
+      },
+      "failures": [
+        {
+          "count": 1,
+          "exception": "ModelCallBudgetExceeded",
+          "reason": "model_budget_exhausted",
+          "status": "budget_exhausted"
+        },
+        {
+          "count": 1,
+          "exception": "WorkflowExecutionError",
+          "reason": "workflow_stage_failure",
+          "status": "failed"
+        }
+      ],
+      "metrics": {
+        "adopted_resolved_work_count": {
+          "median": 16.5,
+          "observed_n": 8,
+          "positive_n": 8,
+          "sum": 131
+        },
+        "adopted_unresolved_work_count": {
+          "median": 0.0,
+          "observed_n": 8,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "built_cards": {
+          "median": 23,
+          "observed_n": 9,
+          "positive_n": 9,
+          "sum": 205
+        },
+        "candidate_resolved_work_count": {
+          "median": 24,
+          "observed_n": 9,
+          "positive_n": 9,
+          "sum": 213
+        },
+        "candidate_unresolved_work_count": {
+          "median": 0,
+          "observed_n": 9,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "complete_input_tokens": {
+          "median": 2945809.5,
+          "observed_n": 8,
+          "positive_n": 8,
+          "sum": 21174616
+        },
+        "complete_output_tokens": {
+          "median": 36289.0,
+          "observed_n": 8,
+          "positive_n": 8,
+          "sum": 252507
+        },
+        "eligible_supported_features": {
+          "median": 0.0,
+          "observed_n": 2,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "extracted_points": {
+          "median": 3,
+          "observed_n": 9,
+          "positive_n": 9,
+          "sum": 28
+        },
+        "final_adopted_cards": {
+          "median": 16.5,
+          "observed_n": 8,
+          "positive_n": 8,
+          "sum": 136
+        },
+        "logical_queries": {
+          "median": 16,
+          "observed_n": 9,
+          "positive_n": 9,
+          "sum": 144
+        },
+        "pdf_parsed": {
+          "median": 1.0,
+          "observed_n": 10,
+          "positive_n": 10,
+          "sum": 10
+        },
+        "point_review_records": {
+          "median": 3.0,
+          "observed_n": 8,
+          "positive_n": 8,
+          "sum": 25
+        },
+        "query_work_count": {
+          "median": 28,
+          "observed_n": 9,
+          "positive_n": 9,
+          "sum": 293
+        },
+        "read_resolved_work_count": {
+          "median": 21,
+          "observed_n": 9,
+          "positive_n": 9,
+          "sum": 195
+        },
+        "read_unresolved_work_count": {
+          "median": 0,
+          "observed_n": 9,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "real_model_dispatches": {
+          "median": 297.5,
+          "observed_n": 10,
+          "positive_n": 10,
+          "sum": 2574
+        },
+        "report_present": {
+          "median": 1.0,
+          "observed_n": 10,
+          "positive_n": 8,
+          "sum": 8
+        },
+        "run_wall_seconds": {
+          "median": 1730.4180000000001,
+          "observed_n": 10,
+          "positive_n": 10,
+          "sum": 20568.740999999998
+        },
+        "unknown_usage_calls": {
+          "median": 0.0,
+          "observed_n": 10,
+          "positive_n": 2,
+          "sum": 2
+        },
+        "validator_passed_cards": {
+          "median": 17.5,
+          "observed_n": 8,
+          "positive_n": 8,
+          "sum": 139
+        },
+        "verified_work_count": {
+          "median": 0.0,
+          "observed_n": 2,
+          "positive_n": 0,
+          "sum": 0
+        }
+      },
+      "model_failure_reason_runs": {
+        "event_counts_by_reason": {
+          "call_limit_reached": 4,
+          "model.transport": 2
+        },
+        "runs_by_reason": {
+          "call_limit_reached": 1,
+          "model.transport": 2
+        },
+        "runs_with_ledger_health": 10
+      },
+      "retrieval": {
+        "failed_queries": 15,
+        "logical": 144,
+        "not_run_queries": 0,
+        "partial_queries": 28,
+        "raw_query_statuses": {
+          "failed": 15,
+          "partial": 28,
+          "succeeded": 101
+        },
+        "requires_human_queries": 0,
+        "succeeded": 101,
+        "succeeded_with_classified_hit_count": 101,
+        "success_without_hit_count": 0,
+        "successful_empty": 65,
+        "successful_nonempty": 36
+      },
+      "stages": [
+        {
+          "attempted": 9,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 9
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "plan",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 10,
+          "events": {
+            "FAILED": 1,
+            "SUCCESS": 9
+          },
+          "failed": 1,
+          "observed": 10,
+          "stage": "extract_points",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 15
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "dispatch_planning_tasks",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 39
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "plan_research_task",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 15
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "dispatch_research_tasks",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 39
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "run_research_task",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 15
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "validate_evidence",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 15
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "review_evidence",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 15
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "validate_synthesis_input",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "NOT_RUN": 1,
+            "SUCCESS": 15
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "check_final_evidence_sufficiency",
+          "successful": 9,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 7,
+          "events": {
+            "NOT_RUN": 3,
+            "SUCCESS": 7
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "plan_supplement",
+          "successful": 7,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "FAILED": 1,
+            "NOT_RUN": 1,
+            "SUCCESS": 8
+          },
+          "failed": 1,
+          "observed": 10,
+          "stage": "synthesize_report",
+          "successful": 8,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 8,
+          "events": {
+            "NOT_RUN": 2,
+            "SUCCESS": 8
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "render_report",
+          "successful": 8,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 8,
+          "events": {
+            "NOT_RUN": 2,
+            "SUCCESS": 8
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "validate_report_integrity",
+          "successful": 8,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 8,
+          "events": {
+            "NOT_RUN": 2,
+            "SUCCESS": 8
+          },
+          "failed": 0,
+          "observed": 10,
+          "stage": "persist_report",
+          "successful": 8,
+          "terminal_runs": 10
+        },
+        {
+          "attempted": 9,
+          "events": {
+            "SUCCESS": 205
+          },
+          "failed": 0,
+          "observed": 9,
+          "stage": "research_card",
+          "successful": 9,
+          "terminal_runs": 10
+        }
+      ],
+      "terminal_noncompleted": 2,
+      "terminal_physical": 10,
+      "terminal_stop_reasons": {
+        "model_budget_exhausted": 1,
+        "workflow_stage_failure": 1
+      },
+      "unique_samples": 5
+    },
+    "P3": {
+      "assigned": 17,
+      "dispositions": {
+        "completed": 2,
+        "failed": 15
+      },
+      "failures": [
+        {
+          "count": 8,
+          "exception": "SearchPlannerExhaustedError",
+          "reason": "workflow_stage_failure",
+          "status": "failed"
+        },
+        {
+          "count": 7,
+          "exception": "WorkflowExecutionError",
+          "reason": "workflow_stage_failure",
+          "status": "failed"
+        }
+      ],
+      "metrics": {
+        "adopted_resolved_work_count": {
+          "median": 1.0,
+          "observed_n": 2,
+          "positive_n": 1,
+          "sum": 2
+        },
+        "adopted_unresolved_work_count": {
+          "median": 0.0,
+          "observed_n": 2,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "built_cards": {
+          "median": 1.5,
+          "observed_n": 4,
+          "positive_n": 2,
+          "sum": 9
+        },
+        "candidate_resolved_work_count": {
+          "median": 2.0,
+          "observed_n": 4,
+          "positive_n": 2,
+          "sum": 15
+        },
+        "candidate_unresolved_work_count": {
+          "median": 0.0,
+          "observed_n": 4,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "complete_input_tokens": {
+          "median": 39083,
+          "observed_n": 9,
+          "positive_n": 9,
+          "sum": 699490
+        },
+        "complete_output_tokens": {
+          "median": 3003,
+          "observed_n": 9,
+          "positive_n": 9,
+          "sum": 27862
+        },
+        "eligible_supported_features": {
+          "median": 0.0,
+          "observed_n": 2,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "extracted_points": {
+          "median": 3.0,
+          "observed_n": 10,
+          "positive_n": 10,
+          "sum": 26
+        },
+        "final_adopted_cards": {
+          "median": 1.0,
+          "observed_n": 2,
+          "positive_n": 1,
+          "sum": 2
+        },
+        "logical_queries": {
+          "median": 9.0,
+          "observed_n": 4,
+          "positive_n": 4,
+          "sum": 32
+        },
+        "pdf_parsed": {
+          "median": 1,
+          "observed_n": 17,
+          "positive_n": 17,
+          "sum": 17
+        },
+        "point_review_records": {
+          "median": 1.0,
+          "observed_n": 2,
+          "positive_n": 2,
+          "sum": 2
+        },
+        "query_work_count": {
+          "median": 2.0,
+          "observed_n": 4,
+          "positive_n": 2,
+          "sum": 26
+        },
+        "read_resolved_work_count": {
+          "median": 2.0,
+          "observed_n": 4,
+          "positive_n": 2,
+          "sum": 12
+        },
+        "read_unresolved_work_count": {
+          "median": 0.0,
+          "observed_n": 4,
+          "positive_n": 0,
+          "sum": 0
+        },
+        "real_model_dispatches": {
+          "median": 6,
+          "observed_n": 17,
+          "positive_n": 17,
+          "sum": 221
+        },
+        "report_present": {
+          "median": 0,
+          "observed_n": 17,
+          "positive_n": 2,
+          "sum": 2
+        },
+        "run_wall_seconds": {
+          "median": 144.727,
+          "observed_n": 17,
+          "positive_n": 17,
+          "sum": 3480.828
+        },
+        "unknown_usage_calls": {
+          "median": 0,
+          "observed_n": 17,
+          "positive_n": 8,
+          "sum": 14
+        },
+        "validator_passed_cards": {
+          "median": 1.0,
+          "observed_n": 2,
+          "positive_n": 1,
+          "sum": 2
+        },
+        "verified_work_count": {
+          "median": 0.0,
+          "observed_n": 2,
+          "positive_n": 0,
+          "sum": 0
+        }
+      },
+      "model_failure_reason_runs": {
+        "event_counts_by_reason": {
+          "CancelledError": 14
+        },
+        "runs_by_reason": {
+          "CancelledError": 8
+        },
+        "runs_with_ledger_health": 17
+      },
+      "retrieval": {
+        "failed_queries": 0,
+        "logical": 32,
+        "not_run_queries": 0,
+        "partial_queries": 3,
+        "raw_query_statuses": {
+          "partial": 3,
+          "succeeded": 29
+        },
+        "requires_human_queries": 0,
+        "succeeded": 29,
+        "succeeded_with_classified_hit_count": 29,
+        "success_without_hit_count": 0,
+        "successful_empty": 25,
+        "successful_nonempty": 4
+      },
+      "stages": [
+        {
+          "attempted": 10,
+          "events": {
+            "NOT_RUN": 7,
+            "SUCCESS": 10
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "plan",
+          "successful": 10,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 17,
+          "events": {
+            "FAILED": 7,
+            "SUCCESS": 10
+          },
+          "failed": 7,
+          "observed": 17,
+          "stage": "extract_points",
+          "successful": 10,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 10,
+          "events": {
+            "NOT_RUN": 7,
+            "SUCCESS": 13
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "dispatch_planning_tasks",
+          "successful": 10,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 10,
+          "events": {
+            "FAILED": 22,
+            "NOT_RUN": 7,
+            "SUCCESS": 13
+          },
+          "failed": 8,
+          "observed": 17,
+          "stage": "plan_research_task",
+          "successful": 7,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 4,
+          "events": {
+            "NOT_RUN": 13,
+            "SUCCESS": 5
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "dispatch_research_tasks",
+          "successful": 4,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 4,
+          "events": {
+            "NOT_RUN": 13,
+            "SUCCESS": 10
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "run_research_task",
+          "successful": 4,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 4,
+          "events": {
+            "NOT_RUN": 13,
+            "SUCCESS": 5
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "validate_evidence",
+          "successful": 4,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 4,
+          "events": {
+            "NOT_RUN": 13,
+            "SUCCESS": 5
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "review_evidence",
+          "successful": 4,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 4,
+          "events": {
+            "NOT_RUN": 13,
+            "SUCCESS": 5
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "validate_synthesis_input",
+          "successful": 4,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 4,
+          "events": {
+            "NOT_RUN": 13,
+            "SUCCESS": 5
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "check_final_evidence_sufficiency",
+          "successful": 4,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 3,
+          "events": {
+            "NOT_RUN": 14,
+            "SUCCESS": 3
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "plan_supplement",
+          "successful": 3,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 2,
+          "events": {
+            "NOT_RUN": 15,
+            "SUCCESS": 2
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "synthesize_report",
+          "successful": 2,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 2,
+          "events": {
+            "NOT_RUN": 15,
+            "SUCCESS": 2
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "render_report",
+          "successful": 2,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 2,
+          "events": {
+            "NOT_RUN": 15,
+            "SUCCESS": 2
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "validate_report_integrity",
+          "successful": 2,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 2,
+          "events": {
+            "NOT_RUN": 15,
+            "SUCCESS": 2
+          },
+          "failed": 0,
+          "observed": 17,
+          "stage": "persist_report",
+          "successful": 2,
+          "terminal_runs": 17
+        },
+        {
+          "attempted": 2,
+          "events": {
+            "SUCCESS": 12
+          },
+          "failed": 0,
+          "observed": 2,
+          "stage": "research_card",
+          "successful": 2,
+          "terminal_runs": 17
+        }
+      ],
+      "terminal_noncompleted": 15,
+      "terminal_physical": 17,
+      "terminal_stop_reasons": {
+        "source_returned_no_candidates": 1,
+        "workflow_stage_failure": 15
+      },
+      "unique_samples": 17
+    }
+  },
+  "physical_ids_outside_initial_assignments": []
+}

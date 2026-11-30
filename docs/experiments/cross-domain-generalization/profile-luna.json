@@ -1,0 +1,96 @@
+{
+  "coordinator": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "enable_thinking": null,
+      "reasoning_effort": "none",
+      "thinking_budget": null
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "capabilities": {
+        "json_object": true,
+        "tool_calling": true,
+        "tool_choices": [
+          "auto",
+          "none"
+        ],
+        "vision": true
+      },
+      "context_window": 1050000,
+      "model": "gpt-6-luna",
+      "provider": "openai_compatible",
+      "supported_params": [
+        "reasoning_effort"
+      ],
+      "timeout_seconds": 120
+    }
+  },
+  "point_extractor": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "enable_thinking": null,
+      "reasoning_effort": "none",
+      "thinking_budget": null
+    }
+  },
+  "project": {
+    "processing": {
+      "llm_model": "gpt-6-luna",
+      "mineru_model_source": "local",
+      "mineru_python": "/absolute/path/to/mineru/bin/python",
+      "parser": "mineru"
+    }
+  },
+  "researcher": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "enable_thinking": null,
+      "reasoning_effort": "none",
+      "thinking_budget": null
+    },
+    "tools": {
+      "database_search": {
+        "active_source": "arxiv",
+        "candidate_limit_per_task": 8,
+        "per_query_limit": 8,
+        "providers": {
+          "arxiv": {
+            "enabled": true
+          },
+          "ieee_xplore": {
+            "enabled": false
+          },
+          "null_catalog": {
+            "enabled": false
+          },
+          "sciencedirect": {
+            "enabled": false
+          },
+          "springer": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  },
+  "reviewer": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "enable_thinking": null,
+      "reasoning_effort": "none",
+      "thinking_budget": null
+    }
+  },
+  "search_planner": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "enable_thinking": null,
+      "reasoning_effort": "none",
+      "thinking_budget": null
+    }
+  }
+}

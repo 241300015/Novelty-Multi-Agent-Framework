@@ -43,8 +43,34 @@ def groups(rows):
     return [sorted(group, key=lambda row: row["requested_K"]) for group in grouped.values()]
 
 
+async def run_registered(cell):
+    from unittest.mock import patch
+
+    from . import frozen, raised_budget
+
+    args = (cell["case_id"], cell["strategy"], cell["requested_K"],
+            cell["downstream_repeat"], "luna", cell["physical_run_id"])
+    original_id = cell.get("retry_of")
+    if original_id is None:
+        return await raised_budget.run_cell(*args)
+    if cell["physical_run_id"] != original_id + "-retry1":
+        raise ValueError("Invalid raised-budget retry identity")
+    with raised_budget._replay_context(raised_budget.baseline_cells()):
+        registered_cell = frozen._cell
+
+        def reroute(*parameters):
+            original = registered_cell(*parameters)
+            if original["physical_run_id"] != original_id:
+                raise ValueError("Retry changed the original physical input")
+            raw = Path(original["raw_dir"]).parent.parent / cell["physical_run_id"] / "raw"
+            return {**original, "physical_run_id": cell["physical_run_id"],
+                    "raw_dir": str(raw), "retry_of": original_id}
+
+        with patch.object(frozen, "_cell", reroute):
+            return await frozen.run_cell(*args)
+
+
 async def worker(invocation):
-    from .raised_budget import run_cell
     record = json.loads(invocation.read_text())
     cell = record["cell"]
     run_id = cell["physical_run_id"]
@@ -54,8 +80,7 @@ async def worker(invocation):
         with run_budget(run_id, experiment_phase="P2", model=MODEL, max_calls=MAX_CALLS,
                         nominal_cells=row["nominal_cell_ids"], expected_endpoint=LUNA_ENDPOINT,
                         private_root=LEDGER):
-            outcome = await run_cell(cell["case_id"], cell["strategy"], cell["requested_K"],
-                                     cell["downstream_repeat"], "luna", run_id)
+            outcome = await run_registered(cell)
         if not isinstance(outcome, dict) or not outcome.get("status"):
             raise RuntimeError("Raised budget adapter returned no terminal status")
         row.update(outcome)

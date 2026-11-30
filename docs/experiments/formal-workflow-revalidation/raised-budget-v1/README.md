@@ -24,3 +24,5 @@ python3 -m scripts.formal_revalidation.raised_schedule publish
 ```
 
 首条命令的块参数是已观察到的示例，实际选择见清单。第二条会调用正式 Luna API，使用 `NOVELTY_FORMAL_ENV_FILE` 选定已授权的本地配置，且要求派发门哈希匹配。账本发布和独立评阅均可从已有原件复算。
+
+`python3 -m scripts.formal_revalidation.raised_report` 用原始与增额的正式结果、账本和独立评阅复算 [逐次数据](results.csv)、[同输入配对](comparisons.csv) 及 [摘要](summary.json)。增额和原有物理运行各自生成新的模型输出，同一输入也会出现随机波动。配对保留原触顶状态、增额是否完成与证据质量。

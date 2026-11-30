@@ -10,3 +10,11 @@
 ### 前置离线诊断
 
 旧版 35 条已读相关信息却未成功成卡的事件和 7 条身份误排除均已映射到复验单元。7 条身份排除在锁定的历史首版原件和真实回执中通过当前 Validator 重放。DistDGL 的归档原文位置也通过了 Builder 和 Validator。新版模型会否重新发现、成卡并通过 Reviewer 由 P2 实际记录判定。[历史事件](evaluation/historical-events.jsonl) · [身份直接复算](evaluation/historical-identity-offline.json) · [DistDGL 离线核验](evaluation/distdgl-offline.json)
+
+### 原 Luna 矩阵
+
+48 个名义单元映射为 30 个独立物理运行。其中 23 个完整完成，5 个触发逐卡 Reviewer 的局部预算，2 个遇到模型传输失败。1,669 条优先证据和点级主张已独立复核，已检查的版本、原文范围和 K 权限无结构异常。4 个点级判断或理由表述过强。正式绑定合格与语义结论仍需分别核对。[独立评阅](evaluation/) · [逐次结果](return-count/runs.csv)
+
+- 旧版 35 条读后未成卡事件中，27 条在同输入映射下形成经独立复核的最终采纳，6 条在技术不完整结果中保留可核验证据，1 条被采纳但独立复核未确认技术对应，1 条通过 Validator 后未获保留。旧版 7 条身份排除有 3 条最终采纳、3 条在技术不完整结果中得到核验，另 1 条在到达作品前因传输中断。DSGNN 的 DistDGL 两次均得到有效的 v1 证据与实际原文选择 ID，并通过对历史 v3 发现题录的同作品核验。[历史事件映射](evaluation/historical-events.jsonl)
+- K 从 4 增至 8 有 5 个独立可比配对。ViT 的四个配对均增加 1–3 篇经复核的有效作品，DSGNN A 的一个配对保持相同。另有 8 个名义对共用物理结果，3 个受到技术或预算问题影响。K 从 8 增至 16 的 3 个完整配对都来自 ViT，各增加 7 篇作品。另有 10 个名义对共用结果、3 个部分或失败对。ViT 和 LoRA 的预标核心前作分别是 `1911.03584` 和 `1803.10082`，两种策略的冻结完整池均未纳入相应前作。[K 配对](return-count/comparisons.csv) · [核心前作遗漏链](return-count/benchmark-coverage.csv)
+- A 与 FB4 有 17 个完整名义配对，对应 11 个独立物理配对。A 在 5 个 ViT 配对覆盖更多经复核的作品。FB4 在 3 个 DSGNN 配对和 1 个 Sketch-DBH 配对覆盖更多，LoRA 的 2 个独立配对持平。ViT 首轮 FB4 制卡前仅用摘要，第二轮实际打开了正文。同期 A 和 FB4 都能选择一致的归档原件，读取深度会随模型选择和重复轮次变化。[策略配对](return-count/comparisons.csv) · [ViT 读取轨迹](return-count/pilot-reading-audit.json)

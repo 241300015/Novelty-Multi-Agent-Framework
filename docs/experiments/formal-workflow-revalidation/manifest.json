@@ -1,0 +1,143 @@
+{
+  "P0": {
+    "backend_tree": "3c70667d0740d88936631b94d60cac5fc6b70ca2",
+    "implementation_commit": "bd7aa3e08d5974abefdbe8db77a8c5b697caf7b9",
+    "offline_test_selection": "Researcher card selection and workflow, reading policy, plan expressions and routes, tool harness, arXiv and metadata, integrity gates and report adoption",
+    "offline_tests_passed": 219,
+    "p1_offline_preflight": {
+      "mf": "passed",
+      "mg": "passed"
+    },
+    "p1_preflight_warning": "context_input_not_preflighted"
+  },
+  "P1": {
+    "credential_notes": "A launch-time test accidentally selected the expired clean-worktree credential on both initial MF attempts. The isolated final launcher chooses the previous official project's OpenAI-only setting and separately loads Springer settings from the clean worktree. No credential values archived.",
+    "launcher_commit": "25077cf909218b4b933e868b553f8fea7a78d47b",
+    "physical_attempt_register": [
+      "p1-mf-01",
+      "p1-mf-02",
+      "p1-mf-03",
+      "p1-mg-01"
+    ],
+    "planned_max_physical_attempts": 4,
+    "profile": "full-workflow/luna-profile.json",
+    "sample_registry": "p1-inputs.json",
+    "samples": [
+      {
+        "expected_subject_topics": [
+          "Sketch-DBH / edge-stream degree-based graph partitioning",
+          "DSGNN / graph-summary distributed GNN training",
+          "GSAERU / graph-summary temporal-graph representation learning"
+        ],
+        "paper_id": "MF2033k6lC",
+        "physical_run_id": "p1-mf-01",
+        "run_number": 1,
+        "sample_id": "mf",
+        "selection_reason": "Previously run with arXiv and Springer. The genuine full input covers the preferred graph partitioning and distributed GNN cases together. The older extraction described partitioning without the Sketch-DBH name and reported three points. Topic labels are evaluation references.",
+        "source": {
+          "historical_novelty_points": "docs/experiments/20260915_184612/02_arxiv_springer/MF2033k6lC/novelty-points.json",
+          "original_pdf_repository_path": "examples/paper-samples/MF2033k6lC.pdf",
+          "original_pdf_sha256": "1fa48a8cb5d121220ba897a051b1468c2f0cefa211a0f5311c1d74c47aed8c79",
+          "repository_path": "docs/experiments/20260915_184612/02_arxiv_springer/MF2033k6lC/paper-input/others/paper.json",
+          "sha256": "89fcc578efcc840daa9c4e0698943314f794e096e176c067dbbd6e603d42ea66",
+          "size_bytes": 180899
+        }
+      },
+      {
+        "expected_subject_topics": [
+          "Museformer fine-/coarse-grained attention",
+          "Music-structure similarity for selecting bars for fine-grained attention",
+          "Block-sparse FC-Attention implementation"
+        ],
+        "paper_id": "MG19333vrw-debug-full-20260907",
+        "physical_run_id": "p1-mg-01",
+        "run_number": 2,
+        "sample_id": "mg",
+        "selection_reason": "Previously run from byte-identical full PaperInput with three extracted novelty points. Covers a separate music-generation and Transformer topic.",
+        "source": {
+          "historical_novelty_points": "docs/experiments/20260917_005448/runs/full/0002/MG19333vrw-debug-full-20260907/novelty-points.json",
+          "original_pdf_repository_path": "examples/paper-samples/MG19333vrw.pdf",
+          "original_pdf_sha256": "82580951dfddb8e0fd815f8f3c573828a8ca8ff0dfee63219cb7606116a0b04c",
+          "repository_path": "examples/paper-samples/original-b-music-generation-paper-input.json",
+          "sha256": "956e606ece4e8616375e21f7a6d5784fc789f32c142fe38850db2a6926424466",
+          "size_bytes": 202939
+        }
+      }
+    ]
+  },
+  "P2_P3": {
+    "execution_fingerprint": "97e2c961fda30d07d40764e1930208ab8a1fd77ad854927b35648f8ac75286dc",
+    "frozen_archive": "frozen-manifest.json",
+    "launcher_commit": "b486b9e544e968ff1ff847b420247615479379b0",
+    "map": "cells.jsonl",
+    "matrix": {
+      "P2": {
+        "nominal": 48,
+        "physical": 30
+      },
+      "P3": {
+        "nominal": 12,
+        "physical": 12
+      }
+    },
+    "max_model_calls_per_physical_run": 400
+  },
+  "artifacts": {
+    "actual_usage": "budget-reconciliation.json",
+    "exact_source_text_is_local": true,
+    "model_call_records": "calls.jsonl",
+    "terminal_run_records": "runs.jsonl"
+  },
+  "experiment_id": "formal-workflow-revalidation-20261130",
+  "formal_main": "c2578f46236a8cc4290ec4d898a7cc7cabe9292b",
+  "harness_sha256": {
+    "scripts/formal_revalidation/frozen.py": "f9302c5647d3623d27eb483d898b1f19375d1c378c47e0cbef5a926c1d19d65c",
+    "scripts/formal_revalidation/frozen_archive.py": "9a90975c2848bb67cd138da21b644c1e8f45e98c8857f0120b82f0848d014b85",
+    "scripts/formal_revalidation/frozen_wire_smoke.py": "521b3ad06bed25eba7b95963e5a742bda9976374354287866745894a58b0e378",
+    "scripts/formal_revalidation/ledger.py": "76dd62bb8317f8f63fa246947c9d12bee7d234b99ddcfa3da99467078abc1f1c",
+    "scripts/formal_revalidation/ledger_pricing.py": "a89ff445b4366c568296544a370c2c1b96cb043e1e054857cf97a41851ef0bd0",
+    "scripts/formal_revalidation/p1.py": "098813c96c12a32248ebf72222ab1ed03dcf561a5f38b7cfac188e9cc705c63d",
+    "scripts/formal_revalidation/p1_providers.py": "1393e4120f5cc0ebf1cfda8a0d1a546f786d820b5c19ec863f21b6d2a77c69ce",
+    "scripts/formal_revalidation/qwen.py": "c36c7ab011b7e5b824ea0ff44d2685fd78acec61828931e1d09a49f8a56f965a",
+    "scripts/formal_revalidation/schedule.py": "dae31cbc65167c9ec2d2616cd7722592627330e7092420d7e2ded98802c7eda7"
+  },
+  "independent_evaluation": "evaluation/protocol.json",
+  "preregistered_sha256": {
+    "cells.jsonl": "a06b75f6eb1398badc652c5fbaa93e00996197630116137af9c3687678d85879",
+    "evaluation/protocol.json": "32753d5079204a4f25ec292f79a7dc021fc570fba188d3de2eeae3699fc45e08",
+    "frozen-manifest.json": "7329a8009be9285e8349a7e9b4f99dd6b324beff4a0f7b01a222565b4d7f4004",
+    "frozen-wire-verification.json": "f8537452956985feef8d917cc204e4268d4405168249cee7feef387e95fcbec1",
+    "full-workflow/luna-profile.json": "5cc068b32d6a9ec7ffd9e7a785a14845bbca04794ae0a0b3442fa13ccfdb329f",
+    "luna-preflight.json": "ee3a00638273471dc2dd929b47a5bfb9693912668250a13870392afce5945ae4",
+    "p0-verification.json": "ad29eae6533fa1d82a5263525dd9957db01fdce76edca5d02550ff8f4ed2b299",
+    "p1-inputs.json": "b4c02d5e10eda52c02dd88011ca63adbc683a25e2fb4445ceb03e24984afe25b",
+    "protocol.json": "bf01272c54eba8e7ec4403ba62f6bbc71ca31fc8f5ec773d53e773180b58b4d2",
+    "qwen-preflight.json": "96ae37c2293d03b0602c423dada1b02f5baf123f3fd3f419f29312c090083468",
+    "qwen-profile.json": "9e9694da045e34672e88f376e87f8ca95119e7a23f16ad30cbf22dd4abbab60d"
+  },
+  "prompt_git_blob_by_path": {
+    "backend/src/novelty_agent_framework/prompts/README.md": "31579cb0e9e777609b8407e6d0eb25396c2a68ac",
+    "backend/src/novelty_agent_framework/prompts/coordinator/plan.md": "8ba30919b7fd6dc03be91d5157a6cefd68fd5e1a",
+    "backend/src/novelty_agent_framework/prompts/coordinator/supplement.md": "9f52f9aa1683ca81e2714c8efa53bafa33eb978c",
+    "backend/src/novelty_agent_framework/prompts/coordinator/synthesize.md": "fca9969a2ef3b257c621bf28332e3f5aed48c824",
+    "backend/src/novelty_agent_framework/prompts/extractor/correct.md": "e51dc67d6acb5c9713205c5ee222d1570ec2480f",
+    "backend/src/novelty_agent_framework/prompts/extractor/generate.md": "adfae44e75400d2e5ea9eb8b128147120f64b0a3",
+    "backend/src/novelty_agent_framework/prompts/extractor/reader_choices.md": "478e001c09cac7037fc3fe7749e2a372f2c9eed5",
+    "backend/src/novelty_agent_framework/prompts/extractor/semantic_review.md": "a5358af9218c76c6ccf6d4e0f25740ffb521944b",
+    "backend/src/novelty_agent_framework/prompts/research/card_selection.md": "c356720c90e871546e844f8648e3378b37bb884e",
+    "backend/src/novelty_agent_framework/prompts/research/choice_only.md": "845eb65ec0c669824c42bc732768b60b4ac01004",
+    "backend/src/novelty_agent_framework/prompts/research/database_reader_finish_once.md": "0a07651e99a7d2d8d3fe525014b9cafbd1062e7c",
+    "backend/src/novelty_agent_framework/prompts/research/decide.md": "4bfee48022d1ec4c77191108c830bbb8b4b16ed4",
+    "backend/src/novelty_agent_framework/prompts/research/guided_exploration.md": "a0541047b20629ab1fa495d3f7157c967b7e2d65",
+    "backend/src/novelty_agent_framework/prompts/research/literature_review.md": "462ab9d1eca1dad47b18ddbf64cd02c9c4d5ac01",
+    "backend/src/novelty_agent_framework/prompts/research/native_tool_loop.md": "a9626f2af11cf6951982a2d8cee1d6e511dfe656",
+    "backend/src/novelty_agent_framework/prompts/reviewer/review_card.md": "592cb1c03ad87f46965a8debe88fbfc7e0b91940",
+    "backend/src/novelty_agent_framework/prompts/reviewer/review_evidence.md": "90d5f85641af5a45b80b2be618e3fdda5f790dc0",
+    "backend/src/novelty_agent_framework/prompts/reviewer/review_evidence_candidate.md": "684e70d3ef2c4ab05a1e86131affe6a261466cc8",
+    "backend/src/novelty_agent_framework/prompts/reviewer/review_support.md": "c73e6d5ae2437d8417505c275576a3edc83cd729",
+    "backend/src/novelty_agent_framework/prompts/reviewer/summarize_reviews.md": "54d5e5b83b031fec280bd6ea3d40979f699d028c",
+    "backend/src/novelty_agent_framework/prompts/search_planner/plan.md": "26ea856556e3e17a7d213df70cf1351516d10f26",
+    "backend/src/novelty_agent_framework/prompts/search_planner/routes.md": "f4736751a08cb12522e6248048e966e90f677acc"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,119 @@
+{
+  "benchmark_known_use": "Outcomes only. Keep known identities and judgments out of model inputs.",
+  "bindings": {
+    "history": "Through the frozen cutoff day inclusive. Reuse historical judgments only for identical claim, version and matching read scope. Keep original frozen target features.",
+    "missing": "Unquoted, unbound or undated information does not enter verified adoption. Technical failure, unaudited evidence and verified zero are distinct.",
+    "receipt": "Allow normalized whitespace only where the production contract does; distinguish exact vs normalized. An invalid range, mismatched work, or inaccessible source cannot count as adoption.",
+    "source": "Match Work, artifact, read receipt, source record, namespace, text hash, version and exact coordinates. Cite only actual reads of cutoff-eligible material."
+  },
+  "blinding": {
+    "assessors": "Independent agent review. Positive grade requires actual provenance and passage-supported attribution. New ambiguous assessments stay pending.",
+    "dispatch": "No extra model requests for evaluation.",
+    "display": "Mask strategy, K, repeat, model, run and known-target label. Include anonymized claim key, target features and only the source context needed for judgment.",
+    "merge": "Stable pseudorandom ID based on technical claim and verified actual anchors. Join independent judgment separately to every originating run."
+  },
+  "freeze": "before first new provider/model dispatch",
+  "frozen_candidate_assessment": {
+    "bands": [
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        9,
+        16
+      ]
+    ],
+    "frozen_before_run": true,
+    "maximum_per_stratum": 2,
+    "ordering": "sha256(case_id + U+0000 + bare arXiv ID), ascending hex, unique case-work union across historical A/FB4, rep=1; all adopted key claims audited separately"
+  },
+  "frozen_case_features": {
+    "dev-01": {
+      "V1": "Take fixed-size patches directly from the input image.",
+      "V2": "Linearly project patch contents to input tokens.",
+      "V3": "Use Transformer global self-attention between image-patch tokens.",
+      "V4": "Classify the whole image with this representation."
+    },
+    "dev-02": {
+      "L1": "Freeze original pretrained language-model weight matrix.",
+      "L2": "Apply adaptation at Transformer linear projections.",
+      "L3": "Train two low-rank factors B and A.",
+      "L4": "Add BA to original W0, giving W0 + BA."
+    },
+    "dsgnn": {
+      "D1": "Leader partitions graph and assigns subgraphs to workers for distributed GNN training.",
+      "D2": "Multiple pairwise-independent SimHash graph sketches used as training mini-batches.",
+      "D3": "Learn attention weights over sketch-level losses to compensate for omitted topology.",
+      "D4": "Aggregate worker losses at leader, compute global gradient and synchronously update worker models."
+    },
+    "sketch-dbh": {
+      "S1": "Use Count-Min Sketch to estimate stream-node degrees or frequencies.",
+      "S2": "Maintain high-frequency graph nodes with a min-heap.",
+      "S3": "Use degrees of streamed edge endpoints to assign edges to subgraphs.",
+      "S4": "Restore missing neighborhoods/edges around high-frequency nodes after partitioning.",
+      "S5": "Mitigate postpartition feature-transfer overhead or edge-load imbalance."
+    }
+  },
+  "id": "formal-revalidation-independent-v1",
+  "inspection_scope": {
+    "final": "Adopted contribution, overlap, difference, retention reason, feature decision, point-level conclusion and referenced report assertion. Preserve stage boundaries.",
+    "historic": "35 prior missing-card occurrences and seven Validator identity exclusions. DistDGL malformed quote is among those 35. Map genuinely identical nominal cells through final previous physical runs and retain input aliases.",
+    "p1": "Check citation links, original quote/range, title/year/author and point affiliation against report, frozen/current workflow inputs, Gate A and actual reads.",
+    "paired": "Report complete vs technically incomplete pairs; distinct repetitions independent. P1 online/P2 frozen/P3 local kept separate.",
+    "reject": "Sampled source-supported works and key technical exclusions examined separately. Insufficient data remains unknown."
+  },
+  "judgments": {
+    "adopted_unit": "Unique work per run with at least one final adopted, independently supported technical relation and verified attribution/range.",
+    "claim_grade": {
+      "accurate_nonfeature": "A supported descriptive fact, context or explicit difference with no positive target mechanism.",
+      "contradiction": "A verified passage explicitly contradicts the concrete attribution or claimed behavior; absence is insufficient.",
+      "full_support": "The paper proposes/implements all claim features as one mechanism, confirmed by dated primary text.",
+      "overstrong": "Source supports a narrower formulation, such as pixel labels rather than whole-image classification.",
+      "qualified_uncertainty": "An appropriately limited judgment on what actual reads establish.",
+      "submechanism": "The authors implement a directly comparable feature or technical submechanism; list the exact relationship and limits. Similar topic/task alone is insufficient.",
+      "theme": "Inspected material supports only an adjacent topic or application; uninspected material remains unknown.",
+      "unknown": "Insufficient eligible material, unreadable version, unverified locator or ambiguity.",
+      "unsupported": "Unjustified granularity, causality, attribution or full coverage."
+    },
+    "full_card": "Every checkable claim independently reviewed with correct attribution, binding and content. Record mixed cards separately.",
+    "review": "Track supported retained claims, unsupported retained claims, and explicit rejections separately. Do not infer that a Reviewer finding caused an exclusion from absence alone."
+  },
+  "production_baseline": "c2578f46236a8cc4290ec4d898a7cc7cabe9292b",
+  "provenance_sources": [
+    {
+      "commit": "470da7c40117eaaa17e020bfbd9619af1c29b834",
+      "path": "docs/experiments/retrieval-return-count/evaluation/rubric.json",
+      "sha256": "374a34e532af6fb0d9806323757bbf6043e22018d68e8ccd2fd5ededb751f9a9"
+    },
+    {
+      "commit": "470da7c40117eaaa17e020bfbd9619af1c29b834",
+      "path": "docs/experiments/retrieval-return-count/evaluation/support.jsonl",
+      "sha256": "12b148848f272bc3e0b5186f5fb34d2ed462a3f1a2575add6f821d3fc2808135"
+    },
+    {
+      "commit": "470da7c40117eaaa17e020bfbd9619af1c29b834",
+      "path": "docs/experiments/retrieval-return-count/evaluation/sample.json",
+      "sha256": "b157f18face27bd79b385f49a8fecd672058bb5a9507697eaaa9349e3bfb58eb"
+    },
+    {
+      "commit": "470da7c40117eaaa17e020bfbd9619af1c29b834",
+      "path": "docs/experiments/retrieval-return-count/evaluation/benchmark-known.json",
+      "sha256": "5a671e21b10a561040b535938237a94812134f24bb635d4b05e3ad49b59ecf49"
+    },
+    {
+      "commit": "470da7c40117eaaa17e020bfbd9619af1c29b834",
+      "path": "docs/experiments/retrieval-return-count/evidence-audit.jsonl",
+      "sha256": "2ca706754e7e0defdc06a7326a9a1da90dc9b4261cf50dec2d9da6fabe48fcc3"
+    },
+    {
+      "commit": "2b4800f5722bc79ecba32dff5c0c1a29a2077b2e",
+      "path": "docs/experiments/evidence-loss-repair/failure-chains.jsonl",
+      "sha256": "f052017ee01cc494cb5f9d906431d2978f4775e2a4879dd743a08c2217fbb6c2"
+    }
+  ]
+}

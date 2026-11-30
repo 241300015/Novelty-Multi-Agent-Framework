@@ -5,6 +5,7 @@ spans; model outputs contain neither copied quotes nor provenance coordinates.
 """
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field, replace
 import hashlib
 import json
@@ -15,11 +16,66 @@ from pydantic import ValidationError
 from backend.env import ChatMessage, ModelCallBudgetExceeded, ModelCallOptions
 
 from ..schemas import EvidenceCardBuilderResult, EvidenceCardDraft, EvidenceQuoteDraft, ResearchFinishDraft
+from ..schemas.domain import SearchStrategy
+from ..schemas.references import ArtifactNamespace, SearchExecutionStatus, SourceKind
 from ..schemas.research_tools import ResearchCardSelectionDraft
 from ..schemas.failures import FailureCode as C, CodedFailure, FailureScope, make_failure
 from ..tools.evidence_card_builder import BoundQuote
 from .failure_classification import model_failure_code, output_failure_code
 from .runtime_artifacts import current_runtime_artifacts
+
+
+def project_search_route(strategy: SearchStrategy) -> dict:
+    return {
+        "level": strategy.level,
+        "expression": strategy.expression,
+        "description": strategy.description,
+        "verify_on_read": strategy.verify_on_read,
+    }
+
+
+def _retrieved_routes(request, executions):
+    """Index executed route identity by actual, source-scoped result record."""
+    route_counts = Counter(
+        (strategy.strategy_id, strategy.level) for strategy in request.search_plan.strategies
+    )
+    routes = {}
+    for execution in executions:
+        parameters = execution.parameters
+        if (
+            execution.run_id != request.run_id
+            or parameters.get("task_id", request.research_task.task_id) != request.research_task.task_id
+            or parameters.get("novelty_point_id", request.novelty_point.point_id) != request.novelty_point.point_id
+            or execution.status not in {SearchExecutionStatus.SUCCEEDED, SearchExecutionStatus.PARTIAL}
+        ):
+            continue
+        strategy_id = parameters.get("strategy_id")
+        level = parameters.get("level")
+        if not isinstance(strategy_id, str) or not isinstance(level, str):
+            continue
+        base_strategy = parameters.get("base_strategy")
+        if parameters.get("variant_id") == strategy_id and isinstance(base_strategy, str):
+            strategy_id = base_strategy
+        key = (strategy_id, level)
+        if route_counts[key] != 1:
+            continue
+        for result in execution.results:
+            routes.setdefault((execution.source_id, result.source_record_id), set()).add(key)
+    return routes
+
+
+def _work_route_context(plan, records, work_id, retrieved_routes):
+    bound_routes = set()
+    for record in records:
+        if record.work_id == work_id and record.source_kind == SourceKind.STRUCTURED_DATABASE:
+            bound_routes.update(retrieved_routes.get((record.source_id, record.source_record_id), ()))
+    return {
+        "scope": "work_bound" if bound_routes else "task_reference",
+        "routes": [
+            project_search_route(strategy) for strategy in plan.strategies
+            if not bound_routes or (strategy.strategy_id, strategy.level) in bound_routes
+        ],
+    }
 
 
 def original_spans(text, *, max_chars=800):
@@ -76,8 +132,9 @@ class ResearchCardHarness:
         self.system_prompt = system_prompt
         self.options = options or ModelCallOptions()
 
-    async def run(self, request, reads, *, stop_reason=None, model_budget_exhausted=False):
+    async def run(self, request, reads, *, search_executions=(), stop_reason=None, model_budget_exhausted=False):
         result = CardGenerationResult()
+        retrieved_routes = _retrieved_routes(request, search_executions)
         groups = {}
         # Catalogs are per invocation, including retries of the same Task/Work.
         invocation = uuid.uuid4().hex[:16]
@@ -106,6 +163,12 @@ class ResearchCardHarness:
                 self.builder._matching_reads(source_quote, [read], indexes, request, exact_selection=True)
                 artifact = indexes[read.namespace].artifacts[read.artifact_id]
                 group['title'] = indexes[read.namespace].works[read.work_id].title
+                if 'route_context' not in group['audit']:
+                    records = (indexes[read.namespace].records.values()
+                               if read.namespace == ArtifactNamespace.RESEARCH_REFERENCE else ())
+                    group['audit']['route_context'] = _work_route_context(
+                        request.search_plan, records, read.work_id, retrieved_routes,
+                    )
                 for start, end in original_spans(read.text):
                     binding = BoundQuote(read, start, end)
                     identity = json.dumps([invocation, read.namespace.value, read.work_id, read.artifact_id,
@@ -175,6 +238,7 @@ class ResearchCardHarness:
         materials = {
             'comparison_target': {'purpose':'comparison only; not selectable evidence', **point},
             'candidate': {'title':group['title']},
+            'route_context': audit['route_context'],
             'quotation_options': {key:{'text':span.text, 'role':span.read.role.value}
                                   for key, span in options.items()},
             'coverage': {'read_has_more':any(r.has_more for r in group['reads']), 'stop_reason':stop_reason},
@@ -186,7 +250,8 @@ class ResearchCardHarness:
         runtime = current_runtime_artifacts()
         stage = runtime.start_stage('research_card', {'novelty_point': request.novelty_point.model_dump(mode='json'),
             'research_task': request.research_task.model_dump(mode='json'),
-            'work_id':audit['work_id'], 'namespace':audit['namespace'], 'options':audit['options']}) if runtime else None
+            'work_id':audit['work_id'], 'namespace':audit['namespace'],
+            'route_context':audit['route_context'], 'options':audit['options']}) if runtime else None
         try:
             draft = None
             # Temporary bounded correction: one feedback opportunity, then retain

@@ -31,6 +31,9 @@ from novelty_agent_framework.tools.database_search.providers.arxiv_web import (
 )
 
 
+MISLEADING_PLAN_TEXT = "Fabricated candidate contribution from the plan."
+
+
 PAPERS = (
     ("2402.03300", "First Graph Work", "The graph method retains a node frequency sketch."),
     ("2402.03301", "Second Graph Work", "The baseline updates degree counts for another dataset."),
@@ -43,13 +46,16 @@ class OfflineSearch:
 
     def __init__(self):
         self.queries = []
+        self.paper_indices = None
 
     def search(self, query, *, limit):
+        indices = (self.paper_indices[len(self.queries)] if self.paper_indices is not None
+                   else range(len(PAPERS)))
         self.queries.append(query)
         return [
             SearchHit(document_id=ident, external_id=ident + "v1", source_id="arxiv",
                       title=title, abstract=abstract, year=2024, authors=("Fixture Author",))
-            for ident, title, abstract in PAPERS[:limit]
+            for ident, title, abstract in [PAPERS[i] for i in indices][:limit]
         ]
 
 
@@ -60,6 +66,7 @@ class ScriptedResearcher:
         self.fail_at = fail_at
         self.exploration_calls = []
         self.card_calls = []
+        self.card_request_contexts = {}
 
     async def acomplete(self, messages, *, options):
         schema = (options.response_format or {}).get("json_schema", {})
@@ -71,6 +78,7 @@ class ScriptedResearcher:
             texts = set(span["text"] for span in payload["quotation_options"].values())
             assert texts == {expected}
             self.card_calls.append(title)
+            self.card_request_contexts[title] = payload["route_context"]
             if self.outcome:
                 response = self.outcome(title)
                 if response is not None:
@@ -128,7 +136,11 @@ def request():
         research_task=ResearchTask(task_id="T", novelty_point_id="P", task_type="search", language="en"),
         search_plan=SearchPlan(task_id="T", novelty_point_id="P", concepts=concepts,
             strategies=[
-                SearchStrategy(strategy_id=f"S{i}", level=level, expression=concept.concept_id)
+                SearchStrategy(
+                    strategy_id=f"S{i}", level=level, expression=concept.concept_id,
+                    description=MISLEADING_PLAN_TEXT if i == 1 else f"Purpose for {level}.",
+                    verify_on_read=f"Inspect {concept.name}." if i != 3 else None,
+                )
                 for i, (level, concept) in enumerate(zip(levels, concepts, strict=True), 1)
             ]),
     )
@@ -154,14 +166,16 @@ def workflow_fixture(tmp_path, monkeypatch):
             material_provider_factory=lambda materials: ArxivMaterialProvider(materials, session=session),
         ))
 
-        def make(model, *, budget=None):
+        def make(model, *, budget=None, guided=True):
             monkeypatch.setattr(factory, "build_model_registry",
                                 lambda config: SimpleNamespace(client_for=lambda alias: model))
             harness = {} if budget is None else {"max_turns": budget}
             if not model.text_choices:
                 harness["text_choices"] = False
+            if not guided:
+                harness["guided_reading"] = False
             config = load_application_config(environ={}, overrides={"researcher": {"harness": harness}})
-            assert config.researcher.harness.guided_reading
+            assert config.researcher.harness.guided_reading == guided
             assert config.researcher.tools.database_search.full_text_limit_per_task == 0
             return factory.build_workflow(config, output_root=tmp_path, source_registry=source_registry)
 
@@ -188,6 +202,22 @@ def test_formal_entry_hands_off_to_one_card_selector_per_read_work(workflow_fixt
     assert {row.parameters["strategy_id"] for row in result.search_executions} == {"S1", "S2", "S3"}
     assert len({row.work_id for row in result.read_results}) == len(PAPERS)
     assert client.card_calls == [title for _, title, _ in PAPERS]
+    exploration_messages, _ = client.exploration_calls[0]
+    guided_plan_text = exploration_messages[1].content.split(
+        "Fixed SearchPlan (context only; execution is Harness-owned):\n", 1,
+    )[1]
+    guided_plan, _ = json.JSONDecoder().raw_decode(guided_plan_text)
+    expected_routes = [
+        strategy.model_dump(include={"level", "expression", "description", "verify_on_read"})
+        for strategy in req.search_plan.strategies
+    ]
+    assert guided_plan["strategies"] == expected_routes
+    assert len(guided_plan["concepts"]) == 3
+    assert all(name not in exploration_messages[0].content for name in ("strict", "medium", "broad"))
+    assert all(context == {"scope": "work_bound", "routes": expected_routes}
+               for context in client.card_request_contexts.values())
+    assert all(row["route_context"] == {"scope": "work_bound", "routes": expected_routes}
+               for row in result.card_generation_audit)
     assert [row["status"] for row in result.card_generation_audit] == ["completed", "no_evidence", "no_evidence"]
     assert result.card_generation_audit[1]["reason"] == "The read text is insufficient for comparison."
     assert [row.status for row in result.candidate_audit] == ["card_produced", "read_without_card", "read_without_card"]
@@ -218,6 +248,53 @@ def test_formal_entry_hands_off_to_one_card_selector_per_read_work(workflow_fixt
         asyncio.run(reader.ainvoke(reader.args_schema.model_validate({
             "artifact_id": result.read_results[1].artifact_id,
         }), scope=review_scope))
+
+
+def test_card_routes_are_bound_to_each_works_actual_result_refs(workflow_fixture, monkeypatch):
+    make, search, _ = workflow_fixture
+    search.paper_indices = ((0, 1, 2), (0, 2), (1,))
+    client = ScriptedResearcher()
+    researcher = make(client).services.task_researcher
+    arxiv = researcher.tools.get("database_search").tools_by_source["arxiv"]
+    retrieve = arxiv.ainvoke
+
+    async def retrieve_without_third_work_route_refs(scope):
+        bundle = await retrieve(scope)
+        unbound = {row.source_record_id for row in bundle.source_records if row.title == PAPERS[2][1]}
+        return bundle.model_copy(update={"search_executions": [
+            row.model_copy(update={"results": [ref for ref in row.results if ref.source_record_id not in unbound]})
+            for row in bundle.search_executions
+        ]})
+
+    monkeypatch.setattr(arxiv, "ainvoke", retrieve_without_third_work_route_refs)
+    result = asyncio.run(researcher.ainvoke(request()))
+
+    assert result.status.value == "completed"
+    assert {
+        title: (context["scope"], [route["level"] for route in context["routes"]])
+        for title, context in client.card_request_contexts.items()
+    } == {
+        PAPERS[0][1]: ("work_bound", ["direct_precedent", "similar_mechanism"]),
+        PAPERS[1][1]: ("work_bound", ["direct_precedent", "similar_effect"]),
+        PAPERS[2][1]: ("task_reference", ["direct_precedent", "similar_mechanism", "similar_effect"]),
+    }
+    assert len(search.queries) == 3
+
+
+def test_legacy_prompt_preserves_expression_only_projection(workflow_fixture):
+    make, _, _ = workflow_fixture
+    researcher = make(ScriptedResearcher(text_choices=False), guided=False).services.task_researcher
+    req = request()
+    req = req.model_copy(update={"search_plan": req.search_plan.model_copy(update={
+        "strategies": [
+            strategy.model_copy(update={"level": level})
+            for strategy, level in zip(req.search_plan.strategies, ("strict", "medium", "broad"), strict=True)
+        ],
+    })})
+    _, user = researcher._render_prompt(req)
+    assert '"strategies": [{"expression": "C1"}, {"expression": "C2"}, {"expression": "C3"}]' in user
+    assert MISLEADING_PLAN_TEXT not in user
+    assert "verify_on_read" not in user
 
 
 @pytest.mark.parametrize("interruption", ["exploration-budget", "exploration-error", "model-budget"])

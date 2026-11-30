@@ -1,0 +1,138 @@
+{
+  "457bfb6e6c35160504c9a4ae7ba48ae83f573060a3a494a07ea1f7f2b00f6026": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引 Q、K、V 投影作用于已提取的特征位置及邻域。不能由局部注意力内部投影确认原图块被线性映射为输入 token。",
+    "supported_features": []
+  },
+  "46340d5859f6de85a71c533297726e6c74e6d9dbc39d673f4ef1150e9a45c746": {
+    "grade": "qualified_uncertainty",
+    "reason": "定位证据分别支持固定尺寸裁块、图像级预测或不同的空间关系处理。现有引文未确认单篇披露完整组合，保留新颖性未裁定符合证据。",
+    "supported_features": []
+  },
+  "4a13afeb3537c3942b0b250b18540a2574f4a92ef15b83e00d26bfca4e411ce4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者依据不同图像同坐标及周邻像素训练共享位置权重，再用卷积网络输出图像类别。仅支持目标整图分类的部分机制。",
+    "supported_features": []
+  },
+  "4a177061e46351498d24a7cb536f492c6dd2f485dfb59ff7703af11e34180a28": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "作者用多尺度局部自注意力和位置投影学习特征空间关系，属于 V3 的局部对照。方法输出篡改位置掩码。",
+    "supported_features": []
+  },
+  "4ebceb2475d51dd0611b4bc10e6c7f6a75718ea2b9c8e1f26f0220cb7dc1a89f": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法明确在提取器已有特征张量上组织邻域，所引证据不能确认直接从原图裁取固定大小的块。",
+    "supported_features": []
+  },
+  "4f37d686fc118fda61036ea375b1a8889d4fec44d4d76b3c23087397a8c1987e": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持利用卷积配合近邻像素估计空间权重，再引导图像分类。没有图块间 Transformer 全局自注意力的证据。",
+    "supported_features": []
+  },
+  "5546a19e23ae719c7e0ca38a4a40f8c16c71861884299dd2ba6dcd4b1bfa6225": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "SAOL 确实加权汇总各空间位置的分类响应并输出整图类别。完整 V4 还要求使用目标的图块表示。",
+    "supported_features": []
+  },
+  "55cb1bffc50cb24d6fa0fae5f8660cae47ffb70b510e725bb7285da49bb49ce1": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "作者在卷积特征上逐层传播局部自注意力，并用像素级掩码作最终输出。只部分支持图像区域关系机制。",
+    "supported_features": []
+  },
+  "5c680a3d4e7f79c502dbc15f91ab56deec3b98b66550ac4cf45bbe4772a9bc49": {
+    "grade": "unknown",
+    "reason": "该条缺少可核对引用锚点，无法单独核验所述空间响应汇聚及与图块自注意力的区别。",
+    "supported_features": []
+  },
+  "5ebd84ca0ad9a5fa4c9c44e8a1981d9d58e3bf1c5821702ba249b6b9c177fa5b": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法正文证实已有特征卷积适配和局部注意力内的 Q、K、V 计算。原图块到 token 的线性映射没有直接证据。",
+    "supported_features": []
+  },
+  "5ef1927e629096b9e65d1c2d7fd5ff7f8aa6cc79624e130f5e7d09d815f7cec4": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确把整幅高光谱图输入卷积网络，并区分以邻域块为输入的先前分类器。所披露流程未建立原图固定尺寸取块。",
+    "supported_features": []
+  },
+  "6023856f58008a47f22a976c691921a03ed934b8ffc4c1b09a0f1c7e8358aa6a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "原文支持在提取的特征张量上用邻域自注意力和层次传播建立空间关系。其预测图为像素掩码，无法支持 V4。",
+    "supported_features": []
+  },
+  "60b3ef199336dc9aaac020b535eb91e84871e3b6a73db3a284c4caff14d9b088": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法得到的是跨图像共享的位置权重图。现有片段不足以确认从原始输入直接取得固定尺寸图块。",
+    "supported_features": []
+  },
+  "6161c9ef18d734a35e05e38c4a63fb63445bac99b297bab7b80481910d331b66": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确把跨图像像素强度用于共享空间权重图，并将该图用于后续分类。支持与原图块线性编码的机制区分。",
+    "supported_features": []
+  },
+  "66f0126b97567979c7d4146950901ac925dbed64b4f9896dd5186c9e2fa38923": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者报告篡改区域的像素级掩码。所述预测粒度和比较目标的图像级类别有明确差别。",
+    "supported_features": []
+  },
+  "672851747ba35bdf39fad7cd721c6c3b27803db3f60c76e45bfb4219abd29160": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "作者明确从高光谱原输入给每个待分类像素提取中心小立方体。引文未给出固定裁块尺寸，输出仍是像素类别。",
+    "supported_features": []
+  },
+  "68b9b4475419ac4133075c019d222a232e50abdda38b1692d9a669a859348d05": {
+    "grade": "submechanism",
+    "reason": "作者从输入光谱图直接提取预定义 p×p 固定窗口。中心像素决定取块位置不影响 V1，后续输出依然针对像素。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "6bb029ecece7cf21ce532dd84189637930557e10fec702a0fe25ce629215d211": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引方法用卷积特征与非局部亲和计算处理像素相依性，未证实原图块的线性 token 化。",
+    "supported_features": []
+  },
+  "6d4aadc0c5d2168e40b386e9b5e213e23631854c50449274bdd15361f5e70d79": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确光谱注意力和空间注意力分别重加权卷积特征。引用无法确认图块间的 Transformer 全局注意力。",
+    "supported_features": []
+  },
+  "7305d6a4937d6997997f26e13c51a3a108842bf4f554a2003b2b41d3e498aa79": {
+    "grade": "unknown",
+    "reason": "该条没有可核对引用锚点，无法独立核验卷积空间响应及其与 token 映射的关系。",
+    "supported_features": []
+  },
+  "77a698985ebe98e54fbae5709a8bec9fb9d106c04582960f1961d0ed6eaea0af": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者提供逐图像的分类训练和铁谱及 mini-CIFAR-10 的分类结果。完整 V4 所要求的图块表示未在实验证据中确认。",
+    "supported_features": []
+  },
+  "7870f7bca0f614379bb8d8fc8981e0e25c69e2ccf0d8b3f16a1af948d86e5bad": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "原文明确经交叉路径及循环亲和运算汇集远距像素，支持部分空间关系机制。输出为逐像素类别图，不满足 V4。",
+    "supported_features": []
+  }
+}

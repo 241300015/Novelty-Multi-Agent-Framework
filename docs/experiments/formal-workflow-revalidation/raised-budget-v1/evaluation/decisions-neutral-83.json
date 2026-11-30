@@ -1,0 +1,106 @@
+{
+  "cc5b1569836b823d6118759f055d9c0303513a2018b395c7a9c918716dc5c883": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文支持哈希计数及 CMS-CU 仅更新最小计数器的规则。作用对象是一般流项，故只部分符合 S1，未涉及图节点度或用堆维护重频节点。",
+    "supported_features": []
+  },
+  "cdc48b625057535bd6314ef9ecec75b9a431c73ab763bc3296ce7a7e997d6084": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "绑定摘要明确把 CMS-CU 用于数据流频率估计误差与重频检测精度，形成通用计数机制的交集。摘要没有将计数落实到图流节点上。",
+    "supported_features": []
+  },
+  "d281797bb3083fd5a3a58e4d5520a075ed318e5d83c9bed3fa7a3029ec419dd2": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读材料说明以 METIS 优先减少边界节点，训练中再采样边界。该证据未建立用于估计图节点度的 Count-Min 或高频节点堆。",
+    "supported_features": []
+  },
+  "d342a649466e963046215012d7a5857ef796c035bdb0a6a29fe53ac085e4abcc": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要确立随机边界采样以及吞吐、内存、精度和收敛结果。通过边界节点减少通用训练通信有局部对应，摘要还不能证实具体特征传输机制。",
+    "supported_features": []
+  },
+  "d73b428b25304acff10c5e686d13f18983a4a1c317ee4e40dbb8ef0aa535c8c5": {
+    "grade": "submechanism",
+    "reason": "正文明确在预分区后每轮保留部分边界节点，前向只发送和接收选中集合的特征，反向交换其特征梯度以降低通信量。该机制满足 S5 的特征传输分支，未证实 S4 的高频邻域修复。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "dafe388145431de6f615ada556caf3cb98f6022034427b0eae1368e9ee6c0dc1": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "原文对读入的节点及邻接表逐层按 Fennel/LDG 评分分块。可部分比较流式分配，但没有按端点度独立给每条输入边定归属的证据。",
+    "supported_features": []
+  },
+  "de5da5c66a6df4204eba738de05c594ebfa5abed8afdeb7a3436d5c32011b642": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3",
+      "S5"
+    ],
+    "reason": "读段明确给出单遍递归多分割、可替换的子问题算法、通用划分及拓扑感知映射。相关点局限于节点级流式分配和一般通信代价。",
+    "supported_features": []
+  },
+  "e0ed7dee53a40518c637933c492f37941aa1b2c6d5e1dafd51f0db571d5a7187": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文覆盖网络测量草图及数据平面的存储与速度。未提供图分区后的训练特征传输、负载或高频节点邻域修复证据。",
+    "supported_features": []
+  },
+  "e7fe94ec0acce1e9096b2f2eca2ac00a799f916e79d7282094e48161f41e1835": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要明确优化图数据顶点分区及 GCN 的训练通信，以改善可扩展性。比较可落在通用训练通信，特定顶点特征传输仍需更细材料。",
+    "supported_features": []
+  },
+  "e8d7588e4b1ea5970b76d69017ff0d7d225ac6601a8c48728af2bb0dbe73b772": {
+    "grade": "accurate_nonfeature",
+    "reason": "全批稀疏超图和小批随机超图通信模型均有摘要依据，相对于目标的端点度逐边分配与后续邻域处理是可据实区分的路径。",
+    "supported_features": []
+  },
+  "ea4aba54235d172ef1df4af75289691e7b437f2d980fa5464ba0cbdb3b48d660": {
+    "grade": "qualified_uncertainty",
+    "reason": "绑定正文明确给出平面稀疏割的结构分解和分层聚类。该范围无法确认用于图流的 Count-Min 度估计或高频最小堆。",
+    "supported_features": []
+  },
+  "eddd9c15214cc6fe93d30710dfe93dc3b2be18d0e2f6b8f585c647b171db9c60": {
+    "grade": "qualified_uncertainty",
+    "reason": "读段足以区分预处理划分、训练边界节点采样和交换机制。目标逐条流边按端点度入子图的判定不由该机制建立。",
+    "supported_features": []
+  },
+  "f68d9c5a8f97aa2c9938741ddc691754e6dacabfcf41d4e53855af3404a46dc3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "原文确认随顶点到来的关联边作为同批分到连接最多的分区，并以最小负载处理相同连接数。该流式图分配与 S3 局部对应，粒度及赋值规则有差异。",
+    "supported_features": []
+  },
+  "fd6478d1e6dd50823195a64255c7d527030c3a0a715e60d6f86587f9372a7799": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "BNS-GCN 摘要明确研究分区后训练效率和边界节点造成的一般通信、内存。证据仅支持通用开销的局部比较。",
+    "supported_features": []
+  },
+  "ff88c6489f2f64f4d95b6e18523835c570ac1b5c28f3b1ba4f32bda290d2cdee": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确以超图连通切割在计算负载约束下减少跨分区 H 顶点特征行传输，已满足 S5 的特征传输分支。材料未说明高频节点邻域修复或专门为该修复目标优化传输整个组合。",
+    "supported_features": [
+      "S5"
+    ]
+  }
+}

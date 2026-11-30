@@ -1,0 +1,144 @@
+{
+  "057fa693279519c605b4b0d851a5290580f40438743617e501fe1d4764df9d49": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要支持针对全批次与小批次 GCN 的分区及通信优化。可局部比较训练通信成本，所附片段未交代具体特征数据及恢复机制。",
+    "supported_features": []
+  },
+  "0def4e91cc793dbc15087a2b8f066dbfbb93add713d6e5ae1ff342b5e0b267ad": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确立查询与表的二部图、分区通信成本、复制和负载约束。所读范围未确认目标图学习的逐边分配、度统计或后续训练处理。",
+    "supported_features": []
+  },
+  "0ebd83ccdde3bb0f5799be960c34613521aac5363bb5556c04cbcd6cc459d4bb": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持双重哈希通过分开存放重频项减少碰撞。与目标图流度估计及分区用途的区别有依据。",
+    "supported_features": []
+  },
+  "10af8a1cdd265368cc9416bca6b67bb1ff81646832910f96eb44494cfd583277": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确认分区、边界节点采样和所选特征的交换。流中每条边的端点度分配没有得到确认。",
+    "supported_features": []
+  },
+  "17a9eebd49fa550d3b077d3290b41a4e829720b07ffb0fabd3a6063bc38a1832": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "正文支持按负载扩缩分区并把流入边与切边量纳入均衡策略。所附锚点未给出各分区负载的独立边数定义或训练特征传输机制。",
+    "supported_features": []
+  },
+  "18977480b6719da270c02e9a84d994e6529a9f4476f77443cff5350b56a970b0": {
+    "grade": "qualified_uncertainty",
+    "reason": "谱嵌入、多 GPU 处理与几何顶点划分都有依据。原文中的度数、数据移动和划分平衡未确认所列流式及训练后机制。",
+    "supported_features": []
+  },
+  "18b3483556e3d11e80fdda7c058c164e1877cee2889704ce044f606abdea3ed3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "正文提出分区后迁移节点以改善工作负载和边割，并按运行时间反馈调整。它提供重平衡部件，但材料未证实目标的特征传输或边负载口径。",
+    "supported_features": []
+  },
+  "1a9a1db80561be5e195ae43b385e6fd42a14e148db8897c524dfa857960f09df": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3",
+      "S5"
+    ],
+    "reason": "材料给出流式边到达后的端点贪心放置及运行时节点迁移。可比较在线放置和后续均衡，端点度评分及明确边负载仍无证据。",
+    "supported_features": []
+  },
+  "1e48688b64ffaeac9f9e052131d7a23c5998623ccb5d4573f70fd30584c6ba2a": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法以顶点行作超图划分并用非零项表征工作量。已读材料未证实按端点度数分派流式边。",
+    "supported_features": []
+  },
+  "1f84eb424466d739fff180b682def4694522c53ef33c6af01d2efab86f0f0abb": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "原文明确对边按端点度数总和预排序，再按端点已有归属和各分区边、顶点负载评分。度数参与顺序，未作为到达边的直接归属规则。",
+    "supported_features": []
+  },
+  "204f618b168dd248698e9be3deecfa7f3fafd321a1177ecaf27e800c1e04a90d": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文说明矩阵连续分区、非零项及通信代价。Count-Min 流节点度估计和维护高频节点的堆仍未确认。",
+    "supported_features": []
+  },
+  "23d4251695e032fc2ca9fe799171a47ac7236882b887c26c01515ffb39c7b7c4": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持面向无环约束的多层及进化划分。所列近似计数、堆和训练后处理在这些锚点中未确认。",
+    "supported_features": []
+  },
+  "2990dc6e7a9b3fae95a3c57875639e28b297a846c28a0aa901f4ba1de5b5e22b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "正文支持持续增删图数据、通信感知均衡和动态扩缩。切边因素进入优化，所读片段未明确验证各分区边负载的统计定义。",
+    "supported_features": []
+  },
+  "29d7cab06ade9e6262845fd8bc779ce43e76f37b1684b0743fd305e8689e81ad": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读材料支持拉普拉斯特征向量、顶点嵌入与分区所需度数。它未确认 Count-Min 或高频最小堆机制。",
+    "supported_features": []
+  },
+  "29f80f0575f9abdf38eedd7eb6251ed65002805e46d4f3b2f5c5396ed41968df": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读算法按候选顶点对已有分区的邻接数量选择位置。不能由此确认采用 Count-Min 或最小堆。",
+    "supported_features": []
+  },
+  "2b329e4988cbb78490f1f3733bdc7da60965e03eed84e9fc86595d4f7efdeeae": {
+    "grade": "theme",
+    "reason": "正文支持多 GPU 谱划分关注划分质量及分区工作量，所述共同点仍属优化目标。",
+    "supported_features": []
+  },
+  "2c7139a855b670544394400f9638aa2d5ec83b220735fdf8fda56ebb48d2e5af": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "作者先近似估计流频率，再识别重频元素。该部件可以局部对照 S1，计数对象和重频项存储方式不同。",
+    "supported_features": []
+  },
+  "2d3a0f8a4d3d27e00fa307799356182d373e89d5cd1d6dc29ddd158dd2512b96": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "摘要支持一般流频率 Count-Min 保守更新及其误差界。图节点度作为被估计量尚未在原文片段确认。",
+    "supported_features": []
+  },
+  "2d607b94afdf2b51796fbdc9798931705271b3c67dbed11ab55dc5853abb0336": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文支持稀疏矩阵连续划分、最慢处理器目标及精确与近似算法的复杂度条件。该段没有建立图学习的目标机制。",
+    "supported_features": []
+  },
+  "2fb027bbf4a9dc5980da0f15fb8c55946333c3a6ad096b30fbee603602dbc005": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确立通用流项的近似计数与误差分析，未确认按图节点度分配流式边。",
+    "supported_features": []
+  },
+  "34d5cb15e1bcb054f98ae264562db4f36202b731b34bfef26e43172a1207b140": {
+    "grade": "qualified_uncertainty",
+    "reason": "阅读证实递归分区逐层指派节点及 Fennel、LDG 的作用。原文未确认使用 Count-Min 或最小堆。",
+    "supported_features": []
+  },
+  "3573fd398e9cf173e88151ab435d82cdc5f7ce5cefbbabcc5ce067a7bbebd880": {
+    "grade": "theme",
+    "reason": "摘要支持谱图划分希望降低通信并平衡处理器工作量。该断言没有落到目标的特征交换或分区边负载机制。",
+    "supported_features": []
+  },
+  "370c62ed28ac8280fe9dc38c3e4bace9e54cc23a99fe3178eef97892183cac29": {
+    "grade": "submechanism",
+    "reason": "原文明确把各分区的边分配失衡作为贪心评分维度，并兼顾顶点复制与通信，支持 S5 的边负载分支。",
+    "supported_features": [
+      "S5"
+    ]
+  }
+}

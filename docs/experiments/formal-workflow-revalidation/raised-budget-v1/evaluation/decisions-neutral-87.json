@@ -1,0 +1,149 @@
+{
+  "92e72f7523a0bf4a1cfccac929cdda2d07f10ec68e8f9523190405efa0a411c1": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要明确给出多层无环图划分及进化算法，目标是多处理器通信、负载和 makespan。只与一般分区通信及负载优化局部相似。",
+    "supported_features": []
+  },
+  "93eed646a46edf46816cbb17df536b5329510639d41a078247f63affced56e38": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确给出平面非均匀稀疏割的准多项式近似，以及 patching 分解、Sherali–Adams 风格松弛和舍入。该技术是图划分背景。",
+    "supported_features": []
+  },
+  "94749e65cb65993f35d54da8d4dd43e8f92e02e3e3ee7911bb62541dd859cc8f": {
+    "grade": "qualified_uncertainty",
+    "reason": "所绑定摘要研究 CMS-CU 通用流项计数及重频精度。给定范围未确定图流度估计、流边分配或训练后续处理。",
+    "supported_features": []
+  },
+  "9732b2e08d153936616d81594d1d9859484a318c1307ac54c9c3f3514af710b2": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文以数据库查询和表的服务器放置归约至图分区。该已读机制不足以确认逐条图流边按两端节点度选择分区。",
+    "supported_features": []
+  },
+  "9a40b5bd43231ae40568a6c7753a4f702d6a543d62cc0658b496d63478abc855": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文说明 Count-Less 针对 Count-Min 类网络流量计数设计 Split Counter 与跨层 Minimum Update，属于可比较的计数构件。统计对象是网络流量，而非图节点度。",
+    "supported_features": []
+  },
+  "9ab0c9cf04a455d2d93a3df3dcad10f75135c0abd66b33caed7c45e30e4015c9": {
+    "grade": "qualified_uncertainty",
+    "reason": "绑定正文支持无环多层划分、边收缩及进化局部优化。对节点度的 Count-Min 近似及高频最小堆，目前片段不足以判断。",
+    "supported_features": []
+  },
+  "a039ad9cb3625ab0d4e4432d47037716eeddf524fa44df5064c27f4a521d5997": {
+    "grade": "submechanism",
+    "reason": "EBG 摘要明确把边和顶点分配的平衡纳入评价函数，并测量分区后的通信和分布式子图处理效率。这对应 S5 的边负载不均衡分支，未确认特征传输分支。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "a472387e45624513340e9fec23a7ba3a9797f4d018a01bbb0b6832207ac7178e": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确指出相较 Fennel 更快的代价是多约 5% 割边。给定摘要没有说明高频节点邻域恢复或 GNN 特征传输。",
+    "supported_features": []
+  },
+  "a56192d9a7984386673df9b9368c516e887bd6d88b819f659c3b476ba422d554": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持随机分层划分、线性规划松弛与舍入以近似平面稀疏割。该法尚未给出在图流上按端点度逐边分配的证据。",
+    "supported_features": []
+  },
+  "a91d21dc2805c0c9900811cab5029204dfeb8c09b84518cf11e6aae660b6920b": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "SDP 按到达顶点与分区的连接数赋值，连接相等选最小负载，并连同关联边移动。流式分配局部相似，未达到按端点度给每条边选分区。",
+    "supported_features": []
+  },
+  "adf6f9eb71baaede20ab149e695da6239bd56e6bebe8c437927f06bcd3e60fc2": {
+    "grade": "qualified_uncertainty",
+    "reason": "SPHYNX 段落支持拉普拉斯特征向量、顶点分区及分布式线性代数。通用通信没有建立目标特征行传输优化或缺失高频邻域恢复。",
+    "supported_features": []
+  },
+  "ae8d1626d96f636901093403e5a7c33c3a6de3d2a6cd9219d0774c2ae9d570f2": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要明示邻接和顶点特征矩阵分区、非阻塞消息，并区分全批和小批超图通信模型。与训练通信局部对应，摘要未细列交换的特征行。",
+    "supported_features": []
+  },
+  "b0163278e8d053cf6c827eee4738235e569a63c4ede46006ee744ebb33aff787": {
+    "grade": "qualified_uncertainty",
+    "reason": "赋值单位为未经重排的连续矩阵行或列，代价综合工作量和通信。读段不足以确认对输入图流按端点度逐边赋值。",
+    "supported_features": []
+  },
+  "b1ecac117fb8dba94fd6b670dfb1ed4854436fd6ac02a2a567b4a39d0b2b65f9": {
+    "grade": "theme",
+    "reason": "摘要明示对分布式工作者流式再分区以改善局部性和均衡。该陈述只给出分区应用的广义相似，没有指出冻结机制的具体交集。",
+    "supported_features": []
+  },
+  "b9a4a6d8ff922f9e170f14ab9f219213c3eafcb6cdbc2eb488b7667849041332": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "DAG 方法优化边割、通信及调度负载，有分区开销的局部相似。调度数据移动未证实 GNN 特征传输，材料也未涉及高频节点邻域恢复。",
+    "supported_features": []
+  },
+  "bc79cb76ed86090ba287ae7860379f8750f5d3713cc61da698c7baaa445b1162": {
+    "grade": "qualified_uncertainty",
+    "reason": "绑定正文明确按邻接矩阵行分区并用超图编码通信。行式任务模型不足以确认用于图节点频率的 Count-Min 或最小堆。",
+    "supported_features": []
+  },
+  "bcc4750f9f9974690cbe70b22c3f6acbad4000aff650a7593bc1a5c3da247bb1": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文描述在流片段以标准估计器识别重频项并分离其桶，Count-Min 是可选实例。通用频率计数部分对应 S1，未限定于图节点，也未证实堆。",
+    "supported_features": []
+  },
+  "c3e30bfba8b2606474ffa23ebd6dbb5ed93520c30f884261240606222e5ca931": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持共享内存递归多分区及拓扑感知映射。现有机制可与目标按节点度逐流式边确定子图归属区分。",
+    "supported_features": []
+  },
+  "c61a61a9ed11ce7e9db2c4b39920442f275d66354ab136b218109111640f1cc3": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要支持在线贪心及按需优化，在工作者负载及边割之间取舍。该范围只有通用负载与局部性相似，未确认训练特征传输或高频节点邻域修复。",
+    "supported_features": []
+  },
+  "c91ebb3c700d46a2092db1700d9e5551f1f91ddd7ca4b8030ef1e593e3369098": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "所读方法逐层按评分把节点放入子块，Fennel 或 LDG 可利用邻接及容量。可部分比较在线分配，但未证实按两端度给每条输入边单独赋值。",
+    "supported_features": []
+  },
+  "ca27f7920c10e20c847e9c4cee799bff7e47098e10419b3e461b2d6e18f82a19": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文给出 CMS 通用流元素的哈希计数及保守更新规则，能支持频率估计构件的局部对应。未确认图节点度或高频节点堆。",
+    "supported_features": []
+  },
+  "ca7f34abcce0598134f95fd20fe82c9e12e1c89a34223df07c3716ead50b2aed": {
+    "grade": "qualified_uncertainty",
+    "reason": "读段可核实重频项独立分桶及流元素计数。哈希桶与使用节点度确定图边分区是不同数据对象，当前材料不足以判断目标机制。",
+    "supported_features": []
+  },
+  "cc28d1f639759d17b1311dd544e10016c7b6184511c130e458848a3523fd1344": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "DAG 摘要明示降低通信及改善负载的目标，支持一般交集。实际应用是嵌入式调度，没有将成本具体落实到 GNN 特征传输或边负载。",
+    "supported_features": []
+  }
+}

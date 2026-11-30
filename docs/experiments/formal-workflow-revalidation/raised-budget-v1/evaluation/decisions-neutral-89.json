@@ -1,0 +1,137 @@
+{
+  "00ee6e6c62c609dcbf23d4bc3347d7d7a203ce76f9e6bec66b9ccc3640332919": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文明确以中心像素及其邻域预测遥感标签。所述输出与整图级单一类别有处理粒度差别。",
+    "supported_features": []
+  },
+  "040803c50427cf97412b0a9d78c84a4c02917e6896e54a730ac1d83e938ca0f4": {
+    "grade": "overstrong",
+    "reason": "方法明确把整幅 HSI 作为输入，但输出张量给每个像素类别概率。整图输入并未满足 V4 的整图类别输出。",
+    "supported_features": []
+  },
+  "04a9ad1ff1a5f5ab3d8cd1c309bece9c5398be57956b97dd6b8f62610ce92050": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "标签、损失及按图像计的准确率均证实整图分类，表征由像素权重和 CNN 联合生成，V4 的支持仅限输出层级。",
+    "supported_features": []
+  },
+  "0770f1522e42ba41465bcb82ddd0f8763d102dc9dae6828e05bf6adf93ea45d6": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文明示当前 FCN 整幅输入，固定窗口裁块出现在另一类背景方法。所述阅读范围未确认候选自身直接裁取固定块。",
+    "supported_features": []
+  },
+  "07f81eca1d2076806bdef5959d94097d6908c379edb183453f0a5594dad09041": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要支持空间注意力头在 CNN 特征上汇集位置类别分数，形成图像分类。它实现对应输出层级，目标的图块表征未获确认。",
+    "supported_features": []
+  },
+  "0d247aedae11f01699458b11371999df857253c3f7813f4f95b2cb1514bc6817": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "正文确认原图分块重排和用卷积表征进行整图分类。块尺寸未由这些片段明确，两项只提供局部支持。",
+    "supported_features": []
+  },
+  "107a314f7bff2ec58c866e8f5d55122c6458603e30a68e992993a227da8727e0": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确认研究比较遥感数据的块输入分类器，任务未被描述为每幅图像单一类别预测。",
+    "supported_features": []
+  },
+  "11268bc283525cad2b513cdcf17a521cb4a53b88f673dfbcb3bf8058fb0b462c": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要明确块排列增强及多尺度特征提取。固定裁切尺寸、线性 token 投影和跨块 Transformer 未获确认。",
+    "supported_features": []
+  },
+  "15b9357562cb626eaf8b57a399ef5d48dded157a9cea09df9acb36a180946079": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "正文确认针对输入图像中的给定像素直接裁取其中心立方体。固定尺寸未由本项锚点确定，故只支持 V1 的裁块环节。",
+    "supported_features": []
+  },
+  "19cf26058e7a9c895c8efe5a066dafeb1f9d45529497539424115fc5c6af3dbd": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "方法明确以局部自注意力和金字塔传播建模特征图邻域关系。它支持注意力部件，未确认目标的全局块 token 运算。",
+    "supported_features": []
+  },
+  "19f584969f5f05891ab9314042be1b320fbfacfe96e3343c3217451dbbb7e6b8": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文给指定像素类别概率，证实其为像素分类。图像级类别输出没有由这段方法实现。",
+    "supported_features": []
+  },
+  "1bf9be7f7c3158e1ed47587534bf9fd784b5bbf86dd6c9d0d52025bf85a6d012": {
+    "grade": "theme",
+    "reason": "原文确认以块排列构造增强数据及辅助任务。共同点是使用图块，所引内容未把这一步界定为固定块表征。",
+    "supported_features": []
+  },
+  "21b54ff5b0d4c03efc14d243553d82ef0855ea6cf7275b55a8b0ce52efe61fe3": {
+    "grade": "theme",
+    "reason": "摘要支持位置相关权重用于高光谱分类。该重叠仅描述利用空间信息的任务，没有证实同一种区域关系运算。",
+    "supported_features": []
+  },
+  "23786f1fabc57f718637c008797c454413ad2cb23e61368edb8c19ee79c1e09c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "摘要确认以图块排列增强及辅助损失改进图像分类。块尺寸及块 token 表征未确认，材料只支持取块处理及整图任务的对应部分。",
+    "supported_features": []
+  },
+  "2609533cabf610bdbf81bb601414f86b58b927aa99933f76b030e6a758082eb0": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确立图邻居聚合和嵌入，未确认跨块 Transformer 自注意力。已读图机制不足以判定其余未读实现。",
+    "supported_features": []
+  },
+  "2fe457e1e3905314867734a1b976d30e59c59704b475de4429e64e0340023083": {
+    "grade": "submechanism",
+    "reason": "正文明确直接从原图裁取 32×32 像素块，满足冻结 V1。关键点决定位置，冻结要求不含规则网格。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "321f19bbccdd57ca480eb3a622ebf114c4eee323cfff8fc8d4dd239229805463": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持光谱、空间两路分类及融合，尚未确认固定图块经线性投影成为 token。",
+    "supported_features": []
+  },
+  "3451df6282579f63981e54c891eb7106b864465ec17e4545be3875ff6ee5f40f": {
+    "grade": "qualified_uncertainty",
+    "reason": "卷积、池化及图块处理在正文中均可核对，所附材料未确认 Transformer 或跨块全局自注意力。",
+    "supported_features": []
+  },
+  "3e0d10ceb01466554452f6e9ce6a0bb26d26c5c796a5f5fb556aa540ee54b50e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文明确使用图像标签和整图分类准确率，分类依据为像素加权的卷积表征。V4 只在输出层级获得支持。",
+    "supported_features": []
+  },
+  "3e7465d32d3fdae384322117d8d1785a3139a35186f807af543d6f938a7ebad4": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确认两路卷积注意力及分类结果自适应加权，支持与目标的块 token Transformer 的具体架构差别。",
+    "supported_features": []
+  },
+  "3f3f722b5e817af7a5de5db87f5a23f786c3b6f526b04b04a6db00137ccdf8c8": {
+    "grade": "theme",
+    "reason": "所读摘要确认图块可作遥感分类输入。该重叠没有指出共同的固定尺寸、线性投影、全局注意力或整图输出。",
+    "supported_features": []
+  },
+  "446b2b7d7ebbba3e706b14aa37cc2bd453d3b82145dfeab11b97095e95cdf268": {
+    "grade": "qualified_uncertainty",
+    "reason": "候选在预训练卷积得到的特征张量上建立邻域。所给正文未说明从原始图像直接取固定尺寸块。",
+    "supported_features": []
+  }
+}

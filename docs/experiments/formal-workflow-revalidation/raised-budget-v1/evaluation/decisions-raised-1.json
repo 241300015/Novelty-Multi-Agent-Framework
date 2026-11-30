@@ -1,0 +1,132 @@
+{
+  "075604707c7f509eb8722e88cc4bb6b0d2a9ca17a3293d5da342c1f15fea7110": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "两项机制可在流式近似计数方面比较。候选统计网络流频率，图节点度数尚未得到证明。",
+    "supported_features": []
+  },
+  "103f39728dad53a0b1ad039d3e0675e67452d87dc3da6d56bd9c2e2aec473732": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读摘要介绍逐网络流统计。未确认图节点度数、最小堆维护或按边分配子图。",
+    "supported_features": []
+  },
+  "2319d390daa8fb8397fa83e2d6fe240df86bfae6138299b53375a2386d497bc9": {
+    "grade": "qualified_uncertainty",
+    "reason": "高阶顶点替换、拉普拉斯近似和预条件器可复核。对目标的 sketch、堆、逐边分区和训练后续优化保留未知符合证据范围。",
+    "supported_features": []
+  },
+  "2368f7d15ad50eb6f6bbb8ffcdd9337994623692ef4ae1ffdfa1f811c4e37110": {
+    "grade": "submechanism",
+    "reason": "本项锚点明确从边界节点特征采样获得通信收益，可核对 S5 的特征传输分支。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "3049e3aea693e198ef961c5259aba9276b16b62c7d0139ff5f2a0499b258da45": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文涉及网络流及其计数器更新，不足以确认用图节点度数将流式边分到子图。",
+    "supported_features": []
+  },
+  "3a2afc48aa53f8bd594c936ac1322a3c6d7ab862091638ec383931ee227260bc": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "原文确认 Count-Min 类型计数、分层计数器和最小值更新，支持 S1 的近似计数部件。被统计对象是网络流。",
+    "supported_features": []
+  },
+  "3cf2fc0afecde54d2a343b1839671a900c068ead6a93ff946b151332d8fbc0e5": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "摘要明确交代 Count-Min 类逐流计数用途和改进动机。可比范围限于概率计数，估计对象为交换机流量。",
+    "supported_features": []
+  },
+  "472f239bc9c01ecb29448545a731a1342fe0e515acb49ee340f072e9385ac6cf": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持交换机流统计准确性及处理开销这一应用，与目标的图流分区和训练开销不同。",
+    "supported_features": []
+  },
+  "4c4b292017491a03d10487a17f789fb6fb132277b143dc245191cb44a4e5e901": {
+    "grade": "unknown",
+    "reason": "本条没有绑定的原文片段，无法独立复核通信、内存不均衡和邻域恢复判断。",
+    "supported_features": []
+  },
+  "4e9941056011d111fa5adedd238d541d464a53e0e963e40dd5a28fa35189405e": {
+    "grade": "unknown",
+    "reason": "本条没有绑定的原文片段，无法核查对边界采样、Count-Min 估计或最小堆的判断。",
+    "supported_features": []
+  },
+  "513bdb70d62c2345fd963e53da3754c7da44cd3e14f2ca7c4e7d46f1a27c74ad": {
+    "grade": "qualified_uncertainty",
+    "reason": "已有段落说明高阶顶点拆分及谱关系。Count-Min 度数估计和维护高频节点的最小堆在所读材料里未证实。",
+    "supported_features": []
+  },
+  "60ea8abc76df362aafa34a05e38ea904bd0d59adc1c5499b8ac3ecd4f89a643a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "设计与实验支持网络流的近似计数和跨层更新。S1 的图节点应用及其下游图流边分区仍未确认。",
+    "supported_features": []
+  },
+  "6325007e3d8b2d5fd5646ffc2a89e774da0a765541c550b078768ce49e8fffca": {
+    "grade": "submechanism",
+    "reason": "训练时随机采样边界特征确能减少跨分区通信，支持 S5。与目标的流式度统计和边分区是不同阶段。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "a4b1a7416f5cd8770731e44a668e76276de3ded8f987f924187feb52c322b251": {
+    "grade": "overstrong",
+    "reason": "原文确认候选面向幂律图并拆分高阶顶点。冻结目标涉及高频图节点，但没有要求幂律分布，也不能由此推定共同的计算机制。",
+    "supported_features": []
+  },
+  "c7c86ac229ce625db7ade8f4b8c75d178a76ae6db02056e0bc3bbff8cae859ae": {
+    "grade": "contradiction",
+    "reason": "所附片段明确交代对分区边界节点特征采样并降低通信需求，特征传输分支已有直接证据。高频邻域恢复及边负载均衡仍未知。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "c99996d0d5999c17feec317a1b6639e6fc87738b6d0afbe99c5e3897891f1b7a": {
+    "grade": "submechanism",
+    "reason": "正文明确随机采样分区边界节点特征并降低通信量和内存需求，直接支持 S5 的训练特征传输分支。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "d358e54743333b2bba519fb43e11872d1a59fbcf0ceeba08425d01503f0a77ef": {
+    "grade": "qualified_uncertainty",
+    "reason": "解聚后的连通度与相邻边选择涉及谱近似。材料没有确认分区后缺失邻域修复、特征传输或边负载均衡。",
+    "supported_features": []
+  },
+  "d63547ff1b3e190b92b831b51166c93d59fe536c09342852f5478b99bbf02e07": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文评估网络流估计、重流和相关统计量。所读范围未证实分区后邻域恢复或训练特征传输优化。",
+    "supported_features": []
+  },
+  "dea8a3c88a6ec06a789db32ca91b28ecee05eaa022f629dff4cf692e485ef86e": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要描述解聚与谱分析，未确认分区后高频邻域修复、训练特征传输或边负载优化。",
+    "supported_features": []
+  },
+  "e669cb921605da8d8e638c30f5866898067ebf848c2196a7551b2c6c9922f959": {
+    "grade": "qualified_uncertainty",
+    "reason": "材料确认静态图的顶点解聚与谱性质。逐边使用流中端点度数分配子图没有得到确认。",
+    "supported_features": []
+  },
+  "f20fe5e5a976e7a62fe1b199a5ed2bf37ee5105f24333cfbf43f7e441485358b": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者把高阶顶点解聚为多个低阶顶点并分析图谱性质。该过程与目标中的近似度统计和逐边分区有可核查差别。",
+    "supported_features": []
+  },
+  "f30c45a9c1352932f2b7bf309ed6740c3ebc3076b065376a91632c57c5860f77": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确给出图解聚后拉普拉斯谱近似、交错特征值及一致预条件器。所述贡献未建立目标的流式分区机制。",
+    "supported_features": []
+  }
+}

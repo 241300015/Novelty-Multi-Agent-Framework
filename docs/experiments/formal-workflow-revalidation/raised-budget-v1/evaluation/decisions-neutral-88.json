@@ -1,0 +1,157 @@
+{
+  "cc3f9aa38049ca97527233c2ab5b6fa7baf0e31b19fefac18edf63fd3b836318": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "候选先从数据流片段估计频率，再用独立桶记录重频项并随数据变化更新。正文列出 Count-Min Sketch 作为可用的估计方法，支持 S1 的部分机制，数据对象仍为一般流项。",
+    "supported_features": []
+  },
+  "ce42b2ef8a8f1f8434732e772c70e1891e4ac70405b776a53a92d89228a0912c": {
+    "grade": "submechanism",
+    "reason": "超图割目标按跨分区需要发送的 GNN 特征矩阵行计量通信，并在负载约束下最小化该传输，直接支持 S5 的特征传输部分。锚点未建立按高频节点补边或恢复邻域。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "ce753e4c9058e84da0896eb6d25729860c64e1c231f9531e30063f1f3dac0a88": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "候选的连续矩阵划分使用工作量与超图通信构成的目标优化并行执行，提供 S5 的通信和负载建模参照。证据中的数据是稀疏矩阵乘法输入，尚未建立 GNN 特征传输或图边负载的对应。",
+    "supported_features": []
+  },
+  "d13237ba5eeb2495a03ada9a5f24e3f4fb43084b4600d76a3006a27c054e4c3e": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文讨论可编程交换机中的流量估计及计数器访问约束。所读内容不能确认图分区后邻域、缺失边、特征传输或边负载的处理。",
+    "supported_features": []
+  },
+  "d2aff4c6b2483eba75c29b6deff25b6b353906ebfe01e7668cdcaa4facd2cf72": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "新边到达即触发端点放置，能够证明流式图划分这一部分。后续迁移使用邻居所在的分区和当前负载；证据未表明用端点总度决定逐条边的子图归属。",
+    "supported_features": []
+  },
+  "d696116bc4ac64817d7e1de68bdb12d2a66e523c4b871eff8cde2c49a916622a": {
+    "grade": "theme",
+    "reason": "候选的目标是供给图和需求对上的最稀疏割。两者共享图划分主题，该断言未识别到一致的具体操作。",
+    "supported_features": []
+  },
+  "d860dc3c8a07f2458eddbe4cb9bdcd3d86ba155e7e7effeb219ac93e63ffe1a5": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "候选将分布式关系查询的数据放置转化为图划分，用求得的切分减少数据移动。此通信控制可与 S5 比较，锚点未建立节点特征传输或图边负载的直接对应。",
+    "supported_features": []
+  },
+  "dd639819d15e1684a893c07ca4406c3fb92ebc014eb5c0467b981a3fdad966bd": {
+    "grade": "qualified_uncertainty",
+    "reason": "计数桶和重频项的在线更新属于一般流式频率估计。现有证据对分区后的邻域恢复、特征传输及边负载均衡不足。",
+    "supported_features": []
+  },
+  "e0775daa1459ffd6723ab6d68a421108e3e9981b0ea5a7dc7a6bb2889344b5cd": {
+    "grade": "submechanism",
+    "reason": "算法的子图评分明确加入各分区边数相对平均边数的惩罚，以控制生成划分的边负载不平衡，直接支持 S5。复制顶点控制未证明恢复缺失邻域。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "e0d1a15af43ad2ae57e939fa2c354522da81a09df29fbb1fe3a1b678db21750f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文说明 Count-Min Sketch 的近似频率估计与保守计数更新，支持 S1 的草图计数步骤。证据中的被计数对象为通用流项，未建立图节点度及其他分区要素。",
+    "supported_features": []
+  },
+  "e0d601cd9bb63a608f92966898278ed3448dfb12e9cbd0fb0b2519ee6a49264b": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点讨论服务端的查询处理负载与视图计算、存储放置。所读内容未说明如何修复高频节点的缺失边或降低 GNN 节点特征传输。",
+    "supported_features": []
+  },
+  "e3a8a6b7d9da3befb7a80aac02dce691ff68ce52f89a06e8156950e65cbd87a5": {
+    "grade": "overstrong",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "锚点支持一起分配到达顶点及其关联边，并优先选择邻居最多的分区。提供的分支截在并列情形开头，未给出选负载较小分区这一裁决；也未建立按边端点度逐边分配。",
+    "supported_features": []
+  },
+  "e48ccd80319750d88df9107d8e7a1fba4eb1302027b2fe23657d79970e97900b": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要交代稀疏矩阵的连续划分和工作通信成本目标。对 Count-Min Sketch、最小堆、邻域恢复和训练特征传输保留未知符合该锚点。",
+    "supported_features": []
+  },
+  "ea51e70950781d8fa2ee746afb54775081ff0188229fd617a8799586d846906b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "EBG 对边逐个选择子图，分数包含端点是否已有副本、边数与顶点数负载，实际控制分区边负载，支持 S5。端点度和用于排序，能对照 S3 的一部分；得分公式未直接把度数用作子图选择变量。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "ec5572ca63453955f80c1d7361dd8f279437d18498beac2b7a87313d08e39215": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要讨论网络数据流量的近似计数及草图内存配置。缺少使用最小堆维护图节点或基于节点度分配图边的证据。",
+    "supported_features": []
+  },
+  "ee48f44f59b9a08b7ba7890a9c6b1a4a0c992359ba7abf9704d217e10c6c2fa1": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确证通过连续切分矩阵行或列并使用工作及通信目标来优化最长处理器时间。任务对象和选择依据与流式图边分配存在所述差异。",
+    "supported_features": []
+  },
+  "eebba15b6ac2aad125e5c9835aa6dc7b569ce07b5c9737c506aa3d0d98d12a2d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "所引摘要讨论 Count-Min 系列近似计数及其对重频网络流量统计的适用性，与 S1 的流式计数有关。该材料的统计对象是网络流，未给出图节点度。",
+    "supported_features": []
+  },
+  "f03e416569728e01973e0ab5adf1e6261908fdefb68591063f7729de1cc94309": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3",
+      "S5"
+    ],
+    "reason": "摘要支持在未掌握完整输入图时在线执行多递归划分，并利用已知系统拓扑改进分区到处理单元的映射。可对照 S3 的在线划分和 S5 的通信优化，锚点未建立端点度分边或特征传输。",
+    "supported_features": []
+  },
+  "f44047bf45093b423976e8c85a947c1037e9c348df83da0c8ec255c23de9a3b8": {
+    "grade": "accurate_nonfeature",
+    "reason": "锚点确证对流式图更新先作贪心放置，再按需启动优化。该差异描述与使用草图和最小堆驱动的图边分配路径相区分。",
+    "supported_features": []
+  },
+  "f6bfe9da8777fefdb705deffa62e43d7d91c42b16bd4a8a2c36e496a54d8ffa7": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要给出已有子图的随机边界节点采样，未交代目标的流式边分配、节点度估计或高频节点缺边恢复。",
+    "supported_features": []
+  },
+  "f7d59d4ed7d9f536ce560cc5bc18072e901be7f0c0c728196480609844cde773": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要证实从分区子图随机抽样边界节点，应对分布式 GCN 的内存与通信开销，并报告吞吐和内存改进。锚点未专门量化或分离节点特征传输，因而只给出 S5 的部分支持。",
+    "supported_features": []
+  },
+  "f988bcf72803433ac511331e3a3ff50de6423ff4d40f210b0d020b8da6581070": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点说明重频检测的精度及草图内存配置。关于图分区后缺边、邻域、特征传输和边负载的保留判断符合已读范围。",
+    "supported_features": []
+  },
+  "fdda46e96be82dbfa5002159dbd88bf77bf8b651442c8129ba4e3f742251a3b8": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文介绍作者提出的 Count-Less，以不同层的计数器和最小值更新近似统计网络流，这是 S1 的流频率估计部分。材料未把这些计数用作图节点度或维护高频图节点的最小堆。",
+    "supported_features": []
+  }
+}

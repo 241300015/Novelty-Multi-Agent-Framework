@@ -1,0 +1,111 @@
+{
+  "04c10d18bc9e34ced716b609890ff00c08eaaac7661d72c60a218d18caaaec54": {
+    "grade": "qualified_uncertainty",
+    "reason": "所附摘要只确立边界节点采样及训练开销背景。未确认 Count-Min、最小堆、逐边分区或高频节点缺失边恢复。",
+    "supported_features": []
+  },
+  "08268b6abf7537cbfcefa4de811d04667f1e420d5ae18cb248c7b767b47cdadd": {
+    "grade": "qualified_uncertainty",
+    "reason": "超图顶点权重和连通度的通信建模有正文依据，原文没有提供 Count-Min 或用于维护高频节点的最小堆。",
+    "supported_features": []
+  },
+  "0914e7364102fbbc4414bb71acaba7ae75df2f43964b2f0619c460a5af6e03a6": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文支持以 Count-Min 类分层计数及最小值规则估计网络流频率。可比内容限于一般流统计，图节点度与分区机制未确认。",
+    "supported_features": []
+  },
+  "0b938a1f6f4828dc604c08e4257f0278b234ffea83db26d7d553a71a2f8fbdad": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "摘要确立作者分析 Count-Min 保守更新及一般流频率误差，并将界用于重频项检测估计。应用对象未确认为图节点。",
+    "supported_features": []
+  },
+  "0cc7bdefa32e231dc150f861715d00005fda83c518be7e094d702894ef8018f2": {
+    "grade": "overstrong",
+    "reason": "原文支持递归划分的单位是节点，并讨论 Fennel、LDG 的评分。所附正文把 Hashing 作为比较基线，未确认它被用在所述递归子问题中。",
+    "supported_features": []
+  },
+  "0e37310ad9f4737a2d0bded2351112f454107903d2fce6f1e85bf53a43aff185": {
+    "grade": "submechanism",
+    "reason": "算法按每分区的内外边量考察失衡，并实施重新分配及迁移，支持 S5 的边负载分支。高频邻域恢复及训练特征通信未确认。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "12e43c515f0a4d967a8982c7b9a421be49cd7b0a4459d1d987bd46bee3225c58": {
+    "grade": "qualified_uncertainty",
+    "reason": "所附摘要说明交换机数据平面近似计数，未证实图分区、训练后邻域恢复、最小堆或图边负载调整。",
+    "supported_features": []
+  },
+  "158ec93088fe4156e99c82b23a47728334b9515bf68c669998cefd5e9384b8ea": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确候选按供给边成本和分离需求之比定义平面稀疏割。它为所述问题与目标流式分区的区别提供依据。",
+    "supported_features": []
+  },
+  "160bfbc9254868f9e0db97d740cbb2f06b638119e68c44ceaedde00b6db9a524": {
+    "grade": "overstrong",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "作者确实用流频率估计并为重频元素分设哈希桶。冻结目标仅提出节点计数与堆维护，没有确认采用相同的独立桶减碰撞机制。",
+    "supported_features": []
+  },
+  "18513e493c29f7397b8d91a2b3a28a9bf7d60fd15176841c0c1546f4613f67eb": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文描述分层网络流计数和更新。流式图边基于节点度的子图分配无法在这些锚点确认。",
+    "supported_features": []
+  },
+  "1a406f3de66bef1af0f1ad2cab2410e417966d230eb5956019585021554565f5": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读正文给出 CMS-CU 的流项计数和误差界。图分区后的邻域恢复、特征传输和边负载处理仍缺证据。",
+    "supported_features": []
+  },
+  "20774313c5dc17cfc3686bf9a871f5a075de59cdbcd0c4f1367e4748d30386a7": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持结构分解、线性松弛与舍入。所读范围未确认近似节点度、堆或分布式训练机制。",
+    "supported_features": []
+  },
+  "22a4d88cca0b42d8f5542b59e28b765bcae28ef23e51531fbc3b02c412e0f286": {
+    "grade": "qualified_uncertainty",
+    "reason": "所附正文支持平面稀疏割的对偶构造、聚类及线性规划。图流计数、逐边分派和训练阶段的优化均未获确认。",
+    "supported_features": []
+  },
+  "2f287fa95ba242961e451766d882ca5e52dc674db181c0ba7ade8ad89f43cb30": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要确认超图分区及通信优化，未说明 Count-Min、高频节点堆、按度分边或缺失邻域补全。",
+    "supported_features": []
+  },
+  "33b618fe1e05c71af533d1f8b19715af32b53327893cc00cd95bfe18dd15c01e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文把 Count-Min 列为重频项初筛可选的常规估计方法，再为重频项分配专用桶。流项计数可局部比较，图节点度和最小堆未确认。",
+    "supported_features": []
+  },
+  "3487a2cd50223c0ae9d386486f21aa23e0be58d190c55a7712e433f4be1d88e6": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文支持以节点邻接和单遍评分来分块，所读内容不足以确认节点度的 Count-Min 估计或高频节点堆。",
+    "supported_features": []
+  },
+  "3619907ebcefb05dc8d5eef354876e175058b3672b459ac04f909613bfe84066": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "原文落实先估计频率、再为重频元素单独分桶，并讨论适应动态频率。关联限于一般流元素近似计数。",
+    "supported_features": []
+  },
+  "39396784792858a8a36ece0c5831a417f9752b5f31492aa6916fd81779dc8f8f": {
+    "grade": "submechanism",
+    "reason": "原文以各分区的内外边计数定义负载并落实通信感知均衡，确认 S5 的边负载分支。训练特征传输及邻域恢复仍未知。",
+    "supported_features": [
+      "S5"
+    ]
+  }
+}

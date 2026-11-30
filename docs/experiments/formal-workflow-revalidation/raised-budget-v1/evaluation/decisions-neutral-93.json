@@ -1,0 +1,122 @@
+{
+  "d626d3211906daaa0cca790283d495b691794a8580ffa72dfaf1c331e2f66111": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "铁谱实验确实为整幅图像分配七类之一的标签。分类使用改进的 ResNet18 及卷积特征，尚未证实 V4 要求的目标块令牌表示。",
+    "supported_features": []
+  },
+  "db58ff58bc0fd69287c7530895f485e96bb3bb06401dbfdad52551b23f9b7c9f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要支持从跨图片的像素强度拟合共享的空间权重，再联合优化整图分类 CNN。结果对应 V4 的整图输出，证据中的分类表示是加权卷积图像特征。",
+    "supported_features": []
+  },
+  "e0281f58b4be2861fff03ef8fffc159b2e5310fa296fa2717e8608f5aa7f1858": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "ENL-FCN 用高效非局部模块跨远距离位置传递像素信息。它支持 V3 的长程空间建模部分，信息单元是卷积产生的像素响应，操作依赖交叉路径和循环。",
+    "supported_features": []
+  },
+  "e1963a38ebb0f1e14fc0c88b897504be6bb2df46b5adc61378655b60d9d4538b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "候选用从原图分出的图像块执行置换增强，再以图像为对象分类。所引摘要未给出裁块固定尺寸，分类也未采用目标块令牌表示。",
+    "supported_features": []
+  },
+  "e430029022f7537adf062f204d956dfba4328e039d81d14270bea9d95ac21bf8": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点说明 SPAN 的决策模块为事后图像判别生成像素级篡改区域掩码。它不能确认该文还公开了基于目标表示的整图类别预测。",
+    "supported_features": []
+  },
+  "e7b1b15e3009d4b47253d183656af62df122c52d0c3005025d7fbfd9a15a703e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要确证在两类遥感数据上评估以图像局部块为输入的不同分类器。锚点未交代固定尺寸，因此仅支持 V1 的区域输入部分。",
+    "supported_features": []
+  },
+  "ec2ed63dde927eff372e381766a78e09236e1c71be8675ea4e1fbbe5d735678d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "方法明确以局部邻域做输入依赖的自注意力，再通过逐层扩张的金字塔传播获得长程联系。可比较 V3 的位置间注意力；内容来自卷积特征，长程关系经过多次局部传递。",
+    "supported_features": []
+  },
+  "ec8abdf13d6fca4c644686905873d93daf2d9fe9593000c54efa774f540e3d82": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读方法以像素 CNN 生成权重，随后送入整图 CNN。锚点未说明将原始图像块的像素线性投影为输入令牌。",
+    "supported_features": []
+  },
+  "ecb2f00dd7ecaf8d261c84bf479e4dceeb702fcedf3a81db90e7fd901854788f": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确证分别通过光谱及空间注意力 CNN 产生分类结果，并采用自适应加权和融合。这里的注意力对象是光谱通道和局部位置，并未建立目标的块令牌交互。",
+    "supported_features": []
+  },
+  "eeecc8baa92191f78870dddea79e73c1b228ff41724a04128103ec8325913e5d": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读材料展示卷积特征图上跨位置的非局部运算。没有证据说明把原始块像素线性变换为输入令牌，因此保留未知恰当。",
+    "supported_features": []
+  },
+  "f094a059147e7b5410bf24a2a907d8aa8a80a52cdac50e9f709eb12843ba3fc1": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点确认分块置换增强、ResNet18 和卷积模块。V2 的原始块像素到令牌的线性映射及其归属并无对应证据。",
+    "supported_features": []
+  },
+  "f2a0b692aecdda81afe2e9ec663ac3a9e64516e67f5bf91cd3a66fc57ff31331": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "材料支持多尺度局部自注意力和位置相关投影，可与 V3 的位置间注意力机制比较。较远位置通过逐层传播关联，证据未说明固定原图块到令牌的线性映射或整图分类。",
+    "supported_features": []
+  },
+  "f482a430e1b366183c67df896bb83f18dd8e0efc79cebf6a80126f865240a2b2": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要详细说明以关键点构图、用卷积编码局部区域并汇总图节点嵌入。所述计算路径足以支持与目标块令牌 Transformer 的区别。",
+    "supported_features": []
+  },
+  "f4b9bdd3ee6a7c6cc8ee1160fb5e254a95844bb89c1629a1fe81d0e7bf3c7f92": {
+    "grade": "theme",
+    "reason": "两者均使用图像分类这一任务名称。该句未给出相同的分类输出粒度或具体实现。",
+    "supported_features": []
+  },
+  "f71f0f574eb009919128812ae93c33a2d89b7d0c02312bfe0bbc658ed4720994": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V1",
+      "V3",
+      "V4"
+    ],
+    "reason": "可核验材料中分别有用于增强的原图分块、局部或非局部长程空间建模，以及通过卷积特征进行的整图分类。各项仅给出技术上的部分对应，当前材料未确认在同一方法里完成目标组合，点级裁定保留未知有据。",
+    "supported_features": []
+  },
+  "fc847f70e79774788f11d046db24babd4c4fb8b5f605cfb6c8d1020ed9ca0f7d": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持分块重排与卷积特征提取，锚点中没有从原始块内容到输入令牌的线性投影。",
+    "supported_features": []
+  },
+  "fdf99c81a675b46d8a604cd5d78f3bcd0178d4c9708a9436934624bb234d6395": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "SAOL 使用掩码选择性聚合 CNN 空间位置的类别分数，产生图像级输出。该输出与 V4 有部分对应，所聚合的是卷积空间分数。",
+    "supported_features": []
+  },
+  "fef8c6e7f78014991301ac04154e47159667ce6055fe29ca906db0aea5123395": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要给出在空间类别分数上加权的分类输出层，证据支持该操作与块令牌之间 Transformer 自注意力的区别。",
+    "supported_features": []
+  }
+}

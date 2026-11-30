@@ -1,0 +1,138 @@
+{
+  "379c8411d16d62d6e91d970bc48144bc8254e1c9c093e18f2b8d0fa445616069": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要介绍多 GPU 谱划分以及在规则和不规则图上的评测。所引范围不足以判断训练期间的邻域恢复或特征传输。",
+    "supported_features": []
+  },
+  "3ce6d5742f3c6d2d99b65af91b2bb0010c4f37f84a98a68203a363cd298d1a1e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "方法按与已有分区的邻接数分派流入顶点，明确按内外边数度量分区负载并以迁移调资源。支持 S5 的边负载分支，未见训练补邻域。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "3e1385a3e31c81f865d88c14bc37b188a68a53d531b8f70ac79e3aa4ececd91b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "正文以分区的内外连接数和边割共同驱动流入顶点分配，支持边负载均衡部分。该条引文未明确已分配边的迁移或训练侧处理。",
+    "supported_features": []
+  },
+  "41d560479908a9e5ab90e44aeb7e961819b0e64cde08a669a3a2467268cec998": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引 EBG 用端点度数对待分配边排序，并基于分区负担评分。还不能确认使用 Count-Min Sketch 或对高频节点维护最小堆。",
+    "supported_features": []
+  },
+  "429c14c119e3c5b7998d4f1d5ea1228a322f2ccf30aeaa9ff153ef82cc49e614": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确立查询与数据表构成二部图，目的是关系工作负载放置。引用未建立流式节点度估计或堆维护。",
+    "supported_features": []
+  },
+  "43bb98f2088abd5f51ec5506fea60820407276ffcef2b3388230ea277c6fb422": {
+    "grade": "submechanism",
+    "reason": "训练阶段只交换已采样边界节点的特征，实际支持减少分区后特征传输。缺失的高频节点邻域恢复仍缺依据。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "44ead9fb4ad4fa75f6ce1ab790e933dd33f793e3377077448a135af7e16002c1": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确以部分流估计重频项，再为其独立分桶并用全流重估，也支持频率变化时的调整方向。",
+    "supported_features": []
+  },
+  "44fba53deaaaf94689b2dba11d79f9aefa7e9c61c924707a9a557ba593972851": {
+    "grade": "submechanism",
+    "reason": "正文实际采样边界节点并减小各层特征和梯度交换，支持 S5 的特征传输分支。该算法的采样不能说明 S4 的邻域恢复。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "46a958dec0176abe4263cf0e7510a2ea8d80338ab4744b31fcf2b7b6fd1552e4": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确实列出负载平衡、复制、物化视图和复杂计划等关系数据放置扩展。所引内容未讨论图模型的训练特征。",
+    "supported_features": []
+  },
+  "470795547c0b0daf4e14f246b1e94c00a350bc805ee5b7ae61c6f18eb4996cda": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者用随机边界节点采样处理分区后的通信与内存问题。引文支持将其与目标的度数统计及流入边分派区分。",
+    "supported_features": []
+  },
+  "477c34bea86177166482009af5c055451e667a93ddc2ee6d26331f462ac0658b": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引问题明确是高速交换机上的逐流量近似统计精度与处理成本，与查新点的图分区数据和训练目的有别。",
+    "supported_features": []
+  },
+  "48fb71da114fabe0a6a2d5ca8b73601806286c33313a3936a8b0fbc75cca2e5e": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要研究以供给边与需求分离定义的平面图稀疏割。所引方法未证明在输入流中分派训练用边。",
+    "supported_features": []
+  },
+  "4a9424632add631ef5be54b46e9eb9b318c9dcb1f42fb44c318dc90110881a3f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要明示分区邻接和特征矩阵，在 GCN 训练中优化处理器间传输和可扩展性。具体按需交换特征行的证据未在此摘要展开。",
+    "supported_features": []
+  },
+  "4ab27c1bd995b6247b43ec3ced46fd19edec419372537ba00fcd4d0055aae212": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "评分确以复制顶点率和边及顶点负载平衡约束构造，实验证明通信改进。证据覆盖初次图分区优化，未建立后续训练特征交换机制。",
+    "supported_features": []
+  },
+  "4d4418aa908c7fa53252381c4cb24aae65fb9e116b731753dfc27b5834b5554e": {
+    "grade": "accurate_nonfeature",
+    "reason": "该研究从分布式关系查询的通信成本构造数据放置问题。查新点处理的输入图流和端点分配规则不同。",
+    "supported_features": []
+  },
+  "4e06ca3c23380e52065b653f9b14479a98eec8b71a1421b98cf7bdf39b3073a4": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文支持多层 DAG 划分、演化重组与变异、局部搜索和边割目标。嵌入式调度问题仅提供图划分背景。",
+    "supported_features": []
+  },
+  "4e39b4674ce4bf24396a050b6ff37fbde9ee43c9564e2b759e69f7e62f20b55c": {
+    "grade": "accurate_nonfeature",
+    "reason": "引文支持 Count-Less 所针对的数据平面测量及计数开销问题。具体计数器设计和更新路径未在这组摘录内展开。",
+    "supported_features": []
+  },
+  "4fae3aab59d056131cc34d6e5d06118d9931e92fac101129fc4117b2798ca7d4": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引方法说明随机有界层次划分和对偶图稀疏割。计数草图求节点度及高频堆的证据缺失。",
+    "supported_features": []
+  },
+  "50c4f5f0b3fa1b3f0537217a0666115ff0a4fe4068893aa2bcc51aafb1d0a447": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引 Count-Less 正文确定不同层的计数器面向不同流量规模。没有按图流节点度为入边选子图的依据。",
+    "supported_features": []
+  },
+  "53cabe18bfbab71ad82356eb68981368c3d2f5babf75b10c617399bf0fea7f20": {
+    "grade": "qualified_uncertainty",
+    "reason": "引用分别支持频率估计、流式图分派或训练通信等可比组件。现阶段无法确认单篇文献同时披露整套机制，保持新颖性未裁定与证据范围一致。",
+    "supported_features": []
+  },
+  "540b9380229ce3aad1a3a0dc5757c5ba50d4848ca01131574a85ec034482bda2": {
+    "grade": "theme",
+    "reason": "摘要支持共同关心划分效率和均衡。所述重合尚未建立按两端度数分流入边或训练传输的对应机制。",
+    "supported_features": []
+  },
+  "549475fc607c0ea1ac69d57615b4ede5f831b2100e0ddc07ab284ffd9e1bc9ec": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "摘要确立流式节点和边更新、贪心分派与按需优化。可比处是在线图划分，未披露流入边依据两端度数选择分区。",
+    "supported_features": []
+  },
+  "56bc4acaa4efac80f4fd1caf05334af300ada9cdca4fe5fda699cd386122fcce": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引正文支持对偶图随机层次划分、周期修补和线性规划。修补用于控制稀疏割结构，不能确认任何分区后训练邻域恢复。",
+    "supported_features": []
+  }
+}

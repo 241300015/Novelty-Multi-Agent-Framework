@@ -1,0 +1,153 @@
+{
+  "a6ffbbb24e36684773592fceb542d0b3dfecd6c63c5ef6c5551fbed0b000a1ac": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文明确决策模块最终以二维卷积与 Sigmoid 产生软篡改掩码。卡片准确识别了该方法与 V4 的整图单标签输出不符。",
+    "supported_features": []
+  },
+  "a9852bea796b53eef5b26eb302947002d4880ee11d2236a679a31fca096bab65": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "正文明确以原始高光谱图为输入，FCN 抽取局部光谱空间特征，交叉路径及递归聚合使每个像素获得广域信息。该长程依赖属于 V3 的局部机制，作用于像素而非用 Transformer 直接对块 token 全局自注意。",
+    "supported_features": []
+  },
+  "a99d9771750f111739ae21a7288265215e59c453ae127eb23190f499d5e09391": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引段落确认预训练提取器的特征经卷积适配，并由空间注意网络输出篡改定位掩码。与目标的块 token 编码及整图分类有实质差异。",
+    "supported_features": []
+  },
+  "aa8d62c02fa4211c5f8ae777b0d7966a9fba0c5d7fc01be1c8abfe7f15d5160e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文明确从原图关键点周围直接裁取 32×32 像素块，满足 V1，冻结特征没有固定网格平铺要求。CNN/GCN 形成整图向量并用于分类，输出相近但表征不同。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "aaea0f278717896cf9208650c22c31e423fb612bc7a96199bab20a971e592319": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "已读正文支持原图四分块置换、ResNet18 和多尺度辅助训练，摘要及实验确认两组图像分类任务。原图裁块未确认固定像素尺寸，整图分类用的是其他表示。",
+    "supported_features": []
+  },
+  "ada5abfbbec08870bf41974988f37800fe5d65831a6af9d38f89d3489925f1a6": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "候选文献确实以预训练特征图上的像素及邻近块作多尺度局部自注意，使用位置投影并输出软篡改掩码。局部自注意构成 V3 的部分对应，未证实直接全局块 token 注意力。",
+    "supported_features": []
+  },
+  "adc09ed6136f9f6b2443671e85475fa64873692b81bc9b87fd311bd4480a2591": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "正文明确 ENL-FCN 在高光谱像素响应上通过交叉路径重复聚合形成广域上下文。可与目标全局关系建模局部比较，线性 token 化和 Transformer 仍不相同。",
+    "supported_features": []
+  },
+  "afb4f8532ad6a8c790a91f6154e5bb1722d0465297a00bca3d3b9de883a2c98b": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要确认在共享空间权重图中用二分类器比较像素重要性，并与整图 CNN 联合优化，多架构实验也有根据。最终分类任务的输出粒度局部匹配 V4，候选使用共享像素权重。",
+    "supported_features": []
+  },
+  "b261c7b567b9be6cb9e0df33ddf7ba8d9e76298e088ce41be7462162cf9e47d9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "已读算法多次堆叠对膨胀邻域的局部自注意，金字塔扩大有效感受野。这是相关关系建模机制，不能推出在全部图像块 token 上一次施加全局注意力。",
+    "supported_features": []
+  },
+  "b498505c88826dbef9478d1c5d54cf65363e8fca15849bfb30ccc17570cd40a0": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要实现借助共享像素权重图及图像分类 CNN，足以区分目标的 Transformer 注意力。陈述未将所给材料的缺口推及全文。",
+    "supported_features": []
+  },
+  "b52f1c9a005998ebae1b8358db3d9cde45d422c97d56c4795289b593e7f33565": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读卷积和注意图是对特征图执行的操作。已读证据不足以确认原始图像块内容直接线性映射到输入 token。",
+    "supported_features": []
+  },
+  "b537e7b5d35a33afbcf0eaccd354b95fe0bb663c00eb8ce5b1f7066c76fa4d13": {
+    "grade": "unknown",
+    "reason": "掩码没有可核对的已读锚点，不能独立核验所称空间注意图、logits 或原图裁块。",
+    "supported_features": []
+  },
+  "b9cc0ef379f17630f634d2214fd5aad0a7168ae21448fbe504ee464ce51dd09f": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者的像素 CNN 学习空间权重，图像 CNN 确实用整图类别标签训练与验证。输出粒度只部分对应 V4，尚无冻结要求的块 token 表征。",
+    "supported_features": []
+  },
+  "bbaf07e880634e6f5be1cdfc381756d2f8b8a2e6017503f112cc9d0c4a29d310": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文直接支持像素表示输入像素 CNN 并生成重要性权重图。该计算没有建立原图块直接线性投影成 token 的证据。",
+    "supported_features": []
+  },
+  "be68d4b6da0dc98cec96c83f534090ad4ab406c010ad7345b75595676f7536d1": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "绑定摘要直接说明关键点自适应建图、局部块、CNN 和混合节点嵌入形成低维整图向量，并用于图像分类。此分类以图表征为基础，只局部对应 V4。",
+    "supported_features": []
+  },
+  "c51d08d1cd513b064199c76ead47b9655f54d160ddd9e8eb06738b1e3e2d1a5f": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "预训练特征图、位置投影和多尺度的邻域自注意金字塔在绑定段落都有直接支持。局部注意思想可比，层级传播与目标全局块 token 注意力应区分。",
+    "supported_features": []
+  },
+  "c565953e29161a59defae580b7f578ff1c3fb7f4024d6e67f76f8cd55febd8d1": {
+    "grade": "submechanism",
+    "reason": "作者从原始遥感图像直接取预定义 p×p 邻域块，在中心像素处选择训练位置。尺寸在一次取块时固定，V1 并未要求非重叠或平铺。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "cc2fb673b0782a181b0c3bde614d41d979155f1aa27c35759576f27d0edb2544": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确给出置换增强、两种辅助损失和多尺度模块。对应段落未显示目标的线性 token 化、全局自注意力或其分类表征。",
+    "supported_features": []
+  },
+  "ce42b0e0171edd2e61fe5e77aa1d6d39ef60d4c8cf37133be7ed87e4fbca5284": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "SAOL 的空间注意图加权聚合各位置分类 logits，确实以整图类别作为输出。该输出与 V4 局部一致，表示来自卷积特征和空间 logits。",
+    "supported_features": []
+  },
+  "d507506ce4c5df38ad59a96d6339a2c2cf4da88a6d4984ce53800aebe1d9ddc0": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文说明像素 CNN 的卷积利用周围像素辅助学习重要性，随后用这些权重作图像分类。它不是已证实的 Transformer 块间全局自注意力。",
+    "supported_features": []
+  },
+  "d57dbe81c6d4f916f7313dab97ec5644fab957190effc481ba248fa81a203479": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "grid2vec 将图嵌入形成整图向量，再由独立全连接网络输出图像类别。V4 的输出粒度部分匹配，冻结的输入块 token 表征没有得到支持。",
+    "supported_features": []
+  },
+  "d591d6840c1490bce4d28b19875e99c05c3e16b075a4678581c5b7c043696788": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文明确 ENL-FCN 输出 H×W 空间位置各自的类别概率。这验证了卡片对逐像素结果和 V4 所需整图单标签的区分。",
+    "supported_features": []
+  }
+}

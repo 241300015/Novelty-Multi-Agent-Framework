@@ -1,0 +1,137 @@
+{
+  "79b88b94838a71255c14eb484c48a040e75a98f0d4230af8c6f7528382297030": {
+    "grade": "qualified_uncertainty",
+    "reason": "The linked method computes spatial affinities and uses recurrence to propagate them beyond immediate neighbors. The complete Transformer attention mechanism remains unconfirmed.",
+    "supported_features": []
+  },
+  "7d64504072940d4250286437213ef91b3cb2238b4e3b86bde09d8ef62075f569": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "The source develops pixel-importance weights and applies them in a CNN that predicts image-level classes. It establishes the shared output granularity only.",
+    "supported_features": []
+  },
+  "81e35ddd0cc630364ff21252c0f182219013dd68bb232cdec2f5d1c0a8873e96": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "The source explicitly compares feature neighborhoods using learned self-attention and extends those relations through a spatial pyramid. The mechanism is local at each layer.",
+    "supported_features": []
+  },
+  "82a6de612debd4440e424cfc0a6eb9f08084e86989928d92cbc7fe0b6d43e1e0": {
+    "grade": "qualified_uncertainty",
+    "reason": "The source documents convolutional processing, pooling, and flattening before classification. It leaves an initial linear patch-to-token transformation unconfirmed.",
+    "supported_features": []
+  },
+  "85039f978cea2d256222e76f0579af255602d5f9eb48bec05d79d486ab61f8c6": {
+    "grade": "qualified_uncertainty",
+    "reason": "The method derives a pixel weight map with convolution over pixel neighborhoods. The passages do not establish direct extraction of fixed-size input patches.",
+    "supported_features": []
+  },
+  "88e4b78966fd97378626f00ddf045328cb1ce3cc88765001aa850a8a9c5dc700": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "The linked method propagates dispersed spatial information to inform predictions. The predictions are class labels for image locations, and the long-range mechanism uses an alternate representation.",
+    "supported_features": []
+  },
+  "8aad153b8a6a453987d176f01021549fa9b3eaf201a7dbcab114932163ce0e1a": {
+    "grade": "accurate_nonfeature",
+    "reason": "The source aggregates class scores using attention applied to convolutional features. The comparison correctly identifies patch projection as a separate operation in the target.",
+    "supported_features": []
+  },
+  "8f10b5afed2a8d5b3bb475556ead39264f1043d828bb014dfeb315b2b4974a9e": {
+    "grade": "qualified_uncertainty",
+    "reason": "The documented mechanism across positions uses cross-axis connections and recurrent propagation. The claim properly leaves adaptation to a global patch-token Transformer unresolved.",
+    "supported_features": []
+  },
+  "902874fd2008c1f12589d4fd4550e75d836349a456e3cb52c2966f461ea72d6a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "The source combines representations of local image regions and classifies entire images. The selected abstract does not establish fixed crop dimensions or classification with the target representation.",
+    "supported_features": []
+  },
+  "917a82e9d6fb8341d6caf0b0c032f0441a8e60e0fbb8e8289c46713be8b5e0b0": {
+    "grade": "qualified_uncertainty",
+    "reason": "The method documents a residual CNN and multiscale pooling and convolution. The inspected description does not establish inter-patch Transformer attention.",
+    "supported_features": []
+  },
+  "93a6d35fb202c5e24868c0eb2706f373349ae8be37c77cd0763e119a4b24cf13": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "Cross-axis recurrence explicitly makes distant image positions contribute to predictions. Its relational modeling is comparable at a component level, with output defined for each pixel.",
+    "supported_features": []
+  },
+  "9436cbfc6fd4fbd7f1b9660582a5a0d0928a681884aca3b8cfdaf245f2c2570a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "The source uses spatial importance to predict an image class through a CNN. That establishes a whole-image output while using a different representation.",
+    "supported_features": []
+  },
+  "972a4c6d304fffa26e72e30c4ffec47fdcaef71fd044d6cdc54dae8e736eb3d1": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "Four-way subdivision of the source image is directly documented for reassembled augmentation samples. The inspected description does not establish the crop dimensions.",
+    "supported_features": []
+  },
+  "99553f0eb273bbbf7379fbb316522d3ae1f306005a7286c203ee2318176783c4": {
+    "grade": "accurate_nonfeature",
+    "reason": "The linked model processes the full cube using convolution and repeated cross-axis aggregation. The given comparison identifies a distinct patch-token pipeline.",
+    "supported_features": []
+  },
+  "99ddd3faea5ffcde677cf7ee5c5b0646ba48223da5943aa709ca9aae39cb1f7f": {
+    "grade": "qualified_uncertainty",
+    "reason": "The cited matrix shapes establish whole-cube input and per-pixel decisions, and the summary preserves that distinction. Patch tokenization and global attention remain unconfirmed.",
+    "supported_features": []
+  },
+  "9ae87331f489180076f12c6426ff25b181fc2e3fa7fbb65aaa15a97593c18732": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "Direct image division into four regions is verified for augmentation. The particular size and interpretation of those regions as model inputs are not established.",
+    "supported_features": []
+  },
+  "9c62427cb443e1e7a6078b45da80db129959e63ee782f1568e17f8fa1620fc00": {
+    "grade": "accurate_nonfeature",
+    "reason": "The source uses corresponding-pixel intensities across images to train an importance classifier. The target describes a separate method for modeling spatial relationships.",
+    "supported_features": []
+  },
+  "9d85c7d5382175f8d68b43889aa2e28aab8302068f4274702b5cb80029916ede": {
+    "grade": "accurate_nonfeature",
+    "reason": "A shared dataset-level map weights image pixels before CNN classification. The observed mechanism is distinct from creating fixed-size patch tokens.",
+    "supported_features": []
+  },
+  "9d970f92c4174def931d9dcaecf19afc03671abc6918bda46064b5a2c3b55e2f": {
+    "grade": "qualified_uncertainty",
+    "reason": "The cited backbone and multiscale convolutional module are substantiated. The conclusion about unconfirmed global attention stays within the selected passages.",
+    "supported_features": []
+  },
+  "9e5023a474d2b7bc8a9cb4f965b6b6a6e0b52065fa2a99014a3a057470274802": {
+    "grade": "accurate_nonfeature",
+    "reason": "The output tensor gives class probabilities independently indexed for every pixel in the input plane. The stated difference in the unit of prediction is established.",
+    "supported_features": []
+  },
+  "a1bf8bf5009852249fbb4f5bb5279afab65d12c44498fcd6d4688b901948704b": {
+    "grade": "qualified_uncertainty",
+    "reason": "The method uses features from pretrained CNNs, including VGG-16, as graph-node attributes. It does not substantiate a linear raw-patch input projection.",
+    "supported_features": []
+  },
+  "a29afe8d7fcbe58d9d150b6090cb445d6a900fcd718b9a05d5e050fa6122dca6": {
+    "grade": "accurate_nonfeature",
+    "reason": "The read abstract identifies the three classifier families and patch-based input comparison. The target token and attention operations remain outside that evidence.",
+    "supported_features": []
+  }
+}

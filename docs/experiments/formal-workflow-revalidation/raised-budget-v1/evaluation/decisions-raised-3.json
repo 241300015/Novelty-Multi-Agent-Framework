@@ -1,0 +1,139 @@
+{
+  "3f1d0021ec2c1de61519c099735fbe85f2f3be332892a05fe84b38ffffcf2c74": {
+    "grade": "contradiction",
+    "supported_features": [],
+    "reason": "The linked abstract explicitly names Count-Min Sketch among existing streaming estimators. It leaves the graph-specific uses unresolved, but the statement that the abstract never mentions Count-Min is false."
+  },
+  "e7a55d5e2705588ebb09345be828f2e5c83cfaf5abc376b32697678d2a87ab3d": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source uses hash-bucket allocation to improve stream-frequency estimates. The comparison accurately identifies different use of such information in graph-edge allocation and later recovery."
+  },
+  "0ccc71226ba8d1b92b40dac9553804dfed6933e12e1f63cfcd106fb441c00058": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The proposed first pass estimates frequencies to identify frequent elements and alter later handling. This is a concrete counting analogue with general stream items.",
+    "partial_features": [
+      "S1"
+    ]
+  },
+  "3799cde87a7ccac2ef89f246a8f84351925bb33b609508fb7723e88d5ef19695": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The abstract supports using early frequency estimates for heavy-hitter identification. The input units are generic stream elements rather than graph nodes.",
+    "partial_features": [
+      "S1"
+    ]
+  },
+  "0511673bce4a61d8922480b528abd9ed61fea3a20ab3169d67027ef6f4b2340e": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The cited material explains item isolation and adjustment of frequency estimates. It leaves graph recovery and training resource mechanisms unconfirmed."
+  },
+  "57b0dd6e350c51fd38a26cacf4bf86c0b8cd756d61fb76f11adf75446b17f7a4": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The documented first pass can use Count-Min to identify high-frequency stream items before bucket reservation. It does not establish the graph-node scope of the target estimator.",
+    "partial_features": [
+      "S1"
+    ]
+  },
+  "6148c7631ed62b834a6e12d567c3df2e4f88130261915e020b787747dd6a4835": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The conclusion measures generic frequency-estimation error. The observed results do not establish graph-neighborhood restoration or reducing feature exchange."
+  },
+  "8223c7123b1b255e723997330d47abac0528b65db99048dd64f2fd53254382f1": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The authors describe a hash-based frequency-estimation procedure including Count-Min as a first-pass option. The overlap does not cover node-degree use or heap maintenance.",
+    "partial_features": [
+      "S1"
+    ]
+  },
+  "82c482b99a214833fb97995ac040071de1f25a54b2a52f8c10b9a71ed0bc74a8": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The paper uses estimated frequencies to configure the hash table. The inspected method leaves degree-based assignment of graph edges unconfirmed."
+  },
+  "bf4425c9d2ce9e9d28422e00ca867930bd6041a844c86e46b6c687ecf39e4fcb": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The linked sections describe placement of frequent stream elements into reserved buckets. That evidence does not show allocation of graph edges based on endpoint degree."
+  },
+  "0cf1409e912b23b287342c3d047ad0cc5849beabd556c6e568dd9e8786eeb425": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The retained account correctly identifies a reusable counting subprocedure and the adaptive remapping that follows it. The evidence stays at general stream frequency estimation.",
+    "partial_features": [
+      "S1"
+    ]
+  },
+  "9b92190e617fc9a36c02ceac6e2ab799bbc62e29a4bae27f299ff502161ce461": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The evidence verifies Count-Min as a supported preliminary estimator and the handling of high-frequency items. It does not verify any graph node degree or graph repair step.",
+    "partial_features": [
+      "S1"
+    ]
+  },
+  "55be813ec18365992d87a56da2c7b7a9ec707f0b2b463db609e40ac9316a673f": {
+    "grade": "submechanism",
+    "supported_features": [
+      "S5"
+    ],
+    "reason": "The bound contribution describes partitioned adjacency, feature and gradient data and sending only required data between processors. It directly implements communication reduction in partitioned GCN training."
+  },
+  "48e093e57ef7fd1cdf5bf5f58c0dfd34ac68a01f7ebd4868eff5918254cd9653": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "Neighborhood recovery is unconfirmed. The cited material explicitly discusses partitioned vertex-feature matrices and minimizing interprocessor exchange, so a blanket evidence gap about feature-transfer overhead is too broad."
+  },
+  "c88166768b8d7cb1aebfdc5877283a2038aa2880b822cce21e90b314489f8f5f": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The authors model transfer costs through hypergraphs for full and mini-batch settings. This is a different assignment rule from the target's streaming degree estimates and heap."
+  },
+  "77f5f174582aca10a147c53fa6df43194ed9b9170bfc29cf85cbf9104d488f0f": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The stated communication and load concerns are supported for the proposed data partition. The bound claim does not identify edge-load balance specifically or describe the target restoration procedure.",
+    "partial_features": [
+      "S5"
+    ]
+  },
+  "4a9c6fde37ea47d634d117a77049d8ad24e2fe3f0bc005e223e54b4a48f699f2": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The read model uses partition weights tied to sparse matrix work and encodes communication by connectivity. The Count-Min and heap operations remain unconfirmed."
+  },
+  "51b45af62a282dcb5585e679498695b63a98213a95901be5eda9034ca0a6c882": {
+    "grade": "submechanism",
+    "supported_features": [
+      "S5"
+    ],
+    "reason": "The documented connectivity cut is a model of feature-row and gradient exchanges, so minimizing it directly addresses the feature-transfer branch of S5. The same observation does not establish neighborhood repair."
+  },
+  "a41c54db3bcc8d747fff4ffde1a6da9214ae09cd3ff962620f0cb70ab09d4db0": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The cited procedure assigns adjacency rows through vertex partitions. It leaves the target's degree-dependent placement of each streamed edge unconfirmed."
+  },
+  "a0784f771730fc14c212b1488357e92d76f7a4ac84b8f550062587481c07eb9b": {
+    "grade": "submechanism",
+    "supported_features": [
+      "S5"
+    ],
+    "reason": "The reviewed method limits training messages through sparse data dependencies and cut-based feature and gradient exchange. It satisfies the communication component while leaving the other graph recovery mechanisms unconfirmed."
+  },
+  "256ed57fbbeeb8b8c5368f1afa29cb91c47ab9a1b87f48d24ba9e988815d1027": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The read sources support separate mechanisms in counting, boundary sampling and partitioned communication. The verdict appropriately leaves the proposed joint mechanism unresolved."
+  },
+  "6fd96cbaa21719102805de12e94ba9936dd98bceb7512589767509655c58a7ee": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The observed estimate over general stream items and other local mechanisms do not establish the graph-specific combination. The conclusion limits itself to the evidence supplied."
+  }
+}

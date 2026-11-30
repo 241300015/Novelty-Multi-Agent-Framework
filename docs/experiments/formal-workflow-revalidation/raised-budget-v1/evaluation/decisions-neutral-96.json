@@ -1,0 +1,73 @@
+{
+  "a6cd63b850ad53718f596c91a91e158cbba886a80783ffe1dfa40df884680636": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文确实在原图关键点周围直接切出固定 32×32 像素块。附列 F1 把均匀全图平铺加成必要条件并据此判不符，超出冻结 V1。其余描述支持图嵌入的整图分类，表征只部分对应 V4。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "aeb2b6fbc08d9d9a4768ff8a14b957ab41df3c31152009aef9d58544384113a2": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要确立用 SCAE 胶囊表征向下游分类器输出 MNIST 图像类别，能对应整图输出粒度。实验中的胶囊表征不是冻结 V4 所需的块 token 表征。",
+    "supported_features": []
+  },
+  "af478787d27272bd3e0d49ef38aeb1844065645b9912cb3fc424a7ec2982a186": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要明确以地理位置提高图像分类，所给段落没提供图像块 token 或 Transformer 自注意力的证据。该判断准确限定在摘要。",
+    "supported_features": []
+  },
+  "c512bb772537e56876862488493e31dda65fd07bb5d936d9014e386352458ef8": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要给出姿态和特征相关性的胶囊表示。关于是否将原图块直接线性映射为 token，当前证据确实不足。",
+    "supported_features": []
+  },
+  "c6297c56881ec924be0c37b2a9f8288d4bc4d2cd13f261ec38b24209aa98bbeb": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "已读方法支持多尺度坐标编码、地理邻点注意力，以及以位置先验和 InceptionV3 预测整图类别。分类单位局部对应 V4，地理运算和目标的块 token 及图块注意力作用对象不同。",
+    "supported_features": []
+  },
+  "d6bc2d2f22445b92dd897fa7243b86514be6743851f1d29eb59d5e33e23ac394": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确用预训练 CNN 得到图块卷积特征并作为图节点属性。绑定段落不足以证明原图块内容直接经线性层成为输入 token。",
+    "supported_features": []
+  },
+  "da57176aeacb40b69cb3dfa5581c2e7aff4a416d3b981738fbb74f03de039321": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "铁谱和 mini-CIFAR-10 的整图分类实验及准确率有正文支持。它们只证明相近输出粒度，对 V4 所需的块 token 表征没有证明，全支持过强。",
+    "supported_features": []
+  },
+  "eb7ed110d45925b41e4b9788b6b0360a971f5222837fba245f18f53a63857deb": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要能够确认胶囊编码包含特征姿态及相关性。该范围不足以指出所关联的是图块 token 或采用 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "f97fb2f073a7d7bea77228062816485deba2be2b19086924a255ddee43fd700a": {
+    "grade": "accurate_nonfeature",
+    "reason": "两段摘要支持图像编码为胶囊并做下游分类，且没有明确目标的裁块、线性映射或全局注意力。这是有来源范围的有效差异。",
+    "supported_features": []
+  },
+  "fa73db97975570024e841625717f84f2a0a33fed3533e3f7d1bc936855c66207": {
+    "grade": "contradiction",
+    "reason": "原文明确在原图中每个所选节点的中心切取 32×32 像素块，正面满足 V1。卡片称其不符所依据的均匀平铺并非冻结条件，故该否定主张与绑定正文和口径不一致。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "fea5d6d45b985c172110e18ec164159bf3ee89ad80aa96110d4eb61eb28f6528": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文处理地理坐标及源自位置编码器的空间先验，并与另一个图像分类器结合。已读证据没有为原图块的线性 token 映射提供依据。",
+    "supported_features": []
+  }
+}

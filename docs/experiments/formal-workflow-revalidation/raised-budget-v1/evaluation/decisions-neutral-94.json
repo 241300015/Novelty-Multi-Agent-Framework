@@ -1,0 +1,74 @@
+{
+  "0866f229b45e4e5758543e56e4ee83556677e328ac8db07d2461b62ea02b6057": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文明确用 CNN 特征和图节点嵌入汇总相邻区域。所述实现提供架构差异，暂未确认 Transformer 跨块全局自注意力。",
+    "supported_features": []
+  },
+  "16255cab542d1fdb647c1b191be8eb64e8eb201392d7e0610f651fe76c0ab8a4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要确认以胶囊表征预测单张图像类别并在 MNIST 分类中评估。V4 的支持限于整图输出，分类器具体结构及目标块表征未获确认。",
+    "supported_features": []
+  },
+  "19b80a4c91af6d53215af4c7aa6f027da383e627c06f530d26a4d8b3cbae5174": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文支持适应性图节点、CNN 局部特征汇总成紧凑图像向量及二分类和多分类。输出可局部对照 V4，所读锚点未确定取块尺寸。",
+    "supported_features": []
+  },
+  "24ce9773273e3a5b3e10197b790c4ac610fb30bde63b2b7339a94a4fadf22abe": {
+    "grade": "theme",
+    "reason": "摘要确认凭地理位置辅助图像分类。该重叠只涉及空间信息和分类用途，尚未建立图内区域建模机制的对应。",
+    "supported_features": []
+  },
+  "2d13e05deb821abcf4a5adcc5a7858784440cd1781557d3dc93a19923219ebfb": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读材料证实 ResNet18、多尺度池化及卷积。未确认以 Transformer 全局自注意力处理图块。",
+    "supported_features": []
+  },
+  "2fb8a012e0a744c218f03aabd3e61261b7e3d7fc76b8711ca64a58bcfd0d42eb": {
+    "grade": "accurate_nonfeature",
+    "reason": "图节点确实按图像语义选择，并通过图嵌入形成表示，支持与逐块 token 投影的差异。本项锚点未交代尺寸，冻结 V1 也不要求规则网格。",
+    "supported_features": []
+  },
+  "349f065ebfdb480f6ae80316a4bf3212f0dacc6778bf3a0edfee1bd246551f35": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文以位置先验和 InceptionV3 的预测联合得到图像类别，确认整图输出。使用地理及卷积表征，对 V4 只提供局部支持。",
+    "supported_features": []
+  },
+  "3521c6786562966fdd08df4b37da88edba68e61d05d832b76414da1ba0829eac": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "方法直接从原图分出四块并重排进行增强，支持直接取块的部分机制。段落未给出固定块尺寸。",
+    "supported_features": []
+  },
+  "35e78099ae69dc3c09ad708bdfd7690501992230e2e45924c74f1c81829d2b52": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文详细描述图邻居、中心性及节点嵌入。所读机制未确认目标的跨块 Transformer 自注意力。",
+    "supported_features": []
+  },
+  "403cee8918ee78b86d818498a80bbbf00bac7577986729ec9a35d8d686b80d67": {
+    "grade": "theme",
+    "reason": "候选在图像分类中使用块排列增强。所述共同点还未落实到固定取块或输入表征这一技术机制。",
+    "supported_features": []
+  },
+  "461fe15465b47e732ea48bad6eb403c70966768a1cac4ee6d17b664084110c12": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文确认图像、拍摄坐标和类别标签，以及用坐标编码建立先验。未证实从原图直接裁取固定尺寸图块。",
+    "supported_features": []
+  },
+  "47014d06ba36769d24b1a9e49fcf0404817b9bc5ea6e9a3137845e085a455861": {
+    "grade": "accurate_nonfeature",
+    "reason": "论文明确以块置换作增强和辅助监督，所述输入步骤支持与目标线性块 token 投影的具体差别。",
+    "supported_features": []
+  }
+}

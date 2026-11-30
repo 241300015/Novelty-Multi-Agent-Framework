@@ -1,0 +1,76 @@
+{
+  "4948eeee5aec1369fe0ac6aaf8472d9745ad4a50672896f17d9838fd06411dac": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文明确选择 ResNet18 作为基线并加入多尺度特征模块。所引材料并未建立图块间的 Transformer 全局注意力。",
+    "supported_features": []
+  },
+  "4a1187d22c7e78aeb943c6b9bf6e8a79d34796591bb2a96e24e65fc9da6c7693": {
+    "grade": "accurate_nonfeature",
+    "reason": "文献明确表示地理坐标及地点之间的关系。其作用对象与查新点的原始图像和图块关系有别。",
+    "supported_features": []
+  },
+  "51dd027f6708e4aa9631bead38da7663a487a220dff88ee693201a1e501a782b": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者为图片构造特征向量并评估图像二分类及多分类。完整 V4 还要求目标的 Transformer 图块表示。",
+    "supported_features": []
+  },
+  "520518a426cd0b9b9d133700e216ee76019c4092232536061d8abf78e8a3a1e4": {
+    "grade": "qualified_uncertainty",
+    "reason": "所给摘要说明已有模型编码图像为胶囊，尚不足以确认输入经过固定尺寸切块。",
+    "supported_features": []
+  },
+  "63a9690f44001cf2296d06643422233c74d6e0c43ee5beba3a2c3cacf5e6c441": {
+    "grade": "accurate_nonfeature",
+    "reason": "文献将已有 SCAE 用于鲁棒性研究。摘要支持区分研究贡献和其评估所用的整图分类模型。",
+    "supported_features": []
+  },
+  "79dde656680f8ab6eb48498c0082971f3e171d720c48325dc9bea679ee8fece2": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "从原图有效位置选局部区域作为节点，再汇聚节点嵌入用于整图类别。引文未给出固定尺寸，分类使用图结构的表示。",
+    "supported_features": []
+  },
+  "8ed5533464b5366106c3cb600433eaa60cb0d3ec8886fff51ba21112b94a00ab": {
+    "grade": "qualified_uncertainty",
+    "reason": "引文证实作者做图块重排增强和多尺度卷积处理，未建立把图块线性转为输入 token 的机制。",
+    "supported_features": []
+  },
+  "969d9cd81e43fd30c2c083d7e27035867098b198eb29deffbc22d8db305f6211": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确支持多尺度地理位置表示、地点类型预测与地理辅助图像分类。用于该研究的是地理信息。",
+    "supported_features": []
+  },
+  "9e51bf11de8521829ac485f0549124939818fa27b5c78afc27d866fc79ab702d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "正文明确将原图分成四块并重排为增强样本，也报告图像类别实验。目前证据只及局部切块和整图分类，不确定块是否固定尺寸。",
+    "supported_features": []
+  },
+  "9fdd1cc5e3a4903e76d1630b7b8da725a119a21712ad603f96bfeec47ae51af7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "贡献和方法段落说明图块重排、辅助损失以及多尺度模块。它们支持局部块提取作为增强，两个数据集的结果未在这组引文中展开。",
+    "supported_features": []
+  },
+  "a2035c868e67c626aa57e7a8317b3469a7f3a897daf0384746426211444bbc3b": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引材料分别支持固定图块、替代图表示或图像级输出。保留完整组合的披露状态未知符合当前证据。",
+    "supported_features": []
+  },
+  "a4f96e8d14d775fa6c43024fa1ab065ce266f6815cd0331c65bcd1a84659718a": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者借鉴位置编码并在地理中心点与邻域之间计算多头注意力。所引方法没有图像块之间的 Transformer 全局自注意力证据。",
+    "supported_features": []
+  }
+}

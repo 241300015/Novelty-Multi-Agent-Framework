@@ -1,0 +1,793 @@
+{
+  "protocol": "raised-budget-v1",
+  "phase": "P2",
+  "model": "gpt-6-luna",
+  "executable_sha256": "8ffe88a382e95a800e5a0377829b4a0539d35b0c3ddf5f762d616f66a940a250",
+  "blocks": [
+    "dev-01:2",
+    "sketch-dbh:1",
+    "sketch-dbh:2"
+  ],
+  "nominal_runs": 18,
+  "physical_runs": 14,
+  "budget_changes": {
+    "physical_model_attempts": {
+      "baseline": 400,
+      "raised": 640
+    },
+    "reviewer_per_card": {
+      "baseline": {
+        "max_steps": 14,
+        "max_tool_calls": 12,
+        "max_total_read_chars": 96000
+      },
+      "raised": {
+        "max_steps": 28,
+        "max_tool_calls": 24,
+        "max_total_read_chars": 192000
+      }
+    }
+  },
+  "effective_configuration": {
+    "project": {
+      "server": {
+        "host": "0.0.0.0",
+        "port": 8010
+      },
+      "cors": {
+        "origins": [
+          "http://localhost:3000",
+          "http://localhost:5173"
+        ]
+      },
+      "workflow": {
+        "recovery_provider_order": [],
+        "metadata_verification_enabled": true,
+        "metadata_sources": null,
+        "max_rounds": 2,
+        "max_concurrency": 4,
+        "min_final_evidence_cards_per_point": 1,
+        "research_languages": [
+          "en"
+        ]
+      },
+      "processing": {
+        "parser": "mineru",
+        "dpi": 200,
+        "quality_min_chars_per_page": 200,
+        "ocr_model": "gpt-6-luna",
+        "ocr_fallback_enabled": false,
+        "llm_model": "gpt-6-luna",
+        "mineru_python": null,
+        "mineru_env": "mineru",
+        "mineru_worker": "scripts/mineru_worker.py",
+        "mineru_backend": "pipeline",
+        "mineru_method": "auto",
+        "mineru_lang": "ch",
+        "mineru_effort": "medium",
+        "mineru_timeout_seconds": 1800,
+        "mineru_work_root": "outputs/.mineru",
+        "mineru_model_source": null
+      },
+      "runtime_debug": {
+        "enabled": true,
+        "output_root": "outputs",
+        "archive_root": "docs/experiments/runtime",
+        "max_inline_bytes": 256000,
+        "max_physical_provider_requests": 96,
+        "provider_request_limits_by_stage": {
+          "run_research_task": 16,
+          "validate_evidence": 40
+        },
+        "max_model_calls": 640,
+        "llm_pricing_path": "backend/src/novelty_agent_framework/config/llm_pricing.json"
+      }
+    },
+    "models": {
+      "glm4.7": {
+        "provider": "openai_compatible",
+        "base_url": "https://api.siliconflow.cn/v1",
+        "model": "Pro/zai-org/GLM-4.7",
+        "api_key_env": "SILICONFLOW_API_KEY",
+        "context_window": 200000,
+        "timeout_seconds": 60.0,
+        "capabilities": {
+          "tool_calling": null,
+          "json_object": null,
+          "vision": null,
+          "tool_choices": [],
+          "evidence": {}
+        },
+        "supported_params": [
+          "enable_thinking",
+          "thinking_budget"
+        ],
+        "context_admission": {
+          "mode": "off",
+          "counter": "none",
+          "vllm_tools_mode": "native",
+          "on_unavailable": "reject",
+          "timeout_seconds": 5.0,
+          "tokenize_path": "/tokenize"
+        }
+      },
+      "deepseek-flash": {
+        "provider": "openai_compatible",
+        "base_url": "https://api.siliconflow.cn/v1",
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "api_key_env": "SILICONFLOW_API_KEY",
+        "context_window": 128000,
+        "timeout_seconds": 60.0,
+        "capabilities": {
+          "tool_calling": true,
+          "json_object": true,
+          "vision": null,
+          "tool_choices": [
+            "auto",
+            "none"
+          ],
+          "evidence": {
+            "tools": "docs/experiments/runtime/MF2033k6lC_2026-09-17/run-d606cd37534a47349b905d42c6141768/llm_calls/0026_deepseek-flash.json",
+            "choice:auto": "docs/experiments/runtime/MF2033k6lC_2026-09-17/run-d606cd37534a47349b905d42c6141768/llm_calls/0026_deepseek-flash.json",
+            "choice:none": "docs/experiments/runtime/MF2033k6lC_2026-09-17/run-d606cd37534a47349b905d42c6141768/llm_calls/0073_deepseek-flash.json",
+            "json": "docs/experiments/runtime/MF2033k6lC_2026-09-17/run-d606cd37534a47349b905d42c6141768/llm_calls/0004_deepseek-flash.json"
+          }
+        },
+        "supported_params": [
+          "enable_thinking",
+          "thinking_budget",
+          "reasoning_effort"
+        ],
+        "context_admission": {
+          "mode": "off",
+          "counter": "none",
+          "vllm_tools_mode": "native",
+          "on_unavailable": "reject",
+          "timeout_seconds": 5.0,
+          "tokenize_path": "/tokenize"
+        }
+      },
+      "deepseek-official-flash": {
+        "provider": "openai_compatible",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-flash",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "context_window": 128000,
+        "timeout_seconds": 60.0,
+        "capabilities": {
+          "tool_calling": true,
+          "json_object": true,
+          "vision": null,
+          "tool_choices": [
+            "auto",
+            "none"
+          ],
+          "evidence": {
+            "tools": "docs/experiments/20261010_web_retirement/official-capabilities.json",
+            "json": "docs/experiments/20261010_web_retirement/official-capabilities.json",
+            "choice:auto": "docs/experiments/20261010_web_retirement/official-capabilities.json",
+            "choice:none": "docs/experiments/20261010_web_retirement/official-capabilities.json"
+          }
+        },
+        "supported_params": [
+          "enable_thinking"
+        ],
+        "context_admission": {
+          "mode": "off",
+          "counter": "none",
+          "vllm_tools_mode": "native",
+          "on_unavailable": "reject",
+          "timeout_seconds": 5.0,
+          "tokenize_path": "/tokenize"
+        }
+      },
+      "r1-qwen3-8b": {
+        "provider": "openai_compatible",
+        "base_url": "https://api.siliconflow.cn/v1",
+        "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+        "api_key_env": "SILICONFLOW_API_KEY",
+        "context_window": 128000,
+        "timeout_seconds": 60.0,
+        "capabilities": {
+          "tool_calling": null,
+          "json_object": null,
+          "vision": null,
+          "tool_choices": [],
+          "evidence": {}
+        },
+        "supported_params": [
+          "enable_thinking",
+          "thinking_budget"
+        ],
+        "context_admission": {
+          "mode": "off",
+          "counter": "none",
+          "vllm_tools_mode": "native",
+          "on_unavailable": "reject",
+          "timeout_seconds": 5.0,
+          "tokenize_path": "/tokenize"
+        }
+      },
+      "deepseek-ocr": {
+        "provider": "openai_compatible",
+        "base_url": "https://api.siliconflow.cn/v1",
+        "model": "deepseek-ai/DeepSeek-OCR",
+        "api_key_env": "SILICONFLOW_API_KEY",
+        "context_window": 128000,
+        "timeout_seconds": 60.0,
+        "capabilities": {
+          "tool_calling": null,
+          "json_object": null,
+          "vision": true,
+          "tool_choices": [],
+          "evidence": {
+            "vision": "Official deployment documentation (read 2026-09-28, not a live verification): https://docs.siliconflow.cn/docs/userguide/capabilities/multimodal-vision"
+          }
+        },
+        "supported_params": [],
+        "context_admission": {
+          "mode": "off",
+          "counter": "none",
+          "vllm_tools_mode": "native",
+          "on_unavailable": "reject",
+          "timeout_seconds": 5.0,
+          "tokenize_path": "/tokenize"
+        }
+      },
+      "local-qwen2.5-7b": {
+        "provider": "openai_compatible",
+        "base_url": "[LOCAL LOOPBACK]",
+        "model": "qwen2.5-7b-instruct",
+        "api_key_env": "LOCAL_VLLM_API_KEY",
+        "context_window": 32768,
+        "timeout_seconds": 60.0,
+        "capabilities": {
+          "tool_calling": true,
+          "json_object": true,
+          "vision": null,
+          "tool_choices": [
+            "auto",
+            "none"
+          ],
+          "evidence": {
+            "choice:auto": "docs/experiments/runtime/MF2033k6lC_2026-09-27/run-d55196716d254641a84cf1b0c19f14e9/llm_calls/0019_local-qwen2.5-7b.json",
+            "tools": "docs/experiments/runtime/MF2033k6lC_2026-09-27/run-d55196716d254641a84cf1b0c19f14e9/llm_calls/0017_local-qwen2.5-7b.json",
+            "json": "docs/experiments/runtime/MF2033k6lC_2026-09-27/run-d55196716d254641a84cf1b0c19f14e9/llm_calls/0003_local-qwen2.5-7b.json",
+            "choice:none": "docs/experiments/runtime/MF2033k6lC_2026-09-24/single-T-2-20260924T203926Z-ab2ff0e7/llm_calls/0020_local-qwen2.5-7b.json"
+          }
+        },
+        "supported_params": [],
+        "context_admission": {
+          "mode": "off",
+          "counter": "none",
+          "vllm_tools_mode": "native",
+          "on_unavailable": "reject",
+          "timeout_seconds": 5.0,
+          "tokenize_path": "/tokenize"
+        }
+      },
+      "gpt-6-luna": {
+        "provider": "openai_compatible",
+        "base_url": "https://api.openai.com/v1",
+        "model": "gpt-6-luna",
+        "api_key_env": "OPENAI_API_KEY",
+        "context_window": 1050000,
+        "timeout_seconds": 120.0,
+        "capabilities": {
+          "tool_calling": true,
+          "json_object": true,
+          "vision": true,
+          "tool_choices": [
+            "auto",
+            "none"
+          ],
+          "evidence": {
+            "tools": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+            "json": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+            "vision": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+            "choice:auto": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+            "choice:none": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)"
+          }
+        },
+        "supported_params": [
+          "reasoning_effort",
+          "service_tier"
+        ],
+        "context_admission": {
+          "mode": "off",
+          "counter": "none",
+          "vllm_tools_mode": "native",
+          "on_unavailable": "reject",
+          "timeout_seconds": 5.0,
+          "tokenize_path": "/tokenize"
+        }
+      }
+    },
+    "researcher": {
+      "version": 1,
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "timeout_seconds": 300.0,
+        "tool_choice": "auto",
+        "enable_thinking": false,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "prompt": "research/choice_only",
+      "harness": {
+        "guided_reading": true,
+        "text_choices": true,
+        "runtime_state_projection": false,
+        "enable_evidence_checkpoint": false,
+        "reuse_reader_results": false,
+        "max_turns": 100,
+        "max_total_tool_calls": 65,
+        "per_tool_limits": {
+          "reference_search": 8,
+          "database_search": 17,
+          "web_search": 5,
+          "browser": 3,
+          "reader": 48
+        }
+      },
+      "tools": {
+        "database_search": {
+          "active_source": "arxiv",
+          "candidate_limit_per_task": 16,
+          "per_query_limit": null,
+          "max_provider_requests": 6,
+          "candidate_excerpt_chars": 2000,
+          "full_text_limit_per_task": 0,
+          "max_concurrency": 4,
+          "providers": {
+            "arxiv": {
+              "enabled": true,
+              "min_interval_seconds": 4,
+              "api_min_interval_seconds": 4,
+              "scheduler_enabled": true,
+              "metadata_batch_enabled": true,
+              "metadata_batch_window_ms": 200,
+              "metadata_batch_max_size": 32,
+              "timeout_seconds": 20,
+              "max_retries": 1,
+              "max_retry_delay_seconds": 5,
+              "retry_budget_seconds": 45,
+              "circuit_failure_threshold": 2,
+              "circuit_cooldown_seconds": 60,
+              "full_text_max_chars": 100000,
+              "search_transport": "web",
+              "web_min_interval_seconds": 8,
+              "web_timeout_seconds": 60,
+              "web_max_retries": 1,
+              "web_max_consecutive_failures": 2,
+              "web_circuit_cooldown_seconds": 60,
+              "web_retry_budget_seconds": 90,
+              "web_max_retry_delay_seconds": 10
+            },
+            "sciencedirect": {
+              "enabled": false,
+              "api_key_env": "ELSEVIER_API_KEY",
+              "institution_token_env": "ELSEVIER_INST_TOKEN",
+              "base_url": "https://api.elsevier.com",
+              "timeout_seconds": 30,
+              "max_retries": 2,
+              "retry_backoff_seconds": 0.5,
+              "search_min_interval_seconds": 0.5,
+              "article_min_interval_seconds": 0.1,
+              "abstract_enrichment_limit": 4,
+              "full_text_max_chars": 100000,
+              "max_query_chars": 250
+            },
+            "springer": {
+              "enabled": false,
+              "meta_api_key_env": "SPRINGER_NATURE_META_API_KEY",
+              "open_access_api_key_env": "SPRINGER_NATURE_OPEN_ACCESS_API_KEY",
+              "base_url": "https://api.springernature.com",
+              "timeout_seconds": 30,
+              "max_retries": 2,
+              "retry_backoff_seconds": 0.5,
+              "min_interval_seconds": 0.6,
+              "full_text_mode": "openaccess",
+              "tdm_api_metric_env": "SPRINGER_NATURE_TDM_API_METRIC",
+              "full_text_max_chars": 100000,
+              "max_query_chars": 1000
+            },
+            "ieee_xplore": {
+              "enabled": false,
+              "api_key_env": "IEEE_XPLORE_API_KEY",
+              "base_url": "https://ieeexploreapi.ieee.org/api/v1",
+              "timeout_seconds": 30,
+              "max_retries": 2,
+              "retry_backoff_seconds": 0.5,
+              "min_interval_seconds": 0.2,
+              "full_text_mode": "openaccess",
+              "full_text_max_chars": 100000,
+              "max_query_chars": 2000
+            },
+            "null_catalog": {
+              "enabled": true,
+              "testing_only": true
+            }
+          }
+        },
+        "web_search": {
+          "backend": "baidu",
+          "enabled": false,
+          "default_max_results": 10,
+          "max_results_per_call": 50,
+          "baidu": {
+            "timeout_seconds": 30
+          }
+        },
+        "browser": {
+          "backend": "playwright",
+          "enabled": false,
+          "network_mode": "inherit",
+          "navigation_timeout_ms": 30000,
+          "max_html_chars": 2000000,
+          "max_text_chars": 500000
+        },
+        "reader": {
+          "default_chars_per_read": 8000,
+          "max_chars_per_read": 16000,
+          "max_total_read_chars": 384000
+        }
+      }
+    },
+    "search_planner": {
+      "version": 1,
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.2,
+        "max_tokens": 2048,
+        "timeout_seconds": 180.0,
+        "tool_choice": null,
+        "enable_thinking": false,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "prompt": "search_planner/plan",
+      "strategy_mode": "independent_routes",
+      "routes_prompt": "search_planner/routes",
+      "max_attempts": 3,
+      "limits": {
+        "max_concepts": 6,
+        "max_terms_per_concept": 5,
+        "max_alias_per_concept": 4,
+        "max_exclude_per_concept": 3,
+        "max_term_words": 8,
+        "require_escape": false
+      }
+    },
+    "reviewer": {
+      "version": 1,
+      "enabled": true,
+      "controlled_reading": true,
+      "support_prompt": "reviewer/review_support",
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.0,
+        "max_tokens": 8192,
+        "timeout_seconds": 90.0,
+        "tool_choice": null,
+        "enable_thinking": false,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "prompt": "reviewer/review_evidence",
+      "max_cards_per_call": 8,
+      "fail_closed": true,
+      "max_steps": 28,
+      "max_tool_calls": 24,
+      "max_total_read_chars": 192000,
+      "card_timeout_seconds": 240.0,
+      "summary_timeout_seconds": 180.0,
+      "summary_max_calls": 6,
+      "summary_max_rechecks": 2,
+      "summary_max_recheck_chars": 32000
+    },
+    "coordinator": {
+      "version": 1,
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.2,
+        "max_tokens": 4096,
+        "timeout_seconds": 300.0,
+        "tool_choice": null,
+        "enable_thinking": null,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "prompts": [],
+      "prompt_names": {
+        "supplement": "coordinator/supplement",
+        "synthesize": "coordinator/synthesize"
+      }
+    },
+    "point_extractor": {
+      "version": 2,
+      "model": {
+        "alias": "gpt-6-luna",
+        "temperature": 0.0,
+        "max_tokens": 4096,
+        "timeout_seconds": 120.0,
+        "tool_choice": null,
+        "enable_thinking": false,
+        "thinking_budget": null,
+        "reasoning_effort": "none"
+      },
+      "harness": {
+        "enabled": true,
+        "generation_calls": 3,
+        "review_calls": 3,
+        "reading_calls": 3,
+        "max_read_segments": null,
+        "max_read_chars": null,
+        "generate_prompt": "extractor/generate",
+        "review_prompt": "extractor/semantic_review",
+        "reader_prompt": "extractor/reader_choices",
+        "correction_prompt": "extractor/correct"
+      }
+    }
+  },
+  "original_configuration_sha256": "bd6b521e6d8fc557ce8983eb9d58cb3ce931ed99a91a352d6cc5fe3a76c672de",
+  "boundary_proofs": [
+    {
+      "fingerprint": "a3a78cd9653604433b99adeeca758568ade4c4f0c0f1aa88ffe61864e10ba026",
+      "observed_works": [
+        "2204.00650",
+        "1605.00698",
+        "2203.14549",
+        "2111.02759"
+      ],
+      "discovery_sha256": "19995d6cc4bf287134b74574436661fb0fa79ce7355333ff1937ccf869271405",
+      "candidate_menu_sha256": "fdec140570b691812223714bc087d5b1d621172731c96ed27ecca2da91b023f5",
+      "material_permissions_sha256": "a47d60729446aa4463c9d3a9cfc725c3a6b816369f7bd2f5582317d896cc6c6a",
+      "metadata_proof_sha256": "2500062d7e7f7fbdf407711db97d40ca0b83c5eb4af1e3dd7635178ed562b5dd",
+      "route_receipts_sha256": "739da366f96ab8d455528ed91963b7788799ba5a89d31cd6ec4982bb6780a088",
+      "archived_executions": 3,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    },
+    {
+      "fingerprint": "7120efd8cd10cdc95e1bd16c7fec02b913a8c5a92d2a1ab8c7f067917e5497d2",
+      "observed_works": [
+        "2204.00650",
+        "2212.05009",
+        "2203.14549",
+        "2203.10983"
+      ],
+      "discovery_sha256": "39787e01b4ef84e287478f105e344a77a4f02e1d43852b0881fefecd555b463a",
+      "candidate_menu_sha256": "fde986485caf52f9025388c90c61e6394b73fd85cea06f45d4fb50ca6d80932b",
+      "material_permissions_sha256": "d8e60e3731949c912c58bbd741b12fc8da30b51896dfe067cbe4777e500f7937",
+      "metadata_proof_sha256": "e839a49c6e4f3aba0dc3e142f358880569a2b4e34a65b9fc9717e67ab10980ee",
+      "route_receipts_sha256": "bc560246d9521a2c2429994f60d0e92cb110849b4540c3b739f718bbe17d993f",
+      "archived_executions": 5,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    },
+    {
+      "fingerprint": "1b3fee6c92288ff7327e5754b6ff32de888d26014dca7238fc7ccd6c2284000c",
+      "observed_works": [
+        "2204.00650",
+        "2212.05009",
+        "2203.14549",
+        "2203.10983",
+        "2111.02759",
+        "2202.00394",
+        "2110.15669",
+        "2105.15187"
+      ],
+      "discovery_sha256": "47603cded4b93628ccec3e7aec777033b58cc1667c7fe6f5af8295582a61551a",
+      "candidate_menu_sha256": "e527599fa771a39658c0369d06816f003f3dc9446b6b19d6436d9988127e2ca3",
+      "material_permissions_sha256": "6cd59fd7057a15664b130817f4ee4ab93bc767341f220c30ae20a06401b1cace",
+      "metadata_proof_sha256": "8057063944c5ddb5f455cd02019284cdbe0a836285e1e9c0a1d7de33af55583f",
+      "route_receipts_sha256": "e1b3b2eabd7f18d102007a74849605136094511add9627bd24b3263b1d401cd1",
+      "archived_executions": 5,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    },
+    {
+      "fingerprint": "879ebf1ce6141272c6d741325ceb29fa77053a768b9cf587b71fed43bf128e65",
+      "observed_works": [
+        "2204.00650",
+        "2212.05009",
+        "2203.14549",
+        "2203.10983",
+        "2111.02759",
+        "2202.00394",
+        "2110.15669",
+        "2105.15187",
+        "2105.00578",
+        "2010.09007",
+        "2007.16192",
+        "1902.01543",
+        "1709.08563",
+        "1312.0285",
+        "1310.8211"
+      ],
+      "discovery_sha256": "e13a8b2011e79aacda86dee520157fd086d6426ee99575a2015c7bf72f1753d2",
+      "candidate_menu_sha256": "1616d9786e40d4e2dbc6c1807c2874ef044da7284e51d9a278ca7a8c46e008c7",
+      "material_permissions_sha256": "6e6027cb0019dea0d8a4201f82b176d174f309f30e7fad8764bdac582fe13daa",
+      "metadata_proof_sha256": "08de7cda994e0add87de6b303e7f0811a96eac81d33c00c8061f4dba4ba4ef3d",
+      "route_receipts_sha256": "f84a2a191fff135158a5944e108c885332181c90416e687e0e43faba761e41f3",
+      "archived_executions": 5,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    },
+    {
+      "fingerprint": "66fa804adc2922a54bb990ce45269a93502e0ab0227c2bcce320a4444a0ddd10",
+      "observed_works": [
+        "2010.06777",
+        "2008.00542",
+        "2009.00726",
+        "2007.15897"
+      ],
+      "discovery_sha256": "fd8a48dd5ffc585a0f602e6e7fe44c059569cab80da85efda8d285f3bc1dbf22",
+      "candidate_menu_sha256": "0bfc5d13e03022fffc4b870a9f43120634a61e6776c88c948bb74caf5fd31846",
+      "material_permissions_sha256": "76aeefb1a46f76a5aeaa34e483f9f0bff1cb85d9048e46f463e03a3d51247429",
+      "metadata_proof_sha256": "a738c1157ffc56db0e0c3f65371873f39e3e0a6de3f818c4847eda2a0772cb7c",
+      "route_receipts_sha256": "afeef72537b5abe98e6a7778fe259777b3d6ede85ccb7ff87a35906d3453df83",
+      "archived_executions": 3,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    },
+    {
+      "fingerprint": "799b6548f4ac1492859fe0d11005de3f406d7caeb3cbd952e19700ac806932b3",
+      "observed_works": [
+        "2010.06777",
+        "2008.00542",
+        "2009.00726",
+        "2007.15897",
+        "2007.15444",
+        "2005.11977",
+        "2006.11767",
+        "2004.07570"
+      ],
+      "discovery_sha256": "68f7f2d2026ed7809afca827d337c472d045449dc5cef7577039e6f43b9627d8",
+      "candidate_menu_sha256": "58fd616e7ad03a8ad6728a175e03b775b5ad64331a009487f0f9531e3232c76c",
+      "material_permissions_sha256": "12fc9c591ad8c3293314c67261f78d3cbee16e2672e6c83ebc6f3f5cebe904e3",
+      "metadata_proof_sha256": "2ab2a7e2c15fbbf8e88431d1a5b37379e5a4752cc9c7dd647682c413c61602f2",
+      "route_receipts_sha256": "b15de2b034ecba1dce9e25e7a5bb37c4e45003e838d33922179b6fc093e9aeff",
+      "archived_executions": 3,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    },
+    {
+      "fingerprint": "124adbfcca09ffda0f4bb81fa6ecd0be9b6c828532c33de37bc54211de6a161d",
+      "observed_works": [
+        "2010.06777",
+        "2008.00542",
+        "2009.00726",
+        "2007.15897",
+        "2007.15444",
+        "2005.11977",
+        "2006.11767",
+        "2004.07570",
+        "2006.03267",
+        "1910.05577",
+        "2005.13298",
+        "1909.03834",
+        "2005.12991",
+        "1907.11824",
+        "2005.03868",
+        "1905.02793"
+      ],
+      "discovery_sha256": "3d408748d1a1b802f5cc60eafaa4b83df33857add9635b829d2e9a9774dba802",
+      "candidate_menu_sha256": "5493c4673a7aaa2c285556b9db16adcafc3e0cc9c96135753f8e9894493c06fe",
+      "material_permissions_sha256": "d16d790a8711ca63b299a4a28d0b756564298f699cd23c4a7de29500d90d342d",
+      "metadata_proof_sha256": "b920468ab5081a62ab372a07319a749f0f11161e36f163b96a0e521850646b80",
+      "route_receipts_sha256": "1d0496376e8abc8069b9aae59f368a06b706323fdaeb29979ca145b7dfa9972c",
+      "archived_executions": 3,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    },
+    {
+      "fingerprint": "004b4879d73440702d856359ec5744351fe68bb168458b7a0c4d51f0421eb11e",
+      "observed_works": [
+        "2010.06777",
+        "2010.07230",
+        "2007.15444",
+        "2003.00824"
+      ],
+      "discovery_sha256": "6dc723ee1c9bfb22f7e73da5081c5f2815caa5be2043b109a0ad4c8fa8ad6443",
+      "candidate_menu_sha256": "64e1bc2a22f93f1d34dbba68000365128faacf4bcebbd0b1579f23c8f9e5b0ee",
+      "material_permissions_sha256": "15508974ae183dfe0ddd83a99855b21b860738e69435f099642526f5aefc43dd",
+      "metadata_proof_sha256": "bda9a0f7b38168f20db494ca05cba0c6bf025be55925abf37b08ec3bf02ad04c",
+      "route_receipts_sha256": "5a35fa2ce28b90dba4ac6f59fa6a3293a4b75381313fa0f2c6b3f567f230ca18",
+      "archived_executions": 4,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    },
+    {
+      "fingerprint": "73548422f09a6e5d6c5249b9b7db4f14d9d36057a82da33ed2662846cc1143fc",
+      "observed_works": [
+        "2010.06777",
+        "2010.07230",
+        "2007.15444",
+        "2003.00824",
+        "2006.11767",
+        "2002.10537",
+        "2006.03267",
+        "1906.03607"
+      ],
+      "discovery_sha256": "53ff851256717e0cfd214b7b4097fb6d34d36eb7724ec6af0643686cf70741bb",
+      "candidate_menu_sha256": "05d9dc64312dac4bf68a1df68640fefea9ae9e11ad15a84c554dae86040d4cd7",
+      "material_permissions_sha256": "6cec5afa4e068324929b5abd6bc7c73da997fabd1088ae3b4ed3304b705dad08",
+      "metadata_proof_sha256": "6d59581b19e82bc0cc73b00fed89af2e9259d37bed5fab68f08ff1dab7f1bc44",
+      "route_receipts_sha256": "7bc5bdc1f618f2db3449f9b5353df1985c98a0907eaae1960df92cf840ff52c3",
+      "archived_executions": 4,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    },
+    {
+      "fingerprint": "16c8f3b742485d2f1e3044a16e7756d4f0bd3f570b102f9473f48518d8b6c6a7",
+      "observed_works": [
+        "2010.06777",
+        "2010.07230",
+        "2007.15444",
+        "2003.00824",
+        "2006.11767",
+        "2002.10537",
+        "2006.03267",
+        "1906.03607",
+        "2005.13298",
+        "1902.11274",
+        "2005.03868",
+        "1901.09878",
+        "2004.02183",
+        "1807.10552",
+        "1910.04473",
+        "1704.01740"
+      ],
+      "discovery_sha256": "794aaf410ab2cf67649dc0bb782e04a077f85174b18361cc269fc81bbe1b0c74",
+      "candidate_menu_sha256": "cb834c31132616c05c1b20a19803b74b978a8b30217ef672e7991594c9ee054c",
+      "material_permissions_sha256": "53974fbac02666b4dade070359374b90ee8fe7f3649b84cfb3ed41129e3b9ac4",
+      "metadata_proof_sha256": "f43e8a06fe703d155ea13f2e19419aa465678effa1b60111448350aafefa9e38",
+      "route_receipts_sha256": "dab5a939aed0956d45cbae463f94c7ce38310f8a5dd48ec203ec8e2c00288b64",
+      "archived_executions": 4,
+      "research_rounds": 1,
+      "outside_fulltext_denied": true,
+      "outside_reader_denied": true
+    }
+  ],
+  "offline_smoke": {
+    "case": "dev-01",
+    "strategy": "A",
+    "K": 4,
+    "physical_model_requests": 0,
+    "historical_candidate_ids": [
+      "2010.06777",
+      "2008.00542",
+      "2009.00726",
+      "2007.15897"
+    ],
+    "fake_exploration_calls": 9,
+    "fake_independent_card_calls": 4,
+    "built_cards": 1,
+    "work_bound_route_calls": 4,
+    "quote_options_per_work": [
+      2,
+      3,
+      1,
+      2
+    ],
+    "metadata_independently_verified_works": 4,
+    "validator_accepted_cards": 1,
+    "fake_reviewer_calls": 5,
+    "review_card_status": "completed",
+    "gate_adopted_works": 1
+  },
+  "comparison": "All A/FB4 and K pairs in each chosen case/repeat use the same raised budget. Compare the two budgets separately and use baseline links for sensitivity checks."
+}

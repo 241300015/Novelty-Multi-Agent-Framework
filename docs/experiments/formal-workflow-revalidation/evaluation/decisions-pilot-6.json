@@ -1,0 +1,170 @@
+{
+  "0dfd496db5d3d259ddde0bea62203d530612a8d60b276e6660f4efa11e405714": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "The retained method and pixelwise outputs are accurately attributed. It provides a limited nonlocal-context comparison; pixel labels do not confirm the whole-image classification target.",
+    "supported_features": []
+  },
+  "1455699d4a526702534c623a8f0c4a8e72fe88941b915384ec6126df24e02c33": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "The cited method processes extracted feature maps. It does not establish direct fixed-size splitting of the original image.",
+    "supported_features": []
+  },
+  "28a7d57f2dda474a4fb9d14c7155c979aae17fd3a33afa0b4de7519fed9a2db9": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "The cited method concerns a whole hyperspectral tensor, convolutional features and nonlocal aggregation. It leaves the target input partitioning step unresolved.",
+    "supported_features": []
+  },
+  "364c7f72586a9b1b883ba014af0e394f5c4a002189f7e051dfc5847841f72615": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "The author method explicitly predicts a localization mask, supporting a scoped difference in output granularity rather than V4.",
+    "supported_features": []
+  },
+  "501277cf6b0e746bbd1f1bb91a78162cfa3e898468f8a1b4a19ae5d4d6d0a166": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "The method implements patch-based augmentation and an image classifier. Neither ties classification to the target patch-token representation.",
+    "supported_features": []
+  },
+  "5420a6e09645555e41f87da5508da164fec732dcdcdd466fb6aa738ea1bdbc36": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "Projection of local feature-map neighborhoods does not establish input image patches being mapped to tokens.",
+    "supported_features": []
+  },
+  "559e9f2f9e51b28fef9ff6d66006b2bc4583f48dd2cc404f2c48a2c2c71347b3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "Four-way image division supports a comparable patch construction step specifically in augmentation. Model input tokenization is unverified.",
+    "supported_features": []
+  },
+  "5e27060e7f185ff46308139258f7c7f6ca22f4ef7693f91392b984c5da8f2898": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "Explicit local query-key-value attention and pyramid propagation support a local attention submechanism; global Transformer attention is not established.",
+    "supported_features": []
+  },
+  "683b4ddd024393b2778f740267785800512b57a61e2b0188d0a9232c4e7a73f9": {
+    "grade": "overstrong",
+    "partial_features": [],
+    "reason": "A whole-image input with pixelwise outputs does not partially establish the target whole-image classification output or its representation.",
+    "supported_features": []
+  },
+  "6a31f226c155b7c7a96940344905d4d99c903303c97f081f06154fe8ff230376": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "The passages cover different components across distinct works. The conclusion appropriately declines to infer full single-work disclosure or novelty.",
+    "supported_features": []
+  },
+  "6feb869eaafd9e24756adadc693b753e4778852e2d679045b4fbeb7cfa1a84d9": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "The image classification experiments are real. The supported relation overstates V4 because the representation is convolutional and the asserted output granularity remains unspecified in this comparison.",
+    "supported_features": []
+  },
+  "7340fdc3d16f00418c2c7910de96f0d7199aef3a9a5cf81de97e906a11ac1cfe": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "Patch permutation uses image subdivision in augmentation. No token projection or direct patch-token model input follows from that process.",
+    "supported_features": []
+  },
+  "837b813b0c8803f411a95c4fc61d0d4a433c539827bea13f2d26d101cfeff1d7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "The scoped comparison supports patch subdivision for augmentation and a convolutional classification task. It leaves the target token representation, attention and combined pipeline unresolved.",
+    "supported_features": []
+  },
+  "871bd5a11bbf1c9bd9cc8c849c4349346db56e0e733a38a54da5afb147948f47": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "Convolutional features and pixel-affinity processing leave patch-to-token projection unconfirmed.",
+    "supported_features": []
+  },
+  "94918042a2f087fc27f242e36203a315e91411082fb2d54f6f37f85c68a1a8da": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "The abstract supports the classification task, patch-permutation augmentation, auxiliary losses and multiscale feature extraction as reported.",
+    "supported_features": []
+  },
+  "b411a935cf7a79c36adbba3331912b207036622ee2cabdfd9403afb03f4e8305": {
+    "grade": "overstrong",
+    "partial_features": [],
+    "reason": "The linked passages establish local attention and pyramid propagation. The specific pretrained input extractor is not established in these cited spans.",
+    "supported_features": []
+  },
+  "ba9109a1f24cfbae0114211494386d1b1c005b773c42e8067440bb159e2cec8e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "The method implements recurrent nonlocal context through crisscross pixel affinities. Only the broad long-range context component is comparable.",
+    "supported_features": []
+  },
+  "be20ac5ca9fd9c646dc3cc5f7eb382fbe156903fb276b96ef16bc21ee6b12642": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "The cited ResNet and convolutions describe the actual method while leaving the target Transformer relation unresolved.",
+    "supported_features": []
+  },
+  "c311ca84da5b196c30df3e01a9e487a29c4b09d8d54240f8ba71325936ddfaf8": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "Block rearrangement and convolutional features do not establish linear encoding of input patches as tokens.",
+    "supported_features": []
+  },
+  "c9ed3dd0383573bba04a0939c6950cb28004d3a4349ae4946a9ddaf9ee1f341f": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "The text establishes a multiscale classifier and losses. It does not establish the target global Transformer operation.",
+    "supported_features": []
+  },
+  "d665ab52b74783a0882954edb498d54f4dcb58b726c8dee856692d3552fafcc6": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "The passages support multiscale local patch attention and positional projection, but do not themselves establish the specific final output granularity claimed.",
+    "supported_features": []
+  },
+  "e9b4c39dc6d694723913689d67b809e76f616a3f676c1178b5fbfeb60a0f6a2d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "Local attention compares image locations at multiple scales, a limited attention submechanism with different input representation and global range.",
+    "supported_features": []
+  },
+  "f96a835230de6d33900f01f4ad1fca0c42c92cd141d006228e8e79773cfb3ed1": {
+    "grade": "overstrong",
+    "partial_features": [],
+    "reason": "Forgery detection and localization are supported. The two linked spans do not describe the specific pixelwise output or a classification head.",
+    "supported_features": []
+  },
+  "fe3ca4bf4c8ca157ecf5608ba4fb461f6f87b4dfdd4bd779bef5726db9605932": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "The evidence supports local pixel-neighborhood attention, wider multiscale propagation, and localization outputs, with the comparison properly limited.",
+    "supported_features": []
+  }
+}

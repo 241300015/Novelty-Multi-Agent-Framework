@@ -1,0 +1,122 @@
+{
+  "0603d1779e604ba52e55624c686d7a08dd395dcc43955a3de2e600745f68a721": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "作者以低秩因子乘积组成适配器权重分量，并报告显著减少训练参数。可比较因子化，作用对象限于适配器。",
+    "supported_features": []
+  },
+  "1a0c302327dc56c7dd2a798d4f6df99c84d069b78ac02b40b569261da27218a4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "层专属低秩分量由可训练因子形成，支持参数高效适配的部分共有机制。其与共享分量再作组合。",
+    "supported_features": []
+  },
+  "23e13643f61ec9bfd682cf425cd4bb79f62dc070ecd8468d4d467bb2e5d7dd8c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "LPHM 替换 Transformer 层内适配器的上下投影。部分重合在用线性投影实现适配，证据未指向原模型投影本身。",
+    "supported_features": []
+  },
+  "319302349afec21c1e1ea17310e97511e841019f6d7419df9b47e1907ed807b2": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者给出适配器投影的 Kronecker 和构造。引文没有目标原权重与低秩增量的相加关系。",
+    "supported_features": []
+  },
+  "4316d34f79d22a99281da0878d67d4b6e2849cdd94000ffd10bb4c9365658dc3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "作者在适配器上下投影中用共享矩阵与层专属低秩分量的 Kronecker 和构造权重。所引实验支持参数节省和相应 GLUE 表现。",
+    "supported_features": []
+  },
+  "561764f0c5d1ba636516d82be44a4d9805a8db768db3bdccf7b4f0f969555ad2": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "正文确有两个训练因子构成低秩权重分量的描述。该乘积只是适配器总投影的一部分。",
+    "supported_features": []
+  },
+  "9b160c046f7a34a1d7d0a7db569c1492ce409903ed911025a7418708871260dc": {
+    "grade": "theme",
+    "reason": "两者都做预训练语言模型的下游适配。该条只陈述相同应用，没有建立目标的任何训练或投影机制。",
+    "supported_features": []
+  },
+  "a2fd037414dae87299d55cd10182786821abcde5986545e18ad0079160a63680": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要及所引参数化段落交代新增权重和训练比例，没有逐项交代原有矩阵及归一化参数的冻结范围。",
+    "supported_features": []
+  },
+  "a545d1e60676f81abd9bc06e300a550cb94705ad4070dd5a6eb6b23272260eb7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "正文明确两个学习因子相乘形成层专属低秩块。该低秩块之后再参与 Kronecker 和，未覆盖目标投影的完整因子对。",
+    "supported_features": []
+  },
+  "b0fdb79747c5c739394df83675ca1affdfd22158a8203a2be07ecce6ac63f888": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "方法沿用 Transformer 层内的适配器位置并替换其上下投影。只能部分支持投影适配位置，没有更新原投影的证据。",
+    "supported_features": []
+  },
+  "b4ee353c64c75ea21e471d7d62bf1365a816765fa1df4436519f1f3cd387670b": {
+    "grade": "qualified_uncertainty",
+    "reason": "引用说明构造适配器内部权重，没有将因子乘积加入原权重的依据，也没有足够的冻结参数明细。",
+    "supported_features": []
+  },
+  "b768203c6bca8618546dbd93d41231747c8fed75b59ebaac7debf8957f6ec95f": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引材料明确作者构建独立插入的适配器权重。查新点对原有投影叠加低秩增量，所比较的作用对象有据可辨。",
+    "supported_features": []
+  },
+  "bdb8cfc1efc9a5b8adf5ac59a47713a0478b7b5e2de03500f602bc52b56fe31c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L1"
+    ],
+    "reason": "所引实验明示冻结预训练输出层并更新归一化，方法片段也介绍冻结其余原参数的适配器惯例。此组引用未明确归属其余矩阵的全部冻结范围。",
+    "supported_features": []
+  },
+  "c8df39bd25f2e72f7524e6bf6a728b3934d19d957c9f6cade555c1a0048805bc": {
+    "grade": "full_support",
+    "reason": "作者图示明确训练只更新适配器及归一化，原预训练模型矩阵固定。实验另列输出层冻结并不限制全体原权重矩阵的冻结范围。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "d24c1d1ec9e33c981008db318056791404b0dfaf2add77af0c85e229e91708ed": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要和方法支持每层取秩一分量并与共享矩阵作 Kronecker 和。该构造与目标的原矩阵加性更新有明确机制差异。",
+    "supported_features": []
+  },
+  "d2ba15fad05260450d801673d7725931d0ed7203e8c5bd3a02854cd8dc164ba4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "作者方法确立每个层专属块由一对学习因子构成。所得块用于组成插入的适配器权重，与目标增量投影的用途不同。",
+    "supported_features": []
+  },
+  "d739c0c8b2a505219d27a902063806e44f1a5e276f010a890e654beae3cbd37e": {
+    "grade": "unknown",
+    "reason": "该条缺少可核对的实际引用锚点，无法独立确认残差相加发生在激活还是原权重。",
+    "supported_features": []
+  },
+  "fdc28ae270a91ba33603574c8f1862e46254254f297bf6ea0a0eb9e9a50c9251": {
+    "grade": "accurate_nonfeature",
+    "reason": "已引因子和用于组成适配器上、下投影。没有原预训练矩阵采用目标加性更新的依据。",
+    "supported_features": []
+  }
+}

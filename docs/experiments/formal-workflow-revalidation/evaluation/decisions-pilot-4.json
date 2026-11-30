@@ -1,0 +1,141 @@
+{
+  "4dec200f7819c0ef00037cf7bdb0d22ace3ef6316dc4b2b3cc134db4efa8c616": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The reported CNN output head directly weights its spatial class scores. The training section also supports the stated auxiliary supervision and distillation."
+  },
+  "56183294882945db79fc8518ff2944456db463b1457b8d9a651bf2274d5d3cbb": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The observed output-stage weighting implements spatial pooling of convolutional scores. That operation differs from attention among image-patch tokens."
+  },
+  "a98362463fa259f6fad212d699c6abd70b2a40e18940274a328f4f3ddb578d52": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The proposed head receives an existing convolutional representation and aggregates class scores, an expressly different point of application than the target's input embedding."
+  },
+  "7b7655bc4945891c7505c0d3e4c4f521f20ff8667e016eb1f92fefc79193fb31": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "Location-sensitive weighting supports spatially informed classification, but the passage does not establish pairwise interactions among spatial positions."
+  },
+  "01937b2bd3fb986b01c33b9293448367a2278e5d65b4db01e19ba4dc2fbb449c": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The observed network begins with convolutional processing. The allowed passage does not establish a separate fixed patch input stage."
+  },
+  "39791e6c3f352c7aa106034a6b5836348de347fd5173ecd4a08432878a5b8f8d": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "Weighted aggregation of per-position scores is established, and the claim appropriately leaves global token attention unconfirmed."
+  },
+  "8ebfe4b73c6e7774f81cbd5bcb5250204423036066d299f7be37f05087b97ee8": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The passages explain convolutional output maps. They do not establish projection of input patches into a token sequence."
+  },
+  "cce569809fb290abf7c7150ffcf4767f21b2aefc03f673d4c5ae845d8cd2dd2d": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The weighted scores yield whole-image class predictions. The shared output scope is established, while the representation being pooled is convolutional.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "1adacc19789d6344b6a50e88b87a98c5b334e2e546f92170d2458acf992fc632": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The read methods and experiments substantiate the image-level output and its pooling operation. The conclusion limits unconfirmed input and attention choices to the inspected evidence."
+  },
+  "17ff0db735c1cb8e4b97ccdb7b047f91d0166e07540e6926e831042c1efd25b1": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The observed proposal uses distinct spectral and spatial convolutional branches whose classification outputs are combined by adaptive weighting."
+  },
+  "cfc18ce735b689d22e32f3d55389360e853385684023e8c16b3d06b2e6f846c5": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source's parallel convolutional classification branches are a different method from the target's token representation and inter-token encoding."
+  },
+  "f960cd0337acafe1f06909f36966582379025a0aa669c61bd239ee6318500fe7": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source addresses spectral-spatial labeling of hyperspectral imagery. Its task scope differs from one label for an entire image."
+  },
+  "6f9699163fd16db386f8c145638f8b3511dda3888db5bd0976af64747563f640": {
+    "grade": "theme",
+    "supported_features": [],
+    "reason": "The application area is image classification in a broad sense. The output unit and technical pipeline differ."
+  },
+  "a93658e5290c66ff3549102e57989d45dc1bca6f7ac5923a6082b809eed1498c": {
+    "grade": "theme",
+    "supported_features": [],
+    "reason": "The source emphasizes salient locations within an input neighborhood, which supports a broad spatial-information comparison. The passages do not establish the target's joint representation of image patches."
+  },
+  "0087cd3eb148199d44c61230cde809c2962b990c25a90ae1adb0128257739d34": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The observed procedure crops a pixel-centered cube. It does not demonstrate the target's decomposition of an input image into fixed patches."
+  },
+  "322692acfe3809e41f7ad3ec47799094dd10f5b48ac945a1fd0bc515e335f4ec": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The authors implement convolutional channel and spatial weighting. The described operations do not establish global Transformer interactions among patches."
+  },
+  "3cb8c0af131305c4a31cced675835b554a2ccae9bd21f24ab094f09ea808b95a": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The supplied method modulates convolutional feature maps and leaves a linear patch-to-token projection unconfirmed."
+  },
+  "fcf6f80c7c25872459934169d94a4b30f16630a82a152c5e3b30a15d13f9b14a": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The two branch outputs estimate the class of a single central pixel. The observed unit supports the stated distinction from whole-image prediction."
+  },
+  "2475c42f2311eac6c1355d3debe8b7631a7a6b2f520643d8733e2cc39267a996": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The linked methods substantiate neighborhood extraction, feature weighting and a per-pixel output. The other technical mechanisms remain unresolved within the material inspected."
+  },
+  "81aa348c898a8a1337b50f7b6a7b11a33dc29d6289e5d6967ef6017c5d86c528": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The authors compare the three stated classifier families on two remote-sensing datasets using patches. The claim describes that comparison accurately."
+  },
+  "4f3308df17570ae9ec7f9d46117c61664d67f93fd2547a9da0a7f24c9fc06efa": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source classifies remote-sensing data using patch-centered inputs. The target compares a Transformer system producing a whole-image output."
+  },
+  "aacf243e2e69efc91a0a9afed4335d8e0b7bde0350b079e94a52b163ffce4b45": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The discussed experimental models are supported by the evidence. Restricting the unconfirmed Transformer components to the examined material is appropriate."
+  },
+  "b2b1f876c221be3b0ff2bfe6390a78afd61c0cafdc1f6f1b6a0c7720768fef62": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The source and target both extract image neighborhoods as classification inputs. The observed study selects patches around labeled pixels rather than defining a sequence for the whole image.",
+    "partial_features": [
+      "V1"
+    ]
+  },
+  "6405e2bdc2deb01361ffb26eb2cd90d7a9b4a8504c0d50b4675fc497f221b070": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "Observed patch processing uses convolution and pooling. The conclusion preserves uncertainty outside the inspected method."
+  },
+  "672f02bad3bfa3873c4bc42f4b6211e30f3c85ced0628d7e9dd882e5abf183b9": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "Flattened convolutional features feed a classifier in the described method. The evidence does not establish a projection that creates input tokens."
+  },
+  "94ff439022c28fc8ec00d092179eb0ddc5ff9146c9146b0e7407112b6dd6be9b": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Fixed-size windows are directly extracted from images for each configured comparison. Center-pixel sampling establishes a concrete patch extraction overlap with a different sampling scheme.",
+    "partial_features": [
+      "V1"
+    ]
+  }
+}

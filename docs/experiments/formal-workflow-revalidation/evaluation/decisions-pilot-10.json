@@ -1,0 +1,176 @@
+{
+  "003b2e3935804b2eab42cca177497a9632f0cfb0cab35892377a0426449830f7": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "区域信息和图像分类目标有共性。所引具体做法以类别相关空间损失控制 CNN，未证实共享目标的块表征或块间关系方式。",
+    "supported_features": []
+  },
+  "03e13f53c3e221a43628c939e0a18ffa6ada3873ee6e28fa2ad60643d97efaa8": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "引文确证 FSA 用训练损失引导区域关注。差异限于原文所描述的训练机制，固定裁块和线性 token 未获证实。",
+    "supported_features": []
+  },
+  "19318611dbd5c807ead08679059b940d5fbdac75b650212a639707eeb9f80f83": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要明确支持轻量 LCT 及每通道的全局上下文变换。其隐式依赖是通道级操作。",
+    "supported_features": []
+  },
+  "19b11c35fc371cac6256fa3f051c0beb2f3f9c63e387123397d9bb4df4b2926b": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "所引摘要支持将区域相关训练损失加到分类交叉熵以及脚部活动识别案例。整图类别任务有据，具体方法与目标表征不同。",
+    "supported_features": []
+  },
+  "23f858bbeaf4cbc9bbd49b3bd2c8fd5ac68c4b1f4e9aa7a77cfa373ca879aee9": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "原文明确以标注病灶的诊断方式调整样本损失，并讨论多分类类别不平衡。该训练策略在给定目标特征中无对应项。",
+    "supported_features": []
+  },
+  "257d140895018cdc45bb9045f6ccbf6e2a952ff6c8f384d4d523f22dc4ea665a": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "引用确证 SqueezeNet、CAM 和类别空间掩码用于训练，并报告图像级分类。可比较任务输出，证据不足以确认目标的表征或关系机制。",
+    "supported_features": []
+  },
+  "2da7c6e1ae4e92ce5684d2c97b84d0d9c0ee1c61a318f990507345b4f08a6710": {
+    "grade": "contradiction",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "材料确证固定模型输入尺寸裁块，故保留理由中关于尺寸未确认的说法失实。跨块 CNN 权重与整图预测有局部依据。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "341977cada0c79a8dc7d66f29e6f0ac881c40d3caa1e2ed62caaee21a4474eda": {
+    "grade": "unknown",
+    "partial_features": [],
+    "reason": "该主张未附任何可定位片段，无法独立核对全局池化描述或裁块披露。",
+    "supported_features": []
+  },
+  "3508d6ebf418ebdba14e0978d3ed3f51a62aec0604237b444b1138f0a283fb8a": {
+    "grade": "contradiction",
+    "partial_features": [],
+    "reason": "方法段明确从未缩放的完整图像裁取与指定模型输入同尺寸的小块，张量也为各裁块使用共同空间尺寸。原文已确认固定裁块尺寸。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "5803ec2b339fe0e7a2ea88665243469f1bd60855bbb0819b504419a8aad74c0d": {
+    "grade": "unknown",
+    "partial_features": [],
+    "reason": "该主张无绑定片段，无法独立核对逐通道变换与块到 token 投影的区分。",
+    "supported_features": []
+  },
+  "6c5558da23aec63148cb0e4f76505e2f2a9c50316e10dab6edff931ad8c2ba36": {
+    "grade": "unknown",
+    "partial_features": [],
+    "reason": "该判断未附可定位原文，不足以独立核对所称 CAM、损失或图块投影缺失。",
+    "supported_features": []
+  },
+  "6e3eb44b79e0c6cb972237b690a0c4898fb8b271deb424dde281b5463b4355cd": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引说明共享 CNN、池化以及裁块权重计算。材料没有披露将像素块直接线性投影为输入 token。",
+    "supported_features": []
+  },
+  "71816881ce2791f591704e5f9acc390a95221b3f16f069cf67b667c059bb0b4f": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "原文支持对 LCT 通道全局上下文操作的描述。给定查新点要求处理图块间关系，两种操作轴不同。",
+    "supported_features": []
+  },
+  "876e28885943a7753ac7694fafd0af8c2306d1c5fb0cfa380bd7bfb2594eaa0f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "原文确证在卷积特征上经全连接层学习多个裁块的相互权重，也支持诊断方式引导的损失加权。可比较跨块信息利用这一子机制。",
+    "supported_features": []
+  },
+  "883682993fa37177cb39544dad5b39199aa28cd09a58667d5430d47259d75309": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要直接支持增强分类损失的方法描述，未提供 Transformer 或全局自注意力的披露。",
+    "supported_features": []
+  },
+  "8f98b8df73b69b07b6e9bda85b263196c037f0c1a0330b7acae04be14fc0c442": {
+    "grade": "unknown",
+    "partial_features": [],
+    "reason": "该判断无可定位原文，无法核对所述预定义掩码或是否披露固定尺寸裁块。",
+    "supported_features": []
+  },
+  "915cd149e064865ee94caeb5a563b4eb9f9885c284e5a2dbddda9e3589f9850a": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "皮肤病灶整图分类任务有据。一般多裁块平均段落本身不足以确证本方法的最终聚合细节，且这些片段没有支持使用目标的 token 表征完成整图分类。",
+    "supported_features": []
+  },
+  "97a2c6bcc33776ffa3464bce3869ce283e0f1471def24876cc2b00aa9e87f2d7": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文的 ImageNet 任务属于整图分类，但所用 ResNet 与 LCT 通道特征只支持 V4 的任务部分，未涉及目标补丁 token 表征。",
+    "supported_features": []
+  },
+  "97ea2c4df7b5396d164e7a3a3438afb9cf1a22286ff7b86f7e21600b5769bee9": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "原文描述裁块的共享网络处理和池化后跨块权重。所述方法对 CNN 特征重加权，支持与目标投影和注意力流程的差异。",
+    "supported_features": []
+  },
+  "9ab2c347c87cd2826cd2acec4998b421fd230261178f08ab8ec918fdacbe21bc": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "作者确实让不同裁块的权重相互作用，应用于皮肤病灶图像分类。可核对空间信息聚合及分类任务，目标表征尚未确证。",
+    "supported_features": []
+  },
+  "adc20d5116e43ea022f47a12748aedf714cf31ddb009867a2fb9108db46a815c": {
+    "grade": "unknown",
+    "partial_features": [],
+    "reason": "该判断缺少绑定片段，无法独立确认所述 CNN 和注意力训练机制及其证据范围。",
+    "supported_features": []
+  },
+  "b59d2de29e7f83c7d08e9b74b0af608a4da9f7f427966fece5ab84a15d0ba59a": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文明确由图像预测五类脚部活动，并采用 SqueezeNet 分类。整图输出只覆盖 V4 的任务部分，目标 token 表征未获支持。",
+    "supported_features": []
+  },
+  "d31efaf636533cd2bb5998419d036345bec84ad800507943063dced39633cd77": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "正文支持用全连接映射进行跨块权重交互。可确认区域关系聚合这一部分，未确证 Transformer 的全局补丁注意力。",
+    "supported_features": []
+  },
+  "d83c1f4d4c93372017b72df7134b8f5466c5b9e99d4484337819ade1861a7974": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要明确报告 ImageNet 分类及 COCO 检测和分割。其任务覆盖比给定查新点中的整图分类更广。",
+    "supported_features": []
+  },
+  "d8d6bf36ba5ec3627d6831853226880016bc6786a614b9b2fd294db054db10fb": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "所引材料支持通道全局上下文用于视觉任务这一宽泛共性。未确证作者直接建模图像空间区域之间的关系。",
+    "supported_features": []
+  }
+}

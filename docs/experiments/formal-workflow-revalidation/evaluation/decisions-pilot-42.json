@@ -1,0 +1,121 @@
+{
+  "02419442de98cc7f35dbef964f21d1c5f5bff869a6762523a33c5ed4cfa91b32": {
+    "grade": "unknown",
+    "reason": "该条没有引用锚点，无法独立核对输入是否以整张图像或固定图块进入网络。",
+    "supported_features": []
+  },
+  "0bb55a4a4c41d4a58a5ced9872f6b032b643b945db18ddbcb2fd2b45d9bcfd6f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "材料支持在分类流程中由交叉路径反复汇集不同位置的像素信息。该输出用途未提供整图类别的证据。",
+    "supported_features": []
+  },
+  "0f21f6fc41673b99f6e9bc37aa45669fc3ffc197fee2d621453fa7df1c70358e": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文定义不同空间位置的像素特征并用像素卷积处理，没有足够的图块线性投影成 token 的证据。",
+    "supported_features": []
+  },
+  "194a3a381ddc67ea567b79bab77de85f5a1a3af5a8fd622c9344ea0942afee3d": {
+    "grade": "overstrong",
+    "reason": "正文明确按像素位置计算交叉熵与类别概率。输入覆盖整幅图不能证明预测一项整图类别。",
+    "supported_features": []
+  },
+  "1cde68754974da5191c3f4d7a008ed80aa64866f1fe1c05d48fb28b36da0be9b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "共同点是利用图像位置信息支持整图类别。引文只表明像素重要性图，未建立图块间的两两注意力。",
+    "supported_features": []
+  },
+  "2169bf3810424ba2cab1eeaeeab7685bcd47a4266c9d7ee79683784800f130fa": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文明确报告像素级篡改掩码，与比较对象在图像级给出类别的输出粒度有别。",
+    "supported_features": []
+  },
+  "2ee4f069bc893b17f85fa03e34df5cc74804cda84023fca98ad8e68d3a228d4c": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "方法与评测明示每张图输出一个类别。完整 V4 还要求指定的图块表示，此处使用加权输入和卷积网络。",
+    "supported_features": []
+  },
+  "3c9c6b7a2c73fc6702b23b7a2346ac61dfc65e3a5172c59493917925b19bb72b": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者以同一坐标的像素强度作为输入学习共享权重图，比较所述的块 token 间注意力有明确机制差异。",
+    "supported_features": []
+  },
+  "4235bc05f44f2c8a8a4b859d34d9b0772f79ba4f624b5ba216565cd28806370f": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者将已有特征输入局部自注意力层级以传播邻域信息。该作用对象和传播方式不同于目标的原图块全局注意力。",
+    "supported_features": []
+  },
+  "47cec716bfd1143102a4bc6ffcbbc6453e97f445895bb944a19b013019ef824b": {
+    "grade": "unknown",
+    "reason": "该条缺少可核对引用锚点，无法判断所述特征提取与 token 映射的边界。",
+    "supported_features": []
+  },
+  "688456fa0f53025b9951f2146e087a486a7ae078d375874876338fcc110bc0b3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者把跨图像得到的共享位置权重作用于输入后分类。整图分类及其结果可核查，表示未满足目标的图块处理。",
+    "supported_features": []
+  },
+  "8fef02b0649a67ea82e1fae7d42ec0bd9a36c1818fd250d481bb2901108d28a2": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确整幅高光谱图作为卷积网络输入，并说明按交叉路径汇集像素上下文。与比较对象的输入和关系算子有据可辨。",
+    "supported_features": []
+  },
+  "a9ccba73455e20fbeca505e7eb89971f5014218a57ee194f56cdc737972f6ff6": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法把数据表示为图像和像素张量用于学习共享权重。所引范围无法确认直接固定切块。",
+    "supported_features": []
+  },
+  "c153417d7eaabcf8414b4b3a51cac7a667436b3149eaf4cc5c687062678d7fde": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "作者对提取后特征图采用多尺度局部自注意力和位置投影，提供区域关系子机制。预测为篡改掩码。",
+    "supported_features": []
+  },
+  "c7e9bbf68633b185baf033bdfef648f6fd1afc4204845c825c48b8966956a1bf": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "正文证实通过行列交叉亲和及循环聚合建模远距离像素关系。输出是逐像素类别图，未建立 V4 的整图类别。",
+    "supported_features": []
+  },
+  "d65fdc66b276ad24afbb18811c3d950a501de75ff126b5cc9784218f1bfc8f6c": {
+    "grade": "unknown",
+    "reason": "该条没有可核对引用锚点，无法独立判断长程消息传递机制。",
+    "supported_features": []
+  },
+  "dd47b1414a349ede5ed349812d95e47298ffce353f5b3ae1066b3df77cd9471b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要支持生成跨同类图像共享的像素重要性图，并和图像分类网络一起优化。其结果提供整图分类部分的对照。",
+    "supported_features": []
+  },
+  "fb3cb289d6d03d96b82ab5548947824cc0801b7c3e27342f87f9017dde16bf4b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "循环交叉路径将较远像素的信息汇集到当前位置，支持长程空间关系建模的部分对照。其对象不包括 Transformer 图块 token。",
+    "supported_features": []
+  },
+  "ffccfa4c7c8085d46041991db2e1f12703afe8a2e7672d059946626f683736e0": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文区分用于空间重要性估计的像素 CNN 和用于预测的图像 CNN。未建立图块的全局自注意力。",
+    "supported_features": []
+  }
+}

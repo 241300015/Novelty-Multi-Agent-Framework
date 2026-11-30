@@ -1,0 +1,167 @@
+{
+  "04e28f0586ad0a1d0bc5d72026522aca4e831c1297ee8055599863ee2a568fca": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文把与各分区已有顶点的连接数用于顶点及其关联边的分派。它未建立目标基于端点度数估计逐边分配。",
+    "supported_features": []
+  },
+  "09029673f8da7579b86dcd88798103c7810d6f797d4679db831354791cc974cb": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引范围支持流式分派与负载调整。对计数草图、最小堆和训练邻域应保留未知。",
+    "supported_features": []
+  },
+  "0a117de43720d786f557b9d1ca743dcbc9cb8bd9b9de1b5439ea6751da677c4a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "所引算法确认窗口邻居辅助顶点分派，并以各分区的顶点数衡量平衡。顶点数均衡不能直接支撑 S5 的边负载或特征传输。",
+    "supported_features": []
+  },
+  "13cc6f00300ec4e04394552c2371c2cc2dba3f2dbe49c8f556fad334e6a8ae5d": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要聚焦顶点解聚和谱计算。所给片段不足以判断训练时的邻域恢复或特征传输。",
+    "supported_features": []
+  },
+  "183f93325f0859401e6f5b65980790791097276858e32352e78ba2b98d49bdf0": {
+    "grade": "accurate_nonfeature",
+    "reason": "已引作者方法以顶点解聚和谱预条件为主。查新点的计数、分边、补邻域及传输特征继续保留未知。",
+    "supported_features": []
+  },
+  "296447f544ea327c2238992eecf9620d8a783d46dadd153b3fa4bcccf534a0fc": {
+    "grade": "unknown",
+    "reason": "该条没有实际引用锚点，无法独立核对所述负载平衡或缺失邻域范围。",
+    "supported_features": []
+  },
+  "39dcae8d13c721bcc4c1de7a84c78723263e1994f76efc2cfe3b6e14847e4d57": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3",
+      "S5"
+    ],
+    "reason": "按邻接分派流入图数据，兼顾边割和分区负载，有明确的部分重合。减少边割不能直接证明降低训练节点特征传输。",
+    "supported_features": []
+  },
+  "4653077e9c0454e1e460120e6a804ce0243fb5077524a601a3745a103d78cc62": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3",
+      "S5"
+    ],
+    "reason": "流式分派后仍处理负载和通信，且所引贡献提到迁移。引文没有把实际边负载及训练流量作为完整等价指标。",
+    "supported_features": []
+  },
+  "50d94072ade158a925dbfadbd1c781a78b6f19b422d8da51f46880b57b1e0e93": {
+    "grade": "theme",
+    "reason": "两项工作都关心高阶节点带来的计算问题。引文没有建立共同的流式分边、近似计数或维护高频节点机制。",
+    "supported_features": []
+  },
+  "5ff7cea5f2c32ffcb694c3f8a89d67e5ca4368495521a94a32418bc4a5d39bfb": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持解聚高阶顶点并研究图拉普拉斯性质。没有用 Count-Min Sketch 或最小堆处理流式度数的证据。",
+    "supported_features": []
+  },
+  "6cf882487c90e122a9905dffde0fe900ac3caecdc42c11401915a81c3b1b85a9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "该条所引正文明确叙述优先邻接数、平局按负载和无邻接随机三个分支。分派单位依然是顶点及关联边。",
+    "supported_features": []
+  },
+  "7136472194e88caaf0066bbf2f7baa87ea29724e7949aa53f89470f6a09fefbb": {
+    "grade": "qualified_uncertainty",
+    "reason": "图分区是谱计算的一项应用背景。所引解聚方法无法确认以节点度数为每条流入边选子图。",
+    "supported_features": []
+  },
+  "88a15f62e2d41739df16fdaf1bf0526b641acfb231435aca591c8c2a0f705b18": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者明确处理顶点和边的持续增删，并按负载扩缩机器资源。对照机制关注的是边流分派和分区后的训练信息。",
+    "supported_features": []
+  },
+  "8d2dec2153278af9a4fb970034927a338e44d4c3c317d2ae51340b0032762892": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "共同点是用图连通信息完成流式分区。该文分派窗口顶点及其邻居，未建立按端点度数逐条分配边。",
+    "supported_features": []
+  },
+  "ae34211560255f605a7054d89d0f9c16e14c4658cd196a279735f3fd5b70807a": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持拆分高阶顶点以助并行计算，并给出拉普拉斯谱近似、特征值交错算子及统一预条件器。",
+    "supported_features": []
+  },
+  "b8e3b52701cfb0a8dc9106cdc9309b4b4c8ca161f796f6bcd915f17424f91bc4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "引文支持窗口内根据当前顶点及缓冲邻居的连接选择分区，以兼顾边割和负载。此处没有给出多数据集的具体结果。",
+    "supported_features": []
+  },
+  "baeda4257f0a06ca9cc73f27b5b9733d9dabd183d302438c7ff588953e3e22ba": {
+    "grade": "unknown",
+    "reason": "该条没有可核对锚点，无法独立审定窗口状态、度数估计和高频节点维护。",
+    "supported_features": []
+  },
+  "c3ce7caac63ab8a6d96869ce86a63bd9e682e0bd065d5a93a4768163aa0db793": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3",
+      "S5"
+    ],
+    "reason": "作者同时考虑流数据分派、割边和负载。技术对照限于图分区与负载策略，未涉及训练节点特征传输。",
+    "supported_features": []
+  },
+  "cdd6722fdeff4454c5b994ea460822cc4d967cf37eccc33ff86b27a6e3a2f334": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "正文明确利用各分区中已有的关联边和窗口邻居为缓冲顶点选分区。可比部分是根据连接进行流式分配。",
+    "supported_features": []
+  },
+  "d8c39b45653378a41d74d6fa42743750dc70802274f51a974ec3a7370575dcbd": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者方法用窗口中顶点的连接与现有分区信息做分派。其对象及打分依据与逐条流入边按端点度数分配有别。",
+    "supported_features": []
+  },
+  "db282b713a618dfca552799bbef6031edb617f8dfaa382f2eae41dd29034f33b": {
+    "grade": "accurate_nonfeature",
+    "reason": "已引材料支持动态增删、通信感知均衡和迁移扩缩容。对训练阶段特征传输和邻域恢复的表述严格限定在已读范围。",
+    "supported_features": []
+  },
+  "ddeff19a5baa66a5d50149285fe409c85f85225d60e9cbb5e27c7924b89cb852": {
+    "grade": "accurate_nonfeature",
+    "reason": "材料支持窗口顶点分派与减少边割的目标。当前段落不能证明划分后恢复邻域或优化训练特征传输。",
+    "supported_features": []
+  },
+  "e00f904e9fd70f7bdc8c09574042735426c1b8015c2d647d16207472ea92f13c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3",
+      "S5"
+    ],
+    "reason": "引文证明为到达顶点及关联边选分区，并以通信感知负载与资源扩缩减少不均。可比的负载证据未到训练时的特征传输。",
+    "supported_features": []
+  },
+  "e53354ee1f7b721b3c069a7ee6912fb57b9bf550a6a8f95ce593e9b334e3500a": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文建立图解聚、谱近似和预条件器。缺少高频节点的分区后邻域补全或训练传输优化依据。",
+    "supported_features": []
+  },
+  "f4388875d2558fc8f54378a12f65ef056dae445983c8fb52aa50e2be112b2964": {
+    "grade": "accurate_nonfeature",
+    "reason": "图解聚将高阶顶点替换为多个低阶顶点。它的运算和基于端点度数进行流式边分派具有明确区别。",
+    "supported_features": []
+  },
+  "fcd0a70918bde815ddec61ebc75a2178e9e1a57da0c6f122918256bb79eeec17": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3",
+      "S5"
+    ],
+    "reason": "文献支持动态增删图数据、到达顶点及其关联边的分配、通信感知均衡及以迁移调节资源。所引范围未明确给出分区边负载口径。",
+    "supported_features": []
+  }
+}

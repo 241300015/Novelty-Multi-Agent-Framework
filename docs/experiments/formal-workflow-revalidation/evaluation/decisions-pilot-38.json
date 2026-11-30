@@ -1,0 +1,137 @@
+{
+  "255d063ffeb88a1b32894b96497856db13fed11b0eb5810e7fcba8ab8941bf03": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "正文明确使用分区算法并将本地样本交训练器处理。所引材料未指定由一个符合目标职责的领导节点分区和分配。",
+    "supported_features": []
+  },
+  "256796dcdc758e7f3d867a013f6964491084aa9274963d46846d82b1a38410c2": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确证共识相似图、矩阵秩约束、自适应视图权重和交替优化，任务为无监督特征选择。",
+    "supported_features": []
+  },
+  "30504e5441427edf4564477bd9d25aace4de0180312c661fcd3ae0192c363d86": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1",
+      "D4"
+    ],
+    "reason": "正文支持 METIS、样本共置、小批量采样和梯度同步。领导节点、SimHash 及按摘要损失加权仍缺直接证据。",
+    "supported_features": []
+  },
+  "35b0106d919629d8f64959a982b08a7de2c4d6c9079d54f3fbb5eeba767c8933": {
+    "grade": "qualified_uncertainty",
+    "reason": "采样请求、机器路由和邻域子图拼接均有依据。它们未建立两两独立的 SimHash 图摘要生成。",
+    "supported_features": []
+  },
+  "3fc43b0d31fca088f1f3617a1da8ffdfa4e07a7a936194a0efa8cb27f6e59da2": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D4"
+    ],
+    "reason": "原文明确本地梯度与稠密参数同步，并按后端使用 All-Reduce 或参数服务器。没有摘要损失注意力权重的披露。",
+    "supported_features": []
+  },
+  "408340b211c6f6290b4a7002d4d21945303e0880d589e84518c005be8f288ea6": {
+    "grade": "overstrong",
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "正文固定原模型权重矩阵，另训练适配器及层归一化，并明确训练两个低秩乘因子。跨方法都冻结输出层的说明未将冻结限定于输出层。适配器所在位置只能部分对应目标。 因子成对用于 Kronecker 和中的分量，L3 按这一局部对应记录。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "42efa186c9ff14d0bfc0034da8e3f719cbe92f738ae8e7db63a2796ea247ab35": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读正文支持相似矩阵、投影和迭代优化。未建立领导者把输入图分给训练工作节点的关系。",
+    "supported_features": []
+  },
+  "52b1425009d28eb2bab63ff6e103344fb087bf1de1b3406792709926f27d5ef2": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1",
+      "D4"
+    ],
+    "reason": "原文明确分区数据、训练样本的本地责任和同步模型更新。这些是直接可比的部分流程，未证实领导者汇总损失。",
+    "supported_features": []
+  },
+  "5c9eb440aa6f9850e9cd8632da6c45e6e44ed7116848f67138770179005802fa": {
+    "grade": "accurate_nonfeature",
+    "reason": "所给材料明确任务为无监督多视图特征选择及相似图学习，可和分布式图训练用途对照。",
+    "supported_features": []
+  },
+  "846f5048a48b89703342f3b2492870d8ac3d86c1209cbcf9c2c4d6d49422f930": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "两文献的适配器和原模型冻结有依据，Compacter 实现低秩乘因子。现有证据未组合核实原投影上的低秩增量与加性合并，证据不足的点级结论成立。 因子成对用于 Kronecker 和中的分量，L3 按这一局部对应记录。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "9a4868a9d9718db4149b73df9e52d41bbdc0dd3838ea08fcc5c09fb199e587bc": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文描述本地梯度和同步训练，未说明从各图摘要损失学习注意力以补偿拓扑。",
+    "supported_features": []
+  },
+  "a05bdc9fb12080ca6120d76a9d1a555fd09174b7d29a602fa9783e22173623ef": {
+    "grade": "theme",
+    "reason": "摘要支持视图信息加权这一共同概念。图相似学习用的权重未对应分布式训练中的摘要损失与拓扑补偿。",
+    "supported_features": []
+  },
+  "b0617e70ba9191a907787789a06e850b794a08af2d2e8173ee37296ac5c847fb": {
+    "grade": "overstrong",
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "冻结原预训练参数及适配器内的双因子构造均有正文依据。层归一化可训练与原权重矩阵固定相容。上下投影位于新增适配器，不能由此得出原矩阵加性更新。 因子成对用于 Kronecker 和中的分量，L3 按这一局部对应记录。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "b72ae3e0e57ed711193abc21c18c455162bd520f751f5c58d545cfe4c5b0b0f2": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "可核对原模型固定、额外适配器及 Compacter 的双因子。HyperFormer 的任务条件生成器未在所引片段建立目标的低秩相加，两篇均未提供完整组合。 因子成对用于 Kronecker 和中的分量，L3 按这一局部对应记录。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "c90ffdacddd5604784c68df052f456fabb9aae177379eb0acdafd010f856bd14": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文明确依目标顶点发起邻居子图请求并拼接小批量。可区分已实现的采样方法和目标的 SimHash 摘要方法。",
+    "supported_features": []
+  },
+  "cc57bf3a6988f013fc1c03004eca31290b3ac1a001d61ef9dedeb1e06667e461": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要仅确认自适应视图权重。没有所查的图摘要损失注意力及图拓扑补偿机制。",
+    "supported_features": []
+  },
+  "d70cf9a2bd5b0c26f4d45b92c472a9d1acc8bb186e7aefdc5dd331e973cc275d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1",
+      "D4"
+    ],
+    "reason": "材料支持分区、数据与采样器共置及同步小批量训练。同步来自训练端梯度机制，未建立领导者的联合分区和损失汇总。",
+    "supported_features": []
+  },
+  "d74b48a5493926a24d0c968ae8ba1cb2805e8253e3d1c966d3d8a6bcba0f731b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D4"
+    ],
+    "reason": "所引材料确认训练器计算和同步梯度并更新模型副本。目标的领导者收集工作节点损失再计算全局梯度未建立。",
+    "supported_features": []
+  }
+}

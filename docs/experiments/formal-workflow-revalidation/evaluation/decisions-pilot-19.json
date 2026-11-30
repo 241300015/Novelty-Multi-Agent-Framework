@@ -1,0 +1,160 @@
+{
+  "039c47e7fc8d596993cf13865490c04603644f56849b8e862f20269e8bfc1c97": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "读段支持基于候选区域与 CNN 显著性的定位和筛选、随后融合原图与部件分数。相关性限于区域使用和整图输出，记录也明确将固定尺寸、线性投影及全局自注意力留待确认。",
+    "supported_features": []
+  },
+  "071e4540090dcd8b796cf360314f514fa133c03fd07cb8d2c55121b063648ec0": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要确认残差网络、利用块空间关系的深度融合与校正预测偏差的目的，亦报告高分辨率图像级分类。所绑定摘要未给出固定块尺寸或目标表征。",
+    "supported_features": []
+  },
+  "0d1d5ad8831624329e2f5278e0400f5edf831072e3a5abae8515956a89d40132": {
+    "grade": "accurate_nonfeature",
+    "reason": "绑定摘要明确描述对象与部件的多层注意力及空间约束。这是与目标全局自注意力的具体差异，未把两种注意力视为等价。",
+    "supported_features": []
+  },
+  "0f473d737fafcf52677ebd7fdcdaa136f45fe9a4b9495ffb724c785a841f68cb": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "来源是组织学图像级分类，目标给出的特征无特定影像领域限制。适用领域的区分成立，分类用途只形成有限相似性。",
+    "supported_features": []
+  },
+  "0f9778fd69f595cf7ba2c2cf7130bca3ea68ee7b36b02adc0f6cf0f58bfa04e2": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者的方法以对象和部件注意力定位区域，并用空间约束选部件，与目标的固定尺寸块和线性 token 投影有明确区别。",
+    "supported_features": []
+  },
+  "1b40036ebc9ab71fc88501a14ed1f7045fca6c86f0879f0f483169eff7572a28": {
+    "grade": "unknown",
+    "reason": "主张没有可核对的已读锚点，无法独立复核其声称的残差编码内容或据此判断 V2。",
+    "supported_features": []
+  },
+  "2383889862fc0797b6fec65f20ef67ed5402ec11c3dc8b27c00e384df097a885": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文表明作者实现胶囊模型对 32×32 RGB 交通标志图像做类别预测并报告准确率。即使确认图像级输出，F4 全支持仍过强，来源未用目标的块 token 表征分类。",
+    "supported_features": []
+  },
+  "2733a8f4c3849e2e94b2bbe65ac72b87cdac862c04a5bdc86a6665f921f5e9bf": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "Selective Search 从原图提议多视角、多尺度的空间区域。它支持候选区域生成的有限比较，不能确认获取固定尺寸原图块。",
+    "supported_features": []
+  },
+  "299d924cb78ea29750107829e8cf1f2d3e59adcd2ed36b69549f52d86a2e02c4": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "最终类别来自 ClassNet、ObjectNet 和 PartsNet 的分数融合，支持整图子类别输出。F4 的全支持标签超出了证据，未显示用目标块 token 表征分类。",
+    "supported_features": []
+  },
+  "405ce36e48f7586c0f404952643b7fdb3e3448b7e5d5a1ba21b0eb1dd22c2657": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文给定 32×32 输入图像及卷积、卷积胶囊和全连接胶囊层。输入图片的大小和卷积核大小均不足以确认固定尺寸原图块的提取。",
+    "supported_features": []
+  },
+  "4708d7a1f4d794da499f12ede51c90976a1ece00ef599b8a3fc4d39e383c7dc6": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "绑定摘要明确提出弱监督 OPADDL，并区分对象定位、部件选择及两类空间约束。任务是整图子类别识别，但没有目标的图像块 token 表征。",
+    "supported_features": []
+  },
+  "478792be510bc857f790f415464da64db63dd1413db0b5a02c96003fe3685c1b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "绑定材料支持从原图提取固定尺寸块和用于整图类别判断的空间概率融合。V1 是直接技术重合，整图输出缺目标的块 token 表征，不能扩展为 V4 全支持。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "4a3f6cc38772fa520079b588953973889fbde1ce2cff2fa280960891d4edac0a": {
+    "grade": "submechanism",
+    "reason": "正文明确从整张高分辨率图像直接提取 512×512 像素块，既描述重叠采样，也描述用于融合的 12 个不重叠块。颜色归一化或数据增强不改变该直接裁块关系，V1 不要求完整平铺。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "4e4ed689f6f91da2dc5be2a0a02232522516916b54de6b408b55b5db2cc85c53": {
+    "grade": "accurate_nonfeature",
+    "reason": "绑定摘要将贡献清楚限定为胶囊网络脆弱性研究与黑盒定向样本生成，并给出基准应用。其贡献不构成目标 patch-token 分类机制。",
+    "supported_features": []
+  },
+  "5062c4b1656d60d092586f304e11f3bfd695538c5214799eff2b65afe5047f78": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读 CNN 筛选、显著图和部件处理没有把图像块线性投影为输入 token 的证据。将不确定性限定在检查材料内是恰当的。",
+    "supported_features": []
+  },
+  "6d006ca29706faefd483c0d738329cd285abdc50b7bb230b25865c28bf20a88f": {
+    "grade": "accurate_nonfeature",
+    "reason": "来源的核心问题是针对胶囊分类器的脆弱性，目标关注图像块和 Transformer 分类结构。该差异由绑定摘要及目标特征支持。",
+    "supported_features": []
+  },
+  "7e09397f1c674042a831f69e729052bc7379573f605f51a7c123a5f47fd9b822": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读部件空间约束与 CNN 神经元聚类是作者实际报告的方法，无法据此确认图像块 token 之间的全局自注意力。",
+    "supported_features": []
+  },
+  "7f922ba56eaf3adfbbcad3827b11cea2d2900962eb6699a5b27fa9b64b241b52": {
+    "grade": "qualified_uncertainty",
+    "reason": "所绑定摘要讨论胶囊网络及对抗鲁棒性，未提供固定块提取、线性 token 投影或 Transformer 注意力的实现证据。局限于材料的未知判断恰当。",
+    "supported_features": []
+  },
+  "a3bab2a528fbab9fb2f6a8c66c88f81d970c455128672a2bf8e09911290fe382": {
+    "grade": "accurate_nonfeature",
+    "reason": "绑定摘要支持残差层级特征与基于空间关系的深度融合。这与目标的线性 token 投影和 Transformer 全局自注意力是可据实区分的技术路径。",
+    "supported_features": []
+  },
+  "bc025f4b121365edadab3245b05f513f81cfe07e34a2516b6cf2f5011517be1e": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "对象、部件及其空间关系都用于判断原图子类别。这支持输出粒度与用途的有限相似性，仍缺目标的块 token 表征。",
+    "supported_features": []
+  },
+  "e8ac4061c076bec77a62c4bef4a21eeb031a96ada979c3b56144ddafa63fa638": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "来源明确利用图像块之间的空间关系生成整图类别，支持粗粒度方法相似。来源的概率图融合没有证明目标的块 token 表征。",
+    "supported_features": []
+  },
+  "f3d2ea74a53791d79fbcb455b1d0e869d7fd11eb68ad66017b38375adc989512": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确实对图像分类模型的图像输入及预测结果进行研究。该交集属于应用对象和任务，不能确定目标特征。",
+    "supported_features": []
+  },
+  "f707c30f2daaf807513772998d2be50ca2e370bb2af06a48315b0e1e8a5c0b99": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "已读公式、图像级标签和全连接融合网络证明将局部类别概率图聚合为整图预测。F4 标为全支持过强，其分类表征是局部概率图及 MLP 融合。",
+    "supported_features": []
+  },
+  "fed34c96297bf7be584ea3fe64905f0bf9c3e4e062fbe487beb911011beb1eb7": {
+    "grade": "unknown",
+    "reason": "掩码中无可核对的实际读取锚点，无法独立复核关于该融合实现的描述或对 V3 的有限判断。",
+    "supported_features": []
+  }
+}

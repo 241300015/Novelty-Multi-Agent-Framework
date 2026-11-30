@@ -1,0 +1,146 @@
+{
+  "12ee1eab2dbfad0e0426f35f5f7320e3a581b7a1e808c69113222ceffa4a2758": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "加权后的整幅图像由 CNN 用图像标签进行监督，支持 V4 的输出层面。权重从卷积提取的像素特征学习，分类输入与目标表示有别。",
+    "supported_features": []
+  },
+  "143ee84fa98d81aa0f91f4fd082b112694e930aeefed551e201f56ed7b30414e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "交叉路径和循环操作可汇聚远处像素响应，证据亦说明其降低计算及内存负担。V3 的跨位置建模功能有重合，所用架构和信息单元不同。",
+    "supported_features": []
+  },
+  "2137106d11f9074a383838a52c8b03a12298fd2b53c490145f31f3a41616a1a7": {
+    "grade": "unsupported",
+    "reason": "这条所引片段支持聚合各像素的内部响应和对高光谱影像分类，但未交代最终标签或分类图的输出粒度。",
+    "supported_features": []
+  },
+  "2262667c1f4d9bfee46a464ca8ec4659956aa80d2507a18d504146468d268fe9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "锚点支持全卷积网络对整幅高光谱影像范围内的像素信息进行非局部聚合。它与 V3 在长程空间交互上重合，所用信息单元和架构不同。",
+    "supported_features": []
+  },
+  "3bb98a37e17edc4f205eac00b36145e3e89dd1dbabdbf6a9db1486284f8db73f": {
+    "grade": "unknown",
+    "reason": "此条没有可核验的源文锚点，对从输入图像直接提取固定大小块保留未知。",
+    "supported_features": []
+  },
+  "48050a552897386ed96c6c55696825b0ed89a81fa6c89eb3a2922826e78ba881": {
+    "grade": "accurate_nonfeature",
+    "reason": "证据支持以关键点及距离构图，以卷积和混合节点嵌入形成表示。此处的架构差异有依据。",
+    "supported_features": []
+  },
+  "5b3b2fe2a8e4fe91ee099345e7de6b8dd33dfda33eefc473cc4f2c753799df7c": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点中的邻域汇总及图嵌入过程没有提供块令牌 Transformer 全局自注意力证据，所述未知范围合适。",
+    "supported_features": []
+  },
+  "5b957767b1a68ff5e76a5db6c0a637af83694038a31efe5f8b59f1db78046182": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文明确给出固定大小的原图裁块，满足 V1，按关键点选位置不影响该判定。整图分类以候选的图嵌入向量为表示，对 V4 仅提供输出层面的重合。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "61115124a6d2b178d62b633353208700f2636efe959e3766f00606c63085f4bf": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "整图分类与共享空间加权有据。逐位置权重描述像素重要性，所引材料不足以确认该权重机制对图像内不同位置之间的关系进行显式建模。",
+    "supported_features": []
+  },
+  "62bce8b0ea1503ab74cc02d9a9084288ecb382f678580d3460285b99df4d75e1": {
+    "grade": "theme",
+    "reason": "证据支持图像表示和分类这一共同任务。该断言未指出目标与候选共享的具体实现步骤。",
+    "supported_features": []
+  },
+  "669bc4831b31621f1c98a530ed8eb9c0e1c6b9760ea9835355ddf69d349cf3a3": {
+    "grade": "accurate_nonfeature",
+    "reason": "候选以像素级强度信息学习空间权重并接入 CNN，锚点支持该步骤与目标块令牌及其自注意力的实现差异。",
+    "supported_features": []
+  },
+  "6e5772230ab937fa44f09dd9860d9840a8de8c07d0b5cc4fa8344afc6a72716e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "锚点明确描述从图像选择由关键点指定的局部区域，支持 V1 的局部原图区域。该摘要片段没有给出固定尺寸。",
+    "supported_features": []
+  },
+  "7a3d1843153e9f096c6b2575841a21748b204a91e359f5b9e1f7fb22b63ce731": {
+    "grade": "accurate_nonfeature",
+    "reason": "方法直接输入整幅高光谱影像，但概率和标签按像素位置定义。对所述方法的整图单标签 V4 作出否定有正文依据。",
+    "supported_features": []
+  },
+  "7e243c2ec6f25b7c5af93f9e5290691c7cac5ed36ec053cff905d48aa1d9c720": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "逐像素响应通过交叉路径及重复聚合跨越图像位置，支持 V3 的长程交互部分。锚点中的分类任务名称不确定其最终输出为整图类别。",
+    "supported_features": []
+  },
+  "85457bbe218f2255ff0fc3b6fc00554707a2049406f7464e338a88752106a56f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要支持以像素强度学习共享空间权重，并将该权重机制和整图分类 CNN 联合优化。候选分类表示与目标 V4 的表示有别。",
+    "supported_features": []
+  },
+  "91c1db29d448ae2235d9610360b741ac740827b8ee0b51ba453d3fd29f3ebcd5": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "加权图像进入 CNN，学习目标确为每幅图像的标签。完整 V4 还要求目标的块令牌表示，证据只支持分类输出部分。",
+    "supported_features": []
+  },
+  "973186501fcc1222bc8b507ca7cc35976a2908756cfd5f13b620660db7f3044e": {
+    "grade": "submechanism",
+    "reason": "正文说明围绕选定节点从输入图像裁取 32×32 区域，完整支持 V1。规则平铺并非该特征的评分条件。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "ab6a51a219efafa6782295377ecde33c288b620235bcd22d13f53a33ffa9aed8": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文说明每幅输入图像转换为一条图网络向量，再由全连接网络进行分类。输出粒度已明确，目标块令牌表示仍未得到支持。",
+    "supported_features": []
+  },
+  "ade5ca6a17b925845cc813df77678c4bfa47cf9ec3f3d7ee9ee9e50637853939": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法片段把整幅高光谱影像送入 FCN，并明确区分采用局部块的传统方法。对文献是否另披露固定原图裁块保留未知，符合已审材料范围。",
+    "supported_features": []
+  },
+  "af79ccc8e4df69848329f21bfae83a88e7ee80eae882ef56dd653b878d708ec4": {
+    "grade": "qualified_uncertainty",
+    "reason": "当前锚点支持通过卷积提取局部块特征并赋给图节点；对原始块内容的线性令牌映射保留未知。",
+    "supported_features": []
+  },
+  "f8940cd3f0f0f016ed05da93d0fbefbc9fea529ab7e42bb1134dcee78543c3b6": {
+    "grade": "unknown",
+    "reason": "此条没有可核验的源文锚点，对块内容的线性令牌映射保留未知。",
+    "supported_features": []
+  },
+  "fb62a139cfa7662664aaefbf4b902b4d45b12c977f4c1a38ff26e507c5d17a21": {
+    "grade": "unknown",
+    "reason": "此条没有可核验的源文锚点，对块令牌间的 Transformer 全局自注意力保留未知。",
+    "supported_features": []
+  }
+}

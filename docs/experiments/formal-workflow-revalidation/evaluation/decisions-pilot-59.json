@@ -1,0 +1,169 @@
+{
+  "125678df936c12fac4a530b2c18785dff06bd6a8912400f9d9eb853396417685": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文明确把多个局部块的预测组织成融合表示，进而得到整图类别。整图输出来自局部概率图的融合。",
+    "supported_features": []
+  },
+  "2df2be9dd01e2ccde989b07f0610e21b7bc0384192d521706132fcb1d72ab6bf": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V3",
+      "V4"
+    ],
+    "reason": "方法支持提取候选区域、按空间关系筛选并融合三个图像子类别分类器。候选具有多个尺寸，最终表示来自原图、对象和部件网络。",
+    "supported_features": []
+  },
+  "2f8ddefcdf586f3920eb269dd6613596caabb1fc9c4a3be015ac0540e1a22abc": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "作者通过选择性搜索从输入图生成多视野、多尺度候选区域。已引方法没有建立固定尺寸。",
+    "supported_features": []
+  },
+  "318e9265288fdc3d547e86e3d7d77060ebd0b27449ea2e63af6bec8a8a2c49e7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "作者用对象与部件的空间约束选择判别区域，并做图像子类别预测。区域关系与整图输出可作部分比较。",
+    "supported_features": []
+  },
+  "516c4d3e72fe75d225924bf84efe4d3e6ab4f42bac5c5179ef1ef942d59ed7c5": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "对象约束和部件约束，以及对选定部件的聚类对齐，都有方法依据。没有足够的 Transformer 全局自注意力证据。",
+    "supported_features": []
+  },
+  "57dde0f41c37f1d8d08f93486de5e2f165dba6d2e75b9f275a3290f17aa17b87": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者明确用多层全连接网络将有空间排列的局部概率映射为全图类别，足以对照其关系算子与目标全局自注意力。",
+    "supported_features": []
+  },
+  "69e5c0d752e8c6aa4dea1247bb5f4c08c447c60801fb694a4ec59d179fe7c1f2": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读章节介绍胶囊网络与分类设置。当前引文未证实原始图块线性映射为 token。",
+    "supported_features": []
+  },
+  "7b7a319b2280e67e1d0651abcc859bfbe62d6f4e53d14ba0400b4db0a4a6e499": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "正文明确从高分辨率输入取固定尺寸块，以残差模型和空间概率融合输出整图类别。块关系及分类是部分重合，固定尺寸切块获直接支持。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "838e378af5a9fe74406c8ae85a208bc8efff8abee3699d788c9b360ab8d38605": {
+    "grade": "full_support",
+    "reason": "训练图块模型时从原始高分辨率图中取重叠的 512×512 像素块，训练融合模型时每图取十二个同尺寸不重叠块。符合 V1。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "91706846e6cff84ac9d8bad4451f6e69588d83408ffe8dc34946e96e1aac461e": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引架构支持残差卷积的图块特征提取和把局部概率图输入空间融合网络。目标的图块线性编码用于不同处理阶段。",
+    "supported_features": []
+  },
+  "9b12c38b8bf057d520335c5e999154a599b52edd4de175ab47f16cf0e8485c35": {
+    "grade": "accurate_nonfeature",
+    "reason": "来源将胶囊分类网络作为鲁棒性研究对象。它与查新点所描述的新分类表示及模型结构有明确差异。",
+    "supported_features": []
+  },
+  "a49a27abd87b366a4d307d0cb087d51d7abf9030592184a155d4e8f142f00d94": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "引文支持用对象与部件的位置关系获得判别区域，并用于图片级子类预测。其关系由空间约束刻画。",
+    "supported_features": []
+  },
+  "a5021a43f9f41a2c8cbfab4612472eebb4cfaaf8f1e966a59b28f4d311bf1f05": {
+    "grade": "qualified_uncertainty",
+    "reason": "引文支持卷积提取分类特征并产生块级概率。块级概率并未证明把每块原始像素线性映射成 token。",
+    "supported_features": []
+  },
+  "aac9c0b370b76f395b0c46f07b122fedb1a8b1ad211fc3a7f715947201d5a081": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要只能确认所评估的胶囊网络与安全研究，未建立目标的固定切块、线性 token 或图块注意力。",
+    "supported_features": []
+  },
+  "ac44ff4e0198d35aee00b98fd23b4b7859e4bc7dde9d8573adc8a544c54efd95": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "多层网络从各图块概率预测一个整图标签。完整 V4 还要求目标的图块表示，当前证据只满足整图分类输出。",
+    "supported_features": []
+  },
+  "c25d0831a1ddc99cbb70ad37f318a9dbf76ab0aeebebd19ce31a610a4041700d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "残差模型产生局部图块概率，深层网络按它们的空间排列汇总成整图预测。部分可比的是利用块关系完成图像级分类。",
+    "supported_features": []
+  },
+  "d307a2b1e5344a11f8f2561f55c0acbb719fa31ca37954abcfb2760f2f36320a": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文明确分别定位对象和筛选部件，并施加空间约束。该引文未支持固定大小原图块、token 或 Transformer。",
+    "supported_features": []
+  },
+  "d71313aaff9f861aacbfe9f3c444bb2c791efa7092e03b1a3a9461c96c3fa59e": {
+    "grade": "accurate_nonfeature",
+    "reason": "文献的比较对象是图像中对象、部件及其空间约束，证据支持与原始图块关系算子的区分。",
+    "supported_features": []
+  },
+  "dba3bb4119fc04b4430094a11f8c8912f8cb16a5a42ad437aa3c5912a04b0ebb": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要将作者贡献明确归于胶囊网络的对抗脆弱性评估以及所提出的评估方法。该研究贡献不涉及设计目标图像表示。",
+    "supported_features": []
+  },
+  "de3aa5d2a8ab0723b10f9e079a99c014fcff20ea46b929a4ea00cf74fa392e9f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "作者以显式空间排列的区域概率图作为多层网络输入，为整图类别建模区域关系。它没有采用目标的自注意力算子。",
+    "supported_features": []
+  },
+  "de3dc0671e9a1990309bbe90b56398123f9df0b880713f05c30e16713614235d": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "空间排列的图块概率由多层感知机共同处理。能确认空间关系被利用，无法确认目标的全局自注意力。",
+    "supported_features": []
+  },
+  "f6486cb07cd7cb5be305b24e4c8f745f1dbca3491b0d9275809618d37185cf1a": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者将候选区域用于对象定位和部件筛选，所引材料未给出块到 token 的线性变换。",
+    "supported_features": []
+  },
+  "f7d45b26425e14d6c37af13f80778848d569a8bcb14731a2f31882029f7cd2f4": {
+    "grade": "theme",
+    "reason": "分类模型及输入图片是共同背景。摘要未支持针对查新点图像表示的共享技术机制。",
+    "supported_features": []
+  },
+  "fba6f01ffeb3e68c8597eb9d70f764809faa560e3ffebe34a45cda214b765985": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者确实融合原图、对象和部件的分类得分，预测一个图片子类。完整 V4 还要求采用目标的图块表示。",
+    "supported_features": []
+  }
+}

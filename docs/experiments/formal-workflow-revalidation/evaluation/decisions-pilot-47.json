@@ -1,0 +1,125 @@
+{
+  "0006de249f0247ecf0cc75b1e88a59d4ad44f2c3c6dde47af8fdbff61a3da3c1": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "该文固定尺寸直接裁块并以图嵌入做整图分类，支持 V1 和部分 V4。F1 排除意见额外要求均匀网格，F3 的不相容判断也超出材料。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "034c1389cb7d0bd7abef826be6fa2afc17c0d484ffb37f97c5c11e0aa387e097": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确卷积局部块得到节点属性。块到输入 token 的线性映射在这些片段中尚未证实。",
+    "supported_features": []
+  },
+  "1d61f5ca95fd32bb15c305bb3fb6ac713f0ece6dabfbdea2b3b58ac356793b56": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持使用图像的地理位置作为附加信息，这个输入角色有别于目标的视觉块表征。",
+    "supported_features": []
+  },
+  "22738c6bb2df323e180b055721cdedde50bb560fcbb35d2ecdaccb1e99d69a5f": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要确认关注地理位置编码。原文片段没有证实固定图块、块到 token 的线性映射或跨块 Transformer 注意力。",
+    "supported_features": []
+  },
+  "25fba3633ffba514e5efe4cf8e61428d40c58adb8aa9b6f7f8d916b9fff508b9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "锚点直接证实图像局部固定裁块并将其表示用于整图分类。分类采用图汇总向量，对 V4 仅有部分支持。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "35f1e07b8dd6e330e9b1eacd78f93376a131a9cfc1f37cd34bf2003a5bc800ea": {
+    "grade": "accurate_nonfeature",
+    "reason": "候选按关键点定位并通过图嵌入处理区域，和逐块线性映射为 token 的流程有明确差异。均匀取块并非冻结 V1 条件。",
+    "supported_features": []
+  },
+  "458ff6c66afd2bc76185a72ef1b4b5df292e8b3323fa89f0b9310517f51b1243": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者用图嵌入汇总后的图像向量开展整图二分类及多分类。V4 的支持限于分类层级。",
+    "supported_features": []
+  },
+  "478221dc14e6c96c92eddb87ddd7359b21915d32bbd3cbfa902c5396fd830fd5": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持位置编码用于地理先验。材料未确认原始图块线性映射为输入 token。",
+    "supported_features": []
+  },
+  "6c22ffb1b02e1dbf018d6d8cc5287961406b4a0b8ea2c333ad0a14a93cedfec1": {
+    "grade": "overstrong",
+    "reason": "各段明确给出图邻域、中心性、随机游走或 GCN 变体。可以确认候选关系建模的具体做法，锚点不足以得出与自注意力不相容的结论。",
+    "supported_features": []
+  },
+  "6ceed0fa27a820442b262256f4f313ac2f39b384abc8f0577027e10f10b163eb": {
+    "grade": "qualified_uncertainty",
+    "reason": "三角函数编码和图像拍摄位置有正文依据。固定尺寸直接取块没有由这些材料确认。",
+    "supported_features": []
+  },
+  "955ffcda2c9e48690eb4dd2a095827868f48bf953a3d71da7fe9c609e04107fa": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确认地点位置的多尺度编码、兴趣点类型预测及地理信息辅助的图像分类用途。此处未展开分类表征。",
+    "supported_features": []
+  },
+  "990f985ae3a2bd361aa1b4ffe76a67d1410f76208cfae274861a54ee77a0e3c5": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文给出从原图裁取固定的 32×32 局部块，后以图节点汇总成整图表示并分类。V4 的分类表征与目标不同。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "9b23e800ea23780abb9bfc152e66f01b95a4ce5ed0ef81bcd68fe9ade869f231": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "所读方法证实位置先验与视觉模型组合进行整图分类。该结果仅支持 V4 的输出层级。",
+    "supported_features": []
+  },
+  "a7ae2703dad46b30e9e836f31541e1907ee6618cc0b003c6e197aa452ae190d0": {
+    "grade": "accurate_nonfeature",
+    "reason": "所读材料支持 CNN 局部特征、图节点嵌入及聚合，给出与跨块 Transformer 全局自注意力的具体实现差异。",
+    "supported_features": []
+  },
+  "b04ffc0bfaa7e1c982ae63aa5d63a0e35ec6576903d1510a88851f640d231401": {
+    "grade": "theme",
+    "reason": "两者的空间信息分别来自地理坐标和图像区域，所述共同点仍只在应用层面。",
+    "supported_features": []
+  },
+  "b0da46b72d66b6f491d14f2996839d6734329c70eb712948138e261516d97788": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文的注意力处理中心地理点与上下文地点，图片分类则组合视觉与位置模型。现有材料未证实跨图块 Transformer 注意力。",
+    "supported_features": []
+  },
+  "dcb525e543481b2219da8cb9893e81bac9d2bb04385417b33e360f7d47fc4107": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文确认给完整图像作类别预测，并组合位置先验与 InceptionV3 概率。V4 的支持限于整图分类。",
+    "supported_features": []
+  },
+  "dfbc1ef955e43c605e2b3241193f155e7d7583a2ba1de9456b60b3a0c201d0d4": {
+    "grade": "overstrong",
+    "reason": "正文直接从原图按关键点裁取 32×32 像素块。冻结 V1 无需均匀铺设，因此关键点定位不足以否定该特征。",
+    "supported_features": []
+  },
+  "e0f6665c83a69c84092ea49fe10005203a8699362a49369cae0a1133cfd4db97": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "引文及邻近上下文证实改进 ResNet18、图块排列增强与整图分类。局部取块尺寸未确认，分类使用 CNN 表征，两项均只局部可比。",
+    "supported_features": []
+  }
+}

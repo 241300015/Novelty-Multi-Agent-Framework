@@ -1,0 +1,91 @@
+{
+  "2b848e98c33cb50ac2b46cd46987160abce1486db0545c758932867d7c7f6b7d": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法用卷积与类别激活图定位对象，所给片段未确认跨图块 Transformer 自注意力。",
+    "supported_features": []
+  },
+  "328e61cc8140674c63f1fdc667b7048ab3d98f46a9fde0aa93281eeaa898fad8": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要说明作者提出对视频帧作对象和空间约束过滤，并以统计方法估计聚合查询。",
+    "supported_features": []
+  },
+  "4f548a1f6a26cf02cfaea35782bee07590d163829400d7c8135f8c9242bf16ed": {
+    "grade": "accurate_nonfeature",
+    "reason": "方法和公式支持四向图末端特征拼接与分类层。邻域的中心像素是预测单位，材料未证实块 token 架构。",
+    "supported_features": []
+  },
+  "577c400b752346df31d52053b4c6784c443b1f95946c3cbac0442b4b01a2e0f7": {
+    "grade": "unknown",
+    "reason": "本条没有绑定原文，无法核查 DAG-RNN 的输入和块到 token 的线性映射判断。",
+    "supported_features": []
+  },
+  "6aaf96aafbf2a42144a32116e44c5f5aa5652c53db0f9011043396c9f3aa6ba8": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读部分确立按帧卷积处理及类激活定位，对固定尺寸原图裁块未提供可核对的说明。",
+    "supported_features": []
+  },
+  "70581819eabf3e64edd51167106d285b0843845661e86b4a095466fefa082109": {
+    "grade": "overstrong",
+    "reason": "原文先以 softmax 图像分类器解释激活图背景。作者实装的过滤器改用带 ReLU 的按类计数输出和定位热图，不能据此确认其实现整图类别预测。",
+    "supported_features": []
+  },
+  "9564cfea4628d9fa9d45ad3599247d14ac9cd6a95979c6a24f22791742f89a79": {
+    "grade": "submechanism",
+    "reason": "正文以目标像素为中心从图像取得给定 n×n 邻域。固定尺寸取块这一环节支持 V1，随后用于像素级图处理。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "b2de06d3d0840c79eb0f5fa2b98fc8350d056b3ca410d4228842938faf856135": {
+    "grade": "theme",
+    "reason": "两者都使用空间关系信息，候选借助像素邻接和递归传播。该共同点未建立相同的关系建模或输出机制。",
+    "supported_features": []
+  },
+  "c4902854e409fa94f9d5eb70a2919075bdd069e70a17ad6c8a0153ea303dc47a": {
+    "grade": "unknown",
+    "reason": "本条没有绑定原文，无法独立判定关于递归关系和 Transformer 的描述。",
+    "supported_features": []
+  },
+  "c958bfab2a5d0f48963e34b6b42fa9a53db68e6971e70b5a77868d8db3a7bae4": {
+    "grade": "accurate_nonfeature",
+    "reason": "已读方法支持高光谱像素邻域的递归图传播，足以说明与目标跨块全局自注意力及分类层级的差异。",
+    "supported_features": []
+  },
+  "cbbeb7155f5d4b135f8252b21f79b24e6407ee6e1644c8835304dcf73bbc5c5d": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持近似过滤和统计查询处理，未说明将图块输入 Transformer 或使用全局自注意力。",
+    "supported_features": []
+  },
+  "d731a4a13d183e6f36385c5911c9f07d725778f29980e319634d3919160b2415": {
+    "grade": "theme",
+    "reason": "摘要支持利用帧内对象的空间关系进行查询处理，和目标的空间关系只在问题范畴上相邻。",
+    "supported_features": []
+  },
+  "dab7c4125ef2b0853e6ddc09cd936128fa24284e31579ca3f6b8edcf7ead52b9": {
+    "grade": "submechanism",
+    "reason": "方法证实从图像取得给定尺寸的像素邻域并递归传播，支持 V1 的取块步骤。分类对象为中心像素，线性 token 化和跨块自注意力未获确认。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "e2ea2b1df14c6fe106afc0464f914fe3518d1d3fedc64756cc0478d8fe8a191a": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持在卷积特征图上作池化并用全连接层预测对象计数。块内容线性映射到 token 没有由这些片段确认。",
+    "supported_features": []
+  },
+  "f10016543fc46e1aa8754c95d90ebfa34f26a8a1ddb5f366f5dcdd064763051b": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文确认作者构造像素邻域图并用四个 DAG 近似后递归提取特征。所述空间关系计算与目标图块自注意力有别。",
+    "supported_features": []
+  },
+  "fe4dae614ea8a0a237202ba8f3b5d326dffde2b35cabba6ee1a378781d157f18": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文确认各向图末端表示接入分类输出，但标签对应目标像素。该输出单位没有满足 V4。",
+    "supported_features": []
+  },
+  "ff276470ee7260f7363c7bd19c4f0081e7ba96fd3a1255399e0df8959c1eb896": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文明确面向视频流中的对象关系谓词及查询加速，足以证明应用与目标分类的区别。",
+    "supported_features": []
+  }
+}

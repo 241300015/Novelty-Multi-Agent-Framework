@@ -1,0 +1,83 @@
+{
+  "1e59457f28467fae40e0f24699aafeaf5503c358ba5be9b25f8442ccc9ae8bf8": {
+    "grade": "qualified_uncertainty",
+    "reason": "置换增强和辅助识别由摘要支持。块到 token 的线性映射和 Transformer 注意力在该材料范围内未建立。",
+    "supported_features": []
+  },
+  "9698e7637736ab89adf88e4cf8cec30ae63b16a42285a00a027ac13bacf1bafa": {
+    "grade": "theme",
+    "reason": "图块与图像分类是共同主题。所引图块用于置换重组增强，断言未建立分类输入表示的机制相同。",
+    "supported_features": []
+  },
+  "992fecde0f73d969a4f18577a79d4b81aefcc6eabc82a2c31b311a3cc5712eca": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "正文明确将原图分为四块后做置换增强。该段未标注固定块尺寸，图块用于重组训练图像。",
+    "supported_features": []
+  },
+  "9aa9167b73c518c09d12437108a5626cbf9999add282190a0efa59399b59e88a": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读段落确认使用重排图像及 ResNet 卷积特征。未见将图块内容线性投影为输入 token。",
+    "supported_features": []
+  },
+  "9fc8cca3098df930a419dbf9bc962b200e894c3403caef575913de7d279a87ea": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "实验按图像样本设类并计算图像分类损失，可核对图像级输出。该方法采用卷积表征，因此支持尺度而没有支撑完整 V4 关系。",
+    "supported_features": []
+  },
+  "a2dca03027518296a10d6549d3655ea2c6e65d4b09033cd1adb5528d7ef3d81b": {
+    "grade": "contradiction",
+    "reason": "正文确认直接从原图裁取固定尺寸的关键点图块，且示例预设选点数。自适应的是位置，冻结 V1 并未要求规则铺满原图。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "a30fc50002b80f12402753e4d118eacaedd06b579dd99609098cd23a13ab6a62": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持打乱图块的数据增强、辅助识别、特征提取损失和多尺度模块。没有给出图块尺寸或目标 token 处理。",
+    "supported_features": []
+  },
+  "a4ecee33943a2136248193c4731629e394d28a181754cfa3a1d8e243bee5c1f3": {
+    "grade": "accurate_nonfeature",
+    "reason": "铁谱样本量与颗粒尺度确是所读摘要陈述的问题。材料未声称使用目标的块 token 表示。",
+    "supported_features": []
+  },
+  "a7a9087b13f1c63ca5882e45a76f083dd99a8427c11c21adc2c2f3ca3d138d44": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文证实图邻居聚合并讨论图嵌入。所引方法无法证明块 token 的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "a9985935f748ba8d439e2ed1801ebc3431fd1fd93e51ad41c673f0705065398c": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文支持固定尺寸关键点裁块、卷积及图像级分类。用关键点替代规则铺块是位置规则差异，不能据此否认冻结 V1，也不足以声称节点数随图变化。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "c54c5292531d9bcaccec635a2e53272f8e96bd64c1981340ea28947117c211bb": {
+    "grade": "qualified_uncertainty",
+    "reason": "图块经卷积变成图节点属性，证实提取图块特征。该片段没有块内容到输入 token 的线性投影。",
+    "supported_features": []
+  },
+  "d5d61c05ec2bb5d607f0d3eb4e2930423759ca1838b6c9112a8f4c3c013b8927": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "实验用图像级图特征向量和全连接分类器完成二分类及多分类。它覆盖整图输出尺度，分类所用表示与目标不同。",
+    "supported_features": []
+  },
+  "d7b04e949683b54377b24f5b01020577534782a66a912142d812d574ccc2fcf6": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确认卷积及多尺度表征机制。当前证据不能推出目标的块间全局自注意力。",
+    "supported_features": []
+  }
+}

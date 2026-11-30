@@ -1,0 +1,148 @@
+{
+  "0aad127af8093efd33e9b3fce31597b7a8c32224e5c6c7e3c2ab34c08d651927": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确认周期位置表示与邻近点注意力用于空间上下文。摘要层面的图像分类实验没有提供完整视觉架构或输出粒度。",
+    "supported_features": []
+  },
+  "171c83bff601e3c8f4f4ab24b6789ff6c714850f335e87e13dc848af47f3c046": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "背景分类网络给出全帧类别分数。作者的主要处理是计数和位置过滤，仅能有限比较分类输出的尺度。",
+    "supported_features": []
+  },
+  "1aac9e6fe0d4040abf1cf45b04d7b25c00104a72e8d8f4d7575ab5076787e71c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要支持 RBF 学习局部图块分布并配合重建改善分类鲁棒性。图块是可比技术部件，材料未给出固定尺寸及其提取次序。",
+    "supported_features": []
+  },
+  "23f38cc99056e49cc570ede4cecfeac80ec41b2ae4a1a694f412dbe05dbfcc37": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "实验明确由肿瘤图推断每张切片的类别并进一步推断患者分期。切片级标签已有证据，但经后续分类得到，故仅覆盖 V4 的输出尺度。",
+    "supported_features": []
+  },
+  "2b10a994f62df86fe6ba7efe55773bc6ec99a96153fd178e41f0627551f183ba": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者报告地理位置辅助的图像分类任务。提供的读段不足以确认分类单位及具体图像表示。",
+    "supported_features": []
+  },
+  "45661a76315f3d53eb9dc92812311748bea68ad7d1dafad03b44162953c50802": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文证实卷积特征经池化和全连接层预测计数等输出。未证实对独立图块形成线性输入 token。",
+    "supported_features": []
+  },
+  "47238fec564fba8bcfe380851fdde5c521404eb44b00b83414c195975996eed2": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确编码输入是地理坐标与地点特征，未建立对原始图像直接裁取固定像素块。",
+    "supported_features": []
+  },
+  "4fb73ca8f78cdda520e8d1e98ee487e397b9d16e8a9f8a0daddbc990a8127eca": {
+    "grade": "theme",
+    "reason": "文本支持在视频帧中利用对象空间位置进行过滤。断言没有建立与图块间关系建模的技术对应。",
+    "supported_features": []
+  },
+  "520348e15e14b46a5b6b0bc6d3116fbd6557bec645f60ef3ce27ddf65767151a": {
+    "grade": "overstrong",
+    "reason": "方法直接从全切片输入裁取不重叠的固定尺寸像素块。后续按组织面积筛选或对已裁块增强，不影响冻结 V1 的裁块关系。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "57a424874686646e22c11a9fac2990ccdb529310ca5ec0c8e2752dad0d34d564": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持近似过滤与统计聚合查询，现有材料未建立目标的图块、线性投影或块间自注意力。",
+    "supported_features": []
+  },
+  "5df25a0337e6eeba41f5ae0781ac0d89d02c3fa7a7f45d546831cc6873a0a62a": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法确有基于邻近地点的多头聚合，Transformer 仅作位置编码的启发。它未披露图像块的全局自注意力。",
+    "supported_features": []
+  },
+  "6fda0f1bd8525886ebb953ca920385c7f14269b73c1f41116aebfd2b9bcb3803": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者在定位与空间约束处理中使用卷积激活图及网格，无法据此确认块 token 的全局自注意力。",
+    "supported_features": []
+  },
+  "8799decef7dfcc7b74770734e9a88609efdc2655c84bb4ead8c1ae347e1d409f": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确作者任务是视频流上的对象空间关系及其他查询谓词，帧分类只是其借鉴的技术。",
+    "supported_features": []
+  },
+  "a6beedf6656877cf381896b51b5020b8aa03b94e104346e12c1c8b9ddeb07f1b": {
+    "grade": "accurate_nonfeature",
+    "reason": "多尺度位置编码的输入是地理坐标与地点关系。可据此指出它与图块级视觉输入机制的差异。",
+    "supported_features": []
+  },
+  "a84edb72216c9394ff076afe7e005bb9a5643f75972804c42aa1a9f89206c612": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "正文支持以分割模型跨块整合信息。它没有给出 Transformer 全局自注意力机制。",
+    "supported_features": []
+  },
+  "af546e94e710c0b4dfb65ae8409c265d573aa0cad44780ec37a1d97a7f71c89e": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要确认图像分类利用地理位置，未说明削分图像、块 token 化或 Transformer 在该任务的使用方式。",
+    "supported_features": []
+  },
+  "b375358a500577ce7329c54cf3da78fab32ab7908a9262d346f07dde655cf406": {
+    "grade": "theme",
+    "reason": "地理位置辅助分类提供空间信息这一主题重叠。证据未建立图像内空间区域之间的关系运算。",
+    "supported_features": []
+  },
+  "b4e56bad76e021ceaf711ddb5dea8886122fc846a83aedcb947ee1e6a6eecbed": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "原文支持从全切片直接裁块并用分割模型整合上下文。文中还明确根据预测图推断单张切片类别，技术链条依然有别于目标表示。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "c5989eb9310e47899ac78dce2c851828b553516d8516194ce0ad9d4df470b907": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "摘要支持整合邻近图块与全局信息改善切片预测。跨图块上下文可比，实际机制为分割模型。",
+    "supported_features": []
+  },
+  "d9e0695d0d3786da0f96abe4dbad0d4553be20b13d26bb7aa1367172234a2492": {
+    "grade": "qualified_uncertainty",
+    "reason": "固定帧分辨率和输出位置网格有正文依据。两者都不能证明输入切成固定尺寸像素块。",
+    "supported_features": []
+  },
+  "e4d6b4bf956a906f972c8c6cb64fd4919e9541960ec9a29679e402ae3d6a4af6": {
+    "grade": "qualified_uncertainty",
+    "reason": "块分类网络提取中间层特征并按空间位置组成特征图。该证据未建立块内容到输入 token 的线性投影。",
+    "supported_features": []
+  },
+  "e9cf5dfe8e6d1747a4bfbf2feb8bd84ea7f763bc155ab944db3774a1b95bd1ed": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持多尺度表示用于地理位置及空间关系，并分别评估地点类型和地理位置辅助的图像分类。",
+    "supported_features": []
+  },
+  "ed4b9c9e9e82abb1df9062e2f82d080587ea1afc5edaacac83d53aa4fefded6c": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "卷积过滤、计数及定位机制有读段依据。背景的整帧分类可比较输出尺度，所述作者流程未采用目标的表征和推理链。",
+    "supported_features": []
+  },
+  "f3e34464d44f9e6159d864d46309ee0d61b91afe2bf49d122f83f04a45e27c27": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者方法嵌入地理位置及兴趣点，已读证据未给出对图块到输入 token 的线性变换。",
+    "supported_features": []
+  }
+}

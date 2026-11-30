@@ -1,0 +1,127 @@
+{
+  "20f15eeca11ad8d20ef2c70b4844eba5673970ce80b401ec1fc4c675a1e20f1a": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者合并的对象是病历文本和诊断代码的患者表示，证据支持与目标草图损失聚合区分。",
+    "supported_features": []
+  },
+  "2f15f8c0132985768cf7f6a427c9744d82d22db3b85571e4d9c53311660f77d0": {
+    "grade": "qualified_uncertainty",
+    "reason": "引用说明 RGCN 编码诊断代码并用较大的训练批次。该批次没有被描述为独立 SimHash 图草图。",
+    "supported_features": []
+  },
+  "3a532e40ebdf6e8033987d373d717aa83285539b8b6dfe27c28a7509b27fa98a": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要说明输入视图和分类网络，没有基于草图损失的注意力权重、领导节点汇总或同步更新的依据。",
+    "supported_features": []
+  },
+  "3bf7c90685f544655055295db7105324c03e6eaa82b9677fecf66d749e19a1cf": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持流图节点状态迭代、图级聚合及批量训练。这些事实不足以确认独立 SimHash 草图作为训练批次。",
+    "supported_features": []
+  },
+  "3d21943cc1598bf66356abdf6f90e61ae32f88a0c95ca9ba577d1fa34c58a9db": {
+    "grade": "qualified_uncertainty",
+    "reason": "引文论述学习图结构与融合视图，缺少领导节点汇集工作节点损失并跨节点同步更新的证据。",
+    "supported_features": []
+  },
+  "3f6a14f0f9c55b8cf3145a70e37bd992cec8f642f3fdab3b1673f646d20849fd": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持图结构学习和子空间合并的对照。已引方法的融合对象是图结构，不足以说明目标的草图损失聚合。",
+    "supported_features": []
+  },
+  "539873e32ff256743b4c77c5033ea508b5ef52b1b623bd01537312e059a84f5b": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法把节点得分汇成图级向量，并用全连接层融合两种表示。没有用于补偿拓扑缺失的草图损失加权证据。",
+    "supported_features": []
+  },
+  "63dbc80e17a090c3ff7301a62a35c37084e94e2b073474c537f9d0e7e028e5ce": {
+    "grade": "qualified_uncertainty",
+    "reason": "注意力出现在长文本建模的背景讨论。作者的文本编码和双视图对齐未证实用注意力聚合草图损失。",
+    "supported_features": []
+  },
+  "690822ba0416c051b0ab675871234cce8a15baba403a488d2c92aa9d030abcec": {
+    "grade": "qualified_uncertainty",
+    "reason": "材料确认把分类代码本体表示为图并传播节点嵌入。没有领导节点将子图分给工作节点的证据。",
+    "supported_features": []
+  },
+  "6c3d0cd783e35ecd5af84835375b2aea80652917835c9dff956eb58e5ebef17f": {
+    "grade": "theme",
+    "reason": "两项工作都使用图神经网络并组合信息来源。代码与文本对齐没有建立同类的图草图或跨工作节点训练机制。",
+    "supported_features": []
+  },
+  "6c81ddd0804410594026d9e9cb617142d7dbab653077e98d41220e57cd8c4594": {
+    "grade": "qualified_uncertainty",
+    "reason": "交叉熵、Adam 和批量参数都可核对。所引训练说明未建立领导节点对多个工作节点的梯度同步。",
+    "supported_features": []
+  },
+  "74eead4a17cffb6c8c4894bbf8e88fdd873dd7ed635e721674eda3dfa8874062": {
+    "grade": "accurate_nonfeature",
+    "reason": "引用支持调用轨迹、流图与序列表示融合，以及交叉熵和 Adam。所引范围不足以确认目标的四项分布式训练机制。",
+    "supported_features": []
+  },
+  "78d343d94071c28fc962a2af5e54b65b2e8a8de01f9ed2ca31f1a94af912c758": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确将多个图结构学习方法所得的视图，用 Grassmann 流形上的子空间合并进行整合。",
+    "supported_features": []
+  },
+  "80fc52bc853faf1d34ace654c6856b5610ffe295a0397870a2a85f1692e9a4c9": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要交代双视图的处理和对齐，未给出图划分、独立草图、损失注意力或分布式模型更新。",
+    "supported_features": []
+  },
+  "889c67ac7899561a50beec7001385fced8c206f1ddc681ac7fe9be1ec83c2763": {
+    "grade": "qualified_uncertainty",
+    "reason": "训练章节说明联合优化 DCCA 表示及预测损失。现有引用不足以确认工作节点损失汇总或参数跨节点同步。",
+    "supported_features": []
+  },
+  "9037429adfa1b1b3e7eaeb2fe38f7afa72304c7c8cb9b01cf81002940bc40a5e": {
+    "grade": "theme",
+    "reason": "图结构和多来源信息是共同主题。以流形合并候选图结构不能直接证明基于草图的训练机制重合。",
+    "supported_features": []
+  },
+  "b42e85c61269440596a2fe4c0211fc3ba2369978b4118603917e11c9aa567855": {
+    "grade": "accurate_nonfeature",
+    "reason": "研究目标是 Android 应用检测，作者方法并用序列网络与流图网络。所引贡献与查新点的分布式训练框架有明确差别。",
+    "supported_features": []
+  },
+  "b739887da2212a35e82851800f2bc49b165a4adfcae39a080dd1744ea1b49aab": {
+    "grade": "qualified_uncertainty",
+    "reason": "所举结构学习过程是整合不同来源的学习图。没有领导节点将输入图划成子图并下发给工作节点的依据。",
+    "supported_features": []
+  },
+  "b79fe729bd5ca83da887d8bfb8c5eb1116014c7239cb3e4b22bcc70d44bd9d7b": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持从应用入口遍历形成子图并以组件通信连接。没有由领导节点划分并指派子图用于分布式训练的证据。",
+    "supported_features": []
+  },
+  "cde54807d6199b6a1c226376252fbbe9e3c079e00cfff9263021a20ddac35935": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确用图网络编码诊断代码、用 Bi-LSTM 编码临床文本，并通过 DCCA 对齐表示。推理可仅使用文本表示。",
+    "supported_features": []
+  },
+  "d092aeab894da56e2fc3adf0e3c99fe7aed8ded90cde848dafd0dbf7e5e5531d": {
+    "grade": "qualified_uncertainty",
+    "reason": "结构学习产生多个候选图的事实，无法用于确认用独立 SimHash 生成草图及以草图为训练批次。",
+    "supported_features": []
+  },
+  "d4cd46a14552ea91807146fa1aadfdb4fc2aeb7fde242e0ffa90641793e340c1": {
+    "grade": "accurate_nonfeature",
+    "reason": "已引贡献支持以 Grassmann 子空间合并学习图结构，相关工作也可定位。对分布式训练、草图和损失加权只可保留未知。",
+    "supported_features": []
+  },
+  "e355a7426c3c53efee6b2ca0b59936087730a93c01a714e2b78460668e92237c": {
+    "grade": "theme",
+    "reason": "共同采用 GNN 和多来源信息成立。该文的调用序列与流图双视图无法建立图草图训练或分布式聚合的重合。",
+    "supported_features": []
+  },
+  "fbfb186a438bd2e521a2668d258e802ef4a7d3cf49c68ba7aa8369c9b077f05c": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确把调用轨迹的时序特征交给 BiLSTM，把轨迹与组件通信组成的流图交给 GNN，支持文献的检测方法描述。",
+    "supported_features": []
+  },
+  "fc2dfa968283185a2b740d63b552c8cb620303799d0b0a2feac464a2f0726687": {
+    "grade": "qualified_uncertainty",
+    "reason": "注意力相似度是引用到的结构学习方法中用于节点或边的机制，没有建立作者用草图损失补偿被略去的拓扑。",
+    "supported_features": []
+  }
+}

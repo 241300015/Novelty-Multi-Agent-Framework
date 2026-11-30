@@ -1,0 +1,153 @@
+{
+  "082232980e8c63e06720dce8b194b8b8a4a3bcbd605879ad6d4661559ca75b97": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要说明块级输入及分类器比较，没有披露 Transformer、线性 token 投影或全局自注意力。",
+    "supported_features": []
+  },
+  "2826e77ea41c950ad348f702e135af570b80ee8588d7498e5c7c71a7bce09860": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要既说明生成低维向量，也明确将该向量用于二分类和多分类图像类别。若把两者的区别归为有无整图分类，超出证据；表征方式才有区别。",
+    "supported_features": []
+  },
+  "478fe99a7e088e7b4a30250db7b84b2c9933400069911a0f16be9ac66c24f699": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "引文明确源文使用简单 CNN 给像素赋建成区类别。它与给定查新点中的整图类别及补丁关系架构不同。",
+    "supported_features": []
+  },
+  "538f6c03d5c4301e3c24794abdee0bcd7103dd1f007aa9511014390ed2e2b5ac": {
+    "grade": "overstrong",
+    "partial_features": [],
+    "reason": "原文证实以中心像素邻域为输入进行像素分类。类别得分与分类图没有提供整图类别，甚至不足以支持 V4 的任务部分。",
+    "supported_features": []
+  },
+  "5a779dc982e80c2bccd98d870a33ba0c99a04a8d691fe4204c77b1ae6faaf2ef": {
+    "grade": "submechanism",
+    "partial_features": [],
+    "reason": "正文明确从输入影像用固定尺寸窗口抽取邻域块。V1 允许这种裁块，覆盖整幅输入的无重叠铺网并非该特征的必要条件。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "5c3b5d8c9247addac4505a006de33d0f76c0b5979eb72fc19626b04ccc701781": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "双方都用图像数据执行分类类任务。源文给像素赋类别，与以目标表征完成整图分类只具有主题联系。",
+    "supported_features": []
+  },
+  "684afc074c9d57b38c3ce911a1185073505dfba301a4b4796cf414fde62b2fea": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文确证对各块的预测做最大池化得到整幅路面图像的二元标签。分类依赖独立 CNN 预测，未使用目标的全局补丁 token 表征，只支持任务部分。",
+    "supported_features": []
+  },
+  "74e44e74718bf41775dffd73e98dc69f3d052939d82f88ad13bc2e45fe8bf529": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要证实将图像块代替单像素输入 SVM 和 NN，并与 2D-CNN 比较。可以确认采用图像块作为输入，所引段没有给出裁块尺寸。",
+    "supported_features": []
+  },
+  "8d33e3e0e5b1620462a123b3290c8ec6039bda424bdb8c8678a14aa630e440aa": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要支持 Sentinel-2 全球复合影像上的 10 米精度建成区自动逐像素分类和制图。",
+    "supported_features": []
+  },
+  "97a8611f426eeed92a7b7bdbfc82addca453157ea06e33ea12625129c6cb113b": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "所给摘要支持 CNN 像素分类、全球制图与外部验证。保留理由对裁块、投影、注意力和整图分类的范围限定准确。",
+    "supported_features": []
+  },
+  "9bbe37dfa9e2c0b8660cd053e3f6860a9e6f7178876e781d0fbf210b7e4597fb": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引正文说明卷积、池化、展平及分类层，也支持用块内像素作为 SVM 或 NN 输入。未确证块到 token 的线性投影。",
+    "supported_features": []
+  },
+  "b4f2051382745a96f0916842e4559187473eb60fbe46b91ce072546511ae153f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "原文明确描述关键点自适应邻域块、卷积与混合图嵌入，并报告图像分类。可覆盖图像块使用和整图任务，尺寸与目标表征未确证。",
+    "supported_features": []
+  },
+  "b8a515360e939439772e801fb8dc616435b244b8ba0984b5f09bb262523d9a6f": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "图像块驱动的 SVM、NN 和 CNN 比较有据。给定查新点中的投影、注意力及整图分类是不同的流程。",
+    "supported_features": []
+  },
+  "be74ee3a18a07aa6014a0b19dd5f3011229d9e313d2d8224c2764f3d68dccfb4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者将亮度校正后的像素图固定裁为 300×300 的块，再池化块标签输出整图类别。直接像素裁块在所述实现下成立，V4 只覆盖分类任务。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "bedf45b9fbdace0a405cbd0ab843c1282cb6c0ebcc82525b0c8db2a2d87e3858": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引图像块运算说明卷积和池化。它没有证实目标的全局补丁注意力，保留判断有据。",
+    "supported_features": []
+  },
+  "c032d317ff2421bf9ce642e63c9f936d5abc0aea09105aab2bf51ce666ee7ad7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "引文支持将输入影像中的图像块供分类器使用。裁块尺寸及其方式无法单靠摘要确证。",
+    "supported_features": []
+  },
+  "ccb12a3f2f323b9bd5285ac15adbb419de3e52f062154209ba9e8f098baae093": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要确证建成区逐像素预测。对另外的整图预测任务缺少证据，保留判断有据。",
+    "supported_features": []
+  },
+  "d86d8be2da2935534030b46f404506a5fe8791f1fe14936109b2a9b5a88581ae": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引像素分类摘要未交代输入裁块尺寸或生成方式，故不足以判定 V1。",
+    "supported_features": []
+  },
+  "e553e82a91abbed90d0b773e05cd04ecfba4d574ce75a5fc6e444034abde2147": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要只确认 CNN 像素分类框架，未提供块到 token 的线性投影证据。",
+    "supported_features": []
+  },
+  "ea134546a0e33956c2ffcace8b25f3d1b77e157b0fecd47f203db0aad1e23112": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "引用未披露全局 Transformer 自注意力，也不足以确定是否存在未讨论的其他机制。",
+    "supported_features": []
+  },
+  "eb58d4ec2499cec429dede76d24969629d30d6bfff5e002706a48481fda90a48": {
+    "grade": "submechanism",
+    "partial_features": [],
+    "reason": "正文确证从原始输入取固定尺寸的像素邻域块。模型给中心像素赋类，所引材料未确证整图输出、线性 token 或全局关系。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "f886303821590689e062d4a4d16ee5f2ee3b331b5eacc26b5e63e5bef2e4a4ce": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引正文把裁块提供给基于 EfficientNet 的推断网络。依据不足以确认将块内容线性投影成 token 的机制。",
+    "supported_features": []
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "3919f71644b3256ac0547e401e908d58c178e1a81a117a5c58cf5ab99e6ee0a8": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "七类铁谱图像和实验确证整图分类任务。分类采用卷积式框架，所引材料未确证用目标的补丁 token 表征整图分类，因而只能覆盖任务一层。",
+    "supported_features": []
+  },
+  "490900ab6283b14680fdc686dad26b43841da4770f5fa1a6341b1b2953d3ace8": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要支持用图像块置换扩增数据、增加置换辅助任务、减少特征冗余及处理尺度变化。仅凭这两段无法确认目标输入表征。",
+    "supported_features": []
+  },
+  "5cbcdc17aabdf7238f755cdc26ff073e5b012c8d1fc602f1017c951d25f67129": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "原文支持图像分类这一共同任务。主张只说明任务相关，未提出共同的分类表征或运算机制。",
+    "supported_features": []
+  },
+  "6dc08bf02064ed0d688e015f76ee1ec79c20075c5789bf2176915bffc8bb2c53": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "所述决策模块直接输出逐像素篡改掩码。原文明确支持该模块的输出与目标整图分类输出有别，不涉及其他潜在用途。",
+    "supported_features": []
+  },
+  "7e2667dfb699bc59ca7b0ad25d1ac61f4eefa59331ee108872b72821f320b10b": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "跨段材料分别证实非局部像素传播、局部注意力和带卷积的图像分类等局部做法，没有确证目标的完整架构。综合裁定严格限于已读证据。",
+    "supported_features": []
+  },
+  "950abdd28195f7f9addba0f1fc40525320e3659ab45159a6006023ae2daa216b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "局部注意力在特征图上逐层传播并扩大上下文，能作注意力关系建模的局部对照。定位掩码和全局补丁 token 分类是不同的披露。",
+    "supported_features": []
+  },
+  "c471e0519269ff8c9d5363ad47b8681bc980056120ea9c754c543211a9b36599": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "正文支持 ResNet18 基线、多尺度池化和深度可分离卷积。已读内容未给出 Transformer 的全局补丁注意力。",
+    "supported_features": []
+  },
+  "c67ee4c46ffb0cd6c2bc2c5785e9d3da75a30b4bbbb876b5091b4cf93e50180e": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "正文支持重新排列块和卷积提取特征。材料不足以判定将原图块直接投影为 token。",
+    "supported_features": []
+  },
+  "f1f9f939f24954446d69bded45486e672b6ebb73775ffa7d009535348462e3a7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "正文确证直接分割原图用于置换增强及整图分类任务。部分技术相似，只覆盖分块操作和任务层面，分类使用卷积特征。",
+    "supported_features": []
+  },
+  "f992e2ee21beea20be25e85f065cf1fef729e51b0ca3b290ced70d013b25c026": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "正文明确操作是将原图分成四块并进行置换。分块的正面证据限于数据增强，未确立固定尺寸的分类输入块。",
+    "supported_features": []
+  },
+  "fbdd89ea7deede6d8cf6062e8704de8bac0989b764be11622f301facbe9ea158": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要支持对所披露技术的概述。差异判断明确限于所给段落，这些段落没有给出块到 token 的线性投影或全局 Transformer 注意力。",
+    "supported_features": []
+  }
+}

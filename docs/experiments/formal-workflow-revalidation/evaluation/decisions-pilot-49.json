@@ -1,0 +1,146 @@
+{
+  "04c0a8570876b16c59c7a281c81f3baaebd6da6d62cc778bd9958702074fa484": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "方法和实验支持受位置掩码约束的整图活动分类。目标所述固定图块表示与 Transformer 关系没有引文证据。",
+    "supported_features": []
+  },
+  "14e8657a0ba20b3e37c02dfcf3ed5b1da45586fa296e5e8818e9454d9466d07f": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引摘要介绍通道注意力和实验，没有建立图块间的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "1991daa7f6105c55ac23aeecb89e5f3ecbe4c5fc4636ab4770a8adb7a60500f6": {
+    "grade": "accurate_nonfeature",
+    "reason": "全局平均池化和可训练的全连接层在已有 CNN 裁块特征上产生重加权。所述运算和直接线性编码输入图块有别。",
+    "supported_features": []
+  },
+  "20432b8ba10c1b5cc942b60b52272f4c3f6d53b77afbcdcf7de71dfe02992ec2": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者所述标签确实对应整张图像。完整 V4 还要求使用目标表示，此处依赖裁块 CNN 与其汇总。",
+    "supported_features": []
+  },
+  "23594c5043f779c1e9462b2daf5462674ac2ae90891dc676dcdb6c01d57e509d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "全连接注意力层变换裁块权重并将其应用于 CNN 特征。证据支持图块间交互的部分机制。",
+    "supported_features": []
+  },
+  "26a4daba6ed4c86ee6a3fc91c29cd65126a7c82a53d5725c56b128ad4f6735f0": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文明确 SqueezeNet 使用类别激活图、全局平均池化和交叉熵输出活动类别。这只满足 V4 的分类部分。",
+    "supported_features": []
+  },
+  "32ab992e0a5c28c871e12864f8d39e4ca4fa432fb15a53e2358a1d575c10e8fb": {
+    "grade": "qualified_uncertainty",
+    "reason": "FSA 损失在训练时约束类别激活图以突出指定区域。引用没有 Transformer 的图块间关系证据。",
+    "supported_features": []
+  },
+  "37f635e1044dee5c79ce53a3ad09f0087275ba9564dd2ed1fc255c9fce449084": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "作者确实学习重叠裁块间的加权关系，并用于整张皮肤镜图像的分类；引用也支持按标签取得方式对损失加权。",
+    "supported_features": []
+  },
+  "5f39c4a757116bc15aec5c02bde14fc84a079e4fea437a68fe9b8f8aa405fd65": {
+    "grade": "unknown",
+    "reason": "该条没有可核对的实际引用，无法独立确认输入特征图与原图固定切块之间的区别。",
+    "supported_features": []
+  },
+  "6d13c84ae506252490ee5640304613fee5a95d16dc97dc72867ef575e0282254": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文明确将损失加权与皮肤镜样本类别失衡联系，并使用诊断标签取得方式。该应用和训练策略的区分有据。",
+    "supported_features": []
+  },
+  "778d6113866584e6ca9dc111fbe7457bca78e4312aaf83c7f41812716774276c": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者定义领域掩码约束，引导网络关注特定空间位置。所引方法和图块注意力的差异可以具体核对。",
+    "supported_features": []
+  },
+  "857c9a6d54a5a1ffefef8d19f0c18ce24a424c064e0ecdaf2b582a5a33246b4c": {
+    "grade": "full_support",
+    "reason": "Multi-Crop 明示从输入图直接裁出统一模型输入尺寸的块，未为这一步先缩放图像。裁块可重叠，仍满足 V1。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "87b9c03c12919f7ef22c52498f36c578882bd14d79ac83f8e98255e1ae04f6ef": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "可训练层按其他裁块的信息重加权裁块特征，用于图像级病灶分类。裁块间交互采用全连接权重变换。",
+    "supported_features": []
+  },
+  "9396ce3ecabacde4e42b686e9a1fd8d1f4ae30e778eeec772f406dc2e133a818": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文说明作者用类别激活图和位置掩码。其他工作中隐藏图块的讨论不能确认该方法存在原图固定切块。",
+    "supported_features": []
+  },
+  "93e94f361d610a8e2d3ad3fefabb54fd668442e4bd574685cab6665a49307979": {
+    "grade": "accurate_nonfeature",
+    "reason": "引文支持 LCT 的处理对象为各通道的全局上下文，公开摘录没有目标的图块序列编码。",
+    "supported_features": []
+  },
+  "971b877ca389fe3f3bc5c0c436f415d62d1be9dbb6520410ab181ddadc5000d0": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要支持用区域响应约束叠加图像分类损失，并输出驾驶员脚部活动类别。所证实的重合限于整图类别预测。",
+    "supported_features": []
+  },
+  "a337e05489fdb2117c339bffe1846ae12edd1383ce97e019684fbfb4607764a2": {
+    "grade": "qualified_uncertainty",
+    "reason": "证据说明 SqueezeNet 与空间注意掩码的作用。未确认从原图块线性形成 token。",
+    "supported_features": []
+  },
+  "a9ad578efb93e580372d245daa361da2116e1381fc6832863d7cc055ef1a2587": {
+    "grade": "unknown",
+    "reason": "该条无可核对的引用锚点，无法独立确认 CNN 裁块处理与线性 token 映射的范围。",
+    "supported_features": []
+  },
+  "d07d4ffc260c3d62854e5546a682e000ee80efd85b5795876fef67d9e01faf0c": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持轻量逐通道线性上下文变换及通道依赖，用在分类、检测和分割。技术贡献属于通道级处理。",
+    "supported_features": []
+  },
+  "db9c43b5a6f683d081727c4c5aebf0007b5b976315d1a1ec45463a3c082c8bba": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "方法明确按标准输入尺寸从图像直接取块，随后学习裁块权重并做图像级预测。图块关系和分类采用 CNN 裁块表示。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "ef859f06417f5e039b02a964ad81c39ffd036a1449189946f9be70945cc0f03c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者让输出类别依赖图像中脚部的位置并完成整图分类。证据只支持区域引导和分类，不涉及图块间关系算子。",
+    "supported_features": []
+  },
+  "f20e01136e7e8b30630090b0562e2f576160ba748890c7fc45c3d20d41db4c8c": {
+    "grade": "theme",
+    "reason": "两项工作都将上下文用于图像分类。LCT 证据在通道间依赖，无法建立目标的区域之间关系机制。",
+    "supported_features": []
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "062fb72487b35d480f228859475e6fd17eecb9f0f886d16a6d2e4ee00f3c9aee": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文明确在卷积特征图之上换用输出层，能够区分输出头设计与目标的输入图块投影。",
+    "supported_features": []
+  },
+  "0a53be48a56ba73ac44886762881f0543dcd874b5cffa83fa7ed9ae52483c1cd": {
+    "grade": "theme",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "空间位置与整图输出可作任务比较，断言未建立目标的图块表征和交互机制。",
+    "supported_features": []
+  },
+  "0d64f8225a85eb3ba2862bd4100f69eb24d611bbb30cb53ab4eb478cebba4f53": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "随附读段确认从高光谱输入图像裁取以像素为中心的立方体，未给出所称尺寸。冻结 V1 没有整图铺块要求，证据不足以判矛盾。",
+    "supported_features": []
+  },
+  "108dd94add772ca89ad1469808b8d3cba0cbf04d04b2a4764fbb8aa7f9c0cf45": {
+    "grade": "unknown",
+    "reason": "这条判断没有绑定可审阅的原文，无法复核其所称正文或目标特征。",
+    "supported_features": []
+  },
+  "24b4e42a2afccf686109ebd7f49197f5ae6b6dae79c85b057ed2cdebca6df425": {
+    "grade": "unknown",
+    "reason": "该记录缺少已绑定读段，无法复核卷积特征与线性 token 投影的判断。",
+    "supported_features": []
+  },
+  "27822c0d35e903242d2a691314606282a060e0fda10dbed79a1c9a4de4c46985": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持两路分数融合。所引范围未建立整幅影像仅产生一个类别。",
+    "supported_features": []
+  },
+  "2d4eb27cf0d3e87b7b50411c031fa603b98f4d833a9cf7c73b7b4fef560dacdf": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要支持以空间注意力输出层代替池化和全连接输出，并辅以自监督与自蒸馏。分类输出可比，使用卷积特征图。",
+    "supported_features": []
+  },
+  "38f0888066354ad9b6862e49d896ef13ae4d65c2a9988e6204e85ab1e001b545": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "保留理由关于像素级目标、立方体和双分支有证据。所引片段未给出该固定尺寸，冻结 V1 也未要求铺满整图，因此不支持其中的排除。",
+    "supported_features": []
+  },
+  "44bb9c4171ef83e0fcb2f487ddc7607239e5993f85676ca5be18184ad1b5e0ef": {
+    "grade": "theme",
+    "reason": "空间位置影响分类是可证的共同主题，断言未建立同样的图块交互和输出粒度。",
+    "supported_features": []
+  },
+  "50d5aae39e24d908791843336c0cef350c847f228fd97379f51be76e5afd839d": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持卷积处理及通道、空间权重，未建立图块间的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "74f0967eb3d495c93613464f60177ea21850ed5720fa96067fe951964aba62b5": {
+    "grade": "overstrong",
+    "reason": "正文说明按中心像素及其窗口预测类别。类别分数并不支持 V4 所需的整图单位或目标表征。",
+    "supported_features": []
+  },
+  "91e737193c154b0716d2ba92629512cdfc8ea509edd6d4d2683b897c3238e777": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文把分类概率明确关联到目标像素。这一输出单位与目标整图分类不同。",
+    "supported_features": []
+  },
+  "9acf3af8c0c89ff6efbd1fbe25b1084716d2088be367eb05e09c43c0cb092ee6": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文给出按空间权重求和产生图像类别分数的公式，并报告整图分类。使用卷积表示，仅支持输出尺度。",
+    "supported_features": []
+  },
+  "9b1af8b5c95bafec6b8e3470c8c9d17a4ee75bc4ec85584807639fb5c13954fc": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引注意力掩码对空间分类分数选择性汇总。目标关注图块输入之间的自注意力，计算对象有具体差异。",
+    "supported_features": []
+  },
+  "9da35b9e157bed598ac92c52fd3c27e7eb91ad7bcb178181932491a81f8ac15e": {
+    "grade": "qualified_uncertainty",
+    "reason": "重标定卷积特征由原文确认，未确立图块到输入 token 的线性投影。",
+    "supported_features": []
+  },
+  "b260c5ade05c998479c961d2115d611b5feb4d7ba12a2e603f1ee337059165f3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要明确比较图块输入的 SVM、神经网络和 2D-CNN，并使用两类遥感数据。图块尺寸与后续表征未交代。",
+    "supported_features": []
+  },
+  "b8d7740ba15554ba72ad75ffd82e8078c1b8bcceb90cd5d088a78aeb116b0249": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文披露卷积与池化，未建立以 Transformer 全局自注意力建模图块 token 关系。",
+    "supported_features": []
+  },
+  "bf3e583822fd8b34342f665fd32bb6036273c95e4228428fd776957c4d5d5e58": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "图块作为分类器的输入这一机制由摘要支持。所引范围缺少固定块尺寸且不能据此确认整图分类。",
+    "supported_features": []
+  },
+  "df5083bf569848668f9a87a3a50f56c9e3290915c692fc1f7b6e3e02654a995f": {
+    "grade": "unknown",
+    "reason": "该记录没有来源锚点，无法复核是否检查了原图固定裁块。",
+    "supported_features": []
+  },
+  "e0e1ed20d1f8ae69429b1a5963802b8f4cd8e31476c80af4385aef9369a099ac": {
+    "grade": "qualified_uncertainty",
+    "reason": "读段证实块像素输入及全连接分类链。没有证据确认对块内容直接线性映射成输入 token。",
+    "supported_features": []
+  },
+  "e48244f09618e905c391b419f7c092d825f37d982471177a5cb2f73178dc9b16": {
+    "grade": "accurate_nonfeature",
+    "reason": "两类卷积注意力分支由摘要确认，与目标以视觉 token 建模块间关系的技术对象不同。",
+    "supported_features": []
+  },
+  "ee95c7c0d51d920b28167b00377970916934c50136d1a521d0da8dcfb39ce481": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确两个注意力 CNN 分支分别处理光谱及空间信息，并由自适应加权汇总结果。",
+    "supported_features": []
+  },
+  "f54a1fc3d1ac48e58f0e3a2a3927ffde56775670d95772a8b2f3d092592a527d": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确遥感分类和图块输入，与用图块关系预测整图类别的目标在任务细节上有别。",
+    "supported_features": []
+  },
+  "f7157ff14c1f03e86ad4c84e177f5d3d767d518fe5126afc5d6567c38224b617": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文支持空间分数与权重图及 CIFAR 和 ImageNet 分类，建立整图级输出。实际表示来自卷积特征图。",
+    "supported_features": []
+  }
+}

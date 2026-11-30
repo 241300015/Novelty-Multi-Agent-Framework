@@ -1,0 +1,152 @@
+{
+  "0ed0cd9f2cf25d73412d4d27713f33092fafde75e4178479c3a4effb1362a4f5": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文确证以所有图块的标签最大池化得出每张影像的二分类结果。其具体卷积及池化链与目标表示不同。",
+    "supported_features": []
+  },
+  "3313024c15f481a195f63acb83e8a52cac8888c6b1edf740fb466c3d357623b8": {
+    "grade": "overstrong",
+    "reason": "摘要与方法明确以病理图块训练或评估，材料未展示单张全切片的单一类别或目标表示。一般图块分类不覆盖 V4。",
+    "supported_features": []
+  },
+  "369c14fb9e5ea168efbe1ff166358640a9eea43008fc3c8b9fb183f6529a8f46": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "固定窗口从输入图像直接裁块的关系已建立。独立的 RBF 重建及卷积分类支持整图单位，但不是目标表征。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "4018bf03ba0d46c551c0cddfbce959bbc5da5dd9c7d2b18193449cb962ccd895": {
+    "grade": "theme",
+    "reason": "图块与图像分类是共同主题。断言没有指明共享的分类输入表示或注意力机制。",
+    "supported_features": []
+  },
+  "55c9af4864f2e562537ae1688daab77acdb265e3827bac7459f78e3c6a571073": {
+    "grade": "theme",
+    "reason": "共同点是广义图像分类，断言只给出用途，没有建立技术操作对应。",
+    "supported_features": []
+  },
+  "583242144e7f6d2b011b4e50d245b637c6ac235c81d60f5ac660fee79a622f28": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文支持用图像级监督训练路面图块预测。它未给出线性 token 嵌入或 Transformer 全局自注意力依据。",
+    "supported_features": []
+  },
+  "71f7c79c7c516fe952112997212efcef56e5a3291bcf9f5c994042ed7383399b": {
+    "grade": "overstrong",
+    "reason": "正文明确将固定窗口直接滑过输入图像取得各块。窗口可重叠仍满足冻结 V1，证据已给出原输入与裁块的直接联系。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "739ec47ff76d0fb2f1daf72081e8245c38ed263090be43f1af2a8eaf16801c2d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要支持从小图块学习分布并重建输入，以比较局部图像表示。材料没有给出固定的窗口尺寸或完整输入表征。",
+    "supported_features": []
+  },
+  "75d3c986a55b18a5278387a228eaec3ae9b978d22b88ad99f500fda7b0a00f7c": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "正文确认固定块及整图输出，同时明确先做亮度均衡，输出来自图块标签池化。支持范围限于固定维度与整图粒度。",
+    "supported_features": []
+  },
+  "7cddbb8147b1976bfd1bd474c6cde9f875a1bc8fdf28cd41b83821fbdc1f7223": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "方法把重建后的图像交给 CNN，实验用图像类别评价。整图级输出可比较，但分类所用表示来自重建及卷积。",
+    "supported_features": []
+  },
+  "7d4940312bf765b29532d0d2ebaa0673e7fdba2ea7a49f4dbc8af3d40a8c28ef": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持在 VGG 中加入类别层次并测试组织病理多类别诊断，还报告相对于平面分类模型的改进。",
+    "supported_features": []
+  },
+  "8fc839de5f192060f4e5063a64743deed6d491a8e85f77837577406544c83650": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要支持利用图像级标签迭代推断路面图块标签。这确认具体的图块运算，所引范围未给出固定大小与裁取次序。",
+    "supported_features": []
+  },
+  "a8205efbe960298d0b9f63aded99fe95b7cf78d9518ac47de1daa93e4c007a49": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确报告构建路面病害数据集，这是可确认的具体贡献，不涉及目标模型的结构。",
+    "supported_features": []
+  },
+  "aa9921117962bb82e8cac5bbb6e4f8eb4d49bfdbfa3d8aa21dccf42ba4c8d77f": {
+    "grade": "overstrong",
+    "reason": "正文明确由全切片滑窗取得固定块后缩放，支持 V1。作者评价图块分类，未建立整张切片分类或目标块表示。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "b279d434f13515c93ba38c3b6212450a194abe079bea8b76692ad454c7a631a2": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持各块经 EfficientNet-B3 预测标签，未建立到输入 token 的线性投影。",
+    "supported_features": []
+  },
+  "bde8b8221327c86315d3d24cd7f43fec7a223c618abfbcc2f464806bfa1c80db": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持卷积分类与图块缩放处理。缺少把原图块线性投影为输入 token 的证据。",
+    "supported_features": []
+  },
+  "be6005318963804b170890cc265cff89e9c7a10a2c7d5395c090bd69ab63f603": {
+    "grade": "qualified_uncertainty",
+    "reason": "层次卷积分支由正文确认，未建立各输入图块之间的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "c92ba7bca6aaf8b4ebe3e3b60f61c9d7ac977114c141d6f0e6bceae8389a5e03": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确对块计算 RBF 匹配分数。所引处理未建立从块内容直接线性投影为输入 token。",
+    "supported_features": []
+  },
+  "cd133ec74e246875a55c4125d0102d11caee1504b16102c0af7d39b92840c45f": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "固定 300×300 的不重叠裁块有据。正文明确先做 CLAHE，原输入未经转换的直接裁块关系尚未达到。",
+    "supported_features": []
+  },
+  "dfeee9e39d88e6a8bb2cd23551777ccae4cde06ee74c5e4b7ef8a411e5e99f1e": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者的目标是图像分类的鲁棒性，所引方法用图块密度和重建处理输入。未给出图块 Transformer 的证据。",
+    "supported_features": []
+  },
+  "e9626e99068d498ecf7e36cc83fff7f9ef4bb166f7406e92b37669bac0f3a206": {
+    "grade": "overstrong",
+    "reason": "全切片即该实验的高分辨率输入。所引文明确在其上滑窗取得固定块，后续缩放不改变初始裁取关系。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "ef3204c214de0ae99550449e141faabcbed7b6d3d7671291fffa54264d0db2e8": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要提及从全切片得到的评估图块，但没有说明裁取尺寸或投影与注意力机制。",
+    "supported_features": []
+  },
+  "f2c3675fa36879d1427e1f4a453ee4d49d4e9360100435b276dbde717849b6c1": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持 RBF 与重建模块接入卷积分类器，未披露图块间的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "f312bf46be4d437e76cdf4dbacee2de47fe4e84dac6a1b9791b18a2b7a934e85": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文明确卷积标签推断和最大池化。缺少图块间全局自注意力，通过同一片段也无法评价未读内容。",
+    "supported_features": []
+  }
+}

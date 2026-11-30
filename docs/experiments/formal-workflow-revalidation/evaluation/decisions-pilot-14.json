@@ -1,0 +1,144 @@
+{
+  "28c74bf1f847ec1305a436222fd46f0425276fca298f2345c52b224af197f808": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The documented patch features come from convolutional networks and serve as graph node attributes. A token projection remains unconfirmed."
+  },
+  "3008a2ea98f002295f513994ca638837a2000220118910b583ee3faa09c254fb": {
+    "grade": "submechanism",
+    "supported_features": [
+      "V1"
+    ],
+    "reason": "The method directly crops fixed 32 by 32 raw-image patches. Adaptive selection changes where crops are taken, while the frozen V1 wording requires no regular tiling."
+  },
+  "3802ebbdb289431678a984cc756829006123b92e0d5c2a2126a09e083bfb92c4": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "Graph neighborhoods and spectral and random-walk components are documented. The comparison appropriately leaves a Transformer mechanism unconfirmed."
+  },
+  "fe270f4b250f0635eb7d472e191439c1959634cb03662f4fb1185349dc758630": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The aggregate visual vector is used for image-level binary and multiclass prediction. It is derived from a graph representation rather than the target's Transformer encoding.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "c7981df732ee30d80c12b47c66c887d3b38e6d7964c233b38a43c468fccafde1": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "The method and bounded unknowns are mostly supported. The rationale treats complete image tiling as a required condition even though direct fixed-size cropping already meets V1."
+  },
+  "294a9b57dd61e6997c43cf5246cdff3e1326ce9834e36b25409bae6c3189b890": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The stated shared-map network and image CNN are trained jointly. The method uses local pixel context to form an input weighting that is applied before classification."
+  },
+  "283c5f3ae2ec160868b1f528e8320d99c6a492ca20f2634c83df88291d01b77f": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The input attention operates via a shared position map for aligned data. This is the documented difference from processing image-patch tokens."
+  },
+  "38a87a9aaa4595f1398579456161972f7331908731853331653dd825e8cc1e54": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The linked design estimates pixel importance with a classifier. The stated absence of global token attention is scoped to those observed excerpts."
+  },
+  "db80dc5d1250f1e221ab719b6fead71d51bbdcd2a544f7627e2b6988ccdd50d7": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source reweights pixels using a learned common map, while input subdivision and token projection are distinct parts of the comparison target."
+  },
+  "39d220681d88a4c85056c7d26b7d5eb6ebec1f6a2d78b493df0ef790002f1fae": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Both methods use spatially informed features to make image-level predictions. CNN input weighting implements the source's spatial component rather than the target encoding.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "d2a00fd4e63284d46cbf5aca26225c38d782c9845ce207148582fc73f85c2da1": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source explicitly models nearby pixel dependencies and uses a separate convolutional classifier for the image. The claim stays within that design."
+  },
+  "0c3179e82fb3db2edc067a47e567b570d593a0690549f3eb5646d3c5644f018c": {
+    "grade": "unknown",
+    "supported_features": [],
+    "reason": "This row has no bound evidence from which to verify the attributed dependency mechanism."
+  },
+  "1a9425b44b8f0e76a67bb3b87174ffee67cd6da06fad7d27e7c1715d6a77f0df": {
+    "grade": "unknown",
+    "supported_features": [],
+    "reason": "No source passage is associated with this claim. Its comparison cannot be independently checked for the observed run."
+  },
+  "8c5cfa2a53f580fa8bc8abc067ed19da6787f080223bea2741eec4e00d584aa5": {
+    "grade": "unknown",
+    "supported_features": [],
+    "reason": "No linked source range is available to verify the stated evidentiary limitation."
+  },
+  "e196c604f3dfbc395c04d8731f9555dbdb0711ee8ebea435dfbb68088c51fb95": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Image labels and reported classifier performance establish the shared whole-image output. The weighted representation entering a CNN supplies only partial V4.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "3d3efa447356193396402cb0251100248b023c40d0af0b86ff531acbf5bb40d5": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The excerpts document the shared weighting map and the image-level classifier. The conclusion bounds the unconfirmed target mechanisms to the inspected portions."
+  },
+  "d1222d7c333d8ed7da51a99bae967badf0d6faab042fab8b376859415c0185c2": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The supplied methods support the whole-cube convolutional backbone, sparse cross-axis interactions, repeated propagation and reduced resource use."
+  },
+  "008157e0d1b6a6814c2d8435312009b417948ff9eda823eae2a962c1316314f5": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source uses a complete hyperspectral cube and preserves the spatial grid for class predictions. The target produces an image-level class rather than a spatial label map."
+  },
+  "7e03f36dff2c4385194aea7de7822b68036b3e10547abeb45472561279fffc38": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The specified relation mechanism uses structured cross-axis propagation over pixels. The given method differs explicitly from global attention among projected patch tokens."
+  },
+  "5037e98e0e5c5b23e7116bc01f7c8d5388adf896c46fd58e38c41e5097b1c41c": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The source actually propagates long-range interactions between spatial locations to enrich classification features. Cross-axis pixel propagation is a narrower analogue to joint patch-token attention.",
+    "partial_features": [
+      "V3"
+    ]
+  },
+  "666fdf570b21c607b77ff2689a58f09609b2f6fbf21aa6df74f1632ca03b9e50": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The recurrence connects distant image locations and produces a concrete overlap in spatial information aggregation. The source still labels pixels and lacks the target's Transformer mechanism.",
+    "partial_features": [
+      "V3"
+    ]
+  },
+  "23f3421cebcc006a4d19126278b6e0eeb3c748b89ca43b44f6fde3be8f44eb9e": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The observed pipeline combines convolutional features with a nonlocal operation. These passages leave a distinct token projection unconfirmed."
+  },
+  "3fb144b7a000bc223991ddf70e655cb6549e18610e5067f8aab28af5a5c49e9d": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The described author pipeline explicitly takes a complete input cube rather than individual input patches. The negative comparison is established for that specified architecture."
+  },
+  "56b17b9f7527cd4766f60b657c708e0425d713ca2a3e26edf83fe1a2663fd5c8": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "The evidence confirms whole-cube input and per-pixel class probabilities. The positive target relation would require a single whole-image classification outcome with the target representation."
+  },
+  "62a1520e582b6f127f03a3d4e206e68aa5b5ac56ca5074ec8f1e2bf0b3f7c42d": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The passages establish cross-axis pixel relations and their repeated propagation. They do not establish the complete target mechanism, and the claim preserves that limit."
+  }
+}

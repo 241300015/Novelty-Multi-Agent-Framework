@@ -1,0 +1,165 @@
+{
+  "0317ac651602be36ef671a6e497725489c50ec3b7f6e7142d9e570a11bdb3415": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引材料只说明跨图共享空间权重及 CNN 分类，保持对块令牌之间的 Transformer 自注意力的未知判定符合证据范围。",
+    "supported_features": []
+  },
+  "14965dad44aaf8d43c3b13ba75b1ac3f4d4cedca88228714eb4e64cdb4cf25b7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "摘要支持选取图像局部区域，先编码再通过图网络获得整图分类所用的向量。此处的锚点未给出裁块尺寸，分类采用图网络表示。",
+    "supported_features": []
+  },
+  "1e4c4f0e1a977fe8cbe77bb0b9d28f3e07faab0af75c7ecb94b34229260ee610": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要支持用像素强度学习跨图共享的位置权重，并将其与整图分类 CNN 联合优化。共享位置权重未给出块令牌之间的自注意力。",
+    "supported_features": []
+  },
+  "2f6ca222999d3bbac556c927850fa9a0578ad07c9652bb889078173bbb2812d9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "像素响应通过非局部交叉路径和循环聚合建立长距离空间依赖。锚点支持原理层面的 V3 重合，具体单元和架构分别是像素响应和全卷积网络。",
+    "supported_features": []
+  },
+  "3bc08ad9060c405c9ce778a6c7fb5f1f146e77dcb5625ec987547785ed35ba4f": {
+    "grade": "submechanism",
+    "reason": "证据给出围绕入选关键点从原图裁取的 32×32 区域。V1 只要求固定大小的原图块，允许有选择地裁取。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "418a218280cc51190104d838a1ea72fb1d62443b00ea5e10ceba128cd1b4ba07": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "二分类和多分类实验支持整图输出。分类输入由卷积区域编码和图聚合构成，故对于要求使用目标块令牌表示的 V4 仅为部分支持。",
+    "supported_features": []
+  },
+  "4c92a2120b4c72a4fed62d09a6cf4934c5b7c49df035df56c27954b31a8b639c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "锚点描述交叉路径与循环聚合连接远距离像素。它与 V3 共享跨位置建模这一具体功能，所用单元与运算有别于块令牌 Transformer。",
+    "supported_features": []
+  },
+  "4fd620eca65a7768c330ebdf1ba1af91067f4f1b91fabf88fc47e67b8204a5ff": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引材料的基本判断对象是像素，未交代从输入图像直接提取固定大小块。暂留未知符合锚点范围。",
+    "supported_features": []
+  },
+  "5292cdb249f79c76f0c8c00f3b0a9c61168ccbb0f835013da4fe11baa362d9f3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "整图分类与 V4 的输出目标重合。证据将该输出归于带跨图共享空间权重的 CNN，候选所用表示有别于目标块令牌表示。",
+    "supported_features": []
+  },
+  "6cd277e5ce819b2ed8b4cdb9ae1545ee0444f3397aa0b9a9c803e9dd47294b6d": {
+    "grade": "unknown",
+    "reason": "这条审定缺少可核验的锚点，尚无依据确认或排除文献中的块令牌 Transformer 自注意力。",
+    "supported_features": []
+  },
+  "77ff9c5aa970b1e2797605aa4c07f2f63902d59ad8c9ccf0dd8fdab60de22290": {
+    "grade": "accurate_nonfeature",
+    "reason": "证据支持用关键点及空间距离构图。构边使用位置关系，和目标机制的位置编码属于不同操作。",
+    "supported_features": []
+  },
+  "7d57d937dfc57a7f6ee7b022bb800022a86bb5ca70ad1658ca176f318ca32839": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要支持训练带辅助像素权重机制的整图分类 CNN。直接将该事实记为完整 V4 超出证据，V4 同时约束分类所用的表示。",
+    "supported_features": []
+  },
+  "90d3378b625bf57ce9aad8c060f281b9e334bb71bb26cc220702badb1c1a5066": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "共享空间权重进入分类 CNN，有证据支持利用不同空间位置并为整图赋类。输出任务重合，分类表示不同。",
+    "supported_features": []
+  },
+  "975ba2882648fb87491d868cc0e6e45836bc59cc314123a3cbef4fbdf23f72e8": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "摘要支持以局部区域特征构建向量并完成整图分类。引用片段未说明固定裁块尺寸，且分类所用向量由混合图网络产生。",
+    "supported_features": []
+  },
+  "a4092bc806fb2b33152ca8838a38f88127699106413b032d993cd0ceb50b4435": {
+    "grade": "accurate_nonfeature",
+    "reason": "证据说明高光谱影像的输出是像素类别。该粒度与目标整图类别的对照准确。",
+    "supported_features": []
+  },
+  "ad552b02d68f4a3101b339d5f6f0559c6904175c09a55b82e3e0c339ed69c1cf": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "非局部路径把不同位置的上下文用于预测，支持 V3 的长距离信息交互部分。预测的标签按像素输出，未见整图分类表示。",
+    "supported_features": []
+  },
+  "bf2ec5c35ff1b79b9663a8edadabe44e509204f2771ca3907648313f49d2251e": {
+    "grade": "accurate_nonfeature",
+    "reason": "证据支持用跨图像的像素强度学习共享空间权重，并把权重机制集成进 CNN。证据直接指明了权重学习的输入，可与块内容的线性令牌映射区分。",
+    "supported_features": []
+  },
+  "c5b99d8b3b2564864a36accfdff5decc849f81aff19b803a2526a41ae044d6b8": {
+    "grade": "accurate_nonfeature",
+    "reason": "锚点明确描述整图分类 CNN 中的共享空间加权，足以说明所述方法与目标 Transformer 表示之间的架构区别。",
+    "supported_features": []
+  },
+  "c85ae5a53ed6ddb44d2c2b280e9aae831a878a62b0b92bbdb5c62bab19d161c3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "固定大小原图裁块满足 V1。整图分类使用区域卷积编码和图卷积聚合产生的图像向量，对 V4 仅给出输出层面的重合。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "dea7171ab7f6e7ea6fd6d6eadb1966345fa2ce2b597b67da389f73daa9b20ce7": {
+    "grade": "qualified_uncertainty",
+    "reason": "证据解释了以像素强度拟合空间权重，未给出把原始块内容线性投影为输入令牌的步骤。",
+    "supported_features": []
+  },
+  "f1c7cde4634692af834bff2157644f8af66ed4e772b5b9803763c6c28525d1b5": {
+    "grade": "accurate_nonfeature",
+    "reason": "锚点明确标出区域卷积编码与图卷积聚合，可据此陈述与目标块令牌 Transformer 路径的区别。",
+    "supported_features": []
+  },
+  "f77bbb3cfef35e021d2fb08025255beb40a6a1bf0545d54e4bf0bf83ec4835fb": {
+    "grade": "submechanism",
+    "reason": "固定尺寸的原始像素邻域支持 V1。卷积分类器为中心像素赋类，与整图标签的输出粒度不同。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "f975662dca61e5d3aac1094cbca62ea7d1c363448cd04d0e22ea7d8f89a1f84a": {
+    "grade": "submechanism",
+    "reason": "证据描述从原始影像按选定的固定窗口尺寸裁取像素邻域。以有标签像素为中心取样仍符合 V1。模型输出为中心像素的类别。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "fc0e715f56b1ec7e654a262086972db69c06ef85c2d2242c6fd55d36fb2fa994": {
+    "grade": "unknown",
+    "reason": "这条审定缺少可核验的锚点，尚无依据确认或排除对原始块像素的线性令牌投影。",
+    "supported_features": []
+  }
+}

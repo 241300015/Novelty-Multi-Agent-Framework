@@ -1,0 +1,150 @@
+{
+  "05d7e7a2b9a28314daf10553c50452ffccde8ce4c5f50abd402a516db29a2bde": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文证实自注意力的输入是 CNN 实例特征。注意力内部虽做键查询等变换，未建立目标的原图块线性嵌入。",
+    "supported_features": []
+  },
+  "1ce3abca5f00b204c671e9dcc4f9de58c8d9ad686fad68b0e84a10bae63c9893": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "正文固定采用不重叠的像素块，并先应用 CLAHE。固定维度得到确认；从未预处理输入直接采样的关系有限。",
+    "supported_features": []
+  },
+  "1e3f7bcc291bd5b08e4c43155bce59cbdc81de7fc7cf24558effa0c70418cae5": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文明确卷积图块分类与最大池化汇总，当前段落没有图块间 Transformer 全局自注意力依据。",
+    "supported_features": []
+  },
+  "1e5dcea4438f603b58b02c4a91a6f11a253dcf8dc08469adb2aa5280f0f56e20": {
+    "grade": "overstrong",
+    "reason": "作者把结果明确定义为目标像素的类别概率。一般分类任务不覆盖 V4 的整图单位或目标表征。",
+    "supported_features": []
+  },
+  "3c6b7f476f8101b377d7ac37448b197525fb6ce987ce16df8b97330993361498": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "多实例全局依赖、自注意力和核函数替换均有依据。材料未披露目标图块线性嵌入或完整 Transformer 架构。",
+    "supported_features": []
+  },
+  "717be2e37a651c328be65618d78c0a4652b97652cc922a2394a216682afa03cc": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "所引流程确实由 CNN 提取实例表征，再以自注意力及注意力池化聚合，支持全局实例交互的局部对应。",
+    "supported_features": []
+  },
+  "7c290afeafa82f05cdecadd47365541cc5b054ffb83edf1150070425b6fbe943": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "公式支持对所有实例的键、查询相似性归一化并加权值向量。实际对象为多实例 CNN 表征，故部分支持 V3。",
+    "supported_features": []
+  },
+  "8b974d019d180aa856c89a896b8993de81783b6760fe77a31f0949b42fdf83bb": {
+    "grade": "theme",
+    "reason": "所引摘要支持空间位置参与分类这一共同主题，未建立目标的跨图块及整图输出关系。",
+    "supported_features": []
+  },
+  "9ce0f99749df5466c5261eed9795ad3764ab8e062a15bcf8fe7b2bafef19964d": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "方法确实从高光谱图像裁取中心像素周围的立方体。该段未给出窗口尺寸，故只能确认直接裁取。",
+    "supported_features": []
+  },
+  "a7cff84518f8831fddeb6f23004420e234d98c6a3ec7ea8ecc180d3a07b05991": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "医学实验有单张图像拆成图块、据图像标签组织包的直接证据。包级分类可在该实验覆盖整张输入图的类别，表征与目标不同。",
+    "supported_features": []
+  },
+  "b060dfb2aee0bdb3e06e9f135f5a6bd0e424b05a08564d20b0aa3f309bd327e9": {
+    "grade": "qualified_uncertainty",
+    "reason": "以立方体作为两路卷积输入有原文依据。仍缺从图块内容线性映射到输入 token 的证据。",
+    "supported_features": []
+  },
+  "b0880a64c1817769ad4281fa0631a37f642f14c9a3de80ed701a984204a6c901": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持两路类别结果加权融合，能够和目标的块间注意力计算作明确区分。",
+    "supported_features": []
+  },
+  "b114847970f9c552356b640d0aafbd06edd52bcdd49cbd7a115efd0b3d27511b": {
+    "grade": "accurate_nonfeature",
+    "reason": "材料支持卷积分支分别关注光谱通道与空间位置。所指机制与图块 token 序列的建模层次不同。",
+    "supported_features": []
+  },
+  "b39088bcd4e581fbfe598559e316d0a892e2d4bd7bd33f5c0921c5ae11f77adf": {
+    "grade": "overstrong",
+    "reason": "正文明确在医学实验直接将每张输入图切为固定像素尺寸，并在切块后过滤空白。冻结 V1 不要求每个数据集都采用该流程。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "bae9679010b51f987526d613694610c8e69edec3e0dba7e1e9620749b86f2ccf": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引摘要支持图像级监督推断图块标签。块到 token 的线性映射与 Transformer 全局交互未建立。",
+    "supported_features": []
+  },
+  "bdba5554cbe37b40702a0b65bc1eec58fd2399abbe769684401b6bced5d26098": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "输入裁取及两路融合均有证据，输出明确是给定像素的类别。泛化分类不能记为 V4 部分披露，图块的固定尺寸也未确认。",
+    "supported_features": []
+  },
+  "c124724d8ce8646ca2701287ce7133b63bdbc106ddd018a613baf8ac61aef203": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文给出光谱及空间卷积注意力，未建立图块 token 的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "c789dab8eeb2185b1f01d775817ca517b4849c64bcec561c7b11c331b2c243f1": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "正文确认医学图像的固定尺寸切块及包级标签，也确认实例注意力。按该实验可记 V1，完整 Transformer 及目标表示仍无依据。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "cdddc166d9ea2c01b39dbd1d5a5f55805509aa37f1a42aef28ef4ac799fd9425": {
+    "grade": "theme",
+    "reason": "两个方法的广义共同点是图块与图像分类相关任务，断言未给出可对应的块表示操作。",
+    "supported_features": []
+  },
+  "dec55b01c82b58ef250cf15f8be2ae7f557cef1db0c0dd4825b6472631f8bfe3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "所引方法明确在可由图像片段构成的包中建模实例关系并进行聚合。技术对应限于实例间注意力，不含目标视觉 token 设计。",
+    "supported_features": []
+  },
+  "efa6a65ed39e1d9bf3dcc970f1ed22f39ecb1ae64f121908b8822794598d51c4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要支持只用图像标签迭代获得路面图块标签并构建评估数据。图像图块是可比部件，尺寸和具体产生方式未披露。",
+    "supported_features": []
+  },
+  "f81557e439b162a29667eddf6f9006bef4e9b130a3e5eb7fd5cdd413f657b820": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "所读方法实际结合实例间全局自注意力和包聚合，并比较多种核函数。图块 Transformer 架构仍未建立。",
+    "supported_features": []
+  }
+}

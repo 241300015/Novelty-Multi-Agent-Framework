@@ -1,0 +1,136 @@
+{
+  "575de3a0589aa276cba26acc2b5a86c8b4b0c52e5d1c994e75bdb526b349a345": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The abstract supports automated mapping from the stated imagery, including the reference date, nominal spatial resolution, and per-pixel classification output."
+  },
+  "50071fe22e5ad6700927c81b596b2fb9689b3f6f51bb666e71546f39f13b6389": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source labels pixels in remote-sensing imagery. The comparison correctly distinguishes its observed output from whole-image classification with a token representation."
+  },
+  "325cb13c4ecd3fedeeb10661da242c763391a1681dcc263c707d0069e08f337e": {
+    "grade": "theme",
+    "supported_features": [],
+    "reason": "Both apply learned classifiers to image data. The observed passage supports only that broad commonality."
+  },
+  "155cb3973292da398cedeaf79cd84ae16e8cc189dd7538c306ed03b50d4ca54e": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The abstract identifies the classifier family without specifying fixed-size image extraction. The explanation preserves that evidence limit."
+  },
+  "40c05c6147fffec3b0ed0bd4ea25fd0ab37d4514d609859f935eb06b4d6bed77": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The available description is convolutional and supplies no basis to confirm attention between patch tokens."
+  },
+  "5586b1b38e219dd2abd019290588643dfef0b8ec0ebba70daae8cffec2948faa": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The map is obtained through pixel-level decisions. The abstract cannot establish an additional whole-image classifier."
+  },
+  "5836d0bb8e6da5e1128ba803b7b147cad3dd4120be4aeede83ede012c66f5620": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "No patch-to-token projection is documented in the linked abstract. The comparison limits its claim to that source."
+  },
+  "d4ae71ebf13da90cc863f862dd7079875712a05a7f83fcf2630431669979291d": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The summary describes the confirmed detection task and reference map and keeps the remaining architecture questions bounded to the inspected abstract."
+  },
+  "f309617818a459887616a1abd9999e440951aff9ed76dd15dc94b11d4025ca23": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The abstract supports the three-way comparison and the stated change from single-pixel features to patch inputs for two classifiers."
+  },
+  "4af2b824c5829c8af215894b273ed3d60c6922c15c5de0657145d7000c256f58": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The listed classifier families and evaluated patch inputs are explicit. The description confines other architectural components to what the abstract can establish."
+  },
+  "7fdb7389c059d98c48b08bcfe92d5eda962e720efe4a03292ab414593754aacf": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The excerpt documents classifier comparisons in remote sensing without establishing the target's whole-image architecture."
+  },
+  "c812a50154d26cc0393cf3919716c19fc1b92a9e52518a9090facf285edab097": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Local image patches are actual classifier inputs in this work, giving a specific overlap. The linked abstract does not specify patch dimensions.",
+    "partial_features": [
+      "V1"
+    ]
+  },
+  "07bab418cac9e2c4566adb39ca25d7459a0b3721c145b562bc9a1378bbdbe6cf": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The cited procedure uses convolutional extraction, pooling and subsequent classification. It does not establish tokenization at the input."
+  },
+  "314fe5387816cbfc2914142c8e026e1098cda9a3a1c1134c368891facb5030d4": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The observed label is tied to the center of each neighborhood. Generating an image-wide label map does not establish a whole-image classification result."
+  },
+  "4b3fa0a548fc970f046a660e5df84a185bab81a6a9c3f379dcbb56fab0a6a14c": {
+    "grade": "submechanism",
+    "supported_features": [
+      "V1"
+    ],
+    "reason": "The method explicitly extracts fixed-size square windows directly from input imagery. Different tested configurations and label-centered sampling do not remove the fixed-window mechanism."
+  },
+  "72b64affc6f4fe56864b4f40ac61e5e34b9626c87a9244906fd4c5a9ae21e377": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The implemented classifiers are supported. The scoped evidence is insufficient to assert a global Transformer component."
+  },
+  "2036e94bb69c98f70873acf9122278da63080b3a0dd12795c22dd1574e8e5b4c": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "The recorded methods are accurately summarized except for the claimed V1 shortfall. Fixed square crops at each configured size already satisfy the frozen extraction feature."
+  },
+  "a0498055987428a78d9f99c16621ffc83b09e9dad6150fda632470548c96c0a4": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The abstract supports the adaptive patch graph, convolutional local features and spectral and non-spectral embedding steps in the image vector."
+  },
+  "acfbb5040cd33e039db8e025969705589c9fc27409e02c79664fb9d715ac6ce2": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The graph of adaptive patches and its node embedding procedure establish the stated difference from projecting and attending over a sequence of tokens."
+  },
+  "d5d0bcfe107aa3f8d8674e652eb0d85af9cd2935686da49ad2ae03656ac984c8": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The source uses local patch features in a representation for whole-image prediction. Patch dimensions are not specified in these excerpts and the image representation is graph-derived.",
+    "partial_features": [
+      "V1",
+      "V4"
+    ]
+  },
+  "11fd66d3676a063a37908aa7a294f56947fbe9d1e444c6f34a6993594fd750e4": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "Convolutional patch features are documented attributes in graph embedding. A patch-to-token linear mapping remains unconfirmed."
+  },
+  "bfd4e28f804bb1a07e6fca602b28144775d3c71f2e63059354218c06498b7b76": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The image vector drives binary and multiclass prediction. Its aggregation is graph-based, so it supports the output scope without the target representation.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "f625bf9109578a3db35f14a0dfaa467130d23bbe26cbd135f23ef6c6e58eb1d7": {
+    "grade": "submechanism",
+    "supported_features": [
+      "V1"
+    ],
+    "reason": "The methods specify fixed 32 by 32 crops directly from the original image around selected locations. The frozen V1 definition does not require an exhaustive partition."
+  },
+  "fd908bd7c51519f80403d2464cad85472e0fe8547962ef264cf9a7beee6c4f5d": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The source documents graph-neighborhood processing and node embeddings. The comparison appropriately leaves global token self-attention unresolved."
+  }
+}

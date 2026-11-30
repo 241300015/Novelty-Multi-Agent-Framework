@@ -1,0 +1,136 @@
+{
+  "03fed345064f04e3b755b1f95a48ed9d0a96f1700dc5321590c78f6cffa25f81": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "作者以共享矩阵和层专属秩一分量的 Kronecker 组合构成适配器，正文支持训练参数节省及对应的对照结果。",
+    "supported_features": []
+  },
+  "0930ffc9e01449fd800e784d9fe7b656489f6b9873d522c58dc21e03f11fdc90": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "作者图示证实原模型矩阵冻结，方法公式证实插入投影及低秩块组合。L2、L3 只有子机制重合，所述残差没有建立 L4。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "1a93ba7105295bde9d97995647c8c8a9321c7b798852db19f92e3e00e03be628": {
+    "grade": "qualified_uncertainty",
+    "reason": "有证据的残差相加发生在适配器的输出和激活之间。所读关系未建立原权重与低秩矩阵相加。",
+    "supported_features": []
+  },
+  "25c13cebc2a00700b2ddbe72bb8f45b5afe45b3bb73fa9d3b99254617e32df4f": {
+    "grade": "accurate_nonfeature",
+    "reason": "材料明确将专属矩阵用于新增适配器，所引低秩构造没有原权重与 BA 相加的证据。",
+    "supported_features": []
+  },
+  "3c37449522a348c8e4a7bd24acd044fdd64464fedc60030dd4c778c3ed528022": {
+    "grade": "full_support",
+    "reason": "作者图示明确训练更新适配器及归一化，原模型矩阵保持固定。L1 的冻结条件不依赖 L4 的加法。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "3dee6db4a000b7255f2aa7e7a22d2e6ea6007e9e74ad25301ac4bf4d16c74ef4": {
+    "grade": "overstrong",
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "正文的替换发生在新增适配器的上下投影。所引方法部分重合于使用投影做适配，未达到原 Transformer 线性投影更新。",
+    "supported_features": []
+  },
+  "6467c7190cca4a144e7a9f28af4d3c312d7aa7bce469d80c4157d6c85864a093": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "超网络生成插在注意力和前馈模块后的适配器上下投影。证据支持邻近的投影适配机制，原有线性投影的更新未获确认。",
+    "supported_features": []
+  },
+  "662cd7ed82020f51f258188ab6edc860ac61d8d6feda2339da68aa3bf4282a80": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引插入层有上下投影及中间非线性。没有把其权重写成一个投影增量所用的两个可训练低秩因子的证据。",
+    "supported_features": []
+  },
+  "7195441558b24a1e41735908d338eed35c8d0cd30f3a2351c1581d1eec8d4bb2": {
+    "grade": "overstrong",
+    "reason": "所引方法证实任务嵌入驱动生成插入式适配器。该条只说明训练时更新归一化，所述生成步骤缺少精确对应的引文。",
+    "supported_features": []
+  },
+  "7dcd2b295b792da1b9488be60f275a19c3f595cb5e47e78b4cfc3f7f110a64a8": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "正文明确两个低秩训练因子构成适配器专属块，再与共享矩阵组合，支持低秩因子化的部分机制。",
+    "supported_features": []
+  },
+  "7f8b5748f3449e72335501e3c85fb658f40a4c761ce944e8fb85c26fa7108dc6": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者公式确认适配器经过投影和非线性后对隐藏状态做残差加法。该具体行为与对原权重施加低秩增量有明确差别。",
+    "supported_features": []
+  },
+  "7fbbd02bc3aea25eaaa35088de1cdc408171492ff2de8c9698fa8408ba254d9e": {
+    "grade": "overstrong",
+    "reason": "所引段落支持按任务和层标识生成适配器，也支持 GLUE 与少样本迁移实验。该条引用未明确适配器位置作为条件，也未直接说明生成归一化参数。",
+    "supported_features": []
+  },
+  "988d0ed369ce19d2dad16a1db99d75b667e9243d9c6520c9ae7e0ab5e5b097f1": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引方法明确在预训练层中插入适配器，并训练超网络、任务嵌入和归一化。对原线性矩阵施加 W₀+BA 的机制未获证实。",
+    "supported_features": []
+  },
+  "a4cd1965501045c6a235b68b44d6a190cdac23c19214134b21b722539b6da2ad": {
+    "grade": "submechanism",
+    "reason": "作者方法说明仅训练超网络、任务嵌入和归一化，保留其余 T5 权重。原预训练矩阵冻结有明确依据。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "bc1d596af81beac7575408a958aa1c2d3c01e1370f5ea6a4d75aa73bdbe88eff": {
+    "grade": "accurate_nonfeature",
+    "reason": "引文支持在新增适配器中合成共享和专属低秩块。与目标在冻结投影权重上的加性更新的比较成立。",
+    "supported_features": []
+  },
+  "c27eb3ea1192b12f6e1a92854153160b3a4d94f2ba082d8bf9b49606376cc4b3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "两者都通过训练低秩因子降低适配开销。该文因子乘积只构成适配器权重中的一个层专属分量。",
+    "supported_features": []
+  },
+  "cb44a9c1c0d7178c3b4d0b9bbf1c6e0ecb106b1fde24007e44506faec69ffbee": {
+    "grade": "submechanism",
+    "reason": "预训练层内加入任务条件适配器，训练范围明示排除原有矩阵。支持独立的冻结机制。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "e6e1f8500f21ed8b258e869b10d3d2e7e019078fca89bcf72f564d7d17e26d58": {
+    "grade": "theme",
+    "reason": "小参数开销的下游适配是共同目标。该条未提出两项工作共享的具体训练或权重机制。",
+    "supported_features": []
+  },
+  "ec1da1b7704cab41e2f4f6340d84301838cf562e0ff037b416c79113df110616": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "所引方法确认原预训练矩阵冻结且超网络生成 Transformer 内插入式适配器的投影。原投影中低秩更新没有证据。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "f3127689846ac94fa82ce84263e6f620b79c60af99f535d9ef4c67161344a9a5": {
+    "grade": "full_support",
+    "reason": "作者自己的训练公式把更新范围限定为超网络、任务嵌入和归一化，明确冻结其余预训练参数。足以确认独立的原矩阵冻结。",
+    "supported_features": [
+      "L1"
+    ]
+  }
+}

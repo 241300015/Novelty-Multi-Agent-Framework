@@ -1,0 +1,81 @@
+{
+  "1404aea0ac2ac8c9a6bd3bbd270bd0ebf400a3fbffac27aa97602811351b8f53": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引摘要介绍多尺度地点表示及用途。材料范围不足以判断原图块 token 和 Transformer 注意力。",
+    "supported_features": []
+  },
+  "21c97f5468f56f7530aaa07bb2914103965e65faacae5d4056ed8360c215c2c6": {
+    "grade": "theme",
+    "reason": "摘要同时报告地理关系编码与地理辅助图像分类，但两者的任务重合没有建立图像区域建模或查新点的对应机制。",
+    "supported_features": []
+  },
+  "364d8c46ddb6fd933674fd6e2df32551d8938199a4b943569dfa1c9674b88be6": {
+    "grade": "accurate_nonfeature",
+    "reason": "可核对的区别是关键点网格图、由结点位置与边距组织的表示，以及图卷积和混合节点嵌入。",
+    "supported_features": []
+  },
+  "70b87dabf8670448cef120985782a480ace0bc1653af22ad749fb2dcb43fc23a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "关键点形成空间自适应的图，代表性局部图块作为节点，图卷积与混合嵌入得到用于整图分类的表示。摘要未确立原图固定切块。",
+    "supported_features": []
+  },
+  "759429b56f82eaaf62e73f63710dac69a61541c1b5cc764257cbe1e466b79a0e": {
+    "grade": "accurate_nonfeature",
+    "reason": "材料支持作者的地理位置与空间上下文表示。它比较的是地理对象的空间分布，和查新点的原始图像表示有明确差别。",
+    "supported_features": []
+  },
+  "7c539483ab35019b5b66b47f2e2241cf3ff0d9efba69c090a13db6317135514b": {
+    "grade": "qualified_uncertainty",
+    "reason": "多头注意力连接中心地理点与其邻近地点。该机制在这里处理地理坐标关系，图像块注意力缺乏依据。",
+    "supported_features": []
+  },
+  "8acb561c3a5d43cafca37c4da6ddee304691a6ae544397c898c2bbdd519d7132": {
+    "grade": "qualified_uncertainty",
+    "reason": "全连接层处理地理坐标的编码，用作分类的空间先验。已读方法没有建立像素块与图像 token 之间的映射。",
+    "supported_features": []
+  },
+  "a94d26e594a56cbd178fb967288421fb195ced8396b67f26aa0d0b11881ad9c8": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "位置编码和地理邻域注意力都有方法证据，分类实验结合位置先验与独立图像模型给出整图类别。图像块 Transformer 表示未获证实。",
+    "supported_features": []
+  },
+  "b168112f4e92eae47b2743de0d13e86633a3eed4da345b6a4da1822e376f1b50": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者把拍摄位置形成的物种先验与 InceptionV3 的图像预测结合得到整图类别，支持分类输出这个子机制。",
+    "supported_features": []
+  },
+  "e263e48ae3717e02a94353ccff9ead9e363153fbc3d546029e067756159a2149": {
+    "grade": "qualified_uncertainty",
+    "reason": "定位编码由拍摄地经纬度驱动。图像一侧的引用未说明固定大小的原始输入块，保留未知合适。",
+    "supported_features": []
+  },
+  "f3d35791c605223a78dc05d5ebfec507d280052c887b3f0bd0d7836315390911": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确将多尺度位置表示用于编码绝对地理位置和地点关联，并报告兴趣点与地理辅助分类两项应用。",
+    "supported_features": []
+  },
+  "f4acb33c72f9fde4b8dac1bbec4f67ec6149bf5e7639a9a3033bab22bb94b221": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要描述的是自适应关键点网格与低维图特征。没有足够证据确认固定大小分块、线性 token 映射或全局自注意力。",
+    "supported_features": []
+  },
+  "fe59c8fd8044782e27e8863cab599851a470aa064c77cf3d671bc66310c9cebf": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "文中确实提取代表性图像局部块的特征，并整合成分类所用的全图向量。关键点自适应采样只支持局部取块的部分机制。",
+    "supported_features": []
+  }
+}

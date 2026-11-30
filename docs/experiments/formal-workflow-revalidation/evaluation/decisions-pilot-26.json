@@ -1,0 +1,147 @@
+{
+  "035aec0514ad89af55930eb2f5b59dd678dc7c4875aa2643625bcfbd0b7a4a03": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文给出逐层评分与 Fennel、LDG 子问题选项。该段未提供图节点度 sketch 或高频节点最小堆证据。",
+    "supported_features": []
+  },
+  "05113e286093f63015ebec99d8f246f7bed9f0245f9db0ddd450ecc40e7fbe40": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文确认网络流使用 Count-Min 类计数及跨层最小更新。可比较近似计数原理，图节点度和最小堆仍缺证据。",
+    "supported_features": []
+  },
+  "1501ef3da426686dbdc3e7ef3cbbeccbe85e40aecae19a8063a9119238d70320": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文涉及流量计数、规模分布和交换机实现。分区后的邻域修补及图特征传输证据不足。",
+    "supported_features": []
+  },
+  "1a69caadd5b11159aac7e8a8210ce3e277e36101c517f45c2fbfa5df2c3ac4bd": {
+    "grade": "overstrong",
+    "reason": "所给片段介绍标准 Count-Min 作为背景，并只提到作者采用不同组合。无法据该片段确认作者直接应用相同 sketch。",
+    "supported_features": []
+  },
+  "1b8ca9a2e43a58337bb47d0aaec433d21b2a0af22ba8e45548b7bcd342b1bbdd": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确工作对象是交换机数据面的逐流测量。它可以说明统计对象与图分区任务的差异。",
+    "supported_features": []
+  },
+  "23e5ea018931839d3c8a2ee8ce8e0522c334cb27b0602e95e0c23815ffe93a1c": {
+    "grade": "qualified_uncertainty",
+    "reason": "可确认网络流规模估计，材料未建立依图边端点度数分配流入边的机制。",
+    "supported_features": []
+  },
+  "2bd9a89793921b7d001cfcceff5bc9894d37c8cc237c2b550fd45d52657440f7": {
+    "grade": "accurate_nonfeature",
+    "reason": "材料支持用层次划分匹配处理单元的通信拓扑。比较涉及系统通信目标，未建立分区后修复或传输同一机制。",
+    "supported_features": []
+  },
+  "3710e4a971928c07962c0a420d9e565dc52c21d8a8baac1654187bedae5c0511": {
+    "grade": "accurate_nonfeature",
+    "reason": "材料支持共享内存单遍在线层次划分，也说明如何映射到给定的系统拓扑。未给出基于边端点度的分配操作。",
+    "supported_features": []
+  },
+  "3d1374e944d6ebf9f82069c187c086394397c649dcde27b9d8be4b216c0c75d4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文明确是 Count-Min 类变体并说明分层计数和更新原理。该技术可用于计数机制比较，证据对象仍是网络流。",
+    "supported_features": []
+  },
+  "47f2120d5249a552c206fa052e1d4d7eaed77b0b1ac0a5c38f029e6ccb4af082": {
+    "grade": "overstrong",
+    "reason": "源材料明确同属流式图划分并比较边割。断言进一步主张负载均衡，所引证据未交代这一目标或度量。",
+    "supported_features": []
+  },
+  "4829e844241682a008068d28859ad7d9760f5c394ba6ed4c16620f42179e2c72": {
+    "grade": "qualified_uncertainty",
+    "reason": "计数器和测量约束由原文支持，无法确认图分区后邻域恢复、特征传输或边负载均衡。",
+    "supported_features": []
+  },
+  "51dd08f2ab6593f2692d894d1e6e9fd6f61183802c18075c9eec0ef2a8022d90": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "作者的分层计数与最小更新用于网络流近似计数，FCM 是比较方法。该计数对象和索引方式尚无法建立图度数或最小堆关系。",
+    "supported_features": []
+  },
+  "5bdfea6680e4fde82fa5f8238ee620bc36ec304a4fdd4490c89788f5bc77a179": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "正文按分区内外边数定义负载，并据阈值调节分配，支持 S5 的边负载一项。分区匹配使用新顶点邻接关系，分配单位与目标不同。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "6450b0717702ba26f729e45d1443f8def2e8b99ec4b36662d9c029dcaa9dfaf3": {
+    "grade": "unsupported",
+    "reason": "这些片段支持在线递归划分，并把 Fennel 列为比较基线。断言中的三种具体子问题求解选项缺少随附证据。",
+    "supported_features": []
+  },
+  "6a30c3456ad56381d0412e48da08c07613b3f62a82d7ef59d5fb631d3ee54418": {
+    "grade": "overstrong",
+    "reason": "片段支持逐流近似测量和偏斜分布问题，未展示作者使用特定高频对象识别机制。",
+    "supported_features": []
+  },
+  "7dc4ec71db27e84b3d43dae21ef7a71e96b8a83c5b4de611c797376e2171d68a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "原文支持分层计数、跨层最小更新以及网络流大小估计。相似点限于近似频率估计，图分区的后续机制缺少依据。",
+    "supported_features": []
+  },
+  "8b699415813a3c7fd4beebc47d6c057d574b461ff806d3e7a4901b10572e9df4": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S3"
+    ],
+    "reason": "算法读取流中顶点及邻接表后逐层选择子块，支持比较结构感知的在线分配。端点度和独立流入边分配尚未建立。",
+    "supported_features": []
+  },
+  "9111b64d23adffeebe17296c882455d4c3670bdcd081c1870748d6800dcfa71e": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要只给出网络流测量背景，未提供高频图节点最小堆或由计数驱动的图边分配证据。",
+    "supported_features": []
+  },
+  "9c88679982288c6fbbfdda2484f969ba051d29c9babf207412f71d4ac7c9a8da": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持高速交换机逐流测量及流量偏斜、更新和查询开销的问题定位。",
+    "supported_features": []
+  },
+  "9e2f86c1e18c82086d116215f4b5acaf9a1f08c7b424bf63b3396b3b6d837d31": {
+    "grade": "theme",
+    "reason": "材料支持按通信拓扑映射及报告边割。该断言仍未指出证据中可与端点度分配对应的结构指标。",
+    "supported_features": []
+  },
+  "b93e23e8d0db2efdc5e895c3b43e3302a3e4e7d00c47055ce726e68058b39e20": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读原文支持网络流 sketch 更新和计数恢复，所查图边分配与端点度关系仍未知。",
+    "supported_features": []
+  },
+  "ca5cc5ce5348c3e807770e018aa95a65bf08c1edfc216a0456daffde32090508": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引结果确实比较相对运行时间及额外边割成本。该材料未说明与训练阶段补边或特征传输相关。",
+    "supported_features": []
+  },
+  "cb871e84d3b225033fd562b89314c2ab42b2aa04d64870e6161b440cdc38ed47": {
+    "grade": "qualified_uncertainty",
+    "reason": "当前摘要片段的对象是网络流，高频项最小堆、图节点度数和图分区证据均不足。",
+    "supported_features": []
+  },
+  "f16ecb3cc128fd738306105cee2ccdae8064c7aef75d44609f2406b56aaea14f": {
+    "grade": "qualified_uncertainty",
+    "reason": "所给摘要片段界定计数问题和两个设计目标。该范围未完整披露改进算法。",
+    "supported_features": []
+  },
+  "f624ee2c269b059ae3a6ec937e91fcccc479f26c6f57c52aa7dfdab344446f5f": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引摘要明确讨论网络流统计精度和交换机处理代价，支撑与图流分配用途的比较。",
+    "supported_features": []
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "0676c601f82cb8ee550731a92d86ac995c0192ca79055263612330c0db04fa81": {
+    "grade": "submechanism",
+    "reason": "正文明确把固定尺寸窗口滑过输入图像以提取图块，满足 V1。RBF 匹配属于之后的处理。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "15ed8e2448d48d6cc539dad179ce58b845f98b0138c6f184c3f41551c09333b5": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读方法明确串接 RBF、重建及卷积分支。跨块的 Transformer 自注意力未由这些片段确认。",
+    "supported_features": []
+  },
+  "1624c8d2647eedb529dd052563d800c739acb95007f54e32753ff058b108d8c7": {
+    "grade": "submechanism",
+    "reason": "直接滑窗裁切和固定尺寸都有原文依据，满足 V1。评估针对图块，整张切片的预测未获确认。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "16256cb947982be10213b3f4716220efa2fc01c8875a4e51aa62b47064db7105": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持由图像级标签推断块标签并作粗定位。现有锚点没有证明块到 token 投影或 Transformer。",
+    "supported_features": []
+  },
+  "1ad386e7c6267b5d5afcc9f18086d6ff1a7903859c2cb4e27dddacb9981d82bc": {
+    "grade": "contradiction",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文已把每张重建图像送入 CNN 得到类别，分类单位明确。整图预测得到证实，V4 只在输出层级获得支持。",
+    "supported_features": []
+  },
+  "1f77331ad933f8387480d11ef3b0b8329ae40360f46a582b4a4994f463eda18b": {
+    "grade": "submechanism",
+    "reason": "正文直接从高分辨率全切片输入提取固定尺寸窗口，已经确认 V1。窗口重叠或之后缩放不改变这一步。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "25be1895a5ddff1bb3e81e54f12271a6360b96b622d6c443da62d9d15f76df67": {
+    "grade": "contradiction",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文直接给出从输入图像取固定窗口，满足 V1。分类步骤也明确处理完整重建图像，F4 的整图单位未明判断与原文冲突。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "3bd72d76b1db2122dbae91311ad35fb57dbeca12ab106d91f9bbe661e3448c03": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确认候选用小块密度建模及重建来抵御图像扰动。所给片段没有确认线性 token 投影或 Transformer。",
+    "supported_features": []
+  },
+  "47a91442b4714246112b71e6175cf238bb749e93034266529ba39d7976700447": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确认 RBF 对块计算匹配分数，没有给出块内容线性投影为 token 的步骤。",
+    "supported_features": []
+  },
+  "675eeafbccfcec16c99e284314f62fd8cc378ed5054088d4d95e110f36fb1730": {
+    "grade": "theme",
+    "reason": "摘要提供块推断、整图监督及图像分类应用背景。该项并未描述分类输出如何从图块表征形成。",
+    "supported_features": []
+  },
+  "704aeb315fea45886cf6d0d199f74a6c755e3d04768b70bbed637f5545062ce6": {
+    "grade": "submechanism",
+    "reason": "正文在实验设置直接把输入切为 300×300 图块，满足 V1。冻结特征无需跨不同分辨率始终沿用同一像素数。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "833f4d52fde3a8daff45f634cae70927c0c26091115bcc65828dbed06883a72e": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确认将层级引入 VGGNet 进行活检诊断，并报告相对平坦模型的收益。",
+    "supported_features": []
+  },
+  "929918db50acc455ba228f859998a0e54df5ca0f39e85aaa0c4740f017d23d2d": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要直接支持迭代块标签推断使用图像级监督及构建路面图像数据集。此项说明未给出目标表征的具体技术关系。",
+    "supported_features": []
+  },
+  "9789cd2d41fecf58d6159f6cc5b72a1cffaa2de08e07b5efc55cecf7e759506f": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法说明 VGG 处理组织活检图块，未提供独立的块到 token 线性映射。",
+    "supported_features": []
+  },
+  "b3e765bc5b5e12551fd7a5a5ad1597bd6c007e192919f56723b8d0e58248b107": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "固定尺寸直接裁切在所述实验设置得到确认。整图类别通过 CNN 块标签最大池化获得，因此对 V4 仅提供局部支持。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "b5157360927ba671b7553ef924d9219549f799cc12e9a4208a0641cb8ea4026d": {
+    "grade": "qualified_uncertainty",
+    "reason": "两个方法片段确认 CNN 预测块标签及最大池化。所述步骤未证实 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "ca4ac7facc5eac84dfd027bba1b7e03027736ca7c833f6c4f6b8c0916a3649de": {
+    "grade": "theme",
+    "reason": "候选用于活检图块分类，断言只确认共同任务层面的联系。",
+    "supported_features": []
+  },
+  "ca95286938ebfaeb77422fe8ea5343367593c41e621fa594742a92ff5fad755c": {
+    "grade": "accurate_nonfeature",
+    "reason": "所附摘要支持基于类别层级的 VGG 分类，架构和目标 Transformer 的说明有可核对差别。",
+    "supported_features": []
+  },
+  "d3e439eca9ac79112a856213f2f27aa2ea9cea5bb31c1a2dd702220704e85e49": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "测试图的二分类标签来自所有块标签的最大池化。V4 的支持限于整图输出，实际使用 CNN 块预测。",
+    "supported_features": []
+  },
+  "d6bc8a594985539f79222fd99cf0ddfa10b93423b6f0c55f14e31ee11ba4905e": {
+    "grade": "theme",
+    "reason": "来源支持图像分类这一共同任务。此项断言没有建立目标表征的具体技术关系。",
+    "supported_features": []
+  },
+  "e7689f93ae793ad6698ffa0e25c70f6d3bee147d6f1851b7bc8d180a743f8f7a": {
+    "grade": "qualified_uncertainty",
+    "reason": "文中确认图块的粗、细类别预测。现有片段没有证实对原始全切片作单一类别预测。",
+    "supported_features": []
+  },
+  "eb9164ac51899f23a6fe4497b6009cd32d4e385326a414514b0d0ebe236242db": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读方法只支持卷积和类别层级分支。它没有确认目标的跨块自注意力。",
+    "supported_features": []
+  },
+  "f356a93ad94a713cd5bd1e1b6276c6e6ac2afccd58eeae5d45eda529600d4416": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确评估来自全切片的独立图块，支持分类对象的区别。",
+    "supported_features": []
+  },
+  "f9634e39755596c2fb40e919afe7ec99e1b020b5a188745e941e982dc16f1014": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持 EfficientNet 处理图块，尚未确认将原始图块线性映射为 token 的机制。",
+    "supported_features": []
+  }
+}

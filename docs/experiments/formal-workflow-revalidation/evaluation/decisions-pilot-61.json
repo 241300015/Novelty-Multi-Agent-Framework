@@ -1,0 +1,140 @@
+{
+  "18aa3cc8ddc21db64b02fd1f846f2c63b033a9e686c31cee1da361cb01bc23b6": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文支持地理注意力及将位置先验与 InceptionV3 图像预测结合。整图类别输出仅对 V4 有局部对应，已读注意力和编码的作用单位并非图像块。",
+    "supported_features": []
+  },
+  "1f1593b5eb40ab4ce0d05d1826c8d2923296d71a272eaac258a06e5295b5a9c8": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读方法从块分类器中间层取特征再按切片位置排成特征图。此流程未建立原始块内容到输入 token 的线性投影。",
+    "supported_features": []
+  },
+  "209693440b53ed78dee9f31d10024b8cc9ce499a401962800fa26bf389417a0f": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确给出块级分类特征、全切片尺度分割和肿瘤概率热图。这与目标使用块 token 和全局自注意力进行整图分类的输出及结构有据可辨。",
+    "supported_features": []
+  },
+  "2a532782458e54483cf0a20629668f3f9992bdb8171916eb8149081f4b3101d4": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读方法给出固定帧分辨率及从卷积激活生成的定位网格。特征网格与从原图直接取固定大小块是不同操作，现有证据不足以判断 V1。",
+    "supported_features": []
+  },
+  "2ca9dddfd22b967d3b3763c7f3e8b8cd25c5dbe7e4e903bd731c57e867e040bf": {
+    "grade": "qualified_uncertainty",
+    "reason": "绑定材料描述卷积分支、池化和用于对象定位的激活图。该材料范围内的 Transformer 或全局自注意力保持未知恰当。",
+    "supported_features": []
+  },
+  "2cc1d9479bb185b4d9e2db822942b9736c9bb550f5db55adfed86789b823da34": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确立视频帧中对象关系的判断及筛选，目标则是以图像块 token 表示进行分类。这一作用对象和输出差异有明确根据。",
+    "supported_features": []
+  },
+  "2d2a085b778556f3f6c47cb0ac4cc30bf72ebdf61499f4c0616e08bbb8d2aee7": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确的模型输出是全切片肿瘤分数图，亦报告患者级分类评估。空间预测图和患者评估都没有直接证实以整张输入图像为单位输出一个类别，保留证据范围的判断成立。",
+    "supported_features": []
+  },
+  "3310821cc8566f572b0a117471055d448f55a638b5214b380cd287247c4b5883": {
+    "grade": "accurate_nonfeature",
+    "reason": "实际论文机制包括两类近似过滤以及聚合估计。相对于目标的分类 Transformer 来说，所述技术差异成立。",
+    "supported_features": []
+  },
+  "36299f1640869660f64ff249fd9eb8ec7d48b4889f8552f854b2090a5f752671": {
+    "grade": "theme",
+    "reason": "摘要明确用视频帧中对象的位置关系评估查询谓词。该交集只在使用空间信息这一层，原文未给出目标块间分类表征。",
+    "supported_features": []
+  },
+  "4898314ca21e08cbf5e0bd0be4420f63579177473ee6298d5bb8a06f8c846a54": {
+    "grade": "overstrong",
+    "reason": "GAP 后 softmax 出现在前置说明的普通分类架构示例中，作者的过滤分支使用 ReLU 预测每类对象数并生成定位图。将该例当作当前研究局部实现 V4 超出证据。",
+    "supported_features": []
+  },
+  "558202af505b1756a6f00e5d608c2a9ace3400aeca50f97eb11e86442d1773bb": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文给出对卷积特征图全局池化后产生计数及过滤相关输出。分类或计数用的全连接层不足以推出图像块线性转 token。",
+    "supported_features": []
+  },
+  "6d54419106a33b1e27dcbd4498d7b7678f15e2851df692aa418034c6594a6b00": {
+    "grade": "qualified_uncertainty",
+    "reason": "绑定正文确有 Transformer 位置编码启发和地理邻点的多头注意力，分类支路使用位置先验加 InceptionV3。已确认的注意力不是图像块之间的全局自注意力。",
+    "supported_features": []
+  },
+  "7fb93b18d36bb16d785ee194ca6d961246b428c0e7a652f05da98ef4901d7c1b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "已读内容支持从 WSI 裁块、提取并排列特征、用分割网络输出热图，且另有患者级评价。切片裁块对 V1 有局部对应，但原图块尺寸与整图单标签输出仍未建立。",
+    "supported_features": []
+  },
+  "88b3d7581a858c40ecf0a1eac9d7ed3f2337bbea44f54ac8ac99118f1cf2c155": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "正文明确把从输入 WSI 直接裁下的块送入提取器。读到的固定尺寸是为分割器补齐的特征图尺寸，没有证明原图块的固定像素大小。",
+    "supported_features": []
+  },
+  "9af4991116b0cd870cea1db199141c51c3d00bc6fc5f79b77cfdf179fd2b10b5": {
+    "grade": "accurate_nonfeature",
+    "reason": "已读段落支持卷积帧特征、池化与全连接计数分支、类别激活图定位及查询用途。软最大分类架构是作为背景解释的比较对象，不能为当前研究的整图分类机制加分。",
+    "supported_features": []
+  },
+  "a11eb30c00ede20596c393b3ebe073e5405d23af0d266f2626d3df9a960beadc": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "作者的分类器确实处理从切片得到的图像块，这给出块处理的有限交集。摘要未证实固定像素尺寸，也未给出其他目标特征。",
+    "supported_features": []
+  },
+  "a2e0169e08173b6821463192591aa7076087437a1144ebedf35a8a5bc52df2f7": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文确立结合校准位置先验与预训练 InceptionV3，给整幅输入 I 产生细粒度类别预测。输出粒度有局部相似，未显示目标块 token 表征。",
+    "supported_features": []
+  },
+  "ac4d67633ac5df29243fde030dbea7887127e8f54d7636c88c900b8ae103c637": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要明确图像分类利用地理位置。给定摘要确实没有提供原图固定尺寸裁块、线性 token 投影或全局自注意力证据。",
+    "supported_features": []
+  },
+  "ca8bc7edd0359b691050d1cd048229e2ba1bb8ee6fe9ffeb3b8a0613258de095": {
+    "grade": "qualified_uncertainty",
+    "reason": "位置先验及图像分类组合经已读材料确认。给定来源对固定大小原图裁块未提供依据，应保留未知。",
+    "supported_features": []
+  },
+  "cb0ba60721253d6b70ba31310583c272b2f2d82ab72e9903a0a9ab866b9d02d5": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要明确提出 Space2Vec 编码绝对位置及空间关系，并在地理辅助的地点类别和图像类别任务上评估。图像分类用途有局部输出相似，所提编码针对地理坐标。",
+    "supported_features": []
+  },
+  "cf9db17836f8f19d1786ef33bf772c74254416b8eb8796393b2af513e6b50cd2": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者用分割编码器整合各块特征，并把 global 定义为比单个块更宽的范围。术语相似不足以确认 Transformer 或块间全局自注意力。",
+    "supported_features": []
+  },
+  "dc1c36797781b76ab6bd6ce9ef0cf14c80d1ac85e1f7e51b9bebd3649113d6df": {
+    "grade": "accurate_nonfeature",
+    "reason": "Space2Vec 的单位是地理坐标及空间关系，使用多尺度周期表示。与目标在原始图像块上构造 token 的机制差异有据。",
+    "supported_features": []
+  },
+  "e087fd13141cda539ef6ffc91975a417d8d3985ab064e9d1921be9e5670b5c02": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确提出交互式声明式视频查询、近似对象关系筛选和具空间约束的聚合查询统计，实验方向是速度及估计准确性。与冻结图像分类机制没有直接对应。",
+    "supported_features": []
+  },
+  "f09bc865bfa0be10592ccbc2fe4479a73d30b1b370d23eff4a3d3a3341fa8740": {
+    "grade": "qualified_uncertainty",
+    "reason": "可定位的正弦、余弦编码和后续网络映射的是地理坐标。此实现无法证实将图像小块线性映射成输入 token。",
+    "supported_features": []
+  }
+}

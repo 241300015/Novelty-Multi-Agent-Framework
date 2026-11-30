@@ -1,0 +1,108 @@
+{
+  "238dab613877e25aea43e1c2e5e630728587e716230c00217b2af5a1151e77f7": {
+    "grade": "accurate_nonfeature",
+    "reason": "所读摘要明确候选面向 Android 恶意软件识别，以时序轨迹和流图为输入，支持与目标训练架构的应用及技术差别。",
+    "supported_features": []
+  },
+  "2437b97f3879ce0aa086878f9fc7c3dd61f5596bed81c9cd818092e93fcb5d9b": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确认按应用入口构造并连接调用子图。该过程提供已描述的图构造方法，无法确认目标角色分配及训练协调。",
+    "supported_features": []
+  },
+  "2837060e827bde982e91f8569a5645d2507b3b03ffd8624d1d9b0456f4a8ded3": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文给出图节点聚合和交叉熵训练。材料未把权重学习和损失汇总建立在图草图或省略拓扑上。",
+    "supported_features": []
+  },
+  "2f65eba4f2bfc65a46b4f3e9f1642526f9470e0c4e45949ab0e5ca401fdfb914": {
+    "grade": "theme",
+    "reason": "摘要仅支持两者都使用 GNN 的任务层面关联，没有提出共同的已实现分布式训练机制。",
+    "supported_features": []
+  },
+  "3d3a2c550879e7fc57d1ce76fd79d48ea7bdc7e2516994f72abeaeaaa2967afe": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要说明候选分别从调用轨迹和组件通信得到时序与图特征，由双向循环模型和 GNN 处理。",
+    "supported_features": []
+  },
+  "44421ebb350b43f61a021efedf76d1ce5fdfbc410130e7ad30a9fd643a09ff23": {
+    "grade": "qualified_uncertainty",
+    "reason": "候选的缓存、采样、分区及资源分配均可复核。所述方案未确认对草图损失的注意力或由此补偿拓扑。",
+    "supported_features": []
+  },
+  "4a1bed0a93cbb5fdbffa6de1d44f2394c9e8bbe1960d41c1a97c01d264458d0c": {
+    "grade": "qualified_uncertainty",
+    "reason": "所附摘要说明应用级双分支模型，对领导者架构、图草图小批次及损失加权方式没有足够证据。",
+    "supported_features": []
+  },
+  "66041df68f3969a8c6eaabadf7e934bd6b3aed28018186dcd69db15c04fc75e5": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持特征读取、采样通信及预处理优化。具体 SimHash、草图损失注意力和模型同步分工未由这些片段确认。",
+    "supported_features": []
+  },
+  "692085760d8d8e6edfaa2e81e522069f22f060ad3cd11715ec5cfedb66fcceb3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D2"
+    ],
+    "reason": "实验用邻居采样子图组织训练小批次。可比环节限于用图的子结构组织小批次，SimHash 草图和独立性未确认。",
+    "supported_features": []
+  },
+  "885bb961c684de0ceec9c17936f1dc8a4576d81495c4e4b42ab3a18d4fcb8032": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "正文支持划分模块分配图块，worker 从采样环节接收子图。与 D1 的复用范围限于分区及后续分工，领导者直接派发未证实。",
+    "supported_features": []
+  },
+  "8b0f779fcde86016ed59f3f5b08be32630ff31ac309cbb4d4fcf17fa423ec5f1": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "缓存与采样协同、图分区和资源隔离均有正文依据。与 D1 直接可比的是为分布式 GNN 设计图分区，锚点未交代领导者分派角色。",
+    "supported_features": []
+  },
+  "999bd5959e2c442b845fd018ab645b3ba2d15904fa4b81c5c716140b7bc852da": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文支持 worker 对小批次求损失、梯度和更新参数。它未确认领导者汇总、全局梯度或同步分发过程。",
+    "supported_features": []
+  },
+  "b5d5cb9171c51124759117e649866c422b1306feafcdbe2d003d051fe364d26e": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法描述多视图样本投影及相似图构造。所读结果没有确认 SimHash 或以图草图组成 GNN 小批次。",
+    "supported_features": []
+  },
+  "b62ff1067054a5b6bd1286b404035673918f2be218c9866f75053e664ce13c2d": {
+    "grade": "qualified_uncertainty",
+    "reason": "共同相似图、特征投影和自适应视图权重均可复核。材料适合说明现有机制的适用范围，四项分布式草图机制仍无法确认。",
+    "supported_features": []
+  },
+  "c59781e91ab9dabea280bd21bdc41997b92f83b6ed0f237d3fae5497e1f32858": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1",
+      "D2"
+    ],
+    "reason": "正文确认图划分与采样子图小批次，分别支持 D1 和 D2 的环节。领导者直派、SimHash 独立草图及损失协调仍未知。",
+    "supported_features": []
+  },
+  "d0f8ea6946a992f79718c941b93628c6d3ab3a40445b162672e781e26d490fe1": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "候选确实为分布式图训练划分输入并根据分区采样。分区是在所读材料中可确认的对应步骤，领导者分工未获确认。",
+    "supported_features": []
+  },
+  "e1da4c7e06b3b0f304afd7133f3aa874509a7f08e55cea3981edb05b49af4430": {
+    "grade": "qualified_uncertainty",
+    "reason": "视图权重确实由投影距离的目标项更新。锚点未展示神经注意力、草图训练损失或省略拓扑的补偿步骤。",
+    "supported_features": []
+  },
+  "f9dd55dc4cdc3a138b865b4c474ac08c6a461131cea1e1b290c266182204da6e": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文给出投影、相似矩阵与视图权重的交替优化，未确认工作节点损失聚合及同步参数更新。",
+    "supported_features": []
+  }
+}

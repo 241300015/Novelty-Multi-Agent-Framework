@@ -1,0 +1,164 @@
+{
+  "01abf42ac5c655d3f70217967d4dcbe716700e200c548a316e1b8a6540c5cd43": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "模型定义、图像标签损失和实验共同确认加权图像的整图分类。整图预测使用像素加权后的 CNN 表征，支持 V4 的预测层级。",
+    "supported_features": []
+  },
+  "05fb264a7efd1e7bfafd9ba2d09d8a938855fc015d0c113a4b4cb926787d2611": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持关键点自适应图、多通道卷积和混合节点嵌入。此处未交代用于直接比较的固定取块尺度或 token 机制。",
+    "supported_features": []
+  },
+  "0d636bebde212d4376d88c98160f8f03d45d3826ac450db7d4b7a676a24cc67c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "共享权重、原图加权、整图标签与实验均能复核。该流程可比较整图分类，其他目标机制在所读材料中未获确认。该分类使用像素加权后的 CNN 表征，V4 得到局部支持。",
+    "supported_features": []
+  },
+  "16bb6938508ee07025441bc3d996dbf8bd2d46e51a76f6a9b5ba14512319e7bc": {
+    "grade": "submechanism",
+    "reason": "作者直接从图像采固定尺寸窗口，中心像素决定监督单位。材料支持取块环节，对线性 token 投影、自注意力和整图分类的保留判断合理。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "1cd55010e4c9c1e42da969b1e342c194af3e5c5d1a575eaf2141ad98dc4943df": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确认图邻居、中心性和已述节点嵌入方式。读到这些机制不足以确认 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "1d6aaf5a40bcaf2bbe27499992a36d322039f0166365d8b298b035a312387e91": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "非局部模块沿交叉路径和循环步骤汇聚远距离像素信息，支持全局空间交互的局部比较。运算对象是像素，架构是全卷积。",
+    "supported_features": []
+  },
+  "2efb4bd3b6722f8c51625d94e2e2e29fb4e983de567c5e88d7ad0526b924adc6": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者以关键点和边距离建图，所描述的表征不是一列经线性投影的块 token。",
+    "supported_features": []
+  },
+  "31d043bd851f0dd1ff930fb15366a37ba0c8d1520992f6f4d0ad8adba83dd47f": {
+    "grade": "overstrong",
+    "reason": "正文确认关键点决定位置，但局部窗口仍按固定尺寸从原图裁取。冻结 V1 未要求规则覆盖，认定该机制与 V1 不相容过强。",
+    "supported_features": []
+  },
+  "446cd5d358c69d334f54c542ec059083344829935a2cd99821bf9a0c2558f001": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者将空间处理后的图像送入分类 CNN，输出为整图类别。V4 的支持限于该输出层级。",
+    "supported_features": []
+  },
+  "497a22086e7c69cb0c92a6a69736de818c45a944cd864969fddb413dfc369afa": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "像素 CNN 确实引入邻域空间依赖并帮助整图分类。它提供局部空间线索，未证明全局块间关系。整图分类基于像素 CNN 的空间线索，支持 V4 的输出层级。",
+    "supported_features": []
+  },
+  "5bb959a09b4c98fc2ec9b674592847f6be0c9bd72362d2cd114ec81260d71f51": {
+    "grade": "qualified_uncertainty",
+    "reason": "读到像素张量表示及权重生成。将块线性映射为 token 的机制仍无法确认。",
+    "supported_features": []
+  },
+  "61c2bad3ad61f51cf7ca29389bf87aac69de1c74c5e6649d06bb210981bab71c": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文完整交代此支路使用原图张量和逐像素加权，没有以固定图块作为该支路的输入。",
+    "supported_features": []
+  },
+  "699351f73a1f8d77c91a13ebefbcb2cb5c52a762ce29c09244e87933440b50dc": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "材料支持共享空间权重图、双 CNN 联合优化、原图加权后整图分类及实测表现。共享权重没有构成块间自注意力。分类采用像素加权的 CNN 表征，V4 的支持限于整图预测。",
+    "supported_features": []
+  },
+  "7ef38636139d4c0ce3fd69a58a6a4d30e0966b49bb55ca9b320f8befe3b49901": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确采用图卷积与混合节点嵌入，足以说明与目标全局自注意力的架构差别。",
+    "supported_features": []
+  },
+  "8d534f566710bfa0d17c3d7738f1111f7334013a5ff7e4a6be56ba768ea0a7a4": {
+    "grade": "accurate_nonfeature",
+    "reason": "方法和输出定义支持全卷积、交叉路径与循环非局部汇聚。目标的 token 化、Transformer 和整图输出是不同做法。",
+    "supported_features": []
+  },
+  "93e3160af9bcd87aecd7f2d86dc904243a3bbcb05b07602dd7f9443b8823174f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者用局部区域特征形成图像级向量，并用该向量进行整图分类。所附摘要未确认固定取块规则。该图像向量来自自适应图嵌入，支持 V4 的整图分类部分。",
+    "supported_features": []
+  },
+  "a3fc827a68f3bf7ac83fe303ae20cb48ff1dd861a8f25fdd2b22e97e06714696": {
+    "grade": "accurate_nonfeature",
+    "reason": "所读方法学习共享像素权重并纳入邻域依赖，支持与目标图像块间自注意力的差别。",
+    "supported_features": []
+  },
+  "aa2b92f36c0de05edb034b3f5aed495c89684e6b9c0fce203ae5eaf32e794bf3": {
+    "grade": "qualified_uncertainty",
+    "reason": "卷积在像素空间考虑邻域并产生权重。现有片段没有确认 Transformer 或跨块全局自注意力。",
+    "supported_features": []
+  },
+  "c11e124161963adba72fb10e2b77b7eed1d24f005af99fe337f00bc3ebf0b77d": {
+    "grade": "accurate_nonfeature",
+    "reason": "输出张量在每个像素上都有类别概率，明确支持与整图单一预测的区别。",
+    "supported_features": []
+  },
+  "c124ae14e38d7e0e740e14d7479591283a6a5b9f4eb6a5cd4b4ab48d9117fbb6": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "实验正文确认将图嵌入所得图像特征送入全连接网络，完成整图二分类和多分类。该证据支持 V4 的整图分类部分。",
+    "supported_features": []
+  },
+  "c20e2a3521954906d7b085ed6e62c0f638419b4751e2ac7bdccf7e66d421e0c8": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文支持共享像素权重接入 CNN 分类。该说明准确指出作者架构与目标块 token 架构的差异。",
+    "supported_features": []
+  },
+  "c634a17f175fa6493392a02aae3b5b6a126af1e7336356abb1203bb339369086": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确认卷积局部特征作为图节点属性。块内容到 token 的线性映射没有证据。",
+    "supported_features": []
+  },
+  "d924caa983ba385df5c74c7129c44655f0e414a588063554747edccd901d6845": {
+    "grade": "accurate_nonfeature",
+    "reason": "方法段确认逐像素权重和对原图加权，清楚地区别于目标切块及线性 token 化。",
+    "supported_features": []
+  },
+  "dbcfc1cbad2dbc29ca1c5a270953a05e81783038552db2ffd20b9d39b3c72b98": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "候选通过反复传播汇聚跨图像位置的信息，可比环节限于远距离空间关系。下游输出仍是逐像素类别。",
+    "supported_features": []
+  },
+  "e844235ef49c32efca3b109eda2d6c627ede50da987f0a9459df17bfa522991e": {
+    "grade": "accurate_nonfeature",
+    "reason": "方法按中心像素及其邻域获得类别分数。材料支持像素分类，这个输出层级不能用来确认整图级类别。",
+    "supported_features": []
+  },
+  "fd56488f3d17df6979902bfe227d5a5f2cc33ba930267b008ab05c1b6f775907": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "局部块、图嵌入和整图分类都有依据。保留说明把关键点定位当成与固定块不相容，超出冻结 V1 的含义。整图预测基于图嵌入，因此 V4 得到局部支持。",
+    "supported_features": []
+  }
+}

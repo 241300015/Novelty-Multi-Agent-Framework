@@ -1,0 +1,138 @@
+{
+  "ef3263656a3a9231a58beed1cfb80632ae7bbb0eb2bc0b303a6556d77a854f74": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "The anchor describes a complete image as input and contextual aggregation for individual pixels. The asserted shared whole-image classification output is beyond what this excerpt supports."
+  },
+  "15061b4818e7ca291c17020fabe0e7df323b5c1be593d06e58c9caa26bbddef8": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The observed method ingests the complete cube. Local-patch processing appears in the description of earlier methods and does not establish the authors' use of fixed input patches."
+  },
+  "35ba5069a1b03f3e69bb9fa386eb0461126999f36989b6fbf22e98bc73cb8856": {
+    "grade": "contradiction",
+    "supported_features": [],
+    "reason": "The linked text explicitly identifies the output as a classification map with decisions for individual pixels. This contradicts confirmation of a single whole-image classification outcome."
+  },
+  "cf2c099674ffae183ed7f9420dd7d4052611d2b4d2d0b3fcb4390f7df95def76": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The methods establish affinities along crossing directions with recurrent spatial propagation. The uncertainty appropriately applies to the unconfirmed patch-token Transformer mechanism."
+  },
+  "fe064b37457d2591f4cc994300f298bf10df8e6734a017ed5842ec24539ce6c3": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The documented network processes convolutional features and propagates spatial information. The excerpt does not establish an input-token projection."
+  },
+  "3d8a0227b6dd56766b9f41fef1fd2a135b83ee2f97f694dec5bd6eec8c920fbe": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "The retained description correctly identifies whole-cube input and location-wise prediction. Its concluding feature judgment converts that evidence to a whole-image classification outcome without support."
+  },
+  "204b904eefd4252a113087b57f1e41d9d1ab067420b6c36ec741c0c30b4fcfec": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The authors implement learned self-attention between neighboring image locations using a multiscale hierarchy. This supports spatial attention as a partial mechanism, with a local scope and a mask output.",
+    "partial_features": [
+      "V3"
+    ]
+  },
+  "13a8e4af413776cd9d4a63b2fa1e62f708177d1b6d29a739ffe1350dd91eada0": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The feature extractor feeds the pyramid, and a separate prediction head yields a spatial mask. The stated difference in architecture and output is supported."
+  },
+  "7ce87276b8b91e43307109e884ad1b13d799461396d11e376bda67520b103ba8": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The selected methods describe neighborhood attention on features. The explanation correctly leaves raw-image subdivision, patch embedding, and global self-attention unconfirmed."
+  },
+  "b843dbed1ae842f0740169f16ed51a2cad1a2560d9e3de9cc6f1621308a20e02": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Successive local attention blocks extend which locations contribute to a feature. This is a concrete relation-modeling overlap that does not establish global Transformer attention.",
+    "partial_features": [
+      "V3"
+    ]
+  },
+  "60e1a1c40766bea785f5c12b35e8abd9021b7bb9d61e71817ae88e8a81c15d9f": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The supplied design computes attention on extracted feature neighborhoods. This cannot establish slicing the raw image into fixed-size input patches."
+  },
+  "acc2945f2ae5e49114f0c1ea6a907be33e04057f30487eb419cb5d9bde35e8e7": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The matrix projections form attention inputs from feature neighborhoods. The text leaves initial linear projection of raw patch contents into tokens unconfirmed."
+  },
+  "dece7a8eb6e4503588d08df9e1cc9d5461b93b48bda6930d45d5d8919cd1d4a9": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The module explicitly attends over local neighborhoods and extends their influence in successive layers. The stated feature-level distinction from a global patch-token operation is justified."
+  },
+  "e4fd62c86f00bd6677b69e5eeaa4cf527f3156b00b171abd1d5939de278fd6cf": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The model's author-described prediction is a soft spatial mask. This supports the stated difference in the unit of the classification output."
+  },
+  "3e67b9ea60407c2c12743970ac9c42b7480ceb77cdc46e1b8767b3eebdde0aa1": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The detailed architecture and mask output support the retained comparison. The assessment bounds raw-image patch extraction and input projection to what the supplied material can establish."
+  },
+  "76030664dfafa6ec5f5769336bcc20e84bc41f1db08ec50a76e040882500f714": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The abstract identifies small datasets and varying wear-particle scales as the motivating problems. The target addresses whole-image classification using a different representation."
+  },
+  "ade4ec8152b042a02b3071357d2554c032a31d28b781cc3293f5e1673793ce61": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The linked abstract establishes patch permutation for augmentation and an auxiliary objective. It does not specify either fixed raw-patch token inputs or global attention."
+  },
+  "967d16db3f011f240a405bebc51d7b153df0ff7289b05085eb2c1ed7743ef95c": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Patch manipulation is part of the training pipeline and the main prediction is image classification. The statement does not establish fixed patches as token inputs or the target representation.",
+    "partial_features": [
+      "V1",
+      "V4"
+    ]
+  },
+  "09f855173f28a4a9a11fd628fd325c7ebb11212f2b7d56c03e36656245dccef5": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The linked article describes a primary image classification loss and image-level prediction experiments. The source model is convolutional, so the shared output supports only part of V4.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "52672e94dd55420536f64afcf8ceb94150b26f3346f592221c6fac37bd24ca4d": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The inspected architecture and evaluation establish the residual backbone and convolutional multiscale features. Global patch-token attention remains unconfirmed."
+  },
+  "cbfcf3be940f315a3aa088d7013787e6a5a1feec60d6a33e83582ed2ec4f6bf7": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The linked input processing and convolutional method do not demonstrate a patch-to-token embedding. The claim preserves that evidentiary limit."
+  },
+  "fb646af0c47bd3f22c81cc7d6372a8663691302da4e0c967b1d299223703b7e9": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Direct subdivision of the image is documented for making reassembled augmentation examples. The selected method does not establish fixed-size crop tokens as separate classifier inputs, so the overlap is limited.",
+    "partial_features": [
+      "V1"
+    ]
+  },
+  "0a890806cddac9fb3e6cfd5b58eda054e1d3f16781d78aff7684aee7be6b28a2": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The read passages support augmentation, auxiliary permutation prediction, the backbone and classification experiments. The assessment keeps the absent architectural specifics bounded to that evidence."
+  },
+  "61f01d0051c574bb8bef1333a7400cfa5e7b17e8c3b48515432c9dde1d5657eb": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "The examined works establish separate technical components and do not establish the complete combination. With the defining token projection and global attention unresolved, that observation cannot support a positive novelty verdict. Some cited classifiers also output spatial labels, so the summary overstates V4."
+  }
+}

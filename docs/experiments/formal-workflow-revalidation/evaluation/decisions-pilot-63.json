@@ -1,0 +1,142 @@
+{
+  "01e1ae394c64ff236d946e8df54d6286296aa533585298504b0a3efb0572ae08": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点限于摘要中的局部窗口及分类器概况，缺少线性令牌投影和 Transformer 全局自注意力的说明。",
+    "supported_features": []
+  },
+  "0362794b0cedae5b95c8102a20278491ca5bb4c7496e1ad147c53f64de1d5f8d": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要交代像素分类网络和建成区地图，未给出输入固定尺寸原图块的操作。",
+    "supported_features": []
+  },
+  "188a50e5c957aad2c58aeb9d17eb1b49c87e0700238a3eeb3ff17de905eb7e7a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "正文将从图像所选局部区域构成的表示用于整图分类。锚点未交代固定尺寸，分类使用全图的图嵌入向量。",
+    "supported_features": []
+  },
+  "360f3bed6fc8394b3d5f47e88946ef8703e444f1c9b8cadd4da8711debdfbf38": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持卷积模型的像素级建成区输出与全球制图。其余关于固定裁块、线性令牌、全局自注意力及整图分类的保留判断符合材料边界。",
+    "supported_features": []
+  },
+  "3aba1b0cc8737144f1ebb04af930dc5c4a83cd737818e90b472f78172dae7e62": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点说明裁块经过卷积编码后成为图节点属性，没有建立原始块像素到输入令牌的线性映射。",
+    "supported_features": []
+  },
+  "3c485b49d98c7235904d9a0be092f21e99cfc91931465a7614f0d857d3c6a6af": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持节点邻域聚合及中心性特征，尚不能以这组锚点确认或排除文章另外披露目标 Transformer 自注意力。",
+    "supported_features": []
+  },
+  "5c50fce6c00487d2ccc43a920b2dff9a1fa3b70178e060a7010826a03909eabd": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "正文支持以关键点对应的局部块建图，并形成用于图像分类的全图向量。锚点未注明固定裁块尺寸，分类表示由卷积和图节点嵌入构成。",
+    "supported_features": []
+  },
+  "6e7dbac2987ec50a0faf52ff0035097bc00a34ef774fe1db03052910f47f598f": {
+    "grade": "qualified_uncertainty",
+    "reason": "所述分类器从以有标签像素为中心的局部块提取信息，并输出空间分类图。材料不足以确认另有以整幅图像为单一分类对象的目标机制。",
+    "supported_features": []
+  },
+  "72863290f4cd6cfec39189a40378d9a14a8fc2856bd35a9b6e960fad74172d4c": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文支持图卷积、图节点嵌入和灵活网格生成视觉表示。这些具体操作足以说明与目标 Transformer 分类流程的区别。",
+    "supported_features": []
+  },
+  "73fce47114d9dae70a05f3b413e8f014c88a5f3f56c74dd4588dde6ef2c04a42": {
+    "grade": "unknown",
+    "reason": "无可核验锚点可判定块间 Transformer 全局自注意力是否得到原文证实。",
+    "supported_features": []
+  },
+  "761538ee8f1c2cdd1eb661330734a8e435f3a533044714d701e2afbcd36f3af2": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "分类所用的信息确来自图像局部块，支持 V1 的局部区域操作。锚点没有注明固定尺寸，也未报告目标表示上的整图输出。",
+    "supported_features": []
+  },
+  "788577d646a38da530ee19d69eb09931edaf5a056e53a702a3faf72e63d28f2e": {
+    "grade": "submechanism",
+    "reason": "每个入选图节点中心对应从原图裁出的 32×32 像素块，完整符合 V1。规则网格平铺属于额外条件。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "7b519d6d9f6096f22127f618af28d2afe04deee874d871ba5d9f0dfef0b7613d": {
+    "grade": "submechanism",
+    "reason": "正文明确从原始影像取预定尺寸的像素邻域，满足 V1。分类器使用卷积或直接邻域输入，并输出空间分类结果，未证明通过目标表示给整幅图像赋类。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "8d34c3db5ddd608f35a6d02bf338046f3267357fa5b206d2a18c1d272b6c2b1d": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要交代卷积分类框架，未提供从原始块像素到输入令牌的线性投影证据。",
+    "supported_features": []
+  },
+  "9eef84582aed6fa9acbde18d83ee4965f36e1e9735c0e90b1113d4d61ddcddc4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要支持把图像局部块输入 SVM、神经网络或卷积分类器，在两种遥感数据上比较。这个锚点没有给出块的固定尺寸。",
+    "supported_features": []
+  },
+  "aa81061afe39a2acf05b3c64727ddc38461df54a3080e08768b3ebfd5b87781f": {
+    "grade": "accurate_nonfeature",
+    "reason": "锚点支持以代表性区域构图，用 CNN 及图节点聚合生成图像特征向量。比较陈述保留了与块令牌机制的架构区别。",
+    "supported_features": []
+  },
+  "c0d958c6b6b822a54d74f1b78fb333ae86afd3878d45ef40348403f0fb529691": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要明确描述建成区像素分类和制图。所读材料不足以进一步判断文献是否另有用目标表示执行的整图分类。",
+    "supported_features": []
+  },
+  "c2b1c5ff39e5374f5625292e4bcd1cfbe7e628befb81f63dee28125fca25f36a": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点仅交代卷积分类架构和任务，没有说明固定图像块之间的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "ec0cbfdd12c95bba85a0ee36471771d66b75ee34e1057981ebced431a079a94f": {
+    "grade": "theme",
+    "reason": "共同之处仅为用影像进行分类。候选报告建成区像素标签，未建立与目标四个技术特征的具体重合。",
+    "supported_features": []
+  },
+  "ee4998d4f7a33b34957210ed716ada3c6b523523f2e08855ff46d6bde87bd6cd": {
+    "grade": "unknown",
+    "reason": "无可核验锚点可判定原始块像素是否经过线性令牌投影。",
+    "supported_features": []
+  },
+  "ef9379aa390618db8e3326403c67443cf494c4894c15319620df1c43b3913337": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要证实用简单的卷积模型判断 Sentinel-2 影像中单个像素的建成区类别，并将结果汇成全球地图。未给出本题的块级表示。",
+    "supported_features": []
+  },
+  "f2b01ead85164ec2f0b8d08f935f204a1a4abac6a2ab1548d9ab5d5f06f718e2": {
+    "grade": "submechanism",
+    "reason": "方法明确从输入影像取预设大小的方形块，在各实验设置分别使用固定尺寸。V1 允许选择采样位置，无须覆盖整图。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "fc77f662add139273d50b28ac31197dcde0429b3b2fb4ccb0d476da302f80379": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持比较使用图像块的 SVM、神经网络和卷积分类器。该方法描述足以说明与目标令牌化及自注意力路径的区别。",
+    "supported_features": []
+  },
+  "ff824999c35366abe1fda98b08d320bd8f88725f27957fa2cb4d45bc33f7a30f": {
+    "grade": "accurate_nonfeature",
+    "reason": "文献所述模型输出建成区像素分类，锚点支持该输出与目标整图类别之间的区别；证据范围也确实未出现块令牌 Transformer。",
+    "supported_features": []
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "8fbf544c0ab19d75e1d17ae02f887a822a352be1416e47f929c7e3649dbb36c3": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The paper uses a graph-derived image vector in a classifier for binary and multiclass image labels. That verifies the output scope and leaves the target representation unsupported.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "6a6ee29c51d5242329048ab7173006b74b1bb0be03f5abe0f49b96c9756fa2fd": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "The methods directly crop fixed 32 by 32 regions from the image. The rationale adds a complete fixed grid requirement absent from the frozen V1 definition."
+  },
+  "bbaca7da211bc4c7187d6869192429d12ab5109337115f09287e67e50c6d9524": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The selected method describes the residual backbone, permutation augmentation, auxiliary losses and multiscale feature extraction. The associated problem statements are also explicit."
+  },
+  "2fcec8251289b504d066735d9855460c384f8f769e5a4f51ef5ad1220e391725": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The evidence establishes a multiscale convolutional method and auxiliary objectives. The claim limits its conclusion about global self-attention to the inspected passages."
+  },
+  "8fe951f61c314eb18a7db9eeaa0b5a30d7ca488d88d89d82e0bef2f55e5a4216": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The reported evaluations use ferrograph images and mini-CIFAR-10. The authors describe a residual convolutional architecture rather than the target patch-token representation."
+  },
+  "e51eb54d0cbf6094311db5438a3286ea99e015c45ff96b17b372e84f703f9064": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The patch rearrangement generates augmented samples and an auxiliary objective. This is a separate stage from the token embedding described in the benchmark."
+  },
+  "9e69b73df0cf3e4e23cc413cd97bbc9af9a5a46e19e6cbf5c91fceb630bb53b7": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The source subdivides images during augmentation and classifies image examples with a convolutional model. The evidence supports partial input and output overlaps with distinct implementation.",
+    "partial_features": [
+      "V1",
+      "V4"
+    ]
+  },
+  "1ab6a2eb09315590d8a44526a0bd044b92528ee344dea7344b603abbdfb30c83": {
+    "grade": "unknown",
+    "supported_features": [],
+    "reason": "The comparison has no linked evidence in its row, leaving the attributed methods and the scope of their omission unverified."
+  },
+  "40e529fbde8bdc94f857de4120831e281147d5b266b005e6b2e6999c6788d3dc": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The specified augmentation directly divides a raw image into four pieces. The crop dimensions are unconfirmed in this passage, so V1 has only partial support.",
+    "partial_features": [
+      "V1"
+    ]
+  },
+  "82461841f979292183ced743d9b614126c3f5c3f21bc414f6adb54ad0a25e03b": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The read experiments and primary loss establish image classification. The source's convolutional representation is distinct from the representation specified by V4.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "dffaad9cebfaed7e2e240064c7cece4db9b07f7f117b2bcc26bce520832831a4": {
+    "grade": "unknown",
+    "supported_features": [],
+    "reason": "There is no linked evidence range for the backbone attribution or the attention comparison."
+  },
+  "8628af20a5f72b9933d26045e770ca444d0789d22d0f47bab91e49928b11e119": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The observations support the augmentation, residual model and the experimental task. The summary keeps the unknown projection and attention stages bounded to the evidence."
+  },
+  "03ef6322d8d994ae20179ee2ee280640901e20ac666f83168bcffd4603f46d4a": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The abstract reports a robustness study of a capsule classifier and verifies the stated experiment on image categories. The work's contribution and evaluation target are correctly attributed."
+  },
+  "41ef11522dc1d8899348a8fb56bd8d232f44e14c90f93f8a7dbc5ce15c33e6a5": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The observed source describes a capsule representation with spatial relationships. The linked abstract does not establish the target's patch-token Transformer."
+  },
+  "89459d4c44766d4949937d5b0070e92fceec2fbc41bb8909ba580e1c0f97bd88": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The paper uses an existing classifier as the object of robustness evaluation. Its stated contribution is separate from the development of a new classification architecture."
+  },
+  "0db426d0484bbbc071444bc5b69a2fca85fab06d2f048f7d8e2bb4031b0e1da7": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The capsule encoding in the abstract supports the stated description. It leaves a separate linear encoding stage for raw image patches unresolved."
+  },
+  "27cbbbe0c32253c4bec62fe9d1622c8c5d254fbe621686f0ddcaa4f76b14c561": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The cited text documents feature poses and relations within a capsule representation. Fixed-size extraction directly from the input image remains unconfirmed."
+  },
+  "5f764baaa47beb7f27ec5cf12fca91a2b3faadf489a399db022e9bc86dc0a109": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The reported experiment uses a downstream classifier to predict an image category from capsule features. This verifies image-level output for the evaluated model and supplies only partial V4.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "8f9e8e721e7f8a658f09ebad07d8df61a6bab10337b1859fa36235108ffd904f": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "Spatial relationships are described for capsule features. The supplied abstract does not establish global Transformer attention among image-patch tokens."
+  },
+  "2bdc021d16f99d456ebbd5a45246e9ce62593b033e715e123c4b7b476a29fd64": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The abstract supports the attributed capsule classification setup and the scope of the experiment. The comparison properly leaves the three unobserved architecture components open."
+  },
+  "2f6ebd81d9b830779792dcf947263c4c1ff601a93e830a21b1b5c2ee29a40cd4": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "The linked studies establish individual components, with distinct encoders and prediction scopes. The verdict asserts partial novelty even though it expressly leaves the defining projection and attention mechanisms unresolved by the comparison."
+  }
+}

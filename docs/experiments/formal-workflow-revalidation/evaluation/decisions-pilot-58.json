@@ -1,0 +1,118 @@
+{
+  "041170fa173c9a97323aeca92ac99d2caffedc2c76f616b140adb42900eecb97": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "所读方法直接对原图进行四块置换增强，并通过常规图像分类验证。可复核分块及分类任务，固定块尺寸和目标关系表征未确认。",
+    "supported_features": []
+  },
+  "0522ec8dc0c20edebc0a66322f43fdadb52a2fc594e95fdeabd5f2602d2b0ed9": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "所引材料明确将作者贡献定位为胶囊分类框架的鲁棒性研究，并把既有分类表征作为研究背景。",
+    "supported_features": []
+  },
+  "23a4ad7bcf5155b987f857dbc6332de10b2e9c70140a577a2420973af4815780": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要披露胶囊编码与分类，没有可判定固定尺寸原图裁块的证据。",
+    "supported_features": []
+  },
+  "2aeb3de754df23cb2b78b2efec5a481715512e3a1bd9ed560482186e11a1f42c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "引文直接说明从原图分出四块并重新排列。固定的是块数量，引文未给出固定尺寸。",
+    "supported_features": []
+  },
+  "2e080885a1c1424934cb9b992fe9023b3019694b09c6ec2e5227adf5f30af0bd": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引范围涉及胶囊表征，并未给出按块线性投影形成输入 token 的步骤。",
+    "supported_features": []
+  },
+  "4893cfa124f4507221227d482f01f1bb51f0d8e5bc418d0de8fa6f7bb2fea71c": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "摘要确认两者都涉及图像分类，主张只覆盖任务类型。",
+    "supported_features": []
+  },
+  "4cd26585769cfa82f0b4401018a2ffa9b2225cb96e0819152a3ac81a2f558cb3": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "正文确证重排增强与卷积多尺度特征。所引内容不足以确认将像素块线性投影为 token。",
+    "supported_features": []
+  },
+  "6a2d13a6f0dd186a7e757e68ab965bbb27ab6a74ffddc3b02fa7b6a6b328cf10": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引方案分别提供固定邻域裁块、卷积或图表征及不同粒度的分类。片段没有共同确证完整目标组合，结论合理限于证据不足。",
+    "supported_features": []
+  },
+  "6b66d167ebfea4656bee6c69c5b660ac3a949f2e97a7f19a49d79c51fb78ae34": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "胶囊的姿态和特征相关性有据，未披露 Transformer 全局补丁注意力。",
+    "supported_features": []
+  },
+  "9e552eefa7789a61feed4c0d1155afdf1ac0628c316e8619ef58b949bcad874a": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "材料确证 ResNet18 和多尺度池化卷积，未披露用于块关系的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "b035d543e8f33aabf552188bd882417fd38a605cc8f0483dcb20b967bb2e8735": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "损失和评估确证作者进行整图分类，但分类来自卷积特征。分类输出只支持 V4 和任务有关的部分，不能确认目标补丁 token 表征。",
+    "supported_features": []
+  },
+  "b11bc4cad0e3e95cfffbc0fd3b2a306af4a9169f05e3d2f8aa55bd76bc52c594": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要支持对既有胶囊编码分类框架的对抗鲁棒性研究，并报告所述 MNIST 实验结果。贡献未对应给定目标的图像块表示。",
+    "supported_features": []
+  },
+  "b66db8e0d01f54c59c9b85255d923173df1951f8330025f7838ee21f6dc6c7ca": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "正文明确把原图分成四块再重排，并将置换识别作为分类训练的辅助任务。原图块用于增强，分类任务有据，所需块尺寸和目标表征未确证。",
+    "supported_features": []
+  },
+  "b97d26f416d0652741cd53e7d1bb2e32a679e5f8ccd1a8c2834f301917e23456": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要确证胶囊编码供分类器预测图像类别，经 MNIST 验证。有限支持整图类别任务，目标表征未获确证。",
+    "supported_features": []
+  },
+  "bc65cc7a1c447edc237b6aeac7cf2915324dd5261c5a12b6f8a776e81eb5a8ac": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "原文说明背景框架利用姿态与特征相关性。论文实际贡献聚焦鲁棒性，所引范围未确证作者另提出用于整图分类的区域关系建模。",
+    "supported_features": []
+  },
+  "dd522eb981aceb8bc72e6679743b86ca3269cfb6609a7b7b3d29a2a5e81d2ab7": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "所引摘要确证胶囊框架用于图像类别判定并供鲁棒性实验使用。对固定裁块、投影和注意力保留判断符合所读范围。",
+    "supported_features": []
+  },
+  "e3f9bc452f4520a36e147793a30885b407d38b1378f49f50d18ce27af82ded64": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "正文确证 ResNet18 基线和四项增强或损失设计。所引段限定了证据范围，未给出块到 token 线性投影或 Transformer 注意力。",
+    "supported_features": []
+  }
+}

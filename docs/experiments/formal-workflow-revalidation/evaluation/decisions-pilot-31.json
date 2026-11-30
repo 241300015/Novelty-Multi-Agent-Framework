@@ -1,0 +1,160 @@
+{
+  "02f8d6ac9539ae1642157f1751c55cbda01ad84e309bc508f99b4b927f24eb6d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "所引段落明确以划分负载及跨区边为优化对象，并将割边与工作局部性联系起来。它支持 S5 的部分系统效果，不涉及特定训练数据路径。",
+    "supported_features": []
+  },
+  "15df562277da10afcda9f6ab05e081a65e074132dca400f4a84084381ea503af": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "作者实现了流更新中的在线图划分，并优化割边和跨工作节点的负载。可比较分区后负载与局部性，摘要未给出训练特征传输或边数均衡机制。",
+    "supported_features": []
+  },
+  "18aa9a9acfd89ad25948baf71ff87e7961648b206dc0eb7b706de14727a50ecf": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "正文支持对流更新重配置和跨区访问成本的局部比较。其负载指标基于各分区顶点数，所读内容未披露边负载或特征传输的针对性机制。",
+    "supported_features": []
+  },
+  "266942dc09a66ff0461e927b5631300ea84349c55e2a40006095af6370af8f67": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要描述多层和进化划分框架，没有给出对 Count-Min、最小堆或按度数处理到达边的证据。",
+    "supported_features": []
+  },
+  "38a247a6b71303cf3a917adbed972e60cda2fd13f61fb992f5eab1c4b39a265d": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "系统目标共有分区成本与负载这一层。源文衡量关系查询中的表传输和服务器容量，未确证训练特征开销或边负载的技术联系。",
+    "supported_features": []
+  },
+  "49bf8759776edbb6f6cb504232c603de857108e893ef397d4a2ca4d3c859c753": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "原文支持用 RGCN 编码 ICD 本体、Bi-LSTM 编码临床文本并进行 DCCA 多视图训练。训练小批量服务于样本建模，未确证目标的分布式图草图或同步机制。",
+    "supported_features": []
+  },
+  "5aacbc47e965ad3fcba840db38b5f584f6333e2d1e648ffa1d1e549c407d1e40": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要支持嵌入式多处理器上的多层无环划分与进化算法，以及对通信、计算负载和调度时长的优化。",
+    "supported_features": []
+  },
+  "66ca7eef3b2437e76e791483d3c35832da50691f15b148d87c6ee9a1a68a00ce": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "原文说明到达边的端点放置及邻居分区数量用于后续搬迁。材料没有证明依据端点节点度直接分配每条流边。",
+    "supported_features": []
+  },
+  "68ecbecc8f409730a2882ffb2678e5e128096050992a0f4e3f19ea98f5114563": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引方法确实使用加权 DAG、边收缩和保持无环的局部搜索。基于 Count-Min 的节点度估计与最小堆机制仍无法由所引材料确认。",
+    "supported_features": []
+  },
+  "6b3670505c18cb9858308800746e2b16f2e5cd08b5568fa88836a8d19c8e08f5": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "标准图划分、整数规划、METIS 和复制求解均有原文支持。给定目标里的 CMS 和堆服务于另一项流式边分配任务。",
+    "supported_features": []
+  },
+  "72a6d6fbbce63fe786845fb430fd4755afdc0478c058ab271bd3ffde1bcf2c07": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "正文确证查询执行负载、存储容量与数据通信代价。所引方法不足以说明高频邻域恢复或图训练边负载的处理。",
+    "supported_features": []
+  },
+  "847ab743a0b631dfba625b644047f5059b84951fcdc337b3e919775824eceda6": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引材料分别支持临床图编码、多视图图结构学习和应用流图分类等比较对象。四项特征未被证实共同披露，证据不足的裁定有据。",
+    "supported_features": []
+  },
+  "993ef5910bbdc9d97f32030deb41c7c2152f13c3d4236e8ce308ae18249a3458": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "正文确证通过切边权重表达关系查询和表的放置成本，未给出按度数分配流式图边的规则。",
+    "supported_features": []
+  },
+  "ad5572c762a19c00e8f0eba1378d554e6693dda07fdee1b75ac9bef2b7b79bed": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "原文采用查询与表构成的二部图。该引文不能确证节点度估计、Count-Min 或高频节点堆。",
+    "supported_features": []
+  },
+  "b125f3b0aabc03277c5ad941f9f08ac20a97d4e218456a316a8ba20d6473c2c3": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要说明负载平衡和割边局部性，未披露训练节点特征传输、缺失邻域恢复或高频邻边处理。判断限于所引材料。",
+    "supported_features": []
+  },
+  "b9ea18901f74dc23871f793e67a41d62a98f0690d9750c05403bce3dcdc48e67": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "所引摘要确证用贪心处理到达更新并按需再优化。Count-Min、最小堆和按节点度分配边均未在这些片段中给出。",
+    "supported_features": []
+  },
+  "c9ea7b98aa779b92151ae0a88a2a1e1a12d5524433b9e4fd05eb9654b3018f20": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "引文支持以无环约束满足嵌入式并行调度，并优化通信和完工时间。目标的图训练邻域与特征传输是另外的设定。",
+    "supported_features": []
+  },
+  "ced0cdbda9d3a81b7f8c89f65a3b5e0c555243a9814938eac88d59efaf1b2d73": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要支持将关系查询通信代价作为放置目标。其传输对象和目标中的图训练节点特征不同。",
+    "supported_features": []
+  },
+  "d30b1fce27835696aee4513d38e9e6ab117840715a56a3e0ef1203ae9f4c7896": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "作者实际按割边或节点负载迁移节点，并用应用执行时间反馈选择重配置。可作 S5 的部分对照，高频邻域和训练特征数据传输均未披露。",
+    "supported_features": []
+  },
+  "d771bdc7a0925a80d75b60133bf9a2b7a69fa603cc47f6e036c62af8e7fba602": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "正文确证贪心放置及迁移式再平衡；所读部分无法核实 Count-Min 估计或最小堆维护。",
+    "supported_features": []
+  },
+  "ddf07a0504285e511ea085dab419d415c4d261544f5c7d45daae99b0014556d9": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要确证关系查询数据放置的图划分归约、通信成本模型、整数规划、容量及复制扩展和求解策略。领域是关系数据。",
+    "supported_features": []
+  },
+  "e98da90a261981723988872e1299d4f5d453bf2eb491d50e4cf037e269e55d7a": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "原文确实用图划分求解查询与表的服务器放置。与给定目标的共性停留在分配与划分问题类型。",
+    "supported_features": []
+  },
+  "ed66fd3f1c444700cd73c346e9a8f23e3470f90e2bc7d393483603a1bccaf17c": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "均涉及图划分和系统负载，但所引工作针对嵌入式数据流依赖图和调度，未给出目标的在线图边负载机制。",
+    "supported_features": []
+  },
+  "f97050de176ccf7da8ebf9ffe812d980504b4131a91f5d43cfcc91504cf27a67": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "双方都处理在线图流划分。该主张只涉及问题类别，未确证相同的计数、分配或恢复机制。",
+    "supported_features": []
+  },
+  "f9a9ca7439105209f9ed481c72016ed10daa217f5122cafbf205b0bb8f18a32a": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "所读材料明确支持通信和负载驱动的关系数据放置。保留理由把未披露的图流和图训练机制限定在已阅范围。",
+    "supported_features": []
+  }
+}

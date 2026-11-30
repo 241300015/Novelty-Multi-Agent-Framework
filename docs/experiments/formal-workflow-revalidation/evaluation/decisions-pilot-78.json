@@ -1,0 +1,79 @@
+{
+  "0ac7ecd76cf8daaf68fd30737a595a2876350e099b84f0dccba24e5a5cbfbb8f": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文支持用 Kronecker 项求和构造新增适配器的参数。对照中的原矩阵加性更新属于不同参数化，差异陈述有证据。",
+    "supported_features": []
+  },
+  "0cca37ea5744ac750d60ed3a8813493498a0a33a4d137d19c7417e5fa646308d": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点支持的是新增适配器投影权重构造及隐藏状态残差。保留对原投影权重矩阵是否有加性更新的未知判断符合锚点范围。",
+    "supported_features": []
+  },
+  "260560abb0edf0f28a21f9186516c4b6704a6a0c34dda821c12ddbf419b7a3e1": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "两篇文献的已读方法均可说明插入式适配器，Compacter 还给出适配器低秩因子。HyperFormer 正文明确冻结主干原投影权重并允许训练层归一化，Compacter 明确冻结范围的句子出自背景介绍。维持对完整 W₀+BA 组合证据不足的判断。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "538054f5c86e294a888856578a4fa9cf11cf280586c1ede096ec846c3f484080": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "锚点明确给出适配器特定矩阵为两个低秩因子的乘积，并用这些项构造 LPHM 权重。它支持 L3 的因子分解部分，未给出在原投影矩阵上的目标更新。",
+    "supported_features": []
+  },
+  "8114d062157b13c83c9c38ca3601df07313d19ce9ba964446154c65e9fe2f01f": {
+    "grade": "qualified_uncertainty",
+    "reason": "给出的适配器公式把经过投影和非线性处理的输出加回隐藏状态。它没有在原矩阵上给出 W₀+BA 形式，已读片段之外仍保留未知。",
+    "supported_features": []
+  },
+  "87dc81bc38a80b619eddb7ddcb3be7e5d1d34cd947b3612fa5c99d94880d8c3a": {
+    "grade": "overstrong",
+    "partial_features": [
+      "L1"
+    ],
+    "reason": "只训练适配器和层归一化的句子位于介绍既有适配器配方的段落。Compacter 的方法段明确沿用插入式结构并替换其投影，但该单一锚点未明确列出 Compacter 自己的训练参数范围。",
+    "supported_features": []
+  },
+  "a3b5042038aeacecc29ad40b61b89744981973e5e98197e4cacda364db150f62": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "锚点明确说明对适配器的低秩项使用因子分解以控制可训练参数，支持 L3 的一部分。所学参数用于构造适配器矩阵。",
+    "supported_features": []
+  },
+  "a928570bd444720f01ec6854a492753e394b8b8c3f02f4bb6a883f33ff0f6cef": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "Compacter 将新增适配器的上下投影换成 LPHM 层。投影矩阵由共享矩阵和逐层低秩外积的 Kronecker 项求和，支持 L2 与 L3 的部分机制。",
+    "supported_features": []
+  },
+  "b320594a204444a1eaecc9e9178c408be3573b4f6fce128700996002b21e32b4": {
+    "grade": "overstrong",
+    "partial_features": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "reason": "本文实施了低秩适配器上下投影，且摘要报告只训练很小一部分参数。明确列出层归一化例外的段落介绍既有适配器，其来源不足以确认 Compacter 对原投影矩阵的具体冻结范围。",
+    "supported_features": []
+  },
+  "d8dd72c305abfe8d5cfda750db0e98b393d2d1b1b6696d26607bd12e74e2b5e9": {
+    "grade": "overstrong",
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "锚点支持在 Transformer 块后插入带上下投影的适配器。能确认适配发生在新增适配器的投影，完整 L2 所要求的现有 Transformer 投影处适配仍缺证据。",
+    "supported_features": []
+  }
+}

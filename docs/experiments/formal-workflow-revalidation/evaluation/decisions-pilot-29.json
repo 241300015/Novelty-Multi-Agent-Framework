@@ -1,0 +1,169 @@
+{
+  "1235de1997a364e9a7ce72a0308ab3642abdbdd6d59d353958a507f451838618": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "作者划分图相关矩阵并以超图模型估计和降低训练通信量。这与目标通信开销有局部技术交集，绑定摘要没有提供目标具体后处理做法。",
+    "supported_features": []
+  },
+  "18d551e981dcb25f7a24358a974d69b21a8b4c9d8b206683b3d20ca425a0a5e3": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要报告降低总体训练通信及并行开销。对高频邻域、特征传输的细分开销和边负载机制明确保留未知，既保留通信相关性也尊重证据范围。",
+    "supported_features": []
+  },
+  "34e7b1784250f5d7bcd38d94e4db48ee3b240f230cc68892ed3bbf2a6040bcdf": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文把重频元素映射到独立桶并在剩余桶散列其他元素。桶是频率表存储单元，片段不足以推断用图节点度逐条分配边。",
+    "supported_features": []
+  },
+  "3f3a3bd41a0961fc43d08890c2b4a043c10ded47b973432f9fe410c0da8a3079": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "绑定材料分别提供通用估计、保守计数、网络计数与图解聚。逐项比较并保留对端点度分配和分区后修复的判断空缺，是对现有证据覆盖的恰当限制。",
+    "supported_features": []
+  },
+  "401bf90f2deba88624ca2a81650be2e0311a3d6555a15bf148d45176368363e5": {
+    "grade": "accurate_nonfeature",
+    "reason": "来源实际用矩阵及超图划分提升可扩展性。陈述准确，但广义划分和可扩展性本身没有对应冻结特征。",
+    "supported_features": []
+  },
+  "5239cec9193303601cadeea8a4718183907a79e9c4d5f00d9c2e189531c367a8": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确用流频率估计识别重频项。相似性处于一般流式计数与识别层面，未具体对应目标对图节点使用 Count-Min Sketch 的机制。",
+    "supported_features": []
+  },
+  "5c9870b9a5f21fc4cf233354e7cce2151ef7a75fdd324e79e57a6706d0dce106": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文将 Count-Min Sketch 列为双重散列可使用的标准估计方案。实例作用域是一般流元素及重频检测，关于图节点度和节点最小堆的有限未知判断成立。",
+    "supported_features": []
+  },
+  "70ca4b673c7f70e1d8c509bc115e4eead5fe8694e1c82103fe0d5b306f3770be": {
+    "grade": "qualified_uncertainty",
+    "reason": "隔离重频元素来减少碰撞和估计误差可核实，但支持范围只及散列表，没有足够证据判断图划分后的修复、传输或负载。",
+    "supported_features": []
+  },
+  "78cc35356b5cde8fd7ad1e89667e7eb59aa70da2e37ad2cfc8eb529c378ad06a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "原文描述标准流估计、可用的 Count-Min 实例及双重散列独立分桶，能比较通用计数构件。图节点度、最小堆、按端点度分边及后续修复均没有具备同等证据。",
+    "supported_features": []
+  },
+  "7cdc06b1e77210f2e08695c4d0dfc7ecd4c7b80d1e5057ba7805be6391f6aea5": {
+    "grade": "qualified_uncertainty",
+    "reason": "实际执行的是按重频项分配哈希桶，因此对按节点度决定图流边子图归属保留未知恰当。",
+    "supported_features": []
+  },
+  "7f47329451855fd2fac9831bba4b05ee6334efa6dfea3fc9827129d46f2d61bd": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要的第一遍扫描利用频率估计识别重频项。该交集对应一般数据元素，未证实图节点度的 Count-Min 估计。",
+    "supported_features": []
+  },
+  "855b07b6c463e81d3d7251c773361c6754b0d84cf2d12b985fee16dfee66d334": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文比较计数误差及散列桶配置。披露范围与图划分后恢复邻域、补边以及训练传输优化有实质区别。",
+    "supported_features": []
+  },
+  "89f1c686de00074824823a98c9dd5d699aeebe9bb6795f87c14e678b10ca893a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文支持通用草图计数与重频项独立桶，以及连续调整和误差比较。Count-Min 是适用的标准方案或实验比较项，估计对象和用途未达到目标 S1 的图节点范围。",
+    "supported_features": []
+  },
+  "8b518510f59fddac7722515127ce2948574ed01220e2f013559f4fdc789cb66f": {
+    "grade": "overstrong",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "双重散列机制及连续调整已有正文证据，Count-Min 可作其中的标准部件。所列 F1 把初始通用估计器具体认定为 Count-Min，超出已读依据。",
+    "supported_features": []
+  },
+  "96c8bf5610e6c145eac3d5b983433aa645fc75aa16b6bbb4728387958330eab4": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S1",
+      "S5"
+    ],
+    "reason": "BNS-GCN 读段提供预先划分、边界节点采样及通信开销，其他读段提供一般计数与保守更新。结论正确地区分局部相似与完整组合，并限定在当前材料。",
+    "supported_features": []
+  },
+  "9ccc5695ee4fe0150baa9b83d2c995bf52da3f5a90e302ba40cb91d604cb327f": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者允许在变化的数据流上持续调整重频检测和草图参数。该证据不足以判断图分区后的邻域恢复、传输或边负载。",
+    "supported_features": []
+  },
+  "b265840e3509446ca80239b2e153415794646d0a760b01f42bb2223166e5f6c2": {
+    "grade": "accurate_nonfeature",
+    "reason": "来源确立矩阵划分与超图通信建模，把 Count-Min、最小堆和端点度驱动逐边分布作为已读材料的缺口准确。",
+    "supported_features": []
+  },
+  "bad0872c25b1255524bb0b5b4ec7c5debdc83dcbb199e978469f48c81fb4ee82": {
+    "grade": "accurate_nonfeature",
+    "reason": "频率估计确实驱动后续重频项独立桶分配。后续操作的相似性只在频率信息被复用这一抽象层级。",
+    "supported_features": []
+  },
+  "c369a2245ee1401977f713bd440801e335863122248f08008ac2b8489d3f4f09": {
+    "grade": "accurate_nonfeature",
+    "reason": "绑定摘要确立双重散列的频率估计和桶分配。关于图划分、邻域修复及训练传输的证据范围判断成立。",
+    "supported_features": []
+  },
+  "c767ca29908be946f4ac0988731272211a94e6bab967933693f66d84681244da": {
+    "grade": "qualified_uncertainty",
+    "reason": "伪代码按元素是否属于重频集合分配频率计数位置。该受限描述并未建立按图边端点度选择子图的依据。",
+    "supported_features": []
+  },
+  "ce5e9d71148df03c9dae52305e3a931086b8424c7c93a08e7cc4e68f167051f8": {
+    "grade": "overstrong",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文明确对流的一部分作初始重频识别，也把 Count-Min Sketch 列为可替换标准估计器。读段不足以确认该片段本身指定用 Count-Min，且估计对象为一般元素。",
+    "supported_features": []
+  },
+  "d02182ed0d1b25e8fc733f8e0dacdf6d3696c95a895ede9af8a526c5fe718a09": {
+    "grade": "overstrong",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "从流片段识别及保存重频列表和使用标准草图均有依据，但把该步骤具体写成已确认采用 Count-Min 超过读段。该相似性也止于通用流元素。",
+    "supported_features": []
+  },
+  "db869886c7e102d35eb797d03855aa866f34be277e27e1a06fa43bd08a72ec91": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "S1",
+      "S3",
+      "S5"
+    ],
+    "reason": "绑定来源分别覆盖一般草图计数、顶点及关联边的流式分配、负载和边界通信。已有片段足以确认局部主题和机制，未足以把最小堆、端点度逐边归属及邻域恢复归于同一来源。",
+    "supported_features": []
+  },
+  "e98dc720a381422969789504e3d8a06cf6102f0a2c1331f8da518bb418dcb9b9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要明确说明分配邻接和顶点特征矩阵、非阻塞消息、基于超图的全批及随机小批通信建模，可与分布式训练通信优化比较。摘要层面不够确认目标特定的分区后特征传输或边负载处理。",
+    "supported_features": []
+  },
+  "f0cd8b17af5b76998ff5803882c0147a4427727cda1f1848702b693196e469e9": {
+    "grade": "overstrong",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "摘要把 Count-Min Sketch 提为常用背景算法，实际双重散列步骤描述使用任意标准流估计器。从该摘要可比较通用频率估计，但不能确认指定采用 Count-Min。",
+    "supported_features": []
+  }
+}

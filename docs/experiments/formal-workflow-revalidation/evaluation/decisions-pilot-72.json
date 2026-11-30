@@ -1,0 +1,143 @@
+{
+  "0671182b4325be76d1d195ecd993dfac42f576639212fe54da6ebd8aec4f1b97": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持多视图投影和相似图迭代优化，未确认 SimHash 图摘要及其作为 GNN 小批次的用途。",
+    "supported_features": []
+  },
+  "3042dbcf857d59ff8dc698aa56b8da7b74843cbd8b66ad53a9e321e3e47f9b4b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1",
+      "D2",
+      "D4"
+    ],
+    "reason": "分区共置、采样子图小批量与梯度同步可由锚点复核。特定领导者协调和 SimHash/损失注意力机制仍未确认。",
+    "supported_features": []
+  },
+  "36794324cad4edd31b302e3763e64cbd50802e9a9e8ead087105f6c9a21772c6": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "原文支持缓存采样协同、资源隔离及为分布式 GNN 采样设计图分区。可比部分限于 D1 的图划分，领导者分派未确认。",
+    "supported_features": []
+  },
+  "3b6634dd8b9160d5022f9a4238f295f15bc41552558460e25981dacf5fccb2cb": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读优化算法在多个矩阵与视图权重间迭代，未同时给出工作节点损失汇总和参数同步。",
+    "supported_features": []
+  },
+  "46ad094a3341290d16cea7ee6102af87895a78de504f68b7a14c84b07a66d343": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明示共识相似图、秩约束、自适应视图权重及迭代优化，属于无监督特征选择方案。",
+    "supported_features": []
+  },
+  "6b9fdfba88ca63fca78928e887305db52f831b4f2ac0a603a0f58b26a5b5b537": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D2",
+      "D4"
+    ],
+    "reason": "锚点支持基于图子结构的小批量和同步 SGD。共享训练步骤没有确认 SimHash 草图构造或领导者汇总各损失。",
+    "supported_features": []
+  },
+  "6bc9cf6a49701295797e850a3c3e032ef56cf24393fc8266f294a6428c0cfb9f": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "L2",
+      "L3"
+    ],
+    "reason": "超网络适配器正文证实冻结原始预训练参数。Compacter 的低秩因子构成独立插入的适配器投影，材料未确认原矩阵上的加性更新，组合结论应限于已读内容。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "72d40f1dbf629df0675a78d4d6e0c92108d128e0400684c5e18685e2ce49bf32": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1",
+      "D2",
+      "D4"
+    ],
+    "reason": "作者实现分区共置、分布式邻居子图小批量和同步梯度更新。它们支持相应局部机制，领导者集中汇总和 SimHash 草图未获证实。",
+    "supported_features": []
+  },
+  "7760166c58080a8d0a3de857ae2840ef5203964e995a1ab8034e9361d2cc9b6a": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要确认自适应分配视图权重。其输入是否包含训练损失及是否针对拓扑补偿，无法由该部分确定。",
+    "supported_features": []
+  },
+  "799ee46dbfe1481e2e2e06842628017a59836100f6dcf63270f569c8592db253": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要表明作者关注多视图数据特征选择和共识相似图，支持与分布式图训练目标的区别。",
+    "supported_features": []
+  },
+  "8078b5d28a69306445e19b519b6f344ed35925b8bc334e967d523ad16c0f88a6": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D2"
+    ],
+    "reason": "方法用目标顶点触发各分区采样，再组合返回的邻居子图成小批次，支持 D2 的图子结构小批量部件。没有草图哈希和损失注意力证据。",
+    "supported_features": []
+  },
+  "817286e5dc257a1a6e66e8acb53b408ebca9d92a9377b7e63a76a93fa265a2fd": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法的共识图、投影及权重更新可以复核。四项分布式训练机制均未由这些锚点确认。",
+    "supported_features": []
+  },
+  "ad753b36b14145518b9545f33d6bbd6aa51416d5245066788e6db3cf98567b2e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "所读方法证实输入图分区、图特征共置及 trainer 对本分区样本负责。单一领导者负责划分和派发未确认。",
+    "supported_features": []
+  },
+  "b59e5b74752a6d2032a86c803e8d61780529b94cd91d5d75b28234f34fd4d5f6": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D2"
+    ],
+    "reason": "正文确证基于分区邻居采样并拼成小批次，和 D2 的图子结构训练部分可比。具体草图生成与哈希独立性没有证据。",
+    "supported_features": []
+  },
+  "c75dba67717aa1b1da0fe9f837c05b513b5f25049d4dac00ea0177a75ac818a5": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确认相似图和特征选择的对象是多视图样本。材料未确认领导者划分输入图并向工作节点派发。",
+    "supported_features": []
+  },
+  "d0470c960c85ed2d21376ddc4273ed5dfe6b1d15545f7b7b7268166de2694125": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D4"
+    ],
+    "reason": "原文直接支持各机对各自小批次计算梯度、同步梯度和更新本地副本。未确认由领导者收集损失后计算全局梯度的机制。",
+    "supported_features": []
+  },
+  "ea44361ea09bc55ce53222722968ced61bb7980c912b9578cbd9b5671e0014c7": {
+    "grade": "qualified_uncertainty",
+    "reason": "公式按视图投影距离更新权重，现有材料未说明权重来自图草图训练损失或用于补偿省略的拓扑。",
+    "supported_features": []
+  },
+  "f2853d1687c0b53b76af87d298fc6872d4126eeac003493fe095aef2422805a1": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D4"
+    ],
+    "reason": "所附正文区分计算本地梯度、同步梯度与更新副本，并说明可使用集合规约或参数服务器。支持模型同步部件，领导者收集损失没有得到确认。",
+    "supported_features": []
+  },
+  "f5ce0b6e89bbb7dbb7bf2cca0f32570998cdefd5edb79b5657a02e6fee4194be": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持邻居采样及同步 SGD 流程。没有展示根据图草图损失学习权重来补偿缺失拓扑。",
+    "supported_features": []
+  },
+  "f9aad80e7373ff1ddb9e6cb8d3385c9a4e6989dc21d3b42915f6dd6e1c6b4900": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "正文明确按照数据所有者执行计算，每个 trainer 对本地分区的样本负责，支持分区与计算任务安排的局部机制。",
+    "supported_features": []
+  }
+}

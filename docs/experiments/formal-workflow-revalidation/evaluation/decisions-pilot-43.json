@@ -1,0 +1,123 @@
+{
+  "051e1439171f0a26f648c56d81c597996a553d77f79312dd1a1a9558c8843240": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法证实预训练特征作为注意力模块输入。是否直接从原图裁取固定块仍无法由所读片段确认。",
+    "supported_features": []
+  },
+  "0e1ecfb2576a47549ab5600248f969f22b68beb03bc66cec2d284c018311016f": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文说明图块置换及 ResNet18 多尺度卷积。尚无证据表明原始块线性投影为 token。",
+    "supported_features": []
+  },
+  "14df7f54e5b72576738da2107e2175363649675e8f7bd2a225a663999ef72251": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确实使用铁谱与 mini-CIFAR-10 两套图像数据并报告结果，此项说明是实验范围。",
+    "supported_features": []
+  },
+  "1c77390736b442f0378aafb14bf31b5258475533de4ddae6c7bcc138bd089774": {
+    "grade": "theme",
+    "reason": "摘要确认作者在增强中处理图块。此前提供的共同点没有说明固定裁切、表征步骤或注意力计算。",
+    "supported_features": []
+  },
+  "29ac78e40fc0259a42277925809f9ab287b5460f4495ed62aa6437aa58298aa4": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "已读材料证实多层邻域注意力及像素掩码，支持 V3 的局部注意力。没有整图分类或原图切块投影的依据。",
+    "supported_features": []
+  },
+  "2c8efacd5bff967401459b63b8501277c9233e773434e8e3e3a0f643b2b13c46": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "方法直接从原图分出四块供置换。所附文字没有明确各块尺寸，后续使用的是重组图像，因此 V1 只获得局部支持。",
+    "supported_features": []
+  },
+  "5bfbc9b4afb5aab2edbe81991c6eb56aa1669c66f11ddf0734d7474dcaed0540": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "候选在特征图局部区域之间执行注意力并扩大作用范围。V3 的空间关系注意力获得局部支持。",
+    "supported_features": []
+  },
+  "69707de47fa6d0d88cc669a941964094246b1c826bf9f13c6cc47d639de13d80": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "正文证实多尺度局部自注意力和位置投影。直接可比环节是用自注意力建模局部空间关系，目标要求的全局块交互未确认。",
+    "supported_features": []
+  },
+  "6e879a493e17feb347226f5a44599243ab1669f3a85087a254a42cbb319fc849": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读方法明确用卷积和池化提取多尺度特征，未确认跨块 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "7329b48f0ccaeb4ee7982b539fe551a3ce8512d9c0b9a02a0367b9c0a4664717": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V1",
+      "V3",
+      "V4"
+    ],
+    "reason": "实际锚点分别支持增强取块、空间注意力或非局部汇聚、使用 CNN 表征的整图输出。判词把未证实完整组合限定在已读范围，V4 只支持分类层级。",
+    "supported_features": []
+  },
+  "83346cee7ae072a18d4de2574507bc400e7893472b135027272fac5a44460c25": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文支持图像级分类损失和两套图像数据集的分类实验。预测基于 CNN 表征，V4 的支持限于整图输出。",
+    "supported_features": []
+  },
+  "861917664f5e26cc5ae05212c1a4cc5179dbe051ce09a4c93515722643aed648": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "分块及重排用于输入增强，分类以卷积表征完成。原文支持直接分块及整图分类的部分机制。",
+    "supported_features": []
+  },
+  "88daf1d02063264e83265b575489e680d7a5d9a5c0c3590113cd0afb30eaaea5": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "正文明确比较像素及其邻域，并通过分层传播让远处信息可达。注意力计算仍发生在局部特征之间。",
+    "supported_features": []
+  },
+  "8a061b8a5a2fdd323e6fded8f5d78fc535f2fb6a423e8f3e4d059f8f310dca1f": {
+    "grade": "accurate_nonfeature",
+    "reason": "掩码上下文和输出明确是像素级定位，支持与目标整图分类输出的差别。",
+    "supported_features": []
+  },
+  "95ade427e1e37e20eab2fa01c66517e7fb185aa909e7cac517e9566091c7ab84": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持图块置换增强及识别辅助目标。此项材料没有交代固定裁切规则或图块到 token 的线性映射。",
+    "supported_features": []
+  },
+  "b1ac9f4beabf71dc5fbe1f75a9902ea10a200af004ff8d8b9623f77ba5df36a2": {
+    "grade": "qualified_uncertainty",
+    "reason": "线性矩阵应用于现有特征张量来生成注意力查询、键和值。所附片段没有确认原始图块到输入 token 的线性映射。",
+    "supported_features": []
+  },
+  "c6fe81f450b33455339e59a787a6f9022a47a2c37b418924ebdb600362ffe086": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "摘要确认图块置换、对应辅助损失及图像级分类。块尺寸和目标表征未确认，可比环节限于局部图块处理及整图任务。",
+    "supported_features": []
+  },
+  "eb826bb806329bbc110d4a23a0c602a7abf9b64e48b4a69c0e7da57c6aeb7469": {
+    "grade": "qualified_uncertainty",
+    "reason": "所附摘要确认特征提取损失与多尺度模块。跨块 Transformer 自注意力没有由这些锚点确认。",
+    "supported_features": []
+  }
+}

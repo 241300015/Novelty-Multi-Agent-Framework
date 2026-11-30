@@ -1,0 +1,93 @@
+{
+  "123c7934d27c8a8be3357af08cd76fb86872c2f9782a9257b68aaac99bcba44c": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要只说明卷积处理遥感影像及像素分类，没有图像块到 token 的线性映射步骤。",
+    "supported_features": []
+  },
+  "19ba46b0e02d5845259527400e63053471b50a922a23a20796e9e476e3580101": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文支持作者表示的是地理位置及地理关系。与查新点针对原始图像及图块关系的处理对象有明确区别。",
+    "supported_features": []
+  },
+  "1a257272929e6ba65cbc1e4c5db31dbd1975c4daadd82fc422e73431779eb0db": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文支持地理坐标编码及邻域注意力，也证实位置先验与图像模型合成整图预测。可比处是分类输出，不涉及目标图块表示。",
+    "supported_features": []
+  },
+  "2507d1a1515481401052b99dc0b5b7f21fe1c600fa4d66d1d22fdd8a63c2c5fb": {
+    "grade": "theme",
+    "reason": "摘要只建立空间信息参与图像分类的功能重合。空间信息在该文来自地理坐标，无法支持图块关系处理的重合。",
+    "supported_features": []
+  },
+  "39e909af2ff9e2daa82c15ed38e7b415e737295f83b9fb51d2fd0e809e265674": {
+    "grade": "overstrong",
+    "reason": "限制在摘要能确认的范围是卷积制图及逐像素输出。把逐像素分类列为 V4 部分支持高估了目标所需的整图类别。",
+    "supported_features": []
+  },
+  "3c4d356230ab12c0d5526a95029543a370024cbd9591c1ae1c6a17c2eacfc503": {
+    "grade": "qualified_uncertainty",
+    "reason": "多头注意力发生在地理中心点及其邻域。图像分类章节另结合位置先验与 CNN 预测，对图块自注意力保留未知合适。",
+    "supported_features": []
+  },
+  "46a2296e559a1b40d28e8da5b10de25dc66defc5bc53c42b261acefb3dc6ccc9": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引摘要把作者的输出定义为像素级建成区分类，目标是整幅图的类别，输出单位区别成立。",
+    "supported_features": []
+  },
+  "49815ce176fe0b75ea0010f88dd02c941847bad161551de76c72466d6a3dafff": {
+    "grade": "overstrong",
+    "reason": "摘要明确预测每个像素的建成区类别。图像作为输入并不足以支持 V4 的整图类别输出。",
+    "supported_features": []
+  },
+  "735c060d3ea66df1cb3c52c445156d980014787e89dba9c9b49d59ec84414222": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文介绍分类网络的池化输出和类别激活图，并在作者方法中用它们产生逐帧对象计数与定位过滤。所引内容未确立目标的整图分类表示。",
+    "supported_features": []
+  },
+  "73e3b560e39578f4dfd43ab906c90ae1cfa9491a13b0c0fe8424494d4da6fece": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要说明地理位置辅助分类，但没有目标图块、注意力及分类输入的详细机制。对这些细节保留未知合适。",
+    "supported_features": []
+  },
+  "7ab0198bc493471bb9ed05c3e10c2c43693636f219fe64366d60bc5a23b1012a": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者在摘要中陈述卷积模型。现有证据没有建立图块间的 Transformer 自注意力。",
+    "supported_features": []
+  },
+  "8297582f4f696382b12928ca77768543654cb070e5941f47bca31c4b8449d7f5": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文把地理位置先验和 InceptionV3 的图像类别预测合成输出。支持整图分类部分，所用表示与目标不同。",
+    "supported_features": []
+  },
+  "8ccd07fb8607e7d745a0c33ddca611fd9ee94bbce3029b3e8c30b875820606c4": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持从 Sentinel-2 全球影像提取 10 米分辨率建成区，并明确以像素产生类别地图。",
+    "supported_features": []
+  },
+  "b39a5fcdcf211722f40c91dac9e8045d39b72be646be85e17a40d496e874b645": {
+    "grade": "qualified_uncertainty",
+    "reason": "引用支持全连接层变换地理位置编码并参与分类。没有图块本身线性映射为 token 的依据。",
+    "supported_features": []
+  },
+  "f0e8d0e66dde1cb666880c484300c081f57cf2f24c45d129844bc6a476ea1851": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者分类实验围绕图片与拍摄坐标展开，已有片段不能确认图像网络从原图直接提取固定尺寸图像块。",
+    "supported_features": []
+  },
+  "f9c145a839776a00acc1008bf4eac3579f1a816b846c8d18b8bda6506a8088b9": {
+    "grade": "qualified_uncertainty",
+    "reason": "遥感图像输入和像素级预测有明确依据，原始图像是否按固定尺寸直接切块未被所引摘要证实。",
+    "supported_features": []
+  },
+  "ff6e1d5ca02a2a4aa1f8d97b2f0318e4cfd222662ac3f477a68d0f44d589680a": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确提出以多尺度表示编码地点位置及其关系，并报告利用地理位置的图像分类实验。",
+    "supported_features": []
+  }
+}

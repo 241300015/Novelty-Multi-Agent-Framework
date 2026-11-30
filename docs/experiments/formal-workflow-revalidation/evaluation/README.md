@@ -22,3 +22,9 @@ DistDGL 诊断使用 WSL 本地历史原始产物和文献 store。安装项目�
 ```bash
 PYTHONPATH=backend/src python -m scripts.formal_revalidation.historical_distdgl
 ```
+
+[P2 预跑正文读取审计](p2-pilot-reading-diagnostic.json) 对照六次实际模型菜单选择、对应回执哈希、持久化原件及制卡前读取范围。通过 `python3 -m scripts.formal_revalidation.pilot_reading_diagnostic` 在保有私有回执的 WSL 工作树复算。同一策略的单次预跑只能确认该次运行的行为。
+
+独立评阅逐项应用冻结特征含义。ViT 的固定尺寸原图裁块可以重叠或按关键点选择。V4 完整支持要求使用目标表示，其他表示下的整图分类仅作局部比较。Sketch-DBH 的 S5 可以由划分后的特征传输或边负载失衡缓解任一分支成立，单纯平衡顶点数量不满足边负载分支。LoRA 的 L1 单项允许明确的归一化层例外，要求目标预训练权重矩阵保持冻结。独立适配器内部的 Kronecker 秩一因子只能支持对应的局部 L3。以上判定针对锚定材料及具体主张，原件的其他已读范围另行记录。
+
+补测沿用同一证据等级，使用独立运行清单、证据目录和原始账本。最初三个补测盲评批次的文件夹名体现补测归属，具体策略、K、重复和结果保持掩蔽。后续掩蔽包放在共享中性目录，评阅后按原文与主张的稳定哈希回填各自实验范围。两类运行在统计时分开。

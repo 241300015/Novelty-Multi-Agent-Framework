@@ -1,0 +1,77 @@
+{
+  "09315e711383006c631d975b23bcd27756899642aaa55d9f355c301728a0484c": {
+    "grade": "unknown",
+    "reason": "该条没有可核对的引用锚点，无法独立判断所述投影及其作用对象。",
+    "supported_features": []
+  },
+  "1147ebc3816bb32e78e5c98cec38073d5c323fd1b08ebf4f218c51e73c5bada6": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者方法明确以完整高光谱图输入全卷积网络。局部卷积感受野不能证明原始图像固定切块。",
+    "supported_features": []
+  },
+  "15478ceb0ec232123f13e2f3b0922b38bb34a07753851c372c7fff10cb683e87": {
+    "grade": "overstrong",
+    "reason": "整幅图像进入网络，类别概率和分类损失按像素位置定义。将其记为支持整图单标签分类超出原文。",
+    "supported_features": []
+  },
+  "1c09ddf2bb8034dca700a368b32aa8e6f7f4e10bd60265437129e75a43a30058": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "多个尺度的局部注意力在提取后的空间特征上建模邻域关系。证据只及局部区域表示，未显示直接从原图切块。",
+    "supported_features": []
+  },
+  "24cf6c56577bd067a3a5b2e73b2805aeb45fa8ad1c87d6c826b81d981e642588": {
+    "grade": "unknown",
+    "reason": "该条没有可核对的引用锚点，无法独立判断特征提取前的输入处理。",
+    "supported_features": []
+  },
+  "473ca97930dbcb156873d273c99bc62dcdd96db75c7bd3079f45e48e538f72c7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "逐层改变邻域间距扩大局部自注意力的传播范围。其可比处限于图像区域间的注意力建模。",
+    "supported_features": []
+  },
+  "75cfa8ad53c850217ac327b08bcf062148d48b2e53c19ba6babdc6030a15b3ff": {
+    "grade": "accurate_nonfeature",
+    "reason": "方法证据支持局部特征注意力、位置投影和像素定位掩码。其用途与查新点的整图分类有明确差别。",
+    "supported_features": []
+  },
+  "770e39b0b8ff2fd31b6001b99c4ec3ceb4bb397d71c28f777dab8b4e27d82b99": {
+    "grade": "accurate_nonfeature",
+    "reason": "所描述非局部模块先计算同行同列亲和度，再经循环传播扩大范围，机制差异得到正文直接支持。",
+    "supported_features": []
+  },
+  "9bae048b6dfda702968e3118f19d9b114e1480a223370d2011d76a8144522418": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "方法在特征图上结合多尺度局部自注意力与位置投影，支持注意力建模空间关系这一子机制；输出为篡改区域掩码。",
+    "supported_features": []
+  },
+  "acbe25732c1310772c5bfa122231d307feb43af6a79aeb9e4deab22ae96a26ce": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文的逐位置卷积作用于已有特征图。原始图块到 token 的线性映射未获确认。",
+    "supported_features": []
+  },
+  "ef887333935708eff81515ee403059631d948f20b8140a82a395c7d9e6fe9118": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "循环交叉路径能将远处像素信息传入当前位置，支持图像空间关系建模的对照。分类预测针对像素。",
+    "supported_features": []
+  },
+  "fe04b6f02e1dea38edf7878b506faf6948d15091c1e1ef1410245fd7cbb05945": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "真实可比子机制是经两次交叉路径建立远距空间依赖。网络的分类输出按像素组织，保留的比较边界清楚。",
+    "supported_features": []
+  }
+}

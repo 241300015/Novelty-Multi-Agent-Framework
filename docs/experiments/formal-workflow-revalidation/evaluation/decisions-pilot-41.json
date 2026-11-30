@@ -1,0 +1,71 @@
+{
+  "2ccf045f1232f4263dc4e2e9272c9f64be7fea6026a333e1fc7c5d15cd9d5c25": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读文本明确使用大 mini-batch 训练并在 ICD 结构上做 RGCN 编码。已有训练小批次的实例没有建立 SimHash 图草图小批次机制。",
+    "supported_features": []
+  },
+  "5078b760388f385a29d02bd15f3ef97cd991e088ec7e04d38b23edf42780e80e": {
+    "grade": "qualified_uncertainty",
+    "reason": "所给目标函数及微调段落证明优化任务损失。关于 leader 收集 worker 损失、计算全局梯度并同步所有节点的限定未知恰当。",
+    "supported_features": []
+  },
+  "57c2e202a5537c43031ff60dec688c09856f2f827817c34be427139f03314ad4": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文给出 DCCA 的双视图目标和下游任务损失微调。依据限于表示相关性及任务优化，无法确认草图损失加权或补偿缺失拓扑。",
+    "supported_features": []
+  },
+  "72f8581a74e86de78f305cf15cbe0171d838ed24fb6b0c5b87723c2de5d7323a": {
+    "grade": "qualified_uncertainty",
+    "reason": "五份绑定材料覆盖一般图学习、应用与特征选择。当前片段未提供完整分布式训练组合，不将缺口推及未读全文或新颖性结论是恰当的。",
+    "supported_features": []
+  },
+  "7dcfb300bb11817cdb31053b1005b277f950fa4fbe2c4b877415f41e8184937c": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确给出 GNN 编码 ICD、Bi-LSTM 编码文本、DCCA 对齐患者表示及独立使用文本嵌入进行推理，支持该临床多视图方法描述。",
+    "supported_features": []
+  },
+  "85925afb0d6711326294b637fe5c74c5cf80d15001f8f9164f7e8abd2800fd19": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "D1",
+      "D4"
+    ],
+    "reason": "DistDGL 确立 METIS 分区和本地训练分配，BGL 也写明采样子图发给 GPU worker。DistDGL 的同步梯度与本地模型更新支持 D4 的部分过程，但已读架构涉及 all-reduce 或参数服务器，没有建立目标的 leader 汇总 worker 损失。完整组合仍缺证据。",
+    "supported_features": []
+  },
+  "a442312c9eb4100273765460fe9530ccb857265d8a06bb924113c9b1b9fcf36e": {
+    "grade": "accurate_nonfeature",
+    "reason": "论文的异构图由潜在表示和约束构造，GAT 给邻居特征加权，聚合网融合不同视图，算法确有梯度下降。注意力和训练操作的单位均不同于 DSGNN 的草图损失，范围限定准确。",
+    "supported_features": []
+  },
+  "c6312a96a41afdede817250fefb61d610b3dac27618f15bef7abb418ccb92a96": {
+    "grade": "theme",
+    "reason": "来源确实使用 GNN 和两个临床模态。与目标的交集限于一般图学习和整合多个输入的信息，尚无指定分布式训练或草图技术对应。",
+    "supported_features": []
+  },
+  "cd2825e363c5d67f538e60226e681df4a0ef37fdf897b65256b34e91a89f976d": {
+    "grade": "qualified_uncertainty",
+    "reason": "LHGN 算法把不完整多视图数据作为输入并以梯度下降更新参数和潜在表示。此段对从独立 SimHash 草图形成训练小批次未给出证据。",
+    "supported_features": []
+  },
+  "d3c5a2c21b7ff69f21f8655cd9947c430a5226cd366123e5ef9581782c9a30a5": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要只陈述临床多视图编码和 DCCA 对齐。关于所给材料没有交代损失注意力、子图分配及同步协调的限定成立。",
+    "supported_features": []
+  },
+  "e8fefe80045ffd2564fd90536c84d636bfc62085f826bfe0f33adfd8c08731f3": {
+    "grade": "accurate_nonfeature",
+    "reason": "来源明确在代码与文本视图之间作表示对齐，与目标对草图训练损失进行注意力聚合的作用对象和技术路径不同。",
+    "supported_features": []
+  },
+  "ee1c1ff9f72644c09b7e28c266bee1fdab6a376f8da768c66befbceb4a3a9376": {
+    "grade": "accurate_nonfeature",
+    "reason": "所给段落支持临床双视图、RGCN、DCCA、大 mini-batch 和端到端微调。与目标的相关性限于一般 GNN 训练背景，现有读取范围不足以确认对应分布式机制。",
+    "supported_features": []
+  },
+  "f8867351dce2986667f75318b64875149f10ada385e90b061072f50e04eae19c": {
+    "grade": "qualified_uncertainty",
+    "reason": "ICD 层级图中的关系和 RGCN 聚合可核实。编码所用图结构与跨机器切分并交给 worker 是不同操作，引用未建立 D1。",
+    "supported_features": []
+  }
+}

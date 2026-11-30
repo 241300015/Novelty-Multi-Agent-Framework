@@ -1,0 +1,120 @@
+{
+  "1bb7c70a8bd69c946fdd38280d334e183705e691c83f5096d12b4b5d05b8a5f7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者在输入图像的关键点周围直接取固定 32×32 像素裁块，以 CNN 和图嵌入形成图像向量供整图分类。裁块满足 V1；图聚合表示与目标 token 表示不同，V4 仅部分重合。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "2986c13dd2b64290f688bb8421a7ed6a539fa62fd809b348e5d8f1cf9e4272b3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "正文说明原图分四块再置换以产生增强样本。原图分块有有限重合，具体块尺寸及后续按块输入未建立。",
+    "supported_features": []
+  },
+  "333a52e6b48e79b9dde93fd7a6745d061457881ce220cf05aef81a84560d88b3": {
+    "grade": "unsupported",
+    "reason": "摘要把胶囊编码和下游分类器介绍为已有 SCAE，本文作者的方法是攻击它。分类用途本身有原文，特征记录把分类方法标为候选作者方法的归属缺乏支持。",
+    "supported_features": []
+  },
+  "393b520a7b92281251cf75c08d03973a5dd15c8101987568abc6b5cff674c018": {
+    "grade": "theme",
+    "reason": "摘要支持铁谱图像分类这一用途。声明只指出同属图像分类任务，没有建立使用目标 patch-token 表示的技术关系。",
+    "supported_features": []
+  },
+  "3d7b4839cec80866deaf63afb0b0c5b81a8e4465a338fbab577752ce7190e119": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要概述已有 SCAE 对姿态与关系的胶囊编码，未交代固定块、线性投影或 Transformer 注意力。声明保持在所给原文范围。",
+    "supported_features": []
+  },
+  "588750e74e100f5b031561ae089f1f1c7463489c870de66d3639697ec939812b": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要将贡献定位为针对 SCAE 的攻击与评估。已有 SCAE 架构只是攻击对象及实验背景。",
+    "supported_features": []
+  },
+  "5b587c335bd714dc8fc5a4d2a524b6bfcaa23735c1e1db9a548fd9101513b002": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要报告胶囊编码，未描述原始图像的分块方式或固定尺寸，不能建立 V1。",
+    "supported_features": []
+  },
+  "5caef3d11127419d5a6fce1a3dc79eda573e30de8ad6054bfbaf1ae323b5a9fa": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读正文可确定 ResNet18 和多尺度卷积路径，未给出将原始块线性映射为 token 的证据。",
+    "supported_features": []
+  },
+  "5ced0c36acf597e7330c531060dfd5d2fbbd18ec76cffe9bce0bd524d2a87352": {
+    "grade": "qualified_uncertainty",
+    "reason": "核验片段支持不同文献分别使用固定裁块、其他区域关系建模和图像分类。判断保留有条件的未确认，没有跨文献拼接出单篇架构或从未提及推出差异。",
+    "supported_features": []
+  },
+  "6dacd9ca7462116d735549f8e86df48a8a21f6aef940d92ee89dddce8411edb9": {
+    "grade": "qualified_uncertainty",
+    "reason": "胶囊编码简介未给出固定图像块到 token 的线性投影，已读摘要不能建立 V2。",
+    "supported_features": []
+  },
+  "89dda7fbb98cd9d76acb0bd9dd92481092bc19ac0dc14580d39ff862bc8507ce": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要将已有 SCAE 的介绍与作者的攻击评估区分开，也未确认目标固定分块、线性映射和 Transformer 关系建模；该保留理由没有把背景的分类用途升级为作者提出的目标机制。",
+    "supported_features": []
+  },
+  "8c31ff87e591026891dc8286b62d7d559529008ae1e55c6df557792fb049f962": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持作者对已有 SCAE 提出图像扰动攻击并在 MNIST 分类任务评估的描述。该贡献没有实现目标的 patch-token 图像分类方法。",
+    "supported_features": []
+  },
+  "aabaf27880979204276eb8b0269383354b50ea3a3b422f8726758b2a63d5cf66": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确将小样本与磨损颗粒尺度变化列作问题；该问题设定可与目标架构作对比，尚未建立共同技术机制。",
+    "supported_features": []
+  },
+  "b6fa40cab031d3b0e17ecfa7f06e4d90dc9482c4ac46168126b827ee0f374605": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要明确把图像块置换用于增强并训练置换识别辅助损失，另报告特征提取损失及多尺度模块。置换仅支持与 V1 有限的分块重合，摘要未给出固定块尺寸或独立块模型输入。",
+    "supported_features": []
+  },
+  "ca0bf856ea0a9f425b3fb01d44c012645fa7fd39af5ab683741966f347d91ec5": {
+    "grade": "theme",
+    "reason": "摘要确实描述已有 SCAE 的姿态关系编码及分类应用。这样的功能类比属于背景和主题，不能转为本论文作者实现的目标子机制。",
+    "supported_features": []
+  },
+  "ca3263c167b3b9627c3801aa2bb5b857c3b0eaf160485bf51f0b6e008de523da": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "正文的四块置换用于图像增强，改进的 ResNet18 进行铁谱图像分类。支持分块和图像分类各自的有限重合，独立 token、固定块尺寸和 Transformer 路径均未建立。",
+    "supported_features": []
+  },
+  "d29ad5bf0f2a68560a875c2f894d527395d2f32cf546d6ce3dfc7483b4595e9d": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读正文支持 ResNet18、多尺度池化和卷积。图像块之间由 Transformer 全局自注意力建模未获证实。",
+    "supported_features": []
+  },
+  "e888d44eecd9bdc8eda603c8f9184106d4e2fbd10d84f8073d9a13c36ce0a88a": {
+    "grade": "qualified_uncertainty",
+    "reason": "胶囊中的姿态与相关性不提供对图像块 token 使用 Transformer 全局自注意力的证据。",
+    "supported_features": []
+  },
+  "edda861fb3c464b15df0ca3f1ce1be7ca7f64e3100fb8af46d58b1e4e62a8782": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文对原图像样本分训练和测试集，带分类损失的模型输出图像类别。支持图像分类输出层面的有限比较，所涉表示并非目标 patch-token 表示。",
+    "supported_features": []
+  },
+  "f6397e3c1f65411e7c769b66dc7b4c2fb8f87e86e166c125b77825a9dfa52170": {
+    "grade": "qualified_uncertainty",
+    "reason": "所给摘要报告置换增强和多尺度特征提取，未描述目标的固定块到 token、Transformer 全局自注意力或整图分类架构。声明将范围限于所提供材料。",
+    "supported_features": []
+  }
+}

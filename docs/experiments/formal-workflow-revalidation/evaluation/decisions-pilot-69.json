@@ -1,0 +1,168 @@
+{
+  "0691d8683df30219a9874633c96be7a386d7ce23e65e7af87f09d828a32237e7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文分析并评价流项近似计数。保守更新只增加取到最小值的那些计数器，支持 S1 的计数组件。所估计的对象为一般流项；材料未交代维护高频图节点的最小堆或后续分区操作。",
+    "supported_features": []
+  },
+  "08a9dcfd54a6df771d3e88921e8af19eecc0cc53f59650fa128d3748e63f97c2": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点说明双重哈希、计数桶与估计改善，未提供图分区、缺邻域处理或训练特征传输的证据。",
+    "supported_features": []
+  },
+  "0c32230339430200fcf9d17e07eaa34ca7d6d3b39084343f81378cab9fc54437": {
+    "grade": "accurate_nonfeature",
+    "reason": "文献对一般流元素分桶以减小计数冲突。该桶分配与目标对图流边作子图分配的差异有据。",
+    "supported_features": []
+  },
+  "45eab9b9bb8edfbbce6243e1b0f5984b7b87741b2950d8de091f79f64f2403a6": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点给出一般流项的频率识别和桶分配，未披露以图边端点度确定子图的步骤。",
+    "supported_features": []
+  },
+  "4c6c2fb5af0e006181ed65a36e3e4a0f4576575ee0b4c9fdb1541ed4b7eacb31": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点讨论重频项筛选与计数结构的更新，未给出如何修复分区后的邻域或降低特征传输开销。",
+    "supported_features": []
+  },
+  "5aa56ec89a0cde2ae6042963cc2d6e8cd5d1f170f752b5bf56447b7e10c76665": {
+    "grade": "qualified_uncertainty",
+    "reason": "实际所读材料针对流项估频和参数调整。对图分区后的缺邻域、缺边、通信与边负载机制保留未知符合证据范围。",
+    "supported_features": []
+  },
+  "5d23d5936848e24470abfa07720eaa6a2c01b55700fec26819dcac78266ed50e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文把 Count-Min Sketch 作为两阶段估频可用的流式方法，先估计一般元素频数，再为重频项分配独立桶。S1 的估频步骤有证据，对图节点的应用尚未建立。",
+    "supported_features": []
+  },
+  "6a4bb761c284968ed96af97b4b805415b93e1678fa70718d96dc80c4db2e26f8": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文锚点支持适应重频项变化的桶配置与估频评价，未给出图分区后的邻域恢复或特征传输优化。",
+    "supported_features": []
+  },
+  "6a9f81a0809a72f2058c593a2eaa62311a2e95d20845464954ed16526258436a": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文摘要提及 Count-Min Sketch 作为常见流式算法，未交代它与最小堆联合维护图节点，也未给出后续图分区及修复的机制。",
+    "supported_features": []
+  },
+  "710080d6c1d27c6deae50bf8ceca4615f0e61aed6fe0ecfc5964966b07bdc277": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "文献用数据流前段的频率估计识别重频项，将这些项隔离到单独的计数桶，再针对完整数据流估频，并讨论动态调整。该技术与 S1 的流式估频重合，输入对象仍为一般流项。",
+    "supported_features": []
+  },
+  "74e1c73a6f9bec2f90b9c1708c5eafe90555d36514c267b41c4fbbb8cd03858e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "摘要确认用流的部分数据估频并识别重频项，再分配计数桶估计完整数据流，以及随频率变化调整。这些步骤可对照 S1 的估频部分，未涉及图节点度或堆维护。",
+    "supported_features": []
+  },
+  "809c2681356ed38e9db86b90419f1f82332abb7d63ef7019ff9c53b3dae987e0": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "锚点确立通过对流的部分数据估频来识别重频项，再使用频率信息调整桶的具体流程。该流程与 S1 有流式估频重合，尚无图节点输入或堆维护。",
+    "supported_features": []
+  },
+  "90df1d58300475bcacfa72a93dc7dc92ecbcf9d46bfd4506d60b40a70c93b4d4": {
+    "grade": "accurate_nonfeature",
+    "reason": "来源展示改造计数哈希表以降低重频项引起的计数冲突。锚点支持将这一操作与节点度跟踪和图边分区区分开。",
+    "supported_features": []
+  },
+  "a27e5c5d78dc66a8ccae70a99912d957c97b0114a86d6c8802150ba645a25720": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "证据说明 Count-Min Sketch 及其保守更新怎样处理数据流计数，可比较 S1 中的近似估计。所给实验考察计数误差和重频检测，未提供图节点度、最小堆或边归属机制。",
+    "supported_features": []
+  },
+  "a7ba2055196084fb3208b4e7183cfb549e9af8c4e950e34cd122fe1d1b54b68a": {
+    "grade": "qualified_uncertainty",
+    "reason": "证据中的分配对象为流项与计数桶。对按端点度数决定流式图边的子图归属保留未知符合锚点。",
+    "supported_features": []
+  },
+  "abce9dae0424c10f938ea618276344098907789076884cbeba440adb803eabce": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点支持流项计数误差和重频检测实验，未交代分区完成后的邻域恢复、边负载或特征搬运机制。",
+    "supported_features": []
+  },
+  "b25df3416dded7df8fdccf097ab21c2cc89a9679908d15fcd005a4e02d73e220": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "证据支持双重哈希通过为重频项分配独立桶减少碰撞，并报告估计改善与适应频率变化的步骤。它实现了一般数据流的近似估频，未交代其应用于图节点。",
+    "supported_features": []
+  },
+  "cc225bedbf286f263b68a3870099bae7b89ac7a15077960c5f0366c80f8f5b97": {
+    "grade": "qualified_uncertainty",
+    "reason": "证据讨论一般数据流项目的近似频率和估计误差。文中用于分析哈希碰撞的图结构并未给出按端点度分配图流边的证据。",
+    "supported_features": []
+  },
+  "d0a5f09d48b7854cb402b021e79cb17a311ce411e0c8d835e3f89a8b21703526": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文将 Count-Min Sketch 列为可供两阶段算法使用的草图，并给出重频项的独立桶处理。可确认一般流项频率估计，对图流节点度和最小堆的证据尚不足。",
+    "supported_features": []
+  },
+  "d0a9fd8610407a2f9f49025cdba25b687c50508ae20714f27dba428b5e6d8377": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "保守更新及其近似频率估计误差在这组锚点中有具体说明，支持 S1 的计数部分。尚无图流节点、最小堆、分区及修复的实施证据。",
+    "supported_features": []
+  },
+  "d271115ed8dba049d27bdfaa871f484f7db4f013738b769da24f3028a033d43c": {
+    "grade": "qualified_uncertainty",
+    "reason": "文献按一般流项的频率安排哈希桶。锚点未说明边端点的度数及其如何决定子图归属。",
+    "supported_features": []
+  },
+  "e202bb48fb9921f6e6cad697f37f155ca63aa80d4c108c09a8372fdeb3d9f985": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文说明可使用 Count-Min Sketch 估计一般流项的频次，并据估计发现重频项。对 S1 只支持草图估计环节，未建立其图节点用途。",
+    "supported_features": []
+  },
+  "ee64685b0d490d71b5e9e3d4b2d99e025ad888b93a5932ca78f7d04bf95c1a10": {
+    "grade": "accurate_nonfeature",
+    "reason": "以独立桶降低一般流项的估频冲突是摘要清楚描述的操作。该步骤针对哈希计数，与按节点度将边归入子图属于不同机制。",
+    "supported_features": []
+  },
+  "f3b2a77f6752bc62aae897a60adddbd0fb6370f2051032118cbe40fc46d749c5": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要的对象和结果为普通流项及其计数估计，未给出子图分配、缺邻域修复或训练特征传输的证据。",
+    "supported_features": []
+  },
+  "f5d021cca76c5d48f2f2c68ae5cc7d362af2216d631b83978d8c4168ce4f9c6a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "一般流项频率估计是识别重频项的输入，提供与 S1 可比的近似计数环节。锚点没有把估计量用作图节点度。",
+    "supported_features": []
+  },
+  "fe86c199a89c4c911befe305996ff7a3db90f54afb6c249c4b38b55c6645e580": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "文献通过流样本的近似频率筛出重频项后分配独立桶，提供了可比较的流式估计步骤。所述步骤未建立高频图节点的最小堆维护。",
+    "supported_features": []
+  }
+}

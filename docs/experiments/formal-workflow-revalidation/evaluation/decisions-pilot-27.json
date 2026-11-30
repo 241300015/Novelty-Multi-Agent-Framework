@@ -1,0 +1,153 @@
+{
+  "06da9c48f28cb3ad2b462bbed4d8a44d672b1142ede682402cd1880492a99d06": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要指出分区边界节点导致通信及内存负担，再以采样改善效率。与 S5 的共通环节是控制分区后通信，摘要未具体列出传输的数据。",
+    "supported_features": []
+  },
+  "0ad124f82cdb81447a24d38aa60109e47df7515937a76dec3748d2a5ae74c9fc": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法段确认预先分区、边界节点采样和跨区特征交换。它没有交代按端点度数逐条分配流式边。",
+    "supported_features": []
+  },
+  "28f72e43da195e6b4382a9d5baa8d4fab4bfedd82651a038051afdead22f5df6": {
+    "grade": "theme",
+    "reason": "两项工作共同关注分区后的图学习效率及边界负担。此句未给出具体传输或分配机制的对应关系。",
+    "supported_features": []
+  },
+  "2b1dc42e1298986c35e55355a2e7c04723303d48f800bd9639ed4336862904b6": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要说明通用流频率估计及理论分析，未交代图分区、节点度、堆或训练期边界处理。",
+    "supported_features": []
+  },
+  "34e594c5b17c964ae92b745958bb833fe59629e502159a2c4d926250f3d72440": {
+    "grade": "submechanism",
+    "reason": "正文明确只向其他分区发送采中的边界节点特征及梯度，并量化通信减少。S5 的特征传输分支已获支持，S4 的邻域恢复未确认。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "571496bc6f941fdbd9c0e81af87484e3c75e24bc56123ea136f9b251ee210a8c": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法确认默认分区算法和训练期随机边界采样，未证实 Count-Min 节点度估计及最小堆。",
+    "supported_features": []
+  },
+  "579c0ab160f5e650e5078139ae7031b5a0ab262ee1ab60101040b480e3d528ba": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要建立边界节点采样与分区后通信、内存负担的对应关系，支持局部比较。按流式端点度数派发边的机制没有得到确认。",
+    "supported_features": []
+  },
+  "57d6171e4a605ae5c16a4ac088da06de51e8f0a50ecd78f3af552255deac322a": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持吞吐、内存和收敛叙述并讨论一般通信负担。本项片段没有细分特征传输、边负载或缺失邻域恢复。",
+    "supported_features": []
+  },
+  "6b612ba9d944703d4c9f1f23a7a68b1dc544a6362f37c6228a9d05c728eacd05": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "原文确认 CMS-CU 近似计数和新的误差界，涉及一般数据流项频率。材料没有把估计对象限定为图节点。",
+    "supported_features": []
+  },
+  "8040a87892bf9edba7d5c55440214cd1a0584225e9a0f9a0dc50db8633484d83": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确讨论分区算法及边界特征通信，未确认依据端点度数把新流式边派往子图。",
+    "supported_features": []
+  },
+  "930d6bbf94d3c79fe956cffdb8c9b28c5bf71826a8dca73f1d2f703c918272b9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "正文给出流中各项的 Count-Min 保守更新误差分析，和 S1 的计数部件直接可比。未证明其用于图节点度数。",
+    "supported_features": []
+  },
+  "ad51a1931ea69fe52cd50552394b68d6a3913f87872d78b37f700aaf57a7c3bb": {
+    "grade": "qualified_uncertainty",
+    "reason": "算法及实验支持流式节点分块与负载、边割指标。所读内容没有确认高频邻域恢复，也未确认训练期特征通信优化或边负载均衡。",
+    "supported_features": []
+  },
+  "ae03beb594f0d2a3af7a02c80ef95db73dbd09ff17c3951681e5d4832f2b5725": {
+    "grade": "qualified_uncertainty",
+    "reason": "层次流式分块及 Fennel/LDG 节点评分有依据。通信映射和节点负载约束不足以确认特征传输、边负载或所述恢复机制。",
+    "supported_features": []
+  },
+  "af2c3cc31bb78dfed0648a51a3e3cd6b4ca37d817e53a65fde573d2835f8cfa6": {
+    "grade": "theme",
+    "reason": "大图分区训练效率属于可比应用背景，此项断言未落实到明确技术机制。",
+    "supported_features": []
+  },
+  "b6609ed181ba446aab7849a00486e57cfdaa27d91c43bc294079db597b2b1021": {
+    "grade": "submechanism",
+    "reason": "分区后只交换采中的边界节点特征可减少传输开销，支持 S5。所述算法未确认高频邻域恢复或逐边分配。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "c2f2512834aa48ad8ccf064ed2daa3277cd2f8d69e8ee3af89b928e370299089": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持随机边界采样及吞吐、内存、准确率和收敛结果。此项证据未具体说明被减少的通信内容。",
+    "supported_features": []
+  },
+  "cd51b485b7b3e41ae1d3bfa7f0ac5a447ac80bbce7110d8f347b0b944f2f3a5c": {
+    "grade": "submechanism",
+    "reason": "方法和实验交代按轮采样、跨分区特征交换以及通信下降，直接支持 S5 的一个分支。其余特征保留未知。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "ce86af2427d06dbf326a5f58a4fb6a6545cafdbc106aa9b3e9c39316dbac760a": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要说明对边界节点采样以缓解总体开销。逐边流式分配、高频邻域恢复和特征传输细节仍超出这些摘要锚点。",
+    "supported_features": []
+  },
+  "df72fd4a75a3383dc2f23ef251f92f0ce73ef4d9934bfaf6d432521afa468534": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持 CMS-CU 估计误差界，已读段落不足以判定高频堆、图流边分配或分区后处理。",
+    "supported_features": []
+  },
+  "e26fbeac928dd99783b41209f4b8e6e83c3464f1dac79318b90bf3efeb458425": {
+    "grade": "submechanism",
+    "reason": "实验分析和通信定义支持采样边界节点降低跨区特征传输。边负载均衡和高频节点邻域恢复没有由这两段确认。",
+    "supported_features": [
+      "S5"
+    ]
+  },
+  "eb4bab7f7b87fcba24b70c6fe3b1e6ffdea3e64264c2eab5abe5b23010180261": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "摘要明确分析 Count-Min 流频率估计并给出理论界与应用，支持一般估计部件。图节点场景未获确认。",
+    "supported_features": []
+  },
+  "f3203f4256c4120c991fe4a17aa1ce709d61033e850f7b52f8485d54b4ceeec9": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要确认一般流项计数，并未披露所列图分区与训练期机制。判断限于所读材料。",
+    "supported_features": []
+  },
+  "f327cd79657d7a4913c2e36d9a09c417e0edb81103be0cd581bad5335cd5d05c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S1"
+    ],
+    "reason": "候选分析 Count-Min 变体的流频率误差，支持通用近似计数。目标进一步指定图节点度及最小堆分区。",
+    "supported_features": []
+  },
+  "fa32ba7a6ea62052b46ff6ad79d06bd050d7718ff150f35183a8377beb1d35b0": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者在分区训练中随机采样边界节点，摘要报告既定准确率下的吞吐和内存收益。",
+    "supported_features": []
+  },
+  "fbafa7daf908599cebfd8c3b5e5b1030da6974e42149ba92e70e507d3a1bbc75": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持 METIS 与训练期边界节点采样。已读片段没有确认 Count-Min 或维护高频节点的堆。",
+    "supported_features": []
+  }
+}

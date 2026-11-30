@@ -1,0 +1,140 @@
+{
+  "3a1239b9390b3e54f1cecad3d2dff866d7dda9030a6d258eca00156a225ec1bd": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The observed double-hashing method uses a sketch-based first pass, including Count-Min as a supported estimator, before reserving buckets for frequent items. This supports generic frequency estimation only.",
+    "partial_features": [
+      "S1"
+    ]
+  },
+  "ce92932921828a1e9cc4b2e12923d1340239eabaa2f16a8df2dd402c15a7ad02": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The method and continuous updates establish how generic stream counts identify frequent items. The target's node-degree and heap mechanisms remain unconfirmed.",
+    "partial_features": [
+      "S1"
+    ]
+  },
+  "f5cb90f9c02c71906bcd209983ab0041528869ef5bf65436deb11bf5c761d825": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The read sections describe a concrete frequency-sketch option and individualized handling of frequently observed items. The graph scope required by S1 is missing.",
+    "partial_features": [
+      "S1"
+    ]
+  },
+  "9ba51c79bd8b9e20c642092865ffac22e5d8b1816740b2e04ad5d9416b9e08d4": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The abstract supports partitioned graph and feature data, selective interprocessor messaging and communication-aware models for two training settings. The evidence describes a feature-transfer analogue without detailing the postpartition exchange.",
+    "partial_features": [
+      "S5"
+    ]
+  },
+  "b4c9f20314bbb8122c90c174ca81f00336e5590bbd9744cb8a8322854a9eb501": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Full-batch and stochastic mini-batch partition models both target communication costs for distributed GCN training. The abstract by itself supplies a narrower overlap than the detailed transfer mechanism.",
+    "partial_features": [
+      "S5"
+    ]
+  },
+  "68a5eb34e6ee99aa7f3f1c8dcad40674de1bca6efc93b04937bca318772b3cab": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source focuses on scalable distributed matrix operations and communication. The target adds graph-neighborhood repair around selected nodes, which the source excerpts do not establish."
+  },
+  "7491de65a49249335b25207d088277d171a372c7f2689c4a51aa256fd04c2183": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The proposed method uses hypergraph partitioning to model data exchange. The comparison accurately distinguishes this method from a per-edge allocation driven by approximate graph degrees."
+  },
+  "8d858c02c76b1dd6f69fb7b97c874a29af57ba3913fa1a2d06b19ffc70f62366": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The hypergraph-based matrix partition and the sketch-and-heap stream allocation are distinct procedures. The cited source supports the former."
+  },
+  "c880e54c75323b8faaa78c275b43fb24ab614adbf90488201562087b3f4b541e": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "The abstract says the proposed partition models reduce communication and describes the exchange of partitioned vertex-feature data. The lack of high-frequency neighborhood repair does not support withholding all evidence for feature-transfer overhead."
+  },
+  "286e2c30211ee6416931d7d0b30e6e857dcad40625b4893780e309c784bd008c": {
+    "grade": "theme",
+    "supported_features": [],
+    "reason": "Both discuss distributed graph training and communication overhead. The claim names a shared goal without establishing a specific common data-transfer or edge-allocation operation."
+  },
+  "de81bd70497d7ffefea2fa70b826ac741e08576da5a1ee8afdd84024792ed41e": {
+    "grade": "theme",
+    "supported_features": [],
+    "reason": "Improving communication and training performance is a shared concern. The evidence supplied with this claim gives no narrowly stated equivalence between the methods."
+  },
+  "0161479e335755dee35a4f750420f8bd0063ab4a2bd68ddeb9448f66a1af3879": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The documented messages are selected from required matrix rows using adjacency dependencies. The inspected algorithm does not establish processing each streamed edge by endpoint degree."
+  },
+  "99deb8ae81cecb0ce73b8f347276662cd350e7802f315fa8493b4a76656b474f": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "Row placement and work weights are supported by the cited partition model. The narrative keeps the degree-based assignment of streamed edges unconfirmed."
+  },
+  "a893639b7bf0634f7a55cf02ef2906362a3007c4d63d4f35885817f40632ead1": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The read model encodes computation and transfer as a partition objective. The sketch and high-frequency heap remain unresolved in these sections."
+  },
+  "c54d7931f2b4c9de96e349afb7763d749d6e023842b9b7f2d06cb89d049f561e": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The linked model specifies weighted partitioning. The passages leave Count-Min estimation and heap maintenance unconfirmed, without inferring their absence elsewhere."
+  },
+  "c7ef8ab81d8c32b742d822956ab0401486109c280c6feed214cf322a58ce63f2": {
+    "grade": "submechanism",
+    "supported_features": [
+      "S5"
+    ],
+    "reason": "The formal objective models the transfer of feature and gradient rows through hyperedge connectivity, and minimizing that objective directly reduces the predicted postpartition transfer volume."
+  },
+  "cc7f7978775430c626581af6e8304cc714633af3155ed7390b9ecb5c274353bb": {
+    "grade": "submechanism",
+    "supported_features": [
+      "S5"
+    ],
+    "reason": "The observed algorithm communicates required feature rows and uses a connectivity objective to limit duplicate or unnecessary transfers across parts. This satisfies the feature-transfer branch of S5."
+  },
+  "825fe37415c5bb0f827c058d64d4803640620950295963ccdebfd393beddba67": {
+    "grade": "submechanism",
+    "supported_features": [
+      "S5"
+    ],
+    "reason": "The source describes row selection by dependency and optimizing the resulting feature exchange between partitions. The linked evidence establishes S5 and leaves graph-neighborhood repair unresolved."
+  },
+  "8822f04c4a65f4d74bc1348b91e209e2e158031221e2bd77d7d2a777cafa0c5f": {
+    "grade": "submechanism",
+    "supported_features": [
+      "S5"
+    ],
+    "reason": "The cited data-transfer algorithm and hypergraph cut objective jointly establish an implemented approach to reduce feature-communication overhead in partitioned training."
+  },
+  "352dd052787675d6d74bfb82d9720960a81b63daa6bb9ac53aced90a3158a7d3": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The linked works support generic stream estimates and a separate graph-disaggregation analysis. They do not establish the proposed combined graph partition and recovery method, and the verdict respects that limitation."
+  },
+  "628b534a521907f792cdf98e24618a3eb4c14ea6c8036451ff89a5ff5104cef2": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The read set covers distinct counting, boundary sampling and communications procedures. The conclusion correctly keeps the joint architecture unresolved instead of combining separate works into one disclosure."
+  },
+  "628cceaed72d790398ca63e547c8abbe7a26f2f63a44fbcae16312dcf2d259fd": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The supplied papers establish local mechanisms for graph allocation, communications and stream inference. The point judgement makes no claim that the complete target is either disclosed or absent."
+  },
+  "a7fd13a46404248bfde08ec03029ecfc763cbe1d008a278221176fb4c83380c5": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "Buffered edge information is supported in the observed vertex partitioner. This is a constrained analogue and the verdict does not extrapolate it to the complete sketch, heap, edge-placement and repair pipeline."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "0145ddb51913c7b37ba8790fa2e1425a54cb6b1f9e61be44674b11cebbf63afe": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文的 CNN 路径包括卷积、池化和后续层。对此范围内未确认图像块之间的 Transformer 全局自注意力的判断成立。",
+    "supported_features": []
+  },
+  "08dc82244ba1600755af048aaa2330d77d745f35f373892e6016c88cd4bb914b": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要明确讨论遥感的像素分类及带邻域的图像块输入。其分类粒度的描述不足以确认一个整幅图像的类别标签，也未给出目标表征。",
+    "supported_features": []
+  },
+  "0a976bd9b6c87df02f0b516bed78e1c675021d7ef3ead3b8ca49cd1d3563ea39": {
+    "grade": "submechanism",
+    "reason": "方法从遥感输入直接获取固定窗口的 p×p 像素块，参考标签用于选择有信息的中心像素。V1 要求直接取固定尺寸块，允许重叠和中心选择，无需无重叠平铺。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "0bbd9890bb28a27d1208a16f1dcb97a90ff04145831268a77647e5ac67a8268d": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文先用 CNN 卷积与池化产生激活，再展平送全连接，不足以证明将原始块内容直接线性编码成输入 token。",
+    "supported_features": []
+  },
+  "11fa369ece1bd839135676a7d2a46228fa895a9b80464a2f72aa4bbf4b5f83e1": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "所给段落确认汇总图像的局部块特征成为整图向量，并用于图像级分类实验。整体分类粒度匹配，表示来自图嵌入。",
+    "supported_features": []
+  },
+  "1fe90965b6f94284f8b2253d33ee887e214c637397403ee646f82bd8a2508b27": {
+    "grade": "overstrong",
+    "reason": "绑定正文以中心像素及其邻域预测像素类别，输出空间分类图。给定分类粒度不形成 V4 的整图单标签输出，亦未给出目标的 patch-token 表征。",
+    "supported_features": []
+  },
+  "26d936a75597b5f0c7571fa4fb1bad35f4ad8d343f4813d2facacd400d4e4cd9": {
+    "grade": "overstrong",
+    "reason": "可确认的是按图像内容建图、节点标定原图坐标和代表性块。所绑定段落没有明确节点由图像关键点生成。",
+    "supported_features": []
+  },
+  "2b41042ddfb424c70fee0a5b97862a810cf954f2eacffc9d7ce35b981abff4cf": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "绑定片段支持原图四分块置换、两种损失及多尺度 ResNet 模块。固定像素尺寸与 mini-CIFAR-10 的实际评估均未出现在绑定片段，整图磨粒分类用途也没有目标的 patch-token 表征。",
+    "supported_features": []
+  },
+  "7183a2968cea99419c03a4b187f14418bd29f536dedd3e55ea0bfa397f643a43": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "所读方法显示在图节点周围直接裁取固定 32×32 像素块，支持 V1。CNN 和图邻域聚合得到整图向量再用于分类，只部分对应 V4。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "97a8e4d09895280ab4be2d433e38b95ea2dacdd4d77fd7a436130b8f4fbbfdd8": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "绑定段落直接支持自适应图节点选择、CNN 和整图向量及分类实验，但仅把节点描述为信息丰富的图块，未给出此主张中所说的关键点选择依据。",
+    "supported_features": []
+  },
+  "992c68106681e1ac5f8cc848bd4ac4c8f23be86fd6ed5d9c4058dfb245ea9b28": {
+    "grade": "submechanism",
+    "reason": "正文直接写明从原图在每个图节点坐标处裁取 32×32 像素块，再提取 CNN 特征。选点裁剪仍是直接固定尺寸取块，目标 V1 未要求整图平铺。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "a0ab1d8e9bc8b829a949745ce158b25576b6e8e00591e81deccd4cf81a532f1b": {
+    "grade": "qualified_uncertainty",
+    "reason": "CNN 提取的卷积描述符用作节点属性。该路径不是已证实的原始图块到输入 token 的线性映射。",
+    "supported_features": []
+  },
+  "c5661e50a6744e39e85d76624c9a79208858fb35e33fc57c150775f47da0e69e": {
+    "grade": "accurate_nonfeature",
+    "reason": "所给正文支持 CNN 特征、GCN 消息传递及节点聚合。它与目标基于全局自注意力的关系建模在方法上有据可辨。",
+    "supported_features": []
+  },
+  "dfd13fbc468b8e923c8f16a888166f3a1cbbb7c479fbf011feb630654eaeaf4e": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文确立用 grid2vec 整图向量输入另一个全连接分类器作二分类和多分类。输出粒度匹配，但该图嵌入没有目标要求的 patch-token 表征，F4 全支持过强。",
+    "supported_features": []
+  },
+  "e3c99185102ab3e41f69a6abd077cc1fd402e474a10e49ddb694800452988473": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明示比较基于 patch 的 SVM、NN 和 2D-CNN。所绑定材料允许区分分类器类型，未呈现 token 线性投影或全局自注意力。",
+    "supported_features": []
+  },
+  "ef09b8c04bbb6b88f20f1c5528844588731257e2e503c85c06918a422dfaca57": {
+    "grade": "qualified_uncertainty",
+    "reason": "GCN 图节点邻域与 node2vec 均有依据，尤其读到消息聚合受邻接关系和步数约束。现有材料未支持图块 token 之间的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "fff1a01f2891456f1af259899e43c471d0e5ce01f829ebda44e67e00b9ab2735": {
+    "grade": "submechanism",
+    "reason": "固定窗口原始像素直接裁块经正文确认。后续卷积、池化、展平及 SoftMax 也是可核实的管线描述。整图目标与中心像素分类需要继续区分，且 V1 不要求无重叠。",
+    "supported_features": [
+      "V1"
+    ]
+  }
+}

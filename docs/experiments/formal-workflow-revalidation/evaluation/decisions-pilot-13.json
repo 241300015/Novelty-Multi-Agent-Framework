@@ -1,0 +1,151 @@
+{
+  "0ebe1a42fa11996795f07dba372c27f6842abb7ec1e1a9b3f60db47580375577": {
+    "grade": "qualified_uncertainty",
+    "reason": "多通道卷积和混合图节点嵌入由摘要证实。摘要未给出将固定图块线性 token 化的依据。",
+    "supported_features": []
+  },
+  "24cd47a962ba25d2595408bba846634d493a679b9e876742d23e08223e5cace3": {
+    "grade": "theme",
+    "reason": "共同点仅在广义的影像分类。所引任务给像素判定类别，未显示目标的分类单位或机制。",
+    "supported_features": []
+  },
+  "3062d9314bd8975610d378933be93fa96aa396c8a4dafab663a1cc831edf68f2": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "方法确认先增强再固定分块，并汇集图块预测得到每图病害标签。整图输出及图块计算可比，表征与聚合机制有别。",
+    "supported_features": []
+  },
+  "38e8db3b31620c13efffd8c7e8a16ce34d476b4403ef8ba8731ba9c813def071": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确采用卷积网络逐像素制图，可据此区别于使用块级 Transformer 表示预测整图类别。",
+    "supported_features": []
+  },
+  "47bc70c5b5acf408132358bd8e975f0bdd047f9cde0203f5c252629cc17c50d8": {
+    "grade": "overstrong",
+    "reason": "所引分类分数对应中心像素及邻域窗口。该分类及制图有原文支持，但输出单位和表征均未覆盖 V4 的任何核心条件。",
+    "supported_features": []
+  },
+  "48c01e6871fdd6559642f5e476e3a21ff8852612de2ca9e3f4fe5613247a803c": {
+    "grade": "overstrong",
+    "reason": "图块输入、卷积网络和遥感分类均有据。原图邻域按固定大小直接抽取，V1 不要求互不重叠或铺满影像。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "4c8bff86e3783d8d755c7ff6138527aa076bb1d07612da89cba6eae13680cfe0": {
+    "grade": "theme",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要明确图像级特征与分类用途，支持分类粒度。断言未证明分类建立在目标的块 token 表示上。",
+    "supported_features": []
+  },
+  "4ec5ab17ac06691b95e442a637dfd187106f44323b0cfc42fe62bd10f4e9b3e5": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文描述卷积、池化与全连接处理。它未建立块间 Transformer 注意力机制，也不能据缺述推断其他内容。",
+    "supported_features": []
+  },
+  "5cc7e9b520e053d87732aef61a8a32709cac26fafc14ed68135d37cf76f0806f": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持关键点驱动的自适应图及图卷积。与目标相比可识别输入表示和聚合方式的具体差异。",
+    "supported_features": []
+  },
+  "65718e5466439456136f9707794a8c6e95818737f24947a0dca31b2c132026ef": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要没有给出输入分块方式与尺寸，不能确认固定图块。",
+    "supported_features": []
+  },
+  "6bbc59629e3972140d19138b47c58bc6af0ad68c60f69d8d54b119a99a434e4e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "正文确认固定尺寸且不重叠的裁块，并明确先进行 CLAHE。维度符合，原始输入像素的直接裁块有预处理差异。",
+    "supported_features": []
+  },
+  "79edcc20baa127fb647f4cd0efb57166574a76bfc540dbb7327f4c7788f5416a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "摘要确认代表区域、局部图块特征、图嵌入和图像级二分类与多分类。图块尺寸及目标的表示链条在该摘要中未确认。",
+    "supported_features": []
+  },
+  "88448648f82ca2d3291cd389d39f320e6525552d730d7ab4169e0e9eb9b98338": {
+    "grade": "theme",
+    "reason": "断言只罗列图块及分类两个共同主题。所引遥感分类粒度和实际模型没有对应到整图分类。",
+    "supported_features": []
+  },
+  "b7926c4f1f9523a5b7b51b94b2d853b7edb747e4d46f9b31e9541b8208557bea": {
+    "grade": "overstrong",
+    "reason": "正文证实每个设定按固定窗口直接取图像像素，不同实验可以选择不同尺寸。冻结 V1 未要求窗口互不重叠，该断言因此低估了原文支持。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "be08eae9603546bf98c029b0e7c6ccee52a5c4cc0b475e19ee58974c9ecc0ca3": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要明确提出把邻域图块作为两类传统分类器的输入，并与卷积分类器比较。它证实图块输入但未给出固定尺寸。",
+    "supported_features": []
+  },
+  "bf27f80753acb02f0e5f5dc8e8b2ac1be0a96ea5926cfe4dc01236c329622fe3": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持三种图块分类器的比较，无法据此确认线性 token 化或块间注意力。",
+    "supported_features": []
+  },
+  "c347e150442f650427463b18de922e0f46a93fe9f7ddf918b2d003b10a505cb0": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持全球影像合成数据、十米空间分辨率、逐像素建成区预测和参考年地图。",
+    "supported_features": []
+  },
+  "c977a07273947627df6eac9238522b954b220c1d3ecb21609a128a28038ab561": {
+    "grade": "qualified_uncertainty",
+    "reason": "基于原像素的输入和卷积、池化及分类头均有证据。展平与全连接用于分类链路，未建立块到输入 token 的线性投影。",
+    "supported_features": []
+  },
+  "d644d94ebd8a1c057fd07399d5e6cc8be2bc6f439704262a4a7ae80ac168ccf0": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要确认该方法进行像素制图，未提供以整幅影像输出一个类别的证据。",
+    "supported_features": []
+  },
+  "e4d34a93ff921a7c90fce6d096c904c79c7f0cf097d8d831f5bd53f0ff6683b4": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要仅确认卷积框架。所引范围内没有块间 Transformer 注意力的依据。",
+    "supported_features": []
+  },
+  "eacc692a7f4babac6a8e1d26ab7a9e6db77db9ebcc2f42caa512f6cf6dc93a32": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "摘要明确图节点代表原图的局部区域，文中对这些局部区域学习卷积特征。该处没有固定图块尺寸。",
+    "supported_features": []
+  },
+  "f3448eccad915e74336ebb374f0ad5696a0089ef54c10800caa3fdb3d20339b8": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要未披露 patch 到 token 的线性投影，现有卷积说明无法建立该技术对应。",
+    "supported_features": []
+  },
+  "f4cb292dc12b032af8f8420c54277c82a2c904f048785a957ea001c25959db14": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持制图用途与逐像素卷积方法的描述。分块、输入投影、全局自注意力和整图输出依然没有原文依据。",
+    "supported_features": []
+  },
+  "f5c13c9da5d4dd791a3da4e2a4b16c1d62f2f4225fc082bdc7585913a547813e": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引正文支持 EfficientNet-B3 对图块预测标签，未建立将图块内容线性投影为输入 token 的关系。",
+    "supported_features": []
+  },
+  "f731e83f61ab32f38eef1e7da5b51146efa373676b25b9f92a15634a40300953": {
+    "grade": "accurate_nonfeature",
+    "reason": "材料明确报告遥感建成区制图，整图类别预测与该处制图的判断粒度不同。",
+    "supported_features": []
+  }
+}

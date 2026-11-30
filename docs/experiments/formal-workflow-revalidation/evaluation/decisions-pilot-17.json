@@ -1,0 +1,143 @@
+{
+  "0277b09afcc6c72c25d2e9eb082c84be5801279d4c181b8b4458d50fc17e6165": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明示使用图块比较 SVM、神经网络和二维卷积分类器。所引材料未披露图块自注意力或整图预测。",
+    "supported_features": []
+  },
+  "10a31199652266d7c07dd676febf0f3f9c743fe2798ec57f733f0fd9400a1f0c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "关键点确定代表性图块及网格图，卷积和节点嵌入形成表示。摘要支持局部取块，但没有说明图块尺寸。",
+    "supported_features": []
+  },
+  "157cb54a06981d4594baf5cd4fd78e8cd1bbdf176d5e3d1f8fd86ea6e0f52ed8": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者的遥感模型逐像素判别建成区。与查新点所述整图分类在输出单位上有明确差异。",
+    "supported_features": []
+  },
+  "1a407b12fb240c1fc12d954bf641a2e0be58eefda6ac6ed969b576e156b80f36": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "作者确实把局部图块作为分类器输入，代替单个像素。此摘要未说明固定尺寸，分类结果针对像素。",
+    "supported_features": []
+  },
+  "3a34cb4d3191c1bd3675fe739f0fe06827fc717e1bea9923f8f1c4290c1f673c": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要直接报告全球建成区图及独立建筑轮廓的验证。说明该研究的目标与评估对象成立。",
+    "supported_features": []
+  },
+  "444288defea9bd9d6e7fe976a03a8baccf519c0101cb402ed17937815c61d694": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持卷积分类框架。没有足够信息判断图块之间的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "59476988699e788612a4150eecc24a950f674a739cb84126cb1aa2f64a8da692": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要说明遥感输入和像素分类，未交代是否从原图直接取得固定尺寸的图块。",
+    "supported_features": []
+  },
+  "6798f5ce676175196e46dd9c830d3dec2800297ca2523235ccd458feed299616": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文显示不同分类器分别处理原始块像素和池化展平特征。现有依据没有证明图块嵌入成 token。",
+    "supported_features": []
+  },
+  "6968b9cf1bbb059973d497be209609996d58e47bdfe296507826d543ff99ca2e": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确报告 Sentinel-2 合成影像的 10 米逐像素建成区识别，以及参考年份为 2018 的全球地图。",
+    "supported_features": []
+  },
+  "810606221efd873d90dabe4db0a5d790def09e88b4a16b425eddce85b31e6f5a": {
+    "grade": "submechanism",
+    "reason": "已读方法直接支持固定窗口图块提取。后续给中心像素分类的流程不能推及查新点的 token、全局注意力和整图类别。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "8bea88a38a8d8f9dc4c4b7dd0e92afcff8dfa982ed8ccf664427ebb58e0e62ad": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法明示卷积特征作为图节点属性。没有把原始图块直接线性投影成 token 的证据。",
+    "supported_features": []
+  },
+  "8cc177121422b004be66fe677ec8f824394a4110da8bd6005e54f697bbfbf37d": {
+    "grade": "full_support",
+    "reason": "作者明确从输入栅格按固定的 p×p 窗口提取图块。各次测试可变更尺寸，按中心像素选块也满足 V1 的直接固定尺寸取块。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "abd961ad0168aace808785a4490ed7cea669fc259d2c847fda72dc0904889b4f": {
+    "grade": "full_support",
+    "reason": "方法从原图各选定节点周围直接切取 32×32 像素块。V1 不要求铺满整张图，关键点决定位置并不减弱这一机制。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "bc1cc097b69ebb42c84dc056987538e61789cf7a624438f6d4b7af6d27c5341c": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要足以确认 CNN 制图、像素级输出和验证。对切块、token 或全局注意力保留未知符合材料范围。",
+    "supported_features": []
+  },
+  "bf52e16f21da117968ea3467ea7654b59bf2f257942db33140062615f5a5bf98": {
+    "grade": "accurate_nonfeature",
+    "reason": "证据支持用带位置和边距离的图表示代表性图块。节点组织方式与查新点的图块 token 流程有别。",
+    "supported_features": []
+  },
+  "c8f95a2e37e99a6b01e70d52bff9907893ce61646d95848d93df807bdf4937a7": {
+    "grade": "qualified_uncertainty",
+    "reason": "所披露的产品是逐像素地图。摘要没有提供整幅图像单一类别的证据。",
+    "supported_features": []
+  },
+  "d368074f75d544d3669d87c0c3f03fb7f33c539a2a83dc0054cf5eb94d64abaa": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文证实地理位置先验与 InceptionV3 联合预测图像类别。完整 V4 还要求使用查新点的图块表示。",
+    "supported_features": []
+  },
+  "d89cbdf2967a953c84f6cb6efd2ee44735bbd90c4bec7f5272c51d9779b266f8": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "所读材料分别支持地理邻域注意力和用位置先验组合图像分类器。后者证明图像级输出，只符合 V4 的分类部分。",
+    "supported_features": []
+  },
+  "dda82d8290f18745b5b3bc60250fbb917dd2f80c9342ce08a65ed8f8f6c1acfb": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持作者的局部卷积特征、图卷积及混合节点嵌入，足以用于该架构差异陈述。",
+    "supported_features": []
+  },
+  "e15cccb13435617c8b63b2e19e69522b2c4400354bb8bbeba74ea781bb7ad5d1": {
+    "grade": "qualified_uncertainty",
+    "reason": "该文说明卷积、池化和全连接评分。已读片段无法确认图块之间存在全局自注意力。",
+    "supported_features": []
+  },
+  "e26cbd97abf446894f25def81369a1f344ae55613f7f347e01180c6438a59382": {
+    "grade": "qualified_uncertainty",
+    "reason": "实验依据块中心像素的类别生成整幅分类图，没有证实将原图归为单一类别。",
+    "supported_features": []
+  },
+  "ef70cb28c7b4f89c30e65bf9cce83b5407b1a3f33ebc079f93bd1a6345c5a13b": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要没有关于图像块及其线性映射对象的描述。不能确认 V2。",
+    "supported_features": []
+  },
+  "f421e8e7a9d2609d6971b905f5b4474b0ce66d25eb34b29e70696bf61c1bef1b": {
+    "grade": "theme",
+    "reason": "共同的图像学习与分类主题成立。作者产生像素类别图，当前证据没有显示共享整图分类机制。",
+    "supported_features": []
+  },
+  "fddcfefe8cb838d85eae3a48b2ca47da65a0557c09364a934ffd84d84c70236f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "研究从整张图像得到一个低维向量，报告整图类别结果。使用的是网格图表示，不能完全满足 V4。",
+    "supported_features": []
+  }
+}

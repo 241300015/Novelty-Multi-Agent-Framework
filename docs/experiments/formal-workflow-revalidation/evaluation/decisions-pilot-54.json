@@ -1,0 +1,126 @@
+{
+  "c942d4f67bccc3459be19e671b0ee87c5feff98913e4d01c36e09780187f3f2e": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The methods establish crossing spatial affinities and recurrent pixel propagation. Their contribution is narrower than global patch-token attention, and the claim preserves that boundary."
+  },
+  "db94971be68ad76d023c63fc64c13ba8d3e8cea41f01db0a243d8c94976ea466": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The source processes convolutional representations through a nonlocal module. Nothing in the linked ranges establishes projection of raw patches into input tokens."
+  },
+  "cd7527bb4f8a206443e61a28e646a88e60fa252d561d1a6e0edd20c88adba8cf": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The read evidence supports whole-cube input, nonlocal pixel aggregation and location-wise predictions. The summary keeps the other architecture components unconfirmed."
+  },
+  "9e2795d92bc3084c9f8ee2cea66f9109edc73c3da4a8da8d37d1b02a501ee0c7": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The source implements learned local self-attention across spatial locations in a multiscale pyramid. This is a concrete attention overlap with different connectivity and output scope.",
+    "partial_features": [
+      "V3"
+    ]
+  },
+  "97837f69d23d7a50f00c0c50c7026918871bd949e97a64fbdc364df76649591b": {
+    "grade": "overstrong",
+    "supported_features": [],
+    "reason": "Position projection is documented for the source. The frozen feature description omits that design choice and cannot establish its absence from the target architecture."
+  },
+  "d51fe53fc2c02adb291feee73d990157d3712db05345a66726673cff6fc93c50": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The source explicitly uses local pyramid operations for spatial localization. The target description instead calls for patch-token attention and an image-level label."
+  },
+  "a7ff90ee518fa2b19f76014231f1c017a1b076ed1576470e21b5b6c9f77876db": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The authors use attention to model relationships among image regions, which is a real shared technical component. Its local construction only partially supports V3.",
+    "partial_features": [
+      "V3"
+    ]
+  },
+  "11d2ae658a7a49eaba1343032aeeda3dfab507e332049fd9ce2d054e8bf128fe": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Attention operates inside specified neighborhoods and repeats at increasing spatial scales. The claim correctly limits this positive overlap to local relation modeling.",
+    "partial_features": [
+      "V3"
+    ]
+  },
+  "1f1390af349bcb1d0a9ac4c27ee7caf20008d45e25e7df452e93d7e9747af54a": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The linked projections form queries, keys and values from existing feature neighborhoods. The source does not establish a separate raw-image patch embedding."
+  },
+  "367c80309ec2d7748cd7b50cd39e3702cc2285bebe39babfba3f82b163449ae7": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The linked decision module uses spatial-mask prediction and mask supervision. The scoped claim leaves a separate whole-image label unconfirmed."
+  },
+  "e80da0007fb0dc1a3f315e43dfeb9b67b8934191accbf036469235d04df0d5cd": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The local attention receives an existing feature tensor. Direct fixed-size crops from the input image are unconfirmed in these passages."
+  },
+  "12ac4564ab40cca870ac7552a1e0107422b29cbb9757e3a16fb66164111fe52a": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The passage supports multiscale local attention and the prediction mask. The retention rationale keeps the other architectural mechanisms bounded to the read source."
+  },
+  "747dff719bf8c2b4c1cbf728d20046f49c35dddbc4ea6b8e3853d7e7fdbf8fd6": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "The observed method uses the cited residual backbone, patch permutations, auxiliary permutation recognition and multiscale feature extraction."
+  },
+  "8a05f082027ca0a46eb086eb844b07385f467a06e4e2e43377549da7db5656b3": {
+    "grade": "accurate_nonfeature",
+    "supported_features": [],
+    "reason": "Image subdivision belongs to the training augmentation, and the linked architecture uses residual and multiscale convolution. The stated architecture distinction is supported."
+  },
+  "849008757a02b4f908ae7bb72c005273bd795c81e2dff40ce30999b5bd12581f": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "Direct image subdivision and image-level classification are evidenced, with reassembly for augmentation. The claim does not establish fixed crop dimensions or the target representation.",
+    "partial_features": [
+      "V1",
+      "V4"
+    ]
+  },
+  "184ba6199176319eaddd3e3871d6f990a3b1db071445709c7aac86d9667dd963": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The source explicitly subdivides the original image for augmentation. The supplied passage does not document the dimensions of the crops. Tokenization is a separate feature.",
+    "partial_features": [
+      "V1"
+    ]
+  },
+  "46c3ee921da371020b8eda50ee2992aa06fec208376b8fcaeb62676503bea4d1": {
+    "grade": "unknown",
+    "supported_features": [],
+    "reason": "This claim has no linked evidence range in its own record, so the claimed architectural comparison cannot be independently verified."
+  },
+  "73b55502c772b16f2bd3469d62ae36881b92fba4385c95e544f50d802bfaf6df": {
+    "grade": "submechanism",
+    "supported_features": [],
+    "reason": "The methods and experiments establish image-level classification. The output uses a residual convolutional representation and supplies only partial V4.",
+    "partial_features": [
+      "V4"
+    ]
+  },
+  "c869b8de2fbb45cdb6b606f0778c14717f5caa49a53a42ecffd2a6890e0e00cf": {
+    "grade": "unknown",
+    "supported_features": [],
+    "reason": "No evidence range is bound to this attribution in the supplied row."
+  },
+  "0a6d656fc38a366062873a0e648e7b25b96805a93b55ff19a6ca22cac6586d66": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The observed sections support four-way subdivision and permutation, the residual backbone and classification experiments. The explanation preserves the limits of the patch-size and representation evidence."
+  },
+  "6f77a22917edf74ab6a65206a875113cd9c718b9387f5a4529e8837033704a39": {
+    "grade": "qualified_uncertainty",
+    "supported_features": [],
+    "reason": "The linked works show distinct components, from direct cropping and spatial attention to several output granularities. The outcome correctly leaves the complete combination unresolved and does not infer novelty from the read set."
+  }
+}

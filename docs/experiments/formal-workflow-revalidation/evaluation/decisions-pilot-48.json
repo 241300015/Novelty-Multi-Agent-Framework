@@ -1,0 +1,105 @@
+{
+  "029d1329dda0732e684f15a28387af6b28db1f641c25b836c554ae265c620842": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "方法支持切出四块并重排增强及分类实验。两个局部重合分别是取图块和图像分类，尺寸和目标分类表示未获支持。",
+    "supported_features": []
+  },
+  "3cefc8c3e211daea5ec00b9234cb5458a0b56e37a3b469d75af2ef24dca53671": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确实用胶囊的姿态和特征联系解释模型表示。所读范围没有切块、线性 token 映射和 Transformer 的证据。",
+    "supported_features": []
+  },
+  "405286b317491e86867d9134796f5358952a9647aae93a58b6e68b1faa6fa58c": {
+    "grade": "accurate_nonfeature",
+    "reason": "引文及同段上下文支持 ResNet18 基线及多尺度磨粒特征提取。已读内容没有目标的图块间全局自注意力。",
+    "supported_features": []
+  },
+  "457c328de77790bff76ca373de90beed99121d581ad4b059f66d9350088a29ff": {
+    "grade": "unknown",
+    "reason": "该条缺少可核对的引用锚点，无法独立核对增强步骤与 token 映射。",
+    "supported_features": []
+  },
+  "4c7df61481653ed5d9145ebd1aac082ac174fed78c49e843e0cbe33669c1a0bc": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "原文明确直接把一张图分成四块并重排。该引用没有给出块尺寸，重排完成后生成的是新的图像训练样本。",
+    "supported_features": []
+  },
+  "50cb2b7f4146ddce06055e390f5a533e75359dc44cd0fc54488a14527df90e1e": {
+    "grade": "accurate_nonfeature",
+    "reason": "引用明确将图块重排用于生成增强样本和排列识别，作用有别于把块映射为模型的序列 token。",
+    "supported_features": []
+  },
+  "5d5e6d4652fd570f7d23032795d108be3315f6fd1bb571b211e3e18b81f61d3a": {
+    "grade": "accurate_nonfeature",
+    "reason": "引用支持已有 SCAE 的图像表示与分类用途，也明确本文新贡献是对该模型的安全实验。对目标切块和注意力机制保留未知合适。",
+    "supported_features": []
+  },
+  "6e63cbdb05bfa4cf180b82e249f264b5fc4f4fd9024f060cdd8d318e4f2482c3": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要说明已有模型把图像编码为胶囊，未交代是否从原图直接取得固定大小块。",
+    "supported_features": []
+  },
+  "7a59eef4f1a7b63d4345407fc73754b8d1536a58a874ddf7063dce3a02fc11af": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "铁谱实验以图像为分类实例，给出类别与准确率。完整 V4 还要求目标的图块表示，而该实验基于卷积模型。",
+    "supported_features": []
+  },
+  "94554dde2729ed90f14de28aa09226a83755b8a6bbefa0df9ab4a93728596f2d": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持以胶囊编码姿态和关联，没有确定原图块到 token 的线性变换。",
+    "supported_features": []
+  },
+  "9a227e4c44d5ef5c5034b96a7107b1f6493266124a079aa9ba225be3dcc4de45": {
+    "grade": "qualified_uncertainty",
+    "reason": "已引材料只介绍已有胶囊表示中的空间关系，无法判定图块间的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "a8917cdcc290debfd515bb736ac00c21b63fe93043dbc07d4c7d339d2c35bfa4": {
+    "grade": "unknown",
+    "reason": "该条没有可核对锚点，无法独立判断所述网络中是否存在图块注意机制。",
+    "supported_features": []
+  },
+  "c4cf5d2cbdb99154b9863fefe03e5ce543c18a48da496eab501ce02f69e8ee34": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要将研究贡献明确归于 SCAE 的规避测试，并报告 MNIST 上约 99% 的实验成功率。该贡献不在设计分类模型表示。",
+    "supported_features": []
+  },
+  "d56ade6772aa903ed6eb2890eabca059b2a3509f51c665c6da5388f868c5e1e0": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者提出的是对已有 SCAE 模型的安全实验。摘要中的分类器是所研究系统的一部分。",
+    "supported_features": []
+  },
+  "d68425970b2dd984fdb74204f770860abad8fa775615bb073be7bce47d8f266c": {
+    "grade": "accurate_nonfeature",
+    "reason": "引文支持既有胶囊网络通过空间特征关系参与预测图像类别。作者贡献并未实现目标的图块表示或注意力。",
+    "supported_features": []
+  },
+  "e5e50e0099c038b54471816ecf65cdd10ef36d52789ee40dcf6c0bbbe6295e7b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "作者确实把图像块排列应用于图像分类训练。所引贡献未给出固定块尺寸，支持范围限于采用局部图块。",
+    "supported_features": []
+  },
+  "f7d22f30ecff0d09e0d8ff2ae5c0c9d806a777dddd76ba0e6dada70e44ca8160": {
+    "grade": "overstrong",
+    "reason": "引文支持图块增强、关键点图表示及替代分类方式等局部对照。在当前已评文献中未确认完整组合，只能保留组合披露状态未知，无法据此判为部分新颖。",
+    "supported_features": []
+  },
+  "fc7f31549d21830880ec17fc83ef52e326dfe3f7f55ef1f6cbd6038f951a76a9": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要明确既有 SCAE 的编码用于预测图像类别。它能够作功能层面的对照，目标表示和具体输入方式仍缺证据。",
+    "supported_features": []
+  }
+}

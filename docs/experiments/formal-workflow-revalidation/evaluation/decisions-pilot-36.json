@@ -1,0 +1,112 @@
+{
+  "232483a51ff202d231253f9905f2b3f72189146bfbf4e661af8e3f074b1b5dcf": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "正文显示在注意力块和前馈块之后、跳跃连接之前加入有降维与升维投影的条件适配器。技术重合限于 Transformer 内置投影适配，未支持对原线性投影权重本身实施更新。",
+    "supported_features": []
+  },
+  "2f1fa3936c173608ad621ee155ecf5d608c8207dfdc2eb219f1198c67e9c1a72": {
+    "grade": "submechanism",
+    "reason": "正文只训练超网络、任务嵌入和预训练 T5 的层归一化，其余原参数固定，已足以建立原始投影权重冻结这一单项特征。该结论保留了层归一化的例外。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "3687f5db6dcd6d86f8e459db374973acf343507217bd61ca614e8fd796c3e73e": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持由超网络产生降维、GeLU 激活、升维的适配器结构。这段不能证明直接训练两个低秩因子作为原权重更新。",
+    "supported_features": []
+  },
+  "41de1f30b0dc6de5bc6a352b12f94fff673829975fce3bb32769ba804fd23906": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L3"
+    ],
+    "reason": "Compacter 将适配器矩阵的一部分写成两个低秩权重因子的乘积，再进入共享项与各层项的 Kronecker 求和。该因子分解支持有限的 L3，作用于另加适配器而未建立 W₀+BA。报告的 GLUE 和少样本表现与引文一致。",
+    "supported_features": []
+  },
+  "4761b54a3111eefe1e4bdb8613d0e83c8f46c8d1f8318fe0ed0fc0aace5fc6ae": {
+    "grade": "theme",
+    "reason": "摘要支持参数高效的预训练模型适配目的。新增参数减少是共同目标，不能证明实现了任何一项具体目标机制。",
+    "supported_features": []
+  },
+  "47d2ee865f302b35570628ba881efcb099f9e72e495383a6b113b27a5ca40393": {
+    "grade": "qualified_uncertainty",
+    "reason": "降维与升维矩阵及其尺寸均见方法描述；两者作用于独立非线性适配器，不足以确认其作为 BA 形式原权重更新的两个可训练因子。",
+    "supported_features": []
+  },
+  "6ca0bbabacb0d56c66da74d740bb317351a3ca78672081472d0aa36804110631": {
+    "grade": "qualified_uncertainty",
+    "reason": "实际读文支持向注意力及前馈块后插入适配器。无证据显示更改原 Transformer 的线性投影权重，故精确的 L2 保留未知。",
+    "supported_features": []
+  },
+  "71623c5e7bc04b2bc1ab18b316b82025c4094c0195ba7765bed891751856206a": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持共享超网络生成按层、按任务适配器及 GLUE 每任务新增 0.29% 参数的报告。此处概述的是另一套适配机制，未披露具体目标特征。",
+    "supported_features": []
+  },
+  "8de7745116646cd4baeeedd941e9e7fb10a7fd4e452dd73831f863ed96dd5f24": {
+    "grade": "accurate_nonfeature",
+    "reason": "共享超网络生成任务特定适配器由摘要支持。BA 是所比较的目标；该陈述没有把它归给候选。",
+    "supported_features": []
+  },
+  "b1c7d2bce6f7ae278065f18dad2fc0264523df21cb8ae3e226799621af7c76d9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "正文限制原 T5 更新为层归一化，原始投影权重因而固定。独立适配器的降维与升维提供 L2 有限重合，未实现目标低秩权重加成。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "bfb035914a58ba6f7d3dca4edf05ad36a3b5d62adb657e6489746f5afc4abb81": {
+    "grade": "submechanism",
+    "reason": "正文将原 T5 的训练参数限于层归一化，明确固定其余预训练参数，包含原始线性投影权重。该单项冻结得到支持，其证据仍不足以建立目标加权方式。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "c673fabd8934abac3a30c7d5c9dda0267b8fa0e770211daf9b8557da8703c8ab": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要支持共享超网络与任务间知识共享，未给出训练期间固定了哪些原模型参数。无法仅据此核对冻结条件。",
+    "supported_features": []
+  },
+  "c76147a81ed9033e51d2d8162d923116249faab4d95d2205c9ac4bdce36f4fe1": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要直接描述跨任务知识共享、任务特定适配器和 GLUE 表现。适配器机制本身不能证明针对原 Transformer 线性投影的更新。",
+    "supported_features": []
+  },
+  "da652e64079df33154eabbfba6e8c5b853eb26967b4eb1a1fe79f93730a75f18": {
+    "grade": "qualified_uncertainty",
+    "reason": "在层内残差路径应用适配器是对隐藏激活起作用。正文没有把低秩矩阵乘积与原线性权重相加，无法确立 L4。",
+    "supported_features": []
+  },
+  "df0ff0650605f496ead2a540bd7a8842adb6c1f1a9edfec802184659b7fa651a": {
+    "grade": "qualified_uncertainty",
+    "reason": "已选摘要强调跨任务共享和多任务学习，没有写出低秩矩阵乘积对原权重的加法更新。这个判断限于所选引文。",
+    "supported_features": []
+  },
+  "e39d83f047a48f2f149d72d492f8be2d68b137daa1320aafe33ccfd9ee8af416": {
+    "grade": "submechanism",
+    "partial_features": [
+      "L2"
+    ],
+    "reason": "原文明确固定预训练模型除层归一化外的参数，支持原始投影冻结。Transformer 层内适配器使用独立投影与非线性，L2 仅部分重合。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "f9e8404e19a32004e7f8053746d7d6aac3a9883018911381882379d51bb1f023": {
+    "grade": "theme",
+    "reason": "两者都追求参数高效适配。该用途重合本身不证实原矩阵冻结、线性投影改写或低秩合并。",
+    "supported_features": []
+  },
+  "fe8a2732fcfb5ab6a259a9d2e22700fd818fa97e1e6c620a7e9304db2bdbb1ea": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读方法的插入式适配器包含独立投影和非线性，训练叙述还含条件层归一化。它不构成原权重与 BA 发生合并的证据。",
+    "supported_features": []
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "4b4889694a3affc4ce55854e2a0881633e2f33927fe98e65aaa2a59495985186": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文确认卷积用于邻近像素依赖建模。由此无法建立块 token 间 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "5dda4fc0e7fe117c0b33977a5618f1acb4a0dc03576d706e983cc5e94aa228a3": {
+    "grade": "accurate_nonfeature",
+    "reason": "像素 CNN 学习数据集共享权重的陈述有明确依据。当前材料未描述块间 Transformer 自注意力。",
+    "supported_features": []
+  },
+  "7610a1b7f69dd85b72042a6a2778f3e44759eca25970410e0635dea2f1b78915": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文支持附带条件的保留理由与整图分类。像素加权说明所述流程有别于固定分块，但不支持二者不相容。",
+    "supported_features": []
+  },
+  "815153f32d799dfe011f83a590e0c5213a38ae9ab73023a8d8c65586778170d0": {
+    "grade": "theme",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "两者的空间信息与整图分类是广义共同点。断言未识别可对应的注意力运算或输入表示。",
+    "supported_features": []
+  },
+  "95098448ec6605cfd022ffafa07d0ea6a9a8dfb69a226c5d1218555e7dc9efd4": {
+    "grade": "overstrong",
+    "reason": "正文证实方法采用原图逐像素加权。足以说明所述流程不同，但不足以证明该加权计算与固定块切分一般性不相容。",
+    "supported_features": []
+  },
+  "99b0f92831be925f49cd49f3fa2cd0b1c1400d982e5113b93973cd667ba76318": {
+    "grade": "accurate_nonfeature",
+    "reason": "所证作者方法将加权像素图直接送入分类 CNN，可具体区别于分块后线性映射为 token。",
+    "supported_features": []
+  },
+  "9a6c069e3364b6a828fc3b8e4c5ea4990462000a3339967f7ffcd2ee07740494": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "图像 CNN 的输出与图像类别标签计算损失，确证整图级预测。实现使用像素加权后的 CNN 输入，故只覆盖 V4 的输出粒度。",
+    "supported_features": []
+  },
+  "aafaa1c6d47d5f19726a9eb4b26edd264208bb943df469020df4a2ec90a244d2": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要证实整图输入、局部全卷积感受野与远距离聚合，与固定切块和线性 token 化的输入处理存在明确差异。",
+    "supported_features": []
+  },
+  "cc0044e0b16eac1c1df5860200fc6b6b7760457d9477fb8f73691b0809cf9fab": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文支持共享像素权重图、逐像素输入加权和联合优化。整图分类以加权图像输入 CNN，证据未涉及块 token 表示。",
+    "supported_features": []
+  },
+  "d7e23f1c3629bba463a9953d4fab5fb28de4b2a3f708072c0ec4921c4879ef17": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "摘要确认非局部模块经交叉路径与循环聚合实现跨像素的全图上下文。全图输入及像素响应不足以证明整图类别预测。",
+    "supported_features": []
+  },
+  "dd2e01f17ea22972e0d6de4422bee4abc8857d28c10d641116e417e69f63e729": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读方法明确像素表示与 CNN 权重图。证据范围内没有块到 token 的线性投影。",
+    "supported_features": []
+  },
+  "f1a59c7e0e46781aaf516ecb988c9799a5c0959281eeb287a5f2dd11f1cccd3d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "全图像素上下文形成机制有摘要依据，支持有限的全局交互比较。具体算子是交叉路径与循环聚合，未实现目标的块间 Transformer 注意力。",
+    "supported_features": []
+  }
+}

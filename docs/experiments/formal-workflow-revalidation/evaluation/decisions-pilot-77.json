@@ -1,0 +1,58 @@
+{
+  "204dcb394100c839dc2c767d8c672630afb68e71eed03e1c0c6265da8f8d82dc": {
+    "grade": "theme",
+    "reason": "这一重叠只说明共同的参数高效微调目标，未指出共同的低秩更新实现。",
+    "supported_features": []
+  },
+  "2eca292174ce29e2f3cc7289a993a285d71fc025fea358204da476a4144858cd": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读方法以超网络生成独立适配器模块。材料未确认将低秩增量直接写为原权重的加性项。",
+    "supported_features": []
+  },
+  "2ef353673f0f572efb7f4f7215363216f03de9fd49d6917244d32f64269eaed0": {
+    "grade": "submechanism",
+    "reason": "训练方案明确冻结既有预训练矩阵，同时更新归一化、任务嵌入及超网络，支持 L1 的基底矩阵冻结。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "562dcf9c6f1ef56b8de50e3d549dfad2db7fbdf221419d32342343bd0e3cb8cb": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文确认非线性瓶颈适配器的降维、升维及条件层归一化。所读插入式结构没有体现 W₀+BA 权重更新。",
+    "supported_features": []
+  },
+  "6cf1e535c82f52c192396d777a3dc12373ed577cb14fcf9651d75f242133d6a5": {
+    "grade": "submechanism",
+    "reason": "冻结原有矩阵明确支持 L1，仍训练的归一化参数与原投影的冻结可以并存。所述适配器结构未确认原投影的低秩加性更新。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "729adf0094d51c1ec2580dde6cc942d2dcc423a634df0aa4a6d82512abe5cb33": {
+    "grade": "qualified_uncertainty",
+    "reason": "降维、GeLU、升维及参数生成有原文依据。由于中间存在非线性，这些投影不能直接作为两个低秩因子的权重乘积证据。",
+    "supported_features": []
+  },
+  "810c68048f7f5f2cc1593475900c161e2475dede8649ed94433d3ed7063e223e": {
+    "grade": "submechanism",
+    "reason": "作者自己的训练方案明确更新层归一化、超网络和任务嵌入，冻结其余预训练参数。L1 关注原始权重矩阵，归一化缩放及偏置的更新不改变这一判断。",
+    "supported_features": [
+      "L1"
+    ]
+  },
+  "9aa1789cc7dd916180a71e4a12c2548aec12522011a1f3f5cc768e2452e59db9": {
+    "grade": "accurate_nonfeature",
+    "reason": "正文支持超网络在已有 Transformer 块之后加入独立任务条件适配器。与基底线性投影内的低秩加性更新有明确差别。",
+    "supported_features": []
+  },
+  "9b31813c4c000981d75dd5cf36329eac34cc63f02f7ca775dab354ca1753a4b1": {
+    "grade": "qualified_uncertainty",
+    "reason": "作者明确把适配器接在注意力块和前馈块之后。所读方法没有证实对原有线性投影矩阵直接作适配。",
+    "supported_features": []
+  },
+  "f8f6c0fa6fd380a9c4886be4f982315428f5575691e60cdb362ac678621780f0": {
+    "grade": "overstrong",
+    "reason": "锚点支持共享超网络生成任务条件适配器及 GLUE 实验。它提到低资源迁移的动机，未给出本断言所称独立的少样本领域迁移实验结果。",
+    "supported_features": []
+  }
+}

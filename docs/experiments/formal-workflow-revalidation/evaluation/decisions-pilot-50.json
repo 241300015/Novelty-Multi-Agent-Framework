@@ -1,0 +1,130 @@
+{
+  "06a48284aa098e3de89a1a3e7a12880fec738c145d4324065f9c408fcfdff81d": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确描述按上下文动态调节卷积权重，支持与目标块 token 自注意力架构的差异。",
+    "supported_features": []
+  },
+  "1000e0bc18afc1b01dfaa8a7aef0000fbf6eb8d1aa34cefe733a4812311fdd97": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "加权求和公式及分类实验支持由空间 logits 得到整图类别。目标的图块 token 表征没有由该实验实现。",
+    "supported_features": []
+  },
+  "2bf94181b5f615f80343b55cd5c658602d940bd608cf4fb102e8f264f865a1e2": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确认以全局上下文改变卷积核、保留局部特征提取，并报告多个任务上的结果。",
+    "supported_features": []
+  },
+  "329c37c05caa9811b4d6481193539fdb0308ff7c90196c201b2c9f138c5e5fcf": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文支持从多个空间位置汇集图像类别分数。分类层级和 V4 对应，其输入仍是卷积表征。",
+    "supported_features": []
+  },
+  "4283939a822afae5d497786f5a65b801c5832a7db4d7f8f858f825b88f2738a8": {
+    "grade": "qualified_uncertainty",
+    "reason": "所述方法在卷积特征图上生成空间权重和 logits。引文讨论的随机裁剪增强也未证实固定尺寸裁块输入机制。",
+    "supported_features": []
+  },
+  "55722215a25e11d26e5e7704da3e62750b7da805664d747e9762a8e2a8413c2d": {
+    "grade": "qualified_uncertainty",
+    "reason": "现有锚点只报告图像分类实验和卷积门控构想，尚未给出能直接复核的分类输出单位或流程。",
+    "supported_features": []
+  },
+  "5a32e38e43c111714d816d8f096c04c426a46a7bcfd186c25da20aef73df413e": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法中的线性层编码已有特征图的空间上下文及生成卷积门控。材料未展示原始图块到输入 token 的投影。",
+    "supported_features": []
+  },
+  "680a0258fec277e9ee26d9b81d0904da760be1e6fb20fb89c473c71822e43373": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点充分支持空间上下文门控及后续卷积，只将图像分类列作应用。所读范围未确认取块、token、跨块自注意力或具体整图输出路径。",
+    "supported_features": []
+  },
+  "6954080f3e56c1d3f44633db527c4a7d321f8e533e36d36f021f0b8b0cdf0cac": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文确认候选把注意力层置于 CNN 的空间输出端，建立了相对于目标原图取块和线性 token 输入的流程差异。",
+    "supported_features": []
+  },
+  "7c7ed9086179bda87169c940b5a03ddea48b4ee5488852c63ae46d891cb70390": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文证实通道上下文汇聚、归一化和线性调整，并以带 LCT 的 ResNet 做图像级分类。目标表征的步骤未获确认。",
+    "supported_features": []
+  },
+  "805754d1f2db678e94fa94e392b2f85c88f3ac71b39603a0ec2b0696a5c31c75": {
+    "grade": "theme",
+    "reason": "摘要只支持在图像分类中运用上下文这一共同背景。此处未证实两者共享空间关系运算或说明候选分类头。",
+    "supported_features": []
+  },
+  "8b377106939596f93785adc8146d1f96e14a1d28b8fed3e5e0f5fd616bb436f0": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文支持从空间卷积特征得到各位置的类别分数后加权求和。该过程没有确认原始图块被线性映射为 token。",
+    "supported_features": []
+  },
+  "8c3582b2045fd66407dbd1934cd75f917111d2ea9d3e9134212ae5b7889dc721": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文实现全局上下文卷积门控，并将其他全局交互工作列为背景。候选的跨块 Transformer 自注意力未确认。",
+    "supported_features": []
+  },
+  "a7b5cfefba4003a99e352da8cfdd960f0b8363aad7b2953bf5907bb10a3c9c40": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持在卷积特征上汇聚空间 logits，足以说明与跨块 Transformer 自注意力的实现差别。",
+    "supported_features": []
+  },
+  "c265a4cbaa07057d3e7120cfc60127cf32c7426ea8eb98cc4878fd572787dde8": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "摘要给出位置相关 logits 及注意力汇聚的输出头，并说明可用于训练中的自监督与自蒸馏。V4 的支持限于卷积表征上的图像级分类。",
+    "supported_features": []
+  },
+  "d4a3e1727dc19b4f463c9fea48eb8a6fb36bdabbc4df3e8e4da0c6b09c3d5b5b": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "方法公式和实验证实以卷积产生的空间 logits 汇总出整图分类。V4 只在输出层级得到支持，其他目标机制仍未确认。",
+    "supported_features": []
+  },
+  "e014e48095107169bc0a9f8b061db9fddc4153e55ba82ff26e77ee81838b6c61": {
+    "grade": "unknown",
+    "reason": "本条没有绑定原文，无法独立核查线性变换的输入与块到 token 的关系。",
+    "supported_features": []
+  },
+  "e54dfc93a7705e7ecbe8292fe69b1d1b93bc4084b8fdddd25454401275eff176": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文按位置加权分类 logits。该池化操作没有提供 Transformer 内跨图块的两两自注意力计算依据。",
+    "supported_features": []
+  },
+  "e7d6cef835c031dff92c3d8076dfa2ef82df60a385c19a40b072b64e2ddcbefa": {
+    "grade": "unknown",
+    "reason": "本条没有绑定原文，无法独立复核通道上下文变换及跨图块自注意力的判断。",
+    "supported_features": []
+  },
+  "f2cac66160153691e1ef76ed1d16c295ab0a675b8066a4dd427523d602ee5d2e": {
+    "grade": "qualified_uncertainty",
+    "reason": "池化和空间编码是在已有特征图上完成的。所读方法没有确认从原图裁取固定尺寸图块。",
+    "supported_features": []
+  },
+  "f3095f7f0d31946b2313b28f0000d070b4ad69343ecefc7b6544d165d1fc9f4d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文报告基于 ResNet 的 ImageNet 类别预测与准确率。V4 的支持限于对输入图像进行分类，表征来自卷积网络。",
+    "supported_features": []
+  },
+  "f5a69966b3678311a0fadda3d4d4ee7287dbd1d8b2b2ea394fad8fa270831968": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确两路高光谱卷积注意力网络及分类结果的自适应求和。所附材料未建立目标整图表征或跨块注意力机制。",
+    "supported_features": []
+  }
+}

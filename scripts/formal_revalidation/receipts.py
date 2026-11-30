@@ -1,4 +1,5 @@
 """Verify actual workflow reads against stored source records and version receipts."""
+from datetime import date
 import gzip
 import hashlib
 import json
@@ -54,7 +55,10 @@ def calendar_date(raw, *keys):
     for key in keys:
         value = raw.get(key)
         if isinstance(value, str) and DATE.match(value):
-            return value[:10]
+            try:
+                return date.fromisoformat(value[:10]).isoformat()
+            except ValueError:
+                continue
     return None
 
 

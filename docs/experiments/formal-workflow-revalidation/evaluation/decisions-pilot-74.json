@@ -1,0 +1,102 @@
+{
+  "01a06b943b94256aa8a43309efb8d78225d48438e7b09ece133ac1dbd0b8a515": {
+    "grade": "theme",
+    "reason": "图结构和 GNN 的共同应用范围有摘要依据，未指明一致的分区、图草图、损失加权或同步训练技术。",
+    "supported_features": []
+  },
+  "024542dedfc48af497484bc1cb86a3e23da89cc63517e8bac65136f3ffb5ff51": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点提及边权学习及子空间合并。对训练损失级注意力保留未知有依据，节点边权和草图损失加权作用于不同对象。",
+    "supported_features": []
+  },
+  "338f807b13c2f5d2765565f0b4ba19ea38aeea9d09c1e38a2ce70b961c8b57c2": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点支持先学习图结构视图再形成统一结构，未说明领导节点把输入图拆分给分布式工作节点。",
+    "supported_features": []
+  },
+  "536e5be83fbb0e0177a10e25226b6019225cb0d8407d9e143aa1ad75cffb93e4": {
+    "grade": "qualified_uncertainty",
+    "reason": "材料支持从应用轨迹构造抽象流图并用 GNN 表示。没有证据显示由工作节点用两两独立的 SimHash 产生多个图草图，并将其用作训练小批次。",
+    "supported_features": []
+  },
+  "5c65ebc5ddef93a6b718b51c5e6f1476b5075609ff4211439a61d1026c32c494": {
+    "grade": "theme",
+    "reason": "两者关注图结构信息这一相邻问题。候选优化学到的图结构，所读材料未显示使用目标训练机制。",
+    "supported_features": []
+  },
+  "5deac9eb70410a376e94e17055b8e9b276e100d2f9fb337ba197536e0ef95360": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持以子空间合并整合图结构视图，这也是与目标中草图训练和损失聚合区别所在。",
+    "supported_features": []
+  },
+  "7160e0de925b3f0dc242866630cd6c46228df9ad418e4e5c710cfd26f0e09066": {
+    "grade": "qualified_uncertainty",
+    "reason": "给定摘要仅说明图结构学习和多视图合并，未提供领导者与工作者、SimHash 草图或同步更新的证据。",
+    "supported_features": []
+  },
+  "757a0ef05ca21bef0a552e8f00e28d4d500d624808e7af8d5ce9281d48b8898e": {
+    "grade": "accurate_nonfeature",
+    "reason": "所引摘要描述图结构视图的子空间合并，足以支持与目标中分布式小批次训练和损失级加权的机制区分。",
+    "supported_features": []
+  },
+  "7c26efc90e834fc7bb2dfb146afeaa5352f1540e31828d654beb9e081a6defc2": {
+    "grade": "qualified_uncertainty",
+    "reason": "证据说明分类使用 GCN 并以交叉熵优化。对工作节点损失汇总、全局梯度及跨节点更新保留未知符合锚点范围。",
+    "supported_features": []
+  },
+  "82cf8cfe6f0f0e1ca26a2ef3383256833679c9656f9fd6da84dd70779b5f9363": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点说明检测模型的两个子网络和训练设置。保留对领导节点汇总损失、计算全局梯度并同步参数的未知判断，符合实际所读内容。",
+    "supported_features": []
+  },
+  "90ffc8caf2ca7e145947d0c12aa5c6b2fad95224b10b221561e659328651aaed": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要锚点讨论合并学出的图结构，未说明所述领导节点分区、SimHash 草图或跨节点同步步骤。",
+    "supported_features": []
+  },
+  "949b82919a71eabdb41df341fbc31d4882582a80bacf4981b415c71332326eb3": {
+    "grade": "qualified_uncertainty",
+    "reason": "从输入特征和图拓扑学习多个图结构并统一融合有据。锚点没有指定两两独立的 SimHash 或图草图小批次。",
+    "supported_features": []
+  },
+  "954ba3b64b2f968dbd87e4c771e60a23c35c23e82547f600690c88cdd8c5ff5e": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引材料交代多种图结构学习方法及其整合，缺少独立 SimHash 草图及其作为训练小批次的证据。",
+    "supported_features": []
+  },
+  "a5f3d750de44f27993ee5e64165d64e33e1deaed2802b2788aa2b8daa665be40": {
+    "grade": "qualified_uncertainty",
+    "reason": "来源明确描述交叉熵、Adam 和批大小。尚无依据从这些常规训练设置判断是否存在跨节点梯度计算及参数同步。",
+    "supported_features": []
+  },
+  "c820291276431b2ad7e26c57b75b5f70329570665144c61493e05a0054c4be0b": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文对齐各图的谱子空间并优化分类目标。该锚点未交代学习草图级损失的注意力或用它补偿草图遗漏的拓扑信息。",
+    "supported_features": []
+  },
+  "d9004d8171eb7ef3974543d0777b3eea36a45c60c5a1002515364a60acd78c9d": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文列出了抽象流图上的状态聚合及训练超参数。锚点没有给出工作节点构造独立 SimHash 草图或由这些草图组成训练小批次。",
+    "supported_features": []
+  },
+  "de24a13d4e763f8bdae84c08a584de714ef9c1f0ae61c09addde3a76d749aed7": {
+    "grade": "accurate_nonfeature",
+    "reason": "文献确实用 Grassmann 流形上的子空间合并整合图结构学习方法，以改善学到的图结构。锚点未建立此操作与草图训练损失或分布式训练的重合。",
+    "supported_features": []
+  },
+  "ec4dca3146873b862652e6040fa01344bda5f91924d41c959f3684a95fd897e2": {
+    "grade": "qualified_uncertainty",
+    "reason": "材料支持图结构学习、图合并及分类损失优化。它没有说明在领导节点上合并工作节点损失并把更新同步回各节点。",
+    "supported_features": []
+  },
+  "f5b15b89cce1f9141e8d52ec32b36d3fcf8a80e78a8a95a500bb8736804c0f6d": {
+    "grade": "qualified_uncertainty",
+    "reason": "锚点确认应用入口点图建模、GNN 与序列子网的分类融合以及训练设置。关于领导节点分工、草图批次、草图损失加权和同步训练的保留判断范围合适。",
+    "supported_features": []
+  },
+  "f76d3364dbca520c8f6bcd5148454e2e680772dc16cf020ffbc841bc9d3721fd": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读内容支持由抽象流图和序列视图提供分类表示，并在分类网络中融合子网输出。证据未建立针对图草图的损失加权或分布式训练流程。",
+    "supported_features": []
+  }
+}

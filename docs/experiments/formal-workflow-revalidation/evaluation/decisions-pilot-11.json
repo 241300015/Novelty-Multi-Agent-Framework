@@ -1,0 +1,148 @@
+{
+  "18330de73f2721cb663a7c75889fea45824469c86c076294f2832692094ddb6e": {
+    "grade": "overstrong",
+    "reason": "摘要和预处理都能确认评测以切片生成的图块为输入。尚未知的是是否进一步输出整张切片的单一类别。",
+    "supported_features": []
+  },
+  "204d2d64944a99b428aac3634a5ea644835a6b9ad482aad5bd1dc4c97bb113cd": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要建立了全局上下文调节卷积权重的技术区别。将其与查新点的图块关系建模区分有依据。",
+    "supported_features": []
+  },
+  "3e3afae5e127a9f6c34c7e176556e088616daa7d22eb8c96444f2a19a8e5c2e7": {
+    "grade": "qualified_uncertainty",
+    "reason": "已引方法描述固定尺寸切片图块和 VGG16 的卷积处理。现有片段未确认图块 token 化。",
+    "supported_features": []
+  },
+  "41c230021ea2fe0faf60eea67f167ce7cb32d86dc7091799fb3e6b5c61ea0099": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "位置相关分数的加权汇总确实输出图像类别。将 V4 标为完全支持忽略了冻结特征还要求所述图块表示。",
+    "supported_features": []
+  },
+  "87eac9e31845c3a1de10ac62974469d5c3f2aee53077fa3f863ed4a0b9b8dfc8": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "作者以空间位置分数和空间权重共同产生单个图像类别预测。可比处限于图像级的分类读出。",
+    "supported_features": []
+  },
+  "889ca4f8f1ff95f20e41839849c27a958277a13cf52affc954ab44e13c6cab26": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "方法与实验分别支持上下文调制卷积和单裁剪的类别输出。后者能作输出层面的部分比较，不能证明图块 token。",
+    "supported_features": []
+  },
+  "8a0ff67b942342423514e2deff76ba8f73d81fe9fe2a5bbcd3c298501955391f": {
+    "grade": "theme",
+    "reason": "共同的分类任务得到支持，但切片图块的病理层级预测尚不能支撑查新点的整图分类机制。",
+    "supported_features": []
+  },
+  "92a719614493ba45563775d56f958b1ed8818d62bf6f7f53def1f76a2313a31a": {
+    "grade": "accurate_nonfeature",
+    "reason": "已引摘要明确其应用是胃肠组织病理的多类诊断，应用范围区别可以从两组描述直接核对。",
+    "supported_features": []
+  },
+  "92fcd3e3a47a00043360115034dfd8c6da370773d43a42dbcdf47211fcc9b7da": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文支持空间平均汇聚、分组归一化及逐通道线性变换。ImageNet 实验报告图像类别准确率，支持分类任务的部分对照。",
+    "supported_features": []
+  },
+  "966a7f3722de79aa873b8664316c1a43de65822a23c96765eb8a60a3c358cea2": {
+    "grade": "accurate_nonfeature",
+    "reason": "权重施加在卷积特征图上的空间分类分数，所引方法支持与原始图块输入的区别。",
+    "supported_features": []
+  },
+  "9918602ca33e4e4a61105619c592bd3b20206c5979298f82abb410b28b6415ef": {
+    "grade": "unknown",
+    "reason": "该条缺少可核对锚点，无法确定它所依据的原始图像预处理。",
+    "supported_features": []
+  },
+  "aade36a04ce40bc47eeb3576437e7f285dfc88c61c431e7cc4632eea7ffc8f88": {
+    "grade": "unknown",
+    "reason": "该条缺少引用锚点，无法独立核查通道注意力的证据范围。",
+    "supported_features": []
+  },
+  "ad331fc0b23d865190150f375d3724e8f108d5ac245b48ede527aadc77bec526": {
+    "grade": "theme",
+    "reason": "可确认两者都关心分类中的上下文。摘要只给出 CGC 的卷积门控，不能由这一重合推出共同的图像块自注意力。",
+    "supported_features": []
+  },
+  "aeb9e67386d31c5836ee25d9b72ad3c4d4188cefe1533a95cb598c4bce7594b4": {
+    "grade": "qualified_uncertainty",
+    "reason": "该输出头在空间上权衡局部类别预测。材料没有建立图块之间的全局自注意力。",
+    "supported_features": []
+  },
+  "b0e96b543c9a633c9e110068fbb2f31b8b0892c526539aff29d5217e99dab09a": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法从卷积特征图得到空间分数和权重。现有锚点不足以确认原图块到 token 的映射。",
+    "supported_features": []
+  },
+  "b6fc565f1bef9690a154557cb77fa784cd859fd8d466d4c485774c753c33f150": {
+    "grade": "unknown",
+    "reason": "该条缺少引用锚点，无法独立核查门控输入、处理对象和全局关系机制。",
+    "supported_features": []
+  },
+  "bbd24637c81d6c4943f147cad678c9cf801d2e14054e3b2507baa73f88159695": {
+    "grade": "accurate_nonfeature",
+    "reason": "已引作者方法在输出层对位置分类响应做加权，未提供图块相互注意的证据。",
+    "supported_features": []
+  },
+  "c235dfd097734b5569d2e9cd49a6368f63f0307b9b340cc1d79e8b5d9a4b6cda": {
+    "grade": "qualified_uncertainty",
+    "reason": "证据确认输出头接受卷积特征图，无法据此确定原始图像固定切块。",
+    "supported_features": []
+  },
+  "cefea366761836d83899a52399f126f332021eb3717883be3ca0d10fcf31d8c5": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "实验按单个裁剪输入报告图像类别准确率。可比较图像级输出，输入处理及表示与查新点有别。",
+    "supported_features": []
+  },
+  "d4efc53ef2c86feedb6022444feb865b9d2f686f74f6340ac3a211a08f898c6f": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持该文的层级式 VGG 分类机制。其实现与查新点的图块嵌入和全局注意力有明确差别。",
+    "supported_features": []
+  },
+  "dc5fc551e8874a090d35eab3cc4be0225473fd3a9db12051258fe7d60aecf35f": {
+    "grade": "unknown",
+    "reason": "该条缺少引用锚点，无法独立确定所说线性层的输入和用途。",
+    "supported_features": []
+  },
+  "e184795723d3e1f1f5580e9bccc19e711f46abe51e0bd8ee6e8f0c7bc4983131": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要将方法明确归于作者，核心是用全局上下文给卷积核加门控以调制局部特征。",
+    "supported_features": []
+  },
+  "e2a5f901e8c568cb36be42bc7d45042dca873a4354c730bf45091af275b5d5e5": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文明确用空间注意分布汇总位置分类分数，配合自监督和蒸馏。得到整图类别，但表示来自 CNN 特征。",
+    "supported_features": []
+  },
+  "f3e8aa0348806fc74c3c94bc8651959e349308c408124784b433705da932562c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "正文支持用分布在各位置的分类分数加权得到整图类别。缺少对固定分块、token 和全局注意力的证据。",
+    "supported_features": []
+  },
+  "f97c2f6500e85d55b6ff464687457b1c32630d4487fdcc60b6ccf592256a32f8": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持把组织诊断类别层级嵌入 VGG，并用独立的切片来源图块测试。该处未给出图块尺寸。",
+    "supported_features": []
+  }
+}

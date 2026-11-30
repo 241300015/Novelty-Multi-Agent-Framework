@@ -263,7 +263,38 @@ def frozen_analysis(cell, raw, workspace, pools, mats, parsers):
               "reviewer_incomplete_reason": adj.get("metrics", {}).get("reviewer_incomplete_reason"),
               "validator_accepted_card_count": adj.get("metrics", {}).get("validator_accepted_cards"),
               "point_statuses": [p.get("status") for p in points], "adopted_card_ids": sorted(adopted)}
-    return claims, issues, stages(result, adj, receipts, cards), complete, status
+    work_stage = stages(result, adj, receipts, cards)
+    card_to_work = {card_id: work for work, trace in work_stage.items() for card_id in trace["built_card_ids"]}
+    configuration = read(raw / "effective-config.json", {}).get("reviewer", {})
+    limits = {key: configuration[key] for key in ("max_steps", "max_tool_calls", "max_total_read_chars",
+                                                  "summary_max_calls", "summary_max_rechecks", "summary_max_recheck_chars")
+              if type(configuration.get(key)) is int}
+    local_limits, above_original = [], []
+    for row in adj.get("review_card_results", ()):
+        review = row.get("review") or {}
+        counters = review.get("harness_state") or {}
+        item = {"card_id": row["card_id"], "work_id": card_to_work.get(row["card_id"]),
+                **{key: counters.get(key) for key in ("remaining_read_chars", "remaining_tool_calls", "model_calls_used", "model_call_limit")}}
+        if review.get("incomplete_reason") == "budget_exhausted":
+            local_limits.append(item)
+        char_limit = limits.get("max_total_read_chars")
+        tool_limit = limits.get("max_tool_calls")
+        chars_left, tools_left = item["remaining_read_chars"], item["remaining_tool_calls"]
+        used_chars = char_limit - chars_left if char_limit is not None and type(chars_left) is int else None
+        used_tools = tool_limit - tools_left if tool_limit is not None and type(tools_left) is int else None
+        if (item["model_calls_used"] or 0) > 14 or (used_chars or 0) > 96000 or (used_tools or 0) > 12:
+            above_original.append({**item, "read_chars_used": used_chars, "tool_calls_used": used_tools})
+    status["reviewer_configured_limits"] = limits
+    status["reviewer_card_budget_exhaustions"] = local_limits
+    status["reviewer_cards_exceeding_original_allowance"] = above_original
+    unexpected_works = set(work_stage).difference(cell.get("selected_ids") or ())
+    if unexpected_works and cell.get("selected_ids") is not None:
+        issues.append({"kind": "observed_work_outside_frozen_prefix", "work_ids": sorted(unexpected_works)})
+    broken_anchors = {a["evidence_id"] for row in claims if row["adopted"]
+                      for a in row["anchors"] if not a["verified"]}
+    for evidence_id in sorted(broken_anchors):
+        issues.append({"kind": "adopted_original_anchor_not_verified", "evidence_id": evidence_id})
+    return claims, issues, work_stage, complete, status
 
 
 def link_identity(value):
@@ -370,8 +401,8 @@ def p1_analysis(case, workspace, manifest=None):
     if not report and not raw_evidence and not stored_reviews:
         return [], [], {}, False, {}
     paper_input = read(workspace / "paper-input/others/paper.json", {})
-    cutoff = calendar_date(paper_input.get("metadata") or {}, "cutoff_date", "cutoff", "date", "submitted_at",
-                           "publication_date", "published_at", "creation_date")
+    cutoff = calendar_date(paper_input.get("metadata") or {}, "cutoff_date", "cutoff",
+                           "novelty_cutoff", "novelty_cutoff_date")
     receipts = Receipts(workspace, cutoff=cutoff)
     rounds = [read(file, {}) for file in sorted((workspace / "research-runs").rglob("attempt-*.json"))]
     result = {key: [r for item in rounds for r in item.get(key, ())]
@@ -482,7 +513,8 @@ def assessments(directory, protocol):
                 raise ValueError(f"Duplicate independent decision {key}")
             if item.get("grade") not in protocol["judgments"]["claim_grade"] or not item.get("reason"):
                 raise ValueError(f"Invalid independent decision {key}")
-            decisions[key] = {**item, "source": "independent_blinded_assessment"}
+            source = "anchored_identical_cross_scope_assessment" if item.get("reused_from_exact_scope") else "independent_blinded_assessment"
+            decisions[key] = {**item, "source": source}
     return decisions
 
 
@@ -551,7 +583,7 @@ def evaluate_claims(run, claims, issues, stage, complete, status, protocol, hist
     point_grades = collections.defaultdict(collections.Counter)
     for row in required:
         point_grades[row["point_id"]][row["grade"]] += 1
-    valid_card_grades = POSITIVE | {"accurate_nonfeature"}
+    valid_card_grades = POSITIVE | {"accurate_nonfeature", "qualified_uncertainty"}
     fully_correct_built = [cid for cid, rows in by_card.items()
                            if all(r["grade"] in valid_card_grades and r["binding_verified"] for r in rows)]
     adopted_cards = set(status.get("adopted_card_ids", ()))
@@ -577,6 +609,7 @@ def evaluate_claims(run, claims, issues, stage, complete, status, protocol, hist
         "verified_adopted_work_ids": sorted({p["work_id"] for p in positive if p["work_id"]}) if quality_ready else None,
         "verified_adopted_work_ids_observed": sorted({p["work_id"] for p in positive if p["work_id"]}),
         "supported_features": sorted({f for p in positive for f in p.get("supported_features", [])}) if quality_ready else None,
+        "partial_features": sorted({f for p in positive for f in p.get("partial_features", [])}) if quality_ready else None,
         "fully_correct_card_ids": sorted(fully_correct_adopted) if quality_ready else None,
         "fully_correct_built_card_ids_observed": sorted(fully_correct_built),
         "structural_issues": issues, "by_work": stage, "stages": status,
@@ -642,7 +675,7 @@ def archive_event_mappings(cells, metrics):
             elif not trace and metric["stages"].get("run_state") != "completed":
                 disposition = "interrupted_without_work_stage_evidence"
             elif verified:
-                disposition = "independently_verified_adoption"
+                disposition = "independently_verified_adoption" if metric["stages"].get("run_state") == "completed" else "verified_partial_gate_retention"
             elif adopted:
                 disposition = "adopted_independent_grade_pending_or_not_supported"
             elif passed:
@@ -706,6 +739,8 @@ def sample_candidates(cells):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cells", type=Path, default=EXP / "cells.jsonl")
+    parser.add_argument("--runs", type=Path, default=EXP / "runs.jsonl")
+    parser.add_argument("--skip-p1", action="store_true", help="Audit only the selected frozen matrix")
     parser.add_argument("--p1-root", type=Path, default=P1)
     parser.add_argument("--frozen-root", type=Path, default=FROZEN)
     parser.add_argument("--publication", type=Path, default=EXP / "evaluation")
@@ -714,7 +749,7 @@ def main():
     global_history = read(EXP / "evaluation/protocol.json")
     cells = list(jsonl(args.cells))
     groups = {row["physical_run_id"]: row for row in cells}
-    completed_runs = {row["physical_run_id"]: row for row in jsonl(EXP / "runs.jsonl") if row.get("phase") in {"P2", "P3"}}
+    completed_runs = {row["physical_run_id"]: row for row in jsonl(args.runs) if row["physical_run_id"] in groups}
     for item in global_history["provenance_sources"]:
         if sha(archive_bytes(item["commit"], item["path"]).decode("utf-8")) != item["sha256"]:
             raise ValueError("Frozen assessment archive digest has drifted")
@@ -747,9 +782,11 @@ def main():
             continue
         if native:
             status["run_state"] = native.get("status")
-            complete = native.get("status") == "completed" and complete
+        elif status.get("reviewer"):
+            status["run_state"] = "raw_adjudication_available_awaiting_run_receipt"
+        complete = bool(native and native.get("status") == "completed" and complete)
         register(row, (claims, issues, stage, complete, status))
-    for run, workspace, native_status, manifest in p1_runs(args.p1_root):
+    for run, workspace, native_status, manifest in (() if args.skip_p1 else p1_runs(args.p1_root)):
         terminal = native_status["run_state"] in ("SUCCESS", "FAILED", "INTERRUPTED")
         try:
             claims, issues, stage, complete, analysis_status = p1_analysis(run["case_id"], workspace, manifest) if terminal else ([], [], {}, False, {})

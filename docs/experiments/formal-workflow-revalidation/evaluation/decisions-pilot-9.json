@@ -1,0 +1,75 @@
+{
+  "2f407b58cd61144c00f5063d9f13a3d0398289687b6813175014e02b9b64d0c3": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要明确支持论文的 SCAE 对抗鲁棒性研究及 MNIST 评估。该贡献与目标的图像表征机制无直接对应。",
+    "supported_features": []
+  },
+  "4a8ff42920d78a3a0df1e4012a247d382754b563716f435ac0277becc9fb9a32": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要确认胶囊包含姿态和相关性。所引内容没有披露全局 Transformer 注意力或图块间关系的实现。",
+    "supported_features": []
+  },
+  "675d9cf476bc1a7cca3c9c9f1ee4ff23d391f64199d57368828d41138887d686": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V4"
+    ],
+    "reason": "正文证实直接从原图分出四块用于置换增强，并报告按图像类别进行的分类。分块作为辅助训练操作，分类使用卷积特征，目标块尺寸和目标表征均未确证。",
+    "supported_features": []
+  },
+  "6cfe5108890d92ce69a0a7a853806af2a5eb3a7dcc1ab7ec48ae9825a93af25a": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要只描述胶囊编码及输出用途，不能确定原图是否直接切成固定尺寸块。",
+    "supported_features": []
+  },
+  "7d17315788b934bccfca656ef455569ffb3bef6b68f9a726cc317237beca4aa8": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "所引摘要支持 SCAE 编码、图像分类和 MNIST 评估。有限比较定位准确，整图类别预测仅覆盖 V4 的任务部分。",
+    "supported_features": []
+  },
+  "7edcbcffffaf17cdbe2143635f59186aa921c587080522b9128ca8f73dd91e1b": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引架构分别使用图卷积、胶囊、置换增广或地理上下文注意力。局部相似确有依据，材料未确证目标四项的完整组合，保留不下新颖性结论有据。",
+    "supported_features": []
+  },
+  "8966a4c578b26e336292747f44663f6452e3df673074ddca8f94f46be3246087": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要有依据地描述已有 SCAE 的姿态、特征相关性及下游分类，所引范围未给出固定图块 token 或 Transformer 全局注意力。",
+    "supported_features": []
+  },
+  "a5d8bb7900eb8da836ae9f8c621d346771c13eb19db7dd92a96debe3bd771f4a": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要区分已有胶囊编码框架和本文的鲁棒性研究贡献，支持该研究重点的差异。",
+    "supported_features": []
+  },
+  "cfee16d28ea10d4b62bd82bfb6310fd40f5ce61373f64512d07b2967c7cedafd": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "图像分类和空间关系均有依据，但具体关系由胶囊表示。共同目标不足以确认目标的补丁间全局注意力机制。",
+    "supported_features": []
+  },
+  "f5a8d0e803e84932a9cb0c91d5865c77c2e479d98cb8ac6682cf8c83140ffc73": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要说明编码接入下游分类器，未提供图块线性投影到 token 的步骤。",
+    "supported_features": []
+  },
+  "f7ca6e22519efdff99d138b215d483fbe333ecbd47853bc7360bdd5769d80088": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "MNIST 实验和下游分类明确涉及整张图像的类别预测。其依据是胶囊编码，只能覆盖 V4 的任务部分，材料不足以判为完整支持。",
+    "supported_features": []
+  }
+}

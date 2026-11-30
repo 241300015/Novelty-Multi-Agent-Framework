@@ -1,0 +1,116 @@
+{
+  "0431f39abd2e94d743f8f2656b555af8993de4b2a68baaeca3c30d09a1ccbb5e": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要证实两个特征分支及检测用途，所给信息不足以判断损失层的注意力、分布式 leader 及跨节点同步。",
+    "supported_features": []
+  },
+  "0626bc4e58f892a983fbca3a5e8684f166f61d8ce28213182ea7bb892236bf73": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读段落支持采样产生的子图训练和样本准确率比较。现有这些材料没有草图损失注意力或拓扑补偿证据，将结论保留未知合适。",
+    "supported_features": []
+  },
+  "111d7a6964a393c544d8843ec319385c94f39abd5d67f4811b64ddcfea198a21": {
+    "grade": "qualified_uncertainty",
+    "reason": "所给摘要讨论的是对两类特征表示进行学习，没有交代从视图或草图损失学习权重及拓扑补偿。保留目前材料无法判定恰当。",
+    "supported_features": []
+  },
+  "1dac2ead214989cd86cd72647eefbff0aeb40148d1e4bf8ddef2dd7f3db2145b": {
+    "grade": "qualified_uncertainty",
+    "reason": "读段包含 worker 小批次前向、反向和局部梯度的训练框架描述，以及 BGL 异步数据流水线。流水线并不能确定全局梯度由谁计算或参数怎样同步。",
+    "supported_features": []
+  },
+  "23058fb368955a32058fea75cc5ef5e9251704ce46cec0dd4b7b9317d649f54e": {
+    "grade": "accurate_nonfeature",
+    "reason": "给定段落分别说明通过缓存和采样顺序减少特征读取、以邻接连通性减轻跨分区采样通信、用资源隔离缓解预处理竞争。与目标草图损失的注意力机制有明确差异。",
+    "supported_features": []
+  },
+  "2f1574bf8343fd488335e8efb2e9a7a38b5f061cfbc7503358e6fdb4bbc2ffa1": {
+    "grade": "qualified_uncertainty",
+    "reason": "给定设计段落描述每个应用的调用图、遍历和抽象流图构造。图表征的提取不提供跨设备由 leader 分区并派发的证据。",
+    "supported_features": []
+  },
+  "328c2ff4f5070a7fdedc8963afb53ed01e11f03b543a6a97f3a4f365cfcdb7b8": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要直接支持防御检测的 BiLSTM/GNN 混合表征，并可与目标约束中的分布式训练、草图小批次区分。",
+    "supported_features": []
+  },
+  "32917e03b7becc1792a834f793a1ef0cf42094bb776e7d07011cd01a8fac953f": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读材料明确从多个程序入口遍历子图并以 ICC 边连成调用图。子图在这里是建图组成部分，给定证据未涉及分配给训练 worker。",
+    "supported_features": []
+  },
+  "32ab4e9ed6bc9349c95ff39b717eedfadac4812e0d284cbf2d46d58a81486a45": {
+    "grade": "theme",
+    "reason": "来源确实使用 GNN 及图与序列模态。与目标的相似性处于图学习和结合多个信息单元的应用层。",
+    "supported_features": []
+  },
+  "366a94570779beefa15d25c169bb084aa87256f331092b9fbc2e1c04e5525efb": {
+    "grade": "overstrong",
+    "reason": "原文支持 GNN 和 BiLSTM 输出经隐藏全连接层融合，结论也描述结合两种视图，但结论没有称这种融合为不加权。对目标草图损失权重保持未知仍合理。",
+    "supported_features": []
+  },
+  "3d282beded7db70b01f6c7a9ca61a11e126e865de171b366a3ae525dbf4422ef": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确给出两个输出的融合及交叉熵和 Adam。这些训练元素不能确定草图损失层的注意力加权，也不支持补偿图拓扑缺失。",
+    "supported_features": []
+  },
+  "6237d8080616b595582836f0bad16560984e544a9c011597ba02d7d4bddebd8e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D2"
+    ],
+    "reason": "读段明确从原图邻域采样，以所得子图训练小批次。可确认小批次构造这一分支，现有材料没有证明其包含多份成对独立 SimHash 草图。",
+    "supported_features": []
+  },
+  "68f9e8973f9e5c95823ecbb27d7b9a24b2eec2cc51ccb63e75782263cb17efeb": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确提出防御检测用双分支方法，从同一调用轨迹提取时序信息和构造图特征，并使用 BiLSTM 与 GNN。该叙述有证据，未证明目标训练架构。",
+    "supported_features": []
+  },
+  "995f440957f2998b217f421567d9395c2ed0a5475dabe35f12667228103a7c51": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1"
+    ],
+    "reason": "作者确立图分区、图存储服务器上的采样器，以及 GPU worker 接收采样子图和取特征。工作分配只部分符合 D1，缺同时由 leader 划分并派发的证据。",
+    "supported_features": []
+  },
+  "9c2f024364923b7f94934f3ce3f70756b7953714e5abad18797554227844c84a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1",
+      "D2"
+    ],
+    "reason": "已读原文可核实图分区到采样器再到 worker 的路径，并实测邻居采样的小批次。分区分发和批次单位是局部匹配，未有 SimHash、草图损失注意力或 leader 汇总的组合证据。",
+    "supported_features": []
+  },
+  "a21d98d9846e927a3dc24f1ec5b6595d2ad50ddb272e11599ff61c99b6cf5938": {
+    "grade": "accurate_nonfeature",
+    "reason": "来源实际使用时序 opcode 特征与流图特征作应用检测。比较目标的图摘要和损失汇总描述的是训练管线而非应用表征。",
+    "supported_features": []
+  },
+  "ce90906573296eed638bee16895a9b42897c8386e5be220f006f74a4763e5557": {
+    "grade": "theme",
+    "reason": "两类信息视图组合有直接摘要证据。给定措辞只确定一个广义任务交集，没有草图、注意力聚合或分布训练的直接对应。",
+    "supported_features": []
+  },
+  "df15a6b3c39f53a6c31014de76c533988cd56505efa08f6dc49dd49aea5f62a7": {
+    "grade": "submechanism",
+    "partial_features": [
+      "D1",
+      "D2"
+    ],
+    "reason": "给定材料明确描述面向分布式训练的图划分及按邻近节点采样形成小批次。与 D1、D2 有局部机制重合，尚未对应 leader 的子图指派或独立 SimHash。",
+    "supported_features": []
+  },
+  "f7a02db8f66b1e5804fd31c3b480c76c4ffad01cb296e9da6b9f3f08c56173b0": {
+    "grade": "theme",
+    "reason": "摘要说明 GNN 确实处理结构化流图。图结构学习是一般背景，不能确认目标分布式训练的冻结特征。",
+    "supported_features": []
+  },
+  "fe89ec50130a87a826ff39c1e1c02a4e42e26b0390d3999a1cfda90ecb03b09e": {
+    "grade": "overstrong",
+    "reason": "绑定段落支持缓存、划分和预处理资源安排，但没有直接说明 worker 接收子图、取特征并执行 GNN 计算的完整序列。关于 leader 损失汇总的有限未知仍合理。",
+    "supported_features": []
+  }
+}

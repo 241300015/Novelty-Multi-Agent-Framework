@@ -1,0 +1,163 @@
+{
+  "03aa71921d3ef48529e64701d57d5793ddb57ba6df8a41d3c9829f19d0807a53": {
+    "grade": "accurate_nonfeature",
+    "reason": "候选使用两路卷积分支再融合分类结果，支持与目标块 token 和 Transformer 架构的区别。",
+    "supported_features": []
+  },
+  "0a4ea069dd6c35cbe08c10de1e292b953883b4f1da73aafc175a538db5a4ccb5": {
+    "grade": "accurate_nonfeature",
+    "reason": "材料支持图像级标签监督下的块标签推断，所读摘要未确认目标的线性嵌入和全局自注意力。",
+    "supported_features": []
+  },
+  "1da2b7507017e86cc04d44d63e6a696c36b4a8edbcbf024b0a6c6d0f5c6c180b": {
+    "grade": "qualified_uncertainty",
+    "reason": "方法明确以 EfficientNet 推断每块，从块标签作最大池化。该流程未确认跨块全局自注意力。",
+    "supported_features": []
+  },
+  "384cb6d9bfaffca29faf09c50e874d0c9f2efa2a5fb9b16b570ddd71467e6362": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "方法实现 bag 内实例之间的全局自注意力及后续池化，支持 V3 的注意力部件。实例来自 CNN 表征。",
+    "supported_features": []
+  },
+  "48b2bd358cf5f5c047d6e2f27590bf1b0c49b7f82eb4eb4443e3888f373d5e86": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文及图注确认替换注意力核并研究不同标签假设，属于与目标架构不同的候选贡献。",
+    "supported_features": []
+  },
+  "4b407217d287053dcefc18ae58e59be19968d37e16693e9bc546d019652c77e6": {
+    "grade": "contradiction",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "同一锚点的乳腺实验把每张活检图像构成一袋并赋整图标签，因此整图输出已获确认。分类所用表征为 CNN 实例汇聚。",
+    "supported_features": []
+  },
+  "5516ce54fa17a2ea3c60626bc1a643b2824b6554dc1c5ab6444f328d107cceec": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "方法明确以块标签最大池化得到整张路面图的二分类。使用 CNN 块预测汇总，V4 的支持限于整图输出。",
+    "supported_features": []
+  },
+  "67d601f2c81b6980ea14f0c3a18cfb956fcb6a9540b0022b4e3a0b00426a9d57": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确认仅用图像标签迭代推断块标签、粗定位及建立数据集。所附摘要未展示目标式图像表征。",
+    "supported_features": []
+  },
+  "6b4269e5cc9117f9356ad26f9ace3377c27ec03baa1dfb58595af982e71aea1e": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "方法确认直接裁取以待分类像素为中心的局部方块。本项锚点没有给出裁取尺寸，冻结 V1 无需验证窗口互不重叠。",
+    "supported_features": []
+  },
+  "7fcb6091333561b66b732a6de2d11bed04038a4893e5ee47baa154358a0e3e35": {
+    "grade": "contradiction",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "乳腺实验明确给出按图像裁固定块及整图标签。跨实例自注意力和整图判别在 CNN 加实例池化框架中获得局部支持。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "8a719b96fcc4b3cfae0a49eb4a9254847caf6795200fca45d3f398caa9037f2f": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确认光谱与空间两个注意力分支，以及分类结果的自适应加权融合。",
+    "supported_features": []
+  },
+  "9020a3194f738f72ba138e5d9a23c77a20bbc39f1463db266d0eb527dcb81a1c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "权重公式让一个实例与袋中各实例交互，支持 V3 的全局注意力部件。操作单位是 CNN 表征，未确认目标 Transformer 架构。",
+    "supported_features": []
+  },
+  "9bb0e83723749e12e532bd3e3dd1bc29b5946383d07eb4a1aa258ef5d8f117ef": {
+    "grade": "qualified_uncertainty",
+    "reason": "材料具体说明卷积特征及注意力权重，未提供块内容线性投影为 token 的证据。",
+    "supported_features": []
+  },
+  "9db64ec0a27fc1fa6ccfa3299c68873509cf0ae8feefa7fa00386929dd566488": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "此项引文证明跨实例自注意力，并将图像片段列作 bag 示例。引文未说明某个 bag 对应一幅完整图像。",
+    "supported_features": []
+  },
+  "abaca78242f0121ca4f57bd1df6f554c7447b8cd39216b8fdeff1154b3e1a450": {
+    "grade": "theme",
+    "reason": "摘要支持块分析和图像相关任务。该重叠未落实到固定尺寸取块、目标表征或整图输出的具体实现。",
+    "supported_features": []
+  },
+  "b7b078be368f133f03f29d17cb5309dbae6337b2bba9d6fbdf2c5ece7075b540": {
+    "grade": "submechanism",
+    "reason": "正文明确从输入的全切片图像以滑窗直接裁取固定尺寸。切片是原始输入，窗口重叠不影响冻结 V1。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "cc907df31f3308ddad2b430b3ad82bf7af10376a8a0de6b1d2c8fab962856314": {
+    "grade": "contradiction",
+    "reason": "主说明准确交代固定尺寸裁切。F4 小项将分类输入视为未明，实际正文已确认 VGG16 以活检块训练，评估对象也是独立图块。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "ce35ccc7fef6989c9be72ed6e7ea789b6e611c18f7c742c8f404dc2645a0838d": {
+    "grade": "overstrong",
+    "reason": "所附摘要支持选择有辨别力的空间位置。它没有说明比较所称位置之间的关系如何建立。",
+    "supported_features": []
+  },
+  "d4bc131950375d03f38b76f2014951185f96118748965497a5bce4be2be89834": {
+    "grade": "contradiction",
+    "reason": "本项正文明确交代乳腺实验从每幅图像切出固定大小局部块。尚未确认固定尺度的判断与该段直接冲突。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "d8988bf1b48975845218cf68c0910a70361c73f5625edc89904b18d4db72320a": {
+    "grade": "qualified_uncertainty",
+    "reason": "线性可训练映射针对 CNN 产生的既有实例表征，用来构建注意力查询、键和值。没有确认由原始块内容直接形成 token。",
+    "supported_features": []
+  },
+  "d98448a91bfcce963aa7315bf62eac963be1f7e349d8a0d0f38bef2badfabc08": {
+    "grade": "qualified_uncertainty",
+    "reason": "卷积架构及其图块处理得到确认。所附片段没有确认跨图块的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "e4b605863f47e8602c63a529f4149894ee1dabffbff98dcb9c4344a70f379714": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "所读方法支持裁取局部方块和双路权重融合。尺寸在所附段落中未确定，输出对象是中心像素。",
+    "supported_features": []
+  },
+  "e8abfd251cb6864e25e757c06d6d0d087b85925a69709cef47b1c80ac93b654e": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读空间与光谱权重来自卷积特征。它们不足以确认跨块的 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "e9baf6ebc75e1d806c611718903fcabb69a2542f34e306b111eab1b93371d9e8": {
+    "grade": "accurate_nonfeature",
+    "reason": "分类概率针对中心像素。所附材料说明了分类对象及与整图输出的差异，未支持 V4 的输出条件。",
+    "supported_features": []
+  },
+  "ea16a133723c7b53833f3679696b33bdb70689f8f690af82c785442480689ba9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "此前端使用 CNN 提取实例，后用跨实例自注意力及学习池化。与目标直接可比的是实例间注意力，输入和汇聚架构有别。",
+    "supported_features": []
+  }
+}

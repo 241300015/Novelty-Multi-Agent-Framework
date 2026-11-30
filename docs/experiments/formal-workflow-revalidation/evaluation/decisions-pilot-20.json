@@ -1,0 +1,154 @@
+{
+  "01b8da2dc60ff552e3a62f1fe7e442d9693655b922bec8ae1335fb71b470e637": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "V3"
+    ],
+    "reason": "双向 LSTM 建模图块关系，并有后续图块注意评分。证据不足以把两步认定为 Transformer 全局自注意力。",
+    "supported_features": []
+  },
+  "04016d1f7dec310ba37f3ac3505bffff2626c7fffe94e58a496c57538d2d6bce": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "原文给出 32×32 交通标志输入及每张图的类别预测，实际支持整图分类的部分对照。其图像表示由胶囊或卷积网络产生。",
+    "supported_features": []
+  },
+  "0e1232d434cf2f8ef0ece860dd73205ff46fed56f01b8ba33120f0413d6edb7a": {
+    "grade": "overstrong",
+    "reason": "原文建立的关系是在图像块内部组织像素。摘要的高光谱分类没有建立整幅图像的单一类别预测。",
+    "supported_features": []
+  },
+  "1bcddb38533896b947564f0dc89fc3cc9feeb5520b190d4be8d01b7722ffc3e8": {
+    "grade": "overstrong",
+    "reason": "分类头对图块的中心像素给出类别。所引计算没有整图级类别，无法形成 V4 的部分支持。",
+    "supported_features": []
+  },
+  "1f528c31aba20c3dec69ab139eb5904f7f99731e209cb9966d9561a8b4aa5dab": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1",
+      "V3",
+      "V4"
+    ],
+    "reason": "方法明确从输入图划出不重叠图块，双向 LSTM 化约区域关系，再进行图像多标签预测。图块尺寸及目标表示尚无足够依据。",
+    "supported_features": []
+  },
+  "2507947412d78a311886efbd75236e5deaa2b54e7525dab94e949604b1d3999c": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "作者先用不同分辨率的卷积分支提取图块描述，再以双向循环和多注意力用于图像多标签预测。部分可比的是图块关系建模及图像级分类。",
+    "supported_features": []
+  },
+  "259679ac9241653343bf7c184a072220551a1192b82d42b10ebea6c5c5eb0df0": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者方法包含图块分类和全切片语义分割，采用的是全切片热图读出。与目标使用全局注意力的整图分类有据可辨。",
+    "supported_features": []
+  },
+  "4989b1f5241579067eb67634eb420c5d66bf27631ea109d96163badce28382e3": {
+    "grade": "full_support",
+    "reason": "正文给出从输入图以目标像素为中心取正方图块，实验明示固定的 11×11 或 13×13 窗口。这满足 V1 的直接固定尺寸取块。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "7123a4ebef1227ce1e9024371d3160b07cc62186c2b38b096263891e904ac2fb": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V3",
+      "V4"
+    ],
+    "reason": "摘要明确利用图块之间的空间关系和注意权重预测图像的多个类别。空间关系来自双向循环，未完全满足 V3。",
+    "supported_features": []
+  },
+  "77cf78e38c96af134aa9a8a790252a7e7d47f1f3a5cad228ea6e81f11cdd3f32": {
+    "grade": "accurate_nonfeature",
+    "reason": "引用明示用无向循环图表达像素关系，再以四个 DAG 近似该结构。其作用对象和关系算子与查新点不同。",
+    "supported_features": []
+  },
+  "79dd0e843252f5a3a02b21a67649ad6c7863307173d551e3ed12b93efda68a60": {
+    "grade": "qualified_uncertainty",
+    "reason": "图与循环网络的证据仅涉及邻域像素依赖。引用未确立跨图块的 Transformer 全局注意力。",
+    "supported_features": []
+  },
+  "7cf75fc432c4ad676ac9236d8d5d3f52866f4e4c6ac0f4500a334afd6d53cf90": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "方法确实从原图划出互不重叠的局部区域。该引用没有足够信息确认它们的固定尺寸。",
+    "supported_features": []
+  },
+  "874f8c3bbbcda97ac1b11f0e8dc4f5ba3dee1db990877d3d6f8aa5f73ae543f6": {
+    "grade": "overstrong",
+    "partial_features": [
+      "V4"
+    ],
+    "reason": "描述符用于预测整张遥感图像的各标签。完整 V4 还要求使用查新点的表示，此处是 CNN-RNN 多注意力描述符。",
+    "supported_features": []
+  },
+  "8c7037866bf5e61118218d236c8f76cc19d51db811b6d59978c67507d3a3c268": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要直接支持以 DAG 循环网络编码像素空间关系和光谱信息，用于高光谱图像的分类研究。",
+    "supported_features": []
+  },
+  "ac231f3f5977f59278378a6819768100df2c6cdf9fe5e0dae00f994fa0f5d8bc": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确由分割阶段建模全切片上下文，引用没有出现把图块线性映射成 token 或 Transformer 的证据。",
+    "supported_features": []
+  },
+  "afa4f67b4a9b72413ecc856c4987d863dd2ac1eb0aa57ee61fc77e8367b54f37": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读材料描述胶囊网络测试及分类流程，尚无图块之间 Transformer 全局自注意力的证据。",
+    "supported_features": []
+  },
+  "be818b420dd7641b7690a26155e34ee7f1cab716c19f810f61f8fd5a5ecdd726": {
+    "grade": "submechanism",
+    "partial_features": [
+      "V1"
+    ],
+    "reason": "作者确实取局部图块特征，并以全切片分割产生肿瘤概率热图。摘要没交代固定窗口大小，也未建立整图类别输出。",
+    "supported_features": []
+  },
+  "ce2d92efc2cfd66596d9d9f51e875f1f943dbd8d1d8e65557083c2867db0b2c9": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文的胶囊与卷积层没有交代图像块怎样线性投影成输入 token，保留未知合适。",
+    "supported_features": []
+  },
+  "dbe3eb4f039d4654dc49d36455ae730e474a2f7fde26341f3379826f1104658f": {
+    "grade": "qualified_uncertainty",
+    "reason": "原文的全连接层变换卷积提取后的描述符，现有证据没有确立原始图块线性投影成 token。",
+    "supported_features": []
+  },
+  "e62204dcf38e2065cf7405d2bd900cb9ee33b41d0edf4ea4e14ea4d7f5136b96": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者明确针对高光谱数据，并联合使用像素光谱和空间特征，应用范围的区别清楚。",
+    "supported_features": []
+  },
+  "ef97d5dcd577540ee5ddf5cee7ca2191ef9a0eecdc109301001ee92319269633": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确各分支负责特征提取、双向循环负责空间关系、注意力赋予局部描述权重，足以支持机制差异。",
+    "supported_features": []
+  },
+  "f1e0df3a08b575781a2b098f2cae4e1ce22282dc428c0e89f109c5642d004a65": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读方法说明像素输入、循环隐状态和全连接分类。没有线性图块 token 的读证。",
+    "supported_features": []
+  },
+  "f7949ea768a7b97b73d555d6617f1073a5c23165225ca869e9dd89c314b0c558": {
+    "grade": "submechanism",
+    "reason": "方法确认直接从高光谱图取得固定大小的邻域块，并以图与循环网络为中心像素分类。后续机制没有支持目标表示。",
+    "supported_features": [
+      "V1"
+    ]
+  },
+  "ff505be6bdfca6ab91cfc7a116ac1a698459c62c17fdf84f64898dd2ac73d75a": {
+    "grade": "overstrong",
+    "reason": "多标签指同一图像可有多个类别。它不能作为与整图分类互斥的依据，作者预测的对象仍是遥感整图。",
+    "supported_features": []
+  }
+}

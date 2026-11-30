@@ -1,0 +1,99 @@
+{
+  "1b6c610818657942cebc2e5d49942143aa1c4fdd9c2732ecef0a673c341db348": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要确立分布式 GCN 的矩阵分区及超图通信模型。所引摘要对 Count-Min、最小堆、缺失邻域修复和边负载不均的判断范围确实有限。",
+    "supported_features": []
+  },
+  "2007219540ca2a2a3a5d9f90f8faa88ee01499da0f6c69591c4a4bea35716247": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要确实以综合工作量与超图通信的成本模型优化最慢处理器的时间。与目标只有一般分区负载和通信目标的局部对应，实际处理的是稀疏乘法。",
+    "supported_features": []
+  },
+  "3a86376af01ea921ebdcdb2408c06ce8ef74c69ca7bc4e4f47c4e36d45e47131": {
+    "grade": "theme",
+    "reason": "LHGN 使用多个不完备视图并在统一潜在空间构造异构图，广义图结构和多源信息的交集成立。该层面没有分布式分发、草图或损失机制的对应。",
+    "supported_features": []
+  },
+  "3d473ef19e9573c896d7b86435a0cd12aff32668d5d05f608fd143f6a84ab303": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要把问题明确定义为平面供给图上最小割容量与分离需求量的比率。其离线近似问题可与目标逐流式边分配和训练后处理区分。",
+    "supported_features": []
+  },
+  "5018cd0fa0395fbfc3eae28c5c2e7ae4af113d1738968276d02d54413c7a9311": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要明确支持处理器间非阻塞消息、按顶点分区、全批稀疏超图和小批随机通信模型。实际减少的是总体训练通信，S5 的具体训练特征交换范围仍待正文。",
+    "supported_features": []
+  },
+  "56401ecc2813b099c3d7eb20b4922bec4d81ba6eab6f0ffbd613ff9f15fc430e": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明示在普通 VGGNet 内嵌类层级并与平坦分类模型比较。评估单位写为来自全切片的图像块，未证明冻结的整图 patch-token 分类。",
+    "supported_features": []
+  },
+  "624a0aa9f8ff18d724aaee67a2537defcebda3f378af258015809edec788d63a": {
+    "grade": "theme",
+    "reason": "两者确实都属于图划分主题。摘要的技术机制是对平面图稀疏割作近似，没有显示目标的流式逐边或训练开销机制。",
+    "supported_features": []
+  },
+  "77b1f3e52fc56f3e115fa5d483f7fdb43e987444c543cc87f91bf0f4e5e0cc19": {
+    "grade": "qualified_uncertainty",
+    "reason": "绑定只涵盖平面稀疏割、分解和线性规划近似。对草图计数、最小堆、流式赋值和训练效果保留未知是恰当的。",
+    "supported_features": []
+  },
+  "8db62d062df80805fd99987bb1c20f1e5b3ca91237bd01772be606742f6818c5": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要描述针对缺失数据视图构造统一表示和异构图。这些段落没有支持对图摘要损失学习注意力后聚合以补偿拓扑。",
+    "supported_features": []
+  },
+  "91962e05e881f3a4c0ddb463e3ef09d963d6efe903562df5ef49db06fbb9744a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "来源明确采用图相关矩阵的顶点划分和超图模型以降低分布式 GCN 通信成本，与目标通信目标局部对应。摘要没有列出跨分区特征传输的具体机制。",
+    "supported_features": []
+  },
+  "925f008c1a6e943b8634241a68769f9aba2f1b46690466b812ddcf405b4ce556": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [
+      "S5"
+    ],
+    "reason": "摘要支持不重排的稀疏矩阵连续行列分区、精确和近似算法、线性空间、对称及非对称情形，并以工作和通信加权后的最长处理器时间为准。与 S5 只在一般负载和通信优化层面相似。",
+    "supported_features": []
+  },
+  "9f83695d2e8abd5cf4eb0595e817728a085c9711f5e95cef94407c21b433b4d6": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要实际给出稀疏矩阵超图划分和训练通信建模。将该机制与目标使用节点度等信息逐流式边分配作区分有明确来源依据。",
+    "supported_features": []
+  },
+  "ace0473ddef88327ff280779d23f6c883d143169cacdacc0d16d3f882c51e75e": {
+    "grade": "accurate_nonfeature",
+    "reason": "已读摘要明示普通 VGGNet 上的层次类分类。卷积及类别结构与目标的块 token 和全局自注意力区分清楚。",
+    "supported_features": []
+  },
+  "b403db259104872ae8764ee0e0d34ff80051086ab4143f0c724c0ccc09cd2148": {
+    "grade": "qualified_uncertainty",
+    "reason": "所引摘要只给出按工作及通信成本做矩阵的连续分区，无法进一步判断高频节点处理或 GNN 训练相关特征。",
+    "supported_features": []
+  },
+  "ba6e4de3aa5b09de173c0ed5cb2b32e0ee5d359802ee750700f02089301e217f": {
+    "grade": "accurate_nonfeature",
+    "reason": "原文明确从原始顺序切出连续矩阵行或列，并最小化最长运行时间。其划分单位和端点度驱动的逐流式边分配不同。",
+    "supported_features": []
+  },
+  "dd36733a04d607eafe18d1758d4c21ddad50d213723d225fef67ced9efc152ad": {
+    "grade": "accurate_nonfeature",
+    "reason": "绑定摘要明确平面非均匀稀疏割的准多项式时间近似比，并确立结构分解、patching 原语及 Sherali–Adams 风格松弛和舍入。该技术是图划分的区别性背景。",
+    "supported_features": []
+  },
+  "ea0baa61ced25b1cd69974de839175babe1d0ca7ef16aaeaefb0412bae8b08f4": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确 LHGN 处理不完备多视图的统一潜在表示并构造异构图。目标分布式训练、图草图批次和同步是不同的所述作用机制。",
+    "supported_features": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "config_issues": [
+    {
+      "code": "context_input_not_preflighted",
+      "path": "models.context_window"
+    }
+  ],
+  "effective_role_dials_from_split_defaults_plus_p3": {
+    "researcher": {
+      "temperature": 0.3,
+      "max_tokens": 4096,
+      "timeout_seconds": 300.0
+    },
+    "reviewer": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "timeout_seconds": 90.0
+    },
+    "coordinator": {
+      "temperature": 0.2,
+      "max_tokens": 4096,
+      "timeout_seconds": 300.0
+    },
+    "search_planner": {
+      "temperature": 0.2,
+      "max_tokens": 2048,
+      "timeout_seconds": 180.0
+    },
+    "point_extractor": {
+      "temperature": 0.0,
+      "max_tokens": 4096,
+      "timeout_seconds": 120.0
+    }
+  },
+  "no_fallback_profiles": true,
+  "typed_profile": true,
+  "endpoint_validation": "accepted literal loopback; rejected empty, remote, userinfo, fragment, wrong path",
+  "research_card_strict_schema_serialized": true,
+  "research_card_strict_schema_sha256": "ff4d128a3fc0d6c005a0c2d845b40ed75208f86569458d3a467500e93172343b",
+  "generation_requests": 0
+}

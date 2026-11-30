@@ -1,0 +1,76 @@
+{
+  "models": {
+    "formal-qwen3-8b-ctx8k": {
+      "provider": "openai_compatible",
+      "base_url": "${NOVELTY_QWEN_BASE_URL}",
+      "model": "novelty-qwen3:8b-ctx8k",
+      "api_key_env": "NOVELTY_QWEN_LOCAL_TOKEN",
+      "context_window": 8192,
+      "supported_params": [
+        "reasoning_effort"
+      ],
+      "capabilities": {
+        "tool_calling": true,
+        "json_object": true,
+        "vision": false,
+        "tool_choices": [
+          "auto",
+          "none"
+        ],
+        "evidence": {
+          "tool_calling": "Model metadata exposes tools and the v0.24.0 adapter forwards the tools array. https://github.com/ollama/ollama/blob/v0.24.0/openai/openai.go",
+          "tool_choices": "Effective adapter combinations only: auto uses supplied tools; none requires no tools in the payload. The v0.24.0 server ignores the tool_choice field itself. https://github.com/ollama/ollama/blob/v0.24.0/openai/openai.go",
+          "json_object": "The v0.24.0 wire adapter converts json_object to JSON mode and forwards json_schema.schema to native schema mode. https://github.com/ollama/ollama/blob/v0.24.0/openai/openai.go"
+        }
+      }
+    }
+  },
+  "project": {
+    "processing": {
+      "llm_model": "formal-qwen3-8b-ctx8k",
+      "ocr_model": "formal-qwen3-8b-ctx8k",
+      "ocr_fallback_enabled": false
+    }
+  },
+  "coordinator": {
+    "model": {
+      "alias": "formal-qwen3-8b-ctx8k",
+      "reasoning_effort": "none",
+      "enable_thinking": null,
+      "thinking_budget": null
+    }
+  },
+  "point_extractor": {
+    "model": {
+      "alias": "formal-qwen3-8b-ctx8k",
+      "reasoning_effort": "none",
+      "enable_thinking": null,
+      "thinking_budget": null
+    }
+  },
+  "researcher": {
+    "model": {
+      "alias": "formal-qwen3-8b-ctx8k",
+      "reasoning_effort": "none",
+      "enable_thinking": null,
+      "thinking_budget": null
+    }
+  },
+  "reviewer": {
+    "model": {
+      "alias": "formal-qwen3-8b-ctx8k",
+      "reasoning_effort": "none",
+      "enable_thinking": null,
+      "thinking_budget": null,
+      "max_tokens": 2048
+    }
+  },
+  "search_planner": {
+    "model": {
+      "alias": "formal-qwen3-8b-ctx8k",
+      "reasoning_effort": "none",
+      "enable_thinking": null,
+      "thinking_budget": null
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "checked_at_utc": "2026-11-30T02:12:20.183835+00:00",
+  "transport": "WSL loopback OpenAI-compatible Ollama",
+  "runtime": "Ollama 0.24.0",
+  "os": "Ubuntu 24.04.4 LTS in WSL",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_memory_mib": 8188,
+    "driver": "621.01",
+    "loaded_models_at_read_only_check": 0
+  },
+  "model": {
+    "id": "novelty-qwen3:8b-ctx8k",
+    "alias": "formal-qwen3-8b-ctx8k",
+    "family": "qwen3",
+    "parameters": "8.2B",
+    "format": "gguf",
+    "checkpoint_digest": "e737aff7b8d457961517eb4895c0c1c597867d943a7f8dc82965eb826de324b8",
+    "size_bytes": 5225388179,
+    "quantization": "Q4_K_M",
+    "capabilities_reported_by_ollama": ["completion", "tools", "thinking"],
+    "architecture_context_tokens": 40960,
+    "configured_deployment_context_tokens": 8192,
+    "num_predict_in_modelfile": null,
+    "modelfile_sampling_defaults": {
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "repeat_penalty": 1,
+      "stop": ["<|im_start|>", "<|im_end|>"]
+    }
+  },
+  "metadata_http_status": {
+    "/api/version": 200,
+    "/api/tags": 200,
+    "/api/ps": 200,
+    "/v1/models": 200
+  },
+  "historical_local_benchmark": {
+    "model": "qwen2.5-7b-instruct",
+    "historical_deployment_metadata_probe": "timeout",
+    "same_deployment": false
+  },
+  "experiment_dials": {
+    "temperature": "inherited per role and sent explicitly",
+    "top_p": "omitted by experiment, Ollama v0.24.0 Chat Completions default 1.0",
+    "reasoning_effort": "none",
+    "reviewer_max_tokens_in_luna_profile": 8192,
+    "reviewer_max_tokens_in_qwen_profile": 2048,
+    "reviewer_nominal_input_headroom_tokens": 6144,
+    "exact_input_context_preflight": false
+  },
+  "generation_requests": 0
+}

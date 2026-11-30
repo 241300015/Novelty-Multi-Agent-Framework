@@ -5,10 +5,15 @@ import json
 from pathlib import Path
 
 import pytest
-from backend.env import ModelResponse, ModelCallBudgetExceeded, PromptLibrary
-from novelty_agent_framework.core.research_card_harness import ResearchCardHarness, original_spans
+from pydantic import ValidationError
+from backend.env import (
+    ModelCallBudgetExceeded, ModelCallOptions, ModelProfile, ModelResponse,
+    OpenAICompatibleChatClient, PromptLibrary,
+)
+from novelty_agent_framework.core.research_card_harness import ResearchCardHarness, original_spans, selection_schema
 from novelty_agent_framework.schemas import ResearchFinishDraft, SourceKind
 from novelty_agent_framework.schemas.failures import FailureCode as C
+from novelty_agent_framework.schemas.research_tools import ResearchCardSelectionDraft
 from novelty_agent_framework.tools import EvidenceCardBuilder
 from novelty_agent_framework.tools.evidence_card_builder import BoundQuote
 from test_evidence_card_builder import prepare_store, scope, read, TEXT_A, TEXT_B, card, quote
@@ -189,6 +194,41 @@ def test_model_can_decline_current_source(tmp_path):
     assert result.audit[0]['status'] == 'no_evidence'
 
 
+@pytest.mark.parametrize("endpoint,model", [
+    ("http://localhost:8000/v1", "qwen"),
+    ("https://api.openai.com/v1", "gpt-6-luna"),
+])
+def test_selected_card_schema_is_strict_on_the_actual_wire(endpoint, model):
+    client = OpenAICompatibleChatClient(ModelProfile(alias="test", model=model, base_url=endpoint))
+    fmt = {"type": "json_schema", "json_schema": {
+        "name": "research_card_selection", "strict": True, "schema": selection_schema(["span_a", "span_b"]),
+    }}
+    wire = client._build_payload([], ModelCallOptions(response_format=fmt))
+    schema = wire["response_format"]["json_schema"]["schema"]
+    assert schema["type"] == "object" and "anyOf" not in schema
+    assert set(schema["properties"]) == {"card", "no_evidence_reason"}
+    for obj in (schema, *schema["$defs"].values()):
+        assert set(obj["required"]) == set(obj["properties"])
+        assert obj["additionalProperties"] is False
+        assert all("default" not in prop for prop in obj["properties"].values())
+    assert schema["properties"]["card"]["anyOf"] == [
+        {"$ref": "#/$defs/ResearchCardAssessment"}, {"type": "null"},
+    ]
+    reason = schema["properties"]["no_evidence_reason"]["anyOf"][0]
+    assert reason["minLength"] == 1 and reason["pattern"] == r"\S"
+    assert schema["$defs"]["ResearchQuoteSelection"]["properties"]["option_id"]["enum"] == ["span_a", "span_b"]
+
+
+@pytest.mark.parametrize("invalid", [
+    {"card": None, "no_evidence_reason": None},
+    {"card": None, "no_evidence_reason": "   "},
+    {**selection("span_a"), "no_evidence_reason": "card and reason"},
+])
+def test_card_or_reason_exclusivity_is_enforced_locally(invalid):
+    with pytest.raises(ValidationError):
+        ResearchCardSelectionDraft.model_validate(invalid)
+
+
 def test_explicit_truncation_is_not_a_quote_repair_loop(tmp_path):
     result = run(tmp_path, Model(lambda *args: ModelResponse(content='{"card":',
         raw={'choices':[{'finish_reason':'length'}]})))
@@ -200,8 +240,10 @@ def test_budget_exhaustion_marks_other_works_not_run(tmp_path):
         raise ModelCallBudgetExceeded('offline exhausted')
     model = Model(exhausted)
     result = run(tmp_path, model, [read(), read('wrk_b','art_b',TEXT_B,sha256='b'*64)])
-    assert len(model.calls) == 1 and result.steps == 1
-    assert [a['status'] for a in result.audit] == ['failed','not_run']
+    assert len(model.calls) == 1 and result.steps == 0
+    assert [a['status'] for a in result.audit] == ['not_run', 'not_run']
+    assert [a['status'] for a in result.audit[0]['attempts']] == ['not_dispatched']
+    assert result.audit[1]['attempts'] == []
     assert all(f.code == C.MODEL_CALL_BUDGET for f in result.failures)
 
 
@@ -222,8 +264,23 @@ def test_exhaustion_after_success_retains_previous_work(tmp_path):
 
     result = run(tmp_path, Model(respond), [read(), read('wrk_b','art_b',TEXT_B,sha256='b'*64)])
     assert [e.work_id for e in result.built.evidence] == ['wrk_a']
-    assert [entry['status'] for entry in result.audit] == ['completed', 'failed']
+    assert [entry['status'] for entry in result.audit] == ['completed', 'not_run']
+    assert result.steps == 1
     assert result.failures[0].code == C.MODEL_CALL_BUDGET
+
+
+def test_budget_denial_after_rejected_response_records_unsent_correction(tmp_path):
+    def respond(model, materials, messages):
+        if len(model.calls) == 2:
+            raise ModelCallBudgetExceeded('offline exhausted')
+        return selection('unknown_option')
+
+    result = run(tmp_path, Model(respond), [read(), read('wrk_b','art_b',TEXT_B,sha256='b'*64)])
+    assert not result.built.evidence and result.steps == 1
+    assert [work['status'] for work in result.audit] == ['failed', 'not_run']
+    assert [a['status'] for a in result.audit[0]['attempts']] == ['rejected', 'not_dispatched']
+    assert result.audit[1]['attempts'] == []
+    assert all(failure.code == C.MODEL_CALL_BUDGET for failure in result.failures)
 
 
 def test_cancellation_propagates(tmp_path):

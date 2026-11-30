@@ -5,7 +5,6 @@ spans; model outputs contain neither copied quotes nor provenance coordinates.
 """
 from __future__ import annotations
 
-from copy import deepcopy
 from dataclasses import dataclass, field, replace
 import hashlib
 import json
@@ -48,17 +47,18 @@ def original_spans(text, *, max_chars=800):
 
 
 def selection_schema(options):
-    """Export both conditional fields and the same option set checked at runtime."""
+    """Emit a portable strict object; domain validation enforces card/reason exclusivity."""
     schema = ResearchCardSelectionDraft.model_json_schema()
-    schema['$defs']['ResearchQuoteSelection']['properties']['option_id'] = {
-        'type': 'string', 'enum': list(options)}
-    fields = {key: schema[key] for key in ('type', 'properties', 'required', 'additionalProperties')}
-    with_card, without_card = deepcopy(fields), deepcopy(fields)
-    with_card['properties'].update(card={'$ref':'#/$defs/ResearchCardAssessment'},
-                                  no_evidence_reason={'type':'null'})
-    without_card['properties'].update(card={'type':'null'},
-                                     no_evidence_reason={'type':'string', 'minLength':1, 'pattern':r'\S'})
-    schema['anyOf'] = [with_card, without_card]
+    schema["$defs"]["ResearchQuoteSelection"]["properties"]["option_id"] = {
+        "type": "string", "enum": list(options),
+    }
+    assessment = schema["$defs"]["ResearchCardAssessment"]
+    assessment["required"] = list(assessment["properties"])
+    for property_schema in assessment["properties"].values():
+        property_schema.pop("default", None)
+    schema["properties"]["no_evidence_reason"]["anyOf"] = [
+        {"type": "string", "minLength": 1, "pattern": r"\S"}, {"type": "null"},
+    ]
     return schema
 
 
@@ -76,7 +76,7 @@ class ResearchCardHarness:
         self.system_prompt = system_prompt
         self.options = options or ModelCallOptions()
 
-    async def run(self, request, reads, *, execution_limits=(), stop_reason=None, model_budget_exhausted=False):
+    async def run(self, request, reads, *, stop_reason=None, model_budget_exhausted=False):
         result = CardGenerationResult()
         groups = {}
         # Catalogs are per invocation, including retries of the same Task/Work.
@@ -135,13 +135,12 @@ class ResearchCardHarness:
                 audit.update(status='excluded', reason='No eligible original-text options')
                 continue
             if budget_stopped:
-                audit.update(status='not_run', reason='Shared model-call budget exhausted')
+                audit.update(status='not_run', reason='Shared model-call budget exhausted', code=C.MODEL_CALL_BUDGET.value)
                 result.failures.append(self._failure(request, C.MODEL_CALL_BUDGET,
                     audit['reason'], work_id))
                 continue
             try:
-                built, steps = await self._work(request, group, stop_reason=stop_reason,
-                                                 execution_limits=execution_limits)
+                built, steps = await self._work(request, group, stop_reason=stop_reason)
                 result.steps += steps
                 result.built.evidence.extend(built.evidence)
                 result.built.evidence_cards.extend(built.evidence_cards)
@@ -154,18 +153,20 @@ class ResearchCardHarness:
                     for rejection in built.rejections:
                         result.failures.append(self._failure(request, rejection.code, rejection.reason, work_id))
             except Exception as exc:
-                result.steps += len(audit['attempts'])
+                dispatched = sum(item.get('status') != 'not_dispatched' for item in audit['attempts'])
+                result.steps += dispatched
                 code = (output_failure_code(exc) if isinstance(exc, (ValidationError, json.JSONDecodeError))
                         else model_failure_code(exc))
-                audit.update(status='failed', code=code.value, error=str(exc))
-                result.failures.append(self._failure(request, code, str(exc), work_id))
-                result.built.warnings.append(f'Card generation failed for {work_id}: {exc}')
                 budget_stopped = isinstance(exc, ModelCallBudgetExceeded)
+                status = 'not_run' if budget_stopped and not dispatched else 'failed'
+                audit.update(status=status, code=code.value, error=str(exc))
+                result.failures.append(self._failure(request, code, str(exc), work_id))
+                result.built.warnings.append(f'Card generation {status} for {work_id}: {exc}')
         if not groups:
             result.built.warnings.append('No successful original-text reads; Harness generated no Cards.')
         return result
 
-    async def _work(self, request, group, *, stop_reason, execution_limits):
+    async def _work(self, request, group, *, stop_reason):
         options = group['options']
         audit = group['audit']
         schema = selection_schema(options)
@@ -176,9 +177,7 @@ class ResearchCardHarness:
             'candidate': {'title':group['title']},
             'quotation_options': {key:{'text':span.text, 'role':span.read.role.value}
                                   for key, span in options.items()},
-            'coverage': {'read_has_more':any(r.has_more for r in group['reads']),
-                         'stop_reason':stop_reason,
-                         'execution_limits':[{'tool':i['tool'], 'reason':i['reason']} for i in execution_limits]},
+            'coverage': {'read_has_more':any(r.has_more for r in group['reads']), 'stop_reason':stop_reason},
         }
         messages = [ChatMessage(role='system', content=self.system_prompt),
                     ChatMessage(role='user', content=json.dumps(materials, ensure_ascii=False))]
@@ -195,7 +194,11 @@ class ResearchCardHarness:
             for attempt in range(2):
                 record = {'attempt':attempt+1}
                 audit['attempts'].append(record)
-                response = await self.client.acomplete(messages, options=call_options)
+                try:
+                    response = await self.client.acomplete(messages, options=call_options)
+                except ModelCallBudgetExceeded as exc:
+                    record.update(status='not_dispatched', code=C.MODEL_CALL_BUDGET.value, error=str(exc))
+                    raise
                 record['raw_output'] = response.content
                 record['provider_usage'] = response.usage
                 choices = response.raw.get('choices', []) if isinstance(response.raw, dict) else []

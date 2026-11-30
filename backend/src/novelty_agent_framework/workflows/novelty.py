@@ -1342,12 +1342,11 @@ class NoveltyWorkflow:
         model_client = getattr(self.services.task_researcher, "model_client", None)
         profile = getattr(model_client, "profile", None)
         tool_registry = getattr(self.services.task_researcher, "tools", None)
-        manager = RuntimeArtifactManager(
-            paper_input.paper_id,
-            config=self.config.runtime_debug,
-            run_id=run_id,
-            run_identity=run_identity,
-            runtime_config=self.runtime_config or {
+        runtime_config = self.runtime_config
+        if not runtime_config:
+            from ..config.experiment import redact_config
+
+            runtime_config = {
                 "workflow": {
                     "max_rounds": self.config.max_rounds,
                     "max_concurrency": self.config.max_concurrency,
@@ -1357,9 +1356,15 @@ class NoveltyWorkflow:
                     "candidate_limit_per_task": self.config.candidate_limit_per_task,
                     "recovery_provider_order": list(self.config.recovery_provider_order),
                     "metadata_verification_enabled": self.config.metadata_verification_enabled,
-                    "metadata_sources": self.config.metadata_sources,
+                    "metadata_sources": redact_config(self.config.metadata_sources),
                 }
-            },
+            }
+        manager = RuntimeArtifactManager(
+            paper_input.paper_id,
+            config=self.config.runtime_debug,
+            run_id=run_id,
+            run_identity=run_identity,
+            runtime_config=runtime_config,
             model_provider=getattr(profile, "provider", None),
             model_name=getattr(profile, "model", None),
             enabled_tools=getattr(tool_registry, "names", ()),

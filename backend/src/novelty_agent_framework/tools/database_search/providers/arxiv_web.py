@@ -606,7 +606,8 @@ class ArxivWebSession:
                  circuit_cooldown_seconds: float = 60.0,
                  retry_budget_seconds: float = 90.0,
                  max_retry_delay: float = 10.0,
-                 user_agent: str = DEFAULT_USER_AGENT) -> None:
+                 user_agent: str = DEFAULT_USER_AGENT,
+                 defer_interval_registration: bool = False) -> None:
         if min_interval < 0 or max_retries < 0 or max_retry_delay < 0:
             raise ValueError("interval and retry settings must be non-negative")
         if timeout <= 0 or retry_budget_seconds <= 0:
@@ -624,8 +625,10 @@ class ArxivWebSession:
         self._budget = retry_budget_seconds
         self._max_retry_delay = max_retry_delay
         self._gate = _WEB_GATE
-        with self._gate.lock:
-            self._gate.min_interval = max(self._gate.min_interval, min_interval)
+        self._defer_interval_registration = defer_interval_registration
+        if not defer_interval_registration:
+            with self._gate.lock:
+                self._gate.min_interval = max(self._gate.min_interval, min_interval)
         self._events: list[dict[str, Any]] = []
         self._events_lock = threading.Lock()
         self.last_error: str | None = None
@@ -680,6 +683,9 @@ class ArxivWebSession:
                     self._emit("circuit_rejected", operation, circuit_state="OPEN")
                     raise ArxivWebCircuitOpenError("arxiv web circuit is open")
                 self._transition("HALF_OPEN", operation)
+            if self._defer_interval_registration:
+                gate.min_interval = max(gate.min_interval, self._min_interval)
+                self._defer_interval_registration = False
             probe = gate.state == "HALF_OPEN"
             attempts = 1 if probe else self._max_retries + 1
             for attempt in range(1, attempts + 1):
@@ -1108,7 +1114,9 @@ class ArxivEditionMetadataTool:
     coverage = "arxiv_versioned_abstract"
 
     def __init__(self, options=None, *, session: ArxivWebSession | None = None):
-        self._session = session or build_arxiv_web_session(options)
+        # Validator constructs configured providers at startup, before a
+        # bound edition query exists. Avoid joining the shared request gate here.
+        self._session = session or build_arxiv_web_session(options, defer_interval_registration=True)
         self._owns_session = session is None
 
     def retrieve(self, query):
@@ -1156,6 +1164,7 @@ def build_arxiv_web_session(
     options: Mapping[str, Any] | None = None,
     *,
     client: httpx.Client | None = None,
+    defer_interval_registration: bool = False,
 ) -> ArxivWebSession:
     """按配置构造主站会话；检索与元数据工具应共用同一个实例。"""
 
@@ -1167,6 +1176,7 @@ def build_arxiv_web_session(
     )
     return ArxivWebSession(
         client=client,
+        defer_interval_registration=defer_interval_registration,
         timeout=timeout,
         min_interval=float(
             config.get("web_min_interval_seconds", DEFAULT_MIN_INTERVAL_SECONDS)

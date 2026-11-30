@@ -1,6 +1,7 @@
 """Offline contracts, search boundaries and cross-provider assembly."""
 from dataclasses import asdict
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 import json
 import socket
 from types import SimpleNamespace
@@ -308,6 +309,38 @@ def test_bound_arxiv_redirect_does_not_fetch_unversioned_page(monkeypatch):
     assert calls == ["/abs/2607.05736v1"]
     assert result.providers[0].status == "error"
     assert not result.cards
+
+
+def test_arxiv_edition_constructor_defers_shared_throttle_until_a_request(monkeypatch):
+    from novelty_agent_framework.tools.database_search.providers import arxiv_web
+
+    gate = arxiv_web._WebGate()
+    monkeypatch.setattr(arxiv_web, "_WEB_GATE", gate)
+    requests = []
+
+    def handle(request):
+        requests.append((request.url.path, gate.min_interval))
+        return httpx.Response(404)
+
+    client = httpx.Client(transport=httpx.MockTransport(handle))
+    monkeypatch.setattr(arxiv_web.httpx, "Client", lambda **_kwargs: client)
+    interval = 1.25
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        # An unrelated arXiv request may hold this lock during its HTTP call.
+        with gate.lock:
+            future = executor.submit(ArxivEditionMetadataTool, {
+                "web_min_interval_seconds": interval, "web_max_retries": 0,
+            })
+            tool = future.result(timeout=2)
+            assert gate.min_interval == 0
+            assert tool.retrieve(MetadataQuery(title="Only a title")).status == "unsupported"
+    try:
+        assert not requests
+        query = MetadataQuery(arxiv_id="2607.05736", arxiv_version=1)
+        assert tool.retrieve(query).status == "not_found"
+        assert requests == [("/abs/2607.05736v1", interval)]
+    finally:
+        tool.close()
 
 
 def test_async_service():

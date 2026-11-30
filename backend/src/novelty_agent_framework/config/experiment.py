@@ -38,8 +38,13 @@ def redact_config(value: Any) -> Any:
     if isinstance(value, (list, tuple)):
         return [redact_config(item) for item in value]
     if isinstance(value, str):
-        if value.startswith(("http://", "https://")):
-            parts = urlsplit(value)
+        url = value.lstrip()
+        if url.lower().startswith(("http://", "https://")):
+            try:
+                parts = urlsplit(url)
+            except ValueError:
+                # A malformed endpoint can still carry credentials in its authority.
+                return "[REDACTED]"
             netloc = parts.netloc.rsplit("@", 1)[-1]
             query = urlencode([(key, "[REDACTED]" if _secret_key(key) or key.lower() == "key" else item)
                                for key, item in parse_qsl(parts.query, keep_blank_values=True)])

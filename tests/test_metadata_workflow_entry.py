@@ -62,7 +62,14 @@ def startup_record(workflow, paper_id="paper-test"):
 def test_real_workflow_entry_enables_service_and_closes_on_each_run(monkeypatch):
     from novelty_agent_framework.tools import metadata_retrieval
     providers = []
-    configured = {"arxiv": {"enabled": True, "api_token": "unpersisted-example-secret"}}
+    configured = {
+        "arxiv": {
+            "enabled": True,
+            "api_token": "unpersisted-example-secret",
+            "access_key": "unpersisted-access",
+            "url": "https://unpersisted-user:unpersisted-password@example.test/a@b?ref=a%40b",
+        },
+    }
     def create(sources):
         assert sources == configured
         item = FakeProvider()
@@ -81,11 +88,26 @@ def test_real_workflow_entry_enables_service_and_closes_on_each_run(monkeypatch)
     workflow_config = json.loads(manifest)["runtime_config"]["workflow"]
     assert workflow_config["metadata_verification_enabled"] is True
     assert workflow_config["metadata_sources"]["arxiv"]["enabled"] is True
-    assert "unpersisted-example-secret" not in manifest
+    assert workflow_config["metadata_sources"]["arxiv"]["url"] == "https://example.test/a@b?ref=a%40b"
+    assert "unpersisted-" not in manifest
     # A second invocation owns a new, usable service, never the closed first service.
     result2 = workflow.run(make_paper().model_copy(update={"paper_id": "paper-test-second"}))
     assert result2.evidence_cards and providers[1].queries and providers[1].closed
     assert startup_record(workflow, "paper-test-second")["source_ids"] == ["crossref"]
+
+
+def test_malformed_metadata_endpoint_still_records_initialization_failure():
+    workflow, _ = build_workflow(max_rounds=1, metadata_sources={
+        "crossref": {"enabled": True, "base_url": "https://unpersisted-user-token@[bad"},
+    })
+    result = workflow.run(make_paper())
+    assert any(event.code == FailureCode.VALIDATOR_METADATA_INITIALIZATION for event in result.failure_events)
+    startup = startup_record(workflow)
+    assert startup["unavailable_reason"] == "initialization_failed"
+    assert startup["error_category"] == "invalid_configuration"
+    path = Path("outputs/paper-test/runtime") / workflow.last_runtime_run_id / "manifest.json"
+    manifest = path.read_text(encoding="utf-8")
+    assert "unpersisted-user-token" not in manifest
 
 
 def test_initialization_failure_and_configuration_disabled_are_distinct(tmp_path):

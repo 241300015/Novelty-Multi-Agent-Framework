@@ -110,7 +110,19 @@ def test_metadata_sources_reject_invalid_final_mapping_before_build(sources):
 
 
 def test_metadata_sources_pass_through_typed_and_legacy_factory_and_snapshot(tmp_path):
-    sources = {"arxiv": {"enabled": True}, "crossref": {"enabled": False, "api_key": "test-secret"}}
+    sources = {
+        "arxiv": {"enabled": True},
+        "crossref": {
+            "enabled": False,
+            "api_key": "test-secret",
+            "access_key": "test-access",
+            "private_key": "test-private",
+            "credentials": {"username": "test-user"},
+            "signature": "test-signature",
+            "jwt": "test-jwt",
+            "base_url": "  HTTPS://test-user-token@example.test/a@b?author=a%40b#paper@1",
+        },
+    }
     config = load_application_config(environ={},
         overrides={"project": {"workflow": {"metadata_sources": sources}}},
     )
@@ -119,8 +131,18 @@ def test_metadata_sources_pass_through_typed_and_legacy_factory_and_snapshot(tmp
     path.write_text(json.dumps(legacy), encoding="utf-8")
     assert legacy["workflow"]["metadata_sources"] == sources
     assert build_workflow(config, output_root=tmp_path / "typed").config.metadata_sources == sources
-    assert build_workflow(legacy, output_root=tmp_path / "mapping").config.metadata_sources == sources
-    assert build_workflow(config_path=path, output_root=tmp_path / "file").config.metadata_sources == sources
+    legacy_workflows = (
+        build_workflow(legacy, output_root=tmp_path / "mapping"),
+        build_workflow(config_path=path, output_root=tmp_path / "file"),
+    )
+    for workflow in legacy_workflows:
+        assert workflow.config.metadata_sources == sources
+        snapshot_options = workflow.runtime_config["workflow"]["metadata_sources"]["crossref"]
+        assert snapshot_options == {
+            "enabled": False,
+            **dict.fromkeys(("api_key", "access_key", "private_key", "credentials", "signature", "jwt"), "[REDACTED]"),
+            "base_url": "https://example.test/a@b?author=a%40b#paper@1",
+        }
     legacy["workflow"]["metadata_sources"]["arxiv"]["enabled"] = "false"
     with pytest.raises(ValueError, match="enabled"):
         build_workflow(legacy, output_root=tmp_path / "invalid")

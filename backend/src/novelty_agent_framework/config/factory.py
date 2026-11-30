@@ -809,6 +809,11 @@ def _runtime_config_with_output_root(
         )
     else:
         payload.setdefault("runtime_debug", {})["output_root"] = str(output_root)
+        workflow = payload.get("workflow")
+        if isinstance(workflow, dict) and "metadata_sources" in workflow:
+            from .experiment import redact_config
+
+            workflow["metadata_sources"] = redact_config(workflow["metadata_sources"])
     return payload
 
 

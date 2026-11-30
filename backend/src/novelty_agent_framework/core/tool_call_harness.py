@@ -93,6 +93,8 @@ class ToolCallHarnessConfig:
     reserve_final_turn: bool = False
     report_budget: bool = False
     allow_one_read_budget_correction: bool = False
+    # Researcher can hand trusted observations to a separate generation stage.
+    defer_final_output: bool = False
 
     def __post_init__(self) -> None:
         if self.max_turns < 1:
@@ -150,6 +152,8 @@ class ToolCallHarness:
         self.action_policy_factory = action_policy_factory
         if self.config.text_choices and action_policy_factory is None:
             raise ValueError("text_choices requires an action policy")
+        if self.config.defer_final_output and action_policy_factory is None:
+            raise ValueError("deferring final output requires an action policy")
 
     def _tool_message(self, *, role="tool", tool_call_id, content):
         if self.config.text_choices:
@@ -169,6 +173,8 @@ class ToolCallHarness:
                 scope=scope, options=options, log=log,
             )
         except ToolCallBudgetExhausted as exc:
+            if self.config.defer_final_output:
+                return self._handoff(exc.trace, stop_reason=str(exc))
             if not self.config.finalize_on_budget:
                 raise
             return await self._finalize(system_prompt, exc, options)
@@ -180,6 +186,16 @@ class ToolCallHarness:
             detail = f"Harness failed: {type(exc).__name__}: {exc}"
             _append_error(log, detail, C.UNKNOWN)
             raise ToolCallHarnessError(detail, trace=tuple(log)) from exc
+
+    @staticmethod
+    def _handoff(trace, *, stop_reason=None):
+        return ToolCallHarnessResult(
+            final_content=None,
+            trace=(*trace, ToolCallHarnessEvent(kind="finish", detail="action stage handed off")),
+            tool_calls_used=sum(event.kind == "tool_call" for event in trace),
+            turns_used=sum(event.kind == "assistant_response" for event in trace),
+            stop_reason=stop_reason,
+        )
 
     async def _finalize(self, system_prompt, error, options):
         # Complete any outstanding assistant/tool pair before appending a user turn.
@@ -299,6 +315,8 @@ class ToolCallHarness:
         if exploration_turns < 1:
             raise ValueError("reserved final turn requires at least two total turns")
         for turn in range(1, exploration_turns + 1):
+            if self.config.defer_final_output and getattr(policy, "can_finish", False):
+                return self._handoff(log)
             if self.config.finalize_on_budget and self.config.reserve_final_turn \
                     and tool_calls_used >= config.max_tool_calls:
                 _append_error(log, "tool-call exploration limit reached", C.BUDGET_TOOLS)
@@ -327,7 +345,11 @@ class ToolCallHarness:
                         for name, limit in config.per_tool_limits.items() if not self.config.text_choices
                     },
                     **({"remaining_per_tool_by_round": scope_budgets()} if scoped_budgets else {}),
-                    "instruction": "Finish within the remaining exploration budget; a reserved tool-free final turn follows if needed.",
+                    "instruction": (
+                        "Use the remaining budget for allowed exploration decisions."
+                        if self.config.defer_final_output else
+                        "Finish within the remaining exploration budget; a reserved tool-free final turn follows if needed."
+                    ),
                 }))
             if policy is not None:
                 if hasattr(policy, "model_context"):
@@ -337,20 +359,29 @@ class ToolCallHarness:
                     call_options = decision_options(options or ModelCallOptions(), choices)
                     if not choices and hasattr(policy, "final_options"):
                         call_options = policy.final_options(call_options)
+                    decision_instruction = (
+                        'Return {"option_id":"..."} to select one current option. '
+                        "The Harness advances automatically when the action stage ends."
+                        if self.config.defer_final_output else
+                        'Return {"option_id":"..."} to select one option, or return the required '
+                        'final draft JSON when the choices are empty. Do not call functions or supply execution arguments. '
+                        'If the choices are empty, finish with the evidence already observed.'
+                    )
                     context.append(ChatMessage(role="user", content=(
                         "Current Harness choices (only these option_id values are valid):\n" +
-                        json.dumps(choices, ensure_ascii=False) +
-                        '\nReturn {"option_id":"..."} to select one option, or return the required '
-                        'final draft JSON when the choices are empty. Do not call functions or supply execution arguments. '
-                        'If the choices are empty, finish with the evidence already observed.')))
+                        json.dumps(choices, ensure_ascii=False) + "\n" + decision_instruction)))
                 else:
                     definitions = policy.definitions()
                     call_options = replace(call_options, tools=definitions,
                                            tool_choice="auto" if definitions else "none")
+                    finish_instruction = (
+                        "The Harness advances automatically when the action stage ends."
+                        if self.config.defer_final_output else
+                        "You may finish with the required JSON when the menu is empty; complete pending stages first."
+                    )
                     context[0] = replace(context[0], content=context[0].content +
                         "\nUse only the current tool definitions and their allowed options. The runtime owns all tool "
-                        "arguments. Earlier tool names/options are not callable now. You may finish "
-                        "with the required JSON when the menu is empty; complete pending stages first.")
+                        "arguments. Earlier tool names/options are not callable now. " + finish_instruction)
             try:
                 response = await self.model_client.acomplete(
                     context, options=call_options
@@ -367,8 +398,13 @@ class ToolCallHarness:
                     log.append(ToolCallHarnessEvent(kind="assistant_response", message=ChatMessage(
                         role="assistant", content=response.content or "[unexpected function call omitted]")))
                     _append_error(log, "action policy rejected selection: native tool calls are disabled", C.HARNESS_NATIVE_CALL)
+                    instruction = (
+                        'Return {"option_id":"..."} using the current menu.'
+                        if self.config.defer_final_output else
+                        'Return {"option_id":"..."} or final draft JSON.'
+                    )
                     log.append(ToolCallHarnessEvent(kind="tool_result", message=ChatMessage(role="user",
-                        content='Harness rejected the function call. Return {"option_id":"..."} or final draft JSON.')))
+                        content='Harness rejected the function call. ' + instruction)))
                     continue
                 try:
                     decision = json.loads(response.content or "")
@@ -383,7 +419,10 @@ class ToolCallHarness:
                 _append_error(log, "action policy rejected early finish: pending research stages",
                     C.HARNESS_DECISION_SCHEMA if self.config.text_choices and decision is None else C.HARNESS_EARLY_FINISH)
                 log.append(ToolCallHarnessEvent(kind="tool_result", message=ChatMessage(role="user",
-                    content=getattr(policy, "pending_instruction", "Research stages remain. Select a current option; stop discovery at the round boundary, then read selected full texts before submitting the draft."))))
+                    content=getattr(policy, "pending_instruction",
+                        "Research stages remain. Select a current option to continue."
+                        if self.config.defer_final_output else
+                        "Research stages remain. Select a current option; stop discovery at the round boundary, then read selected full texts before submitting the draft."))))
                 continue
             if not response.tool_calls:
                 assistant_message = ChatMessage(
@@ -754,6 +793,8 @@ class ToolCallHarness:
                 _append_error(log, detail, C.BUDGET_READ_CHARS)
                 raise budget_error(detail, C.BUDGET_READ_CHARS)
 
+        if self.config.defer_final_output and getattr(policy, "can_finish", False):
+            return self._handoff(log)
         detail = ("tool-call exploration limit reached" if tool_calls_used >= config.max_tool_calls
                   else "exploration turn budget exhausted")
         _append_error(log, detail, C.BUDGET_TOOLS if tool_calls_used >= config.max_tool_calls else C.BUDGET_TURNS)

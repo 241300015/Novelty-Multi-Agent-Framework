@@ -605,14 +605,20 @@ def test_card_from_abstract_triggers_numbered_acquisition_without_model_turn(tmp
 
         async def acomplete(self, messages, *, options):
             self.turns += 1
-            response = await super().acomplete(messages, options=options)
-            if "cards" in response.content:
+            if (options.response_format or {}).get("json_schema", {}).get("name") == "research_card_selection":
                 assert not requests  # The model explicitly moved on after the abstract.
-                return ModelResponse(content=json.dumps({"cards": [{
-                    "main_contribution": "Selected from abstract", "confidence": 0.8, "relevance": 0.8,
-                    "quotes": [{"quote": "A search abstract.", "interpretation": "Observed", "confidence": 0.8}]
-                }]}))
-            return response
+                spans = json.loads(messages[1].content)["quotation_options"]
+                option, = spans
+                assert spans[option]["text"] == "A search abstract."
+                return ModelResponse(content=json.dumps({
+                    "card": {
+                        "main_contribution": "Selected from abstract", "confidence": 0.8, "relevance": 0.8,
+                        "overlaps": [], "differences": [], "possible_baseline": False,
+                        "quote_selections": [{"option_id": option, "interpretation": "Observed", "confidence": 0.8}],
+                    },
+                    "no_evidence_reason": None,
+                }))
+            return await super().acomplete(messages, options=options)
 
     model = CardModel()
     workflow = TaskResearcherWorkflow(model, tools, EvidenceCardBuilder(store),

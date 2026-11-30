@@ -70,6 +70,10 @@ def test_snapshot_freezes_input_prompt_code_and_effective_output_root(tmp_path):
     assert snapshot["entrypoint"] == "single_task"
     assert len(snapshot["input"]["sha256"]) == 64
     assert snapshot["prompt_sha256"]["research/choice_only.md"]
+    prompts = snapshot["selected_prompts"]["researcher"]
+    assert prompts["research"]["name"] == "research/guided_exploration"
+    assert prompts["research"]["sha256"] == snapshot["prompt_sha256"]["research/guided_exploration.md"]
+    assert prompts["card_selection"]["sha256"] == snapshot["prompt_sha256"]["research/card_selection.md"]
     assert len(snapshot["code"]["python_sources_sha256"]) == 64
     assert snapshot["effective_config"]["project"]["runtime_debug"]["output_root"] == str(tmp_path)
     before = snapshot["effective_config_sha256"]

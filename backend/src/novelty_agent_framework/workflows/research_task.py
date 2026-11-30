@@ -16,6 +16,7 @@ from pydantic import ValidationError
 
 from ..core.format_repair import repair_json
 from ..core import ToolCallHarness, ToolCallHarnessConfig, ToolCallHarnessError
+from ..core.research_card_harness import ResearchCardHarness
 from ..schemas import (
     ReferenceReadResult,
     SearchPlan,
@@ -32,6 +33,16 @@ from .card_full_text import acquire_card_full_texts
 from .research_reading_policy import ResearchReadingPolicy
 from ..tools.recovery_registry import RecoveryToolRegistry
 from ..schemas.failures import FailureEvent, FailureScope, FailureCode, make_failure
+
+
+CARD_SELECTION_PROMPT = "research/card_selection"
+GUIDED_EXPLORATION_PROMPT = "research/guided_exploration"
+
+
+def researcher_exploration_prompt(name: str, *, guided_reading: bool) -> str:
+    if guided_reading and name in {"research/native_tool_loop", "research/choice_only"}:
+        return GUIDED_EXPLORATION_PROMPT
+    return name
 
 
 def _extract_finish_json(content: str | None) -> str:
@@ -114,7 +125,9 @@ class TaskResearcherWorkflow:
             config=ToolCallHarnessConfig(
                 round_budgets=self.config.guided_reading,
                 text_choices=self.config.text_choices,
-                finalize_on_budget=True,
+                finalize_on_budget=not self.config.guided_reading,
+                defer_final_output=self.config.guided_reading,
+                report_budget=self.config.guided_reading,
                 reuse_database_results=True,
                 reuse_reader_results=self.config.reuse_reader_results,
                 runtime_state_projection=self.config.runtime_state_projection,
@@ -173,6 +186,14 @@ class TaskResearcherWorkflow:
         except ToolCallHarnessError as exc:
             reads, read_warnings = _trusted_reads(exc.trace)
             bundles, bundle_warnings = _trusted_bundles(exc.trace)
+            if self.config.guided_reading:
+                result = await self._selected_result(
+                    request, reads, bundles, read_warnings, bundle_warnings,
+                    steps=_turns_in_trace(exc.trace),
+                    stop_reason=str(exc),
+                    exploration_failure=_execution_failure(request, exc),
+                )
+                return result, exc.trace
             return _partial(
                 request,
                 reads=reads,
@@ -194,6 +215,20 @@ class TaskResearcherWorkflow:
 
         reads, read_warnings = _trusted_reads(harness_result.trace)
         bundles, bundle_warnings = _trusted_bundles(harness_result.trace)
+        if self.config.guided_reading:
+            stop_reason = harness_result.stop_reason
+            exploration_failure = (make_failure(
+                _budget_code(harness_result.trace),
+                scope=_failure_scope(request).model_copy(update={"node": "harness.finalize"}),
+                message="Research exploration budget exhausted; trusted reads remain available for card selection.",
+                occurrence_id="exploration-finalization",
+            ) if stop_reason else None)
+            result = await self._selected_result(
+                request, reads, bundles, read_warnings, bundle_warnings,
+                steps=harness_result.turns_used, stop_reason=stop_reason,
+                exploration_failure=exploration_failure,
+            )
+            return result, harness_result.trace
         format_turns = 0
         format_warnings = []
         try:
@@ -258,6 +293,53 @@ class TaskResearcherWorkflow:
                 occurrence_id="exploration-finalization")] if harness_result.stop_reason else []),
         ), harness_result.trace
 
+    async def _selected_result(self, request, reads, bundles, read_warnings, bundle_warnings,
+                               *, steps, stop_reason, exploration_failure):
+        warnings = [*read_warnings, *bundle_warnings]
+        if stop_reason:
+            warnings.append(f"Research exploration stopped; retained trusted reads: {stop_reason}")
+        failures = [exploration_failure] if exploration_failure else []
+        if read_warnings:
+            failures.append(make_failure(
+                FailureCode.READER_VERIFICATION_FAILED,
+                scope=_failure_scope(request).model_copy(update={"node": "researcher.card_generation"}),
+                message="Malformed Reader observations were excluded from quotation options.",
+                occurrence_id="malformed-reads",
+            ))
+        try:
+            library = self.prompts or PromptLibrary(Path(__file__).resolve().parents[1] / "prompts")
+            generated = await ResearchCardHarness(
+                self.model_client,
+                self.evidence_builder,
+                system_prompt=library.render(CARD_SELECTION_PROMPT).system,
+                options=self.config.model_options,
+            ).run(
+                request, reads, stop_reason=stop_reason,
+                model_budget_exhausted=bool(
+                    exploration_failure and exploration_failure.code == FailureCode.MODEL_CALL_BUDGET
+                ),
+            )
+        except Exception as exc:
+            return _partial(
+                request, reads=reads, bundles=bundles, steps=steps,
+                warnings=[*warnings, f"Research card selection failed: {_safe_error(exc)}"],
+                failures=[*failures, _execution_failure(request, exc, node="researcher.card_generation")],
+            )
+        failures.extend(generated.failures)
+        return TaskResearchResult(
+            task_id=request.research_task.task_id,
+            novelty_point_id=request.novelty_point.point_id,
+            status=TaskResearchStatus.PARTIAL if failures else TaskResearchStatus.COMPLETED,
+            read_results=reads,
+            research_bundles=bundles,
+            evidence=generated.built.evidence,
+            evidence_cards=generated.built.evidence_cards,
+            card_generation_audit=generated.audit,
+            warnings=[*warnings, *generated.built.warnings],
+            steps_used=steps + generated.steps,
+            execution_failures=failures,
+        )
+
     async def _correct_rejected_cards(self, draft, built, reads, request):
         payload = {
             "novelty_point": _project_novelty_point(request.novelty_point),
@@ -313,18 +395,28 @@ class TaskResearcherWorkflow:
             "search_plan_json": json.dumps(
                 _project_search_plan(request.search_plan), ensure_ascii=False
             ),
-            "finish_schema_json": json.dumps(
-                ResearchFinishDraft.model_json_schema(), ensure_ascii=False
-            ),
         }
-        if self.config.text_choices:
-            # This mode has a separate configurable prompt, not native-tool skills
-            # plus an appended contradictory instruction.
+        if self.config.guided_reading:
             library = self.prompts or PromptLibrary(Path(__file__).resolve().parents[1] / "prompts")
-            name = ("research/choice_only" if self.config.prompt_name == "research/native_tool_loop"
-                    else self.config.prompt_name)
+            name = researcher_exploration_prompt(self.config.prompt_name, guided_reading=True)
+            decision = self._capability_note(tool_names)
+            # Custom templates may still have the legacy placeholder. It now
+            # describes the exploration-only contract without advertising cards.
+            variables.update(
+                decision_instruction=decision,
+                finish_schema_json=json.dumps({"phase": "exploration", "decision": decision}, ensure_ascii=False),
+            )
             rendered = library.render(name, **variables)
-            return rendered.system, rendered.user
+            if name == GUIDED_EXPLORATION_PROMPT:
+                return rendered.system, rendered.user
+            return (
+                rendered.system + "\n\nCurrent phase: exploration only. " + decision
+                + " The Harness generates cards separately after the action menu ends.",
+                rendered.user,
+            )
+        variables["finish_schema_json"] = json.dumps(
+            ResearchFinishDraft.model_json_schema(), ensure_ascii=False,
+        )
         recovery_note = ("\nRuntime-owned recovery directive (tool permissions are enforced): " +
                          request.recovery.model_dump_json() if request.recovery else "")
         if self.prompts is not None:
@@ -346,15 +438,11 @@ class TaskResearcherWorkflow:
 
     def _capability_note(self, tool_names=None):
         if self.config.guided_reading:
+            if self.config.text_choices:
+                return "Return one JSON object with only option_id. The Harness executes the selected action."
             return (
-                "Available tools: choose_research_action only. Follow the CURRENT option_id menu. "
-                "Research skill references to database_search or reader describe operations performed "
-                "by the runtime; never call those names directly. After discovery select an abstract; "
-                "after reading it select further reading or continue. The runtime supplies all material "
-                "IDs and offsets. Do not invent a source, query, read_id, or artifact_id. "
-                "The runtime acquires full text for grounded database cards automatically. "
-                "You can finish with ResearchFinishDraft JSON at any time. When there are no options, "
-                "finish using observed evidence or cards=[] with a no_evidence_reason."
+                "Available tools: choose_research_action only. "
+                "Call it with one current option_id. The Harness executes the selected action."
             )
         names = (tuple(tool_names) if tool_names is not None else
                  self.tools.names + (("submit_evidence",) if self.config.enable_evidence_checkpoint else ()))

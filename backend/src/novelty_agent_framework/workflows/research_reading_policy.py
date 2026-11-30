@@ -183,7 +183,7 @@ class ResearchReadingPolicy:
         if not self.actions:
             return ()
         return (ToolDefinition(name="choose_research_action", description=(
-            "选择当前允许的下一步；Harness 执行工具并填写可信索引。菜单为空后提交最终 JSON。选项：" +
+            "选择当前允许的下一步；Harness 执行工具并填写可信索引。选项：" +
             json.dumps(self.choices(), ensure_ascii=False)),
             parameters={"type": "object", "properties": {
                 "option_id": {"type": "string", "enum": list(self.actions)}},

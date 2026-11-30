@@ -30,9 +30,9 @@ database_search → Provider → Work / SourceRecord / Artifact
 Reader：artifact_id → 命名空间、Manifest、文件 → ReferenceReadResult
     → 原文片段和读取索引进入模型上下文，并进入工具执行轨迹
     ↓
-模型输出 ResearchFinishDraft（语义说明、逐字引文；不自行填写来源 ID）
+受控 Researcher 按已读作品分别制卡：模型从当前作品的原文选项中选择引用区间并说明技术关系
     ↓
-EvidenceCardBuilder：quote → 可信读取 → Work / Artifact / 字符范围
+EvidenceCardBuilder：授权选项 → 可信读取 → 逐字引文、Work / Artifact / 字符范围
     → Evidence + EvidenceCard → TaskResearchResult
     ↓
 并行结果收集 → Validator → 接受/拒绝 Card，落盘
@@ -145,7 +145,7 @@ Manifest 推断 namespace。返回结果包含 namespace，但这不等于输入
 - **工具返回与磁盘资源可能不完全一致。** 普通检索 bundle 主要反映本次结果，不保证重新列出磁盘已有的全文；按需获取分支可重用已有正文。
 - **受控模式的材料索引由运行时填写。** 模型只选择当前菜单的编号，不能自行拼写 source_record_id、artifact_id 或读取偏移。旧自由工具模式仍保留。
 - **摘要与正文分别判定读取进度。** 摘要的 has_more=false 只表示该摘要读完；正文续读使用上一段的 char_end。受控模式不再提供已经读完的摘要。
-- **修复输入保留文献分组。** 引文纠错传递完整 reader_results，包括 Work、Artifact、范围和原文；修复卡数不得超过已经观察到的来源作品数。Builder 重新核验，来源唯一的混合草稿可以按文献拆分，歧义来源仍拒绝。
+- **受控制卡按作品隔离。** 每次调用只发当前作品的已读原文选项。程序用选中的区间生成引文并核验哈希与范围；结构或选项错误可纠正一次。兼容的非受控模式仍使用 `ResearchFinishDraft` 以及原有引文纠错和来源拆分。
 - **跨阶段主要传递对象。** Extractor、Planner、Researcher、Reviewer 与 synthesize 仍大量通过 state/内存传递，尚未统一为阶段产物索引。
 - **正文阅读会累积上下文。** 避免重复 I/O 不等于完成上下文管理；原文片段和历史对话持续保留时仍可能超过模型输入加输出窗口。
 - **Renderer 的文件覆盖有限。** 扩充报告内容时需要明确新增产物路径、文献命名空间和缺失处理。
@@ -237,10 +237,9 @@ Reader 通过 Manifest 读取 role、路径与身份；不能从目录名或 ID 
 `enable_evidence_checkpoint=true` 暂不能与该模式同时启用，配置会明确报错。
 补检的指定读取/全文获取从其绑定材料开始，仍受到 RecoveryToolRegistry 的权限限制。
 
-检索轮次采用 3→2→1 的原始策略子集递减；底层检索器仍自行处理编译、回退和结果。
-首轮已包含全部档位，后两轮不保证出现新查询或新候选。菜单不能保证选文或引文语义正确。
+独立检索路线在一次发现轮中执行。采用旧档位的兼容计划按 3→2→1 策略子集递减，底层检索器继续处理编译、回退和结果。
 
-### 按来源拆分 Card
+### 兼容模式按来源拆分 Card
 
 [EvidenceCardBuilder](../backend/src/novelty_agent_framework/tools/evidence_card_builder.py)
 先沿用整卡引文交集判断；不能归属单篇论文，但每条引文都能唯一归属某篇论文时，按 namespace + Work 拆开。
@@ -267,15 +266,17 @@ warning 说明清空了哪些结论。原始模型草稿仍保存在模型调用
 }
 ```
 
-需要原生工具循环时，显式将两个开关都设为 `false`，并将提示词改为
-`research/native_tool_loop`。直接构造 `TaskResearcherConfig` 的兼容默认不变；
-应用默认通过 `load_application_config()` 加载。
+内置 `research/choice_only` 和 `research/native_tool_loop` 在受控模式下解析为
+`research/guided_exploration`，制卡阶段使用 `research/card_selection`。
+受控模式也可通过原生 `choose_research_action` 传递菜单选择，此时只关闭 `text_choices`。
+使用兼容的自由工具循环时，将两个开关都设为 `false`，提示词使用 `research/native_tool_loop`。
+直接构造 `TaskResearcherConfig` 默认走兼容模式，应用默认通过 `load_application_config()` 加载。
 
-每轮请求都关闭原生 tools，Harness 根据当前菜单构造 JSON Schema：option_id 的 enum 只含当前编号，要求该字段并禁止额外字段。模型选择编号，运行时填入执行参数；模型负责最终语义草稿，来源绑定仍由 Builder 编译。
+动作请求关闭原生 tools。Harness 为当前菜单生成 JSON Schema，其 `option_id` 只允许当次编号，执行参数由运行时填写。动作结束后将可信读取交给按作品制卡阶段。
 
-纯选项提示独立配置，不拼接旧工具目录和原生工具技能。菜单为空和预算收尾时恢复调用方的草稿输出契约；引文纠错使用自身契约，不残留决策枚举。模型服务必须支持请求中的 JSON Schema；客户端保留选项检查，不静默放宽不支持的请求。
+制卡请求按文献命名空间与 Work 分组。模型在本次授权的原文片段中作选择，也可明确说明证据不足。程序填入引文和定位。每个有原文选项的作品最多一次选择和一次纠正，共用同一运行额度。`card_generation_audit` 记录逐作品结果、失败、未执行项与所选区间。模型服务需支持 JSON Schema，运行时也检查选项和结构。
 
-阶段转换仍占模型轮次；候选切换和停止检索不占工具执行次数。普通检索按原始策略子集逐轮减少，补检继续遵守其冻结范围。受控模式不保证语义判断正确，语义错误的识别、纠正及复核仍属于纠错机制的独立职责。
+候选切换和停止检索不占工具执行次数。补检遵守冻结范围。在取消时，已归档阶段可从原记录核对；尚在本次制卡调用中的局部结果没有独立恢复入口。
 
 错误记录与恢复建议见 [错误码与恢复动作](error-and-supplement-codes.md)，Validator / Gate A 的职责见 [完整性门控](runtime/integrity_gates.md)。
 

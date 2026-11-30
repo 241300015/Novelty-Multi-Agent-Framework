@@ -146,6 +146,7 @@ class TaskResearchResult(StrictModel):
     evidence_cards: list[EvidenceCard] = Field(default_factory=list)
     search_executions: list[SearchExecution] = Field(default_factory=list)
     candidate_audit: list[CandidateAuditRecord] = Field(default_factory=list)
+    card_generation_audit: list[dict[str, Any]] = Field(default_factory=list)
     # Attempt history only: initial rejections can have been repaired.
     card_build_rejections: list[EvidenceCardBuildRejection] = Field(default_factory=list)
     card_correction_rejections: list[EvidenceCardBuildRejection] = Field(default_factory=list)

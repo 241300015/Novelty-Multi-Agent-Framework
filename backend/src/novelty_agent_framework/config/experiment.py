@@ -57,6 +57,9 @@ def _sha(value: Any) -> str:
 
 
 def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, str]]:
+    from ..workflows.research_task import CARD_SELECTION_PROMPT, researcher_exploration_prompt
+
+    guided_reading = config.researcher.harness.guided_reading
     result = {
         "coordinator": config.coordinator.prompt_names.model_dump(),
         "point_extractor": {
@@ -65,9 +68,12 @@ def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, st
             "read": config.point_extractor.harness.reader_prompt,
             "correct": config.point_extractor.harness.correction_prompt,
         },
-        "researcher": {"research": config.researcher.prompt},
+        "researcher": {"research": researcher_exploration_prompt(
+            config.researcher.prompt, guided_reading=guided_reading)},
         "search_planner": {"plan": config.search_planner.active_prompt},
     }
+    if guided_reading:
+        result["researcher"]["card_selection"] = CARD_SELECTION_PROMPT
     if config.reviewer is not None and config.reviewer.enabled:
         result["reviewer"] = {"review": config.reviewer.prompt}
     return result

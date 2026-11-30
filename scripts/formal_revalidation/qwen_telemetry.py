@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import re
@@ -87,13 +87,37 @@ def _utc(value):
     return moment.astimezone(timezone.utc)
 
 
-def journal_summary(since, until):
+def _journal_time(record):
+    try:
+        micros = int(record["__REALTIME_TIMESTAMP"])
+        return datetime.fromtimestamp(micros // 1_000_000, timezone.utc) + timedelta(
+            microseconds=micros % 1_000_000
+        )
+    except (KeyError, TypeError, ValueError, OSError, OverflowError):
+        return None
+
+
+def _run_intervals(path):
+    """Number published completed runs chronologically, independent of private IDs."""
+    intervals = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line:
+            continue
+        row = json.loads(line)
+        start, end = _utc(row["started_at"]), _utc(row["ended_at"])
+        if start >= end:
+            raise ValueError("run interval requires start strictly before end")
+        intervals.append((start, end))
+    return sorted(intervals)
+
+
+def journal_summary(since, until, *, run_intervals=()):
     start, end = _utc(since), _utc(until)
     if start > end:
         raise ValueError("journal start must precede end")
     cmd = [
         "journalctl", "--no-pager", "--output=json", "--unit=ollama",
-        f"--since=@{int(start.timestamp())}", f"--until=@{int(end.timestamp())}",
+        f"--since=@{int(start.timestamp())}", f"--until=@{int(end.timestamp()) + 1}",
         "--grep=" + "|".join(JOURNAL_MARKERS.values()), "--case-sensitive=no",
     ]
     try:
@@ -103,21 +127,41 @@ def journal_summary(since, until):
     events = []
     for line in result.stdout.splitlines():
         try:
-            message = json.loads(line)["MESSAGE"]
-        except (ValueError, KeyError):
+            record = json.loads(line)
+            message = record["MESSAGE"]
+        except (ValueError, KeyError, TypeError):
             continue
         if not isinstance(message, str):
             continue
         match = next((key for key, phrase in JOURNAL_MARKERS.items() if phrase in message.lower()), None)
         if match:
-            events.append({"category": match, "lengths": {key: int(num)
-                           for key, num in LENGTH_FIELDS.findall(message)}})
+            occurred_at = _journal_time(record)
+            if occurred_at is not None and not start <= occurred_at <= end:
+                continue
+            candidates = [
+                (ordinal, run_start, run_end) for ordinal, (run_start, run_end)
+                in enumerate(run_intervals, 1)
+                if occurred_at is not None and run_start <= occurred_at <= run_end
+            ]
+            event = {
+                "category": match,
+                "observed_at_utc": occurred_at.isoformat() if occurred_at else None,
+                "lengths": {key: int(num) for key, num in LENGTH_FIELDS.findall(message)},
+                "run_interval": None,
+            }
+            if len(candidates) == 1:
+                ordinal, run_start, run_end = candidates[0]
+                event["run_interval"] = {"chronological_ordinal": ordinal,
+                                         "started_at_utc": run_start.isoformat(),
+                                         "ended_at_utc": run_end.isoformat()}
+            events.append(event)
     return {
         "status": "read" if result.returncode == 0 else "no_matching_records_or_unavailable",
         "since_utc": start.isoformat(),
         "until_utc": end.isoformat(),
         "event_counts": dict(Counter(event["category"] for event in events)),
-        "observed_lengths": [event for event in events if event["lengths"]],
+        "observed_lengths": events,
+        "unique_run_interval_matches": sum(event["run_interval"] is not None for event in events),
         "scope": "ollama_service_window_unattributed_to_individual_requests",
         "no_match_does_not_prove_no_truncation": True,
     }
@@ -137,6 +181,10 @@ def ledger_summary(path):
         row["input_tokens"] + row["requested_output_token_limit"]
         for row in reported if integer(row.get("requested_output_token_limit")) is not None
     ]
+    actual_totals = [
+        row["input_tokens"] + row["output_tokens"]
+        for row in reported if integer(row.get("output_tokens")) is not None
+    ]
     limits = Counter(row["requested_output_token_limit"] for row in dispatched
                      if integer(row.get("requested_output_token_limit")) is not None)
     return {
@@ -148,7 +196,10 @@ def ledger_summary(path):
         "unknown_prompt_token_calls": len(dispatched) - len(reported),
         "reported_prompt_tokens_max": max(prompt, default=None),
         "reported_prompt_tokens_at_or_above_window": sum(n >= WINDOW for n in prompt),
+        "reported_prompt_plus_requested_output_known_calls": len(totals),
         "reported_prompt_plus_requested_output_over_window": sum(n > WINDOW for n in totals),
+        "reported_prompt_plus_reported_output_known_calls": len(actual_totals),
+        "reported_prompt_plus_reported_output_over_window": sum(n > WINDOW for n in actual_totals),
         "requested_output_token_limits": {str(cap): count for cap, count in sorted(limits.items())},
         "outcomes": dict(Counter(row["outcome"] if row.get("outcome") in OUTCOMES else "other"
                                  for row in rows)),
@@ -169,19 +220,23 @@ def main():
                         help="Summarize published P3 rows. Defaults to the experiment ledger when passed without a path.")
     parser.add_argument("--journal-since", help="ISO timestamp with UTC offset.")
     parser.add_argument("--journal-until", help="ISO timestamp with UTC offset. Defaults to sampling time.")
+    parser.add_argument("--run-intervals", type=Path,
+                        help="Published runs.jsonl for unique chronological time correlation.")
     parser.add_argument("--output", type=Path, help="Save the sanitized JSON to a chosen path.")
     args = parser.parse_args()
     if args.require_loaded and args.skip_runtime:
         parser.error("--require-loaded requires runtime capture")
-    if args.journal_until and not args.journal_since:
-        parser.error("--journal-until requires --journal-since")
+    if (args.journal_until or args.run_intervals) and not args.journal_since:
+        parser.error("--journal-until and --run-intervals require --journal-since")
     now = datetime.now(timezone.utc).isoformat()
     results = {"sampled_at_utc": now, "expected_model": MODEL_ID,
                "expected_digest": DIGEST, "expected_context_tokens": WINDOW}
     if not args.skip_runtime:
         results["runtime"] = runtime_snapshot()
     if args.journal_since:
-        results["journal"] = journal_summary(args.journal_since, args.journal_until or now)
+        run_intervals = _run_intervals(args.run_intervals) if args.run_intervals else ()
+        results["journal"] = journal_summary(args.journal_since, args.journal_until or now,
+                                             run_intervals=run_intervals)
     if args.ledger:
         results["ledger"] = ledger_summary(args.ledger)
     payload = json.dumps(results, indent=2, sort_keys=True) + "\n"

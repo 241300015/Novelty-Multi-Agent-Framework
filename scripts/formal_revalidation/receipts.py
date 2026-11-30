@@ -167,7 +167,7 @@ class Receipts:
 
     def index_versions(self, data):
         for row in objects(data):
-            if row.get("status") not in {"same_work_cross_version", "same_work_same_version"}:
+            if row.get("status") not in {"same_work_cross_version", "same_version"}:
                 continue
             ident, number = row.get("arxiv_id"), row.get("material_version")
             actual = calendar_date(row, "material_version_date")
@@ -219,7 +219,7 @@ class Receipts:
         version, published, version_verified = self.version(local_work, artifact, source)
         if evidence.get("version_label") not in (None, artifact.get("version_label")):
             version_verified = False
-        date_verified = bool(published and (not self.cutoff or published <= self.cutoff))
+        date_verified = bool(published and self.cutoff and published <= self.cutoff)
         if not self.cutoff and not published:
             date_state = "unknown_date"
         elif not self.cutoff:

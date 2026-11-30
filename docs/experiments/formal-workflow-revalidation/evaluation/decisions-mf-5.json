@@ -1,0 +1,180 @@
+{
+  "004bad779f70b9326d002766656d189f4afb253c5eceb1880309724e2cce0367": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要把 Count-Min 写为常见流算法示例，作者步骤仅指定通用流式算法。图节点度数与实际选用 Count-Min 均未确证。",
+    "supported_features": []
+  },
+  "027d4ba09f950277d75ba0c4af2cf3ce337aecddcd46b786289b6c08e5937bb0": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要明确重频项独立分桶。所引范围无法判定最小堆、图度数或逐边子图编号。",
+    "supported_features": []
+  },
+  "027f392779ecc5927714bb3305089c3d04619d361e561136777936e7ca1fce16": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "所引正文确证大规模流式划分和线性复杂度、负载约束。Count-Min 部分只用于簇间边频数，最小堆仍缺记录。",
+    "supported_features": [
+      "F3"
+    ]
+  },
+  "0368ae72a7ae1ed2ed509add3ca06f8d223ce847d8cf4a4cec893bb316337a3f": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "正文证实作者用 Count-Min 估计簇间边数，并供博弈代价计算使用。与目标共享概率计数结构，计数对象不同。",
+    "supported_features": []
+  },
+  "0918185a127b893f10bd63b8536914d5ca9b1fa17ec1ce57bf9ad853e0e29965": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要支持双重哈希及重频项独立分桶。保留理由准确限定了频数估计的比较范围，不能据此确证目标的具体图机制。",
+    "supported_features": []
+  },
+  "1452f3efad64a0507a515d0c2b3b59710e452283c9eecab39a93e5e41904fee6": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "Count-Less 实现了 Count-Min 型分层流量计数与最小值更新，可比较近似计数结构。已读材料中的计数对象是网络流，未确证图节点度数或图划分机制。",
+    "supported_features": []
+  },
+  "16e69a56f43c946e6bb0e37f8122a4c0d6174073c1399a92d5cbcf6082cf5243": {
+    "grade": "submechanism",
+    "partial_features": [],
+    "reason": "正文直接支持大图流式划分、按边数线性执行以及显式负载均衡约束。依据可确证 F3，未延伸至目标的堆和节点度数方案。",
+    "supported_features": [
+      "F3"
+    ]
+  },
+  "2b065a742652612957bf12d50a9fa6a45678f9c6ff9e1dd1d683b90010ab4b70": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "原文涉及计数器和检测精度。所读内容无法确证最小堆、图节点度数或逐边子图分配。",
+    "supported_features": []
+  },
+  "3481b04d5db2206d8145c68002bff9e847082cec1d74090ef75d5a4cbeb3a6d0": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F3"
+    ],
+    "reason": "作者提出实际的流式图顶点切分算法，采用头尾边集、偏斜聚类和博弈，并报告相同负载约束下的质量收益。主张聚焦这一局部对照。",
+    "supported_features": []
+  },
+  "3a310d4279ca2cbdd6d08ada2706ace75af2dc7eee3f9f418da7a09862a62804": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "原文分析采用 Count-Min 保守更新的流式频数估计，与目标共享具体的近似计数机制。原文计数对象为一般流数据项。",
+    "supported_features": []
+  },
+  "400ef6b0ef146374b1ad0ab624a5e1787273791e4870d491d9161d9fe8e78f8b": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "所引材料呈现频数误差与重频项检测，未确证大图流划分效率或负载机制。",
+    "supported_features": []
+  },
+  "40138ffd043e928478ef75ed5df313a9b9f7468923cfebac06860a705f72bf23": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要支持通用流数据频数估计和碰撞控制目标。图流划分效率及负载均衡仍无依据。",
+    "supported_features": []
+  },
+  "4bedb40474c5aa14ed6fa2a9a2c2b2eaff571d0d890b5b9e10dbc008568deb64": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "摘要仅披露 CMS-CU 误差分析和流式重频项应用。主张限定在所给材料范围。",
+    "supported_features": []
+  },
+  "5164552c5fa648d5714a9bc37292e9322b25e9a07b6e9c87ed50dda3c97fc0b6": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "摘要明确支持独立同分布请求下的期望误差和尾概率上界，以及用于估计检测精度和配置参数。贡献是对既有 CMS-CU 的分析。",
+    "supported_features": []
+  },
+  "6cd0d1396543d0b0b8f964bdf146ff3a74ff5ed4f423a6bfbd7147fed61a2aa4": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "片段仅为通用流式算法与哈希桶安排提供依据，支持对图度数、最小堆和逐边子图分配保留判断。",
+    "supported_features": []
+  },
+  "8245e2a35f8838a8bab2f3f438c1104ebb76f3099df9b983f50c0fb7dbccbfae": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "材料支持作者以 Count-Min 构造滑动窗口框架，并给出差分隐私和有界误差的查询结果。与目标共享计数结构，未确证图节点度数用途。",
+    "supported_features": []
+  },
+  "904c4f4aa032394160f52fc28684f64a7ea61ffc33a6ffb71a5be064cefab62d": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "所读正文与实验支持 CMS-CU 流式频数机制及其检测应用，可作局部技术对照。材料没有确证图流分配或负载机制。",
+    "supported_features": []
+  },
+  "975a0ef8478fa7c13eb95e37b439b18cf74207261f62659122b30d23d47095dd": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "正文明确说明哈希计数器、最小值估计和保守更新。作者研究的是既有 CMS 方法在一般流项上的计数，图节点度数用途未确证。",
+    "supported_features": []
+  },
+  "a9a27192c7e5c3919eb0ab7d9424d79321b04a21d5f2f1401690b7b4ddb28408": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "引用支持作者的头尾分组、偏斜聚类及博弈流程。对照端的 CMS 节点计数和最小堆条件来自给定查新点。",
+    "supported_features": []
+  },
+  "ab05dc69772572a3b250ee875abf0f61a56290b183c04bec016f50ac84edeef7": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "所引实验叙述支持双重哈希减少碰撞并改善频数估计，目标的图流划分属于不同任务。",
+    "supported_features": []
+  },
+  "d97f82f67ee423f7e95ad344f79fb66ac799e0c95f95621544a04f261640f518": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "论文报告划分质量收益，并在下游图处理任务中测得通信成本和运行表现改善。该实验口径可以按原限定表述。",
+    "supported_features": []
+  },
+  "dda2ae525b18b765077a396932840634258420b8aac330da025957fea26dc1c8": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [],
+    "reason": "作者明确按簇映射和容量决定边级分配。已读片段无法确证以最小堆维护高频节点并直接按节点度数分派的联动机制。",
+    "supported_features": []
+  },
+  "e94be6f91b752beee82fc6ff080d56ed1eb7fc29c56837fb12dfc0ee1250a75a": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "片段支持 CMS-CU 理论分析与重频项应用的概述。图流边划分和最小堆是给定目标的独立条件。",
+    "supported_features": []
+  },
+  "ecfbf11e4ba556982878dc3b6e96d9a3064cb0e8384556ba3c5032430af95b1a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F3"
+    ],
+    "reason": "所引材料明确作者实现了流式图划分，并将划分质量置于同等负载均衡约束下比较。仅覆盖 F3 的部分内容。",
+    "supported_features": []
+  },
+  "f544f6fef69db8103b1f29d744cfeb433f66691b32c8429cfcc1e02b39ad3e6b": {
+    "grade": "accurate_nonfeature",
+    "partial_features": [],
+    "reason": "原文支持初步估频、识别重频项、为其保留独立桶，再重新估频的流程。该分桶控制哈希冲突。",
+    "supported_features": []
+  },
+  "fca39df9545d6af76f5c59e68e33735cc79b60f94da6ca1655d45826f58ea036": {
+    "grade": "theme",
+    "partial_features": [],
+    "reason": "两项研究共有流式频数和重频对象主题。原文的独立哈希桶机制无法建立与目标的图节点计数、堆或边分配相同的技术关系。",
+    "supported_features": []
+  }
+}

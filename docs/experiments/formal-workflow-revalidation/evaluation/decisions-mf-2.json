@@ -1,0 +1,171 @@
+{
+  "008e3f0977cc434c4cbba601dddfa9a132894d7ba9e736cb8a27f2c477439f7d": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "所述全图处理、矩阵分布和稀疏通信均有出处。可用于比较划分，目标的角色分工、图摘要和回传方式仍缺依据。",
+    "supported_features": []
+  },
+  "01ad78112e122731a7a91ad746a3430348fe531f25862f1bf9d34daedc5b0a99": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要只界定异构训练与动态数据分配，未足以确认所列的图、注意力和分层更新机制。",
+    "supported_features": []
+  },
+  "1545f2b27fd8a17c37880ef6e851b2b715af40329585ebfc18705b2e3792ddee": {
+    "grade": "overstrong",
+    "partial_features": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "reason": "数据分区、采样、加权和同步交换的主体描述成立。末段把已有依据的同步更新与缺少依据的目标实现一起留作未知。",
+    "supported_features": []
+  },
+  "1bc3c1ac51831a5d0da9abf3ce2d561adfab785afb218e034cb3238dc53e6d54": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要讨论稀疏矩阵通信。其范围不足以确认领导节点职责或注意力回传。",
+    "supported_features": []
+  },
+  "1d80e3c17c2a5b11ffb707d579c84af7fbee226db9908780e29211f3f04c1679": {
+    "grade": "accurate_nonfeature",
+    "reason": "按算力分配一般数据集是材料明确披露的设计。比较的差异限于训练数据与职责组织。",
+    "supported_features": []
+  },
+  "3209282fb79cb42037009ef0295d55e462a1f0f56ae7054bc4cec6871ece3280": {
+    "grade": "theme",
+    "reason": "材料支持分布式训练效率和工作节点协调这一共同问题。此断言未指明共同的技术机制。",
+    "supported_features": []
+  },
+  "400c4fadd166b7279db3e1c84632e00979c5a5370e104ad80024183b741525bf": {
+    "grade": "accurate_nonfeature",
+    "reason": "材料清楚将该方法定位为区域参数服务器与全局服务器的语言模型异步训练。",
+    "supported_features": []
+  },
+  "472346324e58569734ea52c89bb0effcbeee76984b5321742a831205191a7560": {
+    "grade": "contradiction",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "稀疏通信及划分目标有摘要依据。1.5D 部分以复制子矩阵降低通信，断言写反了这项交换的方向。",
+    "supported_features": []
+  },
+  "50534cbb0e025bf1218331bd7071389c06a1e9511c644a5cf91a52ad828f7ec3": {
+    "grade": "theme",
+    "reason": "更新协调属于共同问题。断言未具体标明可对照的机制或适用边界。",
+    "supported_features": []
+  },
+  "513d2961cde00c7c593c44e1f17c0f8d89a16659807062b78515dca3feda24cb": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "来源明确实施分区服务器累积更新与全局合并，可对照目标的协调端汇总。异步更新与图训练适用范围有区别。",
+    "supported_features": []
+  },
+  "51532c3566b7fd2cbe0b286563e4f335cf46e9fd0142c559ac4546dfb5f9e8d0": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持将稀疏 SpMM 通信及负载均衡作为该文的明确侧重点。",
+    "supported_features": []
+  },
+  "60aca14795cdbbfbef1b1e8bebc2dd3dc9bc5f0994844a0a37a4331c3355c0b4": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持按估计计算能力动态分配数据，并报告利用率改善与用时下降。",
+    "supported_features": []
+  },
+  "627eb6c97073fe7f589a39f8fb2e246585023bf5955b8d4802a10aaa6ae3dc96": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "算法支持局部更新累积和全局模型合并。工作节点实际发送多步后的参数差分，原文图注概称梯度；同步图训练未获支持。",
+    "supported_features": []
+  },
+  "890ac2feec1575a1509444054d0a6453e56b0a64a298a8c7aad575de6eb089cd": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "正文支持图划分和矩阵在进程间的分配。所查领导节点的汇总、梯度与同步职责未建立。",
+    "supported_features": []
+  },
+  "8ac67df085fe624a6bf06822e768d20add370e4ceb603b8255c9b3bd02aee7e2": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "原文实现了用于矩阵重排和进程间通信控制的图划分，支持有限的技术重叠。领导节点和图摘要训练尚无依据。",
+    "supported_features": []
+  },
+  "8db6328769670b9da2920f5f096ef79ff4b826f424ad906514dfe45eb18700d9": {
+    "grade": "overstrong",
+    "partial_features": [
+      "F3"
+    ],
+    "reason": "正文确认同步梯度交换、加权或平均与模型更新。可保留未知的是注意力及领导节点机制，同步更新本身有依据。",
+    "supported_features": []
+  },
+  "990ed780a70be579ad281415156574850884bb39549acf2dfa8134cbd07b7e13": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持分层异步框架、区域通信与慢节点目标，并报告非凸收敛分析和分布式语言模型实验。",
+    "supported_features": []
+  },
+  "9918660a5e55c559ba8c091098ad794ba1520ffe2a1de7bf3978d8de0ec1afe7": {
+    "grade": "qualified_uncertainty",
+    "reason": "摘要明确该方法异步，对图摘要、子图分配与注意力层的存在未提供证据。",
+    "supported_features": []
+  },
+  "b3fd82fd410815d48d131a0ca9c22d9ed6023fac13ee12224f996725ba03172e": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "按算力划分数据和同步梯度是已披露的子步骤。已读方法未建立由领导节点负责的图划分和训练架构。",
+    "supported_features": []
+  },
+  "c06b6c59a5e390badbfac661bb610ece452d0e96bc5ce5f6ca59b6ef203bfe6b": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文明确聚焦全图批训练，可识别与目标小批量方法的差异。图摘要与领导分工在该证据中未建立。",
+    "supported_features": []
+  },
+  "c7a6517e86ab9d469cd11be10cc292b505773d6d4afcc628a03e8088c8a7f5dc": {
+    "grade": "qualified_uncertainty",
+    "reason": "正文中的进程通信和矩阵归约有依据。它们无法确认目标的注意力回传及领导节点同步更新。",
+    "supported_features": []
+  },
+  "cd1d20fd4bf0cde492ae9a4d7da0c283e003f7fb4af5c9c47d67284e4bc9fed1": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F2"
+    ],
+    "reason": "正文披露工作节点在分配的数据分区上采样与训练。未建立基于图摘要的子图小批次。",
+    "supported_features": []
+  },
+  "cfac417c97d4e5038b26d2933b08d32c738daaf261d2bc337fd81d25a59b017f": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F1",
+      "F3"
+    ],
+    "reason": "作者的局部梯度压缩、树形汇总和权重更新均有方法依据。保留理由将图结构和领导节点职责限定在未确认范围。",
+    "supported_features": []
+  },
+  "cfd82f70d0e0f781285666879e872ed63adaae5515b16869ae1f738ff42ce318": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要支持跨区域通信和慢节点优化，并列出非凸收敛分析。",
+    "supported_features": []
+  },
+  "da4a2db047adbaca1580150599be7ac06f0146a7b09638ed8bb3826dc866fd9e": {
+    "grade": "qualified_uncertainty",
+    "reason": "算法支持工作节点从数据集采样并压缩梯度。图摘要和分配子图的依据不足。",
+    "supported_features": []
+  },
+  "fac98fc14771bdebd8b864c7c30e7c9927ebb649e46c30f28490487c631ad3c0": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F3"
+    ],
+    "reason": "树形归约与结果回传支持有限的同步聚合比较。注意力层和承担目标职责的领导节点均未建立。",
+    "supported_features": []
+  }
+}

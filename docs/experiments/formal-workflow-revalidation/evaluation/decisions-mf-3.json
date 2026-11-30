@@ -1,0 +1,170 @@
+{
+  "0f8b5651cec5b663a0fc277a9cafb8c5306452cd73dd65d6d7c571f44b4c13d9": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1",
+      "F2"
+    ],
+    "reason": "已读方法与算法支持工作节点按图分区计算、按批处理及跨分区交换压缩表示。关于领导节点和注意力回传，保留判断符合证据范围。",
+    "supported_features": []
+  },
+  "3911e5ff3f87506e420f57f52b231e7c6d8accd9fe5a570173466f343eeff12f": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F2"
+    ],
+    "reason": "算法支持工作节点在本地图分区内分批计算。压缩的超节点用于通信；领导节点分配和图摘要作为训练批输入仍缺依据。",
+    "supported_features": []
+  },
+  "45049c8787fe52f205f1edc43639eb63f2f0521c626ab8cd4f8474b104ad3a1a": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "本地服务器汇集工作节点更新、全局服务器合并模型，提供分层汇集的比较依据。该更新异步，图划分与注意力回传未获确认。",
+    "supported_features": []
+  },
+  "48929a1a8edb7f659b439f48afbbe59339de8cbf7a64fba446683b9e1edaa6f7": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要明确将旧同步 SGD 及备份工作者变体作为理论对象，说明随机耗时、对抗性部分参与和多类条件下的近最优性。",
+    "supported_features": []
+  },
+  "4cab5793c2a877a9da348b856aaa610073183a392958264fd07c349f653bfe98": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要确立的是同步 SGD 的理论时间复杂度，查新点描述的是图摘要上的分布式 GNN 训练机制。两者的比较范围清楚。",
+    "supported_features": []
+  },
+  "56fc94867963682f3f0f40846e266eb3c228452d7815fb517090985bd55013a7": {
+    "grade": "accurate_nonfeature",
+    "reason": "图示与方法说明远端工作节点交换和重建边界特征。将比较限定在这一机制及已读片段的证据边界，表述成立。",
+    "supported_features": []
+  },
+  "5a120704613f8018b000f43236a9b9b9b28b404f12851e668f1591084646f218": {
+    "grade": "overstrong",
+    "reason": "分布式同步优化是可比背景。该文研究异构耗时与通信，但冻结的查新点特征未支持把这一实证或理论目标也归给比较对象。",
+    "supported_features": []
+  },
+  "6046a7b896cfb819ea93d5a12f3c4066b94e882b02d417ae5f303af44e0774be": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "以训练嵌入聚类、轻量再平衡形成图分区，提供可比较的划分子机制。动态重划分和重排序对应作者列出的能力。",
+    "supported_features": []
+  },
+  "6274bec545926bcea3fa44e58bca09575535f594f7597dc78b11098274d6a0e4": {
+    "grade": "qualified_uncertainty",
+    "reason": "注意力用于生成边界特征压缩表示。现有算法未建立经注意力向领导节点回传结果的关系。",
+    "supported_features": []
+  },
+  "66136236e52f445afec6d4a60ca95244d50c6fa25bac0ce714d2c3bfbca750a1": {
+    "grade": "qualified_uncertainty",
+    "reason": "分层服务器累积更新并异步合并模型。已读算法未建立注意力回传或领导节点的同步更新。",
+    "supported_features": []
+  },
+  "7034f2cfb1439f4efe8276a6decddc39fe2abdc68cff9dc3ef458ec35ce4b05b": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "算法以工作节点已持有的分区为输入。能确认分区上的本地操作，无法确定图划分职责或同步控制链。",
+    "supported_features": []
+  },
+  "743ea93c4164931d6e91bb28373b7cb3073f6bb336572b3771a488453d08c683": {
+    "grade": "accurate_nonfeature",
+    "reason": "摘要与方法图说明压缩边界特征后传输，并补偿重建误差。收敛及精度的表述对应作者理论条件与所评测场景。",
+    "supported_features": []
+  },
+  "7fd781870e720f2ff7ab5fc894840f38f6fc1853b7a3a1c426133532612c7fc2": {
+    "grade": "qualified_uncertainty",
+    "reason": "这些材料讨论同步优化。对图划分、图摘要和注意力回传的判断限定在所给依据，保留未知合适。",
+    "supported_features": []
+  },
+  "8043ed5cdc9fe3675a36124e0c899ae090094d9edbbeb872b1856f1c787837b6": {
+    "grade": "qualified_uncertainty",
+    "reason": "算法交代工作节点对分配数据执行本地梯度下降。图摘要、子图生成及分配职责均未交代。",
+    "supported_features": []
+  },
+  "82d6d0326c2e0353d5388c01cf68e1d029dfe5b6e79cd7c330e6c92def67cbc6": {
+    "grade": "qualified_uncertainty",
+    "reason": "已读部分支持工作者计算随机梯度。没有用图摘要组织子图小批量的依据，保留未知合适。",
+    "supported_features": []
+  },
+  "90237fea82f6c0fff8a14e5894fe25041aebb9263b02f2d9bd353cd3d7141573": {
+    "grade": "qualified_uncertainty",
+    "reason": "已引材料说明分区及训练评估，对图摘要作为训练批输入或领导节点同步控制均未给出足够依据。",
+    "supported_features": []
+  },
+  "93cc6cc8c6b96dc4d75b6b7c78d7b46972c3efcaab971a41e45a3b909a755c61": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F3"
+    ],
+    "reason": "已读部分支持同步汇总工作者梯度并更新迭代参数。没有由注意力层向领导节点回传结果的证据。",
+    "supported_features": []
+  },
+  "9ce41a39fef22f6858644bcce63acc036a550534fbe752f2c0c59d2ad8385eba": {
+    "grade": "qualified_uncertainty",
+    "reason": "所读章节覆盖分区流程与性能评估，未建立注意力回传、领导者汇总或同步更新的关系。",
+    "supported_features": []
+  },
+  "b3c1f8a414f5179e042d64950bc4e73b97784a4193d847b76b02e097a0957757": {
+    "grade": "accurate_nonfeature",
+    "reason": "方法以训练嵌入的聚类和再平衡为核心。查新点的比较对象用领导者与工作者架构组织分布式训练，差异描述成立。",
+    "supported_features": []
+  },
+  "c141e2e9009964ad681662568722f815fbd09b372474c62a76b0d3596cc5f1cf": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "作者方法支持训练嵌入聚类并再平衡形成分区。图划分和优化更新是否由同一领导者承担，仍缺证据。",
+    "supported_features": []
+  },
+  "c6975180105671d8e3da3d8d1cce2b62dcf284d4786a87fd81dc00e31c985fca": {
+    "grade": "accurate_nonfeature",
+    "reason": "作者贡献集中于运行时边界特征压缩和误差补偿。与查新点所述领导节点协调的训练流程有机制差异。",
+    "supported_features": []
+  },
+  "ce17e7a03026afc63cf517350f5d07854220cd089ee03d69ecc2584ecb13ae53": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "已读引言支持多个工作者算梯度和同步 SGD 汇总更新。无法据此归因图划分或领导节点的各项职责。",
+    "supported_features": []
+  },
+  "e172bc9b41b161bd83f89d5136dbbe11c806cee7474026fd084d9984d3fe8cde": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "两者的可比处是对分区图执行分布式 GNN 训练。跨节点传输边界特征属于该文通信机制，不能外推为领导节点流程。",
+    "supported_features": []
+  },
+  "e74278eb04548f3379482b15dfebff8b32349ac57153196d6acbd8a544d1b8ad": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1",
+      "F3"
+    ],
+    "reason": "材料明确支持工作者梯度的同步累积及优化更新，可对照协调阶段。图摘要与经注意力回传仍未知。",
+    "supported_features": []
+  },
+  "e9ca68d88e2a23549b45ab14c02f13b4622fded406a11e363ea2be81ce537861": {
+    "grade": "submechanism",
+    "partial_features": [
+      "F1"
+    ],
+    "reason": "材料明确将产出的分区用于分布式 GNN 训练，并评价划分成本与训练表现。领导节点职责未获证实。",
+    "supported_features": []
+  },
+  "f8d259a82b04710a898f2ac0e62499b03fd6d10d741cb4172c5ed54feb5ba108": {
+    "grade": "qualified_uncertainty",
+    "partial_features": [
+      "F2"
+    ],
+    "reason": "材料支持构建训练用图分区。对一般小批量训练的介绍无法证明在图摘要上进行小批量或确定子图生成者。",
+    "supported_features": []
+  }
+}

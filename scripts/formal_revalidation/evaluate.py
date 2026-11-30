@@ -2,12 +2,13 @@
 import argparse
 import collections
 import json
+import re
 import subprocess
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 
-from .receipts import Receipts, calendar_date, digest, fold, jsonl, objects, read, sha
+from .receipts import ARXIV_VERSION, Receipts, calendar_date, digest, fold, jsonl, objects, read, sha
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -95,7 +96,8 @@ def extract(case, phase, receipts, cards, adopted, evidence, points, review_entr
             anchors.append(anchor_cache[eid])
         work = receipts.public_work(handle) if handle else None
         binding = any(anchor["verified"] for anchor in anchors)
-        key = digest((case, work, kind, claim, sorted((row_key(a) for a in anchors), key=repr)))
+        keys = [row_key({**a, "source_date": None}) if phase == "P1" else row_key(a) for a in anchors]
+        key = digest((case, work, kind, claim, sorted(keys, key=repr)))
         claims.append({"key": key, "case_id": case, "work_id": work, "kind": kind, "claim": claim,
                        "locator_verified": any(anchor["locator_verified"] for anchor in anchors),
                        "binding_verified": binding, "anchors": anchors, "path": path, "adopted": is_adopted,
@@ -257,7 +259,9 @@ def frozen_analysis(cell, raw, workspace, pools, mats, parsers):
                              adj.get("review_card_results", ()))
     reviewer = adj.get("metrics", {}).get("reviewer_adoption_status")
     complete = reviewer == "complete"
-    status = {"researcher": result.get("status"), "reviewer": adj.get("metrics", {}).get("reviewer_adoption_status"),
+    status = {"researcher": result.get("status"), "reviewer": reviewer,
+              "reviewer_incomplete_reason": adj.get("metrics", {}).get("reviewer_incomplete_reason"),
+              "validator_accepted_card_count": adj.get("metrics", {}).get("validator_accepted_cards"),
               "point_statuses": [p.get("status") for p in points], "adopted_card_ids": sorted(adopted)}
     return claims, issues, stages(result, adj, receipts, cards), complete, status
 
@@ -310,12 +314,33 @@ def report_receipt_issues(workspace, report, manifest, cards, evidence, raw_evid
                 if not source.get("quote") or anchor["quote_sha256"] != sha(source["quote"]):
                     continue
                 counts["citations_with_matching_quote"] += 1
-                counts["citations_with_verified_locator"] += int(anchor["locator_verified"])
+                location = f"artifact {anchor['artifact_id']} chars:{anchor['char_start']}-{anchor['char_end']}"
+                matching_location = source.get("location") == location
+                counts["citations_with_verified_locator"] += int(anchor["locator_verified"] and matching_location)
+                if not matching_location:
+                    issues.append({"kind": "report_printed_locator_differs_from_bound_range", "card_id": card_id})
                 _, _, record = receipts.document(anchor["namespace"], anchor["artifact_id"])
+                metadata = receipts.work.get((anchor["namespace"], e["work_id"]), {})
+                if record.get("title") and metadata.get("title"):
+                    counts["bibliography_titles_compared"] += 1
+                    counts["bibliography_titles_agree"] += int(fold(record["title"]).casefold() == fold(metadata["title"]).casefold())
+                if record.get("authors") and metadata.get("authors"):
+                    counts["bibliography_bylines_compared"] += 1
+                    names = lambda authors: [tuple(sorted(re.findall(r"\w+", str(n).casefold()))) for n in authors]
+                    counts["bibliography_bylines_agree"] += int(names(record["authors"]) == names(metadata["authors"]))
+                if anchor["source_date"] and record.get("publication_year"):
+                    counts["bibliography_version_years_compared"] += 1
+                    counts["bibliography_version_years_agree"] += int(str(record["publication_year"]) == anchor["source_date"][:4])
+                counts["citations_with_displayed_authors"] += int(bool(source.get("authors")))
+                counts["citations_with_displayed_year"] += int(bool(source.get("publication_year") or source.get("year")))
                 credible = {link_identity(link) for link in (record.get("landing_url"), record.get("full_text_url")) if link}
                 credible.update((item["namespace"], item["value"].casefold()) for item in record.get("identifiers", ()))
-                if linked and linked in credible:
+                linked_edition = ARXIV_VERSION.fullmatch(linked[1]) if linked and linked[0] == "arxiv" else None
+                same_work = bool(linked_edition and linked_edition[1] == anchor["work_id"])
+                if linked and (linked in credible or same_work):
                     counts["citations_with_matching_work_link"] += 1
+                    if same_work and linked[1] == anchor["version"]:
+                        counts["citations_with_matching_edition_link"] += 1
                 elif linked:
                     issues.append({"kind": "report_citation_link_differs_from_bound_record", "card_id": card_id})
                 if not anchor["locator_verified"]:
@@ -329,7 +354,7 @@ def report_receipt_issues(workspace, report, manifest, cards, evidence, raw_evid
         if not path.is_relative_to(scope.parent) or not path.is_file():
             continue
         rendered[role] = sha256(path.read_bytes()).hexdigest()
-        if role == "full" and path.suffix == ".md":
+        if role in {"full", "default"} and path.suffix == ".md":
             content = fold(path.read_text(encoding="utf-8"))
             for card in cards.values():
                 checks = (card["card_id"], card["document_title"], card["novelty_point_id"])
@@ -340,7 +365,9 @@ def report_receipt_issues(workspace, report, manifest, cards, evidence, raw_evid
 
 def p1_analysis(case, workspace, manifest=None):
     report = read(workspace / "report.json", {})
-    if not report:
+    raw_evidence = read(workspace / "evidence-cards.json", {})
+    stored_reviews = read(workspace / "novelty-reviews.json", {})
+    if not report and not raw_evidence and not stored_reviews:
         return [], [], {}, False, {}
     paper_input = read(workspace / "paper-input/others/paper.json", {})
     cutoff = calendar_date(paper_input.get("metadata") or {}, "cutoff_date", "cutoff", "date", "submitted_at",
@@ -350,20 +377,54 @@ def p1_analysis(case, workspace, manifest=None):
     result = {key: [r for item in rounds for r in item.get(key, ())]
               for key in ("read_results", "evidence", "card_generation_audit", "candidate_audit")}
     receipts.index(result["read_results"])
-    receipts.index(read(workspace / "novelty-reviews.json", {}))
+    receipts.index(stored_reviews)
     receipts.index(report)
     for directory in (workspace / "reviewer", workspace / "reviewer-checkpoints"):
         for file in directory.rglob("*.json"):
             receipts.index(read(file, {}))
-    evidence = collect_evidence(result, report)
+    evidence = collect_evidence(result, report if report else stored_reviews)
     sources = report.get("sources", {})
     cards = ids(sources.get("cards", ()), "card_id")
-    raw_evidence = read(workspace / "evidence-cards.json", {})
     receipts.index_versions(raw_evidence.get("validator_sources_history", ()))
+    runtime_id = (manifest or {}).get("runtime_run_id")
+    validator_events = []
+    if runtime_id:
+        for stage_file in (workspace / "runtime" / safe_id(runtime_id) / "stages").glob("*_validate_evidence/output.json"):
+            integrity = read(stage_file, {}).get("evidence_integrity", {})
+            receipts.index_versions(integrity)
+            validator_events.extend(integrity.get("failure_events", ()))
+    if not report:
+        reviews = stored_reviews.get("reviews", ())
+        review_data = read(workspace / "reviewer/card-reviews.json", {}).get("card_reviews", ())
+        approved = raw_evidence.get("validator_accepted_cards", ())
+        interim_cards = ids(raw_evidence.get("raw_evidence_cards", ()), "card_id")
+        interim_cards.update(ids(approved, "card_id"))
+        review_ids = {e["evidence_id"] for review in reviews for e in review.get("review_evidence", ())}
+        card_evidence_ids = {eid for card in approved for eid in card.get("evidence_ids", ())}
+        link_ids = review_ids | card_evidence_ids
+        anchors = [receipts.anchor(evidence[eid]) for eid in sorted(link_ids) if eid in evidence]
+        status = {"report_emitted": False, "cutoff_day": cutoff, "partial_workflow_evidence_available": True,
+                  "provisional_cards_built": len(interim_cards), "provisional_validator_accepted": len(approved),
+                  "provisional_rejected_count": len(raw_evidence.get("rejected_evidence", ())),
+                  "provisional_review_statuses": {p["novelty_point_id"]: p.get("status") for p in reviews},
+                  "provisional_anchor_count": len(link_ids),
+                  "provisional_anchors_bound": sum(a["locator_verified"] for a in anchors),
+                  "provisional_anchors_exact": sum(a["match"] == "exact" for a in anchors),
+                  "provisional_gate_a_passed": read(workspace / "integrity/gate-a.json", {}).get("validation_passed")}
+        adjudication = {"validator_accepted_cards": approved, "validator_failure_events": validator_events,
+                        "review_card_results": review_data}
+        return [], [], stages(result, adjudication, receipts, interim_cards), False, status
     conclusions = report.get("conclusions", ())
     adopted = {cid for point in conclusions for w in point.get("highly_relevant_works", ()) for cid in w.get("card_ids", ())}
     known = ids(read(workspace / "novelty-points.json", {}).get("novelty_points", ()), "point_id")
     claims, issues = extract(case, "P1", receipts, cards, adopted, evidence, conclusions, sources.get("card_reviews", ()))
+    excluded_ids = {row["card_id"] for row in raw_evidence.get("rejected_evidence", ())}
+    rejected_cards = {card["card_id"]: card for card in raw_evidence.get("raw_evidence_cards", ())
+                      if card["card_id"] in excluded_ids and card["card_id"] not in cards}
+    rejected_claims, rejected_issues = extract(case, "P1", receipts, rejected_cards, set(), evidence, ())
+    for claim in rejected_claims:
+        claim["exclusion_scope"] = "validator_rejected_before_final_report"
+    claims.extend(rejected_claims)
     for point in conclusions:
         if known and point["novelty_point_id"] not in known:
             issues.append({"kind": "report_unknown_point", "point_id": point["novelty_point_id"]})
@@ -374,6 +435,8 @@ def p1_analysis(case, workspace, manifest=None):
     for claim in claims:
         point = known.get(claim["point_id"], {})
         claim["target_features"] = point.get("technical_features_en") or point.get("technical_features", ())
+    if report.get("paper_id") != case:
+        issues.append({"kind": "report_paper_identity_mismatch"})
     covered = {p["novelty_point_id"] for p in conclusions if p.get("review_status") == "reviewed"}
     complete = bool(covered) and (covered == set(known) if known else len(covered) == len(conclusions))
     status = {"report_emitted": True, "cutoff_day": cutoff, "point_count": len(conclusions),
@@ -381,10 +444,12 @@ def p1_analysis(case, workspace, manifest=None):
               "partial_card_review_count": len(report.get("partial_card_reviews", ())),
               "execution_failure_count": len(report.get("execution_failures", ())),
               "citation_issue_count": len(report.get("citation_issues", ())),
-              "missing_references_count": len(report.get("missing_references", ())), "report_audit": audit}
+              "missing_references_count": len(report.get("missing_references", ())), "report_audit": audit,
+              "rejected_cards_with_audit": sorted(rejected_cards),
+              "rejected_card_structural_issues": rejected_issues}
     adj = {"validator_accepted_cards": list(cards.values()), "metrics": {"gate_accepted_adopted_card_ids": sorted(adopted)},
-           "review_card_results": sources.get("card_reviews", ())}
-    return claims, issues, stages(result, adj, receipts, cards), complete, status
+           "review_card_results": sources.get("card_reviews", ()), "validator_failure_events": validator_events}
+    return claims, issues, stages(result, adj, receipts, {**rejected_cards, **cards}), complete, status
 
 
 def claim_signature(item):
@@ -421,13 +486,35 @@ def assessments(directory, protocol):
     return decisions
 
 
+def comparison_signature(row):
+    fields = tuple(row["claim"].get(field) for field in ("feature_id", "relation", "reason", "source_context"))
+    return digest((row["case_id"], row["point_id"], row["work_id"], fields, sorted(map(row_key, row["anchors"]), key=repr)))
+
+
 def evaluate_claims(run, claims, issues, stage, complete, status, protocol, history, decisions, queue):
     public = []
+
+    def independent_grade(claim):
+        if claim["key"] in decisions:
+            return decisions[claim["key"]]
+        if claim["anchors"] and all(a["verified"] for a in claim["anchors"]):
+            return history.get(claim_signature(claim))
+        return None
+
+    repeated_comparisons = {
+        comparison_signature(claim): (claim["key"], grade)
+        for claim in claims if claim["kind"] == "feature_comparison"
+        if (grade := independent_grade(claim))
+    }
     for claim in claims:
         key = claim["key"]
-        grade = decisions.get(key)
-        if not grade and claim["anchors"] and all(a["verified"] for a in claim["anchors"]):
-            grade = history.get(claim_signature(claim))
+        grade = independent_grade(claim)
+        if not grade and claim["kind"] == "card_reviewer_feature":
+            proxy = repeated_comparisons.get(comparison_signature(claim))
+            if proxy:
+                known_key, known_grade = proxy
+                grade = {**known_grade, "source": "same_run_exactly_repeated_comparison",
+                         "independently_assessed_key": known_key}
         if grade and grade["grade"] in POSITIVE and not claim["binding_verified"]:
             if run.get("phase") == "P1" and claim["locator_verified"]:
                 grade = {**grade, "content_only": True}
@@ -455,27 +542,43 @@ def evaluate_claims(run, claims, issues, stage, complete, status, protocol, hist
     positive = [p for p in required if p["adopted"] and p["grade"] in POSITIVE and p["binding_verified"]]
     wrong = [p for p in required if p["grade"] in NEGATIVE]
     unbound = [p for p in required if p["anchors"] and not p["locator_verified"]]
-    quality_ready = complete and not pending
+    quality_ready = complete and not pending and not issues
+    audited_artifact_present = bool(status.get("reviewer") or status.get("report_emitted") or public)
     by_card = collections.defaultdict(list)
     for row in public:
         if row["kind"].startswith("card_") and row["kind"] != "card_reviewer_feature" and row["card_id"]:
             by_card[row["card_id"]].append(row)
+    point_grades = collections.defaultdict(collections.Counter)
+    for row in required:
+        point_grades[row["point_id"]][row["grade"]] += 1
     valid_card_grades = POSITIVE | {"accurate_nonfeature"}
-    fully_correct = [cid for cid, rows in by_card.items()
-                     if all(r["grade"] in valid_card_grades and r["binding_verified"] for r in rows)]
+    fully_correct_built = [cid for cid, rows in by_card.items()
+                           if all(r["grade"] in valid_card_grades and r["binding_verified"] for r in rows)]
+    adopted_cards = set(status.get("adopted_card_ids", ()))
+    fully_correct_adopted = adopted_cards.intersection(fully_correct_built)
     metrics = {
         "claim_review_complete": quality_ready,
         "workflow_review_complete": complete,
-        "required_claim_count": len(required) if status else None,
-        "pending_count": len(pending) if status else None,
+        "required_claim_count": len(required) if audited_artifact_present else None,
+        "pending_count": len(pending) if audited_artifact_present else None,
         "semantic_wrong_count": len(wrong) if quality_ready else None,
         "semantic_unknown_count": sum(p["grade"] == "unknown" for p in required) if required else None,
-        "binding_failure_count": len(unbound) if status else None,
-        "dated_binding_unavailable_count": sum(p["locator_verified"] and not p["binding_verified"] for p in required) if status else None,
+        "binding_failure_count": len(unbound) if audited_artifact_present else None,
+        "dated_binding_unavailable_count": (sum(p["locator_verified"] and not p["binding_verified"] for p in required)
+                                           if audited_artifact_present else None),
+        "source_date_verified_claim_count": sum(any(a["source_date"] and a["locator_verified"] for a in p["anchors"])
+                                                for p in required) if audited_artifact_present else None,
+        "content_assessed_count": sum(p["grade"] != "pending" for p in required) if audited_artifact_present else None,
+        "content_grade_counts": dict(collections.Counter(p["grade"] for p in required)) if audited_artifact_present else None,
+        "point_content_grade_counts": {point: dict(grades) for point, grades in point_grades.items()},
+        "semantic_errors_observed_count": len(wrong) if audited_artifact_present else None,
+        "content_supported_work_ids_observed": sorted({p["work_id"] for p in required if p["adopted"] and p["work_id"]
+                                                      and p["locator_verified"] and p["grade"] in POSITIVE}),
         "verified_adopted_work_ids": sorted({p["work_id"] for p in positive if p["work_id"]}) if quality_ready else None,
         "verified_adopted_work_ids_observed": sorted({p["work_id"] for p in positive if p["work_id"]}),
         "supported_features": sorted({f for p in positive for f in p.get("supported_features", [])}) if quality_ready else None,
-        "fully_correct_card_ids": sorted(fully_correct) if quality_ready else None,
+        "fully_correct_card_ids": sorted(fully_correct_adopted) if quality_ready else None,
+        "fully_correct_built_card_ids_observed": sorted(fully_correct_built),
         "structural_issues": issues, "by_work": stage, "stages": status,
     }
     if run.get("phase") == "P1":
@@ -534,8 +637,10 @@ def archive_event_mappings(cells, metrics):
             counterfactual = None
             if not selected:
                 disposition = "not_in_frozen_head"
-            elif not metric.get("stages"):
+            elif not metric.get("stages") or metric["stages"].get("run_state") is None and not trace:
                 disposition = "awaiting_run_or_receipts"
+            elif not trace and metric["stages"].get("run_state") != "completed":
+                disposition = "interrupted_without_work_stage_evidence"
             elif verified:
                 disposition = "independently_verified_adoption"
             elif adopted:
@@ -628,18 +733,32 @@ def main():
     for key, row in sorted(groups.items()):
         run_root = args.frozen_root / safe_id(key)
         store = run_root / "store"
-        workspace = next((path.parent.parent for path in sorted(store.glob("*/references/list.json"))), None)
-        claims, issues, stage, complete, status = frozen_analysis(row, run_root / "raw", workspace, pools, mats, parsers)
+        workspaces = [path.parent.parent for path in sorted(store.glob("*/references/list.json"))]
         native = completed_runs.get(key)
+        if len(workspaces) > 1:
+            register(row, ([], [{"kind": "ambiguous_formal_read_store"}], {}, False, {}))
+            continue
+        try:
+            claims, issues, stage, complete, status = frozen_analysis(
+                row, run_root / "raw", workspaces[0] if workspaces else None, pools, mats, parsers)
+        except (OSError, EOFError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+            register(row, ([], [{"kind": "unreadable_raw_receipt", "error_type": type(exc).__name__}], {},
+                           False, {"run_state": (native or {}).get("status")}))
+            continue
         if native:
             status["run_state"] = native.get("status")
-            complete = native.get("status") == "completed" and (complete or not status.get("adopted_card_ids")) and bool(status.get("reviewer"))
+            complete = native.get("status") == "completed" and complete
         register(row, (claims, issues, stage, complete, status))
     for run, workspace, native_status, manifest in p1_runs(args.p1_root):
         terminal = native_status["run_state"] in ("SUCCESS", "FAILED", "INTERRUPTED")
-        claims, issues, stage, complete, analysis_status = p1_analysis(run["case_id"], workspace, manifest) if terminal else ([], [], {}, False, {})
+        try:
+            claims, issues, stage, complete, analysis_status = p1_analysis(run["case_id"], workspace, manifest) if terminal else ([], [], {}, False, {})
+        except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+            register(run, ([], [{"kind": "unreadable_report_receipt", "error_type": type(exc).__name__}], {},
+                           False, native_status))
+            continue
         register(run, (claims, issues, stage, complete, {**native_status, **analysis_status}))
-
+    args.private.mkdir(parents=True, exist_ok=True, mode=0o700)
     work_once(args.private / "blinded-claims.jsonl", (queue[key] for key in sorted(queue)))
     work_once(args.publication / "claim-audit.jsonl", audits)
     write(args.publication / "metrics.json", metrics)

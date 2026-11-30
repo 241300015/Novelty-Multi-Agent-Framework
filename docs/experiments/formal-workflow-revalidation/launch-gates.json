@@ -1,7 +1,7 @@
 {
   "P2": {
-    "pilot": false,
-    "repeat1": false,
+    "pilot": true,
+    "repeat1": true,
     "repeat2": false
   },
   "P2_max_model_calls": 400,
@@ -9,7 +9,30 @@
     "subset": false
   },
   "P3_max_model_calls": 400,
-  "events": [],
+  "events": [
+    {
+      "at": "2026-11-30T02:54:48.225176+00:00",
+      "basis": "MF verified exact source and formal report. MG initial Validator/Reviewer succeeded, but the live supplement Planner failed English-language schema and there was no report. P2 exercises those downstream components and a frozen verified v1 corpus without invoking that Planner. Actual P1 arXiv exact-version traffic was observed. Springer is not a stage gate per user.",
+      "batch": "pilot",
+      "decision": "opened",
+      "p1": {
+        "formal_complete": "p1-mf-03",
+        "initial_auth_failed": [
+          "p1-mf-01",
+          "p1-mf-02"
+        ],
+        "supplement_draft_language_failed": "p1-mg-01"
+      },
+      "phase": "P2"
+    },
+    {
+      "at": "2026-11-30T03:06:10.386773+00:00",
+      "basis": "All six registered ViT pilot units finished with actual Luna responses, scoped route and quote schemas, and dated v1 metadata in the frozen K prefix. Physical dispatches within uniform cap and private receipts reconcile. Pilot counts as first repeat.",
+      "batch": "repeat1",
+      "decision": "opened",
+      "phase": "P2"
+    }
+  ],
   "frozen_sha256": {
     "cells.jsonl": "a06b75f6eb1398badc652c5fbaa93e00996197630116137af9c3687678d85879",
     "frozen-manifest.json": "7329a8009be9285e8349a7e9b4f99dd6b324beff4a0f7b01a222565b4d7f4004"

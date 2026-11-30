@@ -1,0 +1,33 @@
+{
+  "checked_at_utc": "2026-11-30T03:40:28.482476+00:00",
+  "classification": "Deterministic frozen request/deployment format incompatibility, distinct from context pressure.",
+  "evaluation_scope": "No credential or endpoint included. No additional model generations, schema retries or deployment changes for this diagnosis.",
+  "http_status": 500,
+  "implementation": {
+    "adapter_forwards_schema": "https://github.com/ollama/ollama/blob/v0.24.0/openai/openai.go#L573-L582",
+    "converter_error_maps_to_provider_message_before_runner_dispatch": "https://github.com/ollama/ollama/blob/v0.24.0/llm/server.go#L1468-L1488",
+    "parser_requires_explicit_anchors": "https://github.com/ollama/ollama/blob/v0.24.0/llama/llama.cpp/common/json-schema-to-grammar.cpp#L319-L325"
+  },
+  "method": "Read-only inspection of existing P3 request and failure receipts, and pinned Ollama 0.24.0 source.",
+  "model_role": "researcher",
+  "observed_occurrences_in_snapshot": 8,
+  "provider_error_category": "invalid JSON schema in format",
+  "unchanged_frozen_schema_can_use_existing_deployment": false,
+  "wire_format": {
+    "failing_keyword_path": [
+      "properties",
+      "no_evidence_reason",
+      "anyOf",
+      0,
+      "pattern"
+    ],
+    "name": "research_card_selection",
+    "pattern": "\\S",
+    "size_characters_observed": [
+      3476,
+      6380
+    ],
+    "strict": true,
+    "type": "json_schema"
+  }
+}

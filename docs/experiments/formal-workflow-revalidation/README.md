@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | P1 | 两份完整 PaperInput，通过正式 CLI 运行 Luna，验证 arXiv、Springer 的真实查询及按标识调度的身份核验 | [完整工作流](full-workflow/) |
 | P2 | 四案例、A/FB4、K 4/8/16、两次独立重复。用 Luna 运行正式下游并回放已归档的检索及历史材料 | [冻结候选复验](return-count/) |
-| P3 | 六个固定条件，各两次重复。在同样的材料边界内比较本地 Qwen；本地上下文能力单独记录 | [本地模型](qwen/) |
+| P3 | 六个固定条件，各两次重复。在同样的材料边界内比较实验室 Qwen，使用 8000 SSH 转发接口 | [实验室对照](qwen/lab-8000-v1/)  |
 
 [主报告](REPORT.md) 汇总完成、技术部分结果及缺测。[逐运行表](results.csv) 保留全部名义单元。[配对表](comparisons.csv) 保留两端阶段状态、实际候选数、可验证的有效作品增量和成本。[独立复核](evaluation/) 按运行与作品记录主张、历史问题和阅读链。
 
@@ -47,7 +47,7 @@ python3 -m scripts.formal_revalidation.p1 run --sample mf \
 
 P1 同时只执行一个样例。MF 的恢复编号是 `--attempt 2` 与 `--attempt 3`，每次需要已有明确终态和技术或测量理由。MG 运行编号固定为首次执行。两份正式样例总计至多四个物理运行，每次使用新工作区和新运行编号，已存在的工作区保持原样。
 
-P2 加载专用于正式 Luna 的本地认证配置。若进程已有 `OPENAI_API_KEY`，运行器沿用该值，因此请检查该进程当前的来源。每一批在验收门开启后按以下顺序派发。
+P2 加载专用于正式 Luna 的本地认证配置。显式设置的 `NOVELTY_FORMAL_ENV_FILE` 优先于进程中的 OpenAI 配置。每一批在验收门开启后按以下顺序派发。
 
 ```sh
 export NOVELTY_FORMAL_ENV_FILE=/path/to/openai.env
@@ -56,13 +56,6 @@ python3 -m scripts.formal_revalidation.schedule P2 repeat1
 python3 -m scripts.formal_revalidation.schedule P2 repeat2
 ```
 
-P2 完成和对账后，按 [本地预检](QWEN-PREFLIGHT.md) 记录的部署配置执行 P3。以下地址和模型名须与该预检一致。
+[Reviewer 增额重跑](raised-budget-v1/) 使用独立清单与账本。完成 P2 和对账后，P3 走 [实验室 8000 入口](qwen/lab-8000-v1/)。实验室端点通过现有 SSH 隧道提供 vLLM，固定使用 `qwen2.5-7b-instruct`。原工作站对照收入 [历史分支记录](qwen/compatibility-v1/STOPPED.md)。
 
-```sh
-export NOVELTY_QWEN_BASE_URL=http://127.0.0.1:11434/v1
-export NOVELTY_FORMAL_QWEN_ENDPOINT=http://127.0.0.1:11434/v1/chat/completions
-export NOVELTY_FORMAL_QWEN_MODEL=novelty-qwen3:8b-ctx8k
-python3 -m scripts.formal_revalidation.schedule P3 subset
-```
-
-这些命令会实际消耗远端用量或本地算力。归档按物理编号关联唯一的运行终态和各次派发。公开复算重用归档记录。
+这些命令会实际调用远端服务。归档按物理编号关联运行终态和各次派发。公开复算读已有记录。

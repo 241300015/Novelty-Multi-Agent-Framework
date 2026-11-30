@@ -1,6 +1,8 @@
-# P3 本地 Qwen 部署预检
+# 已退役的 P3 工作站 Ollama 预检
 
-P3 锁定 WSL Ubuntu 24.04.4 LTS 中现有的 Ollama 0.24.0 和 `novelty-qwen3:8b-ctx8k`。模型是 Qwen3 8.2B、GGUF Q4_K_M，模型摘要为 `e737aff7b8d457961517eb4895c0c1c597867d943a7f8dc82965eb826de324b8`。系统识别到 NVIDIA GeForce RTX 4060 Laptop GPU，显存 8188 MiB。只读检查时 Ollama 没有已加载的模型，实际推理时的 GPU 驻留比例、峰值显存和吞吐量由运行记录另行测量。部署标识和 HTTP 状态见 [只读预检记录](qwen-preflight.json)。
+现行 P3 使用 [实验室 8000](qwen/lab-8000-v1/)。以下内容保留原始工作站运行条件和回执。
+
+原工作站条件锁定 WSL Ubuntu 24.04.4 LTS 中现有的 Ollama 0.24.0 和 `novelty-qwen3:8b-ctx8k`。模型是 Qwen3 8.2B、GGUF Q4_K_M，模型摘要为 `e737aff7b8d457961517eb4895c0c1c597867d943a7f8dc82965eb826de324b8`。系统识别到 NVIDIA GeForce RTX 4060 Laptop GPU，显存 8188 MiB。只读检查时 Ollama 没有已加载的模型，实际推理时的 GPU 驻留比例、峰值显存和吞吐量由运行记录另行测量。部署标识和 HTTP 状态见 [只读预检记录](qwen-preflight.json)。
 
 上一轮本地 Planner 基准记录使用 `qwen2.5-7b-instruct`。旧部署的模型列表预检超时，P3 使用当前可访问的 Qwen3，跨轮次分析需记录这一模型与部署差异。[历史基准方法](../planner-group-ablation/model-methods.md)
 

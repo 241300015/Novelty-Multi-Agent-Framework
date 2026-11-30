@@ -555,6 +555,14 @@ def render(summary, rows, pairs, findings):
         paragraphs.append(display_row((phase, stage["planned_nominal_minimum"], stage["nominal_mapped"],
             stage["physical_selected"], stage["recorded_attempts"], stage["physical_statuses"],
             stage["complete_review_runs"], stage["verified_run_work_pairs"], stage["verified_unique_case_work_pairs"])))
+    lab = summary.get("qwen_lab_8000")
+    if lab:
+        paragraphs.extend([
+            "",
+            f'原 P3 工作站记录见上表。实验室 8000 对照另登记 {lab["nominal_runs"]} 个单元，'
+            f'物理状态为 {present(lab["physical_statuses"])}，有 {lab["verified_served_token_counts"]} 条生成响应'
+            '通过派发前精确分词与返回用量核对。[实验室结果](qwen/lab-8000-v1/)',
+        ])
     paragraphs.extend(["", "## P1 完整工作流与报告", ""])
     if not full:
         paragraphs.append("尚无已登记的 P1 样例。")
@@ -599,7 +607,7 @@ def render(summary, rows, pairs, findings):
                 paragraphs.extend(["", f"- `{row['physical_run_id']}` {'，'.join(fields)}。"])
     paragraphs.extend(["", "逐阶段回执、双 Provider 覆盖、身份核验及引用审计见 [完整工作流索引](full-workflow/) 和 [逐运行表](results.csv)。"
                       "只在确有独立证据时给出报告可信度判断。"])
-    paragraphs.extend(["", "## P2 冻结候选与 P3 本地模型", ""])
+    paragraphs.extend(["", "## P2 冻结候选与 P3 模型对照", ""])
     if not pair_counts:
         paragraphs.append("尚未形成可统计的名义配对。")
     else:
@@ -798,8 +806,73 @@ def isolate_phases(root, rows, pairs, summary):
                                "- [冻结清单](../frozen-manifest.json) 说明已归档的候选排序、原件修订与缺件，"
                                "本阶段的发现及论文材料均来自该固定范围。"])
         if phase == "P3":
-            stage_text.append("- [已部署模型及本地端口预检](../QWEN-PREFLIGHT.md) 记录权重、窗口和离线协议检查。")
+            stage_text.extend([
+                "- [实验室 8000](lab-8000-v1/) 是现行模型对照。",
+                "- 当前目录运行表保留原工作站条件。[工作站预检](../QWEN-PREFLIGHT.md) · [中断与归档](compatibility-v1/STOPPED.md)",
+            ])
         write(folder / "README.md", "\n".join(stage_text) + "\n")
+
+
+def qwen_variant(root, baseline, variant):
+    study = root / "qwen" / variant
+    manifest = read(study / "manifest.json")
+    if manifest is None:
+        return None
+    rows, _, calls = assemble(study)
+    by_run = group(calls, "physical_run_id")
+    originals = index(baseline, "nominal_cell_id")
+    register = index(lines(study / "cells.jsonl"), "nominal_cell_id")
+    luna = {match_key(row): row for row in baseline if row["phase"] == "P2"}
+    proof = {item["fingerprint"]: item["material_permissions_sha256"]
+             for item in manifest["boundary_proofs"]}
+    pairs = []
+    for row in rows:
+        cell = register[row["nominal_cell_id"]]
+        old = originals[cell["baseline_nominal_cell_id"]]
+        remote = luna[match_key(row)]
+        row["compatibility_protocol"] = cell["compatibility_protocol"]
+        row["original_p3_physical_run_id"] = old["physical_run_id"]
+        row["material_fingerprint"] = proof[row["input_fingerprint"]]
+        if (row["selected_ids"] != old["selected_ids"] or row["selected_ids"] != remote["selected_ids"]
+                or row["material_fingerprint"] != old["material_fingerprint"]
+                or row["material_fingerprint"] != remote["material_fingerprint"]
+                or old["input_fingerprint"] != cell["baseline_input_fingerprint"]):
+            raise ValueError("Local compatibility recovery changed the frozen model comparison input")
+        sent = [receipt for receipt in by_run.get(row["physical_run_id"], ())
+                if receipt.get("transport_invoked") is True]
+        verified = sum(
+            (admission := receipt.get("context_admission") or {}).get("exact") is True
+            and admission.get("effective_context_window") == manifest.get("expected_context_window")
+            and admission.get("input_tokens") is not None
+            and admission["input_tokens"] == receipt.get("input_tokens")
+            and any(mark.get("event") == "CONTEXT_MEASUREMENT_VERIFIED"
+                    for mark in receipt.get("milestones", ()))
+            for receipt in sent
+        )
+        row["verified_served_token_counts"] = verified
+        row["all_dispatched_served_token_counts_verified"] = bool(sent) and verified == len(sent)
+        comparison = pair_row("model", remote, row)
+        comparison["comparison_scope"] = (
+            "observed_lab_deployments_with_exact_token_counts"
+            if row["all_dispatched_served_token_counts_verified"]
+            else "observed_deployments_token_integrity_unverified_or_partial"
+        )
+        if comparison["comparison_status"] == "complete_pair":
+            comparison["comparison_status"] = "observed_deployment_pair"
+        pairs.append(comparison)
+    append_efficiency(rows)
+    csv_write(study / "results.csv", rows, CORE_FIELDS)
+    csv_write(study / "comparisons.csv", pairs, PAIR_FIELDS)
+    return {
+        "nominal_runs": len(rows),
+        "physical_statuses": dict(Counter(row["status"] for row in {r["physical_run_id"]: r for r in rows}.values())),
+        "comparison_statuses": dict(Counter(row["comparison_status"] for row in pairs)),
+        "verified_served_token_counts": sum(row["verified_served_token_counts"] for row in rows),
+        "runs_with_all_served_token_counts_verified": sum(
+            row["all_dispatched_served_token_counts_verified"] for row in rows
+        ),
+        "real_usage": read(study / "budget-reconciliation.json", {}).get("total"),
+    }
 
 
 def generate(root):
@@ -808,6 +881,10 @@ def generate(root):
     pairs = compare(rows, reference)
     append_efficiency(rows)
     summary, usage = summarize(root, rows, runs, calls, pairs)
+    for key, variant in (("qwen_compatibility", "compatibility-v1"), ("qwen_lab_8000", "lab-8000-v1")):
+        outcome = qwen_variant(root, rows, variant)
+        if outcome is not None:
+            summary[key] = outcome
     csv_write(root / "results.csv", rows, CORE_FIELDS)
     csv_write(root / "comparisons.csv", pairs, PAIR_FIELDS)
     csv_write(root / "usage-by-stage.csv", usage, ("study_phase", "model", "stage", "calls_dispatched"))

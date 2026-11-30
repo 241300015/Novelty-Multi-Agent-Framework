@@ -1,0 +1,111 @@
+{
+  "models": {
+    "gpt-6-luna": {
+      "provider": "openai_compatible",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-6-luna",
+      "api_key_env": "OPENAI_API_KEY",
+      "context_window": 1050000,
+      "timeout_seconds": 120,
+      "supported_params": [
+        "reasoning_effort",
+        "service_tier"
+      ],
+      "capabilities": {
+        "tool_calling": true,
+        "json_object": true,
+        "vision": true,
+        "tool_choices": [
+          "auto",
+          "none"
+        ],
+        "evidence": {
+          "tools": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+          "json": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+          "vision": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+          "choice:auto": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+          "choice:none": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)"
+        }
+      }
+    }
+  },
+  "project": {
+    "processing": {
+      "llm_model": "gpt-6-luna",
+      "ocr_model": "gpt-6-luna",
+      "ocr_fallback_enabled": false
+    },
+    "runtime_debug": {
+      "max_model_calls": 630,
+      "max_physical_provider_requests": 48,
+      "llm_pricing_path": "backend/src/novelty_agent_framework/config/llm_pricing.json",
+      "archive_root": "outputs/formal-workflow-revalidation/p1/runtime",
+      "provider_request_limits_by_stage": {
+        "run_research_task": 48,
+        "validate_evidence": 120
+      }
+    },
+    "workflow": {
+      "metadata_verification_enabled": true,
+      "metadata_sources": null
+    }
+  },
+  "researcher": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    },
+    "harness": {
+      "max_turns": 144,
+      "max_total_tool_calls": 90,
+      "per_tool_limits": {
+        "database_search": 12,
+        "reader": 78
+      }
+    },
+    "tools": {
+      "database_search": {
+        "candidate_limit_per_task": 8,
+        "per_query_limit": 8,
+        "providers": {
+          "arxiv": {
+            "enabled": true
+          },
+          "springer": {
+            "enabled": true
+          },
+          "null_catalog": {
+            "enabled": false
+          }
+        }
+      },
+      "reader": {
+        "max_total_read_chars": 576000
+      }
+    }
+  },
+  "reviewer": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  },
+  "search_planner": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  },
+  "coordinator": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  },
+  "point_extractor": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  }
+}

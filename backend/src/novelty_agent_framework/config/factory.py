@@ -51,6 +51,7 @@ from ..tools.database_search.factory import (
     build_source_registry as build_database_source_registry,
     build_structured_source_retrieval_tool as build_database_structured_tool,
 )
+from ..tools.metadata_retrieval import validate_metadata_sources
 from ..persistence import ReferenceStore, SubjectReferenceStore
 from ..workflows import (
     NoveltyWorkflow,
@@ -287,6 +288,7 @@ def build_workflow(
         load_config(config_path) if config is None else copy.deepcopy(dict(config))
     )
     _apply_env_overrides(raw)
+    metadata_sources = validate_metadata_sources(raw.get("workflow", {}).get("metadata_sources"))
     timeout_origins = {}
     for alias, model in raw.get("models", {}).items():
         if model.get("timeout_seconds") is None:
@@ -498,6 +500,7 @@ def build_workflow(
         config=NoveltyWorkflowConfig(
             max_rounds=int(workflow_cfg.get("max_rounds", 2)),
             metadata_verification_enabled=workflow_cfg.get("metadata_verification_enabled", True),
+            metadata_sources=metadata_sources,
             recovery_provider_order=tuple(workflow_cfg.get("recovery_provider_order", [])),
             max_concurrency=int(workflow_cfg.get("max_concurrency", 4)),
             min_final_evidence_cards_per_point=int(
@@ -765,6 +768,7 @@ def _build_workflow_from_application_config(
         config=NoveltyWorkflowConfig(
             max_rounds=workflow.max_rounds,
             metadata_verification_enabled=workflow.metadata_verification_enabled,
+            metadata_sources=workflow.metadata_sources,
             recovery_provider_order=tuple(workflow.recovery_provider_order),
             max_concurrency=workflow.max_concurrency,
             min_final_evidence_cards_per_point=(

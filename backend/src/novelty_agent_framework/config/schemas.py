@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator
 
 
 class ConfigModel(BaseModel):
@@ -263,12 +263,20 @@ class CorsConfig(ConfigModel):
 class WorkflowConfig(ConfigModel):
     recovery_provider_order: list[str] = Field(default_factory=list)
     metadata_verification_enabled: bool = True
+    metadata_sources: dict[str, dict[str, Any]] | None = None
     max_rounds: int = Field(gt=0)
     max_concurrency: int = Field(gt=0)
     min_final_evidence_cards_per_point: int = Field(ge=1)
     research_languages: list[Literal["en", "zh"]] = Field(
         default_factory=lambda: ["en"], min_length=1
     )
+
+    @field_validator("metadata_sources")
+    @classmethod
+    def valid_metadata_sources(cls, sources: dict[str, dict[str, Any]] | None):
+        from ..tools.metadata_retrieval import validate_metadata_sources
+
+        return validate_metadata_sources(sources)
 
 
 class RuntimeDebugSettingsConfig(ConfigModel):

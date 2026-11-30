@@ -18,6 +18,31 @@ _FIELDS = (
     "doi", "title", "authors", "year", "url", "publisher", "venue", "volume", "issue",
     "resource_type", "abstract", "pages", "page_count",
 )
+DEFAULT_METADATA_SOURCE_IDS = ("doi_org", "crossref", "datacite", "arxiv")
+
+
+def validate_metadata_sources(
+    sources: Mapping[str, Mapping[str, Any]] | None,
+) -> Mapping[str, Mapping[str, Any]] | None:
+    """Validate the final enabled-source map without constructing any clients."""
+    if sources is None:
+        return None
+    if not isinstance(sources, Mapping):
+        raise ValueError("metadata_sources must be a mapping or null")
+    has_enabled_source = False
+    for name, options in sources.items():
+        if not isinstance(name, str) or not isinstance(options, Mapping):
+            raise ValueError("metadata_sources entries must map source names to option mappings")
+        enabled = options.get("enabled", False)
+        if type(enabled) is not bool:
+            raise ValueError(f"metadata_sources.{name}.enabled must be a boolean")
+        if enabled:
+            if name not in DEFAULT_METADATA_SOURCE_IDS:
+                raise ValueError(f"{name} has no metadata retrieval capability")
+            has_enabled_source = True
+    if not has_enabled_source:
+        raise ValueError("metadata_sources must enable at least one metadata source")
+    return sources
 
 
 def _value_key(value):
@@ -126,18 +151,21 @@ def assemble_metadata_cards(results: Sequence[ProviderMetadataResult]) -> tuple[
 
 
 class MetadataRetrievalService:
-    """All configured providers return separately; this service never verifies a work.
+    """Keep queried sources separate and leave verification to Validator.
 
-    Each call performs at most one lookup/search per provider, with a bounded
-    first page. No result cache, candidate selection, enrichment recursion, or
-    extra retry layer. Provider transport policy owns physical request retries.
+    Each call invokes an applicable provider at most once. Configured services
+    try bound arXiv editions first for queries
+    without a DOI; other sources remain available when the exact lookup misses
+    or fails. Provider transport policy owns physical request retries.
     """
 
-    def __init__(self, providers: Sequence[MetadataRetrievalTool], *, owns_providers: bool = False):
+    def __init__(self, providers: Sequence[MetadataRetrievalTool], *, owns_providers: bool = False,
+                 prefer_exact_arxiv: bool = False):
         self.providers = tuple(providers)
         if not self.providers or len({p.source_id for p in self.providers}) != len(self.providers):
             raise ValueError("metadata providers must be nonempty and have unique source IDs")
         self._owns_providers = owns_providers
+        self._prefer_exact_arxiv = prefer_exact_arxiv
         self._closed = False
 
     def retrieve(self, query: MetadataQuery) -> MetadataRetrievalResult:
@@ -145,8 +173,12 @@ class MetadataRetrievalService:
             raise RuntimeError("metadata retrieval service is closed")
         if query.doi:
             normalize_doi(query.doi)
+        try_exact_arxiv = (self._prefer_exact_arxiv and not query.doi
+                           and query.arxiv_id is not None and query.arxiv_version is not None)
+        providers = (sorted(self.providers, key=lambda provider: provider.source_id != "arxiv")
+                     if try_exact_arxiv else self.providers)
         results = []
-        for provider in self.providers:
+        for provider in providers:
             try:
                 result = provider.retrieve(query)
                 if (not isinstance(result, ProviderMetadataResult) or result.source_id != provider.source_id
@@ -158,6 +190,10 @@ class MetadataRetrievalService:
                     if record.doi:
                         normalize_doi(record.doi)
                 results.append(result)
+                if try_exact_arxiv and provider.source_id == "arxiv" and result.status == "found":
+                    # Return the independent exact-edition record, even if Validator
+                    # finds a conflict. Other sources have not been queried.
+                    break
             except Exception as exc:
                 # An isolated provider failure cannot erase other providers' facts.
                 # Do not serialize exception strings, which can expose custom client credentials.
@@ -206,9 +242,9 @@ def build_metadata_retrieval_service(
     """Use the existing source registry, separate from topical database_search."""
     from .database_search import build_source_registry
 
-    config = sources if sources is not None else {
-        name: {"enabled": True} for name in ("doi_org", "crossref", "datacite")
-    }
+    config = validate_metadata_sources(sources)
+    if config is None:
+        config = {name: {"enabled": True} for name in DEFAULT_METADATA_SOURCE_IDS}
     registry = build_source_registry()
     tools = []
     try:
@@ -219,7 +255,7 @@ def build_metadata_retrieval_service(
             if source.metadata_retrieval_tool is None:
                 raise ValueError(f"{name} has no metadata retrieval capability")
             tools.append(source.metadata_retrieval_tool)
-        return MetadataRetrievalService(tools, owns_providers=True)
+        return MetadataRetrievalService(tools, owns_providers=True, prefer_exact_arxiv=True)
     except Exception:
         for tool in tools:
             try:

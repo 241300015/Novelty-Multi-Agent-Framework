@@ -645,7 +645,7 @@ class ArxivWebSession:
         self._emit("circuit_transition", operation, previous_state=previous, circuit_state=state)
 
     def get(self, url: str, *, params: Mapping[str, Any] | None = None,
-            max_bytes: int | None = None, on_attempt=None) -> httpx.Response:
+            max_bytes: int | None = None, on_attempt=None, follow_redirects: bool = True) -> httpx.Response:
         operation = "search" if "/search" in url else "metadata" if "/abs/" in url else "full_text"
         logical_id = uuid.uuid4().hex
         self._emit("logical_request", operation, logical_request_id=logical_id)
@@ -655,6 +655,8 @@ class ArxivWebSession:
                                          logical_id=logical_id, operation=operation, max_bytes=max_bytes, on_attempt=on_attempt)
             if not response.is_redirect:
                 return response
+            if not follow_redirects:
+                raise ArxivWebChannelError("arXiv redirected a pinned edition request")
             location = response.headers.get("Location")
             target = urljoin(url, location) if location else ""
             if redirect == 5 or urlsplit(target).hostname != "arxiv.org" or urlsplit(target).scheme != "https":
@@ -1114,7 +1116,7 @@ class ArxivEditionMetadataTool:
             return ProviderMetadataResult(self.source_id, query, "unsupported", self.coverage)
         target = f"{ARXIV_WEB_ABS_URL}{query.arxiv_id}v{query.arxiv_version}"
         try:
-            response = self._session.get(target, max_bytes=2 * 1024 * 1024)
+            response = self._session.get(target, max_bytes=2 * 1024 * 1024, follow_redirects=False)
         except ArxivWebNotFoundError:
             return ProviderMetadataResult(self.source_id, query, "not_found", self.coverage, http_status=404)
         page = lxml_html.fromstring(response.text)

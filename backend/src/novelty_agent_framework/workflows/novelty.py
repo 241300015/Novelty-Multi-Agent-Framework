@@ -1356,6 +1356,8 @@ class NoveltyWorkflow:
                     ),
                     "candidate_limit_per_task": self.config.candidate_limit_per_task,
                     "recovery_provider_order": list(self.config.recovery_provider_order),
+                    "metadata_verification_enabled": self.config.metadata_verification_enabled,
+                    "metadata_sources": self.config.metadata_sources,
                 }
             },
             model_provider=getattr(profile, "provider", None),
@@ -1367,14 +1369,16 @@ class NoveltyWorkflow:
         progress_token = _progress_callback.set(progress_callback)
         owned_metadata = None
         validator_token = None
+        metadata_source_ids: list[str] = []
         try:
             run_validator = self.services.validator
             if self.services.validator is None:
                 if self.config.metadata_verification_enabled:
                     try:
                         from ..tools.metadata_retrieval import build_metadata_retrieval_service
-                        owned_metadata = build_metadata_retrieval_service()
+                        owned_metadata = build_metadata_retrieval_service(self.config.metadata_sources)
                         run_validator = DefaultEvidenceValidator(metadata_retrieval=owned_metadata)
+                        metadata_source_ids = [provider.source_id for provider in owned_metadata.providers]
                     except Exception as exc:
                         category = ("invalid_configuration" if isinstance(exc, ValueError)
                                     else "dependency_missing" if isinstance(exc, ImportError)
@@ -1395,9 +1399,10 @@ class NoveltyWorkflow:
             _atomic_write_json(startup_directory / "metadata-service-startup.json", {
                 "schema_version": 1, "run_id": run_id,
                 "mode": ("provided_validator" if self.services.validator is not None
-                         else "external" if owned_metadata is not None else "local"),
+                         else "external" if metadata_source_ids else "local"),
+                "source_ids": metadata_source_ids,
                 "unavailable_reason": getattr(run_validator, "metadata_unavailable_reason", None)
-                    if owned_metadata is None and self.services.validator is None else None,
+                    if not metadata_source_ids and self.services.validator is None else None,
                 "error_type": getattr(run_validator, "metadata_startup_error_type", None),
                 "error_category": getattr(run_validator, "metadata_startup_error_category", None),
                 "error_detail": getattr(run_validator, "metadata_startup_error_detail", None),

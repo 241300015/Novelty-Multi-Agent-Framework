@@ -1,6 +1,8 @@
 """Offline tests for the configured workflow boundary and service ownership."""
 import asyncio
 from dataclasses import replace
+import json
+from pathlib import Path
 import socket
 
 import pytest
@@ -52,20 +54,38 @@ class FakeProvider:
         self.closed = True
 
 
+def startup_record(workflow, paper_id="paper-test"):
+    path = Path("outputs") / paper_id / "recovery" / workflow.last_runtime_run_id
+    return json.loads((path / "metadata-service-startup.json").read_text(encoding="utf-8"))
+
+
 def test_real_workflow_entry_enables_service_and_closes_on_each_run(monkeypatch):
     from novelty_agent_framework.tools import metadata_retrieval
     providers = []
-    def create():
+    configured = {"arxiv": {"enabled": True, "api_token": "unpersisted-example-secret"}}
+    def create(sources):
+        assert sources == configured
         item = FakeProvider()
         providers.append(item)
         return MetadataRetrievalService([item], owns_providers=True)
     monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service", create)
-    workflow, _ = build_workflow(researcher=CompleteResearcher(), max_rounds=1)
+    workflow, _ = build_workflow(researcher=CompleteResearcher(), max_rounds=1, metadata_sources=configured)
     result = workflow.run(make_paper())
     assert result.evidence_cards and providers[0].queries and providers[0].closed
+    startup = startup_record(workflow)
+    assert startup["mode"] == "external"
+    # The startup audit describes constructed providers, not configured candidates.
+    assert startup["source_ids"] == ["crossref"]
+    manifest_path = Path("outputs/paper-test/runtime") / workflow.last_runtime_run_id / "manifest.json"
+    manifest = manifest_path.read_text(encoding="utf-8")
+    workflow_config = json.loads(manifest)["runtime_config"]["workflow"]
+    assert workflow_config["metadata_verification_enabled"] is True
+    assert workflow_config["metadata_sources"]["arxiv"]["enabled"] is True
+    assert "unpersisted-example-secret" not in manifest
     # A second invocation owns a new, usable service, never the closed first service.
     result2 = workflow.run(make_paper().model_copy(update={"paper_id": "paper-test-second"}))
     assert result2.evidence_cards and providers[1].queries and providers[1].closed
+    assert startup_record(workflow, "paper-test-second")["source_ids"] == ["crossref"]
 
 
 def test_initialization_failure_and_configuration_disabled_are_distinct(tmp_path):
@@ -82,7 +102,8 @@ def test_initialization_failure_and_configuration_disabled_are_distinct(tmp_path
 
 def test_workflow_initialization_failure_uses_local_mode_and_records_it(monkeypatch):
     from novelty_agent_framework.tools import metadata_retrieval
-    def broken():
+    def broken(sources):
+        assert sources is None
         raise RuntimeError("secret should never be recorded")
     monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service", broken)
     captured = []
@@ -105,7 +126,7 @@ def test_workflow_closes_service_on_graph_failure(monkeypatch):
     from novelty_agent_framework.tools import metadata_retrieval
     item = FakeProvider()
     monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service",
-                        lambda: MetadataRetrievalService([item], owns_providers=True))
+                        lambda sources: MetadataRetrievalService([item], owns_providers=True))
     workflow, _ = build_workflow(max_rounds=1)
     class BrokenGraph:
         async def ainvoke(self, *args, **kwargs):
@@ -116,10 +137,56 @@ def test_workflow_closes_service_on_graph_failure(monkeypatch):
     assert item.closed
 
 
+def test_workflow_closes_owned_service_when_cancelled(monkeypatch):
+    from novelty_agent_framework.tools import metadata_retrieval
+    item = FakeProvider()
+    monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service",
+                        lambda sources: MetadataRetrievalService([item], owns_providers=True))
+    workflow, _ = build_workflow(max_rounds=1)
+
+    async def cancel_run():
+        entered = asyncio.Event()
+
+        class PendingGraph:
+            async def ainvoke(self, *args, **kwargs):
+                entered.set()
+                await asyncio.Future()
+
+        workflow.graph = PendingGraph()
+        run = asyncio.create_task(workflow.arun(make_paper()))
+        await entered.wait()
+        run.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await run
+
+    asyncio.run(cancel_run())
+    assert item.closed
+    assert startup_record(workflow)["source_ids"] == ["crossref"]
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_provided_validator_takes_priority_without_automatic_close(monkeypatch, enabled):
+    from novelty_agent_framework.tools import metadata_retrieval
+    item = FakeProvider()
+    validator = DefaultEvidenceValidator(metadata_retrieval=MetadataRetrievalService([item], owns_providers=True))
+    monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service",
+                        lambda sources: pytest.fail("provided validator must take priority"))
+    workflow, _ = build_workflow(
+        researcher=CompleteResearcher(), max_rounds=1, validator=validator,
+        metadata_verification_enabled=enabled, metadata_sources={"arxiv": {"enabled": True}},
+    )
+    result = workflow.run(make_paper())
+    assert result.evidence_cards and item.queries
+    assert not item.closed
+    startup = startup_record(workflow)
+    assert startup["mode"] == "provided_validator"
+    assert startup["source_ids"] == []
+
+
 def test_workflow_disabled_does_not_construct_service(monkeypatch):
     from novelty_agent_framework.tools import metadata_retrieval
     monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service",
-                        lambda: pytest.fail("disabled workflow must not construct a service"))
+                        lambda sources: pytest.fail("disabled workflow must not construct a service"))
     captured = []
     original = DefaultEvidenceValidator.validate
     def capture(self, *args, **kwargs):
@@ -131,6 +198,7 @@ def test_workflow_disabled_does_not_construct_service(monkeypatch):
     result = workflow.run(make_paper())
     assert result.evidence_cards
     assert captured[-1].integrity["metadata_unavailable_reason"] == "configuration_disabled"
+    assert startup_record(workflow)["source_ids"] == []
 
 
 def test_workflow_request_failure_rejects_cards_not_entire_run(monkeypatch):
@@ -142,7 +210,7 @@ def test_workflow_request_failure_rejects_cards_not_entire_run(monkeypatch):
                                       failure_code=FailureCode.PROVIDER_TIMEOUT)
     item.retrieve = fail
     monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service",
-                        lambda: MetadataRetrievalService([item], owns_providers=True))
+                        lambda sources: MetadataRetrievalService([item], owns_providers=True))
     workflow, _ = build_workflow(researcher=CompleteResearcher(), max_rounds=1)
     result = workflow.run(make_paper())
     assert not result.evidence_cards and item.queries and item.closed
@@ -161,17 +229,15 @@ def test_local_validator_rejects_card_bound_to_different_works(tmp_path):
 
 
 def test_integrity_audit_persisted_without_runtime_debug(monkeypatch):
-    import json
     from novelty_agent_framework.tools import metadata_retrieval
     from novelty_agent_framework.core import RuntimeDebugConfig
     item = FakeProvider()
     monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service",
-                        lambda: MetadataRetrievalService([item], owns_providers=True))
+                        lambda sources: MetadataRetrievalService([item], owns_providers=True))
     workflow, _ = build_workflow(researcher=CompleteResearcher(), max_rounds=1,
                                  runtime_debug=RuntimeDebugConfig(enabled=False))
     result = workflow.run(make_paper())
     assert result.evidence_cards
-    from pathlib import Path
     path = Path("outputs/paper-test/recovery") / workflow.last_runtime_run_id / "round-1-validator.json"
     audit = json.loads(path.read_text())["validator_integrity"]
     assert audit["metadata_mode"] == "external"
@@ -181,7 +247,7 @@ def test_integrity_audit_persisted_without_runtime_debug(monkeypatch):
 def test_concurrent_runs_reject_shared_workflow_before_service_creation(monkeypatch):
     from novelty_agent_framework.tools import metadata_retrieval
     providers = []
-    def create():
+    def create(sources):
         item = FakeProvider()
         providers.append(item)
         return MetadataRetrievalService([item], owns_providers=True)
@@ -208,7 +274,6 @@ def test_concurrent_runs_reject_shared_workflow_before_service_creation(monkeypa
 
 
 def test_failed_or_disabled_empty_card_audits_persist_each_round(tmp_path):
-    import json
     from novelty_agent_framework.schemas import PaperInput
     workflow, _ = build_workflow(max_rounds=2)
     workflow.validator = DefaultEvidenceValidator(metadata_unavailable_reason="initialization_failed",
@@ -221,7 +286,6 @@ def test_failed_or_disabled_empty_card_audits_persist_each_round(tmp_path):
         state = dict(paper=paper, run_id="audit-run", rounds=round_number, novelty_points=[],
                      all_research_tasks=[], raw_evidence=[], raw_evidence_cards=[])
         asyncio.run(workflow._validate_evidence(state))
-    from pathlib import Path
     for round_number in (1, 2):
         path = Path(f"outputs/audit-paper/recovery/audit-run/round-{round_number}-validator.json")
         audit = json.loads(path.read_text())
@@ -231,11 +295,9 @@ def test_failed_or_disabled_empty_card_audits_persist_each_round(tmp_path):
 
 
 def test_startup_failure_is_persisted_even_when_graph_fails_and_debug_off(monkeypatch):
-    import json
-    from pathlib import Path
     from novelty_agent_framework.core import RuntimeDebugConfig
     from novelty_agent_framework.tools import metadata_retrieval
-    def broken():
+    def broken(sources):
         raise ValueError("private token")
     monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service", broken)
     workflow, _ = build_workflow(max_rounds=1, runtime_debug=RuntimeDebugConfig(enabled=False))
@@ -248,6 +310,7 @@ def test_startup_failure_is_persisted_even_when_graph_fails_and_debug_off(monkey
     path = Path("outputs/paper-test/recovery") / workflow.last_runtime_run_id / "metadata-service-startup.json"
     audit = json.loads(path.read_text())
     assert audit["mode"] == "local" and audit["unavailable_reason"] == "initialization_failed"
+    assert audit["source_ids"] == []
     assert audit["error_category"] == "invalid_configuration" and audit["error_type"] == "ValueError"
     assert "private token" not in path.read_text()
 
@@ -258,11 +321,9 @@ def test_startup_failure_is_persisted_even_when_graph_fails_and_debug_off(monkey
     ("token=private-value", "provider_configuration_invalid"),
 ])
 def test_startup_diagnostics_are_specific_for_known_messages_without_secrets(monkeypatch, description, detail):
-    import json
-    from pathlib import Path
     from novelty_agent_framework.tools import metadata_retrieval
     from novelty_agent_framework.tools.database_search.providers.common import ProviderConfigurationError
-    def broken():
+    def broken(sources):
         raise ProviderConfigurationError(description)
     monkeypatch.setattr(metadata_retrieval, "build_metadata_retrieval_service", broken)
     workflow, _ = build_workflow(max_rounds=1)

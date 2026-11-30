@@ -80,18 +80,19 @@ API Key 从 `IEEE_XPLORE_API_KEY` 读取。IEEE 的付费全文 API 需要另行
 Springer Nature 和 IEEE Xplore 复用相同 HTTP 基础设施，但各自保留查询编译、响应
 映射和授权判断，不复用 ScienceDirect 的 API 假设。
 
-## DOI.org、Crossref、DataCite
+## Validator 元数据来源
 
 三个工具与 `arxiv.py`、`springer.py` 同处 `tools/database_search/providers/`，
 按来源命名、独立实例化，提供精确 DOI 查询；Crossref 和 DataCite 另支持无 DOI 的题录检索。
 上层 `MetadataRetrievalService` 汇总事实，Validator 负责与 Evidence 绑定的 Work 核对。
-通过依赖注入启用外部核验；默认 Validator 仍只执行本地检查，不在构造时自动联网。
+应用工作流按次创建外部核验服务。独立构造且未传入元数据服务的 Validator 执行本地检查。
 
 | Provider 模块 | 类名 | source_id | 已实现能力 |
 |---|---|---|---|
 | `doi_org.py` | `DoiOrgLookupTool` | `doi_org` | `lookup(doi)` / `retrieve(query)` 查询 Handle；无 DOI 时 unsupported |
 | `crossref.py` | `CrossrefMetadataTool` | `crossref` | `lookup(doi)`、`resolve(doi)`；`retrieve(query)` 支持题录检索 |
 | `datacite.py` | `DataCiteMetadataTool` | `datacite` | `lookup(doi)`、`resolve(doi)`；`retrieve(query)` 检索公开 Findable 题录 |
+| `arxiv_web.py` | `ArxivEditionMetadataTool` | `arxiv` | 用可信作品 ID 和明确版本查该版本摘要页及提交历史 |
 
 统一的底层接口及返回类型在 `ports/doi.py`，通过 `novelty_agent_framework.ports` 导出：
 
@@ -153,27 +154,27 @@ http_status、record。status 只有 found/not_found；失败通过异常表达�
 - Crossref/DataCite 的 `resolve()` 返回已有 EvidenceSource 类型；仅明确未命中返回 None。
   若记录存在但缺少标题，lookup() 仍保留记录，resolve() 抛 DoiResponseError，避免编造标题。
 
-三个工具均不做 DOI 真伪裁决、论文内容验证、跨来源回退或全文下载。
+各工具返回独立的题录事实。身份裁决由 Validator 执行。
 
 ### 统一契约与上层组装（2026-10-27）
 
 调用关系：
 
 ```text
-Validator → MetadataRetrievalService → doi_org / crossref / datacite
+Validator → MetadataRetrievalService → doi_org / crossref / datacite / arxiv
           ← 元数据候选卡 + 各来源原始结果 ← 各来源独立返回
 Validator → 对照 Card → Evidence → 本地 Work/SourceRecord，作出一致性判定
 ```
 
 契约位于 `ports/metadata.py`；`DoiMetadataRecord` 沿用原类型以兼容精确查询，但允许
-检索记录的 DOI 缺失。三来源均实现 `retrieve(MetadataQuery)`：
+检索记录的 DOI 缺失。四种来源均实现 `retrieve(MetadataQuery)`。
 
 | 对象 | 内容与语义 |
 |---|---|
-| `MetadataQuery` | 可选 doi、title、authors、year、venue、citation；limit 默认 5，上限 10；至少有 DOI、标题、作者或引文之一 |
+| `MetadataQuery` | 可选 DOI、arXiv 作品 ID 与版本、题录及引文字段。limit 默认 5，上限 10。 |
 | `ProviderMetadataResult` | source_id、query、status、coverage、records、http_status、error_type、truncated；各来源结果独立保留 |
 | `MetadataCard` | 一篇候选文献的 metadata、逐字段 field_sources、原始 records、conflicts、urls、missing_fields |
-| `MetadataRetrievalResult` | 三来源 providers、候选 cards、执行 status；仅恰有一个候选时 `.card` 非空 |
+| `MetadataRetrievalResult` | 来源执行记录 providers、候选 cards、执行 status。恰有一个候选时 `.card` 非空。 |
 
 `retrieve()` 状态区分 found、not_found、unsupported、error。未命中返回空 records；
 不支持查询与超时/限流/格式错误分别记录，不伪装成零命中。元数据字符串/数字缺失为 None，
@@ -187,6 +188,11 @@ query.author、query.container-title 及出版日期范围；DataCite 使用标�
 字段查询；DOI.org 返回 unsupported，不发请求。每个支持的来源只取有界首页，不自动翻页、
 递归补查或重试；上述精确查询后的题录查询是有界回退，更多候选用 truncated 标明。
 排序靠前不代表真实性已确定。
+
+无 DOI 且存在绑定的 arXiv 作品 ID 和明确引用版本时，应用服务优先访问指定的 `/abs/<ID>v<版本>`。
+精确来源返回题录候选后交给原有 Validator 比对。精确查找不可用时，其他已启用来源可按其核验契约提供题录。
+仅有题名、作者或无版本的作品标识时，arXiv 标为 `unsupported`，实际请求为零。
+同一作品的版本历史可解释跨版本题名、作者和年份差异。实际材料、引用题录和引文坐标均保留原引用版本。
 
 组装规则：同 DOI 且无字段冲突的记录可以合并；缺少共同 DOI 的记录须标题、完整作者和年份
 均一致且无冲突才合并，不同 DOI 不按题名合并。字段冲突时保留独立候选，各候选记录全部冲突值
@@ -205,9 +211,18 @@ with build_metadata_retrieval_service() as metadata:
         print(candidate.metadata, candidate.missing_fields, candidate.conflicts)
 ```
 
-来源工厂默认在显式调用时创建三个工具；可传入按 source_id 键控的配置字典，参数与前述
-registry 一致。服务关闭其创建的工具；直接注入工具列表时由调用方管理生命周期。
+来源工厂缺省创建四个来源。应用配置按 `source_id` 指定启用状态和可选来源参数。
+服务关闭其创建的工具。直接注入工具列表时，调用方负责生命周期。
 `aretrieve()` 把同步 I/O 放到工作线程，并传递运行时预算上下文。
+
+### 应用配置
+
+项目设置文件使用顶层 `workflow.metadata_sources`，应用 profile 使用 `project.workflow.metadata_sources`。
+省略此字段或设为 `null` 使用 DOI.org、Crossref、DataCite、arXiv。显式映射由 `enabled: true` 确定实际启用来源。
+在深合并后的最终映射中，可用 `enabled: false` 关闭继承来源。空映射、全部禁用或未知的已启用来源触发配置错误。
+整体设为 `null` 可恢复默认四源。profile 中的空对象会参与深合并，是否得到空映射取决于底层是否已有键。
+
+可用 `load_application_config(profile_path=...)` 或 `NOVELTY_EXPERIMENT_PROFILE` 载入四源显式示例。缺省模式直接使用四源。 [四源配置示例](../backend/src/novelty_agent_framework/config/profiles/metadata-arxiv-with-doi.json)
 
 ### Validator 的真实性核对
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from operator import add
-from typing import Annotated, TypedDict
+from typing import Annotated, Any, Mapping, TypedDict
 
 from ..schemas import (
     EvidenceCard,
@@ -91,6 +91,7 @@ class NoveltyWorkflowConfig:
     recovery_provider_order: tuple[str, ...] = ()
     metadata_verification_enabled: bool = True
     runtime_debug: RuntimeDebugConfig = field(default_factory=RuntimeDebugConfig)
+    metadata_sources: Mapping[str, Mapping[str, Any]] | None = None
 
     def __post_init__(self) -> None:
         if self.max_rounds < 1:

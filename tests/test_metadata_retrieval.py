@@ -12,6 +12,9 @@ from novelty_agent_framework.ports import DoiMetadataRecord, MetadataQuery, Prov
 from novelty_agent_framework.tools.metadata_retrieval import (
     MetadataRetrievalService, build_metadata_retrieval_service,
 )
+from novelty_agent_framework.tools.database_search.providers.arxiv_web import (
+    ArxivEditionMetadataTool, ArxivWebSession,
+)
 from novelty_agent_framework.tools.database_search.providers.crossref import CrossrefMetadataTool
 from novelty_agent_framework.tools.database_search.providers.datacite import DataCiteMetadataTool
 from novelty_agent_framework.tools.database_search.providers.doi_org import DoiOrgLookupTool
@@ -184,11 +187,127 @@ def test_wrong_identity_is_retained_for_validator_comparison():
     assert result.status == "complete" and result.cards[0].metadata.doi == "10.1234/other"
 
 
-def test_registry_builds_all_three_and_closes_owned_clients():
+def test_registry_builds_default_four_and_closes_owned_clients():
     with build_metadata_retrieval_service() as service:
-        assert [p.source_id for p in service.providers] == ["doi_org", "crossref", "datacite"]
-        assert all(not p.transport.client.is_closed for p in service.providers)
-    assert all(p.transport.client.is_closed for p in service.providers)
+        assert [p.source_id for p in service.providers] == ["doi_org", "crossref", "datacite", "arxiv"]
+        doi_org, crossref, datacite, arxiv = service.providers
+        assert isinstance(arxiv, ArxivEditionMetadataTool)
+        clients = [p.transport.client for p in (doi_org, crossref, datacite)] + [arxiv._session._client]
+        assert all(not client.is_closed for client in clients)
+    assert all(client.is_closed for client in clients)
+
+
+def test_registry_respects_explicit_enabled_sources_and_keeps_arxiv_metadata_only():
+    sources = {"crossref": {"enabled": False}, "arxiv": {"enabled": True, "metadata_only": False}}
+    with build_metadata_retrieval_service(sources) as service:
+        assert len(service.providers) == 1
+        assert isinstance(service.providers[0], ArxivEditionMetadataTool)
+
+
+@pytest.mark.parametrize(("sources", "message"), [
+    ({}, "enable at least one"),
+    ({"arxiv": {"enabled": False}}, "enable at least one"),
+    ({"arxiv": {"enabled": "false"}}, "enabled must be a boolean"),
+    ({"arxiv": {"enabled": 1}}, "enabled must be a boolean"),
+    ({"not_a_source": {"enabled": True}}, "has no metadata retrieval capability"),
+    ({"springer": {"enabled": True}}, "has no metadata retrieval capability"),
+    ({"arxiv": None}, "source names to option mappings"),
+])
+def test_registry_rejects_invalid_sources_before_building_clients(monkeypatch, sources, message):
+    def forbidden():
+        pytest.fail("invalid configuration reached the source registry")
+    monkeypatch.setattr("novelty_agent_framework.tools.database_search.build_source_registry", forbidden)
+    with pytest.raises(ValueError, match=message):
+        build_metadata_retrieval_service(sources)
+
+
+def test_bound_arxiv_result_reaches_validator_without_title_fanout():
+    query = MetadataQuery(title="Expected title", arxiv_id="2607.05736", arxiv_version=1)
+    calls = []
+    # Even a conflicting title makes this an exact lookup. Verification decides
+    # on the evidence; retrieval does not turn a conflict into a title search.
+    actual = record("arxiv", doi=None, title="Observed title",
+                    arxiv_id=query.arxiv_id, arxiv_version=query.arxiv_version)
+    service = MetadataRetrievalService([
+        provider("crossref", callback=lambda _: calls.append("crossref")),
+        provider("datacite", callback=lambda _: calls.append("datacite")),
+        provider("arxiv", [actual], callback=lambda _: calls.append("arxiv")),
+    ], prefer_exact_arxiv=True)
+
+    result = service.retrieve(query)
+
+    assert calls == ["arxiv"]
+    assert [response.source_id for response in result.providers] == ["arxiv"]
+    assert result.status == "complete"
+    assert result.card.metadata.title == "Observed title"
+    assert result.card.metadata.arxiv_version == 1
+
+
+@pytest.mark.parametrize("arxiv_status", ["not_found", "error", "unsupported"])
+def test_bound_arxiv_failure_keeps_other_supported_source_lookups(arxiv_status):
+    query = MetadataQuery(title="Title", arxiv_id="2607.05736", arxiv_version=1)
+    calls = []
+    service = MetadataRetrievalService([
+        provider("crossref", [record(title="Title")], callback=lambda _: calls.append("crossref")),
+        provider("arxiv", status=arxiv_status, callback=lambda _: calls.append("arxiv")),
+    ], prefer_exact_arxiv=True)
+
+    result = service.retrieve(query)
+
+    assert calls == ["arxiv", "crossref"]
+    assert result.providers[0].status == arxiv_status
+    assert result.status == ("partial" if arxiv_status == "error" else "complete")
+    assert result.card.metadata.title == "Title"
+
+
+def test_doi_with_bound_arxiv_retains_exact_doi_lookup():
+    query = MetadataQuery(doi=DOI, arxiv_id="2607.05736", arxiv_version=1)
+    seen = []
+    service = MetadataRetrievalService([
+        provider("crossref", [record(title="Published")], callback=seen.append),
+        provider("arxiv", [record("arxiv", title="Preprint", arxiv_id="2607.05736", arxiv_version=1)],
+                 callback=seen.append),
+    ], prefer_exact_arxiv=True)
+
+    result = service.retrieve(query)
+
+    assert seen == [query, query]
+    assert {card.metadata.title for card in result.cards} == {"Published", "Preprint"}
+
+
+def test_manually_assembled_service_preserves_its_provider_order():
+    query = MetadataQuery(title="Preprint", arxiv_id="2607.05736", arxiv_version=1)
+    result = MetadataRetrievalService([
+        provider("crossref", [record(title="Published")]),
+        provider("arxiv", [record("arxiv", title="Preprint", arxiv_id=query.arxiv_id,
+                                  arxiv_version=query.arxiv_version)]),
+    ]).retrieve(query)
+    assert [response.source_id for response in result.providers] == ["crossref", "arxiv"]
+
+
+@pytest.mark.parametrize("query", [MetadataQuery(title="Title"), MetadataQuery(arxiv_id="2607.05736")])
+def test_arxiv_without_a_bound_version_never_fetches_latest(query):
+    def forbidden(request):
+        pytest.fail(f"unbound metadata query sent request {request.url}")
+    with httpx.Client(transport=httpx.MockTransport(forbidden)) as client:
+        arxiv = ArxivEditionMetadataTool(session=ArxivWebSession(client=client, min_interval=0))
+        assert arxiv.retrieve(query).status == "unsupported"
+
+
+def test_bound_arxiv_redirect_does_not_fetch_unversioned_page(monkeypatch):
+    from novelty_agent_framework.tools.database_search.providers import arxiv_web
+    monkeypatch.setattr(arxiv_web, "_WEB_GATE", arxiv_web._WebGate())
+    calls = []
+    def redirect(request):
+        calls.append(request.url.path)
+        return httpx.Response(302, headers={"location": "/abs/2607.05736"})
+    with httpx.Client(transport=httpx.MockTransport(redirect), follow_redirects=False) as client:
+        arxiv = ArxivEditionMetadataTool(session=ArxivWebSession(client=client, min_interval=0))
+        query = MetadataQuery(arxiv_id="2607.05736", arxiv_version=1)
+        result = MetadataRetrievalService([arxiv], prefer_exact_arxiv=True).retrieve(query)
+    assert calls == ["/abs/2607.05736v1"]
+    assert result.providers[0].status == "error"
+    assert not result.cards
 
 
 def test_async_service():

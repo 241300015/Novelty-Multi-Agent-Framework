@@ -16,7 +16,10 @@ from novelty_agent_framework.config.loader import (
     DEFAULT_REVIEWER_PATH,
     DEFAULT_RESEARCHER_PATH,
     DEFAULT_SEARCH_PLANNER_PATH,
+    effective_safe_config,
+    legacy_shape,
 )
+from novelty_agent_framework.config.experiment import freeze_config
 
 
 def test_split_files_load_and_project_settings_are_slim():
@@ -28,6 +31,108 @@ def test_split_files_load_and_project_settings_are_slim():
     assert config.search_planner.model.alias == "local-qwen2.5-7b"
     assert config.reviewer is not None
     assert config.reviewer.enabled is True
+
+
+@pytest.mark.parametrize("key_present", [False, True])
+def test_metadata_sources_default_remains_unresolved_until_workflow_run(tmp_path, key_present):
+    raw = json.loads(DEFAULT_PROJECT_PATH.read_text(encoding="utf-8"))
+    if key_present:
+        raw["workflow"]["metadata_sources"] = None
+    else:
+        raw["workflow"].pop("metadata_sources", None)
+    project = tmp_path / "project.json"
+    project.write_text(json.dumps(raw), encoding="utf-8")
+
+    config = load_application_config(project_path=project, environ={})
+    assert config.project.workflow.metadata_sources is None
+    legacy = legacy_shape(config)
+    assert legacy["workflow"]["metadata_sources"] is None
+    legacy["workflow"].pop("metadata_sources")
+    assert build_workflow(legacy, output_root=tmp_path / "legacy").config.metadata_sources is None
+    assert build_workflow(config, output_root=tmp_path / "output").config.metadata_sources is None
+    assert config._resolution["field_sources"]["project.workflow.metadata_sources"] == (
+        "split_files" if key_present else "schema_default"
+    )
+
+
+def test_metadata_source_overlays_merge_per_source_and_null_resets(tmp_path):
+    raw = json.loads(DEFAULT_PROJECT_PATH.read_text(encoding="utf-8"))
+    raw["workflow"]["metadata_sources"] = {
+        "crossref": {"enabled": True, "timeout_seconds": 12},
+        "datacite": {"enabled": True},
+    }
+    project = tmp_path / "project.json"
+    project.write_text(json.dumps(raw), encoding="utf-8")
+    profile = tmp_path / "profile.json"
+    profile.write_text(json.dumps({"project": {"workflow": {"metadata_sources": {
+        "arxiv": {"enabled": True},
+    }}}}), encoding="utf-8")
+
+    config = load_application_config(project_path=project, profile_path=profile, environ={},
+        overrides={"project": {"workflow": {"metadata_sources": {"crossref": {"enabled": False}}}}},
+    )
+    assert config.project.workflow.metadata_sources == {
+        "crossref": {"enabled": False, "timeout_seconds": 12},
+        "datacite": {"enabled": True},
+        "arxiv": {"enabled": True},
+    }
+    field_sources = config._resolution["field_sources"]
+    prefix = "project.workflow.metadata_sources."
+    assert field_sources[prefix + "crossref.enabled"] == "explicit_override"
+    assert field_sources[prefix + "crossref.timeout_seconds"] == "split_files"
+    assert field_sources[prefix + "arxiv.enabled"] == "profile"
+
+    merged_empty = load_application_config(project_path=project, profile_path=profile, environ={},
+        overrides={"project": {"workflow": {"metadata_sources": {}}}},
+    )
+    assert merged_empty.project.workflow.metadata_sources == {
+        **raw["workflow"]["metadata_sources"], "arxiv": {"enabled": True},
+    }
+    reset = load_application_config(project_path=project, profile_path=profile, environ={},
+        overrides={"project": {"workflow": {"metadata_sources": None}}},
+    )
+    assert reset.project.workflow.metadata_sources is None
+    assert reset._resolution["field_sources"]["project.workflow.metadata_sources"] == "explicit_override"
+
+
+@pytest.mark.parametrize("sources", [
+    {}, {"arxiv": {"enabled": False}}, {"arxiv": {"enabled": "false"}},
+    {"arxiv": {"enabled": 1}}, {"arxiv": []}, {"unknown": {"enabled": True}},
+    {"springer": {"enabled": True}},
+])
+def test_metadata_sources_reject_invalid_final_mapping_before_build(sources):
+    with pytest.raises(ValidationError, match="metadata_sources"):
+        load_application_config(environ={},
+            overrides={"project": {"workflow": {
+                "metadata_verification_enabled": False, "metadata_sources": sources,
+            }}},
+        )
+
+
+def test_metadata_sources_pass_through_typed_and_legacy_factory_and_snapshot(tmp_path):
+    sources = {"arxiv": {"enabled": True}, "crossref": {"enabled": False, "api_key": "test-secret"}}
+    config = load_application_config(environ={},
+        overrides={"project": {"workflow": {"metadata_sources": sources}}},
+    )
+    legacy = legacy_shape(config)
+    path = tmp_path / "legacy.json"
+    path.write_text(json.dumps(legacy), encoding="utf-8")
+    assert legacy["workflow"]["metadata_sources"] == sources
+    assert build_workflow(config, output_root=tmp_path / "typed").config.metadata_sources == sources
+    assert build_workflow(legacy, output_root=tmp_path / "mapping").config.metadata_sources == sources
+    assert build_workflow(config_path=path, output_root=tmp_path / "file").config.metadata_sources == sources
+    legacy["workflow"]["metadata_sources"]["arxiv"]["enabled"] = "false"
+    with pytest.raises(ValueError, match="enabled"):
+        build_workflow(legacy, output_root=tmp_path / "invalid")
+
+    manifest = freeze_config(config)
+    frozen_sources = manifest["effective_config"]["project"]["workflow"]["metadata_sources"]
+    assert frozen_sources["crossref"]["api_key"] == "[REDACTED]"
+    assert effective_safe_config(config)["workflow"]["metadata_sources"] == frozen_sources
+    assert manifest["resolution"]["field_sources"]["project.workflow.metadata_sources.arxiv.enabled"] == "explicit_override"
+    assert manifest["effective_config_sha256"] != freeze_config(
+        load_application_config(environ={}),
+    )["effective_config_sha256"]
 
 
 def test_example_files_contain_no_secret_values():

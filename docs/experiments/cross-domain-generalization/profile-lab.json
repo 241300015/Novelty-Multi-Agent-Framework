@@ -1,0 +1,65 @@
+{
+  "coordinator": {
+    "model": {
+      "alias": "local-qwen2.5-7b"
+    }
+  },
+  "models": {
+    "local-qwen2.5-7b": {
+      "base_url": "http://127.0.0.1:8000/v1",
+      "model": "qwen2.5-7b-instruct"
+    }
+  },
+  "point_extractor": {
+    "model": {
+      "alias": "local-qwen2.5-7b"
+    }
+  },
+  "project": {
+    "processing": {
+      "llm_model": "local-qwen2.5-7b",
+      "mineru_model_source": "local",
+      "mineru_python": "/home/lya3106643285/miniconda3/envs/mineru/bin/python3.11",
+      "parser": "mineru"
+    }
+  },
+  "researcher": {
+    "model": {
+      "alias": "local-qwen2.5-7b"
+    },
+    "tools": {
+      "database_search": {
+        "active_source": "arxiv",
+        "candidate_limit_per_task": 8,
+        "per_query_limit": 8,
+        "providers": {
+          "arxiv": {
+            "enabled": true
+          },
+          "ieee_xplore": {
+            "enabled": false
+          },
+          "null_catalog": {
+            "enabled": false
+          },
+          "sciencedirect": {
+            "enabled": false
+          },
+          "springer": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  },
+  "reviewer": {
+    "model": {
+      "alias": "local-qwen2.5-7b"
+    }
+  },
+  "search_planner": {
+    "model": {
+      "alias": "local-qwen2.5-7b"
+    }
+  }
+}

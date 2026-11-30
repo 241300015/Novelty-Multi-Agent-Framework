@@ -13,10 +13,11 @@ from backend.env import (
 from novelty_agent_framework.core.research_card_harness import ResearchCardHarness, original_spans, selection_schema
 from novelty_agent_framework.schemas import ResearchFinishDraft, SourceKind
 from novelty_agent_framework.schemas.failures import FailureCode as C
+from novelty_agent_framework.schemas.references import SearchExecution, SearchResultRef
 from novelty_agent_framework.schemas.research_tools import ResearchCardSelectionDraft
 from novelty_agent_framework.tools import EvidenceCardBuilder
 from novelty_agent_framework.tools.evidence_card_builder import BoundQuote
-from test_evidence_card_builder import prepare_store, scope, read, TEXT_A, TEXT_B, card, quote
+from test_evidence_card_builder import prepare_store, scope, read, NOW, TEXT_A, TEXT_B, card, quote
 
 
 PROMPTS = PromptLibrary(Path('backend/src/novelty_agent_framework/prompts'))
@@ -69,6 +70,46 @@ def test_two_works_are_isolated_and_quotes_are_program_bound(tmp_path):
     assert all(len(messages) == 2 for messages,_ in model.calls)
     assert all(e.locator.char_start == 0 and e.locator.char_end == len(e.quote) for e in result.built.evidence)
     assert all(a['status'] == 'completed' and len(a['selected_options']) == 1 for a in result.audit)
+
+
+def test_missing_trusted_route_match_keeps_task_reference_out_of_quote_options(tmp_path):
+    req = scope()
+    route = req.search_plan.strategies[0].model_copy(update={
+        'description': 'Fabricated quote from Planner.',
+        'verify_on_read': 'Verify mechanism; copied plan text cannot serve as a quote.',
+    })
+    req = req.model_copy(update={'search_plan': req.search_plan.model_copy(update={'strategies': [route]})})
+    current = SearchExecution(
+        execution_id='actual-execution', run_id=req.run_id, tool_name='structured_source_retrieval',
+        source_id='test', query='rendered query', started_at=NOW, status='succeeded',
+        parameters={'strategy_id': route.strategy_id, 'level': route.level, 'task_id': req.research_task.task_id},
+        results=[SearchResultRef(source_record_id='src_a', rank=1)],
+    )
+    invalid_bindings = [
+        {'source_id': 'other-provider'},
+        {'run_id': 'other-run'},
+        {'status': 'failed'},
+        {'results': [SearchResultRef(source_record_id='src_b', rank=1)]},
+        {'parameters': {**current.parameters, 'strategy_id': 'unknown-route'}},
+        {'parameters': {**current.parameters, 'level': 'unmatched-level'}},
+        {'parameters': {**current.parameters, 'task_id': 'other-task'}},
+    ]
+
+    def select_route_text(model, materials, messages):
+        assert materials['route_context'] == {
+            'scope': 'task_reference',
+            'routes': [route.model_dump(include={'level', 'expression', 'description', 'verify_on_read'})],
+        }
+        assert {option['text'] for option in materials['quotation_options'].values()} == {TEXT_A}
+        return selection(route.description)
+
+    result = run(tmp_path, Model(select_route_text), request=req, search_executions=[
+        SearchExecution.model_validate({**current.model_dump(), **update}) for update in invalid_bindings
+    ])
+
+    assert not result.built.evidence
+    assert {item.code for item in result.failures} == {C.HARNESS_OPTION_UNKNOWN}
+    assert result.audit[0]['route_context']['scope'] == 'task_reference'
 
 
 def test_identical_text_in_two_works_does_not_make_source_ambiguous(tmp_path):

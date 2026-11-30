@@ -16,7 +16,7 @@ from pydantic import ValidationError
 
 from ..core.format_repair import repair_json
 from ..core import ToolCallHarness, ToolCallHarnessConfig, ToolCallHarnessError
-from ..core.research_card_harness import ResearchCardHarness
+from ..core.research_card_harness import ResearchCardHarness, project_search_route
 from ..schemas import (
     ReferenceReadResult,
     SearchPlan,
@@ -189,7 +189,7 @@ class TaskResearcherWorkflow:
             if self.config.guided_reading:
                 result = await self._selected_result(
                     request, reads, bundles, read_warnings, bundle_warnings,
-                    steps=_turns_in_trace(exc.trace),
+                    trace=exc.trace, steps=_turns_in_trace(exc.trace),
                     stop_reason=str(exc),
                     exploration_failure=_execution_failure(request, exc),
                 )
@@ -225,7 +225,7 @@ class TaskResearcherWorkflow:
             ) if stop_reason else None)
             result = await self._selected_result(
                 request, reads, bundles, read_warnings, bundle_warnings,
-                steps=harness_result.turns_used, stop_reason=stop_reason,
+                trace=harness_result.trace, steps=harness_result.turns_used, stop_reason=stop_reason,
                 exploration_failure=exploration_failure,
             )
             return result, harness_result.trace
@@ -294,7 +294,7 @@ class TaskResearcherWorkflow:
         ), harness_result.trace
 
     async def _selected_result(self, request, reads, bundles, read_warnings, bundle_warnings,
-                               *, steps, stop_reason, exploration_failure):
+                               *, trace, steps, stop_reason, exploration_failure):
         warnings = [*read_warnings, *bundle_warnings]
         if stop_reason:
             warnings.append(f"Research exploration stopped; retained trusted reads: {stop_reason}")
@@ -314,7 +314,8 @@ class TaskResearcherWorkflow:
                 system_prompt=library.render(CARD_SELECTION_PROMPT).system,
                 options=self.config.model_options,
             ).run(
-                request, reads, stop_reason=stop_reason,
+                request, reads, search_executions=_search_audit(trace, successful_only=True),
+                stop_reason=stop_reason,
                 model_budget_exhausted=bool(
                     exploration_failure and exploration_failure.code == FailureCode.MODEL_CALL_BUDGET
                 ),
@@ -393,7 +394,8 @@ class TaskResearcherWorkflow:
                 request.research_task.model_dump(mode="json"), ensure_ascii=False
             ),
             "search_plan_json": json.dumps(
-                _project_search_plan(request.search_plan), ensure_ascii=False
+                _project_search_plan(request.search_plan, guided_reading=self.config.guided_reading),
+                ensure_ascii=False,
             ),
         }
         if self.config.guided_reading:
@@ -493,11 +495,13 @@ def _trusted_reads(trace) -> tuple[list[ReferenceReadResult], list[str]]:
     return reads, warnings
 
 
-def _search_audit(trace) -> list[SearchExecution]:
+def _search_audit(trace, *, successful_only: bool = False) -> list[SearchExecution]:
     executions = {}
     for event in trace:
         observation = event.observation
         if event.kind != "tool_result" or observation is None:
+            continue
+        if successful_only and not observation.succeeded:
             continue
         if observation.tool_name not in {"database_search", "structured_source_retrieval"}:
             continue
@@ -576,12 +580,8 @@ def _project_novelty_point(point: Any) -> dict:
     return payload
 
 
-def _project_search_plan(plan: SearchPlan) -> dict:
-    """模型上下文投影：只给最小语义（terms + expression），不给 ID/level/name/description/绑定。
-
-    完整运行时 SearchPlan 只流向机器与审计；Researcher 提示词每轮工具循环
-    都携带本投影，体积约省 30-40%。
-    """
+def _project_search_plan(plan: SearchPlan, *, guided_reading: bool = False) -> dict:
+    """Project the route semantics needed for guided exploration."""
 
     return {
         "concepts": [
@@ -593,7 +593,8 @@ def _project_search_plan(plan: SearchPlan) -> dict:
             for concept in plan.concepts
         ],
         "strategies": [
-            {"expression": strategy.expression} for strategy in plan.strategies
+            project_search_route(strategy) if guided_reading else {"expression": strategy.expression}
+            for strategy in plan.strategies
         ],
     }
 

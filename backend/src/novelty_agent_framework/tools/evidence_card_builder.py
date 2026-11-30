@@ -36,6 +36,21 @@ class _ManifestIndex:
     records: dict[str, SourceRecord]
 
 
+@dataclass(frozen=True)
+class BoundQuote:
+    """Runtime-owned exact interval in one successful Reader observation."""
+
+    read: ReferenceReadResult
+    start: int
+    end: int
+
+    @property
+    def text(self) -> str:
+        if not 0 <= self.start < self.end <= len(self.read.text):
+            raise ValueError("selected quote is outside its Reader observation")
+        return self.read.text[self.start:self.end]
+
+
 class EvidenceCardBuilder:
     """Bind model-authored semantics to trusted persisted provenance."""
 
@@ -48,6 +63,7 @@ class EvidenceCardBuilder:
         *,
         scope: TaskResearchRequest,
         read_results: Sequence[ReferenceReadResult],
+        selected_quotes: Sequence[BoundQuote] | None = None,
     ) -> EvidenceCardBuilderResult:
         draft = ResearchFinishDraft.model_validate(draft)
         scope = TaskResearchRequest.model_validate(scope)
@@ -56,6 +72,15 @@ class EvidenceCardBuilder:
             return EvidenceCardBuilderResult(
                 warnings=[f"no evidence: {draft.no_evidence_reason}"]
             )
+
+        if selected_quotes is not None:
+            if len(draft.cards) != 1 or len(selected_quotes) != len(draft.cards[0].quotes):
+                raise ValueError("selected quote binding requires one card and one span per quote")
+            if len({(item.read.namespace, item.read.work_id) for item in selected_quotes}) != 1:
+                raise CodedFailure(C.BUILDER_CROSS_WORK, "selected quotes must belong to one bound work")
+            for quote, selected in zip(draft.cards[0].quotes, selected_quotes, strict=True):
+                if selected.read not in reads or quote.quote != selected.text:
+                    raise CodedFailure(C.BUILDER_QUOTE_TEXT_MISMATCH, "quote differs from the issued original span")
 
         indexes = self._manifest_indexes(scope.subject_paper_id, reads)
         all_evidence: list[Evidence] = []
@@ -66,6 +91,9 @@ class EvidenceCardBuilder:
 
         prepared = []
         for position, card_draft in enumerate(draft.cards, start=1):
+            if selected_quotes is not None:
+                prepared.append((position, card_draft, None))
+                continue
             try:
                 matches = [self._matching_reads(q, reads, indexes, scope) for q in card_draft.quotes]
                 addresses = [{(r.namespace, r.work_id) for r, _ in group} for group in matches]
@@ -100,8 +128,10 @@ class EvidenceCardBuilder:
         for position, card_draft, split_audit in prepared:
             try:
                 matched_by_quote = [
-                    self._matching_reads(quote, reads, indexes, scope)
-                    for quote in card_draft.quotes
+                    self._matching_reads(quote,
+                        [selected_quotes[index].read] if selected_quotes is not None else reads,
+                        indexes, scope, exact_selection=selected_quotes is not None)
+                    for index, quote in enumerate(card_draft.quotes)
                 ]
                 candidate_sets = [
                     {(read.namespace, read.work_id) for read, _artifact in matches}
@@ -129,6 +159,7 @@ class EvidenceCardBuilder:
                     index,
                     scope,
                     warnings,
+                    selected_quotes=selected_quotes,
                 )
                 if split_audit is not None:
                     evidence = [item.model_copy(update={"provenance": {
@@ -202,6 +233,8 @@ class EvidenceCardBuilder:
         reads: Sequence[ReferenceReadResult],
         indexes: dict[ArtifactNamespace, _ManifestIndex],
         scope: TaskResearchRequest | None = None,
+        *,
+        exact_selection: bool = False,
     ) -> list[tuple[ReferenceReadResult, Artifact]]:
         matches: list[tuple[ReferenceReadResult, Artifact]] = []
         supplementary_match = False
@@ -213,6 +246,12 @@ class EvidenceCardBuilder:
             artifact = index.artifacts.get(read.artifact_id)
             if artifact is None:
                 raise CodedFailure(C.BUILDER_ARTIFACT_MISSING, f"missing Artifact {read.artifact_id}")
+            if exact_selection:
+                if artifact.sha256 != read.sha256:
+                    raise CodedFailure(C.READER_HASH_MISMATCH, "read hash differs from persisted artifact")
+                if (artifact.role != read.role or read.role.value == "metadata"
+                        or read.char_end - read.char_start != len(read.text)):
+                    raise CodedFailure(C.READER_VERIFICATION_FAILED, "ineligible read role or character range")
             if artifact.provenance.get("content_origin") == "llm_summary":
                 generated_match = True
                 continue  # A generated summary cannot become original Evidence via Reader.
@@ -257,10 +296,11 @@ class EvidenceCardBuilder:
         index: _ManifestIndex,
         scope: TaskResearchRequest,
         warnings: list[str],
+        *, selected_quotes: Sequence[BoundQuote] | None = None,
     ) -> tuple[list[Evidence], list[EvidenceSource]]:
         evidence: list[Evidence] = []
         sources: list[EvidenceSource] = []
-        for quote, matches in zip(draft.quotes, matched_by_quote, strict=True):
+        for position, (quote, matches) in enumerate(zip(draft.quotes, matched_by_quote, strict=True)):
             read, artifact = min(
                 (
                     item
@@ -287,7 +327,13 @@ class EvidenceCardBuilder:
             record = _resolve_source_record(persisted_artifact, work, index.records)
             if record is None:
                 warnings.append(f"missing source record for work {work.work_id}")
-            local_start, local_end = _find_quote_span(quote.quote, read.text)
+            if selected_quotes is None:
+                local_start, local_end = _find_quote_span(quote.quote, read.text)
+            else:
+                selected = selected_quotes[position]
+                local_start, local_end = selected.start, selected.end
+                if read != selected.read or read.text[local_start:local_end] != quote.quote:
+                    raise ValueError("selected span lost its exact read binding")
             quote_char_start = read.char_start + local_start
             quote_char_end = read.char_start + local_end
             normalized_quote = _normalize_whitespace(quote.quote)
@@ -301,6 +347,7 @@ class EvidenceCardBuilder:
                     work.work_id,
                     persisted_artifact.artifact_id,
                     normalized_quote,
+                    *([str(quote_char_start), str(quote_char_end)] if selected_quotes is not None else []),
                 ),
                 work_id=work.work_id,
                 artifact_id=persisted_artifact.artifact_id,

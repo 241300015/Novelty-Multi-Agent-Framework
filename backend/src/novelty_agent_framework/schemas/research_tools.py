@@ -222,6 +222,44 @@ class ResearchFinishDraft(StrictModel):
         return self
 
 
+class ResearchQuoteSelection(StrictModel):
+    """The Harness supplies selectable spans; the model never copies quote text."""
+
+    option_id: NonEmptyStr
+    interpretation: NonEmptyStr
+    confidence: float = Field(ge=0.0, le=1.0)
+
+
+class ResearchCardAssessment(StrictModel):
+    """One source-bound assessment, with no model-authored identity or locator."""
+
+    main_contribution: NonEmptyStr
+    overlaps: list[NonEmptyStr] = Field(default_factory=list)
+    differences: list[NonEmptyStr] = Field(default_factory=list)
+    quote_selections: list[ResearchQuoteSelection] = Field(min_length=1)
+    possible_baseline: bool = False
+    relevance: float = Field(ge=0.0, le=1.0)
+    confidence: float = Field(ge=0.0, le=1.0)
+
+    @model_validator(mode="after")
+    def unique_selections(self):
+        ids = [item.option_id for item in self.quote_selections]
+        if len(ids) != len(set(ids)):
+            raise ValueError("select each quotation option at most once")
+        return self
+
+
+class ResearchCardSelectionDraft(StrictModel):
+    card: ResearchCardAssessment | None
+    no_evidence_reason: NonEmptyStr | None
+
+    @model_validator(mode="after")
+    def card_or_reason(self):
+        if (self.card is None) == (self.no_evidence_reason is None):
+            raise ValueError("provide either one card or a no_evidence_reason")
+        return self
+
+
 class EvidenceCardBuilderRequest(StrictModel):
     draft: ResearchFinishDraft
 

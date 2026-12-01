@@ -1,5 +1,7 @@
 # 17 份原始 PDF 的跨领域复验
 
+[按论文浏览完整版和简洁版](query-reports/README.md)，或 [下载 2.82 MB 报告压缩包](https://github.com/241300015/Novelty-Multi-Agent-Framework/releases/download/cross-domain-raw-2026-11-30/cross-domain-query-reports.zip)。
+
 P0 通过 [PR #42](https://github.com/241300015/Novelty-Multi-Agent-Framework/pull/42) 合入 `main@625100e9824de16f8d30e14767e8a62fe84196b4`。集成分支只包含已验收的 Planner 路线信息补充和对应测试。见 [P0 验收](P0-VERIFICATION.md) 和 [测试结果](p0-test-summary.txt)。
 
 每个条件从冻结的原始 PDF 开始，调用正式处理器及完整工作流。P1 和 P2 使用官方 Luna，P3 使用实验室 SSH 转发的 `127.0.0.1:8000` 和 `qwen2.5-7b-instruct`。PDF 解析器为 WSL 缓存的 MinerU 3.4.5，PDF 解析阶段共享显存锁，阶段后的推理和检索仍按调度并行。样例、模型和内层额度见 [PDF 核对](pdf-input-audit.md)、[模型预检](model-preflight.json) 和 [冻结参数](frozen-experiment.json)。

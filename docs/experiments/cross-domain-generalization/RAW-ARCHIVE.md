@@ -1,5 +1,7 @@
 # 跨领域实验原始归档
 
+[按论文浏览完整版和简洁版](query-reports/README.md)，或 [下载 2.82 MB 报告压缩包](https://github.com/241300015/Novelty-Multi-Agent-Framework/releases/download/cross-domain-raw-2026-11-30/cross-domain-query-reports.zip)。
+
 本归档保留 44 次计划运行及 6 次预算补跑在 `outputs/cross-domain/` 中的原始文件。各包使用相同的相对根目录。实验报告与归档可用物理运行 ID 对照。
 
 每个运行目录保留论文解析与工作流产物、实际查询及 Provider 回执、终态和调用账本。`search-executions.private.jsonl` 保留已记录的执行查询与结果，`ledger/dispatch.sqlite3` 和 `ledger/raw/*.json.gz` 通过账本里的内容哈希关联模型请求、响应和用量回执。索引包保留分配、调度、共享检索状态和独立复核材料。文件名中的 `private` 是生成时的原始命名。

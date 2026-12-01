@@ -8,11 +8,11 @@ P0 通过 [PR #42](https://github.com/241300015/Novelty-Multi-Agent-Framework/pu
 
 P1 和触顶补跑沿用 A。按用户要求，后续 P2、P3 改用 FB4，三个组先查前两个，成功有命中再查全部三个组。三条路线、候选预算和单式返回深度均为 8。见 [策略实施与统计口径](FB4-METHOD.md)。候选发现仅用 arXiv，其他允许的来源按正式规则做身份核验。arXiv 的开始间隔在所有物理进程间共享，连续限流会降低 Luna 外层并发。实验室实际窗口由预检记录，工作流保留正式上下文机制和角色额度。
 
-`assignments.jsonl` 固定 17 个首次 Luna、10 个 Luna 重复和 17 个实验室条件。各自使用独立原件副本、工作目录、账本和运行编号。重复需要独立生成和实时检索。查新目标标签与前作信息用于 [预登记独立复核](EVIDENCE-EVALUATION.md)。公开结果按物理编号、哈希和结构化回执复算。完整论文处理产物、查询、命中排名和模型响应位于 WSL 项目私有的 `outputs/cross-domain`。Luna 成本按回执用量据标准价估算，未知用量保留。[OpenAI Luna 计价与模型说明](https://developers.openai.com/api/docs/models/gpt-6-luna)
+`assignments.jsonl` 固定 17 个首次 Luna、10 个 Luna 重复和 17 个实验室条件。各自使用独立原件副本、工作目录、账本和运行编号。重复需要独立生成和实时检索。查新目标标签与前作信息用于 [预登记独立复核](EVIDENCE-EVALUATION.md)。公开结果按物理编号、哈希和结构化回执复算。完整论文处理产物、查询、命中排名和模型响应见 [原始归档与校验说明](RAW-ARCHIVE.md)。Luna 成本按回执用量据标准价估算，未知用量保留。[OpenAI Luna 计价与模型说明](https://developers.openai.com/api/docs/models/gpt-6-luna)
 
 ## 复算已公开的结果
 
-以下命令读取仓库里的记录，在临时目录生成同口径表格。无需模型、原始论文副本、私有归档或网络。公开数据的输入、分母和列含义见 [统计方法](OUTCOMES-METHOD.md)。原文语义复核仍需访问 WSL 的私有绑定材料，并按 [复核说明](EVIDENCE-EVALUATION.md) 执行。
+以下命令读取仓库里的记录，在临时目录生成同口径表格。无需模型、原始论文副本、私有归档或网络。公开数据的输入、分母和列含义见 [统计方法](OUTCOMES-METHOD.md)。原文语义复核需取得 [完整原始归档](RAW-ARCHIVE.md)，并按 [复核说明](EVIDENCE-EVALUATION.md) 执行。
 
 ```sh
 replay_dir="$(mktemp -d)"

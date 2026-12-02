@@ -199,6 +199,7 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 for item in insufficient_final_evidence_points
             ],
         }
+        draft_schema = ReportNarrativeDraft.model_json_schema()
         variables = {
                 "paper_json": json.dumps(payload["paper"], ensure_ascii=False),
                 "brief_json": json.dumps(payload["brief"], ensure_ascii=False),
@@ -213,7 +214,7 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                     payload["insufficient_final_evidence_points"], ensure_ascii=False
                 ),
                 "draft_schema": json.dumps(
-                    ReportNarrativeDraft.model_json_schema(), ensure_ascii=False
+                    draft_schema, ensure_ascii=False
                 ),
             }
         if self._prompts is not None:
@@ -228,9 +229,11 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 f"Draft schema: {variables['draft_schema']}\n"
                 f"输入数据：{json.dumps(payload, ensure_ascii=False)}"
             )
+        model_options = self.model_options or ModelCallOptions(temperature=self.temperature)
         options = replace(
-            self.model_options or ModelCallOptions(temperature=self.temperature),
+            model_options,
             response_format={"type": "json_object"},
+            extra_body={**model_options.extra_body, "json_schema": draft_schema},
         )
         permitted_points = [point.point_id for point in brief.novelty_points]
         permitted_cards = [card.card_id for card in evidence]

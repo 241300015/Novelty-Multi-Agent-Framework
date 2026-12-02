@@ -1,0 +1,28 @@
+{
+  "models": {
+    "local-qwen2.5-7b": {
+      "model": "DEV-4B",
+      "context_window": 65536,
+      "supported_params": ["json_schema"],
+      "context_admission": {
+        "mode": "off",
+        "counter": "none"
+      },
+      "capabilities": {
+        "vision": true,
+        "evidence": {
+          "choice:auto": "deploy/llama-cpp/probe.py",
+          "tools": "deploy/llama-cpp/probe.py",
+          "json": "deploy/llama-cpp/probe.py",
+          "choice:none": "deploy/llama-cpp/probe.py",
+          "vision": "deploy/llama-cpp/probe.py"
+        }
+      }
+    }
+  },
+  "reviewer": {
+    "model": {
+      "max_tokens": 2048
+    }
+  }
+}

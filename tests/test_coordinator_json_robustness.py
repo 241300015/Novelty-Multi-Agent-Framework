@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+from io import BytesIO
 from pathlib import Path
 
 import pytest
 
 from backend.env import ModelResponse, PromptLibrary
 from novelty_agent_framework.agents import NoveltyCoordinatorAgent
+from novelty_agent_framework.config import build_model_registry, load_application_config
 from novelty_agent_framework.schemas import (
     NoveltyBrief,
     NoveltyPoint,
@@ -16,6 +18,7 @@ from novelty_agent_framework.schemas import (
     NoveltyReport,
     NoveltyVerdict,
     PaperInput,
+    ReportNarrativeDraft,
     ReviewStatus,
 )
 
@@ -129,3 +132,42 @@ def test_synthesize_fails_after_both_attempts() -> None:
             insufficient_final_evidence_points=[],
         )
     assert client.calls == 2
+
+
+@pytest.mark.parametrize(
+    ("profile", "supports_schema"),
+    [("local-dev-4b", True), ("local-dev-9b", True), ("local-workflow", False)],
+)
+def test_report_synthesis_uses_schema_only_for_opted_in_deployments(
+    profile, supports_schema, monkeypatch
+) -> None:
+    monkeypatch.setenv("LOCAL_VLLM_API_KEY", "local")
+    requests = []
+
+    def respond(request, *, timeout):
+        requests.append(json.loads(request.data))
+        envelope = {"choices": [{"finish_reason": "stop", "message": {"content": _report_json()}}]}
+        return BytesIO(json.dumps(envelope).encode())
+
+    monkeypatch.setattr("backend.env.model_client.urllib.request.urlopen", respond)
+    configuration = load_application_config(
+        profile_path=Path("config/profiles") / f"{profile}.json", environ={}
+    )
+    registry = build_model_registry(configuration)
+    client = registry.client_for(configuration.coordinator.model.alias)
+    draft = NoveltyCoordinatorAgent(model_client=client).synthesize_draft(
+        _paper(),
+        brief=_brief(),
+        evidence=[],
+        novelty_reviews=[_review()],
+        rejected_evidence=[],
+        insufficient_final_evidence_points=[],
+    )
+
+    assert [item.novelty_point_id for item in draft.conclusions] == ["NP-1"]
+    payload, = requests
+    assert payload["response_format"] == {"type": "json_object"}
+    if supports_schema:
+        assert payload["json_schema"] == ReportNarrativeDraft.model_json_schema()
+    else:
+        assert "json_schema" not in payload

@@ -21,8 +21,10 @@ from pydantic import ConfigDict, Field, field_validator
 
 from backend.env import ChatMessage
 from ..schemas import ResearcherToolObservation, StrictModel
+from .context_projection_standard import closed_groups
 from .evidence_log import EvidenceLog, canonical, digest
 from .runtime_artifacts import current_runtime_artifacts
+from .runtime_messages import RuntimeFeedbackMessage, RuntimeStatusMessage, status_message
 from .trajectory import restricted_text
 
 if TYPE_CHECKING:
@@ -336,11 +338,12 @@ def _plan(board: TodoList | None, objective_ref: str) -> dict:
 
 
 def _attach(tail: ChatMessage, snapshot: dict) -> tuple[ChatMessage, dict]:
-    """Never invent a speaker. Only extend an unsent text slot in the selected protocol."""
+    """Extend a pending user turn. Only the loop can designate verifier feedback."""
     text = tail.content
-    if type(text) is not str or tail.tool_calls:
+    if (tail.role != "user" or tail.tool_call_id is not None or tail.tool_calls
+            or isinstance(tail, RuntimeStatusMessage) or type(text) is not str):
         raise StatusError("status_no_legal_slot")
-    if tail.role == "user" and tail.tool_call_id is None:
+    if not isinstance(tail, RuntimeFeedbackMessage):
         node = ET.Element("agent_status", origin="runtime", seq=str(snapshot["seq"]), as_of=snapshot["as_of"])
         node.text = canonical(snapshot)
         xml = ET.tostring(node, encoding="unicode")
@@ -352,23 +355,20 @@ def _attach(tail: ChatMessage, snapshot: dict) -> tuple[ChatMessage, dict]:
         value = json.loads(text)
     except ValueError:
         raise StatusError("status_no_legal_slot") from None
-    if not isinstance(value, dict) or "agent_status" in value:
+    if not isinstance(value, dict) or value.get("source") != "completion_verifier" or "agent_status" in value:
         raise StatusError("status_no_legal_slot")
-    if tail.role == "system" and value.get("source") == "completion_verifier":
-        # Never promote plan text, external errors, material labels or caller-supplied
-        # facts into a system instruction. Keep only mechanical values in this slot.
-        snapshot = {
-            "origin": "runtime", "seq": snapshot["seq"], "as_of": snapshot["as_of"],
-            "source_seq": snapshot["source_seq"], "elapsed_ms": snapshot["elapsed_ms"],
-            "remaining": snapshot["remaining"],
-            "calls": {k: v for k, v in snapshot["calls"].items() if k != "by_tool"},
-            "todo_rev": snapshot["plan"]["todo_rev"],
-        }
-    elif tail.role != "tool" or not tail.tool_call_id:
-        raise StatusError("status_no_legal_slot")
-    # Keep every original byte in the result, including the order of nested keys.
+    # Keep verifier feedback mechanical. Plan text, external errors and material
+    # labels must not be presented as instructions from the verifier.
+    snapshot = {
+        "origin": "runtime", "seq": snapshot["seq"], "as_of": snapshot["as_of"],
+        "source_seq": snapshot["source_seq"], "elapsed_ms": snapshot["elapsed_ms"],
+        "remaining": snapshot["remaining"],
+        "calls": {k: v for k, v in snapshot["calls"].items() if k != "by_tool"},
+        "todo_rev": snapshot["plan"]["todo_rev"],
+    }
+    # Preserve the original JSON bytes, including the order of nested keys.
     end = text.rindex("}")
-    addition = ("," if value else "") + '"agent_status":' + canonical(snapshot)
+    addition = ',"agent_status":' + canonical(snapshot)
     return replace(tail, content=text[:end] + addition + text[end:]), snapshot
 
 
@@ -398,7 +398,26 @@ class StatusBar:
         self._tools: tuple[str, ...] = ()
         self._turn = -1
         self._previous: tuple[ChatMessage, ...] = ()
-        self._original: ChatMessage | None = None
+        self._input: tuple[ChatMessage, ...] = ()
+        self._issued: dict[str, tuple[int, str]] = {}
+
+    def _check_groups(self, messages):
+        try:
+            groups = closed_groups(messages)
+        except ValueError:
+            raise StatusError("status_no_legal_slot") from None
+        # A projection may hide and later restore whole groups. Match typed
+        # statuses to their original receipt without interpreting user text.
+        last = 0
+        for group in groups:
+            index = group.status_index
+            if index is None:
+                continue
+            seq, expected = self._issued.get(messages[index - 1].tool_call_id, (0, ""))
+            if (seq <= last or (self.mode == "replace" and seq != self._seq)
+                    or hashlib.sha256(messages[index].content.encode()).hexdigest() != expected):
+                raise StatusError("status_unverified_history")
+            last = seq
 
     def _snapshot(self, state: LoopState, seconds_left: float | None, tools: Sequence[str]) -> dict:
         calls, error = _calls(state, tools)
@@ -450,41 +469,53 @@ class StatusBar:
         if state.turns_used == self._turn and self._previous:
             if tuple(tools) != self._tools:
                 raise StatusError("status_decision_changed")
-            if state.messages == self._previous or (
-                messages[-1] == self._original and state.messages[:-1] == self._previous[:-1]
-            ):
+            if state.messages in (self._previous, self._input):
                 return self._previous
             raise StatusError("status_decision_changed")
         original = messages[-1]
-        if state.turns_used < self._turn or (self._previous and original == self._previous[-1]):
+        if state.turns_used < self._turn or state.messages in (self._previous, self._input):
             raise StatusError("status_no_unsent_tail")
-        changed = len(messages) - 1
+        self._check_groups(messages)
+        standalone = original.role == "tool"
+        if standalone and original.tool_call_id in self._issued:
+            raise StatusError("status_no_unsent_tail")
+        changed = len(messages) if standalone else len(messages) - 1
         if self.mode == "replace" and self._previous:
-            if tuple(messages[:len(self._previous)]) != self._previous or self._original is None:
+            if tuple(messages[:len(self._previous)]) != self._previous:
                 raise StatusError("status_replacement_prefix_changed")
             changed = len(self._previous) - 1
-            messages[changed] = self._original
+            if isinstance(self._previous[-1], RuntimeStatusMessage):
+                del messages[changed]
+            else:
+                messages[changed] = self._input[-1]
         elif self._previous:
             # An upstream projection can archive an earlier, closed group.
             changed = next((i for i, (old, new) in enumerate(zip(self._previous, messages))
                             if old != new), changed)
         try:
             snapshot = self._snapshot(state, seconds_left, tools)
-            messages[-1], visible = _attach(original, snapshot)
+            if standalone:
+                visible = snapshot
+                messages.append(status_message(snapshot))
+            else:
+                messages[-1], visible = _attach(original, snapshot)
+            rendered_sha256 = hashlib.sha256(messages[-1].content.encode()).hexdigest()
         except (OSError, ValueError, TypeError, KeyError) as exc:
             raise StatusError("status_unavailable") from exc
         runtime = current_runtime_artifacts()
         if runtime is not None:
             try:
                 runtime.record_event("status.rendered", {
-                    "mode": self.mode, "snapshot": visible, "placement": original.role,
+                    "mode": self.mode, "snapshot": visible, "placement": messages[-1].role,
                     "event_id": snapshot["event_id"], "source_seq": snapshot["source_seq"],
                     "tool_call_id": original.tool_call_id, "first_changed_index": changed,
-                    "rendered_sha256": hashlib.sha256(messages[-1].content.encode()).hexdigest(),
+                    "rendered_sha256": rendered_sha256,
                 }, operation_id=snapshot["event_id"], metrics={"seq": snapshot["seq"]})
             except Exception as exc:
                 raise StatusError("status_record_failed") from exc
         self._turn, self._seq = state.turns_used, snapshot["seq"]
         self._elapsed, self._tools = snapshot["elapsed_ms"], tuple(tools)
-        self._previous, self._original = tuple(messages), original
+        self._previous, self._input = tuple(messages), state.messages
+        if standalone:
+            self._issued[original.tool_call_id] = self._seq, rendered_sha256
         return self._previous

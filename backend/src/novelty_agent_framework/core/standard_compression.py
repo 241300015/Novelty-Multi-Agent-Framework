@@ -16,6 +16,7 @@ from .context_projection_standard import (
 )
 from .context_views import Views
 from .runtime_artifacts import current_runtime_artifacts
+from .runtime_messages import RuntimeFeedbackMessage, RuntimeStatusMessage
 from .standard_loop import ContextBlocked
 from .standard_single import bind_response
 from .trajectory import restricted_text
@@ -250,8 +251,11 @@ class Compressor:
         # The source loop retains the originals. Point to its authorized task,
         # amendments, observations and receipts without copying private text.
         protected = [
-            {"index": i, "role": m.role, "sha256": public_hash(m)}
-            for i, m in enumerate(state.messages) if m.role in {"system", "user"}
+            {"index": i, "role": m.role, "sha256": public_hash(m),
+             **({"origin": "runtime_feedback", "user_amendment": False}
+                if isinstance(m, RuntimeFeedbackMessage) else {})}
+            for i, m in enumerate(state.messages)
+            if m.role in {"system", "user"} and not isinstance(m, RuntimeStatusMessage)
         ]
         records = [
             {"record_index": i, "request_id": r.request_id, "call_id_sha256": digest(r.call.id),

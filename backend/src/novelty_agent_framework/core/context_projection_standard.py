@@ -8,6 +8,7 @@ import re
 
 from backend.env import ChatMessage
 from .context_archive import DISCOVERY, digest, encode
+from .runtime_messages import RuntimeFeedbackMessage, RuntimeStatusMessage, status_snapshot
 from .trajectory import restricted_text
 
 
@@ -34,10 +35,12 @@ def public_hash(message):
 @dataclass(frozen=True)
 class Group:
     first: int
-    end: int  # exclusive
+    end: int  # exclusive, including the optional runtime snapshot
+    status_index: int | None = None
 
     def positions(self):
-        return range(self.first + 1, self.end)
+        """Only paired tool replies are eligible for observation edits."""
+        return range(self.first + 1, self.end if self.status_index is None else self.status_index)
 
 
 def closed_groups(messages):
@@ -45,6 +48,8 @@ def closed_groups(messages):
     i = 0
     while i < len(messages):
         message = messages[i]
+        if isinstance(message, RuntimeStatusMessage):
+            raise ValueError("unpaired_runtime_status")
         if message.role == "tool":
             raise ValueError("unpaired_tool_message")
         if not message.tool_calls:
@@ -57,10 +62,14 @@ def closed_groups(messages):
             raise ValueError("missing_observation")
         for call, reply in zip(message.tool_calls, messages[i+1:end], strict=True):
             if (not call.id or call.id in seen or reply.role != "tool" or reply.tool_call_id != call.id
-                    or reply.tool_calls):
+                    or reply.tool_calls or isinstance(reply, RuntimeStatusMessage)):
                 raise ValueError("unpaired_history")
             seen.add(call.id)
-        groups.append(Group(i, end))
+        status_index = None
+        if end < len(messages) and status_snapshot(messages[end]) is not None:
+            status_index = end
+            end += 1
+        groups.append(Group(i, end, status_index))
         i = end
     return groups
 
@@ -238,9 +247,12 @@ def summary_input(messages, groups, slots):
     )
     # Keep the scope and earlier accepted projections available as orientation.
     # These entries are never regenerated or fed into another summary as sources.
-    task, history = [], []
+    task, history, feedback = [], [], []
     for i, message in enumerate(messages):
-        if message.role == "user":
+        if isinstance(message, RuntimeFeedbackMessage):
+            feedback.append({"index": i, "origin": "runtime_feedback", "user_amendment": False,
+                             "grants_authority": False, "content": message.content})
+        elif message.role == "user" and status_snapshot(message) is None:
             if isinstance(message.content, str):
                 task.append(message.content)
             else:
@@ -255,4 +267,6 @@ def summary_input(messages, groups, slots):
             })
     source = {"trust": "external", "task": task, "history": history,
               "covered_ranges": [[g.first, g.end] for g in groups], "sources": slots}
+    if feedback:
+        source["feedback"] = feedback
     return (ChatMessage("system", instructions), ChatMessage("user", encode(source)))

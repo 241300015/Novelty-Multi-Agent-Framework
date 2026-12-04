@@ -36,6 +36,9 @@ def researcher(tmp_path, monkeypatch, **options):
         "researcher": {"execution_mode": "standard", **options},
         "project": {"workflow": {"metadata_verification_enabled": False}},
     })
+    if config.researcher.standard.status_mode != "off":
+        # Only the intercepted transport below simulates support for standalone status.
+        config.models[config.researcher.model.alias].capabilities.chat.legal_status_slot = "user"
     sources = RetrievalSourceRegistry()
     sources.register("arxiv", lambda _: RetrievalSource(
         source_id="arxiv", query_adapter=ArxivQueryAdapter(), search_tool=Search()))
@@ -179,16 +182,30 @@ def test_status_todo_conflict_keeps_authoritative_rev_and_read_address(tmp_path,
     role = researcher(tmp_path, monkeypatch, standard={"status_mode": "append", "todos_enabled": True})
 
     def decide(turn, wire):
-        tail = wire["messages"][-1]["content"]
+        messages = wire["messages"]
+        assert messages[-1]["role"] == "user"
+        tail = messages[-1]["content"]
         if turn == 1:
             assert "<agent_status " in tail
             return [call("rewrite_todo_list", {"expected_rev": 0, "items": [
                 {"id": "r", "text": "Read abstract", "status": "pending"}]}, "plan"),
                 call("update_todo_status", {"expected_rev": 0, "id": "r", "status": "in_progress"}, "stale")]
-        reply = json.loads(tail)
-        status = reply["agent_status"]
+        envelope = json.loads(tail)
+        status = envelope["agent_status"]
+        assert envelope == {
+            "source": "agent_status", "origin": "runtime", "user_amendment": False,
+            "grants_authority": False, "agent_status": status,
+        }
+        assert envelope["user_amendment"] is envelope["grants_authority"] is False
+        assert status["seq"] == turn
+        assert messages[-2]["role"] == "tool"
+        reply = json.loads(messages[-2]["content"])
+        assert "agent_status" not in reply
         assert status["plan"]["todo_rev"] == 1
         if turn == 2:
+            assert [m["role"] for m in messages] == ["system", "user", "assistant", "tool", "tool", "user"]
+            assert [m["tool_call_id"] for m in messages[-3:-1]] == ["plan", "stale"]
+            assert "agent_status" not in json.loads(messages[-3]["content"])
             assert reply["status"] == "error" and reply["data"]["rev"] == 1
             assert reply["data"]["changed_ids"] == ["r"]
             return [call("database_search", {"source_id": "arxiv"}, "search")]
@@ -201,6 +218,8 @@ def test_status_todo_conflict_keeps_authoritative_rev_and_read_address(tmp_path,
 
     result, sent = run(monkeypatch, role, decide)
     assert len(sent) == 4
+    for older, newer in zip(sent, sent[1:]):
+        assert newer["messages"][:len(older["messages"])] == older["messages"]
     assert result.status == "completed" and not result.execution_failures
     assert result.card_generation_audit[-1]["draft"]["no_evidence_reason"]
 

@@ -6,7 +6,7 @@ from dataclasses import dataclass, field, replace
 
 from .context_archive import digest
 from .context_handoff import render
-from .context_projection_standard import Group, apply_edits, closed_groups, public_hash
+from .context_projection_standard import apply_edits, closed_groups, public_hash
 from .trajectory import replay, TrajectoryError
 
 
@@ -190,7 +190,10 @@ def restore_view(run_dir, *, run_id, paper_id, invocation_id, messages):
                     raise ValueError("invalid staged projection")
                 source = tuple(messages[:len(saved["original"])])
                 edits = {int(i): v for i, v in saved["edits"].items()}
-                groups = [Group(*pair) for pair in saved["covered_ranges"]]
+                # The journal stores ranges. Derive any runtime status position
+                # from the same trusted source required for replay.
+                complete = {(g.first, g.end): g for g in closed_groups(source)}
+                groups = [complete[tuple(pair)] for pair in saved["covered_ranges"]]
                 next_view, _, metadata, display = current.derive(source, edits, groups, saved.get("handoff"), saved)
                 expected = digest(metadata)
                 if (next_view.head != revision or digest(verified.pop(revision)) != expected

@@ -10,6 +10,7 @@ from xml.sax.saxutils import escape, unescape
 
 from .context_archive import digest, encode, scope_hash
 from .context_projection_standard import closed_groups, public_hash
+from .runtime_messages import RuntimeFeedbackMessage, RuntimeStatusMessage, status_snapshot
 from .trajectory import restricted_text
 
 
@@ -46,7 +47,8 @@ def _prefix(messages):
     start = groups[0].first
     # Keep the original task, including image parts in earlier messages.
     # Never collapse an amendment, correction or unpaired action into a summary.
-    if (not start or any(m.role not in {"system", "user"} for m in messages[:start])
+    if (not start or any(m.role not in {"system", "user"} or isinstance(m, RuntimeFeedbackMessage)
+                         for m in messages[:start])
             or messages[start - 1].role != "user" or not isinstance(messages[start - 1].content, str)
             or groups[-1].end != len(messages)
             or any(left.end != right.first for left, right in zip(groups, groups[1:]))):
@@ -62,17 +64,20 @@ def describe(state, source, *, binding, counts, refused_hash=None):
     if (not groups or tuple(state.messages) != tuple(source) or not state.records
             or any(not isinstance(row.call.raw_arguments, str) for row in state.records)):
         return None
-    # Reuse the accounting and pairing checks on a temporary public copy.
-    # This neither changes the running deadline nor creates a resume credential.
-    public = [replace(m, native_ref=None) for m in source]
-    for group in groups:
-        for index in group.positions():
-            view = _observation(source[index])
-            status = view.pop("agent_status", None)
-            if status is not None and (not isinstance(status, dict) or status.get("origin") != "runtime"):
+    # closed_groups verified every runtime envelope and its position. Normalize
+    # JSON spacing on the temporary ledger copy only. Inline status belongs
+    # exclusively to display replay of older commits.
+    public = []
+    for message in source:
+        if isinstance(message, RuntimeStatusMessage):
+            continue
+        content = message.content
+        if message.role == "tool":
+            view = _observation(message)
+            if "agent_status" in view:
                 return None
-            text = json.dumps(view, ensure_ascii=False, allow_nan=False, sort_keys=True)
-            public[index] = replace(public[index], content=text)
+            content = json.dumps(view, ensure_ascii=False, allow_nan=False, sort_keys=True)
+        public.append(replace(message, native_ref=None, content=content))
     check = replace(state, messages=tuple(public))
     validate_closed_ledger(state.scope, state.limits, check, refused_turns=int(refused_hash is not None))
     # Expose balances only. Internal provider reservation IDs are unnecessary.
@@ -123,9 +128,23 @@ def _bundle(messages, handoff):
     if not groups:
         raise ValueError("invalid handoff boundary")
     history, last, previous = [], None, None
+
+    def record_status(status, target):
+        nonlocal last, previous
+        if not isinstance(status, dict) or status.get("origin") != "runtime":
+            raise ValueError("unverified historical status")
+        last = status
+        # Preserve changed plans, progress, errors and tool availability with
+        # their original time. Only the latest rendered balance is needed.
+        facts = {k: status[k] for k in ("plan", "progress", "error", "tools") if k in status}
+        if facts != previous:
+            target["status_change"] = {**facts, "as_of": status.get("as_of"), "seq": status.get("seq")}
+            previous = facts
+
     for group in groups:
         assistant = messages[group.first]
         calls = []
+        turn = {"assistant": assistant.content, "calls": calls}
         for call, index in zip(assistant.tool_calls, group.positions(), strict=True):
             view = _observation(messages[index])
             status = view.pop("agent_status", None)
@@ -133,17 +152,14 @@ def _bundle(messages, handoff):
             if not isinstance(call.raw_arguments, str):
                 raise ValueError("missing public arguments")
             if status is not None:
-                if not isinstance(status, dict) or status.get("origin") != "runtime":
-                    raise ValueError("unverified historical status")
-                last = status
-                # Old balances are superseded. Keep changes in plans, progress,
-                # errors and tool availability, along with their original time.
-                facts = {k: status[k] for k in ("plan", "progress", "error", "tools") if k in status}
-                if facts != previous:
-                    entry["status_change"] = {**facts, "as_of": status.get("as_of"), "seq": status.get("seq")}
-                    previous = facts
+                # Preserve the exact layout of old committed projections.
+                if group.status_index is not None:
+                    raise ValueError("ambiguous historical status")
+                record_status(status, entry)
             calls.append(entry)
-        history.append({"assistant": assistant.content, "calls": calls})
+        if group.status_index is not None:
+            record_status(status_snapshot(messages[group.status_index]), turn)
+        history.append(turn)
     return groups[0].first, {
         "notice": _NOTICE, "history": history, "last_rendered_status": last, "checkpoint": handoff,
     }
@@ -154,7 +170,8 @@ def render(messages, handoff):
     if handoff is None:
         return tuple(messages)
     end = handoff["end"]
-    if type(end) is not int or not 0 < end <= len(messages):
+    if (type(end) is not int or not 0 < end <= len(messages)
+            or (end < len(messages) and isinstance(messages[end], RuntimeStatusMessage))):
         raise ValueError("invalid handoff end")
     start, bundle = _bundle(messages[:end], handoff)
     task = messages[start - 1]
@@ -172,7 +189,8 @@ def render(messages, handoff):
 
 def retains_status(original, projected):
     """Only for the trusted compressor moving the unsent status into a fresh task."""
-    if not projected or original.role != "tool" or projected[-1].role != "user":
+    if (not projected or not isinstance(original, RuntimeStatusMessage) or projected[-1].role != "user"
+            or isinstance(projected[-1], (RuntimeStatusMessage, RuntimeFeedbackMessage))):
         return False
     text = projected[-1].content
     if not isinstance(text, str):
@@ -182,7 +200,7 @@ def retains_status(original, projected):
         return False
     try:
         bundle = json.loads(unescape(data[:-len(_END)]), object_pairs_hook=_unique)
-        return (bundle["history"][-1]["calls"][-1]["id"] == original.tool_call_id
-                and encode(bundle["last_rendered_status"]) == encode(_observation(original)["agent_status"]))
+        return (bool(bundle["history"][-1]["calls"])
+                and encode(bundle["last_rendered_status"]) == encode(status_snapshot(original)))
     except (ValueError, KeyError, TypeError, IndexError):
         return False

@@ -1,15 +1,18 @@
 """Offline history, commit and display replay checks for public handoffs."""
 
 from dataclasses import replace
+import json
 from types import SimpleNamespace
+from xml.etree import ElementTree as ET
 
 import pytest
 
 from backend.env import ChatMessage, ModelToolCall
 from novelty_agent_framework.core.context_archive import digest
-from novelty_agent_framework.core.context_handoff import render
-from novelty_agent_framework.core.context_projection_standard import Group, apply_edits, public_hash
+from novelty_agent_framework.core.context_handoff import render, retains_status
+from novelty_agent_framework.core.context_projection_standard import Group, apply_edits, closed_groups, public_hash
 from novelty_agent_framework.core.context_views import Views, restore_view
+from novelty_agent_framework.core.runtime_messages import status_message
 from novelty_agent_framework.core.trajectory import Trajectory, TrajectoryError
 
 
@@ -58,6 +61,41 @@ def _persist(path, events, *, retain=True):
 
 def _restore(path, source=SOURCE):
     return restore_view(path, run_id="r", paper_id="p", invocation_id="i", messages=source)
+
+
+def test_status_must_follow_the_complete_batch_once_and_cannot_be_split():
+    pair = SOURCE[:FIRST.end]
+    status = status_message({"origin": "runtime", "seq": 1})
+    for invalid in (
+        (*pair[:-1], status, pair[-1]), (*pair, status, status), (status, *pair),
+        (*pair, replace(status, content="{}")), (*pair, ChatMessage("user", "amend"), status),
+    ):
+        with pytest.raises(ValueError):
+            closed_groups(invalid)
+    source = (*pair, status)
+    with pytest.raises(ValueError):
+        render(source, {"end": len(pair)})
+    display = render(source, {"end": len(source)})
+    assert retains_status(status, display)
+    assert not retains_status(status_message({"origin": "runtime", "seq": 2}), display)
+    lookalike = ChatMessage("user", status.content)
+    assert not retains_status(lookalike, display)
+    with pytest.raises(ValueError):
+        render((*pair, lookalike), {"end": len(source)})
+
+
+def test_old_inline_status_keeps_its_call_layout_for_display_replay():
+    pair = SOURCE[:FIRST.end]
+    status = {"origin": "runtime", "seq": 7, "progress": {"step": "read"}}
+    last = replace(pair[-1], content=json.dumps({"data": "original", "agent_status": status}))
+    display = render((*pair[:-1], last), {"end": len(pair)})
+    section = ET.fromstring(display[-1].content.removeprefix("Task\n\n"))
+    bundle = json.loads(section.text)
+    group, = bundle["history"]
+    assert "status_change" not in group
+    assert group["calls"][-1]["status_change"] == {"seq": 7, "as_of": None, "progress": status["progress"]}
+    assert bundle["last_rendered_status"] == status
+    assert not retains_status(last, display)
 
 
 def test_restores_pre_handoff_v1_format_independently_of_current_writer(tmp_path):

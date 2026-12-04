@@ -46,6 +46,8 @@ def test_standard_planner_is_one_call_even_on_invalid_routes(valid):
 
 
 def test_standard_initial_dispatch_is_deterministic_and_report_repairs_once():
+    from novelty_agent_framework.core.runtime_messages import RuntimeFeedbackMessage
+
     points, cards, reviews, draft = _case(2)
     bad = draft.model_dump(mode="json")
     bad["conclusions"][0]["supporting_card_ids"] = ["forged"]
@@ -65,6 +67,9 @@ def test_standard_initial_dispatch_is_deterministic_and_report_repairs_once():
     assert sum(m.content.count("# 结束对象") for m in messages) == 1
     assert ET.fromstring(messages[1].content).find(".//forged") is None
     assert "HIDDEN_FULL_TEXT" not in messages[1].content
+    assert [m.role for m in messages] == ["system", "user", "assistant", "user"]
+    assert isinstance(messages[-1], RuntimeFeedbackMessage)
+    assert "运行时报告校验反馈。原用户任务、约束和授权保持不变。" in messages[-1].content
     assert "draft_validation" in messages[-1].content
 
 
@@ -320,8 +325,17 @@ def test_optional_status_survives_reader_and_repair_without_changing_sent_prefix
     first, second, third = [messages for messages, _ in client.calls]
     assert "<agent_status" in first[1].content
     assert second[:len(first)] == first and third[:len(second)] == second
-    assert json.loads(second[-1].content)["agent_status"]["calls"]["executed"] == 1
-    assert json.loads(third[-1].content)["agent_status"]["seq"] == 3
+    assert [m.role for m in second] == ["system", "user", "assistant", "tool", "user"]
+    assert second[3].tool_call_id == second[2].tool_calls[0].id
+    assert "agent_status" not in json.loads(second[3].content)
+    assert [m.role for m in third[len(second):]] == ["assistant", "user"]
+    status = json.loads(second[-1].content)
+    repair = json.loads(third[-1].content)
+    for message, source in ((status, "agent_status"), (repair, "completion_verifier")):
+        assert (message["origin"], message["source"]) == ("runtime", source)
+        assert message["user_amendment"] is message["grants_authority"] is False
+    assert status["agent_status"]["calls"]["executed"] == 1
+    assert repair["agent_status"]["seq"] == 3 and repair["error"]
 
 
 @pytest.mark.usefixtures("workspace")

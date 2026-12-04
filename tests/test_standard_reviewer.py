@@ -116,7 +116,11 @@ def test_insufficient_summary_must_resubmit_null_confidence(repaired):
     assert len(client.calls) == 3
     messages, _ = client.calls[-1]
     assert "narrative.confidence" in messages[0].content
-    error = json.loads(messages[-1].content)["error"]
+    assert [m.role for m in messages] == ["system", "user", "assistant", "user"]
+    repair = json.loads(messages[-1].content)
+    assert (repair["origin"], repair["source"]) == ("runtime", "completion_verifier")
+    assert repair["user_amendment"] is repair["grants_authority"] is False
+    error = repair["error"]
     assert error["field"] == "narrative.confidence" and error["allowed"] == {"required_value": "JSON_null"}
     assert result.verdict is None and result.confidence is None
     if repaired:
@@ -286,9 +290,15 @@ def test_independent_status_views_do_not_change_bindings_or_grant_tools(mode):
     for messages, options in client.calls:
         assert ("agent_status" in messages[-1].content) == (mode != "off")
         assert not any("todo" in tool.name for tool in options.tools)
+    corrected = client.calls[1][0]
+    assert [m.role for m in corrected] == ["system", "user", "assistant", "user"]
+    assert ("<agent_status " in corrected[1].content) == (mode == "append")
+    feedback = json.loads(corrected[-1].content)
+    assert (feedback["origin"], feedback["source"]) == ("runtime", "completion_verifier")
+    assert feedback["user_amendment"] is feedback["grants_authority"] is False
     if mode != "off":
         assert "completed_card_ids" in client.calls[2][0][1].content
-        assert json.loads(client.calls[1][0][-1].content)["agent_status"]["remaining"]["model_turns"] == 7
+        assert feedback["agent_status"]["remaining"]["model_turns"] == 7
 
 
 def test_reviewer_rejects_unavailable_standard_features():

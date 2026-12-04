@@ -107,13 +107,13 @@ def test_required_fields_cannot_be_synthesized_or_replaced_by_a_summary():
 
 
 @pytest.mark.parametrize("until_user", [False, True])
-def test_real_user_boundary_and_runtime_feedback_follow_distinct_history_rules(until_user):
+def test_runtime_user_feedback_obeys_the_actual_user_history_boundary(until_user):
     native = {**VISIBLE, "reasoning_content": "synthetic-a"}
     history, ref = started("reasoning_content", native, until_user=until_user)
     request = continuation()
-    request["messages"].append({"role": "system", "content": "verification feedback"})
+    request["messages"].append({"role": "user", "content": "runtime verification feedback"})
     encoded = history.encode(DEPLOYMENT, request, [None, ref, None, None])
-    assert encoded["messages"][1] == native
+    assert ("reasoning_content" in encoded["messages"][1]) is not until_user
     plain = {"role": "assistant", "content": "answer"}
     second = history.bind({**plain, "reasoning_content": "synthetic-b"}, plain)
     request["messages"].extend([plain, {"role": "user", "content": "follow-up"}])
@@ -258,7 +258,7 @@ def test_only_tested_public_profiles_have_a_deployment_record(monkeypatch):
         chat = target.capabilities.chat
         assert chat.history_rule == "public" and chat.multi_call and chat.user_followup
         assert chat.interleaved is None and chat.context_edit is None
-        assert chat.status_replace is (True if name == "openai-gpt6-luna" else None)
+        assert chat.status_replace is None
         if chat.allows_prefix_rewrite:
             assert (ROOT / chat.prefix_rewrite_source).is_file()
         assert (ROOT / chat.source).is_file()
@@ -319,10 +319,55 @@ def test_check_the_effective_payload_before_transport(monkeypatch, extra):
     assert result.reason == "handoff_required" and not wire
 
 
-def test_runtime_rechecks_status_permission_even_when_preflight_was_skipped(monkeypatch):
+@pytest.mark.parametrize("chat", [
+    {"status_replace": None}, {"legal_status_slot": "tool_tail"}, {"legal_status_slot": None},
+    {"user_followup": False}, {"user_followup": None},
+])
+def test_runtime_rechecks_status_permission_even_when_preflight_was_skipped(monkeypatch, chat):
     bar = StatusBar("replace", allow_replace=True, objective_ref="point", invocation_id="i")
-    result, wire, _, _ = exercise(monkeypatch, [], chat={"status_replace": None}, status=bar)
+    result, wire, events, _ = exercise(monkeypatch, [], chat=chat, status=bar)
     assert result.reason == "handoff_required" and not wire
+    assert ("history.handoff", {"reason": "status_placement_unverified"}) in events
+
+
+@pytest.mark.parametrize("support", [None, False])
+def test_runtime_user_repair_requires_deployment_evidence(monkeypatch, support):
+    result, wire, events, _ = exercise(
+        monkeypatch, [response({"role": "assistant", "content": "```json\n{}\n```"})],
+        chat={"user_followup": support},
+    )
+    assert result.reason == "handoff_required" and len(wire) == 1
+    assert ("history.handoff", {"reason": "user_boundary_unverified"}) in events
+    assert ("completion.feedback", {
+        "origin": "runtime", "source": "completion_verifier", "role": "user",
+    }) in events
+    assert all(kind != "input.amendment" for kind, _ in events)
+
+
+def test_verified_status_replace_removes_only_the_old_snapshot_from_runtime_feedback(monkeypatch):
+    bar = StatusBar("replace", allow_replace=True, objective_ref="point", invocation_id="i")
+    result, wire, _, count = exercise(monkeypatch, [
+        response({"role": "assistant", "content": "invalid"}),
+        response(VISIBLE),
+        response({"role": "assistant", "content": "{}"}),
+    ], status=bar)
+    assert result.status == "completed" and count == 1
+    correction = json.loads(wire[1]["messages"][-1]["content"])
+    assert correction.pop("agent_status")["seq"] == 2
+    final = wire[2]["messages"]
+    assert [m["role"] for m in final] == ["user", "assistant", "user", "assistant", "tool", "user"]
+    assert final[1]["content"] == "invalid"
+    assert json.loads(final[2]["content"]) == correction
+    assert json.loads(final[-1]["content"])["agent_status"]["seq"] == 3
+
+
+@pytest.mark.parametrize("check", [preview_request, check_request])
+def test_final_wire_cannot_insert_a_late_system_even_when_followup_is_supported(check):
+    profile = with_chat(ModelProfile(alias="fixture", model="fixture", api_key="synthetic"))
+    messages = [ChatMessage("user", "task"), ChatMessage("user", "correction")]
+    payload = {**INITIAL, "messages": [USER, {"role": "system", "content": "correction"}]}
+    with ChatHistory().activate(), pytest.raises(HandoffRequired, match="late_system_unsupported"):
+        check(profile, messages, payload)
 
 
 def test_projecting_away_every_group_cannot_hide_an_unverified_user_boundary(monkeypatch):
@@ -336,13 +381,25 @@ def test_projecting_away_every_group_cannot_hide_an_unverified_user_boundary(mon
 def test_chat_status_requires_evidence_for_the_specific_placement(name):
     config = load_application_config(profile_path=ROOT / f"config/profiles/{name}.json", environ={},
         overrides={"researcher": {"execution_mode": "standard", "standard": {"status_mode": "append"}}})
-    assert "chat_status_unverified" not in {i["code"] for i in preflight_config(config, environ={})}
-    config.researcher.standard.allow_status_replace = True
-    config.researcher.standard.status_mode = "replace"
+    chat = config.models[config.researcher.model.alias].capabilities.chat
+    assert chat.user_followup is True and chat.status_replace is None
+    assert chat.legal_status_slot == ("user" if name == "openai-gpt6-luna" else None)
     codes = {i["code"] for i in preflight_config(config, environ={})}
     assert ("chat_status_unverified" in codes) == (name == "local-dev-4b")
-    config.models[config.researcher.model.alias].capabilities.chat.status_replace = None
+
+    # Synthetic evidence below tests the policy independently of the shipped profiles.
+    chat.legal_status_slot = "tool_tail"
     assert "chat_status_unverified" in {i["code"] for i in preflight_config(config, environ={})}
+    chat.legal_status_slot = "user"
+    chat.user_followup = None
+    assert "chat_status_unverified" in {i["code"] for i in preflight_config(config, environ={})}
+    chat.user_followup = True
+    config.researcher.standard.allow_status_replace = True
+    config.researcher.standard.status_mode = "replace"
+    assert "chat_status_unverified" in {i["code"] for i in preflight_config(config, environ={})}
+    chat.status_replace = True
+    codes = {i["code"] for i in preflight_config(config, environ={})}
+    assert ("chat_status_unverified" in codes) == (name == "local-dev-4b")
 
 
 @pytest.mark.parametrize("evidence", [
@@ -379,11 +436,11 @@ def test_append_only_allows_unchanged_public_checkpoint_and_blocks_status_replac
     assert result.reason == "handoff_required" and not sent
 
 
-def test_tested_gpt_public_history_can_change_only_with_explicit_role_settings():
+def test_gpt_public_prefix_rewrite_and_append_do_not_enable_status_replacement():
     config = load_application_config(profile_path=ROOT / "config/profiles/openai-gpt6-luna.json", environ={},
                                      agent_profile_path=ROOT / "config/profiles/agent-compression.json")
     chat = config.models[config.researcher.model.alias].capabilities.chat
-    assert chat.allows_prefix_rewrite and chat.status_replace
+    assert chat.allows_prefix_rewrite and chat.legal_status_slot == "user" and chat.status_replace is None
     assert not config.researcher.standard.allow_status_replace
     assert "chat_prefix_preserved" not in {i["code"] for i in preflight_config(config, environ={})}
     chat.prefix_rewrite_source = None
@@ -402,6 +459,7 @@ def test_shipped_deployment_preserves_sent_prefix_and_warns_on_compression():
     standard.compression = standard.compression.model_copy(update={"enabled": False})
     standard.allow_status_replace = True
     standard.status_mode = "replace"
+    chat.legal_status_slot = "user"  # Synthetic support to isolate the prefix checks below.
     chat.status_replace = True
     assert "chat_status_unverified" in {i["code"] for i in preflight_config(config, environ={})}
     chat.prefix_bound = False

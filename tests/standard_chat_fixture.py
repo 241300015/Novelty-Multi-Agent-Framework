@@ -10,7 +10,7 @@ def with_chat(profile):
         "provider": profile.provider, "endpoint": profile.base_url, "model": profile.model,
         "tested_on": "2026-12-04", "source": "tests/standard_chat_fixture.py",
         "history_rule": "public", "multi_call": True, "user_followup": True,
-        "legal_status_slot": "tool_tail", "status_replace": True,
+        "legal_status_slot": "user", "status_replace": True,
         "prefix_bound": False, "prefix_rewrite_source": "tests/test_standard_compression.py (synthetic)",
     })
 

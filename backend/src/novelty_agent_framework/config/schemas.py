@@ -66,7 +66,7 @@ class ChatEvidence(ConfigModel):
     interleaved: bool | None = None
     prefix_bound: bool | None = None
     prefix_rewrite_source: str | None = Field(default=None, min_length=1)
-    legal_status_slot: Literal["tool_tail"] | None = None
+    legal_status_slot: Literal["user", "tool_tail"] | None = None
     status_replace: bool | None = None
     user_followup: bool | None = None
     context_edit: bool | None = None
@@ -75,6 +75,12 @@ class ChatEvidence(ConfigModel):
     @property
     def allows_prefix_rewrite(self) -> bool:
         return self.prefix_bound is False and bool(self.prefix_rewrite_source)
+
+    def allows_status(self, mode: str) -> bool:
+        # Historical tool-tail evidence describes a different wire layout.
+        return (self.legal_status_slot == "user" and self.user_followup is True and
+                (mode == "append" or
+                 (mode == "replace" and self.status_replace is True and self.allows_prefix_rewrite)))
 
     @model_serializer(mode="wrap")
     def _snapshot(self, handler):

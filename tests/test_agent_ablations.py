@@ -67,8 +67,16 @@ def test_status_masks_never_change_owner_counts(observed):
     assert final["off"]["visible_status"] == []
     assert final["append"]["visible_status"] == [1, 2, 3]
     assert final["replace"]["visible_status"] == [3]
-    assert final["append"]["unchanged_prefix_messages"] == 4
-    assert final["replace"]["unchanged_prefix_messages"] == 3
+    initial, group = ["system", "user"], ["assistant", "tool"]
+    assert final["off"]["roles"] == initial + group * 2
+    assert final["append"]["roles"] == initial + (group + ["user"]) * 2
+    assert final["replace"]["roles"] == initial + group * 2 + ["user"]
+    for mode, prefixes in (("off", [0, 2, 4]), ("append", [0, 2, 5]), ("replace", [0, 1, 4])):
+        assert [v["unchanged_prefix_messages"] for v in projections[mode]["views"]] == prefixes
+    for name, row in final.items():
+        if name.startswith("without_"):
+            assert row["roles"] == final["append"]["roles"]
+            assert row["visible_status"] == final["append"]["visible_status"]
     assert all(row["content_chars"] < final["append"]["content_chars"]
                for name, row in final.items() if name.startswith("without_"))
 

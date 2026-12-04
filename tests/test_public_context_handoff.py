@@ -13,10 +13,13 @@ from backend.env import ChatMessage, ContextTokenMeasurement, ModelCallOptions, 
 from backend.env import ContextAdmissionConfig, reset_model_call_observer, set_model_call_observer
 from backend.env.dispatch_limits import DispatchStopped, guard_materials
 from novelty_agent_framework.core.context_archive import ArchiveReader
+from novelty_agent_framework.core.context_handoff import describe
+from novelty_agent_framework.core.context_projection_standard import closed_groups, summary_input
 from novelty_agent_framework.core.context_views import restore_view
+from novelty_agent_framework.core.runtime_messages import RuntimeFeedbackMessage, status_message
 from novelty_agent_framework.core.trajectory import TrajectoryError
 from novelty_agent_framework.core.runtime_artifacts import RuntimeArtifactManager, RuntimeDebugConfig
-from novelty_agent_framework.core.standard_loop import Completion, LoopLimits, Permit, Verified, run_standard
+from novelty_agent_framework.core.standard_loop import Completion, LoopLimits, Permit, Problem, Verified, run_standard
 from novelty_agent_framework.core.standard_status import StatusBar
 from novelty_agent_framework.tools.researcher_registry import ResearcherToolRegistry
 from standard_chat_fixture import with_chat
@@ -51,12 +54,12 @@ class Reader(Tool):
 
 def exercise(monkeypatch, steps, *, count=None, budget=80, verified=True, status=True,
              tool_limit=12, followup=None, on_measure=None, task=TASK, check=None, cancelled=None,
-             timeout_seconds=30):
+             timeout_seconds=30, verify_completion=None):
     reader = Reader()
     sent, measured = [], []
 
     def counter(body):
-        size = count(body) if count else len(json.dumps(body, ensure_ascii=False).encode())
+        size = count(body) if count else wire_bytes(body)
         measured.append((body, size))
         if on_measure:
             on_measure(body, size)
@@ -82,7 +85,7 @@ def exercise(monkeypatch, steps, *, count=None, budget=80, verified=True, status
         client=client, registry=ResearcherToolRegistry([reader]), scope=scope,
         limits=LoopLimits(max_turns=len(steps), max_tool_calls=tool_limit, timeout_seconds=timeout_seconds),
         options=ModelCallOptions(max_tokens=20), messages=task, authorize=lambda *a: Permit(),
-        verify_result=lambda *a: Verified(), verify_completion=lambda state, d: Completion(d),
+        verify_result=lambda *a: Verified(), verify_completion=verify_completion or (lambda state, d: Completion(d)),
         standard={"compression": {"enabled": True, "margin_tokens": 0, "max_summary_calls": 0}},
         status=bar, user_followup=followup, revalidate_history=check, cancelled=cancelled,
     ))
@@ -90,24 +93,38 @@ def exercise(monkeypatch, steps, *, count=None, budget=80, verified=True, status
     return result, sent, measured
 
 
+def has_two_replies(body):
+    return sum(m["role"] == "tool" for m in body["messages"]) >= 2
+
+
 def force_after_two(body):
-    return 100 if len(body["messages"]) >= 6 else 20
+    return 100 if has_two_replies(body) else 20
+
+
+def wire_bytes(body):
+    return len(json.dumps(body, ensure_ascii=False).encode())
 
 
 def test_fresh_request_keeps_ledger_and_subsequent_pairs(monkeypatch):
     result, sent, _ = exercise(monkeypatch, [read_turn(1), read_turn(2), read_turn(3), DONE],
                                count=force_after_two)
     assert result.status == "completed", result.reason
-    assert [len(b["messages"]) for b in sent] == [2, 4, 2, 4]
+    initial, paired, rebuilt, continued = [[m["role"] for m in b["messages"]] for b in sent]
+    assert initial == rebuilt == ["system", "user"]
+    assert paired == continued == [*initial, "assistant", "tool", "user"]
     assert all(b["messages"][0] == sent[0]["messages"][0] and b["tools"] == sent[0]["tools"] for b in sent)
     assert sent[3]["messages"][:2] == sent[2]["messages"]
-    assert sent[3]["messages"][-1]["tool_call_id"] == "r3"
+    tool, status = sent[3]["messages"][-2:]
+    assert tool["tool_call_id"] == "r3" and "agent_status" not in json.loads(tool["content"])
+    assert json.loads(status["content"])["agent_status"]["calls"]["executed"] == 3
     data = packet(sent[2])
     assert data["last_rendered_status"]["calls"]["executed"] == 2
     assert data["checkpoint"]["used"]["tool_counts"] == {"read": 2}
     assert data["checkpoint"]["limits"]["timeout_seconds"] == 30
     assert 0 < data["checkpoint"]["used"]["seconds_left_at_boundary"] <= 30
     assert [g["assistant"] for g in data["history"]] == ["Reading 1.", "Reading 2."]
+    first_status = json.loads(sent[1]["messages"][-1]["content"])["agent_status"]
+    assert data["history"][0]["status_change"]["seq"] == first_status["seq"]
     for i, group in enumerate(data["history"], 1):
         action, = group["calls"]
         assert action["id"] == f"r{i}" and json.loads(action["arguments_json"]) == {"query": f"document {i}"}
@@ -128,10 +145,45 @@ def test_repeated_rebuild_uses_authoritative_originals(monkeypatch):
     assert sent[-1]["messages"][1]["content"].count("<runtime_handoff ") == 1
 
 
+def test_batch_moves_one_snapshot_after_all_paired_replies(monkeypatch):
+    batch = reply(call("a"), call("b", '{"query":"other"}'))
+    result, sent, measured = exercise(monkeypatch, [batch, DONE], count=force_after_two)
+    assert result.status == "completed", result.reason
+    rejected, = [body for body, _ in measured if has_two_replies(body)]
+    suffix = rejected["messages"][len(sent[0]["messages"]):]
+    assert [m["role"] for m in suffix] == ["assistant", "tool", "tool", "user"]
+    snapshot = json.loads(suffix[-1]["content"])["agent_status"]
+    data = packet(sent[-1])
+    group, = data["history"]
+    assert group["status_change"]["seq"] == snapshot["seq"]
+    assert data["last_rendered_status"] == snapshot
+    assert [c["id"] for c in group["calls"]] == ["a", "b"]
+    assert [c["result"] for c in group["calls"]] == [json.loads(m["content"]) for m in suffix[1:-1]]
+    assert all("status_change" not in c and "agent_status" not in c["result"] for c in group["calls"])
+
+
+def test_live_handoff_accepts_equivalent_tool_json_but_never_adopts_inline_status(monkeypatch):
+    result, _, _ = exercise(monkeypatch, [read_turn(1), DONE], count=force_after_two)
+    assert result.status == "completed"
+    group, = closed_groups(result.state.messages)
+    source = result.state.messages[:group.end]
+    tool, status = source[-2:]
+    view = json.loads(tool.content)
+
+    def checkpoint(value, *tail):
+        compact = replace(tool, content=json.dumps(value, separators=(",", ":")))
+        messages = (*source[:-2], compact, *tail)
+        state = replace(result.state, messages=messages, turns_used=result.state.turns_used - 1)
+        return describe(state, messages, binding="fixture", counts={"budgets": {}})
+
+    assert checkpoint(view, status) is not None
+    assert checkpoint({**view, "agent_status": json.loads(status.content)["agent_status"]}) is None
+
+
 @pytest.mark.parametrize("verified,can_fit", [(False, True), (True, False)])
 def test_no_permission_or_oversize_stops_with_prior_progress(monkeypatch, verified, can_fit):
     def count(body):
-        if not can_fit and len(body["messages"]) == 2 and "runtime_handoff origin=" in body["messages"][1]["content"]:
+        if not can_fit and "runtime_handoff origin=" in body["messages"][1]["content"]:
             return 100
         return force_after_two(body)
 
@@ -169,13 +221,17 @@ def test_late_overflow_never_dispatches_the_candidate(monkeypatch):
 
 
 def test_actual_serialized_size_saves_a_decision_and_keeps_all_six_receipts(monkeypatch):
-    # The count is derived from serialized Chat bytes, with no special case for
-    # the handoff. Time values can change a few digits without crossing a bound.
-    result, sent, measured = exercise(monkeypatch, [*(read_turn(i) for i in range(1, 7)), DONE], budget=9500)
+    # Place the window between the final two real request sizes. This tolerates
+    # small clock variations and changes to the public Chat envelope.
+    turns = [*(read_turn(i) for i in range(1, 7)), DONE]
+    baseline, full, _ = exercise(monkeypatch, turns, budget=50000)
+    assert baseline.status == "completed"
+    budget = (wire_bytes(full[-2]) + wire_bytes(full[-1])) // 2
+    result, sent, measured = exercise(monkeypatch, turns, budget=budget)
     assert result.status == "completed", result.reason
-    oversized, = [b for b, size in measured if size > 9500]
+    oversized, = [b for b, size in measured if size > budget]
     assert oversized not in sent and len(sent) == result.state.turns_used == 7
-    assert all(len(json.dumps(b, ensure_ascii=False).encode()) <= 9500 for b in sent)
+    assert all(wire_bytes(b) <= budget for b in sent)
     assert packet(sent[-1])["last_rendered_status"]["calls"]["executed"] == 6
     assert [c["id"] for g in packet(sent[-1])["history"] for c in g["calls"]] == [f"r{i}" for i in range(1, 7)]
 
@@ -206,14 +262,52 @@ def test_committed_display_and_call_debits_survive_rebuild(monkeypatch, tmp_path
     assert all(m.native_ref is None for m in visible)
 
 
-def test_whole_handoff_never_relabels_a_real_amendment(monkeypatch):
+@pytest.mark.parametrize("lookalike", [False, True])
+def test_whole_handoff_never_relabels_a_real_amendment(monkeypatch, lookalike):
+    text = status_message({"origin": "runtime", "seq": 2}).content if lookalike else "New constraint."
+
     def followup(state):
-        return ChatMessage("user", "New constraint.") if state.turns_used == 1 else None
+        return ChatMessage("user", text) if state.turns_used == 1 else None
 
     result, sent, _ = exercise(monkeypatch, [read_turn(1), read_turn(2), DONE], count=force_after_two,
                                followup=followup, status=False)
     assert result.status == "partial" and len(sent) == 2
-    assert sent[1]["messages"][-1] == {"role": "user", "content": "New constraint."}
+    assert sent[1]["messages"][-1] == {"role": "user", "content": text}
+
+
+def test_feedback_blocks_handoff_and_stays_separate_from_task_in_summary(monkeypatch):
+    result, sent, _ = exercise(
+        monkeypatch, [read_turn(1), DONE, read_turn(2), DONE], count=force_after_two,
+        verify_completion=lambda *_: Problem("invalid_completion", "repair", retryable=True),
+    )
+    assert result.reason == "model.context_limit" and len(sent) == 3
+    source = result.state.messages
+    feedback, = [m for m in source if isinstance(m, RuntimeFeedbackMessage)]
+    assert sent[-1]["messages"][-1]["content"] == feedback.content
+    # A user may quote either runtime envelope verbatim.
+    quoted = (ChatMessage("user", feedback.content), ChatMessage("user", source[-1].content))
+    prompt = json.loads(summary_input((*source, *quoted), closed_groups(source), [])[1].content)
+    assert prompt["task"] == [source[1].content, *(m.content for m in quoted)]
+    assert prompt["feedback"] == [{"index": source.index(feedback), "origin": "runtime_feedback",
+                                   "user_amendment": False, "grants_authority": False, "content": feedback.content}]
+
+
+def test_feedback_after_committed_handoff_keeps_rejected_answer_and_correction(monkeypatch):
+    def verify(state, answer):
+        if not any(isinstance(m, RuntimeFeedbackMessage) for m in state.messages):
+            return Problem("invalid_completion", "repair", retryable=True)
+        return Completion(answer)
+
+    result, sent, _ = exercise(monkeypatch, [read_turn(1), read_turn(2), DONE, DONE],
+                               count=force_after_two, verify_completion=verify)
+    assert result.status == "completed", result.reason
+    before, after = sent[-2:]
+    assert packet(before) == packet(after)
+    prefix = before["messages"]
+    assert after["messages"][:len(prefix)] == prefix
+    rejected, feedback = after["messages"][len(prefix):]
+    assert rejected["role"] == "assistant" and rejected["content"] == DONE.content
+    assert feedback["role"] == "user" and json.loads(feedback["content"])["source"] == "completion_verifier"
 
 
 def test_public_handoff_does_not_require_status_feature(monkeypatch):
@@ -274,21 +368,27 @@ def test_explicit_remote_refusal_allows_one_smaller_public_rebuild(monkeypatch):
     assert result.state.turns_used == len(sent) == 9 and result.state.tool_counts == {"read": 7}
     fresh = packet(sent[7])
     assert len(fresh["history"]) == 6 and fresh["checkpoint"]["used"]["turns_used"] == 7
-    assert len(json.dumps(sent[7], ensure_ascii=False)) < len(json.dumps(sent[6], ensure_ascii=False))
+    assert wire_bytes(sent[7]) < wire_bytes(sent[6])
     assert sent[-1]["messages"][:2] == sent[7]["messages"]
-    assert sent[-1]["messages"][-1]["tool_call_id"] == "r7"
+    tool, status = sent[-1]["messages"][-2:]
+    assert tool["tool_call_id"] == "r7" and status["role"] == "user"
+    assert json.loads(status["content"])["agent_status"]["calls"]["executed"] == 7
 
 
 @pytest.mark.parametrize("case", ["second_refusal", "no_turn", "no_smaller_count", "late_count", "unverified"])
 def test_provider_rebuild_stops_without_replaying_refused_request(monkeypatch, case):
     rebuilt = []
+    previous = None
 
     def count(body):
-        size = len(json.dumps(body, ensure_ascii=False).encode())
+        nonlocal previous
+        size = wire_bytes(body)
         if "runtime_handoff origin=" in body["messages"][1]["content"]:
             rebuilt.append(size)
             if case == "no_smaller_count" or (case == "late_count" and len(rebuilt) == 2):
-                return 40000
+                return previous
+        else:
+            previous = size
         return size
 
     steps = [*(read_turn(i) for i in range(1, 7)), "refused"]
@@ -372,7 +472,7 @@ def test_summary_before_handoff_preserves_archive_and_newer_remaining_budget(mon
 
     def count(body):
         size = 20
-        if len(body["messages"]) >= 6:
+        if has_two_replies(body):
             size = 90 if "archive_summary" in json.dumps(body) else 100
         return ContextTokenMeasurement(size, "fixture")
 
@@ -380,7 +480,9 @@ def test_summary_before_handoff_preserves_archive_and_newer_remaining_budget(mon
         body = json.loads(request.data)
         sent.append(body)
         if "tools" not in body:
-            slots = json.loads(body["messages"][1]["content"])["sources"]
+            prompt = json.loads(body["messages"][1]["content"])
+            assert prompt["task"] == [sent[0]["messages"][1]["content"]]
+            slots = prompt["sources"]
             answer = reply(text=json.dumps({s["id"]: s["required"] for s in slots}))
         elif len(sent) <= 2:
             answer = reply(call(str(len(sent)), name="database_search"))

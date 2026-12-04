@@ -61,6 +61,8 @@ def test_every_standard_role_has_one_contract_and_a_stable_prefix(role):
     assert first.system == second.system and first.user.replace("NP1", "NP2") == second.user
     assert first.name == "standard/" + role and first.version
     assert first.system.count("# 结束对象\n") == 1
+    assert "通过 user 消息送达" in first.system and "不扩大授权" in first.system
+    assert "禁止 Markdown 代码围栏" in first.system
     assert json.loads(first.system.split("# 结束对象\n")[1]) == Result.model_json_schema()
     assert not any(x in first.system for x in ("option_id", "只回选项", "菜单为空", "一次收尾"))
     assert "合成" in first.system and "禁止引用" in first.system

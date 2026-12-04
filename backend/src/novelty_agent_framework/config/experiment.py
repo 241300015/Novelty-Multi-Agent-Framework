@@ -238,9 +238,7 @@ def preflight_config(config: ApplicationConfig, *, environ: Mapping[str, str] | 
                     profile.provider, profile.base_url.rstrip("/"), profile.model):
                 add("chat_deployment_mismatch", path, "Retest the configured endpoint and model.")
             mode = role.standard.status_mode
-            if mode != "off" and (not chat or chat.legal_status_slot != "tool_tail"
-                                  or (mode == "replace" and (chat.status_replace is not True
-                                                            or not chat.allows_prefix_rewrite))):
+            if mode != "off" and (not chat or not chat.allows_status(mode)):
                 add("chat_status_unverified", path, "The requested status placement needs deployment evidence.")
             if role.standard.compression.enabled and not (chat and chat.allows_prefix_rewrite):
                 add("chat_prefix_preserved", path,

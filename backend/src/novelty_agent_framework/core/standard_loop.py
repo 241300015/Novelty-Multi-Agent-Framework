@@ -34,6 +34,7 @@ from ..schemas.failures import FailureCode as C
 from ..tools.researcher_registry import ResearcherToolRegistry
 from .failure_classification import model_failure_code
 from .runtime_artifacts import current_runtime_artifacts
+from .runtime_messages import RuntimeFeedbackMessage, RuntimeStatusMessage, status_snapshot
 from .standard_status import StatusBar, StatusError, tool_call_identity
 
 
@@ -74,13 +75,18 @@ class BoundProblem(Problem):
     """
 
 
-def _repair_feedback(problem: Problem) -> ChatMessage:
-    """Project mechanical corrections into the privileged runtime feedback slot."""
+def _repair_feedback(problem: Problem) -> RuntimeFeedbackMessage:
+    """Only fixed instructions and contract-bound identifiers may reach the feedback slot."""
     code = problem.code if problem.code in {c.value for c in C} else "invalid_completion"
     detail = {
         "code": code, "field": "completion", "retryable": True,
         "message": "Check the published contract and verified receipts. Resubmit the complete object.",
     }
+    if code == C.MODEL_JSON_INVALID.value:
+        detail["message"] = (
+            "只输出一个完整的原始 JSON 对象，遵守原有结果契约。"
+            "禁止 Markdown 代码围栏、前后说明或其他文字。"
+        )
     if isinstance(problem, BoundProblem):
         if len(problem.field) <= 128 and re.fullmatch(
             r"[a-z][a-z0-9_]*(?:\.(?:[a-z][a-z0-9_]*|[0-9]+))*", problem.field
@@ -95,7 +101,11 @@ def _repair_feedback(problem: Problem) -> ChatMessage:
                 if re.fullmatch("[a-z][a-z_]{0,47}", key)
                 and (identifier(value) or isinstance(value, (list, tuple)) and all(map(identifier, value)))
             }
-    return ChatMessage("system", _json({"source": "completion_verifier", "error": detail}))
+    return RuntimeFeedbackMessage("user", _json({
+        "source": "completion_verifier", "error": detail,
+        "origin": "runtime", "user_amendment": False, "grants_authority": False,
+        "notice": "运行时结果校验反馈。原用户任务、约束和授权保持不变。",
+    }))
 
 
 @dataclass(frozen=True)
@@ -185,11 +195,48 @@ def _object(text: str) -> dict:
     return value
 
 
+def _check_projected_feedback(source: Sequence[ChatMessage], projected: Sequence[ChatMessage],
+                              projector=None) -> None:
+    if source is projected or not any(isinstance(m, RuntimeFeedbackMessage) for m in (*source, *projected)):
+        return
+    if projector is not None:
+        from .standard_compression import Compressor
+
+        # Only the committed, verified handoff may have rewritten the original
+        # task. Reconstruct it locally. Every correction must still be outside
+        # that prefix, with its rejected answer, and survive in the next view.
+        if isinstance(projector, Compressor) and projector.views.handoff is not None:
+            end = projector.views.handoff["end"]
+            if any(isinstance(m, RuntimeFeedbackMessage) for m in source[:end]):
+                raise _Stop("feedback_history_mismatch")
+            source = projector.views.project(source)
+    # A projection may archive complete tool groups or shorten observations.
+    # Preserve the rejected answer, its correction and their position relative
+    # to the task, actual amendments and every retained assistant turn.
+    retained = {m.tool_calls[0].id for m in projected if m.tool_calls}
+
+    def fixed(messages):
+        return [m for m in messages if m.role != "tool" and not isinstance(m, RuntimeStatusMessage)
+                and (not m.tool_calls or m.tool_calls[0].id in retained)]
+
+    if fixed(source) != fixed(projected):
+        raise _Stop("feedback_history_mismatch")
+
+
 def _closed_ids(messages: Sequence[ChatMessage]) -> set[str]:
     """A projected request may omit a full group, never half of one."""
     seen = set()
     pending = []
-    for message in messages:
+    for index, message in enumerate(messages):
+        if index and message.role == "system":
+            raise _Stop("late_system_unsupported")
+        if isinstance(message, RuntimeStatusMessage):
+            if not index or messages[index - 1].role != "tool" or pending:
+                raise _Stop("unpaired_history")
+            try:
+                status_snapshot(message)
+            except ValueError:
+                raise _Stop("invalid_runtime_status") from None
         if pending:
             if (message.role != "tool" or message.tool_calls
                     or message.tool_call_id != pending.pop()):
@@ -208,19 +255,20 @@ def _closed_ids(messages: Sequence[ChatMessage]) -> set[str]:
     return seen
 
 
-def _kept_status(original: ChatMessage, projected: Sequence[ChatMessage]) -> bool:
-    if not projected:
-        return False
-    tail = projected[-1]
-    if original == tail:
-        return True
-    if original.role == tail.role == "tool" and original.tool_call_id == tail.tool_call_id:
-        # L1 may replace a long observation with a preview and its archive reference.
-        try:
-            return _json(_object(original.content)["agent_status"]) == _json(_object(tail.content)["agent_status"])
-        except (KeyError, ValueError, TypeError):
-            return False
-    return False
+def _check_projected_status(source, projected):
+    """A retained receipt keeps its own status. A removed group takes its status with it."""
+    if source is projected:
+        return
+
+    def attached(messages):
+        return [(messages[i - 1].tool_call_id, m) for i, m in enumerate(messages)
+                if isinstance(m, RuntimeStatusMessage)]
+
+    # Both views have already passed native pairing. Compare by receipt so
+    # shortening an observation cannot change the provenance of its status.
+    retained = {m.tool_call_id for m in projected if m.role == "tool"}
+    if attached(projected) != [pair for pair in attached(source) if pair[0] in retained]:
+        raise _Stop("invalid_runtime_status")
 
 
 def decode_native(response: ModelResponse, previous: Collection[str] = ()) -> tuple[
@@ -670,6 +718,8 @@ class _Run:
         """Validate both the source and projected views before reserving a decision."""
         request = tuple(prepare_next(self.state)) if prepare_next else self.state.messages
         _closed_ids(request)
+        _check_projected_feedback(self.state.messages, request)
+        _check_projected_status(self.state.messages, request)
         if status is not None and status.mode != "off":
             updated = tuple(status.prepare(
                 replace(self.state, messages=request), seconds_left=self.remaining(),
@@ -677,12 +727,16 @@ class _Run:
             ))
             history = updated
             if prepare_next:
-                # Keep archived groups in the original history. Only the pending
-                # tail may be edited in both the view and the source sequence.
-                if (not request or not updated or request[-1] != self.state.messages[-1]
-                        or updated[:-1] != request[:-1]):
+                # The projected view can omit closed groups. Mirror only a new
+                # status or the pending user tail into the complete source.
+                if not request or not updated or request[-1] != self.state.messages[-1]:
                     raise _Stop("status_tail_mismatch")
-                history = (*self.state.messages[:-1], updated[-1])
+                if isinstance(updated[-1], RuntimeStatusMessage) and updated[:-1] == request:
+                    history = (*self.state.messages, updated[-1])
+                elif request[-1].role == updated[-1].role == "user" and updated[:-1] == request[:-1]:
+                    history = (*self.state.messages[:-1], updated[-1])
+                else:
+                    raise _Stop("status_tail_mismatch")
             self.state = replace(self.state, messages=history)
             request = updated
         seen.update(_closed_ids(request))
@@ -703,7 +757,7 @@ class _Run:
                 prepared = projected.activate()
             else:
                 request = tuple(projected)
-            if status is not None and status.mode != "off" and (not tail or not _kept_status(tail, request)):
+            if status is not None and status.mode != "off" and (not tail or not request or tail != request[-1]):
                 from .context_handoff import retains_status
                 from .standard_compression import Compressor
                 if not tail or not isinstance(prepare_request, Compressor) or not retains_status(tail, request):
@@ -711,6 +765,7 @@ class _Run:
             seen.update(_closed_ids(request))
             self.remaining()
         try:
+            _check_projected_feedback(self.state.messages, request, prepare_request)
             return await self._send(client, options, continuation, request, prepared, timeout)
         except ModelContextRefused as refusal:
             from .context_handoff import retains_status
@@ -725,9 +780,11 @@ class _Run:
                 raise _Stop("status_tail_mismatch")
             seen.update(_closed_ids(smaller.messages))
             self.remaining()
+            _check_projected_feedback(self.state.messages, smaller.messages, prepare_request)
             return await self._send(client, options, continuation, smaller.messages, smaller.activate(), timeout)
 
     async def _send(self, client, options, continuation, request, prepared, timeout):
+        _check_projected_status(self.state.messages, request)
         self.request_id = ""
         self.state = replace(self.state, turns_used=self.state.turns_used + 1)
         self.save("model.reserved", {"turn": self.state.turns_used})
@@ -821,6 +878,10 @@ async def run_standard(
     repaired = False
     seen = set()
     try:
+        if any(isinstance(m, RuntimeStatusMessage) for m in run.state.messages):
+            return run.finish("invalid_runtime_status")
+        if any(isinstance(m, RuntimeFeedbackMessage) for m in run.state.messages):
+            return run.finish("invalid_runtime_feedback")
         if not names.issubset(registry.names):
             return run.finish("tool_catalog_changed")
         definitions = registry.definitions(names)
@@ -871,11 +932,12 @@ async def run_standard(
             if user_followup:
                 amendment = user_followup(run.state)
                 if amendment is not None:
-                    if (amendment.role != "user" or amendment.tool_calls
+                    if (isinstance(amendment, (RuntimeStatusMessage, RuntimeFeedbackMessage))
+                            or amendment.role != "user" or amendment.tool_calls
                             or amendment.tool_call_id is not None or amendment.native_ref is not None):
                         return run.finish("invalid_user_followup")
                     run.emit("input.amendment", {"message": amendment})
-                    continuation.user_amended = True
+                    continuation.user_followup_required = True
                     run.state = replace(run.state, messages=(*run.state.messages, amendment))
             if revalidate_history is not None:
                 # Also cover scripted clients that do not use the HTTP adapter.
@@ -942,7 +1004,10 @@ async def run_standard(
             if not verdict.retryable or repaired or run.state.turns_used >= limits.max_turns:
                 return run.finish(verdict.code)
             repaired = True
+            continuation.user_followup_required = True
             feedback = _repair_feedback(verdict)
+            run.emit("completion.feedback", {"origin": "runtime", "source": "completion_verifier",
+                                             "role": feedback.role})
             run.state = replace(run.state, messages=(*run.state.messages, feedback))
         return run.finish(C.BUDGET_TURNS.value)
     except (_Stop, StatusError) as exc:

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import socket
 import sys
+from xml.etree import ElementTree as ET
 
 import pytest
 
@@ -23,6 +24,7 @@ import test_standard_evidence as evidence
 import test_standard_research as research
 import test_standard_status as status
 from novelty_agent_framework.core.standard_prompts import SkillRequest
+from novelty_agent_framework.core.runtime_messages import RuntimeStatusMessage
 from novelty_agent_framework.experiments.agent_study import COMPARISONS, digest
 from novelty_agent_framework.workflows import standard_research
 
@@ -202,25 +204,33 @@ def _omit(snapshot, mode):
         del snapshot["tools"], snapshot["progress"]["environment"]
 
 
-def _status_text(message, mode):
+def _status_view(message, mode):
+    if message.role != "user":
+        return message, None
     text = message.content or ""
-    if "agent_status" not in text:
-        return text, None
-    if message.role == "user":
-        root = status.ET.fromstring(text)
+    if not isinstance(message, RuntimeStatusMessage):
+        root = ET.fromstring(text)
         node = root.find("agent_status")
+        if node is None:
+            return message, None
+        assert node.attrib["origin"] == "runtime"
         data = json.loads(node.text)
         _omit(data, mode)
         if mode == "without_time":
             del node.attrib["as_of"]
         node.text = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-        text = status.ET.tostring(root, encoding="unicode")
+        text = ET.tostring(root, encoding="unicode")
     else:
         payload = json.loads(text)
         data = payload["agent_status"]
+        assert payload == {
+            "source": "agent_status", "origin": "runtime", "user_amendment": False,
+            "grants_authority": False, "agent_status": data,
+        }
+        assert payload["user_amendment"] is payload["grants_authority"] is False
         _omit(data, mode)
         text = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return text, data["seq"]
+    return replace(message, content=text), data["seq"]
 
 
 def status_case(directory, mode):
@@ -237,22 +247,27 @@ def status_case(directory, mode):
     denied = status.receipt("denied", "denied", query="A",
                             issue={"code": "SCOPE", "message": "Source not in this task"})
     success = status.receipt("read", "ok", query="B", chars=4)
-    history, rows, previous = status.START, [], []
+    history, rows, previous, groups = status.START, [], (), ()
     for step in range(3):
         charges = int(step == 2)
         state = status.LoopState("P/T", history, status.LIMITS, records=(denied, success)[:step],
                                  turns_used=step, tool_counts={"read": charges}, read_chars=4 * charges)
         history = bar.prepare(state, seconds_left=10 - step, tools=("read",))
-        texts, sequences = zip(*(_status_text(m, mode) for m in history))
-        prefix = next((i for i, (a, b) in enumerate(zip(previous, texts)) if a != b), len(previous))
-        rows.append({"content_chars": sum(map(len, texts)), "unchanged_prefix_messages": prefix,
+        assert tuple(m for m in history if m.role in {"assistant", "tool"}) == groups
+        projected, sequences = zip(*(_status_view(m, mode) for m in history))
+        prefix = next((i for i, (a, b) in enumerate(zip(previous, projected)) if a != b),
+                      min(len(previous), len(projected)))
+        rows.append({"content_chars": sum(len(m.content or "") for m in projected),
+                     "roles": [m.role for m in projected], "unchanged_prefix_messages": prefix,
                      "visible_status": [s for s in sequences if s is not None]})
-        previous = texts
+        previous = projected
         if step < 2:
             receipt = (denied, success)[step]
-            history += (status.ChatMessage("assistant", None, tool_calls=(receipt.call,)),
-                        status.ChatMessage("tool", json.dumps(receipt.view, sort_keys=True, separators=(",", ":")),
-                                           tool_call_id=receipt.call.id))
+            group = (status.ChatMessage("assistant", None, tool_calls=(receipt.call,)),
+                     status.ChatMessage("tool", json.dumps(receipt.view, sort_keys=True, separators=(",", ":")),
+                                        tool_call_id=receipt.call.id))
+            groups += group
+            history += group
     return {"views": rows, "owner_dispatches": state.tool_counts["read"], "owner_chars": state.read_chars}
 
 
@@ -316,7 +331,7 @@ def _sources():
     paths = [Path(__file__), legacy.FIXTURE / "input.json", legacy.FIXTURE / "replay.json",
              *(Path(m.__file__) for m in (legacy, chat, cards, compression, evidence, research, status)),
              *(package / f"core/{name}.py" for name in (
-                 "standard_prompts", "standard_evidence", "standard_loop", "standard_status",
+                 "standard_prompts", "standard_evidence", "standard_loop", "standard_status", "runtime_messages",
                  "standard_compression", "context_projection_standard")),
              package / "workflows/standard_research.py", package / "tools/evidence_card_builder.py",
              ROOT / "backend/env/chat_history.py",

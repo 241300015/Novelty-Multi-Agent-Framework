@@ -264,6 +264,7 @@ def test_optional_public_history_exercises_actual_changed_wire_and_dependency(mo
     monkeypatch.setattr("urllib.request.urlopen", send)
     report = probe.probe(PROFILE, history_probe="both")
     assert report["chat_call_limit"] == len(sent) == 8
+    assert report["standalone_runtime_user"] == "unknown"
     assert report["public_history"] == {"prefix": "pass", "compression": "pass"}
     assert report["reasoning_preservation"] == report["interleaved_thinking"] == "unknown"
     assert set(report["checks"]) == {"prefix", "compression"}
@@ -383,6 +384,7 @@ def test_extended_still_has_twelve_calls_and_no_history_edit(monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", send)
     report = probe.probe(PROFILE, extended=True)
     assert len(sent) == 12 and all(c["status"] == "pass" for c in report["checks"].values())
+    assert report["standalone_runtime_user"] == "unknown"
     assert report["public_history"] == {"prefix": "unknown", "compression": "unknown"}
 
 
@@ -394,3 +396,107 @@ def test_llama_history_only_checks_metadata_before_selected_trial(monkeypatch):
     report = probe.probe(replace(PROFILE, model="synthetic-v1"), llama=True, history_probe="compression")
     assert len(sent) == 4 and set(report["checks"]) == {"deployment", "compression"}
     assert report["public_history"] == {"prefix": "unknown", "compression": "pass"}
+
+
+def runtime_transport(failure=None):
+    sent = []
+
+    def send(request, **kwargs):
+        sent.append(request.data)
+        wire = json.loads(request.data)
+        assert wire["max_tokens"] == 128 and wire["tool_choice"] == "auto"
+        messages = wire["messages"]
+        roles = [m["role"] for m in messages]
+        if len(sent) == 1:
+            assert roles == ["system", "user"]
+            # Reverse the order and keep noncanonical argument bytes.
+            blue = read("B", "blue")
+            blue["function"]["arguments"] = '{ "key" : "blue" }'
+            if failure == "one":
+                return reply(None, [blue])
+            return reply("Reading", [blue, read("R", "red")])
+        assert len(sent) <= 3
+        assert roles[:6] == ["system", "user", "assistant", "tool", "tool", "user"]
+        assert messages[:2] == json.loads(sent[0])["messages"]
+        assert messages[2]["content"] == "Reading"
+        assert messages[2]["tool_calls"][0]["function"]["arguments"] == '{ "key" : "blue" }'
+        assert [m["tool_call_id"] for m in messages[3:5]] == ["B", "R"]
+        blue, red = [json.loads(m["content"]) for m in messages[3:5]]
+        assert set(blue) == set(red) == {"value"}
+        status = json.loads(messages[5]["content"])
+        assert set(messages[5]) == {"role", "content"}
+        assert status["source"] == "agent_status" and status["origin"] == "runtime"
+        assert status["grants_authority"] is False and status["user_amendment"] is False
+        assert status["agent_status"]["seq"] == 1
+        tag = status["agent_status"]["progress"]["tag"]
+        assert tag not in json.dumps(messages[:5])
+        answer = f"runtime {tag} {red['value']} {blue['value']}"
+        if len(sent) == 2:
+            assert len(messages) == 6
+            if failure == "rejected":
+                raise HTTPError(request.full_url, 400, "bad role", {}, BytesIO(b"private-http"))
+            return reply({
+                "source": answer.replace("runtime", "user"),
+                "tag": answer.replace(tag, "missing"),
+                "tool": answer.replace(red["value"], blue["value"]),
+                "private": "<think>private-inline</think>" + answer,
+            }.get(failure, answer))
+        assert messages[:6] == json.loads(sent[1])["messages"]
+        assert roles[6:] == ["assistant", "user"] and messages[6]["content"] == answer
+        followup = messages[7]["content"]
+        assert "agent_status" not in followup
+        fresh = followup.split("My own tag is ")[1].split(".")[0]
+        assert fresh not in json.dumps(messages[:-1])
+        return reply(f"user {tag} runtime {fresh}" if failure == "followup" else f"user {fresh} runtime {tag}")
+
+    return sent, send
+
+
+def test_runtime_status_cli_uses_real_envelope_after_both_results_and_distinct_followup(monkeypatch, tmp_path):
+    sent, send = runtime_transport()
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    monkeypatch.setenv("SYNTHETIC_API_KEY", PROFILE.api_key)
+    path = tmp_path / "runtime.json"
+    args = ["--model", PROFILE.model, "--key-env", "SYNTHETIC_API_KEY",
+            "--base-url", PROFILE.base_url, "--output", str(path), "--runtime-status"]
+    for other in (["--extended"], ["--history-probe", "prefix"]):
+        with pytest.raises(SystemExit):
+            probe.main([*args, *other])
+    assert not sent and not path.exists()
+    assert probe.main(args) == 0
+    report = json.loads(path.read_text())
+    assert report["chat_call_limit"] == len(sent) == 3
+    assert report["standalone_runtime_user"] == "pass"
+    assert report["public_history"] == {"prefix": "unknown", "compression": "unknown"}
+    assert set(report["checks"]) == {"runtime_status"}
+    assert len(report["runtime_messages_sha256"]) == 64
+    case = report["checks"]["runtime_status"]
+    assert case["stage"] == "runtime_and_user_checked"
+    for raw, call in zip(sent, case["calls"], strict=True):
+        assert call["request"] == json.loads(raw)
+        assert call["request_body_sha256"] == sha256(raw).hexdigest()
+        assert call["usage"]["completion_tokens"] == 2
+    assert "private-" not in path.read_text() and PROFILE.api_key not in path.read_text()
+
+
+@pytest.mark.parametrize("failure,count,reason", [
+    ("one", 1, "wrong_call_count"),
+    ("source", 2, "wrong_runtime_readback"),
+    ("tag", 2, "wrong_runtime_readback"),
+    ("tool", 2, "wrong_runtime_readback"),
+    ("private", 2, "restricted_public_reply"),
+    ("followup", 3, "confused_user_followup"),
+    ("rejected", 2, None),
+])
+def test_runtime_status_does_not_infer_success_from_partial_history(monkeypatch, failure, count, reason):
+    sent, send = runtime_transport(failure)
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    report = probe.probe(PROFILE, runtime_status=True)
+    row = report["checks"]["runtime_status"]
+    assert row["status"] == "fail" and len(sent) == count
+    if reason:
+        assert row["reason"] == reason
+    else:
+        assert row["http_status"] == 400
+    assert report["standalone_runtime_user"] == ("unknown" if count == 1 else "fail")
+    assert "private-" not in json.dumps(report)

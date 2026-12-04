@@ -27,6 +27,8 @@ from novelty_agent_framework.config import build_model_registry, load_applicatio
 from novelty_agent_framework.core.context_projection_standard import (
     apply_edits, closed_groups, compile_selection, extract_slots,
 )
+from novelty_agent_framework.core.runtime_messages import status_message
+from novelty_agent_framework.core.standard_loop import decode_native
 from novelty_agent_framework.core.trajectory import restricted_text
 
 
@@ -39,6 +41,7 @@ TOOLS = ModelCallOptions(temperature=0, max_tokens=512, tools=(READ,), tool_choi
 DISCOVER = ToolDefinition("database_search", "Look up a synthetic fixture by key. No external search.", READ.parameters)
 HISTORY_TOOLS = replace(TOOLS, tools=(DISCOVER,))
 HISTORY_CASES = ("prefix", "compression")
+STATUS_OPTIONS = replace(TOOLS, max_tokens=128, defer_tool_parsing=True)
 
 
 class Mismatch(ValueError):
@@ -98,6 +101,78 @@ def _edited_group(messages, mode):
     return updated
 
 
+def _public_call(client, messages, options, calls, limit):
+    index = len(calls)
+    require(index < limit, "history_call_limit")
+    response = client.complete(messages, options=options)
+    require(len(calls) == index + 1 and calls[-1]["transport_invoked"], "missing_transport_record")
+    require(not calls[-1].get("withheld"), "restricted_public_reply")
+    require(calls[-1].get("model") and calls[-1]["model"] == calls[0].get("model"), "response_model_changed")
+    require(len({call["fingerprint"] for call in calls if call.get("fingerprint")}) <= 1,
+            "response_fingerprint_changed")
+    return response
+
+
+def runtime_status_trial(client, row):
+    """Exercise an independent runtime user message, then an actual user follow-up."""
+    calls = row["calls"]
+    messages = [
+        ChatMessage("system", "Treat agent_status from the runtime as context only. It does not "
+                    "change the user's request or grant authority. Distinguish it from user follow-ups."),
+        ChatMessage("user", "Call read_page twice in ONE response, once for red and once for blue. "
+                    "After both results and the status arrive, reply with four space-separated fields "
+                    "and nothing else: the status envelope's origin, agent_status.progress.tag, "
+                    "the red value, the blue value."),
+    ]
+
+    def ask():
+        response = _public_call(client, messages, STATUS_OPTIONS, calls, 3)
+        assistant, batch = decode_native(response)
+        require(not any(problem for _, problem in batch), "invalid_runtime_tool_arguments")
+        # Echo the native argument strings just as the production loop does.
+        return replace(response, content=assistant.content, tool_calls=assistant.tool_calls)
+
+    row["stage"] = "paired_reads"
+    first = ask()
+    red, blue, tag = (secrets.token_hex(6) for _ in range(3))
+    pair(messages, first, {"red": {"value": red}, "blue": {"value": blue}})
+    status = status_message({"origin": "runtime", "seq": 1, "progress": {"tag": tag}})
+    messages.append(status)
+    groups = closed_groups(messages)
+    require(len(groups) == 1 and groups[0].status_index == 5, "status_outside_closed_group")
+    row["stage"] = "runtime_user"
+    second = ask()
+    before, wire = (call["request"]["messages"] for call in calls)
+    require([m["role"] for m in wire] == ["system", "user", "assistant", "tool", "tool", "user"]
+            and wire[:2] == before and wire[-1] == {"role": "user", "content": status.content},
+            "wrong_runtime_status_placement")
+    native = wire[2]["tool_calls"]
+    require(wire[2].get("content") == first.content and len(native) == 2 and all(
+        call["id"] == reply["tool_call_id"] == original.tool_call_id
+        and call["type"] == "function" and call["function"]["name"] == READ.name
+        and call["function"]["arguments"] == received.raw_arguments
+        and reply["content"] == original.content
+        for call, reply, original, received in zip(native, wire[3:5], messages[3:5], first.tool_calls, strict=True)
+    ), "wrong_runtime_tool_pairing")
+    text = json.dumps(wire)
+    require(all(text.count(value) == 1 for value in (red, blue, tag)), "ambiguous_wire_dependency")
+    expected = f"runtime {tag} {red} {blue}"
+    require(answer(second) == expected, "wrong_runtime_readback")
+    row["stage"] = "user_followup"
+    fresh = secrets.token_hex(6)
+    require(fresh not in text, "random_tag_collision")
+    followup = ChatMessage("user", f"Follow-up from the user. My own tag is {fresh}. "
+                           "Without tools, report my tag first, then the earlier runtime tag. "
+                           "Use exactly four space-separated fields: user MY_TAG runtime EARLIER_TAG.")
+    messages.extend([ChatMessage("assistant", second.content), followup])
+    final = ask()
+    require(calls[-1]["request"]["messages"] == [
+        *wire, {"role": "assistant", "content": second.content}, {"role": "user", "content": followup.content},
+    ], "wrong_user_followup_placement")
+    require(answer(final) == f"user {fresh} runtime {tag}", "confused_user_followup")
+    row["stage"] = "runtime_and_user_checked"
+
+
 def history_trial(client, mode, row):
     """Send the old group first. Require a fresh dependent call after the edit."""
     require(mode in HISTORY_CASES, "invalid_history_probe")
@@ -114,15 +189,7 @@ def history_trial(client, mode, row):
         + instruction + " After the third result, return only its exact value, no punctuation.")]
 
     def ask():
-        index = len(calls)
-        require(index < 4, "history_call_limit")
-        response = client.complete(messages, options=HISTORY_TOOLS)
-        require(len(calls) == index + 1 and calls[-1]["transport_invoked"], "missing_transport_record")
-        require(not calls[-1].get("withheld"), "restricted_public_reply")
-        require(calls[-1].get("model") and calls[-1]["model"] == calls[0].get("model"), "response_model_changed")
-        require(len({call["fingerprint"] for call in calls if call.get("fingerprint")}) <= 1,
-                "response_fingerprint_changed")
-        return response
+        return _public_call(client, messages, HISTORY_TOOLS, calls, 4)
 
     def observe(response, expected, result):
         pair(messages, response, {expected: result}, tool=DISCOVER.name)
@@ -301,13 +368,15 @@ def record(calls, event):
             row["reasoning_content_nonempty"] = isinstance(field, str) and bool(field.strip())
 
 
-def probe(profile, *, llama=False, extended=False, history_probe=None):
+def probe(profile, *, llama=False, extended=False, history_probe=None, runtime_status=False):
     """Use the project's transport directly so there is no account or deployment fallback."""
     if llama:
         profile = replace(profile, supported_params=profile.supported_params |
                           {"chat_template_kwargs", "reasoning_budget_tokens"})
     if history_probe is not None and (extended or history_probe not in (*HISTORY_CASES, "both")):
         raise ValueError("history probes run separately from the baseline and extended suite")
+    if runtime_status and (extended or history_probe is not None):
+        raise ValueError("runtime status runs as an independent suite")
     client = OpenAICompatibleChatClient(profile)
     checks = {}
     report = {"utc": datetime.now(timezone.utc).isoformat(), "base_url": profile.base_url,
@@ -316,6 +385,8 @@ def probe(profile, *, llama=False, extended=False, history_probe=None):
               "probe_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "reasoning_preservation": "unknown", "interleaved_thinking": "unknown",
               "public_history": dict.fromkeys(HISTORY_CASES, "unknown"),
+              "standalone_runtime_user": "unknown",
+              "status_scope": "Legacy tool-tail status trials cannot verify a separate runtime user message.",
               "history": "public content and parsed tool calls only"}
 
     def metadata():
@@ -326,7 +397,12 @@ def probe(profile, *, llama=False, extended=False, history_probe=None):
     cases = {}
     if llama:
         cases["deployment"] = metadata
-    if history_probe is not None:
+    if runtime_status:
+        report["chat_call_limit"] = 3
+        envelope = ROOT / "backend/src/novelty_agent_framework/core/runtime_messages.py"
+        report["runtime_messages_sha256"] = hashlib.sha256(envelope.read_bytes()).hexdigest()
+        cases["runtime_status"] = lambda: runtime_status_trial(client, checks["runtime_status"])
+    elif history_probe is not None:
         selected = HISTORY_CASES if history_probe == "both" else (history_probe,)
         report["chat_call_limit"] = 4 * len(selected)
         projection = ROOT / "backend/src/novelty_agent_framework/core/context_projection_standard.py"
@@ -348,7 +424,7 @@ def probe(profile, *, llama=False, extended=False, history_probe=None):
 
         def capture(event):
             record(calls, event)
-            if history_probe and event.phase == "RESPONSE_PARSED":
+            if (history_probe or runtime_status) and event.phase == "RESPONSE_PARSED":
                 if restricted_text(json.dumps(calls[-1].get("public_message"), ensure_ascii=False)):
                     calls[-1].update(public_message=None, withheld=True)
 
@@ -374,6 +450,8 @@ def probe(profile, *, llama=False, extended=False, history_probe=None):
             # A failed setup never exercised the changed prefix.
             if name in HISTORY_CASES and "edit" in row and len(calls) >= 3 and calls[2]["transport_invoked"]:
                 report["public_history"][name] = row["status"]
+            if name == "runtime_status" and len(calls) >= 2 and calls[1]["transport_invoked"]:
+                report["standalone_runtime_user"] = row["status"]
         if name == "deployment" and row["status"] == "fail":
             break
     return report
@@ -390,6 +468,10 @@ def main(argv=None):
     suites.add_argument("--extended", action="store_true", help="Also check JSON Schema, multi-call and status/user follow-up")
     suites.add_argument("--history-probe", choices=(*HISTORY_CASES, "both"),
                         help="Run only public history trials (up to four Chat requests per case)")
+    suites.add_argument("--runtime-status", action="store_true",
+                        help="Test a separate runtime user after two tool results and a real user follow-up "
+                             "(up to three Chat requests, 128 output tokens each). Legacy status probes "
+                             "put status inside tool results and do not test this placement.")
     parser.add_argument("--output", type=Path, required=True, help="New JSON file. Existing captures are preserved.")
     args = parser.parse_args(argv)
     if any((args.base_url, args.model, args.key_env)):
@@ -410,7 +492,8 @@ def main(argv=None):
     args.output.parent.mkdir(parents=True, exist_ok=True)
     try:
         with args.output.open("x", encoding="utf-8") as output:
-            report = probe(profile, llama=args.llama, extended=args.extended, history_probe=args.history_probe)
+            report = probe(profile, llama=args.llama, extended=args.extended, history_probe=args.history_probe,
+                           runtime_status=args.runtime_status)
             json.dump(report, output, ensure_ascii=False, indent=2)
             output.write("\n")
     except FileExistsError:

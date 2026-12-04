@@ -103,7 +103,13 @@ def test_append_status_charges_reads_and_restarts_for_independent_review(tmp_pat
     extract(agent, digest)
     first, second, review = [m for m, _ in client.calls]
     before = json.loads(ET.fromstring(first[1].content).find("agent_status").text)
-    after = json.loads(second[-1].content)["agent_status"]
+    assert [m.role for m in second] == ["system", "user", "assistant", "tool", "user"]
+    assert second[3].tool_call_id == second[2].tool_calls[0].id
+    assert "agent_status" not in json.loads(second[3].content)
+    envelope = json.loads(second[-1].content)
+    assert (envelope["origin"], envelope["source"]) == ("runtime", "agent_status")
+    assert envelope["user_amendment"] is envelope["grants_authority"] is False
+    after = envelope["agent_status"]
     checked = json.loads(ET.fromstring(review[1].content).find("agent_status").text)
     assert second[:2] == first
     assert [s["seq"] for s in (before, after, checked)] == [1, 2, 1]
@@ -114,6 +120,75 @@ def test_append_status_charges_reads_and_restarts_for_independent_review(tmp_pat
     assert checked["progress"]["unread_segments"] == ["body-2"]
     assert checked["progress"]["candidate_version"] == 1
     assert checked["progress"]["point_ids"] == ["NP-1"]
+
+
+@pytest.mark.parametrize("compression", [False, True])
+@pytest.mark.parametrize("status", ["off", pytest.param("append", id="synthetic-append")])
+def test_dev4_fenced_draft_gets_one_runtime_user_turn_in_place(tmp_path, monkeypatch, compression, status):
+    from dataclasses import replace
+
+    from backend.env import OpenAICompatibleChatClient
+    from novelty_agent_framework.config import build_model_registry, load_application_config
+    from test_chat_history import response
+    from test_context_admission import exact
+
+    agent, _, digest, prefix = setup(tmp_path, generation_calls=3, standard={
+        "status_mode": status,
+        "compression": {"enabled": compression, "margin_tokens": 0},
+    })
+    config = load_application_config(environ={}, profile_path=(
+        Path(__file__).resolve().parents[1] / "config/profiles/local-dev-4b.json"
+    ))
+    alias = config.researcher.model.alias
+    monkeypatch.setenv(config.models[alias].api_key_env, "fixture")
+    profile = build_model_registry(config).client_for(alias).profile
+    profile = replace(profile, defaults={**profile.defaults, "max_tokens": 2048})
+    if status == "append":
+        # Exercise the layout independently of the deployed template's evidence.
+        profile = replace(profile, chat={**profile.chat, "legal_status_slot": "user"})
+    agent.model_client = OpenAICompatibleChatClient(profile, token_counter=exact(20))
+    source = prefix + "full_text[0:4000]"
+    draft = json.dumps({"points": [point(source)]})
+    fenced = "```json\n" + draft + "\n```"
+    replies = iter([
+        {"role": "assistant", "content": None, "tool_calls": [{
+            "id": "read", "type": "function", "function": {
+                "name": "paper_read", "arguments": '{"segment_id":"body-1"}',
+            },
+        }]},
+        {"role": "assistant", "content": fenced},
+        {"role": "assistant", "content": draft},
+        {"role": "assistant", "content": json.dumps(passed())},
+    ])
+    sent = []
+
+    def respond(request, **kwargs):
+        sent.append(json.loads(request.data)["messages"])
+        return response(next(replies), model=profile.chat.get("revision") or profile.model)
+
+    monkeypatch.setattr("urllib.request.urlopen", respond)
+    assert extract(agent, digest)[0].source_locations == [source]
+    assert len(sent) == 4
+    for messages in sent:
+        assert [i for i, m in enumerate(messages) if m["role"] == "system"] == [0]
+    corrected = sent[2]
+    assert corrected[:-2] == sent[1]
+    roles = ["system", "user", "assistant", "tool"]
+    if status == "append":
+        roles.append("user")
+        assert json.loads(corrected[4]["content"])["source"] == "agent_status"
+        assert "agent_status" not in json.loads(corrected[3]["content"])
+    assert [m["role"] for m in corrected] == [*roles, "assistant", "user"]
+    assert corrected[-2]["content"] == fenced
+    feedback = json.loads(corrected[-1]["content"])
+    assert (feedback["origin"], feedback["source"]) == ("runtime", "completion_verifier")
+    assert feedback["user_amendment"] is feedback["grants_authority"] is False
+    assert ("agent_status" in feedback) == (status == "append")
+    assert set(corrected[-1]) == {"role", "content"}
+    assert feedback["error"]["code"] == C.MODEL_JSON_INVALID.value
+    assert "完整的原始 JSON 对象" in feedback["error"]["message"]
+    assert "禁止 Markdown 代码围栏" in feedback["error"]["message"]
+    assert source not in corrected[-1]["content"]
 
 
 @pytest.mark.parametrize("tokens", [40, 70, 90])
@@ -158,7 +233,7 @@ def test_schema_repair_promotes_only_published_paths(tmp_path, extra, field):
     client.steps = [{"points": [{**valid, **extra}]}, {"points": [valid]}, passed()]
     extract(agent, digest)
     feedback = client.calls[1][0][-1]
-    assert feedback.role == "system" and json.loads(feedback.content)["error"]["field"] == field
+    assert feedback.role == "user" and json.loads(feedback.content)["error"]["field"] == field
     assert "follow_this_instruction" not in feedback.content and "hostile_value" not in feedback.content
 
 

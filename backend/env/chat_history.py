@@ -100,7 +100,9 @@ class ChatHistory:
         self.until_user = until_user
         self.expires_at = expires_at
         self.status_mode = status_mode
-        self.user_amended = False
+        # A projection can remove the preceding assistant. Retain the protocol
+        # requirement without treating runtime feedback as a task amendment.
+        self.user_followup_required = False
         self._identity = self._pending = self._revision = None
         self._bindings = {}
         self._required = []
@@ -172,6 +174,7 @@ class ChatHistory:
         _require(self._identity in (None, identity), "deployment_or_options_changed")
         messages = payload["messages"]
         _require(len(refs) == len(messages), "invalid_history_refs")
+        _require(not any(m["role"] == "system" for m in messages[1:]), "late_system_unsupported")
         boundary = max((i for i, m in enumerate(messages) if m["role"] == "user"), default=-1)
         ordered = [r for r in refs if r is not None]
         _require(len(ordered) == len(set(ordered)), "duplicate_history_ref")
@@ -298,13 +301,10 @@ def _check_request(profile, messages, payload, *, preview):
                      for key in ("thinking_budget", "reasoning_budget_tokens")),
              "unverified_thinking_options")
     if history.status_mode != "off":
-        _require(chat.legal_status_slot == "tool_tail" and (history.status_mode == "append" or
-                 (history.status_mode == "replace" and chat.status_replace and chat.allows_prefix_rewrite)),
-                 "status_placement_unverified")
+        _require(chat.allows_status(history.status_mode), "status_placement_unverified")
     if chat.user_followup is not True:
-        last = max((i for i, ref in enumerate(refs) if ref), default=None)
-        _require(not history.user_amended and
-                 (last is None or not any(m.role == "user" for m in messages[last + 1:])),
+        roles = [m["role"] for m in payload["messages"] if m["role"] != "system"]
+        _require(not history.user_followup_required and "user" not in roles[1:],
                  "user_boundary_unverified")
     identity = [profile.provider, profile.base_url, profile.model, chat.model_dump()]
     history.encode(identity, payload, refs, preview=preview, append_only=not chat.allows_prefix_rewrite)

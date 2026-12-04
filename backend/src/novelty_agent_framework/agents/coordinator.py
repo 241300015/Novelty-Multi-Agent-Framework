@@ -332,12 +332,15 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 if attempt:
                     raise ValueError(f"draft_contract_error: {exc}") from exc
                 if self.execution_mode == "standard":
+                    from ..core.runtime_messages import RuntimeFeedbackMessage
                     from ..core.standard_prompts import Source
                     detail = Source(str(exc)[:500], "draft_validation", "diagnostic").xml()
                     messages = [*messages,
                         assistant,
-                        ChatMessage(role="user", content=(
-                            "报告草稿没有通过验证。仅修正错误，按原契约重新提交完整 JSON。\n"
+                        RuntimeFeedbackMessage(role="user", content=(
+                            "运行时报告校验反馈。原用户任务、约束和授权保持不变。"
+                            "报告草稿没有通过验证。下方诊断仅供定位错误。"
+                            "按原契约只输出一个完整的原始 JSON 对象，禁止 Markdown 代码围栏或说明。\n"
                             + detail
                         )),
                     ]

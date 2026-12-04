@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "backend" / "src"))
 
-from novelty_agent_framework.core.trajectory import TrajectoryError, replay
+from novelty_agent_framework.core.trajectory import TrajectoryError, dispose_continuations, replay
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,6 +25,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--invocation-id")
     parser.add_argument("--card-id")
     parser.add_argument("--event-id")
+    parser.add_argument("--revoke-and-delete-continuations", metavar="EXPECTED_HEAD",
+                        help="Permanently revoke this run's public continuation objects. Requires a trusted head. "
+                             "Keeps diagnostic events and independent business records.")
     parser.add_argument("--include-payload", action="store_true",
                         help="Show a single approved object. A retention gap returns exit code 3.")
     args = parser.parse_args(argv)
@@ -35,6 +38,13 @@ def main(argv: list[str] | None = None) -> int:
              and value is not None}
     found = False
     try:
+        if args.revoke_and_delete_continuations is not None:
+            if scope or args.event_id or args.include_payload:
+                parser.error("disposal is run-wide and cannot be combined with replay selectors")
+            count = dispose_continuations(args.run_dir, run_id=args.run_id, paper_id=args.paper_id,
+                                          expected_head=args.revoke_and_delete_continuations)
+            print(json.dumps({"continuation_objects_disposed": count}))
+            return 0
         for event in replay(args.run_dir, run_id=args.run_id, paper_id=args.paper_id,
                             scope=scope, event_id=args.event_id):
             found = True

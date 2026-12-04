@@ -1,9 +1,12 @@
-"""The run journal is a read-only diagnostic source, never an execution queue."""
+"""Replay stays read-only. Only an approved checkpoint can reopen the writer."""
 
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -68,6 +71,117 @@ def test_one_writer_and_parallel_same_name_tasks(tmp_path):
         with pytest.raises(TrajectoryError):
             log.append("tool.finish", scope=dict(SCOPE, point_id="np2"), parents=parents, payload={})
     assert log.last_seq == 13
+
+
+def test_reopen_keeps_parent_graph_digest_time_and_one_live_writer(tmp_path):
+    original = journal(tmp_path)
+    assert original.head_sha256 is None
+    original.append("stage.started", scope=SCOPE, payload={})
+    checkpoint = original.append("research.continuation", scope=SCOPE, payload={"checkpoint": 1})
+    expected = original.head_sha256
+    assert expected == hashlib.sha256((tmp_path / "events.jsonl").read_bytes().splitlines(True)[-1]).hexdigest()
+
+    def resume():
+        return Trajectory.reopen(tmp_path, **RUN, expected_head=expected)
+
+    with pytest.raises(TrajectoryError):
+        resume()
+    original.close()
+    original.close()
+    with pytest.raises(TrajectoryError):
+        original.append("unexpected", scope=SCOPE, payload={})
+    for change in ({"run_id": "elsewhere"}, {"paper_id": "elsewhere"}, {"expected_head": "0" * 64}):
+        with pytest.raises(TrajectoryError):
+            Trajectory.reopen(tmp_path, **{**RUN, "expected_head": expected, **change})
+    resumed = resume()
+    assert resumed.head_sha256 == expected and resumed.last_seq == len(read(tmp_path)) == 2
+    with pytest.raises(TrajectoryError):
+        resume()
+    with pytest.raises(TrajectoryError):
+        resumed.append("research.resumed", scope=dict(SCOPE, point_id="other"), parents=["E1"], payload={})
+    event = resumed.append("research.resumed", scope=SCOPE, parents=["E1", "E2"], payload={"ok": True})
+    assert event["event_id"] == "E3" and event["previous_sha256"] == expected
+    assert event["elapsed_ms"] >= checkpoint["elapsed_ms"] and resumed.head_sha256 != expected
+    resumed.close()
+    assert read(tmp_path)[-1]["payload"] == {"ok": True}
+    with pytest.raises(TrajectoryError):
+        resume()
+    with pytest.raises(TrajectoryError):
+        Trajectory.reopen(tmp_path, **RUN, expected_head=resumed.head_sha256)
+
+
+@pytest.mark.parametrize("damage", ["empty", "gap", "null", "wrong_kind", "previous_object", "partial", "lost_head"])
+def test_reopen_requires_verified_history_and_approved_last_checkpoint(tmp_path, damage):
+    log = journal(tmp_path)
+    if damage != "empty":
+        first = log.append("stage.started", scope=SCOPE, payload={"before": True})
+        payload = {"gap": {"reasoning_content": "forbidden"}, "null": None}.get(damage, {"receipt": 1})
+        kind = "other" if damage == "wrong_kind" else "research.continuation"
+        log.append(kind, scope=SCOPE, payload=payload)
+    log.close()
+    if damage == "previous_object":
+        (tmp_path / first["payload_ref"]).write_bytes(b"{}")
+    elif damage == "partial":
+        with (tmp_path / "events.jsonl").open("ab") as out:
+            out.write(b"{")
+    elif damage == "lost_head":
+        (tmp_path / "events.head").unlink()
+    with pytest.raises(TrajectoryError):
+        Trajectory.reopen(tmp_path, **RUN, expected_head=log.head_sha256)
+
+
+def test_cross_process_lock_survives_failed_reopen_and_releases_on_crash(tmp_path):
+    log = journal(tmp_path)
+    log.append("research.continuation", scope=SCOPE, payload={"checkpoint": 1})
+    script = """
+import os, sys
+from novelty_agent_framework.core.trajectory import Trajectory, TrajectoryError
+try:
+    held = Trajectory.reopen(sys.argv[1], run_id="r1", paper_id="p1", expected_head=sys.argv[2])
+except TrajectoryError:
+    sys.exit(12)
+os._exit(13)
+"""
+    cmd = [sys.executable, "-c", script, str(tmp_path), log.head_sha256]
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(sys.path)}
+    assert subprocess.run(cmd, env=env, timeout=30).returncode == 12
+    log.close()
+    assert subprocess.run(cmd, env=env, timeout=30).returncode == 13
+    resumed = Trajectory.reopen(tmp_path, **RUN, expected_head=log.head_sha256, retain_payloads=False)
+    assert resumed.append("research.resumed", scope=SCOPE, payload={})["gap_reason"] == "retention_disabled"
+    resumed.close()
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX permits unlinking a locked file")
+def test_missing_lock_never_creates_a_second_writer(tmp_path):
+    log = journal(tmp_path)
+    log.append("research.continuation", scope=SCOPE, payload={"checkpoint": 1})
+    lock = tmp_path / "events.lock"
+    lock.unlink()
+    with pytest.raises(TrajectoryError):
+        Trajectory.reopen(tmp_path, **RUN, expected_head=log.head_sha256)
+    with pytest.raises(TrajectoryError):
+        journal(tmp_path)
+    assert not lock.exists() and len(read(tmp_path)) == 1
+    lock.touch()
+    with pytest.raises(TrajectoryError):
+        log.append("unexpected", scope=SCOPE, payload={})
+    log.close()
+
+
+@pytest.mark.skipif(not hasattr(os, "fork"), reason="fork inheritance is POSIX specific")
+def test_forked_worker_cannot_use_parent_writer(tmp_path):
+    log = journal(tmp_path)
+    pid = os.fork()
+    if not pid:
+        try:
+            log.append("unexpected", scope=SCOPE, payload={})
+        except TrajectoryError:
+            os._exit(0)
+        os._exit(1)
+    assert os.waitpid(pid, 0)[1] == 0
+    assert log.append("parent", scope=SCOPE, payload={})["event_id"] == "E1"
+    log.close()
 
 
 def rewrite_last(directory: Path, **changes):

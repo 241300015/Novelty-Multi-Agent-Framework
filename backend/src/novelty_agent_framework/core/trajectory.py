@@ -1,4 +1,4 @@
-"""Single-writer run journal for offline diagnosis.
+"""Single-writer run journal for diagnosis and explicit checkpoint continuation.
 
 Only opt in to payload storage for approved, already de-identified inputs.
 The extra refusal checks below cannot decide source licences or identify all
@@ -23,6 +23,7 @@ import threading
 import time
 from typing import Any
 from urllib.parse import unquote
+import weakref
 
 from pydantic import BaseModel
 
@@ -72,6 +73,11 @@ def _restricted(value: Any) -> bool:
     if isinstance(value, str):
         return restricted_text(value)
     return False
+
+
+def restricted_payload(value: Any) -> bool:
+    """Apply the trajectory retention rule to a JSON-compatible business record."""
+    return _restricted(value)
 
 
 def _default(value: Any) -> Any:
@@ -192,10 +198,47 @@ def _object(directory: Path, digest: str, body: bytes | None = None) -> tuple[st
     return relative, data
 
 
-class Trajectory:
-    """One fresh run, one writer. An uncertain commit stops all later writes."""
+_leases = weakref.WeakSet()
 
-    def __init__(self, run_dir: Path, *, run_id: str, paper_id: str, retain_payloads: bool = False):
+
+def _drop_inherited_leases():
+    # A forked worker cannot keep a dead parent's lock alive or use its writer.
+    for lease in list(_leases):
+        lease.close()
+
+
+if hasattr(os, "register_at_fork"):
+    os.register_at_fork(after_in_child=_drop_inherited_leases)
+
+
+def _writer(directory: Path, *, fresh: bool):
+    """Keep a stable lock inode. Closing the descriptor or process releases it."""
+    path = directory / "events.lock"
+    if path.is_symlink():
+        raise TrajectoryError("indirect trajectory lock")
+    # Never recreate a missing lock during recovery. A live writer could still
+    # hold the original descriptor, and two lock inodes would not exclude it.
+    lease = open(path, "x+b" if fresh else "r+b", buffering=0,
+                 opener=lambda p, f: os.open(p, f | getattr(os, "O_NOFOLLOW", 0), 0o600))
+    try:
+        _leases.add(lease)
+        if os.name == "nt":
+            import msvcrt
+            lease.seek(0)
+            msvcrt.locking(lease.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return lease
+    except BaseException:
+        lease.close()
+        raise
+
+
+class Trajectory:
+    """One active writer per run. An uncertain commit stops all later writes."""
+
+    def _prepare(self, run_dir, run_id, paper_id, retain_payloads, *, fresh):
         self.directory = Path(run_dir)
         self._run = {"run_id": run_id, "paper_id": paper_id}
         _check_labels(self._run)
@@ -208,14 +251,83 @@ class Trajectory:
         self._size = 0
         self._failed = False
         self._started = time.monotonic()
+        self._elapsed_base = 0
         try:
-            self.directory.mkdir(parents=True, exist_ok=True)
-            if (self.directory / "events.head").exists():
-                raise TrajectoryError("run already has a trajectory")
+            if fresh:
+                self.directory.mkdir(parents=True, exist_ok=True)
+                if any((self.directory / name).exists() for name in ("events.head", "events.jsonl")):
+                    raise TrajectoryError("run already has a trajectory")
+            self._lease = _writer(self.directory, fresh=fresh)
+            self._release = weakref.finalize(self, self._lease.close)
+        except OSError:
+            raise TrajectoryError("trajectory writer busy or unavailable") from None
+
+    def __init__(self, run_dir: Path, *, run_id: str, paper_id: str, retain_payloads: bool = False):
+        self._prepare(run_dir, run_id, paper_id, retain_payloads, fresh=True)
+        try:
             (self.directory / "events.jsonl").touch(mode=0o600, exist_ok=False)
             _head(self.directory, self._run, 0, None)
         except OSError:
+            self.close()
             raise TrajectoryError("cannot create a fresh run trajectory") from None
+        except BaseException:
+            self.close()
+            raise
+
+    @classmethod
+    def reopen(cls, run_dir: Path, *, run_id: str, paper_id: str, expected_head: str,
+               retain_payloads: bool = True, continuation_binding: str | None = None) -> Trajectory:
+        """Reattach an exclusive writer to an independently approved checkpoint.
+
+        The caller must verify task authority and reconcile outstanding operations
+        and budgets. Append the resume decision before any external side effect.
+        """
+        self = cls.__new__(cls)
+        self._prepare(run_dir, run_id, paper_id, retain_payloads, fresh=False)
+        try:
+            events, scopes, digest, size = _index(self.directory, self._run, {}, None)
+            if (not events or digest != expected_head or events[-1]["kind"] != "research.continuation"
+                    or not events[-1]["replayable"]):
+                raise TrajectoryError("expected approved continuation at the trajectory head")
+            # Check the committed authorization and expiry before opening even
+            # the first object. A changed deployment cannot inspect old state.
+            for event in events:
+                if not _can_read(event, continuation_binding):
+                    raise TrajectoryError("continuation expired or authorization changed")
+            elapsed = 0
+            for event in events:
+                if type(event["elapsed_ms"]) is not int or event["elapsed_ms"] < elapsed:
+                    raise TrajectoryError("invalid checkpoint time")
+                elapsed = event["elapsed_ms"]
+                _checked_metrics(event["metrics"])
+                if event["replayable"]:
+                    _, body = _object(self.directory, event["payload_sha256"])
+                    payload = json.loads(body)
+                    if _encode(payload) != body or _restricted(payload):
+                        raise TrajectoryError("ineligible trajectory payload")
+                    if event is events[-1] and payload is None:
+                        raise TrajectoryError("missing continuation payload")
+            self._scopes, self._digest, self._size, self._elapsed_base = scopes, digest, size, elapsed
+            return self
+        except (OSError, ValueError, KeyError, TypeError):
+            self.close()
+            raise TrajectoryError("unreadable trajectory or missing checkpoint object") from None
+        except BaseException:
+            self.close()
+            raise
+
+    def close(self) -> None:
+        """Finish any active append and permanently release this writer."""
+        if self._lease.closed:
+            return
+        with self._lock:
+            self._release()
+
+    @property
+    def head_sha256(self) -> str | None:
+        """Digest of the last committed index row, including its newline."""
+        with self._lock:
+            return self._digest
 
     @property
     def last_seq(self) -> int:
@@ -250,7 +362,12 @@ class Trajectory:
                code: str | None = None, request_id: str | None = None, call_id: str | None = None,
                operation_id: str | None = None, attempt_number: int | None = None,
                metrics: Mapping[str, int | float | None] | None = None) -> dict:
+        # A forked worker may inherit a thread lock held by a vanished thread.
+        if self._lease.closed:
+            raise TrajectoryError("trajectory writer is closed")
         with self._lock:
+            if self._lease.closed:
+                raise TrajectoryError("trajectory writer is closed")
             if self._failed:
                 raise TrajectoryError("trajectory stopped after uncertain commit")
             if any(scope.get(k, v) != v for k, v in self._run.items()):
@@ -267,10 +384,15 @@ class Trajectory:
             event_id = f"E{seq}"
             self._failed = True
             try:
+                lock = self.directory / "events.lock"
+                # Windows denies unlink while this descriptor remains open.
+                if lock.is_symlink() or (os.name == "posix" and not os.path.samestat(
+                        lock.stat(), os.fstat(self._lease.fileno()))):
+                    raise TrajectoryError("trajectory lock replaced")
                 event = {
                     "v": 1, **self._run, "seq": seq, "event_id": event_id,
                     "time": datetime.now(timezone.utc).isoformat(),
-                    "elapsed_ms": int((time.monotonic() - self._started) * 1000),
+                    "elapsed_ms": self._elapsed_base + int((time.monotonic() - self._started) * 1000),
                     "parents": links, "previous_sha256": self._digest,
                     "metrics": counts,
                     **labels, **self._snapshot(payload),
@@ -293,8 +415,61 @@ class Trajectory:
             return event
 
 
+def dispose_continuations(run_dir: Path, *, run_id: str, paper_id: str, expected_head: str) -> int:
+    """Revoke an inactive run's public continuations, then remove only their exclusive objects.
+
+    This never opens payloads. A crash after revocation is safe to retry with the
+    new committed head. Ordinary diagnostic and business records have independent lifetimes.
+    """
+    writer = Trajectory.__new__(Trajectory)
+    writer._prepare(run_dir, run_id, paper_id, False, fresh=False)
+    try:
+        rows, scopes, digest, size = _index(writer.directory, writer._run, {}, None, raw_index=True)
+        if not rows or not expected_head or digest != expected_head:
+            raise TrajectoryError("disposal requires the expected committed trajectory head")
+        exclusive = {r["payload_ref"] for r in rows if r["kind"] == "research.continuation" and r["payload_ref"]}
+        shared = {r["payload_ref"] for r in rows if r["kind"] != "research.continuation"}
+        if exclusive & shared:
+            raise TrajectoryError("continuation also retained for another purpose")
+        if not exclusive or rows[-1]["kind"] == "continuations.disposed":
+            return 0
+        writer._scopes, writer._digest, writer._size = scopes, digest, size
+        writer._elapsed_base = rows[-1]["elapsed_ms"]
+        if rows[-1]["kind"] != "continuations.revoked":
+            writer.append("continuations.revoked", scope={}, parents=[rows[-1]["event_id"]],
+                          payload=None, metrics={"objects": len(exclusive)})
+        directory = writer.directory / "objects"
+        if directory.is_symlink() or directory.resolve().parent != writer.directory.resolve():
+            raise TrajectoryError("indirect object directory")
+        for ref in sorted(exclusive):
+            # _index validated the exact objects/<sha256>.json path before revocation.
+            path = writer.directory / ref
+            if path.is_symlink():
+                raise TrajectoryError("indirect continuation object")
+            path.unlink(missing_ok=True)
+        _sync_directory(directory)
+        writer.append("continuations.disposed", scope={}, parents=[f"E{writer.last_seq}"],
+                      payload=None, metrics={"objects": len(exclusive)})
+        return len(exclusive)
+    except OSError:
+        raise TrajectoryError("disposal incomplete; check the new head and retry") from None
+    finally:
+        writer.close()
+
+
+def _can_read(event, binding):
+    if event["kind"] != "research.continuation":
+        return True
+    metrics = event["metrics"]
+    if binding is None and "expires_at" not in metrics:
+        return True  # Earlier public replay-only format, never accepted by runtime resume.
+    return (binding is not None and binding == event.get("operation_id")
+            and metrics.get("authorized_at", float("inf")) <= time.time() < metrics.get("expires_at", 0))
+
+
 def replay(run_dir: Path, *, run_id: str, paper_id: str,
-           scope: Mapping[str, Any] | None = None, event_id: str | None = None) -> Iterator[dict]:
+           scope: Mapping[str, Any] | None = None, event_id: str | None = None,
+           continuation_binding: str | None = None) -> Iterator[dict]:
     """Verify the entire quiescent index and only the selected payload objects.
 
     The caller must already have diagnostic access to the run. A scope narrows
@@ -307,10 +482,31 @@ def replay(run_dir: Path, *, run_id: str, paper_id: str,
     wanted = _identity(selector)
     if set(selector) - (_SCOPE | {"novelty_point_id"}) or any(v is None for v in selector.values()):
         raise TrajectoryError("ambiguous or unknown scope filter")
+    selected, _, _, _ = _index(directory, run, wanted, event_id)
+    try:
+        for event in selected:
+            if not _can_read(event, continuation_binding):
+                event.update(replayable=False, payload_ref=None, gap_reason="continuation_access_required")
+            if event["replayable"]:
+                _object(directory, event["payload_sha256"])
+        # Keep only the small index in memory. Recheck each object at delivery.
+        for event in selected:
+            payload = None
+            if event["replayable"]:
+                _, body = _object(directory, event["payload_sha256"])
+                payload = json.loads(body)
+            yield {**event, "payload": payload}
+    except (OSError, ValueError, KeyError, TypeError):
+        raise TrajectoryError("unreadable trajectory or missing object") from None
+
+
+def _index(directory, run, wanted, event_id, *, raw_index=False):
     scopes: dict[str, tuple[str, dict]] = {}
     digest = None
     selected = []
     try:
+        if any((directory / name).is_symlink() for name in ("events.jsonl", "events.head")):
+            raise TrajectoryError("indirect trajectory index")
         with (directory / "events.jsonl").open("rb") as index:
             for seq, line in enumerate(index, 1):
                 event = json.loads(line)
@@ -336,18 +532,14 @@ def replay(run_dir: Path, *, run_id: str, paper_id: str,
                 if ((event_id is None or eid == event_id)
                         and all(identity.get(k) == v for k, v in wanted.items())):
                     selected.append(event)
+            size = index.tell()
         head = json.loads((directory / "events.head").read_bytes())
         if head != {**run, "seq": len(scopes), "sha256": digest}:
             raise TrajectoryError("incomplete trajectory commit")
-        for event in selected:
-            if event["replayable"]:
-                _object(directory, event["payload_sha256"])
-        # Keep only the small index in memory. Recheck each object at delivery.
-        for event in selected:
-            payload = None
-            if event["replayable"]:
-                _, body = _object(directory, event["payload_sha256"])
-                payload = json.loads(body)
-            yield {**event, "payload": payload}
+        if not raw_index and any(kind == "continuations.revoked" for kind, _ in scopes.values()):
+            for row in selected:
+                if row["kind"] == "research.continuation":
+                    row.update(replayable=False, payload_ref=None, gap_reason="continuation_revoked")
+        return selected, scopes, digest, size
     except (OSError, ValueError, KeyError, TypeError):
         raise TrajectoryError("unreadable trajectory or missing object") from None

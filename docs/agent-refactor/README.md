@@ -1,5 +1,16 @@
 # 标准 Agent 实施与验收
 
+**当前保持试用，默认使用 legacy。** [验收记录](acceptance.md)按 T01–T08 列出已验证范围、修正与剩余条件。先读[运行和回退](operation.md)，再按需要查下表。
+
+| 要核对的内容 | 记录 |
+|---|---|
+| 环境与实际限额 | [旧链基线](baseline.md) · [入口预检](preflight.md) · [窗口准入与整理](context-admission.md) |
+| GPT | [协议、单任务和用量](gpt-check.md) · [完整流程和独立复核](gpt-paper-check.md) |
+| 本地模型 | [DEV-4B 与 DEV-9B](model-check.md) |
+| 检索与论文解析 | [实网请求、Reader 和 MinerU](retrieval-check.md) |
+| 断点、过期和撤权 | [恢复与处置](recovery.md) |
+| 对照与发布 | [候选筛查](sample-screening.md) · [消融、评审与判据](evaluation.md) |
+
 工作分支 `experiment/agent-refactor` 从 `625100e9824de16f8d30e14767e8a62fe84196b4` 开始。依据为 2026-12-04 的《Novelty 标准 Agent 架构重构技术设计》V1.1，SHA-256 为 `3fdfecabbd3d9f24fdf42a6c43b32a0c310f9b75eea7f9a86da3ee49d9c773c2`。参考李博杰《深入理解 AI Agent》中文 v3.0，326 页，文件摘要与任务书第 13 章一致。下文为印刷页，PDF 页码加 8。
 
 ## 设计取舍
@@ -41,5 +52,7 @@
 旧配置默认 legacy。各批使用独立配置和新运行目录。硬门控失败时停止扩大，保存失败请求与回执。新任务退回已验收配置。运行中保留原版本，无法继续时中止并另建关联运行。只读回放不触发外部请求。不得跨版本转移活动预算、原生状态或未确认写入。
 
 ## 当前记录
+
+环境、旧链夹具、预算与轨迹的实测和限制见[基线记录](baseline.md)。分批状态以各自测试记录为准。未批准发布。
 
 未列出通过证据的项均待验收。详细调试材料留在本工作树被忽略的 `outputs/refactor/`，提交仅含可公开的合成夹具与去敏摘要。

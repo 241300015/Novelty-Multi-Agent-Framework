@@ -36,4 +36,17 @@ python scripts/summarize_agent_fixture.py outputs/refactor/gpt-paired-{legacy,st
 
 ## 用量口径
 
+[分组用量](gpt-usage.json)覆盖下列明确列出的 18 组记录。共 136 次，其中 135 次有完整用量，输入 287142、输出 10954 token。缓存读 191239、写 81618。按下述两个写入情景，已知部分分别为 0.01902014 和 0.02922239 美元。`gpt-task-01` 的一次请求因函数参数根结构被服务拒绝，用量缺失。随后保留对象根，在本地按地址组合校验。未纳入该清单的早期连通性检查没有推算费用。上述金额不能充当账户总额或正式实验预算。
+
+在保存原件的工作树，可用下列命令离线复算。
+
+脚本先验轨迹与派发标识，再比对响应中已有的计量字段及用量总和。早期轨迹没有单列缓存写入，有些也没有单列缓存读取。这类字段来自对应调用记录，复核时须与已提交的分组记录摘要对照。新轨迹将可得的缓存读写分列。探针只有单文件记录，不能独立核对服务账单。
+
+```bash
+python scripts/estimate_agent_smoke_cost.py \
+  outputs/refactor/probes/{gpt,gpt-verified,gpt-protocol-final,gpt-history,gpt-arxiv}.json \
+  outputs/refactor/gpt-{legacy-01,task-01,task-02,status-01,paired-legacy,paired-standard} \
+  outputs/refactor/gpt-paper/{live,live-planner-fix,reviewer-live,reviewer-live-fix,expanded,unordered,reader-fix}
+```
+
 [估算脚本](../../scripts/estimate_agent_smoke_cost.py)按显式选择的探针与运行目录复算，排除归档副本和模拟传输，按客户端调用标识拒绝重复。采用 [OpenAI 模型页](https://developers.openai.com/api/docs/models/gpt-6-luna)与[价格页](https://developers.openai.com/api/docs/pricing)在检查日列示的短文本标准美元单价。每百万普通输入、缓存读取、输出分别按 0.10、0.01、0.50 计算。写入从普通输入中扣除，按全部为 30 分钟（0.125）或全部为 12 小时（0.25）列出两个情景。未计折扣、税费和汇率。没有用量的调用不能按免费处理。账户账单和项目人民币金额仍未知。

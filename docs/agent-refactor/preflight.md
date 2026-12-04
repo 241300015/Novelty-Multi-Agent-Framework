@@ -54,4 +54,6 @@ PYTHONPATH=backend/src:. python -m pytest \
 
 ## 标准模式的窗口检查
 
+2026-12-04 用 GPT 部署搭配四份角色配置，各跑 `single_task`、`paper_input`、`full_workflow`、`web_paper_input`、`web_pdf` 五个入口。20 份清单均无错误。共 68 条 `standard_text_estimate`。只切换 Researcher 时，除单任务外的四个入口还有 `context_input_not_preflighted`，其余角色沿用旧检查。清单位于本树 `outputs/refactor/preflight/final/`。这是配置核对，完整运行结果另见[验收记录](acceptance.md)。
+
 上面的 21 份清单记录旧角色基线。标准模式的启动清单按角色显示实际的强制准入方式。使用项目声明的纯文本上界时会给出 `standard_text_estimate` 警告。计量策略、校准偏差及历史整理的限制见[标准请求的窗口准入与历史整理](context-admission.md)。

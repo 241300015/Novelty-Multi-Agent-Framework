@@ -11,6 +11,7 @@ or an independent publication.
 """
 
 from contextlib import contextmanager
+from dataclasses import replace
 from datetime import date
 import json
 from pathlib import Path
@@ -394,11 +395,16 @@ class HoldoutSnapshot:
             except (KeyError, OSError, ValueError):
                 return None
             expected = _atom_record(row, receipt)
-            if (record != expected or bound.raw_metadata != _hit(candidate).raw_metadata
+            # Metadata card assembly lowercases DOI values. Compare that field
+            # case-insensitively on copies and keep both source responses intact.
+            doi = expected.doi.lower() if expected.doi is not None else None
+            if ((record.doi.lower() if record.doi is not None else None) != doi
+                    or (query.doi.lower() if query.doi is not None else None) != doi
+                    or replace(record, doi=expected.doi) != expected
+                    or bound.raw_metadata != _hit(candidate).raw_metadata
                     or bound.abstract != record.abstract or bound.title != record.title or query.title != record.title
                     or tuple(bound.authors) != record.authors or query.authors != record.authors
-                    or bound.publication_year != record.year or query.year != record.year
-                    or (query.doi or "").casefold() != (record.doi or "").casefold()):
+                    or bound.publication_year != record.year or query.year != record.year):
                 return None
             return date.fromisoformat(row["published"][:10])
 

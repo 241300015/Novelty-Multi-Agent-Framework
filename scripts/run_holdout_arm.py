@@ -74,6 +74,11 @@ def check_public_text(text):
 def configuration(output, arm):
     check(arm in ARMS, "unknown_arm")
     overrides = {name: {"execution_mode": arm} for name in ROLES}
+    # Standard generation and review turns include native reads. Reserve room
+    # for the model to submit its draft even when it reads segments separately.
+    overrides["point_extractor"]["harness"] = {
+        "generation_calls": 16, "review_calls": 12, "reading_calls": 12,
+    }
     overrides["project"] = {
         "workflow": {"max_rounds": 1, "max_concurrency": 1, "recovery_provider_order": [],
                      "metadata_verification_enabled": True, "metadata_sources": {"arxiv": {"enabled": True}}},

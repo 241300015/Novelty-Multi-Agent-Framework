@@ -24,12 +24,14 @@ TITLES = {FIRST: "Work 1", SECOND: "Graph pooling"}
 ABSTRACT = "Graph pooling counts nodes."
 
 
-def atom(rows, *, total=None):
+def atom(rows, *, total=None, doi=None):
     body = ""
     for key, title in rows:
+        identifier = (f'<doi xmlns="http://arxiv.org/schemas/atom">{escape(doi)}</doi>'
+                      if doi and key == FIRST else "")
         body += f"""<entry><id>http://arxiv.org/abs/{key}</id><title>{escape(title)}</title>
           <published>2019-05-07T01:02:03Z</published><updated>2019-05-07T01:02:03Z</updated>
-          <author><name>Alice</name></author><summary>{ABSTRACT}</summary></entry>"""
+          <author><name>Alice</name></author><summary>{ABSTRACT}</summary>{identifier}</entry>"""
     return f"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:o="http://a9.com/-/spec/opensearch/1.1/">
       <o:startIndex>0</o:startIndex><o:totalResults>{len(rows) if total is None else total}</o:totalResults>
       {body}</feed>""".encode()
@@ -51,13 +53,14 @@ def original(root, url, payload, *, status=200):
     return {"url": url, "status": status, "at": sources.now(), "path": path, "sha256": digest}
 
 
-def make_snapshot(tmp_path, *, unavailable=False, atom_verification=False):
+def make_snapshot(tmp_path, *, unavailable=False, atom_verification=False, doi=None):
     root = tmp_path / "snapshot"
     plan = {"directions": {"example": [["graphs", "all:graph"]]}, "limit": 20,
             "through": {"example": "20260331"}}
     search = sources.search_url("(all:graph) AND submittedDate:[199101010000 TO 202603312359]", 20)
     latest = list(TITLES.items()) + [("2604.12648v2", "Alias")]
-    for url, payload in [(search, atom(latest)), (sources.ids_url(list(TITLES)), atom(list(TITLES.items())))]:
+    for url, payload in [(search, atom(latest, doi=doi)),
+                         (sources.ids_url(list(TITLES)), atom(list(TITLES.items()), doi=doi))]:
         sources.append(root / "requests.jsonl", original(root, url, payload))
     for key in TITLES:
         source = original(root, sources.ABS + key, page(key))
@@ -69,7 +72,7 @@ def make_snapshot(tmp_path, *, unavailable=False, atom_verification=False):
         })
     if atom_verification:
         url = sources.confirmation_url(sorted(TITLES, reverse=True))
-        sources.append(root / "requests.jsonl", original(root, url, atom(list(reversed(TITLES.items())))))
+        sources.append(root / "requests.jsonl", original(root, url, atom(list(reversed(TITLES.items())), doi=doi)))
     collector = Collector(root)
     collector.index(plan)
     if atom_verification:
@@ -318,6 +321,30 @@ def test_separate_atom_only_confirms_a_fully_bound_v1_and_default_still_rejects(
     original = client.root / record.raw_metadata["confirmation_source"]["path"]
     original.write_bytes(original.read_bytes() + b" ")
     assert not accepted(bound)
+
+
+def test_merged_doi_case_is_compared_without_rewriting_either_original(tmp_path):
+    doi = "10.1109/Example.MixedCase"
+    path, digest = make_snapshot(tmp_path, atom_verification=True, doi=doi)
+    client = study.HoldoutSnapshot(path, expected_sha256=digest, audit_path=tmp_path / "retrieval.jsonl")
+    query, bound = bound_record(client)
+    query = replace(query, doi=doi.lower())
+    validator = client.validator()
+    result = validator.metadata_retrieval.retrieve(query)
+    original = result.providers[0].records[0]
+    merged = next(iter(result.cards[0].records.values()))
+    assert original.doi == doi and merged.doi == doi.lower()
+    compare = _bound_edition_comparison(validator, bound, query, result)
+    assert compare_metadata(query, result, compare_edition=compare)[0] == "passed"
+    assert compare_metadata(query, result)[0] == "failed"
+    for wrong in (None, "10.1109/other"):
+        assert client._prove_first_edition(query, replace(merged, doi=wrong), bound) is None
+        assert client._prove_first_edition(replace(query, doi=wrong), merged, bound) is None
+    assert client._prove_first_edition(query, replace(merged, title=merged.title.upper()), bound) is None
+    assert original.doi == client.frozen[FIRST]["doi"] == doi
+    for source in (client.frozen[FIRST]["atom"], client.pages[FIRST]["source"]):
+        assert doi.encode() in sources.contents(path.parent, source)
+    study.verify_snapshot(path, digest)
 
 
 @pytest.mark.parametrize("conflict_at", ["candidate", "confirmation"])

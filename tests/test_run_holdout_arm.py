@@ -42,6 +42,16 @@ def study(files, monkeypatch):
     decision = files / "anchored/eligibility.json"
     decision.write_text(json.dumps({**json.loads(decision.read_text()), "decision": "exclude",
                                     "basis": "prior development exposure"}))
+    for key in ("timesaf", "sparsepool", "lohrec"):
+        paper = files / key / "paper-input.json"
+        body = json.loads(paper.read_bytes())
+        body["full_text"] = "Fabricated example. " * 450
+        paper.write_text(json.dumps(body))
+        for name in ("eligibility.json", "selection.json"):
+            binding = paper.with_name(name)
+            row = json.loads(binding.read_bytes())
+            row["input_sha256"] = sha256(paper.read_bytes()).hexdigest()
+            binding.write_text(json.dumps(row))
     material, _ = make_snapshot(files, atom_verification=True)
     path = files / "registered/registration.json"
     digest = freeze(path, protocol=Path("protocol.md"), intake=Path("."), material=material, root=files)
@@ -296,8 +306,10 @@ def test_real_standard_graph_reconciles_public_chat_and_registered_input(study, 
         context = ET.fromstring(messages[1]["content"])
         scope = json.loads(context.find("scope_xml/*").text)
         tools = [json.loads(m["content"]) for m in messages if m["role"] == "tool"]
-        if kind == "Generation" and not tools:
-            answer = call("paper_read", segment_id=source(context, "segment_index")[0]["segment_id"])
+        if kind == "Generation" and len(tools) < 3:
+            segments = source(context, "segment_index")
+            answer = call("paper_read", segment_id=segments[len(tools)]["segment_id"])
+            answer[0]["id"] = f"study-read-{len(tools)}"
         elif kind == "Generation":
             claim = "Fabricated example"
             answer = {"points": [{"claim": claim, "technical_features": [claim],
@@ -353,6 +365,9 @@ def test_real_standard_graph_reconciles_public_chat_and_registered_input(study, 
     assert not any(row["physical_requests"] for row in audit)
     runtime = path / result["paper_id"] / "runtime" / result["run_id"]
     events = list(replay(runtime, run_id=runtime.name, paper_id=result["paper_id"]))
+    trace = json.loads((path / result["paper_id"] / "point_extraction_trace.json").read_bytes())
+    assert trace["budgets"]["used"]["generate"] == 4
+    assert trace["budgets"]["used"]["read"] == 3
     assert [json.dumps(e["payload"], ensure_ascii=False).encode() for e in events if e["kind"] == "model.request"] == sent
     inputs, = (path / ".startup").glob("*/inputs/paper-input.json")
     assert sha256(inputs.read_bytes()).hexdigest() == result["input_sha256"]

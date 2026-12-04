@@ -388,6 +388,11 @@ class DemoTaskResearcher:
                         }
                     ),
                 )
+            read = self.reference_store.read_document_slice(
+                request.subject_paper_id, artifact_id=artifact_id, char_start=0, max_chars=len(quote),
+            )
+            if read.work_id != work_id or read.text != quote:
+                raise ValueError("Demo passage no longer matches the registered source")
         evidence = Evidence(
             evidence_id=evidence_id,
             work_id=work_id,
@@ -398,6 +403,11 @@ class DemoTaskResearcher:
             locator=EvidenceLocator(char_start=0, char_end=len(quote)),
             interpretation="离线演示证据",
             confidence=0.8,
+            provenance={
+                "artifact_namespace": read.namespace.value, "read_id": read.read_id,
+                "read_char_start": read.char_start, "read_char_end": read.char_end,
+                "quote_char_start": read.char_start, "quote_char_end": read.char_end,
+            },
         )
         card = EvidenceCard(
             card_id=f"CARD-{point.point_id}-{task.task_id}",
@@ -423,6 +433,7 @@ class DemoTaskResearcher:
             task_id=task.task_id,
             novelty_point_id=point.point_id,
             status=TaskResearchStatus.COMPLETED,
+            read_results=[read],
             evidence=[evidence],
             evidence_cards=[card],
             steps_used=1,

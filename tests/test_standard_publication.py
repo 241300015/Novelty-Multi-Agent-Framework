@@ -53,6 +53,20 @@ def draft(flow):
     return read(flow.output_root / PAPER.paper_id / "recovery" / flow.last_runtime_run_id / "report-draft.json")
 
 
+def test_demo_report_keeps_the_original_task_read(tmp_path):
+    flow = workflow(tmp_path)
+    flow.run(PAPER)
+    files = list((tmp_path / PAPER.paper_id / "research-runs").glob("*/*/attempt-*.json"))
+    assert files
+    for path in files:
+        result = TaskResearchResult.model_validate(read(path))
+        source, = result.read_results
+        item, = result.evidence
+        assert item.provenance["read_id"] == source.read_id
+        assert item.quote == source.text
+        assert source.sha256 == hashlib.sha256(item.quote.encode()).hexdigest()
+
+
 @pytest.mark.parametrize("role", ["coordinator", "point_extractor", "search_planner", "task_researcher", "reviewer"])
 def test_any_standard_role_requires_gate_b(tmp_path, role):
     services = NoveltyWorkflow.default(output_root=tmp_path).services

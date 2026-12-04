@@ -159,6 +159,7 @@ class _CallOperation:
     current: ModelCallEvent | None = None
     dispatched: bool = False
     admitted_input: tuple[int, int] | None = None
+    holdout_scope: object | None = None
 
 
 ModelCallObserver = Callable[[ModelCallEvent], None]
@@ -497,6 +498,8 @@ class OpenAICompatibleChatClient:
         else:
             _pending_operation.set(None)
         session = model_switch_session.get() or self._switch_session
+        from . import holdout_budget
+        operation.holdout_scope = holdout_budget.capture(self.profile, self._fallback_profiles)
         profiles = (self.profile, *self._fallback_profiles)
         chain = tuple(profile.alias for profile in profiles)
         index = session.selected(chain)
@@ -780,22 +783,28 @@ class OpenAICompatibleChatClient:
         wire_hash = hashlib.sha256(request.data).hexdigest()
         body_bytes = len(request.data)
         http_error = http_cause = None
+        from . import holdout_budget
+        ticket = holdout_budget.reserve(self.profile, request, operation)
         try:
             milestone("TRANSPORT_INVOKED", timeout_seconds=timeout,
                       request_body_sha256=wire_hash)
+            if ticket:
+                ticket.before_send()
             check_materials()
             timeout = run_limits.get().timeout(timeout)
             if operation is not None:
                 if operation.cancelled.is_set():
                     raise asyncio.CancelledError("model call cancelled before chat dispatch")
                 operation.dispatched = True
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            stream = (ticket.open(request, timeout=timeout, operation=operation) if ticket
+                      else urllib.request.urlopen(request, timeout=timeout))
+            with stream as response:
                 headers = getattr(response, "headers", None)
                 milestone("RESPONSE_HEADERS", http_status=getattr(response, "status", None),
                           provider_request_id=(headers.get("x-request-id") if headers else None))
                 body = response.read()
                 milestone("RESPONSE_BODY_COMPLETE", body_bytes=len(body))
-                raw = json.loads(body.decode("utf-8"))
+                raw = ticket.parse(body) if ticket else json.loads(body.decode("utf-8"))
                 envelope = raw if isinstance(raw, Mapping) else {}
                 choice = _first_choice(envelope)
                 message = _assistant_message(choice)
@@ -830,6 +839,9 @@ class OpenAICompatibleChatClient:
             raise ModelClientError("模型网络调用失败", failure_reason='model.transport') from None
         except OSError as exc:
             raise ModelClientError(f"模型网络调用失败: {_transport_detail(exc)}", failure_reason='model.transport') from None
+        finally:
+            if ticket:
+                ticket.close(operation.dispatched)
 
         # Raise outside the HTTPError handler. Even a suppressed __context__ could
         # otherwise retain the original URL, headers, reason and response stream.
@@ -913,8 +925,9 @@ class OpenAICompatibleChatClient:
                 else:
                     payload[key] = value
         if is_luna_chat(profile.base_url, profile.model):
-            return prepare_luna_payload(payload)
-        return payload
+            payload = prepare_luna_payload(payload)
+        from . import holdout_budget
+        return holdout_budget.configure(profile, payload)
 
     async def acomplete(
         self,

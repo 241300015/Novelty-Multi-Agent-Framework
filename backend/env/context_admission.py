@@ -221,6 +221,8 @@ def _plain_chat(payload):
     allowed = {"model", "messages", "temperature", "max_tokens", "max_completion_tokens", "top_p",
                "stop", "tools", "tool_choice", "response_format", "reasoning_effort", "top_k", "min_p",
                "seed", "frequency_penalty", "presence_penalty", "enable_thinking", "chat_template_kwargs"}
+    if payload.get("service_tier") == "default":
+        allowed.add("service_tier")
     if set(payload) - allowed or payload.get("chat_template_kwargs", {}) not in ({}, {"enable_thinking": False}):
         return False
     if (payload.get("enable_thinking", False) is not False or payload.get("reasoning_effort") not in (None, "none")

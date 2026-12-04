@@ -1,8 +1,11 @@
 """Synthetic registration tests. No production papers, network or model clients."""
+from contextlib import closing
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
+import sqlite3
 
 import pytest
 
@@ -120,3 +123,153 @@ def test_prior_exposure_is_pinned_but_never_scheduled_or_scored(files):
     decision.write_bytes(h.encoded({**entry, "decision": "include"}))
     with pytest.raises(ValueError, match="digest"):
         h.read_registration(path, expected_sha256=sha, root=files)
+
+
+def _bill(path, key, state="settled"):
+    amount = 5000 if state == "settled" else None
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("""INSERT INTO calls(call_id,run_id,wire_sha256,started,max_output,reserved,state,
+                                       usd_30m_nano,usd_12h_nano) VALUES (?,?,?,?,?,?,?,?,?)""",
+                   (key, key, "1" * 64, "synthetic", 100, 9000, state, amount, amount))
+
+
+def _slot(path, cell):
+    return path.parent / "runs" / cell["phase"] / cell["paper"] / cell["arm"]
+
+
+@pytest.fixture
+def prior(files):
+    from scripts.run_holdout_arm import identity
+
+    args = dict(protocol=Path("protocol.md"), intake=Path("."), material=Path("material.json"), root=files)
+    path = files / h.ORIGINAL
+    sha = h.freeze(path, **args)
+    old = h.read_registration(path, expected_sha256=sha, root=files)
+    ledger = files / old.ledger_path
+    for i, status in enumerate(("failed", "completed"), 1):
+        launch = identity(old, sha, i)
+        key = launch["budget_run_id"]
+        _bill(ledger, key, "unknown" if i == 1 else "settled")
+        run = _slot(path, launch)
+        run.mkdir(parents=True)
+        launch.update(started_at=datetime.now(timezone.utc).isoformat(), hide_input_paths=True)
+        h.save(run / "launch.json", launch)
+        h.save(run / "receipt.json", {**launch, "finished_at": datetime.now(timezone.utc).isoformat(),
+                                     "status": status, "retrieval_sha256": None,
+                                     "budget": h.summary(ledger, run_id=key)})
+    (files / "runner.py").write_text("# revised synthetic limits")
+    (files / "reason.md").write_text("Synthetic limits changed. Keep the first pair separately.")
+    return old, dict(args, output=files / h.REVISED, revises=path, previous_sha256=sha,
+                     amendment=Path("reason.md"))
+
+
+def test_revision_preserves_history_and_uses_only_one_ledger(files, prior, monkeypatch):
+    from novelty_agent_framework.experiments.holdout_study_close import collect
+    from scripts import holdout_study as cli
+    from scripts.run_holdout_arm import identity
+
+    old, args = prior
+    original, output = args["revises"], args["output"]
+    balance = h.summary(files / old.ledger_path)
+    before = {p: p.read_bytes() for p in original.parent.rglob("*") if p.is_file()}
+    monkeypatch.setattr(h, "initialize", lambda path: pytest.fail("must not open a fresh budget"))
+    monkeypatch.setattr(cli, "ROOT", files)
+    cli.main(["freeze", "--output", str(output), "--protocol", "protocol.md", "--intake", ".",
+              "--material", "material.json", "--revises", str(original),
+              "--previous-sha256", args["previous_sha256"], "--amendment", "reason.md"])
+    anchor = sha256(output.read_bytes()).hexdigest()
+    reg = h.read_registration(output, expected_sha256=anchor, root=files)
+    assert (reg.ledger_path, reg.ledger_id, reg.schedule, reg.papers) == (
+        old.ledger_path, old.ledger_id, old.schedule, old.papers)
+    assert reg.study_sha256 != old.study_sha256 and reg.assets != old.assets
+    assert reg.revision.previous == h.Pin.bind(files, original)
+    assert reg.revision.amendment == h.Pin.bind(files, Path("reason.md"))
+    assert len(reg.revision.prior_runs) == 2 and reg.revision.opening_budget == balance
+    assert balance["held_usd"] == "0.000009000" and balance["charged_usd"] == "0.000005000"
+    assert all(p.read_bytes() == raw for p, raw in before.items())
+    assert not (output.parent / "budget.sqlite").exists() and not (output.parent / "runs").exists()
+    _, observations = collect(output, anchor, root=files)
+    assert observations["balance"] == balance and observations["unstarted"] == old.schedule
+    assert not observations["rows"] and not observations["pending"]
+    with pytest.raises(ValueError, match="retired"):
+        h.read_registration(original, expected_sha256=args["previous_sha256"], root=files)
+    with pytest.raises(FileExistsError):
+        h.freeze(**args)
+    key = identity(reg, anchor, 1)["budget_run_id"]
+    _bill(files / old.ledger_path, key)
+    assert h.summary(files / old.ledger_path)["available_usd"] != balance["available_usd"]
+    assert h.read_registration(output, expected_sha256=anchor, root=files) == reg
+    # Even moving this synthetic revision inside its fixture cannot restart a spent study.
+    assert output.parent.resolve().is_relative_to(files.resolve())
+    output.parent.rename(files / "moved")
+    with pytest.raises(ValueError, match="opening balance"):
+        h.freeze(**args)
+    assert not output.parent.exists()
+
+
+@pytest.mark.parametrize("problem", [
+    "digest", "copy", "alternate", "partial_args", "blank", "fresh", "sample", "material", "protocol",
+    "ledger", "unfinished", "pending_file", "pending_call", "orphan", "gap", "wrong_key", "audit", "status",
+])
+def test_refuse_invalid_revision_before_creating_directory(files, prior, problem):
+    old, args = prior
+    first = _slot(args["revises"], old.schedule[0])
+    receipt = first / "receipt.json"
+    if problem == "digest":
+        args["previous_sha256"] = "0" * 64
+    elif problem == "copy":
+        shutil.copytree(args["revises"].parent, files / "copy")
+        args["revises"] = files / "copy/registration.json"
+    elif problem == "alternate":
+        args["output"] = files / "elsewhere/registration.json"
+    elif problem == "partial_args":
+        del args["amendment"]
+    elif problem == "blank":
+        (files / "reason.md").write_text(" ")
+    elif problem == "fresh":
+        for name in ("revises", "previous_sha256", "amendment"):
+            del args[name]
+    elif problem in ("sample", "material", "protocol"):
+        name = {"sample": "lohrec/labels.json", "material": "material.json", "protocol": "protocol.md"}[problem]
+        with (files / name).open("ab") as f:
+            f.write(b" ")
+    elif problem == "ledger":
+        (files / old.ledger_path).unlink()
+        h.initialize(files / old.ledger_path)
+    elif problem == "unfinished":
+        receipt.unlink()
+    elif problem == "pending_file":
+        (first / "pending.json").write_text("{}")
+    elif problem == "pending_call":
+        _bill(files / old.ledger_path, "pending", "pending")
+    elif problem == "orphan":
+        _bill(files / old.ledger_path, "stray", "not_dispatched")
+    elif problem == "gap":
+        _slot(args["revises"], old.schedule[3]).mkdir(parents=True)
+    elif problem == "audit":
+        (first / "retrieval.jsonl").write_text("{}")
+    else:
+        data = json.loads(receipt.read_bytes())
+        data["budget_run_id" if problem == "wrong_key" else "status"] = "pending"
+        receipt.write_bytes(h.encoded(data))
+    with pytest.raises(ValueError):
+        h.freeze(**args)
+    assert not args["output"].parent.exists()
+
+
+@pytest.mark.parametrize("problem", ["receipt", "ledger", "reason", "original", "new_source", "new_old_slot"])
+def test_revision_rechecks_old_records_and_new_code(files, prior, problem):
+    old, args = prior
+    sha = h.freeze(**args)
+    if problem == "ledger":
+        with closing(sqlite3.connect(files / old.ledger_path)) as db, db:
+            db.execute("UPDATE calls SET wire_sha256=?", ("2" * 64,))
+    elif problem == "new_old_slot":
+        _slot(args["revises"], old.schedule[2]).mkdir(parents=True)
+    else:
+        path = {"receipt": _slot(args["revises"], old.schedule[0]) / "receipt.json",
+                "reason": files / "reason.md", "original": args["revises"], "new_source": files / "runner.py"}[problem]
+        with path.open("ab") as f:
+            f.write(b" ")
+    with pytest.raises(ValueError):
+        h.read_registration(args["output"], expected_sha256=sha, root=files)

@@ -22,6 +22,8 @@ def test_cache_writes_are_exclusive_and_unknown_usage_stays_unknown():
     for size in (69, 272001, True):
         with pytest.raises(ValueError):
             measure(dict(usage(), prompt_tokens=size))
+    with pytest.raises(ValueError, match="total token"):
+        measure(dict(usage(), total_tokens=100))
 
 
 def test_probe_duplicate_and_usage_substitution_are_rejected(tmp_path):
@@ -34,8 +36,15 @@ def test_probe_duplicate_and_usage_substitution_are_rejected(tmp_path):
 
     run = tmp_path / "paper/runtime/run"
     calls = run / "llm_calls"
-    calls.mkdir(parents=True)
-    (run / "events.jsonl").write_text(json.dumps({"kind": "model.transport_invoked", "request_id": "a"}))
+    from novelty_agent_framework.core.trajectory import Trajectory
+
+    log = Trajectory(run, paper_id="paper", run_id="run")
+    start = log.append("model.transport_invoked", scope={}, payload={}, request_id="a")
+    log.append("model.response", scope={}, payload={}, request_id="a", parents=[start["event_id"]],
+               metrics={"input_tokens": 100, "output_tokens": 10, "cached_input_tokens": 60,
+                        "cache_write_input_tokens": 10})
+    log.close()
+    calls.mkdir()
     file = calls / "1.json"
     call = {"model": MODEL, "request_payload": {"model": MODEL}, "chat_transport_invoked": True,
             "client_call_id": "b", "provider_usage": usage()}
@@ -44,3 +53,8 @@ def test_probe_duplicate_and_usage_substitution_are_rejected(tmp_path):
         estimate([tmp_path])
     file.write_text(json.dumps(dict(call, client_call_id="a")))
     assert estimate([probe, tmp_path])["selected"]["measured"] == 2
+    for altered in (dict(usage(), completion_tokens=0),
+                    dict(usage(), prompt_tokens_details={"cached_tokens": 60, "cache_write_tokens": 0})):
+        file.write_text(json.dumps(dict(call, client_call_id="a", provider_usage=altered)))
+        with pytest.raises(ValueError, match="committed response"):
+            estimate([tmp_path])

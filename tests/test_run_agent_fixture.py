@@ -28,7 +28,8 @@ def test_absent_route_and_unapproved_material_are_fixture_gaps():
         assert material["abstract"] in doc.text
 
 
-def test_real_runner_with_fake_chat_closes_and_validates_before_success(tmp_path, monkeypatch):
+@pytest.mark.parametrize("unsettled", [False, True])
+def test_real_runner_with_fake_chat_closes_and_validates_before_success(tmp_path, monkeypatch, unsettled):
     monkeypatch.setenv("OPENAI_API_KEY", "fixture-only")
     seen = []
 
@@ -60,6 +61,20 @@ def test_real_runner_with_fake_chat_closes_and_validates_before_success(tmp_path
 
     monkeypatch.setattr("urllib.request.urlopen", respond)
     target = tmp_path / "smoke"
+    if unsettled:
+        from novelty_agent_framework.core.runtime_artifacts import RuntimeArtifactManager
+        finish = RuntimeArtifactManager.finish_stage
+
+        def pending(self, *args, **kwargs):
+            result = finish(self, *args, **kwargs)
+            self.require_reconciliation("record_failed")
+            return result
+
+        monkeypatch.setattr(RuntimeArtifactManager, "finish_stage", pending)
+        assert asyncio.run(run(PROFILE, target, "standard", 4)) == 1
+        with pytest.raises(ValueError, match="finalize"):
+            verify(target)
+        return
     assert asyncio.run(run(PROFILE, target, "standard", 4)) == 0
     assert len(seen) == 4 and (target / "gate.json").exists()
     result = json.loads((target / "result.json").read_text())

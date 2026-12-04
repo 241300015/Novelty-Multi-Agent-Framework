@@ -264,6 +264,7 @@ def run(output, *, send, limit, live=False, expanded=False, all_words=False):
     paper, material = sample(expanded=expanded)
     catalog = LocalCatalog(material, output, all_words=all_words)
     dispatch = Dispatch(output, send, limit=limit)
+    completed = False
     summary = {"model": MODEL, "live": live, "limit": limit,
                "index": "all_words" if all_words else "phrase",
                "catalog": "expanded synthetic record" if expanded else "one synthetic record", "metadata_verified": False}
@@ -284,6 +285,7 @@ def run(output, *, send, limit, live=False, expanded=False, all_words=False):
             graph = factory.build_standard_full_workflow(config, output_root=output, source_registry=registry)
             with patch.object(urllib.request, "urlopen", dispatch):
                 graph.run(paper)
+        completed = True
     except Exception as exc:
         summary["error_type"] = type(exc).__name__
         frame = exc.__traceback__
@@ -297,7 +299,8 @@ def run(output, *, send, limit, live=False, expanded=False, all_words=False):
         except Exception as exc:
             summary["inspection_error_type"] = type(exc).__name__
         summary["report_with_card"] = bool(
-            summary.get("terminal_event") == "run.finished" and summary.get("run_status") == "SUCCESS"
+            completed and "inspection_error_type" not in summary
+            and summary.get("terminal_event") == "run.finished" and summary.get("run_status") == "SUCCESS"
             and summary.get("adopted_cards")
             and summary["wire_hashes_match"] and all(summary["gates"].values())
             and not any(key.startswith("fixture_missing_") for key in catalog.queries)

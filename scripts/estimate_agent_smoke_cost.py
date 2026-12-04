@@ -11,6 +11,12 @@ from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "backend/src")]
+
+from novelty_agent_framework.core.trajectory import replay
 
 MODEL = "gpt-6-luna"
 
@@ -36,7 +42,8 @@ def observations(path):
                 yield call["call_id"], call.get("usage"), hashlib.sha256(raw).digest()
         return
     run, = path.glob("*/runtime/*/events.jsonl")
-    events = [json.loads(line) for line in run.read_bytes().splitlines()]
+    events = list(replay(run.parent, run_id=run.parent.name, paper_id=run.parents[2].name))
+    responses = {e["request_id"]: e["metrics"] for e in events if e["kind"] == "model.response"}
     refused = {e["request_id"] for e in events if e["kind"] == "model.not_dispatched"}
     sends = [e for e in events if e["kind"] == "model.transport_invoked" and e["request_id"] not in refused]
     calls = []
@@ -52,7 +59,16 @@ def observations(path):
         if (call["model"] != MODEL or body["model"] != MODEL
                 or body.get("service_tier") not in (None, "default", "auto")):
             raise ValueError("unexpected model or service tier")
-        yield call["client_call_id"], call.get("provider_usage"), digest
+        usage = call.get("provider_usage") or {}
+        metrics = responses.get(call["client_call_id"])
+        details = usage.get("prompt_tokens_details") or {}
+        observed = {"input_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens"),
+                    "cached_input_tokens": details.get("cached_tokens"),
+                    "cache_write_input_tokens": details.get("cache_write_tokens")}
+        # Older traces lack cache fields. Preserve their record digest separately.
+        if metrics is None or any(metrics[k] != value for k, value in observed.items() if k in metrics):
+            raise ValueError("provider usage differs from committed response")
+        yield call["client_call_id"], usage, digest
 
 
 def measure(usage):
@@ -66,6 +82,9 @@ def measure(usage):
     if any(type(n) is not int or n < 0 for n in counts):
         raise ValueError("invalid token count")
     inputs, outputs, reads, writes = counts
+    total = usage.get("total_tokens")
+    if total is not None and (type(total) is not int or total != inputs + outputs):
+        raise ValueError("inconsistent total token count")
     if (inputs > 272000 or reads + writes > inputs or details.get("audio_tokens")
             or (usage.get("completion_tokens_details") or {}).get("audio_tokens")):
         raise ValueError("outside short text pricing assumptions")

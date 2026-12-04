@@ -161,6 +161,7 @@ class RunTrace:
                 self.usage[request_id] = usage
             usage = self.usage.get(request_id, {})
             metrics["cached_input_tokens"] = cached_input(usage)
+            metrics["cache_write_input_tokens"] = cached_input(usage, "cache_write_tokens")
             cost = accounting(event.model, usage, self.pricing_times.get(request_id, event.started_at))
             payload["billing"] = cost["billing"]
             metrics["cost"] = cost["billing"]["amount"]

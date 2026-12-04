@@ -140,7 +140,9 @@ async def _run(profile, output, mode, calls, request, catalog, session, agent_pr
             runtime.finish_run("FAILED", error=exc)
             raise
         runtime.finish_stage(stage, {"synthesis_integrity": audit})
-        passed = result.status.value == "completed" and bool(result.evidence_cards) and not gate.rejected
+        pending = runtime.publication_pending()
+        passed = (result.status.value == "completed" and bool(result.evidence_cards)
+                  and not gate.rejected and not pending)
         runtime.record_outcome({"status": result.status.value, "synthesis_integrity": audit})
         runtime.finish_run("SUCCESS" if passed else "INTERRUPTED")
     (output / "gate.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -149,6 +151,7 @@ async def _run(profile, output, mode, calls, request, catalog, session, agent_pr
                       "steps": result.steps_used, "searches": len(result.search_executions),
                       "reads": len(result.read_results), "cards": len(result.evidence_cards),
                       "gate_rejected": len(gate.rejected),
+                      "unresolved": len(pending), "fixture_passed": passed,
                       "failures": [f.code.value for f in result.execution_failures]}))
     return int(not passed)
 

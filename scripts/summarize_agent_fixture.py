@@ -39,6 +39,9 @@ def verify(root: Path):
     request = TaskResearchRequest.model_validate_json((directory / "inputs/request.json").read_bytes())
     paper = request.subject_paper_id
     run = root / paper / "runtime" / request.run_id
+    for record in (_read(run / "manifest.json"), _read(run / "summary.json")["run"]):
+        if record.get("status") != "SUCCESS" or record.get("run_id") != request.run_id:
+            raise ValueError("runtime did not finalize successfully")
     indexed = list(replay(run, run_id=request.run_id, paper_id=paper))
     if (not indexed or indexed[-1]["kind"] != "run.finished" or indexed[-1]["status"] != "SUCCESS"
             or indexed[-1]["metrics"].get("unresolved") != 0):

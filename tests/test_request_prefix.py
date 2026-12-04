@@ -71,6 +71,7 @@ def test_retracted_send_restores_previous_wire_prefix_live_and_after_reopen():
 def test_unknown_is_not_a_cache_miss_and_duplicate_usage_is_counted_once():
     assert cached_input({}) is None
     assert cached_input({"prompt_tokens_details": {"cached_tokens": 0}}) == 0
+    assert cached_input({"prompt_tokens_details": {"cache_write_tokens": 7}}, "cache_write_tokens") == 7
     assert cached_input({"input_tokens_details": {"cached_tokens": True}}) is None
 
     def event(kind, key, **metrics):

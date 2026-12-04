@@ -148,6 +148,26 @@ def test_schedule_mask_and_frozen_identity():
         score(study, trial, reviews)
 
 
+def test_partial_dispute_cannot_overwrite_other_agreements():
+    study, trial = synthetic()
+    votes = labels(study, trial)
+    left, right = votes[:2]
+    assert left.blind_id == right.blind_id
+    point = next(iter(left.points))
+    left.points[point].flags = ["chronology", "missed_gap"]
+    right.points[point].flags = ["chronology"]
+    ruling = left.model_copy(deep=True, update={"role": "adjudication", "reviewer": "third"})
+    assert score(study, trial, votes + [ruling])["audit"][0]["review"] == "adjudicated"
+    for flags in ([], ["chronology", "attribution"]):
+        ruling.points[point].flags = flags
+        with pytest.raises(ValueError, match="agreed flag"):
+            score(study, trial, votes + [ruling])
+    ruling.points[point].flags = ["chronology"]
+    ruling.points[point].approved["claim"] = not left.points[point].approved["claim"]
+    with pytest.raises(ValueError, match="agreed relation"):
+        score(study, trial, votes + [ruling])
+
+
 def test_double_review_disagreement_preserves_opinions():
     study, trial = synthetic()
     votes = labels(study, trial)

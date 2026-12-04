@@ -54,10 +54,10 @@ def compare(previous, current):
     return {"reason": reason, "common_messages": shared, "first_change": f"messages[{shared}]"}
 
 
-def cached_input(usage):
+def cached_input(usage, key="cached_tokens"):
     for field in ("prompt_tokens_details", "input_tokens_details"):
         details = usage.get(field)
-        count = details.get("cached_tokens") if isinstance(details, Mapping) else None
+        count = details.get(key) if isinstance(details, Mapping) else None
         if type(count) is int and count >= 0:
             return count
     return None

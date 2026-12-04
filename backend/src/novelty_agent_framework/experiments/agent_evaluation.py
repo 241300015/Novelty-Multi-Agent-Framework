@@ -137,7 +137,16 @@ def _resolve(reviews: list[Review]) -> tuple[str, dict[str, Judgment] | None]:
             raise ValueError("adjudication cannot replace agreement")
         return "agreement", opinions[0].points
     if resolutions:
-        return "adjudicated", resolutions[0].points
+        decided = resolutions[0].points
+        for point, final in decided.items():
+            left, right = (vote.points[point] for vote in opinions)
+            for claim, value in final.approved.items():
+                if left.approved[claim] == right.approved[claim] != value:
+                    raise ValueError("adjudication cannot replace an agreed relation")
+            a, b, c = set(left.flags), set(right.flags), set(final.flags)
+            if not (a & b) <= c <= (a | b):
+                raise ValueError("adjudication cannot replace an agreed flag")
+        return "adjudicated", decided
     return "disputed", None
 
 

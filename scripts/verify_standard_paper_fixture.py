@@ -113,6 +113,13 @@ def verify(root):
     require(index["require_gate_b"] and all(json.loads(files[f"integrity/gate-{g}.json"])["validation_passed"]
                                            for g in ("a", "b")), "missing publication approval")
     run = workspace / "runtime" / index["run_id"]
+    summary = json.loads((root / "summary.json").read_bytes())
+    require(summary.get("run_id") == run.name and not summary.get("error_type")
+            and not summary.get("inspection_error_type"), "runner or inspection failed")
+    for record in (json.loads((run / "manifest.json").read_bytes()),
+                   json.loads((run / "summary.json").read_bytes())["run"]):
+        require(record.get("status") == "SUCCESS" and record.get("run_id") == run.name,
+                "runtime did not finalize successfully")
     events = list(replay(run, run_id=run.name, paper_id=paper.paper_id))
     end = events[-1]
     require(end["kind"] == "run.finished" and end["status"] == "SUCCESS" and end["metrics"]["unresolved"] == 0,
@@ -124,7 +131,7 @@ def verify(root):
     starts = {r["request_id"]: r["payload_sha256"] for r in events if r["kind"] == "model.request"}
     models = {r["request_id"]: r["payload"]["response_model"] for r in events if r["kind"] == "model.response_parsed"}
     actual = [json.loads(line)["request_body_sha256"] for line in (root / "dispatch.jsonl").read_bytes().splitlines()]
-    require(0 < len(actual) <= controls["request_cap"] and models == dict.fromkeys(starts, MODEL)
+    require(0 < len(actual) == summary.get("dispatches") <= controls["request_cap"] and models == dict.fromkeys(starts, MODEL)
             and {r["request_id"] for r in sends} == set(starts)
             and not any(e["kind"] == "model.not_dispatched" for e in events)
             and Counter(actual) == Counter(r["payload"]["request_body_sha256"] for r in sends)
@@ -150,6 +157,7 @@ def verify(root):
                 and not conclusion["counter_card_ids"] and not conclusion["feature_comparisons"]
                 and conclusion["review_status"] == "insufficient_evidence" and conclusion["verdict"] is None,
                 "unchecked citation or verdict in empty report")
+    require(summary["report_with_card"] is bool(detail["adopted_cards"]), "runner and approved report disagree")
     return {"run_id": run.name, "live": controls["live"], "index": controls.get("fixture_index", "phrase"),
             "expanded": controls.get("expanded_fixture", False), "requests": len(actual), "events": len(events),
             "snapshot_sha256": manifest["snapshot_sha256"], "head_sha256": json.loads((run / "events.head").read_bytes())["sha256"],

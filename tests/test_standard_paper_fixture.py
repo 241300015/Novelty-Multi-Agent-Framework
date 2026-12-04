@@ -125,7 +125,8 @@ def test_failed_transport_keeps_the_single_attempt_and_no_private_error(tmp_path
     assert "synthetic-private-detail" not in (output / "summary.json").read_text()
 
 
-def test_offline_full_run_with_selected_deployment(tmp_path, monkeypatch):
+@pytest.mark.parametrize("late_error", [False, True])
+def test_offline_full_run_with_selected_deployment(tmp_path, monkeypatch, late_error):
     monkeypatch.setenv("OPENAI_API_KEY", "synthetic-offline")
     fake = Chat()
     requests = []
@@ -167,7 +168,28 @@ def test_offline_full_run_with_selected_deployment(tmp_path, monkeypatch):
         }).encode())
 
     output = tmp_path / "run"
+    if late_error:
+        from types import SimpleNamespace
+        build = fixture.factory.build_standard_full_workflow
+
+        def with_failed_close(*args, **kwargs):
+            graph = build(*args, **kwargs)
+
+            def fail_after_report(paper):
+                graph.run(paper)
+                raise OSError("late archive error")
+
+            return SimpleNamespace(run=fail_after_report)
+
+        monkeypatch.setattr(fixture.factory, "build_standard_full_workflow", with_failed_close)
     summary = fixture.run(output, send=send, limit=20)
+    if late_error:
+        from scripts.verify_standard_paper_fixture import verify
+        assert summary["run_status"] == "SUCCESS" and summary["adopted_cards"] == 1
+        assert not summary["report_with_card"] and summary["error_type"] == "OSError"
+        with pytest.raises(ValueError, match="runner or inspection"):
+            verify(output)
+        return
     assert summary["report_with_card"] and not summary["live"], summary
     assert summary["adopted_cards"] == 1 and summary["missing_usage"] == 0
     assert 0 < len(requests) == summary["dispatches"] <= summary["limit"] == 20

@@ -2,14 +2,20 @@
 
 **当前保持试用，默认使用 legacy。** [验收记录](acceptance.md)按 T01–T08 列出已验证范围、修正与剩余条件。先读[运行和回退](operation.md)，再按需要查下表。
 
+六批核心功能已接入。标准版能从 PaperInput 运行到封存报告。`fbdbde9cc` 的独立导出通过 3254 项测试，跳过 11 项，其中 6 项另行补测通过。
+
+[真实 B 摘要](b-live.md)的两次新版复测均出报告。六次试跑均未开启标准历史整理。最后一次旧版在综合阶段因首份输入超窗停止。新版现可[按完整查新点拆分](context-admission.md)，用该次原始材料和模拟回复验证了分拆与合并。正常候选截取的修正也已离线回放。[多轮整理对照](evaluation.md)另用合成历史检查可见信息、原文回查和交接。
+
+正式比较还缺独立留出集、同材料配对、分时实时复测和双评。B 暴露了不同查新点漏查同一文献的问题。现阶段不能从报告数或引文匹配数推断质量提升。本地模型的可用性也需在端点恢复后复核。
+
 | 要核对的内容 | 记录 |
 |---|---|
 | 环境与实际限额 | [旧链基线](baseline.md) · [入口预检](preflight.md) · [窗口准入与整理](context-admission.md) |
-| GPT | [协议、单任务和用量](gpt-check.md) · [完整流程和独立复核](gpt-paper-check.md) |
+| GPT | [B 摘要实测与美元额度](b-live.md) · [协议、单任务和用量](gpt-check.md) · [合成全图和独立复核](gpt-paper-check.md) |
 | 本地模型 | [DEV-4B 与 DEV-9B](model-check.md) |
-| 检索与论文解析 | [实网请求、Reader 和 MinerU](retrieval-check.md) |
+| 检索与论文解析 | [三组概念的 FB4 策略](fb4.md) · [实网请求、Reader 和 MinerU](retrieval-check.md) |
 | 断点、过期和撤权 | [恢复与处置](recovery.md) |
-| 对照与发布 | [候选筛查](sample-screening.md) · [消融、评审与判据](evaluation.md) |
+| 对照与发布 | [候选筛查](sample-screening.md) · [17 篇既往使用](sample-history.md) · [独立留出备选](holdout-candidates.md) · [消融、评审与判据](evaluation.md) |
 
 工作分支 `experiment/agent-refactor` 从 `625100e9824de16f8d30e14767e8a62fe84196b4` 开始。依据为 2026-12-04 的《Novelty 标准 Agent 架构重构技术设计》V1.1，SHA-256 为 `3fdfecabbd3d9f24fdf42a6c43b32a0c310f9b75eea7f9a86da3ee49d9c773c2`。参考李博杰《深入理解 AI Agent》中文 v3.0，326 页，文件摘要与任务书第 13 章一致。下文为印刷页，PDF 页码加 8。
 

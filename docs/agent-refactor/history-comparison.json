@@ -1,0 +1,372 @@
+{
+  "kind": "synthetic",
+  "scope": "Local projection only. Fixed summary replies. Decision not sent. Handoff stops without resuming.",
+  "unit": "serialized Chat body bytes for inputs, UTF-8 text bytes for summary outputs",
+  "provider_tokens": null,
+  "provider_cost": null,
+  "files": {
+    "docs/agent-refactor/compare_history.py": "50a78d6951ace048de131a6a34aabe7996ac712b11cfc5abc76fb3f147876bad",
+    "tests/test_standard_compression.py": "092bdc225ad8bd1e6ef40b120b53f7f65b1cc817f1a4b36017cf518bd4ad7014",
+    "tests/test_context_admission.py": "22edc4c4eef9c79dca641158dba40e491b8db8c0462769529fcd88e6cc14c436",
+    "tests/standard_chat_fixture.py": "c0a5488f9a510e2124012e4dab782e4a07e8388d8c265d600480d15c0639ea42",
+    "backend/env/model_client.py": "d653f694cee5121fc48c6affe1e3ef86077739658b654cc0709b6e2c876b2db3",
+    "backend/src/novelty_agent_framework/core/standard_compression.py": "4a5961249f780a4775179e5041ed0a56aa320aa0c089bda4cc0227992929780c",
+    "backend/src/novelty_agent_framework/core/context_projection_standard.py": "6f787fffb577fe59c84479acb89e2122e63176f80a1d931e38ec7ed3e6dc029d",
+    "backend/src/novelty_agent_framework/core/context_archive.py": "712652cc9cc6b1a5426f967d9b0767d31181cbec4c8d109b2fdd564d9602e6d0",
+    "backend/src/novelty_agent_framework/core/context_views.py": "f90d913be984bc1dcc867fc9667d7987b019e1694a5a230d0113a94d59574821"
+  },
+  "rows": [
+    {
+      "mode": "ingress_only",
+      "numbered": true,
+      "budget": 15000,
+      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
+      "initial_bytes": 12447,
+      "summary_calls": [],
+      "outcome": "admitted",
+      "final_bytes": 12447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 0,
+      "page_reads": 0
+    },
+    {
+      "mode": "independent",
+      "numbered": true,
+      "budget": 15000,
+      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 1,
+          "with_task": false,
+          "input_bytes": 4353,
+          "output_text_bytes": 22
+        },
+        {
+          "sources": 1,
+          "with_task": false,
+          "input_bytes": 4353,
+          "output_text_bytes": 22
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "one_with_task",
+      "numbered": true,
+      "budget": 15000,
+      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 1,
+          "with_task": true,
+          "input_bytes": 4843,
+          "output_text_bytes": 22
+        },
+        {
+          "sources": 1,
+          "with_task": true,
+          "input_bytes": 5490,
+          "output_text_bytes": 22
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "task_batch",
+      "numbered": true,
+      "budget": 15000,
+      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 2,
+          "with_task": true,
+          "input_bytes": 8501,
+          "output_text_bytes": 43
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "ingress_only",
+      "numbered": true,
+      "budget": 12000,
+      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
+      "initial_bytes": 12447,
+      "summary_calls": [],
+      "outcome": "handoff_stop",
+      "reason": "model.context_limit",
+      "final_bytes": null,
+      "indexed_observations": 3
+    },
+    {
+      "mode": "independent",
+      "numbered": true,
+      "budget": 12000,
+      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 1,
+          "with_task": false,
+          "input_bytes": 4353,
+          "output_text_bytes": 22
+        },
+        {
+          "sources": 1,
+          "with_task": false,
+          "input_bytes": 4353,
+          "output_text_bytes": 22
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "one_with_task",
+      "numbered": true,
+      "budget": 12000,
+      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 1,
+          "with_task": true,
+          "input_bytes": 4843,
+          "output_text_bytes": 22
+        },
+        {
+          "sources": 1,
+          "with_task": true,
+          "input_bytes": 5490,
+          "output_text_bytes": 22
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "task_batch",
+      "numbered": true,
+      "budget": 12000,
+      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 2,
+          "with_task": true,
+          "input_bytes": 8501,
+          "output_text_bytes": 43
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "ingress_only",
+      "numbered": false,
+      "budget": 15000,
+      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
+      "initial_bytes": 12447,
+      "summary_calls": [],
+      "outcome": "admitted",
+      "final_bytes": 12447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 0,
+      "page_reads": 0
+    },
+    {
+      "mode": "independent",
+      "numbered": false,
+      "budget": 15000,
+      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 1,
+          "with_task": false,
+          "input_bytes": 4349,
+          "output_text_bytes": 18
+        },
+        {
+          "sources": 1,
+          "with_task": false,
+          "input_bytes": 4349,
+          "output_text_bytes": 18
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7343,
+      "visible_target_facts": 0,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "one_with_task",
+      "numbered": false,
+      "budget": 15000,
+      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 1,
+          "with_task": true,
+          "input_bytes": 4839,
+          "output_text_bytes": 22
+        },
+        {
+          "sources": 1,
+          "with_task": true,
+          "input_bytes": 5486,
+          "output_text_bytes": 22
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "task_batch",
+      "numbered": false,
+      "budget": 15000,
+      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 2,
+          "with_task": true,
+          "input_bytes": 8493,
+          "output_text_bytes": 43
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "ingress_only",
+      "numbered": false,
+      "budget": 12000,
+      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
+      "initial_bytes": 12447,
+      "summary_calls": [],
+      "outcome": "handoff_stop",
+      "reason": "model.context_limit",
+      "final_bytes": null,
+      "indexed_observations": 3
+    },
+    {
+      "mode": "independent",
+      "numbered": false,
+      "budget": 12000,
+      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 1,
+          "with_task": false,
+          "input_bytes": 4349,
+          "output_text_bytes": 18
+        },
+        {
+          "sources": 1,
+          "with_task": false,
+          "input_bytes": 4349,
+          "output_text_bytes": 18
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7343,
+      "visible_target_facts": 0,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "one_with_task",
+      "numbered": false,
+      "budget": 12000,
+      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 1,
+          "with_task": true,
+          "input_bytes": 4839,
+          "output_text_bytes": 22
+        },
+        {
+          "sources": 1,
+          "with_task": true,
+          "input_bytes": 5486,
+          "output_text_bytes": 22
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    },
+    {
+      "mode": "task_batch",
+      "numbered": false,
+      "budget": 12000,
+      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
+      "initial_bytes": 12447,
+      "summary_calls": [
+        {
+          "sources": 2,
+          "with_task": true,
+          "input_bytes": 8493,
+          "output_text_bytes": 43
+        }
+      ],
+      "outcome": "admitted",
+      "final_bytes": 7447,
+      "visible_target_facts": 2,
+      "visible_conditions": 4,
+      "restored": 2,
+      "page_reads": 4
+    }
+  ]
+}

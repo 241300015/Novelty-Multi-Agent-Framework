@@ -16,6 +16,8 @@ from novelty_agent_framework.config import (
     build_workflow,
     load_application_config,
 )
+from novelty_agent_framework.persistence import ReferenceStore
+from novelty_agent_framework.tools.database_search.factory import build_database_search_tool
 from novelty_agent_framework.schemas import (
     DatabaseSearchArguments,
     NoveltyPoint,
@@ -50,11 +52,11 @@ def test_live_arxiv_search_fetch_resolve() -> None:
         print(f"\n{first.document_id}: 全文 {len(text.text)} 字符")
 
 
-def test_live_research_agent_runs_one_point() -> None:
+def test_live_research_agent_runs_one_point(tmp_path) -> None:
     """完整链路跑一个查新点：真实 planner → 编译器 → 真实 arxiv 检索。"""
 
     _load_dev_env()
-    workflow = build_workflow(load_application_config())
+    workflow = build_workflow(load_application_config(), output_root=tmp_path)
     researcher = workflow.services.task_researcher
 
     point = NoveltyPoint(
@@ -90,13 +92,24 @@ def test_live_research_agent_runs_one_point() -> None:
     print(f"\n检索式: {plan.strategies[0].expression}；返回 {len(result['results'])} 条候选")
 
 
-def test_live_build_workflow_with_tools_enabled() -> None:
-    _load_dev_env()
-    workflow = build_workflow(load_application_config())
+def test_live_build_workflow_with_tools_enabled(tmp_path) -> None:
+    config = load_application_config(environ={})
+    workflow = build_workflow(config, output_root=tmp_path)
     researcher = workflow.services.task_researcher
 
     assert "reference_search" in researcher.tools.names
     database = researcher.tools.get("database_search")
     assert "arxiv" in database.tools_by_source
-    assert "null_catalog" in database.tools_by_source
+    assert "null_catalog" not in database.tools_by_source
+    assert "null_catalog" not in database.description
     assert "arxiv" in database.description
+
+    # The same provider must still be registered for explicit fixture use.
+    settings = config.researcher.tools.database_search.model_dump()
+    settings["sources"] = settings.pop("providers")
+    assert settings["sources"]["null_catalog"]["testing_only"] is True
+    fixture = build_database_search_tool(
+        settings, reference_store=ReferenceStore(tmp_path), include_testing_only=True,
+    )
+    assert "null_catalog" in fixture.tools_by_source
+    assert "arxiv" in fixture.tools_by_source

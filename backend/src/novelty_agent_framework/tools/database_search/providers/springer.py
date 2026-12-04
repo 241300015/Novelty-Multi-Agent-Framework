@@ -308,7 +308,7 @@ def build_springer_source(config: Mapping[str, Any]) -> RetrievalSource:
             timeout=float(config.get("timeout_seconds", 30.0)),
             follow_redirects=True,
         ),
-        policy=policy,
+        policy=policy, provider="springer",
     )
     article_client = SpringerNatureArticleClient(
         transport,

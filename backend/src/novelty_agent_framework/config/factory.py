@@ -28,11 +28,11 @@ from ..agents import (
 from ..agents.independent_search_planner import IndependentSearchPlannerAgent
 from ..agents.search_plan_compiler import SemanticLimits
 from ..core.runtime_artifacts import RuntimeDebugConfig
+from ..tools.http_browser import browser_backend_for
 from ..tools import (
     BaiduSearchBackend,
     BrowserTool,
     EvidenceCardBuilder,
-    PlaywrightBrowserBackend,
     ReferenceArtifactReaderTool,
     ReferenceSearchTool,
     ReaderTool,
@@ -61,6 +61,7 @@ from ..workflows import (
     TaskResearcherWorkflow,
 )
 from .loader import legacy_shape, load_application_config, read_json
+from .agent_modes import has_standard_roles
 from .schemas import ApplicationConfig, ModelInvocationConfig
 
 CONFIG_DIR = Path(__file__).resolve().parent
@@ -101,6 +102,7 @@ def build_model_registry(
             context_window=int(raw.get("context_window", 128_000)),
             context_admission=ContextAdmissionConfig(**raw.get("context_admission", {})),
             supported_params=frozenset(raw.get("supported_params", [])),
+            chat=(raw.get("capabilities") or {}).get("chat"),
             defaults={"timeout_seconds": float(timeout) if timeout else 60.0},
         )
     return ModelRegistry(profiles, fallback_order=MODEL_ORDER)
@@ -140,6 +142,8 @@ def build_agents(
         prompts=prompts,
         models=registry,
         model_alias=coordinator_cfg.get("model", "coordinator"),
+        execution_mode=coordinator_cfg.get("execution_mode", "legacy"),
+        standard=coordinator_cfg.get("standard"),
         supplement_prompt_name=coordinator_cfg.get("prompt_names", {}).get("supplement", "coordinator/supplement"),
         synthesis_prompt_name=coordinator_cfg.get("prompt_names", {}).get("synthesize", "coordinator/synthesize"),
         temperature=float(coordinator_cfg.get("temperature", 0.2)),
@@ -160,6 +164,8 @@ def build_agents(
         prompts=prompts,
         models=registry,
         model_alias=point_extractor_cfg.get("model", "point_extractor"),
+        execution_mode=point_extractor_cfg.get("execution_mode", "legacy"),
+        standard=point_extractor_cfg.get("standard"),
         harness_config=point_extractor_cfg.get("harness"),
         temperature=float(point_extractor_cfg.get("temperature", 0.2)),
         model_options=(_model_options(point_extractor_cfg["model_options"], response_format={"type": "json_object"})
@@ -198,8 +204,12 @@ def build_search_planner(
     if mode not in {"independent_routes", "legacy_tiers"}:
         raise ValueError(f"Unsupported search planner strategy_mode: {mode!r}")
     independent = mode == "independent_routes"
+    execution = runtime.get("execution_mode", search_planner_cfg.get("execution_mode", "legacy"))
+    if execution == "standard" and not independent:
+        raise ValueError("standard planner requires independent routes")
     agent_type = IndependentSearchPlannerAgent if independent else SearchPlannerAgent
     return agent_type(
+        **({"execution_mode": execution, "standard": search_planner_cfg.get("standard")} if independent else {}),
         prompts=prompts,
         models=registry,
         model_alias=search_planner_cfg.get(
@@ -287,6 +297,19 @@ def build_workflow(
     raw = (
         load_config(config_path) if config is None else copy.deepcopy(dict(config))
     )
+    if "standard_application" in raw:
+        typed = ApplicationConfig.model_validate(raw["standard_application"])
+        typed._resolution = copy.deepcopy(raw.get("configuration_resolution", {}))
+        if json.loads(json.dumps(legacy_shape(typed))) != json.loads(json.dumps(raw)):
+            raise ValueError("conflicting standard projection; edit the typed application configuration")
+        return _build_workflow_from_application_config(typed, source_registry=source_registry,
+                                                       output_root=output_root)
+    role_sections = [*raw.get("agents", {}).values(), raw.get("task_researcher", {}),
+                     raw.get("researcher_runtime", {}), raw.get("search_planner_runtime", {})]
+    if any(isinstance(section, Mapping) and (section.get("execution_mode", "legacy") != "legacy"
+                                            or section.get("standard") and "execution_mode" not in section)
+           for section in role_sections):
+        raise ValueError("standard agents require the typed role contracts from load_application_config")
     _apply_env_overrides(raw)
     metadata_sources = validate_metadata_sources(raw.get("workflow", {}).get("metadata_sources"))
     timeout_origins = {}
@@ -316,6 +339,8 @@ def build_workflow(
         prompts=prompts,
         models=registry,
         model_alias=coordinator_cfg.get("model", "coordinator"),
+        execution_mode=coordinator_cfg.get("execution_mode", "legacy"),
+        standard=coordinator_cfg.get("standard"),
         supplement_prompt_name=coordinator_cfg.get("prompt_names", {}).get("supplement", "coordinator/supplement"),
         synthesis_prompt_name=coordinator_cfg.get("prompt_names", {}).get("synthesize", "coordinator/synthesize"),
         temperature=float(coordinator_cfg.get("temperature", 0.2)),
@@ -329,6 +354,8 @@ def build_workflow(
         prompts=prompts,
         models=registry,
         model_alias=point_extractor_cfg.get("model", "point_extractor"),
+        execution_mode=point_extractor_cfg.get("execution_mode", "legacy"),
+        standard=point_extractor_cfg.get("standard"),
         harness_config=point_extractor_cfg.get("harness"),
         temperature=float(point_extractor_cfg.get("temperature", 0.2)),
         model_options=(_model_options(point_extractor_cfg["model_options"], response_format={"type": "json_object"})
@@ -350,6 +377,8 @@ def build_workflow(
     runtime_tools = researcher_runtime.get("tools", {})
     web_cfg = runtime_tools.get("web_search", {})
     browser_cfg = runtime_tools.get("browser", {})
+    budget_cfg = raw.get("task_researcher", {})
+    standard_research = budget_cfg.get("execution_mode") == "standard"
     reader_cfg = runtime_tools.get("reader", {})
     resolved_output_root = Path(
         output_root
@@ -362,6 +391,8 @@ def build_workflow(
             prompts=prompts,
             models=registry,
             config=EvidenceReviewerConfig(
+                execution_mode=reviewer_cfg.get("execution_mode", "legacy"),
+                standard=reviewer_cfg.get("standard"),
                 controlled_reading=bool(reviewer_cfg.get("controlled_reading", True)),
                 support_prompt_name=str(reviewer_cfg.get("support_prompt", "reviewer/review_support")),
                 enabled=True,
@@ -409,12 +440,14 @@ def build_workflow(
             source_registry=source_registry,
             max_concurrency=int(retrieval_cfg["max_concurrency"]),
             include_testing_only=False,
+            require_meter=standard_research,
         ),
     ]
     if web_cfg.get("enabled", True):
         researcher_tools.append(
             WebSearchTool(
                 BaiduSearchBackend(
+                    require_meter=standard_research,
                     timeout_seconds=float(
                         web_cfg.get("baidu", {}).get("timeout_seconds", 30.0)
                     )
@@ -425,9 +458,11 @@ def build_workflow(
             )
         )
     if browser_cfg.get("enabled", True):
+        backend = browser_backend_for(browser_cfg.get("backend", "playwright"),
+                                      browser_cfg.get("network_mode", "inherit"), standard=standard_research)
         researcher_tools.append(
             BrowserTool(
-                PlaywrightBrowserBackend(
+                backend(
                     network_mode=str(browser_cfg.get("network_mode", "inherit")),
                     navigation_timeout_ms=int(
                         browser_cfg.get("navigation_timeout_ms", 30_000)
@@ -450,13 +485,14 @@ def build_workflow(
         )
     )
     tool_registry = ResearcherToolRegistry(researcher_tools)
-    budget_cfg = raw.get("task_researcher", {})
     task_researcher = TaskResearcherWorkflow(
         research_model,
         tool_registry,
         EvidenceCardBuilder(store),
         prompts=prompts,
         config=TaskResearcherConfig(
+            execution_mode=budget_cfg.get("execution_mode", "legacy"),
+            standard=budget_cfg.get("standard"),
             runtime_state_projection=bool(budget_cfg.get("runtime_state_projection", False)),
             guided_reading=bool(budget_cfg.get("guided_reading", False)),
             text_choices=bool(budget_cfg.get("text_choices", False)),
@@ -512,6 +548,13 @@ def build_workflow(
             runtime_debug=RuntimeDebugConfig(
                 enabled=bool(raw.get("runtime_debug", {}).get("enabled", True)),
                 trajectory=raw.get("runtime_debug", {}).get("trajectory", "off"),
+                public_resume_ttl_seconds=raw.get("runtime_debug", {}).get("public_resume_ttl_seconds"),
+                max_run_provider_requests=raw.get("runtime_debug", {}).get("max_run_provider_requests"),
+                max_run_model_tokens=raw.get("runtime_debug", {}).get("max_run_model_tokens"),
+                max_run_model_cost_rmb=raw.get("runtime_debug", {}).get("max_run_model_cost_rmb"),
+                max_run_seconds=raw.get("runtime_debug", {}).get("max_run_seconds"),
+                provider_totals_by_stage=raw.get("runtime_debug", {}).get("provider_totals_by_stage", {}),
+                provider_totals_by_source=raw.get("runtime_debug", {}).get("provider_totals_by_source", {}),
                 output_root=resolved_output_root,
                 archive_root=Path(
                     raw.get("runtime_debug", {}).get(
@@ -598,6 +641,13 @@ def _build_workflow_from_application_config(
     from .experiment import freeze_config
 
     ApplicationConfig.model_validate(config.model_dump(mode="json"))
+    if has_standard_roles(config):
+        from .experiment import prepare_startup, verify_standard_startup
+        root = Path(output_root or config.project.runtime_debug.output_root)
+        if not config._startup_manifest:
+            prepare_startup(config, entrypoint="workflow", output_root=root,
+                            require_reviewer=bool(config.reviewer and config.reviewer.enabled))
+        verify_standard_startup(config, root)
     registry = build_model_registry(config)
     snapshot = config._startup_manifest.get("code", {}).get("source_snapshot", {})
     prompt_root = (Path(snapshot["path"]) / "source" / PROMPTS_ROOT.relative_to(Path(__file__).resolve().parents[4])
@@ -607,6 +657,8 @@ def _build_workflow_from_application_config(
         prompts=prompts,
         models=registry,
         model_alias=config.coordinator.model.alias,
+        execution_mode=config.coordinator.execution_mode,
+        standard=config.coordinator.standard if config.coordinator.execution_mode == "standard" else None,
         supplement_prompt_name=config.coordinator.prompt_names.supplement,
         synthesis_prompt_name=config.coordinator.prompt_names.synthesize,
         temperature=config.coordinator.model.temperature,
@@ -620,6 +672,8 @@ def _build_workflow_from_application_config(
         prompts=prompts,
         models=registry,
         model_alias=config.point_extractor.model.alias,
+        execution_mode=config.point_extractor.execution_mode,
+        standard=config.point_extractor.standard if config.point_extractor.execution_mode == "standard" else None,
         harness_config=config.point_extractor.harness.model_dump(),
         temperature=config.point_extractor.model.temperature,
         model_options=_typed_model_options(
@@ -631,6 +685,9 @@ def _build_workflow_from_application_config(
     planner_type = (IndependentSearchPlannerAgent if planner_config.strategy_mode == "independent_routes"
                     else SearchPlannerAgent)
     search_planner = planner_type(
+        **({"execution_mode": planner_config.execution_mode,
+            "standard": planner_config.standard if planner_config.execution_mode == "standard" else None}
+           if planner_config.strategy_mode == "independent_routes" else {}),
         prompts=prompts,
         models=registry,
         model_alias=planner_config.model.alias,
@@ -668,6 +725,8 @@ def _build_workflow_from_application_config(
             prompts=prompts,
             models=registry,
             config=EvidenceReviewerConfig(
+                execution_mode=config.reviewer.execution_mode,
+                standard=config.reviewer.standard if config.reviewer.execution_mode == "standard" else None,
                 enabled=True,
                 model_alias=config.reviewer.model.alias,
                 controlled_reading=config.reviewer.controlled_reading,
@@ -708,12 +767,14 @@ def _build_workflow_from_application_config(
             source_registry=source_registry,
             max_concurrency=database.max_concurrency,
             include_testing_only=False,
+            require_meter=config.researcher.execution_mode == "standard",
         ),
     ]
     if web.enabled:
         researcher_tools.append(
             WebSearchTool(
                 BaiduSearchBackend(
+                    require_meter=config.researcher.execution_mode == "standard",
                     timeout_seconds=float(web.baidu.get("timeout_seconds", 30.0))
                 ),
                 store,
@@ -722,9 +783,11 @@ def _build_workflow_from_application_config(
             )
         )
     if browser.enabled:
+        backend = browser_backend_for(browser.backend, browser.network_mode,
+                                      standard=config.researcher.execution_mode == "standard")
         researcher_tools.append(
             BrowserTool(
-                PlaywrightBrowserBackend(
+                backend(
                     network_mode=browser.network_mode,
                     navigation_timeout_ms=browser.navigation_timeout_ms,
                     max_html_chars=browser.max_html_chars,
@@ -749,6 +812,8 @@ def _build_workflow_from_application_config(
         EvidenceCardBuilder(store),
         prompts=prompts,
         config=TaskResearcherConfig(
+            execution_mode=researcher.execution_mode,
+            standard=researcher.standard if researcher.execution_mode == "standard" else None,
             runtime_state_projection=researcher.harness.runtime_state_projection,
             guided_reading=researcher.harness.guided_reading,
             text_choices=researcher.harness.text_choices,
@@ -789,6 +854,13 @@ def _build_workflow_from_application_config(
             runtime_debug=RuntimeDebugConfig(
                 enabled=runtime_debug.enabled,
                 trajectory=runtime_debug.trajectory,
+                public_resume_ttl_seconds=runtime_debug.public_resume_ttl_seconds,
+                max_run_provider_requests=runtime_debug.max_run_provider_requests,
+                max_run_model_tokens=runtime_debug.max_run_model_tokens,
+                max_run_model_cost_rmb=runtime_debug.max_run_model_cost_rmb,
+                max_run_seconds=runtime_debug.max_run_seconds,
+                provider_totals_by_stage=dict(runtime_debug.provider_totals_by_stage),
+                provider_totals_by_source=dict(runtime_debug.provider_totals_by_source),
                 output_root=resolved_output_root,
                 archive_root=Path(runtime_debug.archive_root),
                 max_inline_bytes=runtime_debug.max_inline_bytes,

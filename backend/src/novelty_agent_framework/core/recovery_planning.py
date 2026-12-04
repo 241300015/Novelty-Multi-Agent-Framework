@@ -1,9 +1,11 @@
 """Contracts around Coordinator planning; no deterministic task fallback."""
 from __future__ import annotations
 
+from pydantic import ValidationError
+
 from ..schemas import ResearchTask
 from ..schemas.failures import (
-    CodedFailure, FailureCode as C, RecoveryAction, RecoveryAttempt, RecoverySearchFact,
+    CodedFailure, FailureCode as C, RecoveryAction, RecoveryAttempt, RecoverySearchFact, ResearcherSelfReport,
 )
 from .coordinator_policy import COORDINATOR_WORK_SPECS
 
@@ -29,6 +31,29 @@ def decision_key(decision):
     return decision.point_id, tuple(decision.trigger_codes)
 
 
+def _researcher_notes(task, result, run_id):
+    """Transfer only closing statements. Never infer operational facts from warnings or notes."""
+    if result is None:
+        return None
+    closes = [a for a in result.card_generation_audit if a.get("kind") == "research_close"]
+    if len(closes) != 1 or closes[0].get("interruption") is not None:
+        return None
+    audit = closes[0]
+    expected = {"run_id": run_id, "point_id": task.novelty_point_id, "task_id": task.task_id,
+                "attempt": task.attempt}
+    if (audit.get("close_verified") is not True
+            or any(key not in audit or audit[key] != value for key, value in expected.items())):
+        return None
+    from .standard_evidence import ResearchClose
+    try:
+        draft = ResearchClose.model_validate(audit.get("draft"))
+    except ValidationError:
+        return None
+    if audit.get("retained_receipts") != draft.keep:
+        return None
+    return ResearcherSelfReport.model_validate(draft.model_dump(exclude={"keep"}))
+
+
 def recovery_attempts(tasks, results, *, run_id):
     by_key = {(r.novelty_point_id, r.task_id): r for r in results}
     attempts = []
@@ -50,6 +75,7 @@ def recovery_attempts(tasks, results, *, run_id):
             status=result.status.value if result else "result_missing",
             produced_card_count=len(result.evidence_cards) if result else 0,
             failure_codes=list(dict.fromkeys(f.code for f in failures)),
+            researcher_self_report=_researcher_notes(task, result, run_id),
             searches=[RecoverySearchFact(execution_id=e.execution_id, source_id=e.source_id,
                       query=e.query, status=e.status.value, candidate_count=len(e.results))
                       for e in executions.values()],

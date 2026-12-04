@@ -260,7 +260,7 @@ class NoveltyPointExtractor(Protocol):
         *,
         previous_brief: NoveltyBrief | None,
         attempt: int,
-    ) -> Sequence[NoveltyPoint]:
+    ) -> Sequence[NoveltyPoint] | Awaitable[Sequence[NoveltyPoint]]:
         """从论文摘要视图提取可检索、可比较的查新点。"""
 
 

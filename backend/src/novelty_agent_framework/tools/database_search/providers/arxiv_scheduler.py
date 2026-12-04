@@ -12,7 +12,8 @@ import time
 import uuid
 import xml.etree.ElementTree as ET
 from concurrent.futures import Future
-from contextvars import ContextVar
+from contextvars import Context, ContextVar, copy_context
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any, Callable
@@ -20,6 +21,7 @@ from urllib.parse import parse_qsl, urlsplit
 
 import httpx
 
+from ...provider_http import meter_http, provider_runtime
 from .arxiv_identifiers import atom_identifier
 
 
@@ -80,6 +82,15 @@ def _strip_version(value: str) -> str:
     return head if marker and version.isdigit() else value
 
 
+@dataclass(frozen=True)
+class _MetadataWaiter:
+    future: Future[str | None]
+    queued_at: float
+    recorder: Any
+    context: Context
+    logical_id: str
+
+
 class ArxivRequestScheduler:
     """Serialize physical API traffic and coalesce concurrent metadata lookups."""
 
@@ -124,7 +135,7 @@ class ArxivRequestScheduler:
         self._request_gate = threading.Lock()
         self._state_lock = threading.RLock()
         self._pending = threading.Condition(self._state_lock)
-        self._pending_metadata: dict[str, list[tuple[Future[str | None], float, Any]]] = {}
+        self._pending_metadata: dict[tuple, list[_MetadataWaiter]] = {}
         self._first_pending_at: float | None = None
         self._closed = False
         self._next_allowed_at = 0.0
@@ -192,20 +203,21 @@ class ArxivRequestScheduler:
 
     def resolve_metadata(self, document_id: str) -> str | None:
         doc_id = _strip_version(document_id)
-        recorder = _runtime_recorder()
+        recorder = provider_runtime()
         logical_id = self._record_logical("metadata", document_id=doc_id, recorder=recorder)
         future: Future[str | None] = Future()
+        # A worker cannot debit one reservation across different runs, stages
+        # or child tasks. Coalesce only within one authoritative budget.
+        owner = (id(recorder), recorder.budget_snapshot()["provider_requests"]["budget_id"]) if recorder else None
         queued_at = time.monotonic()
         with self._pending:
             if self._closed:
                 raise RuntimeError("arxiv scheduler is shut down")
-            self._pending_metadata.setdefault(doc_id, []).append(
-                (future, queued_at, recorder)
+            self._pending_metadata.setdefault((owner, doc_id), []).append(
+                _MetadataWaiter(future, queued_at, recorder, copy_context(), logical_id)
             )
             if self._first_pending_at is None:
                 self._first_pending_at = queued_at
-            # Preserve each logical request ID on its future for the batch event.
-            setattr(future, "_arxiv_logical_id", logical_id)
             self._pending.notify_all()
         return future.result()
 
@@ -225,19 +237,21 @@ class ArxivRequestScheduler:
                 ):
                     self._pending.wait(timeout=max(0.0, deadline - time.monotonic()))
                 take_size = self._batch_max_size if self._batch_enabled else 1
-                ids = list(self._pending_metadata)[:take_size]
-                batch = {doc_id: self._pending_metadata.pop(doc_id) for doc_id in ids}
+                owner, _ = next(iter(self._pending_metadata))
+                keys = [key for key in self._pending_metadata if key[0] == owner][:take_size]
+                batch = {key[1]: self._pending_metadata.pop(key) for key in keys}
                 self._first_pending_at = time.monotonic() if self._pending_metadata else None
-            self._flush_metadata(batch, first)
+            context = next(iter(batch.values()))[0].context
+            context.run(self._flush_metadata, batch, first)
 
     def _flush_metadata(
         self,
-        batch: dict[str, list[tuple[Future[str | None], float, Any]]],
+        batch: dict[str, list[_MetadataWaiter]],
         first_pending_at: float,
     ) -> None:
         waiters = [item for values in batch.values() for item in values]
-        logical_ids = [getattr(item[0], "_arxiv_logical_id") for item in waiters]
-        recorders = [item[2] for item in waiters]
+        logical_ids = [item.logical_id for item in waiters]
+        recorders = [item.recorder for item in waiters]
         batch_wait_ms = (time.monotonic() - first_pending_at) * 1000
         try:
             response = self._request(
@@ -246,7 +260,7 @@ class ArxivRequestScheduler:
                 logical_request_ids=logical_ids,
                 logical_count=len(waiters),
                 unique_count=len(batch),
-                queue_started=min(item[1] for item in waiters),
+                queue_started=min(item.queued_at for item in waiters),
                 batch_wait_ms=batch_wait_ms,
                 recorders=recorders,
             )
@@ -262,11 +276,11 @@ class ArxivRequestScheduler:
                     by_id[doc_id.casefold()] = ET.tostring(entry, encoding="unicode")
             for doc_id, values in batch.items():
                 result = by_id.get(doc_id.casefold())
-                for future, _, _ in values:
-                    future.set_result(result)
+                for waiter in values:
+                    waiter.future.set_result(result)
         except BaseException as exc:
-            for future, _, _ in waiters:
-                future.set_exception(exc)
+            for waiter in waiters:
+                waiter.future.set_exception(exc)
 
     def _request(
         self,
@@ -313,15 +327,12 @@ class ArxivRequestScheduler:
                 retry_after: float | None = None
                 backoff = 0.0
                 try:
-                    for recorder in {id(item): item for item in recorders
-                                     if item is not None}.values():
-                        recorder.reserve_provider_request(provider="arxiv_api",
-                                                          operation=operation)
-                    response = self._client.get(
-                        self._base_url,
-                        params=params,
-                        timeout=min(self._timeout, deadline - now),
-                    )
+                    with meter_http(self._client, "arxiv", operation, transport="api"):
+                        response = self._client.get(
+                            self._base_url,
+                            params=params,
+                            timeout=min(self._timeout, deadline - now),
+                        )
                     response.raise_for_status()
                     self._record_success(recorders)
                     self._record_physical(
@@ -364,6 +375,13 @@ class ArxivRequestScheduler:
                         started, recorders, dispatch_wall=dispatch_wall,
                         error_type=type(exc).__name__,
                     )
+                except Exception:
+                    # A denied reservation must not leave the shared circuit
+                    # permanently occupied by a probe that never completed.
+                    if was_probe:
+                        with self._state_lock:
+                            self._probe_in_flight = False
+                    raise
                 if attempt + 1 >= attempt_limit:
                     self._record_failure(was_probe, recorders)
                     raise last_error

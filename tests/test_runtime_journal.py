@@ -11,7 +11,7 @@ import httpx
 import pytest
 
 from backend.env import ChatMessage, ModelCallEvent, ModelProfile, ModelResponse, OpenAICompatibleChatClient
-from novelty_agent_framework.core.trajectory import replay
+from novelty_agent_framework.core.trajectory import TrajectoryError, dispose_continuations, replay
 from backend.env.model_client import ModelCallBudgetExceeded, ModelClientError
 from novelty_agent_framework.core.runtime_artifacts import (
     ProviderPhysicalBudgetExceeded, RuntimeArtifactManager, RuntimeDebugConfig,
@@ -107,22 +107,80 @@ def test_replay_retention_and_denial(tmp_path, monkeypatch, debug, mode, retaine
             assert b"synthetic-private-key" not in path.read_bytes()
 
 
-def test_dispatched_cancellation_waits_for_late_transport_accounting(tmp_path):
+def claim_writer(run):
+    # No continuation exists here. Disposal still needs the exclusive lease.
+    return dispose_continuations(run.run_dir, run_id=run.run_id, paper_id=run.paper_id,
+                                 expected_head=run.trajectory_head_sha256)
+
+
+@pytest.mark.parametrize("debug", [False, True])
+def test_dispatched_cancellation_waits_for_late_transport_accounting(tmp_path, debug):
     start = ModelCallEvent("fixture", "chat", "fixture", datetime.now(timezone.utc),
                            0, 1, phase="START", call_id="attempt-1")
-    with manager(tmp_path, enabled=False, trajectory="metadata") as run:
+    with manager(tmp_path, enabled=debug, trajectory="metadata") as run:
         run.record_model_call(start)
         run.record_model_call(replace(start, phase="TRANSPORT_INVOKED"))
         run.record_model_call(replace(start, phase="CANCELLED"))
         run.finish_run("INTERRUPTED")
-        run.record_model_call(replace(start, phase="COMPLETE", response=ModelResponse(
-            "late", usage={"prompt_tokens": 16, "completion_tokens": 2})))
+    with pytest.raises(TrajectoryError, match="busy"):
+        claim_writer(run)
+    run.record_model_call(replace(start, phase="COMPLETE", response=ModelResponse(
+        "late", usage={"prompt_tokens": 16, "completion_tokens": 2})))
+    assert claim_writer(run) == 0
     events = {e["kind"]: e for e in history(run)}
     assert events["run.finished"]["metrics"]["unresolved"] == 1
     late = events["model.response"]
     assert events["model.cancelled"]["event_id"] in late["parents"]
     assert late["metrics"]["reserved"] == 1
     assert late["metrics"]["input_tokens"] == 16
+    if debug:
+        summaries = [run.run_dir / "summary.json", *run.config.archive_root.rglob("summary.json")]
+        assert len(summaries) == 2
+        for path in summaries:
+            summary = json.loads(path.read_text())
+            assert summary["llm_usage"]["totals"]["input_tokens"] == 16
+
+
+def test_deactivate_can_precede_finish_and_final_writer_releases_while_retained(tmp_path):
+    run = manager(tmp_path, enabled=False, trajectory="metadata")
+    run.activate()
+    run.deactivate()
+    with pytest.raises(TrajectoryError, match="busy"):
+        claim_writer(run)
+    with run:
+        handle = run.start_tool_call("read", agent_arguments={}, resolved_arguments={})
+    run.finish_run("INTERRUPTED")
+    with pytest.raises(TrajectoryError, match="busy"):
+        claim_writer(run)
+    run.finish_tool_call(handle, raw_result=None, normalized_result=None, succeeded=False,
+                         failure_phase="UNRESOLVED")
+    with pytest.raises(TrajectoryError, match="busy"):
+        claim_writer(run)
+    run.finish_tool_call(handle, raw_result=None, normalized_result={})
+    assert claim_writer(run) == 0
+    run.close()
+    run.close()
+    assert history(run)[-1]["kind"] == "tool.finished"
+
+
+def test_caller_cancellation_before_dispatch_waits_for_worker_refusal(tmp_path):
+    start = ModelCallEvent("fixture", "chat", "fixture", datetime.now(timezone.utc),
+                           0, 1, phase="START", call_id="attempt")
+    with manager(tmp_path, enabled=False, trajectory="metadata") as run:
+        run.record_model_call(start)
+        run.record_model_call(replace(start, phase="CANCELLED"))
+        run.finish_run("INTERRUPTED")
+    with pytest.raises(TrajectoryError, match="busy"):
+        claim_writer(run)
+    run.record_model_call(replace(start, phase="CANCELLED", details={"transport_invoked": False}))
+    assert claim_writer(run) == 0
+
+
+def test_completed_run_releases_after_context_exit_even_with_retained_reference(tmp_path):
+    with manager(tmp_path, enabled=False, trajectory="metadata") as run:
+        run.finish_run("SUCCESS")
+    assert claim_writer(run) == 0
+    assert history(run)[-1]["kind"] == "run.finished"
 
 
 def test_failed_journal_commit_never_dispatches_or_resets_allowance(tmp_path, monkeypatch):

@@ -86,6 +86,8 @@ def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, st
     }
     if guided_reading:
         result["researcher"]["card_selection"] = CARD_SELECTION_PROMPT
+    if config.point_extractor.execution_mode == "standard":
+        result["point_extractor"].pop("read")
     if config.reviewer is not None and config.reviewer.enabled:
         result["reviewer"] = {
             "review": config.reviewer.prompt,
@@ -93,6 +95,8 @@ def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, st
                      else "reviewer/review_card"),
             "summary": "reviewer/summarize_reviews",
         }
+        if config.reviewer.execution_mode == "standard":
+            result["reviewer"] = {"card": config.reviewer.support_prompt, "summary": config.reviewer.prompt}
     return result
 
 
@@ -222,15 +226,40 @@ def preflight_config(config: ApplicationConfig, *, environ: Mapping[str, str] | 
             add("context_budget_conflict", f"{name}.model.max_tokens",
                 "Output token limit must leave room for input within the context window.")
         require_credential(role.model.alias)
-        capability = "tool_calling" if name in {"researcher", "reviewer"} else "json_object"
-        require_capability(role.model.alias, capability, f"{name}.model.alias")
-        choices = {"auto", "none"} if name in {"researcher", "reviewer"} else set()
+        standard = role.execution_mode == "standard"
+        uses_tools = name != "search_planner" if standard else name in {"researcher", "reviewer"}
+        if standard:
+            chat = profile.capabilities.chat
+            path = f"models.{role.model.alias}.capabilities.chat"
+            if chat is None:
+                add("chat_evidence_unknown", path,
+                    "Standard execution requires evidence for this Chat deployment.")
+            elif (chat.provider, chat.endpoint.rstrip("/"), chat.model) != (
+                    profile.provider, profile.base_url.rstrip("/"), profile.model):
+                add("chat_deployment_mismatch", path, "Retest the configured endpoint and model.")
+            mode = role.standard.status_mode
+            if mode != "off" and (not chat or chat.legal_status_slot != "tool_tail"
+                                  or (mode == "replace" and (chat.status_replace is not True
+                                                            or not chat.allows_prefix_rewrite))):
+                add("chat_status_unverified", path, "The requested status placement needs deployment evidence.")
+            if role.standard.compression.enabled and not (chat and chat.allows_prefix_rewrite):
+                add("chat_prefix_preserved", path,
+                    "Only unsent projections can be reduced. Sent history must remain unchanged.", "warning")
+            if (role.model.enable_thinking or role.model.thinking_budget is not None
+                    or role.model.reasoning_effort not in (None, "none")):
+                add("chat_thinking_unverified", path,
+                    "No Chat history with these reasoning options has been verified.")
+        if uses_tools:
+            require_capability(role.model.alias, "tool_calling", f"{name}.model.alias")
+        if not uses_tools or (standard and name == "coordinator"):
+            require_capability(role.model.alias, "json_object", f"{name}.model.alias")
+        choices = ({"auto"} if standard else {"auto", "none"}) if uses_tools else set()
         if role.model.tool_choice is not None:
             choices.add(role.model.tool_choice)
         if choices - set(profile.capabilities.tool_choices):
             add("unsupported_tool_choice", f"{name}.model.tool_choice",
                 "Deployment must declare every tool_choice used by this role, including summary calls.")
-        if name not in {"researcher", "reviewer"} and role.model.tool_choice not in (None, "none"):
+        if not uses_tools and role.model.tool_choice not in (None, "none"):
             add("incompatible_model_option", f"{name}.model.tool_choice",
                 "This role supplies no tools; a tool-selection option is incompatible.")
         for param in ("enable_thinking", "thinking_budget", "reasoning_effort"):
@@ -285,6 +314,31 @@ def preflight_config(config: ApplicationConfig, *, environ: Mapping[str, str] | 
     if db.active_source not in enabled:
         add("active_provider_unavailable", "researcher.tools.database_search.active_source",
             "Active source must be enabled and available outside testing-only mode.")
+    browser = config.researcher.tools.browser
+    if "researcher" in roles and browser.enabled:
+        from ..tools.http_browser import browser_backend_for
+        try:
+            browser_backend_for(browser.backend, browser.network_mode,
+                                standard=config.researcher.execution_mode == "standard")
+        except ValueError as exc:
+            add("browser_dispatch_unmetered", "researcher.tools.browser", str(exc))
+    from ..tools.metadata_retrieval import DEFAULT_METADATA_SOURCE_IDS
+    billable = (known - {"null_catalog"}) | {"baidu", "http"}
+    active = set(enabled)
+    if config.researcher.tools.web_search.enabled:
+        active.add("baidu")
+    if browser.enabled and browser.backend == "http":
+        active.add("http")
+    if config.project.workflow.metadata_verification_enabled:
+        sources = config.project.workflow.metadata_sources
+        active.update(DEFAULT_METADATA_SOURCE_IDS if sources is None else
+                      (name for name, settings in sources.items() if settings.get("enabled")))
+    for source in config.project.runtime_debug.provider_totals_by_source:
+        path = f"project.runtime_debug.provider_totals_by_source.{source}"
+        if source not in billable:
+            add("unknown_budget_source", path, "Use a physical request source name: " + ", ".join(sorted(billable)))
+        elif source not in active:
+            add("inactive_budget_source", path, "No enabled built-in provider uses this source cap.", "warning")
     if config.researcher.tools.web_search.enabled and not values.get("BAIDU_QIANFAN_API_KEY"):
         add("provider_credential_missing", "researcher.tools.web_search.baidu",
             "Enabled Baidu search requires BAIDU_QIANFAN_API_KEY.")
@@ -307,16 +361,53 @@ def preflight_config(config: ApplicationConfig, *, environ: Mapping[str, str] | 
             add("legacy_prompt_selection_ignored" if custom else "legacy_prompt_inventory",
                 f"{role}.prompts", "Use named prompt_names operations; legacy lists are inventory only.",
                 "error" if custom else "warning")
+    debug = config.project.runtime_debug
+    metered = debug.max_run_model_tokens is not None or debug.max_run_model_cost_rmb is not None
+    if (metered or debug.max_run_seconds is not None) and debug.public_resume_ttl_seconds is not None:
+        add("live_budget_not_resumable", "project.runtime_debug.public_resume_ttl_seconds",
+            "A cold restart cannot prove the remaining model or elapsed-time allowance.")
+    if debug.max_run_model_cost_rmb is not None:
+        from ..diagnostics.llm_usage import DEFAULT_PRICING_PATH, LlmPricingCatalog
+        try:
+            pricing = LlmPricingCatalog.load(debug.llm_pricing_path or DEFAULT_PRICING_PATH)
+        except (OSError, ValueError, KeyError, TypeError):
+            add("model_pricing_unavailable", "project.runtime_debug.llm_pricing_path",
+                "A readable RMB pricing catalog is required for the cost limit.")
+        else:
+            at = datetime.now(UTC)
+            for alias in sorted({role.model.alias for role in roles.values()}):
+                if pricing.rates_at(config.models[alias].model, at) is None:
+                    add("model_price_unavailable", f"models.{alias}.model",
+                        "The active model has no applicable input and output prices.")
+    legacy_unchecked = False
     for role, settings in roles.items():
         admission = config.models[settings.model.alias].context_admission
-        if admission.mode == "enforce" and admission.counter == "none":
-            add("context_counter_required", f"models.{settings.model.alias}.context_admission",
-                "Enforcement needs an exact counter; character estimates are not supported.")
-    if any(config.models[role.model.alias].context_admission.mode != "enforce" or
-           config.models[role.model.alias].context_admission.on_unavailable != "reject"
-           for role in roles.values()):
+        location = f"models.{settings.model.alias}.context_admission"
+        standard = settings.execution_mode == "standard"
+        if standard:
+            estimate = admission.hosted_text_estimate if admission.counter == "none" else None
+            compression = settings.standard.compression
+            margin = max(estimate.margin_tokens if estimate else 0,
+                         compression.margin_tokens if compression.enabled else 0)
+            reserved = settings.model.max_tokens + margin + (estimate.error_upper_bound_tokens if estimate else 0)
+            if reserved >= config.models[settings.model.alias].context_window or (
+                compression.enabled and compression.output_limit is not None
+                and settings.model.max_tokens > compression.output_limit
+            ):
+                add("standard_context_budget_conflict", location,
+                    "The standard output reservation, error bound and margin must leave room for input.")
+        if (standard or metered) and admission.counter == "none" and admission.hosted_text_estimate is not None:
+            add("standard_text_estimate", location,
+                "Text admission uses a declared project upper bound. Unsupported modalities are refused.",
+                "warning")
+        elif (standard or metered or admission.mode == "enforce") and admission.counter == "none":
+            add("context_counter_required", location,
+                "This role needs an exact counter or a separately configured standard text bound.")
+        if not standard and not metered and (admission.mode != "enforce" or admission.on_unavailable != "reject"):
+            legacy_unchecked = True
+    if legacy_unchecked:
         add("context_input_not_preflighted", "models.context_window",
-            "Output limits are checked; some active models do not enforce exact input admission.", "warning")
+            "Output limits are checked. Some legacy roles do not enforce exact input admission.", "warning")
     return issues
 
 
@@ -376,6 +467,25 @@ def verify_startup_snapshot(directory: Path) -> bool:
     return True
 
 
+def verify_standard_startup(config: ApplicationConfig, output_root: Path) -> None:
+    """Do not assemble mutated settings or load modified files from a frozen bundle."""
+    frozen = config._startup_manifest
+    data = config.model_dump(mode="json")
+    data["project"]["runtime_debug"]["output_root"] = str(output_root)
+    if _sha(redact_config(data)) != frozen["effective_config_sha256"]:
+        raise ValueError("configuration changed after startup snapshot")
+    source = frozen["code"]["source_snapshot"]
+    directory = Path(source["path"])
+    verify_startup_snapshot(directory)
+    recorded = json.loads((directory / "manifest.json").read_bytes())
+    if (recorded["code"]["source_snapshot"] != source
+            or recorded["snapshot_files"] != source["snapshot_files"]
+            or recorded["snapshot_sha256"] != source["snapshot_sha256"]
+            or recorded["effective_config_sha256"] != frozen["effective_config_sha256"]
+            or recorded["execution_audit"] != frozen["execution_audit"]):
+        raise ValueError("startup manifest differs from the approved configuration")
+
+
 def prepare_startup(config: ApplicationConfig, *, output_root: Path,
                     entrypoint: str, snapshot_dir: Path | None = None,
                     input_path: Path | None = None,
@@ -392,8 +502,23 @@ def prepare_startup(config: ApplicationConfig, *, output_root: Path,
     active_roles, include_processing = entry_scope(entrypoint, active_roles, include_processing)
     issues = require_preflight(config, include_processing=include_processing,
                                active_roles=active_roles, require_reviewer=require_reviewer)
+    if (config.project.runtime_debug.max_run_model_cost_rmb is not None
+            and (runtime_controls or {}).get("model_budget_rmb") is not None):
+        raise ConfigurationPreflightError([{
+            "code": "duplicate_model_cost_budget", "path": "project.runtime_debug.max_run_model_cost_rmb",
+            "message": "Configure one RMB budget owner for this run.", "severity": "error",
+        }])
+    pricing_bytes = None
+    if config.project.runtime_debug.max_run_model_cost_rmb is not None:
+        from ..diagnostics.llm_usage import DEFAULT_PRICING_PATH
+        pricing_bytes = Path(config.project.runtime_debug.llm_pricing_path or DEFAULT_PRICING_PATH).read_bytes()
     if config._startup_manifest:
         previous = config._startup_manifest
+        if pricing_bytes is not None and (
+            previous["code"]["source_snapshot"]["snapshot_files"].get("model-pricing.json")
+            != hashlib.sha256(pricing_bytes).hexdigest()
+        ):
+            raise ValueError("model pricing changed after startup snapshot")
         current = freeze_config(config, entrypoint=entrypoint, output_root=output_root,
                                 active_roles=active_roles, include_processing=include_processing,
                                 runtime_controls=runtime_controls)
@@ -457,6 +582,8 @@ def prepare_startup(config: ApplicationConfig, *, output_root: Path,
 
     for name, data in source_bytes.items():
         save("source/" + name, data)
+    if pricing_bytes is not None:
+        save("model-pricing.json", pricing_bytes)
     save("effective-config.json", (json.dumps(frozen["effective_config"], ensure_ascii=False, indent=2) + "\n").encode())
     save("execution-audit.json", (json.dumps(frozen["execution_audit"], ensure_ascii=False, indent=2) + "\n").encode())
     # Reconstruct the default split-file loader too, without copying raw profiles

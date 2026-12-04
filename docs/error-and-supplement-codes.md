@@ -1,6 +1,6 @@
 # 错误码与补检／恢复动作
 
-当前目录包含 161 个错误码（28 个分类和 133 个具体原因码），以及 13 个恢复动作码。错误码描述可核实的失败事实；建议动作不等于实际执行，重试上限不等于必然重试。
+当前目录包含 162 个错误码（29 个分类和 133 个具体原因码），以及 13 个恢复动作码。错误码描述可核实的失败事实；建议动作不等于实际执行，重试上限不等于必然重试。
 
 2026-10-17 明确维护原则：本文件是集中维护的错误码目录文档，程序定义与之同步，其他文档和 Issue 引用本目录，不另建分散码表。统一错误码用于识别问题并调用所属节点、位置和层次的本地纠错逻辑；纠错实现分别保留在 Reader、Research、Builder、Validator、Reviewer、Harness 等责任位置，不要求统一算法或集中调度。
 
@@ -39,13 +39,14 @@ P0-02 已将发生位置、适用上下文、拥有处理权的函数、停止�
 | `evidence.missing` | 证据缺失或数量不足 | `researcher` | `research_gap`, `stop` | 0 | `limits_coverage` |
 | `review.missing_features` | Reviewer 技术特征证据缺口 | `reviewer` | `read_artifact`, `fetch_fulltext`, `research_gap`, `stop` | 0 | `blocks_point` |
 | `review.summary_failed` | Reviewer 汇总失败 | `reviewer` | `resume_review`, `stop` | 1 | `blocks_point` |
+| `coordinator.unresolved` | 本次授权下无法提出补检任务 | `coordinator` | `stop` | 0 | `blocks_point` |
 | `execution.unknown` | 未分类执行异常 | `runtime` | `manual`, `stop` | 0 | `unknown` |
 
 结论影响：`limits_coverage` 限制覆盖范围；`blocks_card` 阻断单卡；`blocks_point` 阻断查新点；`accounting_unknown` 用量核算未知；`unknown` 影响未确定。协议还允许 `blocks_run`，但当前目录没有条目采用它。
 
 ### 原分类码的责任与状态
 
-下表与上方 28 行按错误码前缀联合读取。`partial` 表示分类和责任位置已定义，但各节点的完整纠错闭环仍分属 P0-03/04/05；`integration_only` 表示只有跨路径验证，不等于每个原分类都有独立发出用例。
+下表与上方 29 行按错误码前缀联合读取。`partial` 表示分类和责任位置已定义，但各节点的完整纠错闭环仍分属 P0-03/04/05；`integration_only` 表示只有跨路径验证，不等于每个原分类都有独立发出用例。
 
 | 错误码范围 | 触发事实 | 拥有处理权的位置 | 停止边界 | 实现 / 验证 |
 | --- | --- | --- | --- | --- |
@@ -60,6 +61,7 @@ P0-02 已将发生位置、适用上下文、拥有处理权的函数、停止�
 | `gate_a.*` | Gate A 发现 Review 缺失、重复或绑定不一致 | 发现：`NoveltyWorkflow._validate_synthesis_input`；处理权：`review_evidence` / `NoveltyEvidenceReviewer._review_point` | 不使用非法绑定汇总；回传 Reviewer 的执行闭环尚属 P0-04 | 具体码 `implemented` / `automated`（发现码） |
 | `retrieval.*` | 检索预算、顺序查询或全文获取失败 | `StructuredSourceRetrievalTool.ainvoke/acquire_full_texts` | 保留元数据／摘要，该来源的局部策略耗尽后停止 | 具体码 `implemented` / `automated` |
 | `coverage.*`, `evidence.*` | 执行状态证明未检索、零候选或最终有效证据不足 | `check_final_evidence_sufficiency` / `plan_recovery` | 只在局部纠错结束后进入适用的任务级补检；轮次／全局预算耗尽时停止 | `partial` / `integration_only` |
+| `coordinator.unresolved` | 模型明确给出无法补检的理由，程序核对触发码、点和依据 | `coordinator.plan_supplement` 的 `_decline` | 仅停止该点本次触发的补检，保留缺口和其他计划 | `implemented` / `automated` |
 | `execution.unknown` | 已观测异常但证据不足以分类 | 发出该事件的原边界 | 停止受影响单元，人工分类前不自动恢复 | `partial` / `integration_only` |
 
 错误事件还记录对象范围、证据引用、因果事件和重试约束。原分类保留用于兼容及未知细因回退；`model.usage_unavailable` 仍只有目录定义，不能算作已覆盖的生产事件。
@@ -291,11 +293,11 @@ Planner 内部纠错由 `SearchPlannerAgent._plan()` 执行，同步及异步入
 | `validator.metadata.unsupported` | 配置的来源均不支持本次元数据查询 | `validator.metadata` |
 | `validator.metadata.registration_only` | 仅查到 DOI 注册信息，没有可供文献身份比对的题录 | `validator.metadata` |
 
-当前目录合计 **161 个码**（28 个分类、133 个具体码），恢复动作仍为 13 个。数量用于核对目录，不代表错误覆盖率。
+当前目录合计 **162 个码**（29 个分类、133 个具体码），恢复动作仍为 13 个。数量用于核对目录，不代表错误覆盖率。
 
 #### 具体码的责任联表
 
-上方 133 行“具体码”与下表按最长前缀联合后，即得到每个码的发生节点、处理权函数和停止边界。程序中 `FAILURE_CATALOG[code]` 已把联表结果展开为每码元数据，自动测试要求 161 个定义全部非空。表中 `implemented / automated` 只说明该具体失败事实有程序发出／断言和自动用例，**不表示对应业务纠错已全部自动闭环**。
+上方 133 行“具体码”与下表按最长前缀联合后，即得到每个码的发生节点、处理权函数和停止边界。程序中 `FAILURE_CATALOG[code]` 已把联表结果展开为每码元数据，自动测试要求 162 个定义全部非空。表中 `implemented / automated` 只说明该具体失败事实有程序发出／断言和自动用例，**不表示对应业务纠错已全部自动闭环**。
 
 | 最长前缀 | 发现节点 | 拥有处理权的函数 | 具体码实现 / 验证 | 停止边界 |
 | --- | --- | --- | --- | --- |
@@ -312,7 +314,7 @@ Planner 内部纠错由 `SearchPlannerAgent._plan()` 执行，同步及异步入
 | `recovery.` | `recovery_registry` | `RecoveryToolRegistry.execute` | `implemented / automated` | 拒绝改变冻结范围的调用，不执行 I/O |
 | `model.` | `model_call` | `ModelClient.acomplete` / owning Agent parser | `implemented / automated` | 所属 Agent 有界修复／检查点不可用时停止 |
 
-没有落入上表的 28 个分类码按前节原码责任表处理；详细触发文字由同一 `FAILURE_CATALOG` 提供。
+没有落入上表的 29 个分类码按前节原码责任表处理；详细触发文字由同一 `FAILURE_CATALOG` 提供。
 
 ### 错误记录的数据通路
 

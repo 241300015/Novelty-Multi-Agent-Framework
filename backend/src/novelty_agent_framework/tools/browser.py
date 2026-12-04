@@ -37,6 +37,8 @@ class BrowserTool:
         if not backend.name.strip():
             raise ValueError("browser backend name cannot be empty")
         self.backend = backend
+        if backend.name == "http":
+            self.description += " 仅提取静态 HTML，不执行脚本。网页文本仅作补充线索。"
         self.reference_store = reference_store or ReferenceStore()
 
     async def ainvoke(
@@ -91,7 +93,7 @@ class BrowserTool:
             relative_path=f"documents/{work_id}/{artifact_id}.txt",
             sha256=content_sha256,
             byte_size=len(fetched.text.encode("utf-8")),
-            content_extent=ContentExtent.FULL,
+            content_extent=ContentExtent.PARTIAL if self.backend.name == "http" else ContentExtent.FULL,
             acquired_at=acquired_at,
             extraction_warnings=list(fetched.warnings),
             provenance={

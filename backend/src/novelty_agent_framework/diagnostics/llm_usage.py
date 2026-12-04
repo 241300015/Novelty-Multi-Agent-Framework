@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from datetime import datetime, time
@@ -14,7 +15,21 @@ from zoneinfo import ZoneInfo
 DEFAULT_PRICING_PATH = (
     Path(__file__).resolve().parents[1] / "config" / "llm_pricing.json"
 )
-_MONEY_PLACES = Decimal("0.00000001")
+
+
+@dataclass(frozen=True)
+class TokenRates:
+    name: str
+    input: Decimal
+    cached_input: Decimal
+    output: Decimal
+
+    def charge_units(self, inputs: int, outputs: int, cached: int) -> Decimal:
+        """Keep exact catalog units until display or comparison against a scaled cap."""
+        return (inputs - cached) * self.input + cached * self.cached_input + outputs * self.output
+
+    def upper_units(self, inputs: int, outputs: int) -> Decimal:
+        return inputs * max(self.input, self.cached_input) + outputs * self.output
 
 
 @dataclass(frozen=True)
@@ -24,12 +39,15 @@ class LlmPricingCatalog:
     timezone_name: str
     models: Mapping[str, Any]
     source_path: Path
+    source_sha256: str | None = None
 
     @classmethod
     def load(cls, path: str | Path = DEFAULT_PRICING_PATH) -> "LlmPricingCatalog":
         resolved = Path(path)
-        with resolved.open(encoding="utf-8") as handle:
-            raw = json.load(handle)
+        data = resolved.read_bytes()
+        raw = json.loads(data.decode("utf-8"), parse_float=Decimal)
+        if not isinstance(raw, Mapping):
+            raise ValueError("LLM pricing catalog must be an object")
         currency = raw.get("currency")
         unit_tokens = raw.get("unit_tokens")
         timezone_name = raw.get("timezone")
@@ -47,7 +65,7 @@ class LlmPricingCatalog:
         ZoneInfo(timezone_name)
         if not isinstance(models, Mapping):
             raise ValueError("LLM pricing models must be an object")
-        return cls(currency, unit_tokens, timezone_name, models, resolved)
+        return cls(currency, unit_tokens, timezone_name, models, resolved, hashlib.sha256(data).hexdigest())
 
     def calculate(
         self,
@@ -72,36 +90,33 @@ class LlmPricingCatalog:
             result["status"] = "USAGE_INCOMPLETE"
             return {"tokens": tokens, "billing": result}
 
-        entry = self.models.get(model)
-        rates, rate_name = self._select_rates(entry, occurred_at)
+        rates = self.rates_at(model, occurred_at)
         if rates is None:
             return {"tokens": tokens, "billing": result}
-
-        input_rate = _decimal_rate(rates, "input")
-        cached_rate = _decimal_rate(rates, "cached_input", default=input_rate)
-        output_rate = _decimal_rate(rates, "output")
-        if input_rate is None or cached_rate is None or output_rate is None:
-            return {"tokens": tokens, "billing": result}
-
         cached = min(tokens["cached_input_tokens"], tokens["input_tokens"])
-        uncached = tokens["input_tokens"] - cached
-        amount = (
-            Decimal(uncached) * input_rate
-            + Decimal(cached) * cached_rate
-            + Decimal(tokens["output_tokens"]) * output_rate
-        ) / Decimal(self.unit_tokens)
-        amount = amount.quantize(_MONEY_PLACES)
+        amount = rates.charge_units(tokens["input_tokens"], tokens["output_tokens"], cached) / self.unit_tokens
         result.update(
             status="FREE" if amount == 0 else "PRICED",
             amount=float(amount),
-            rate_name=rate_name,
+            rate_name=rates.name,
             rates_per_unit={
-                "input": float(input_rate),
-                "cached_input": float(cached_rate),
-                "output": float(output_rate),
+                "input": float(rates.input),
+                "cached_input": float(rates.cached_input),
+                "output": float(rates.output),
             },
         )
         return {"tokens": tokens, "billing": result}
+
+    def rates_at(self, model: str, occurred_at: datetime) -> TokenRates | None:
+        rates, name = self._select_rates(self.models.get(model), occurred_at)
+        if rates is None or name is None:
+            return None
+        inputs = _decimal_rate(rates, "input")
+        cached = _decimal_rate(rates, "cached_input", default=inputs)
+        outputs = _decimal_rate(rates, "output")
+        if inputs is None or cached is None or outputs is None:
+            return None
+        return TokenRates(name, inputs, cached, outputs)
 
     def _select_rates(
         self, entry: Any, occurred_at: datetime
@@ -184,7 +199,7 @@ def _decimal_rate(
         result = Decimal(str(value))
     except (InvalidOperation, ValueError):
         return None
-    return result if result >= 0 else None
+    return result if result.is_finite() and result >= 0 else None
 
 
 def _time_in_range(current: time, start_value: Any, end_value: Any) -> bool:

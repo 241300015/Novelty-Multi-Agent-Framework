@@ -463,6 +463,19 @@ def test_unknown_or_missing_usage_has_unknown_total_cost_and_keeps_priced_subtot
     assert failed_only["cost_completeness"] == "PARTIAL"
 
 
+def test_priced_subtotals_keep_sub_display_unit_charges():
+    from novelty_agent_framework.core.runtime_artifacts import _format_known_cost, _summarize_llm_usage
+
+    record = {"model": "tiny", "status": "SUCCESS", "billing": {"status": "PRICED", "amount": 2e-10}}
+    summary = _summarize_llm_usage([record] * 4)
+    for totals in (summary["totals"], *summary["by_model"]):
+        assert totals["amount_rmb"] == totals["known_amount_rmb"] == 8e-10
+        assert float(_format_known_cost(totals)) == 8e-10
+    mixed = _summarize_llm_usage([record, {"model": "unknown", "billing": {"status": "UNPRICED"}}])
+    assert mixed["totals"]["amount_rmb"] is None
+    assert "2e-10" in _format_known_cost(mixed["totals"])
+
+
 def test_fully_priced_usage_retains_numeric_total_cost():
     from novelty_agent_framework.core.runtime_artifacts import _summarize_llm_usage
 

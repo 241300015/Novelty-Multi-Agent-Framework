@@ -60,6 +60,7 @@ def test_round_trip_checks_random_values_and_logs_only_public_fields(monkeypatch
     monkeypatch.setattr("urllib.request.urlopen", send)
     report = probe.probe(PROFILE)
     assert all(row["status"] == "pass" for row in report["checks"].values())
+    assert report["public_history"] == {"prefix": "unknown", "compression": "unknown"}
     assert report["reasoning_preservation"] == report["interleaved_thinking"] == "unknown"
     calls = [c for row in report["checks"].values() for c in row["calls"]]
     assert [c["request"] for c in calls] == requests
@@ -202,3 +203,194 @@ def test_profiles_preserve_legacy_alias_and_do_not_inherit_unverified_capabiliti
             assert not errors
         else:
             assert "model_capability_unknown" in errors and not model.capabilities.tool_choices
+
+
+def discovery(call_id, key):
+    call = read(call_id, key)
+    call["function"]["name"] = "database_search"
+    return call
+
+
+def history_transport(*, failure=None):
+    """Resolve only values available in the actual Chat request."""
+    sent = []
+    old = {}
+
+    def send(request, **kwargs):
+        nonlocal old
+        sent.append(request.data)
+        wire = json.loads(request.data)
+        assert wire["max_tokens"] == 512 and wire["tool_choice"] == "auto"
+        assert [t["function"]["name"] for t in wire["tools"]] == ["database_search"]
+        messages = wire["messages"]
+        if len(messages) == 1:
+            if failure == "rate":
+                raise HTTPError(request.full_url, 429, "rate", {}, BytesIO(b"private-http-body"))
+            text = "<think>private-embedded</think>" if failure == "private" else None
+            return reply(text, [discovery("one", "start")])
+        for assistant, tool in zip(messages[1::2], messages[2::2], strict=True):
+            assert tool["role"] == "tool" and assistant["role"] == "assistant"
+            assert assistant["tool_calls"][0]["id"] == tool["tool_call_id"]
+        first = json.loads(messages[2]["content"])
+        tail = json.loads(messages[-1]["content"])
+        if len(messages) == 3:
+            old = first
+            return reply(None, [discovery("one" if failure == "duplicate" else "two", first["next_key"])])
+        if len(messages) == 5:
+            assert first != old and first["next_key"] == old["next_key"]
+            if "agent_status" in old:
+                assert "agent_status" not in first and old["agent_status"]["tag"] not in json.dumps(messages)
+                tag = (old if failure == "stale" else tail)["agent_status"]["tag"]
+            else:
+                preview = first["data"]["preview"]
+                assert preview["origin"] == "archive_summary" and preview["citation"] is False
+                raw = old["data"]["preview"]
+                assert preview["source_sha256"] == sha256(raw.encode()).hexdigest()
+                assert preview["omitted_units"] > 0 and "synthetic preview sentence" not in json.dumps(messages)
+                tag = preview["excerpts"][0]["text"]
+                assert tag == raw.splitlines()[0]
+            key = tag + "." + tail["nonce"]
+            assert key not in json.dumps(messages)
+            return reply(None, [discovery("three", "wrong" if failure == "wrong" else key)])
+        assert len(messages) == 7
+        assert tail["value"] not in json.dumps(messages[:-1])
+        return reply("guess" if failure == "guess" else tail["value"])
+
+    return sent, send
+
+
+def test_optional_public_history_exercises_actual_changed_wire_and_dependency(monkeypatch):
+    sent, send = history_transport()
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    report = probe.probe(PROFILE, history_probe="both")
+    assert report["chat_call_limit"] == len(sent) == 8
+    assert report["public_history"] == {"prefix": "pass", "compression": "pass"}
+    assert report["reasoning_preservation"] == report["interleaved_thinking"] == "unknown"
+    assert set(report["checks"]) == {"prefix", "compression"}
+    for index, name in enumerate(("prefix", "compression")):
+        case = report["checks"][name]
+        assert case["status"] == "pass"
+        assert case["edit"]["after_bytes"] < case["edit"]["before_bytes"]
+        assert case["edit"]["closed_groups"] == 2
+        assert case["edit"]["wire_change_verified"]
+        for n, call in enumerate(case["calls"]):
+            raw = sent[index * 4 + n]
+            assert call["request"] == json.loads(raw) and call["request_body_sha256"] == sha256(raw).hexdigest()
+            assert call["usage"]["completion_tokens"] == 2
+    assert "private-" not in json.dumps(report) and PROFILE.api_key not in json.dumps(report)
+
+
+@pytest.mark.parametrize("mode,failure,reason,count", [
+    ("prefix", "stale", "unexpected_read", 3),
+    ("compression", "wrong", "unexpected_read", 3),
+    ("compression", "duplicate", "invalid_history_pairing", 2),
+    ("prefix", "guess", "wrong_post_edit_value", 4),
+    ("prefix", "private", "restricted_public_reply", 1),
+])
+def test_history_probe_failure_does_not_confirm_capability(monkeypatch, mode, failure, reason, count):
+    sent, send = history_transport(failure=failure)
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    report = probe.probe(PROFILE, history_probe=mode)
+    assert len(sent) == count and report["checks"][mode]["status"] == "fail"
+    assert report["public_history"][mode] == ("fail" if count >= 3 else "unknown")
+    assert report["checks"][mode]["reason"] == reason
+    if failure in {"stale", "wrong"}:
+        assert report["checks"][mode]["edit"]["wire_change_verified"]
+    assert all(result == "unknown" for name, result in report["public_history"].items() if name != mode)
+    assert "private-" not in json.dumps(report)
+
+
+def test_history_cli_budget_and_unrun_after_rate_limit(monkeypatch, tmp_path):
+    sent, send = history_transport(failure="rate")
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    monkeypatch.setenv("SYNTHETIC_API_KEY", PROFILE.api_key)
+    path = tmp_path / "history.json"
+    args = ["--model", PROFILE.model, "--key-env", "SYNTHETIC_API_KEY",
+            "--base-url", PROFILE.base_url, "--output", str(path), "--history-probe", "both"]
+    with pytest.raises(SystemExit):
+        probe.main([*args, "--extended"])
+    assert not sent and not path.exists()
+    assert probe.main(args) == 1 and len(sent) == 1
+    report = json.loads(path.read_text())
+    assert report["checks"]["prefix"]["http_status"] == 429
+    assert report["checks"]["compression"]["status"] == "not_run"
+    assert report["checks"]["prefix"]["status"] == "fail"
+    assert report["public_history"] == {"prefix": "unknown", "compression": "unknown"}
+    assert "private-" not in path.read_text()
+
+
+def test_blocked_edit_fails_check_but_has_no_deployment_result(monkeypatch):
+    sent, send = history_transport()
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    complete = probe.OpenAICompatibleChatClient.complete
+
+    def block_edit(self, messages, **kwargs):
+        if len(sent) == 2:
+            raise probe.ModelClientError("local rejection", failure_reason="blocked_before_transport")
+        return complete(self, messages, **kwargs)
+
+    monkeypatch.setattr(probe.OpenAICompatibleChatClient, "complete", block_edit)
+    report = probe.probe(PROFILE, history_probe="compression")
+    check = report["checks"]["compression"]
+    assert check["status"] == "fail" and check["reason"] == "blocked_before_transport"
+    assert len(sent) == 2 and not check["edit"]["wire_change_verified"]
+    assert report["public_history"] == {"prefix": "unknown", "compression": "unknown"}
+
+
+def test_changed_returned_model_stops_without_sending_a_third_request(monkeypatch):
+    sent, send = history_transport()
+
+    def changed(request, **kwargs):
+        response = json.load(send(request, **kwargs))
+        if len(sent) == 2:
+            response["model"] = "other-deployment"
+        return BytesIO(json.dumps(response).encode())
+
+    monkeypatch.setattr("urllib.request.urlopen", changed)
+    report = probe.probe(PROFILE, history_probe="prefix")
+    assert report["chat_call_limit"] == 4 and len(sent) == 2
+    assert report["checks"]["prefix"]["reason"] == "response_model_changed"
+
+
+def test_extended_still_has_twelve_calls_and_no_history_edit(monkeypatch):
+    sent = []
+
+    def send(request, **kwargs):
+        wire = json.loads(request.data)
+        sent.append(wire)
+        messages = wire["messages"]
+        user = messages[0]["content"]
+        fmt = wire.get("response_format", {})
+        if fmt.get("type") == "json_object":
+            return reply(user.removeprefix("Return exactly this JSON: "))
+        if fmt.get("type") == "json_schema":
+            key, = fmt["json_schema"]["schema"]["required"]
+            return reply(json.dumps({key: user.split()[3]}))
+        assert wire["tools"][0]["function"]["name"] == "read_page"
+        if "red and blue" in user:
+            if len(messages) == 1:
+                return reply(None, [read("a", "red"), read("b", "blue")])
+            return reply(" ".join(json.loads(m["content"])["value"] for m in messages[-2:]))
+        if len(messages) == 1:
+            return reply(None, [read("a", "start")])
+        key = json.loads(messages[2]["content"])["next_key"]
+        if len(messages) == 3:
+            return reply(None, [read("b", key)])
+        if messages[-1]["role"] == "user":
+            return reply(key)
+        return reply(json.loads(messages[-1]["content"])["value"])
+
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    report = probe.probe(PROFILE, extended=True)
+    assert len(sent) == 12 and all(c["status"] == "pass" for c in report["checks"].values())
+    assert report["public_history"] == {"prefix": "unknown", "compression": "unknown"}
+
+
+def test_llama_history_only_checks_metadata_before_selected_trial(monkeypatch):
+    from dataclasses import replace
+    sent, send = history_transport()
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    monkeypatch.setattr(probe, "llama_metadata", lambda profile: {"n_ctx": 65536})
+    report = probe.probe(replace(PROFILE, model="synthetic-v1"), llama=True, history_probe="compression")
+    assert len(sent) == 4 and set(report["checks"]) == {"deployment", "compression"}
+    assert report["public_history"] == {"prefix": "unknown", "compression": "pass"}

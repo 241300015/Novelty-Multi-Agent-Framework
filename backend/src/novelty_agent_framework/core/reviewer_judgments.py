@@ -140,22 +140,11 @@ class ReviewerJudgments:
         reject_raw_bindings(value)
         wire = CardJudgmentDraft.model_validate(value)
         refs, comparisons, seen = self.references, [], set()
-        work_refs = {work: [] for work in self.works}
-        work_reasons = {work: [] for work in self.works}
 
-        def resolve_evidence(choices, work=None):
-            evidence = [refs.resolve("e", key) for key in choices]
-            for eid in evidence:
-                item = self.ledger.choices().get(eid)
-                if item is None or (work is not None and item["work_id"] != work):
-                    raise ReviewerSelectionError("judgment evidence must belong to its bound reference Work")
-            return list(dict.fromkeys(evidence))
+        def resolve_evidence(choices):
+            return list(dict.fromkeys(refs.resolve("e", key) for key in choices))
 
-        for eid in resolve_evidence(wire.material_evidence_choices):
-            work = self.ledger.choices()[eid]["work_id"]
-            work_refs[work].append(eid)
-            if wire.material_assessment not in work_reasons[work]:
-                work_reasons[work].append(wire.material_assessment)
+        material = resolve_evidence(wire.material_evidence_choices)
         if set(wire.feature_judgments) != set(self.slots):
             raise ReviewerSelectionError("missing or foreign judgment slot; fill every Harness-provided slot")
         for slot, selection in wire.feature_judgments.items():
@@ -168,24 +157,62 @@ class ReviewerJudgments:
             if attribution["work_id"] != binding["work_id"]:
                 raise ReviewerSelectionError("attribution must belong to the judgment's reference Work")
             basis = refs.resolve("b", selection.basis_choice)
-            unknown = binding["relation"] == "unknown"
-            if unknown != (basis == "insufficient"):
-                raise ReviewerSelectionError("unknown requires insufficient basis; a confirmed relation requires a grounded basis")
-            evidence = resolve_evidence(selection.evidence_choices, binding["work_id"])
-            if not unknown and not evidence:
-                raise ReviewerSelectionError("non-unknown judgment requires same-Work evidence")
+            evidence = resolve_evidence(selection.evidence_choices)
             comparisons.append({**binding, "basis_type": basis, "source_context": attribution["source_context"],
                 "evidence_refs": evidence, "reason": selection.reason})
-            work_refs[binding["work_id"]].extend(evidence)
-            if evidence:
-                work_reasons[binding["work_id"]].append(f'{binding["feature_id"]}：{selection.reason}')
-        if seen != self.required:
-            raise ReviewerSelectionError("missing reference Work / feature judgment; select unknown when evidence is insufficient")
-        # This is a record of the model's selected references and explanations,
-        # not a new relevance or novelty adjudication by the Harness.
-        works = [{"work_id": work, "card_ids": [self.request.cards[0].card_id],
-            "evidence_ids": list(dict.fromkeys(evidence)), "relevance_reason": "\n".join(work_reasons[work])}
-            for work, evidence in work_refs.items() if evidence]
-        return ReviewerSupportDraft(novelty_point_id=self.request.novelty_point.point_id,
-            support_reason=wire.material_assessment, highly_relevant_works=works,
-            feature_comparisons=comparisons, supplement_request=wire.supplement_request)
+        return compile_support(self.request, self.ledger, wire.material_assessment, material,
+                               comparisons, wire.supplement_request)
+
+
+def validate_feature_grid(request, comparisons):
+    """Apply the same completeness check on submission and persisted handoff."""
+    card, = request.cards
+    works = dict.fromkeys(e.work_id for e in request.evidence if e.evidence_id in card.evidence_ids)
+    pending = {(work, f["feature_id"]) for work in works for f in feature_catalog(request.novelty_point)}
+    for item in comparisons:
+        key = (item["work_id"], item["feature_id"])
+        if key not in pending:
+            raise ReviewerSelectionError("duplicate or foreign Work / feature judgment")
+        pending.remove(key)
+        unknown = item["relation"] == "unknown"
+        if unknown != (item["basis_type"] == "insufficient"):
+            raise ReviewerSelectionError("unknown requires insufficient basis; a confirmed relation requires a grounded basis")
+        if not unknown and not item["evidence_refs"]:
+            raise ReviewerSelectionError("non-unknown judgment requires same-Work evidence")
+    if pending:
+        raise ReviewerSelectionError("missing reference Work / feature judgment; select unknown when evidence is insufficient")
+    return works
+
+
+def compile_support(request, ledger, assessment, material, comparisons, supplement):
+    """Bind either wire contract to the same card, feature set and actual read ledger."""
+    card, = request.cards
+    works = validate_feature_grid(request, comparisons)
+    available = ledger.choices()
+    refs = {work: [] for work in works}
+    reasons = {work: [] for work in works}
+
+    def owner(eid):
+        item = available.get(eid)
+        if item is None or item["work_id"] not in works:
+            raise ReviewerSelectionError("judgment evidence must belong to its bound reference Work")
+        return item["work_id"]
+
+    for eid in material:
+        work = owner(eid)
+        refs[work].append(eid)
+        if not reasons[work]:
+            reasons[work].append(assessment)
+    for item in comparisons:
+        work, feature = item["work_id"], item["feature_id"]
+        evidence = item["evidence_refs"]
+        if any(owner(eid) != work for eid in evidence):
+            raise ReviewerSelectionError("judgment evidence must belong to its bound reference Work")
+        if evidence:
+            refs[work].extend(evidence)
+            reasons[work].append(f'{feature}：{item["reason"]}')
+    relevant = [{"work_id": work, "card_ids": [card.card_id],
+                 "evidence_ids": list(dict.fromkeys(refs[work])), "relevance_reason": "\n".join(reasons[work])}
+                for work in works if refs[work]]
+    return ReviewerSupportDraft(novelty_point_id=request.novelty_point.point_id, support_reason=assessment,
+        highly_relevant_works=relevant, feature_comparisons=comparisons, supplement_request=supplement)

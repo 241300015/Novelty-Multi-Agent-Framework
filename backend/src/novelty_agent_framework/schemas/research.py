@@ -5,10 +5,10 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Annotated, Any, Literal
 
-from pydantic import Field, StringConstraints, model_validator
+from pydantic import Field, StringConstraints, field_validator, model_serializer, model_validator
 
 from .domain import EvidenceCard, NoveltyPoint, ResearchTask, SearchPlan, StrictModel
-from .references import Evidence, ExternalIdentifier, ResearchBundle, SearchExecution
+from .references import Evidence, ExternalIdentifier, ResearchBundle, SearchExecution, Work
 from .research_tools import ResearchFinishDraft, ReferenceReadResult, EvidenceCardBuildRejection
 from .failures import FailureEvent, RecoveryDecision
 
@@ -22,7 +22,25 @@ class TargetPaperIdentity(StrictModel):
     identifiers: list[ExternalIdentifier] = Field(default_factory=list)
 
 
-class TaskResearchRequest(StrictModel):
+class _PublicationScope(StrictModel):
+    publication_cutoff_year: int | None = Field(default=None, strict=True)
+
+    @field_validator("publication_cutoff_year")
+    @classmethod
+    def valid_cutoff(cls, value):
+        return Work.valid_year(value)
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy_shape(self, handler):
+        # Pydantic 2.10 lacks exclude_if. Historical request bytes and checkpoint
+        # identities must stay unchanged when this optional scope is absent.
+        value = handler(self)
+        if self.publication_cutoff_year is None:
+            value.pop("publication_cutoff_year", None)
+        return value
+
+
+class TaskResearchRequest(_PublicationScope):
     subject_paper_id: NonEmptyStr
     run_id: NonEmptyStr
     novelty_point: NoveltyPoint
@@ -46,7 +64,7 @@ class TaskResearchRequest(StrictModel):
         return self
 
 
-class NoveltyPointReviewRequest(StrictModel):
+class NoveltyPointReviewRequest(_PublicationScope):
     """Reviewer 单次调用的查新点级、受约束输入。"""
 
     subject_paper_id: NonEmptyStr

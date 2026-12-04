@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from .domain import (
     StrictModel, FeatureComparison, RelevantWork, SupplementRequest,
@@ -16,6 +16,14 @@ class SelectedEvidenceHandle(StrictModel):
     evidence_id: str
     work_id: str
     card_id: str
+
+
+class DatedEvidenceHandle(SelectedEvidenceHandle):
+    publication_cutoff_year: int | None
+    publication_years: list[int]
+    time_relation: Literal["earlier_year", "unverified"]
+    time_reason: Literal["source_unverified", "target_year_unknown", "source_year_unknown",
+                         "conflicting_years", "same_year", "earlier_year"]
 
 
 class CardJudgmentHandoff(StrictModel):
@@ -37,7 +45,7 @@ class CardSummaryHandoff(StrictModel):
     document_title: str
     status: Literal["completed", "failed"]
     review: CardJudgmentHandoff | None = None
-    selected_evidence: list[SelectedEvidenceHandle] = Field(default_factory=list)
+    selected_evidence: list[SelectedEvidenceHandle | DatedEvidenceHandle] = Field(default_factory=list)
     error: str | None = None
 
 
@@ -56,3 +64,38 @@ class ReviewerSummaryNarrative(StrictModel):
     verdict_reason: str | None = None
     confidence: float | None = Field(default=None, ge=0, le=1)
     supplement_request: SupplementRequest | None = None
+
+
+class StandardFeatureJudgment(FeatureComparison):
+    source_context: Literal["author_method", "related_work", "baseline", "ablation", "unknown"]
+    evidence_refs: list[str]
+
+
+class StandardCardDraft(StrictModel):
+    """One card's support and limits. The ledger owns all identities and quotations."""
+
+    support_status: CardSupportStatus
+    material_assessment: str = Field(min_length=1)
+    material_evidence_ids: list[str]
+    feature_judgments: list[StandardFeatureJudgment]
+    supplement_request: SupplementRequest | None
+
+    @model_validator(mode="after")
+    def distinct_references(self):
+        bindings = [self.material_evidence_ids, *(item.evidence_refs for item in self.feature_judgments)]
+        if any(len(ids) != len(set(ids)) for ids in bindings):
+            raise ValueError("cite each evidence_id at most once per binding")
+        return self
+
+
+class DiscardedCard(StrictModel):
+    card_id: str = Field(min_length=1)
+    reason: str = Field(min_length=1)
+
+
+class StandardPointDraft(StrictModel):
+    """Each completed handoff has exactly one disposition."""
+
+    adopt: list[str]
+    discard: list[DiscardedCard]
+    narrative: ReviewerSummaryNarrative

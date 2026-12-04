@@ -17,7 +17,7 @@ from typing import Any
 
 import httpx
 
-from ....core.runtime_artifacts import current_runtime_artifacts
+from ...provider_http import meter_http
 
 
 class ProviderConfigurationError(ValueError):
@@ -119,12 +119,9 @@ class ResilientHttpClient:
         response: httpx.Response | None = None
         for attempt in range(self.policy.max_retries + 1):
             self._throttle()
-            runtime = current_runtime_artifacts()
-            if runtime is not None:
-                runtime.reserve_provider_request(provider=self.provider,
-                                                 operation=method.upper())
             try:
-                response = self.client.request(method, url, **kwargs)
+                with meter_http(self.client, self.provider):
+                    response = self.client.request(method, url, **kwargs)
             except httpx.RequestError as exc:
                 # httpx exception messages can include the complete request URL,
                 # including provider credentials supplied as query parameters.

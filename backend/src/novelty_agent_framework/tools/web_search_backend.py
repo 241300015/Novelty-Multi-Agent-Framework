@@ -10,6 +10,9 @@ from typing import Any, Mapping, Protocol, Sequence
 
 import httpx
 
+from ..core.runtime_artifacts import current_runtime_artifacts
+from .provider_http import physical_request
+
 BAIDU_WEB_SEARCH_ENDPOINT = "https://qianfan.baidubce.com/v2/ai_search/web_search"
 
 
@@ -80,10 +83,12 @@ class BaiduSearchBackend:
         *,
         timeout_seconds: float = 30.0,
         endpoint: str = BAIDU_WEB_SEARCH_ENDPOINT,
+        require_meter: bool = False,
     ) -> None:
         self.api_key = api_key or os.getenv("BAIDU_QIANFAN_API_KEY")
         self.timeout_seconds = timeout_seconds
         self.endpoint = endpoint
+        self.require_meter = require_meter
         self.last_diagnostics: dict[str, Any] = {}
 
     async def search(
@@ -105,19 +110,27 @@ class BaiduSearchBackend:
         }
         try:
             async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
-                response = await client.post(
-                    self.endpoint,
-                    headers={
-                        "Authorization": f"Bearer {self.api_key}",
-                        "Content-Type": "application/json",
-                    },
-                    json=payload,
-                )
+                # Never replay this authenticated POST against a redirect target.
+                client.follow_redirects = False
+                if self.require_meter and current_runtime_artifacts() is None:
+                    raise BaiduSearchError("Web search requires an active request budget")
+                with physical_request(self.name, "web_search") as outcome:
+                    response = await client.post(
+                        self.endpoint,
+                        headers={
+                            "Authorization": f"Bearer {self.api_key}",
+                            "Content-Type": "application/json",
+                        },
+                        json=payload,
+                    )
+                    outcome.status_code = response.status_code
         except httpx.TimeoutException as exc:
             raise BaiduSearchError("Baidu Web Search request timed out") from exc
         except httpx.RequestError as exc:
             raise BaiduSearchError("Baidu Web Search network request failed") from exc
 
+        if 300 <= response.status_code < 400:
+            raise BaiduSearchError("Baidu Web Search redirect refused", status_code=response.status_code)
         body = _response_json(response)
         request_id = _optional_string(body.get("request_id"))
         if response.status_code >= 400:

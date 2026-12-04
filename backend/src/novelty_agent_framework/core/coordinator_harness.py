@@ -90,6 +90,15 @@ def _audit_trace(trace, request):
     return records, list(failures.values())
 
 
+def validate_basis_reads(d, reads):
+    if len(set(d.basis_read_ids)) != len(d.basis_read_ids):
+        raise ValueError("duplicate planning read references")
+    for read_id in d.basis_read_ids:
+        read = reads.get(read_id)
+        if read is None or read["point_id"] not in {None, d.point_id} or read["char_end"] <= read["char_start"]:
+            raise ValueError("Coordinator 引用了未读取、空内容或其他查新点的 Reader 记录")
+
+
 def bind_coordinator_draft(draft, *, request, brief, reads, guidance, origin="coordinator_llm"):
     """Validate LLM choices and preserve immutable runtime trigger facts."""
     by_point = {d.point_id: d for d in request.recovery_decisions}
@@ -106,12 +115,7 @@ def bind_coordinator_draft(draft, *, request, brief, reads, guidance, origin="co
             raise ValueError("Coordinator 动作不符合本点获准触发码")
         if any(t.novelty_point_id != d.point_id for t in d.research_tasks):
             raise task_validation_error(C.COORDINATOR_TASK_BINDING, "补检任务引用未知查新点或与所属决策不一致")
-        if len(set(d.basis_read_ids)) != len(d.basis_read_ids):
-            raise ValueError("duplicate planning read references")
-        for read_id in d.basis_read_ids:
-            read = reads.get(read_id)
-            if read is None or read["point_id"] not in {None, d.point_id} or read["char_end"] <= read["char_start"]:
-                raise ValueError("Coordinator 引用了未读取、空内容或其他查新点的 Reader 记录")
+        validate_basis_reads(d, reads)
         model_tasks.extend(d.research_tasks)
     tasks = validate_supplement_tasks(model_tasks, brief=brief, decisions=request.recovery_decisions,
                                      languages=request.research_languages, attempt=request.attempt,
@@ -126,22 +130,8 @@ def bind_coordinator_draft(draft, *, request, brief, reads, guidance, origin="co
                                     recovery_decisions=decisions)
 
 
-class CoordinatorRecoveryHarness:
-    def __init__(self, client, *, prompts, output_root, config=None):
-        # tools.__init__ also imports legacy Agents; defer until this module is initialized.
-        from ..tools.coordinator_reader import CoordinatorReaderTool
-        from ..tools.researcher_registry import ResearcherToolRegistry
-        self.prompts = prompts
-        self.registry = ResearcherToolRegistry([CoordinatorReaderTool(output_root)])
-        self.client = _AsyncClient(client)
-        self.config = replace(config or ToolCallHarnessConfig(
-            max_turns=DEFAULT_MATERIAL_READS + 2, max_tool_calls=DEFAULT_MATERIAL_READS,
-            per_tool_limits={"reader": DEFAULT_MATERIAL_READS}, max_total_read_chars=DEFAULT_MATERIAL_READ_CHARS,
-            finalize_on_budget=True, reserve_final_turn=True, report_budget=True,
-            allow_one_read_budget_correction=True,
-            finalization_instruction="Reader 预算已结束。只用已收到的摘要和读取记录，输出 CoordinatorRecoveryDraft JSON。"
-                                     "不得再调用工具，不得编造读取记录、解除 STOP 或改写触发事实。",
-        ), text_choices=True)
+class TriggerPlanningHarness:
+    """Keep independent trigger outcomes and runtime stop facts in both modes."""
 
     async def run(self, *, request, brief, prompt_name, options=None):
         tasks, decisions, failures, audits = [], [], [], []
@@ -168,6 +158,24 @@ class CoordinatorRecoveryHarness:
                            **result.harness_audit})
         return SupplementPlanningResult(brief=brief.model_copy(update={"research_tasks": tasks}),
             recovery_decisions=decisions, failure_events=failures, harness_audit={"trigger_workflows": audits})
+
+
+class CoordinatorRecoveryHarness(TriggerPlanningHarness):
+    def __init__(self, client, *, prompts, output_root, config=None):
+        # tools.__init__ also imports legacy Agents; defer until this module is initialized.
+        from ..tools.coordinator_reader import CoordinatorReaderTool
+        from ..tools.researcher_registry import ResearcherToolRegistry
+        self.prompts = prompts
+        self.registry = ResearcherToolRegistry([CoordinatorReaderTool(output_root)])
+        self.client = _AsyncClient(client)
+        self.config = replace(config or ToolCallHarnessConfig(
+            max_turns=DEFAULT_MATERIAL_READS + 2, max_tool_calls=DEFAULT_MATERIAL_READS,
+            per_tool_limits={"reader": DEFAULT_MATERIAL_READS}, max_total_read_chars=DEFAULT_MATERIAL_READ_CHARS,
+            finalize_on_budget=True, reserve_final_turn=True, report_budget=True,
+            allow_one_read_budget_correction=True,
+            finalization_instruction="Reader 预算已结束。只用已收到的摘要和读取记录，输出 CoordinatorRecoveryDraft JSON。"
+                                     "不得再调用工具，不得编造读取记录、解除 STOP 或改写触发事实。",
+        ), text_choices=True)
 
     async def _run_trigger(self, *, request, brief, prompt_name, options=None):
         audit, trace = {"guidance": [], "trace": []}, ()

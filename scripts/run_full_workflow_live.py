@@ -46,6 +46,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--runs-root", type=Path, default=Path("outputs/runs"))
     result.add_argument("--run-number", type=int)
     result.add_argument("--profile", type=Path)
+    result.add_argument("--agent-profile", type=Path)
     result.add_argument("--isolated-config", action="store_true",
                         help="Ignore configuration environment overrides; credentials still resolve normally.")
     result.add_argument("--check-config", action="store_true")
@@ -128,6 +129,7 @@ def main() -> None:
             if getattr(args, field) is not None:
                 overrides["project"]["runtime_debug"][field] = getattr(args, field)
         config = load_application_config(profile_path=args.profile, overrides=overrides,
+                                         agent_profile_path=getattr(args, "agent_profile", None),
                                          environ={} if args.isolated_config else None)
         frozen = freeze_config(config, entrypoint="paper_input", input_path=paper_json, output_root=run_dir)
         issues = preflight_config(config)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import contextvars
+import hashlib
 import inspect
 import json
 import re
@@ -29,6 +30,7 @@ from novelty_agent_framework.core.report_binding import (
     bind_search_coverage_to_report,
 )
 from novelty_agent_framework.core.target_paper_identity import identity_from_paper
+from novelty_agent_framework.core.publication_timing import publication_scope
 from novelty_agent_framework.core.runtime_artifacts import (
     RuntimeDebugConfig,
     RuntimeArtifactManager,
@@ -50,6 +52,7 @@ from novelty_agent_framework.persistence import (
     persist_workflow_input,
 )
 from novelty_agent_framework.tools.renderer import render_report
+from novelty_agent_framework.report_inputs import report_digest
 
 from ..schemas.domain import parse_card_review
 
@@ -83,6 +86,7 @@ from ..schemas import (
     WorkflowIssue,
 )
 from .state import NoveltyState, NoveltyWorkflowConfig, NoveltyWorkflowServices
+from .report_publication import publication_step, render_approved_reports, require_approval, uses_standard_role
 from ..core.supplement_input import build_supplement_input, persisted_material_index
 from ..schemas.supplement_planning import SupplementPlanningResult
 from ..core.recovery_policy import plan_recovery
@@ -231,6 +235,9 @@ class NoveltyWorkflow:
             or ReferenceStore(self.output_root)
         )
         self.runtime_config = dict(runtime_config or {})
+        # Remember the configured extractor even if a caller supplies precomputed points.
+        self._configured_gate_b = uses_standard_role(services)
+        self._require_gate_b = self._configured_gate_b
         self.last_runtime_run_id: str | None = None
         self.last_rendered_report_path: str | None = None
         self.last_rendered_report_paths: dict[str, str] = {}
@@ -372,6 +379,7 @@ class NoveltyWorkflow:
             output_root=self.output_root,
             run_id=state.get("run_id"),
             with_reading_reference=True,
+            require_gate_b=self._require_gate_b,
         )
 
         def record_trace(trace: dict[str, Any]) -> None:
@@ -570,6 +578,7 @@ class NoveltyWorkflow:
                         "current_task": task,
                         "current_search_plan": plan,
                         "target_identity": identity_from_paper(state["paper"]),
+                        **publication_scope(state["paper"], self.services.task_researcher),
                         "current_recovery": state.get("recovery_directives", {}).get(_recovery_key(point.point_id, task.task_id)),
                     },
                 )
@@ -586,6 +595,7 @@ class NoveltyWorkflow:
             research_task=task,
             search_plan=state["current_search_plan"],
             target_identity=state.get("target_identity"),
+            publication_cutoff_year=state.get("publication_cutoff_year"),
             recovery=state.get("current_recovery"),
         )
         try:
@@ -775,6 +785,7 @@ class NoveltyWorkflow:
                         try:
                             single = NoveltyPointReviewRequest(
                                 subject_paper_id=request.subject_paper_id,
+                                publication_cutoff_year=request.publication_cutoff_year,
                                 novelty_point=request.novelty_point, tasks=request.tasks,
                                 cards=[card], evidence=[e for e in request.evidence
                                                        if e.evidence_id in card.evidence_ids],
@@ -801,6 +812,7 @@ class NoveltyWorkflow:
                     }
                     request = NoveltyPointReviewRequest(
                         subject_paper_id=state["paper"].paper_id,
+                        **publication_scope(state["paper"], self.services.reviewer),
                         novelty_point=point,
                         tasks=[
                             task for task in state.get("all_research_tasks", [])
@@ -1197,18 +1209,24 @@ class NoveltyWorkflow:
                     "insufficient_final_evidence_points", []
                 ),
             )
-            report = assemble_report(
-                await _resolve(report_value), paper_id=state["paper"].paper_id,
-                evidence=state.get("raw_evidence", []),
-                card_reviews=state.get("review_card_results", []),
-                rejected_evidence=rejected_reasons,
-                novelty_reviews=state.get("novelty_reviews", []),
-                novelty_points=state.get("novelty_points", []),
-                evidence_cards=state.get("evidence_cards", []),
-            )
+            draft = await _resolve(report_value)
+            with publication_step(state, self.output_root, "bind_report", {},
+                                  required=self._require_gate_b, candidate=draft):
+                return self._bind_report(state, draft, rejected_reasons)
         except (ValidationError, TypeError, ValueError) as exc:
             raise WorkflowExecutionError(f"Coordinator 未生成合法 NoveltyReport：{exc}") from exc
 
+    @staticmethod
+    def _bind_report(state: NoveltyState, draft: Any, rejected_reasons: list[str]) -> dict[str, Any]:
+        report = assemble_report(
+            draft, paper_id=state["paper"].paper_id,
+            evidence=state.get("raw_evidence", []),
+            card_reviews=state.get("review_card_results", []),
+            rejected_evidence=rejected_reasons,
+            novelty_reviews=state.get("novelty_reviews", []),
+            novelty_points=state.get("novelty_points", []),
+            evidence_cards=state.get("evidence_cards", []),
+        )
         if report.paper_id != state["paper"].paper_id:
             raise WorkflowExecutionError("NoveltyReport.paper_id 与输入论文不一致")
         report = bind_search_coverage_to_report(
@@ -1245,37 +1263,54 @@ class NoveltyWorkflow:
     async def _validate_report_integrity(
         self, state: NoveltyState
     ) -> dict[str, Any]:
-        """Gate B: observe report reference failures without blocking output."""
+        """Gate B blocks standard publication. Legacy runs retain their audit behavior."""
 
-        result = validate_report_integrity(
-            state["report"],
-            novelty_points=state.get("novelty_points", []),
-            evidence_cards=state.get("evidence_cards", []),
-            novelty_reviews=state.get("novelty_reviews", []),
-            evidence=state.get("raw_evidence", []),
-            reference_store=self.reference_store,
-            card_reviews=state.get("review_card_results") or [],
-        )
-        audit = result.audit()
-        # This digest binds the observation to the in-memory report checked here.
-        import hashlib
-        audit["report_sha256"] = hashlib.sha256(
-            state["report"].model_dump_json().encode()).hexdigest()
-        persist_integrity_audit(state["paper"], "gate-b", audit,
-            output_root=self.output_root, run_id=state.get("run_id"))
+        audit = {}
+        with publication_step(state, self.output_root, "validate_report_integrity", audit,
+                              required=self._require_gate_b):
+            candidate = state["report"].model_copy(deep=True) if self._require_gate_b else state["report"]
+            audit.update(validate_report_integrity(
+                candidate,
+                target_paper=state["paper"],
+                novelty_points=state.get("novelty_points", []),
+                evidence_cards=state.get("evidence_cards", []),
+                novelty_reviews=state.get("novelty_reviews", []),
+                evidence=state.get("raw_evidence", []),
+                reference_store=self.reference_store,
+                card_reviews=state.get("review_card_results") or [],
+            ).audit())
+            if self._require_gate_b:
+                audit.update(paper_id=state["paper"].paper_id, run_id=state["run_id"],
+                             report_sha256=report_digest(candidate.model_dump(mode="json")))
+                require_approval(state, audit)
+            else:
+                audit["report_sha256"] = hashlib.sha256(candidate.model_dump_json().encode()).hexdigest()
+            persist_integrity_audit(state["paper"], "gate-b", audit,
+                output_root=self.output_root, run_id=state.get("run_id"))
         return {"report_integrity": audit}
 
     async def _persist_report(self, state: NoveltyState) -> dict[str, Any]:
-        """Persist the unchanged report after the non-blocking output gate."""
-
-        persist_report(
-            state["paper"], state["report"], output_root=self.output_root, run_id=state.get("run_id")
-        )
+        audit = state.get("report_integrity", {})
+        with publication_step(state, self.output_root, "persist_report", audit,
+                              required=self._require_gate_b):
+            if self._require_gate_b:
+                require_approval(state, audit)
+            elif runtime := current_runtime_artifacts():
+                runtime.require_settled_budget()
+            persist_report(state["paper"], state["report"], output_root=self.output_root,
+                           run_id=state.get("run_id"), require_gate_b=self._require_gate_b)
         return {}
 
     async def _render_report(self, state: NoveltyState) -> dict[str, Any]:
         """从同一份结构化报告生成完整和简洁两份 Markdown 报告。"""
 
+        if self._require_gate_b:
+            audit = state.get("report_integrity", {})
+            with publication_step(state, self.output_root, "render_report", audit, required=True):
+                paths = render_approved_reports(state, self.output_root, audit)
+            return {"rendered_report_path": paths["default"], "rendered_report_paths": paths}
+        if runtime := current_runtime_artifacts():
+            runtime.require_settled_budget()
         paths = {}
         for template in ("default", "concise"):
             try:
@@ -1317,6 +1352,8 @@ class NoveltyWorkflow:
         """异步执行一次完整查新工作流。"""
 
         paper_input = PaperInput.model_validate(paper)
+        self._require_gate_b = (self._configured_gate_b or uses_standard_role(self.services)
+                                or getattr(self.point_extractor, "execution_mode", None) == "standard")
         run_id = f"run-{uuid.uuid4().hex}"
         self.last_runtime_run_id = run_id
         self.last_rendered_report_path = None
@@ -1413,9 +1450,10 @@ class NoveltyWorkflow:
                 "error_category": getattr(run_validator, "metadata_startup_error_category", None),
                 "error_detail": getattr(run_validator, "metadata_startup_error_detail", None),
             })
-            final = await self.graph.ainvoke(
-                initial, config={"max_concurrency": self.config.max_concurrency}
-            )
+            async with manager.time_limit():
+                final = await self.graph.ainvoke(
+                    initial, config={"max_concurrency": self.config.max_concurrency}
+                )
             if "brief" not in final or "report" not in final:
                 raise WorkflowExecutionError("工作流结束时缺少 Brief 或 Report")
             result = NoveltyRunResult(

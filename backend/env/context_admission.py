@@ -6,6 +6,8 @@ qualify as token measurements. Nothing in this module edits model input.
 """
 from __future__ import annotations
 
+from .dispatch_limits import run_limits
+
 import hashlib
 import copy
 import json
@@ -18,6 +20,21 @@ from typing import Any, Literal
 
 
 @dataclass(frozen=True)
+class HostedTextEstimate:
+    """Deployment assumption, never a tokenizer measurement or a vendor guarantee."""
+
+    source: str
+    error_upper_bound_tokens: int
+    margin_tokens: int
+
+    def __post_init__(self):
+        if (not isinstance(self.source, str) or not self.source.strip()
+                or type(self.error_upper_bound_tokens) is not int or self.error_upper_bound_tokens < 0
+                or type(self.margin_tokens) is not int or self.margin_tokens < 1):
+            raise ValueError("a text estimate requires provenance, an error bound and positive margin")
+
+
+@dataclass(frozen=True)
 class ContextAdmissionConfig:
     mode: Literal["off", "observe", "enforce"] = "off"
     counter: Literal["none", "vllm"] = "none"
@@ -25,8 +42,14 @@ class ContextAdmissionConfig:
     timeout_seconds: float = 5.0
     tokenize_path: str = "/tokenize"
     vllm_tools_mode: Literal["native", "v0_8_5_kwargs"] = "native"
+    hosted_text_estimate: HostedTextEstimate | Mapping[str, Any] | None = None
 
     def __post_init__(self) -> None:
+        estimate = self.hosted_text_estimate
+        if isinstance(estimate, Mapping):
+            object.__setattr__(self, "hosted_text_estimate", HostedTextEstimate(**estimate))
+        elif estimate is not None and not isinstance(estimate, HostedTextEstimate):
+            raise ValueError("invalid hosted text estimate")
         if self.mode not in {"off", "observe", "enforce"}:
             raise ValueError("invalid context admission mode")
         if self.counter not in {"none", "vllm"}:
@@ -153,6 +176,111 @@ _TEMPLATE_FIELDS = {
 }
 
 
+class EstimateCalibration:
+    """Share the deployment stop condition across aliases in one model registry."""
+
+    def __init__(self):
+        import threading
+
+        self._lock = threading.Lock()
+        self._worst = {}
+        self._blocked = set()
+
+    def blocked(self, deployment):
+        with self._lock:
+            return deployment in self._blocked
+
+    def observe(self, deployment, admission, usage):
+        actual = usage.get("prompt_tokens", usage.get("input_tokens"))
+        if not _integer(actual):
+            actual = None
+        base = admission["estimate_input_tokens"]
+        upper = admission["input_upper_bound"]
+        with self._lock:
+            offset = None if actual is None else actual - base
+            if offset is not None:
+                previous = self._worst.get(deployment, (offset, abs(offset)))
+                self._worst[deployment] = max(previous[0], offset), max(previous[1], abs(offset))
+                if actual > upper:
+                    self._blocked.add(deployment)
+            worst, absolute = self._worst.get(deployment, (None, None))
+            return {
+                "measurement": "estimate", "payload_sha256": admission["payload_sha256"],
+                "status": ("usage_unavailable" if actual is None else
+                           "upper_bound_exceeded" if actual > upper else "within_bound"),
+                "provider_input_tokens": actual, "estimate_input_tokens": base, "input_upper_bound": upper,
+                "actual_minus_estimate": offset, "worst_actual_minus_estimate": worst,
+                "worst_absolute_error": absolute, "blocked": deployment in self._blocked,
+            }
+
+
+def _plain_chat(payload):
+    # A JSON locator or an opaque service state may expand to an unbounded
+    # prompt. The byte assumption applies only to explicit, inline text.
+    allowed = {"model", "messages", "temperature", "max_tokens", "max_completion_tokens", "top_p",
+               "stop", "tools", "tool_choice", "response_format", "reasoning_effort", "top_k", "min_p",
+               "seed", "frequency_penalty", "presence_penalty", "enable_thinking", "chat_template_kwargs"}
+    if set(payload) - allowed or payload.get("chat_template_kwargs", {}) not in ({}, {"enable_thinking": False}):
+        return False
+    if (payload.get("enable_thinking", False) is not False or payload.get("reasoning_effort") not in (None, "none")
+            or ("max_tokens" in payload and "max_completion_tokens" in payload)):
+        return False
+    fmt = payload.get("response_format")
+    if fmt is not None and fmt.get("type") not in {"text", "json_object", "json_schema"}:
+        return False
+    for message in payload.get("messages", ()):
+        if message.get("role") not in {"system", "user", "assistant", "tool", "developer"}:
+            return False
+        if set(message) - {"role", "content", "tool_calls", "tool_call_id"}:
+            return False
+        content = message.get("content")
+        if isinstance(content, list):
+            if any(not isinstance(p, dict) or set(p) != {"type", "text"} or p["type"] != "text"
+                   or not isinstance(p["text"], str) for p in content):
+                return False
+        elif content is not None and not isinstance(content, str):
+            return False
+        for call in message.get("tool_calls", ()):
+            if (call.get("type") != "function" or set(call) - {"id", "type", "function"}
+                    or set(call["function"]) != {"name", "arguments"}
+                    or not isinstance(call["function"]["arguments"], str)):
+                return False
+    return all(tool.get("type") == "function" and set(tool) == {"type", "function"}
+               and not set(tool["function"]) - {"name", "description", "parameters", "strict"}
+               for tool in payload.get("tools", ()))
+
+
+def estimate_text_admission(payload, *, window, config):
+    """Explicit standard-only bound over the complete serialized chat body."""
+    estimate = config.hosted_text_estimate
+    result = evaluate_context_admission(payload, profile_context_window=window, config=config, counter=None)
+    if estimate is None or result.get("reason") != "no_exact_token_counter":
+        return result
+    try:
+        plain = _plain_chat(payload)
+    except (AttributeError, KeyError, TypeError):
+        plain = False
+    if not plain:
+        result.update(reason="unsupported_estimate_modality")
+        return result
+    base = len(json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8"))
+    upper = base + estimate.error_upper_bound_tokens
+    output = result["output_tokens_reserved"]
+    budget = window - output - estimate.margin_tokens
+    exceeds = budget <= 0 or upper > budget
+    result.pop("reason", None)
+    result.update(
+        status="context_limit" if exceeds else "admitted", decision="reject" if exceeds else "allow",
+        code="CONTEXT_LIMIT_EXCEEDED" if exceeds else "CONTEXT_ADMITTED",
+        measurement="estimate", exact=False, source=estimate.source, counter="hosted_text_estimate",
+        input_tokens_kind="estimated_upper_bound",
+        estimate_input_tokens=base, error_upper_bound_tokens=estimate.error_upper_bound_tokens,
+        input_upper_bound=upper, input_tokens=upper, requested_total_tokens=upper + output,
+        input_budget=budget, margin_tokens=estimate.margin_tokens, would_reject=exceeds,
+    )
+    return result
+
+
 def diagnostic_endpoint(url: str) -> str:
     """Keep routable location metadata without URL credentials or query secrets."""
     try:
@@ -181,7 +309,7 @@ def _json_request(
         observe("CONTEXT_MEASUREMENT_REQUEST", {"kind": kind, "endpoint": diagnostic_endpoint(url),
             "method": request.method, "payload_sha256": None if data is None else payload_fingerprint(data)})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with urllib.request.urlopen(request, timeout=run_limits.get().timeout(timeout)) as response:
             value = json.load(response)
         if not isinstance(value, dict):
             raise ContextMeasurementUnavailable("invalid_tokenizer_response", kind=kind)

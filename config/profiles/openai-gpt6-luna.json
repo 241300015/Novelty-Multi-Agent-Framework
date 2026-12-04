@@ -6,6 +6,13 @@
       "model": "gpt-6-luna",
       "api_key_env": "OPENAI_API_KEY",
       "context_window": 1050000,
+      "context_admission": {
+        "hosted_text_estimate": {
+          "source": "Project assumption for GPT-6-Luna public text Chat. Serialized UTF-8 bytes plus an allowance for hidden template overhead. No vendor guarantee.",
+          "error_upper_bound_tokens": 8192,
+          "margin_tokens": 1024
+        }
+      },
       "timeout_seconds": 120,
       "supported_params": [
         "reasoning_effort"
@@ -18,6 +25,21 @@
           "auto",
           "none"
         ],
+        "chat": {
+          "provider": "openai_compatible",
+          "endpoint": "https://api.openai.com/v1",
+          "model": "gpt-6-luna",
+          "tested_on": "2026-12-04",
+          "source": "docs/agent-refactor/baseline.md",
+          "history_rule": "public",
+          "multi_call": true,
+          "prefix_bound": false,
+          "prefix_rewrite_source": "docs/agent-refactor/gpt-check.md",
+          "legal_status_slot": "tool_tail",
+          "status_replace": true,
+          "cache_usage": true,
+          "user_followup": true
+        },
         "evidence": {
           "tools": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
           "json": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",

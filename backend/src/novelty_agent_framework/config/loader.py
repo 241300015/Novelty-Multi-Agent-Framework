@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from .schemas import ApplicationConfig
+from .agent_modes import CONTRACTS, has_standard_roles, resolve_modes
 
 CONFIG_DIR = Path(__file__).resolve().parent
 DEFAULT_PROJECT_PATH = CONFIG_DIR / "settings.example.json"
@@ -41,6 +42,7 @@ def load_application_config(
     reviewer_path: str | Path = DEFAULT_REVIEWER_PATH,
     environ: Mapping[str, str] | None = None,
     profile_path: str | Path | None = None,
+    agent_profile_path: str | Path | None = None,
     overrides: Mapping[str, Any] | None = None,
 ) -> ApplicationConfig:
     raw = {
@@ -53,13 +55,24 @@ def load_application_config(
         "reviewer": read_json(reviewer_path),
     }
     values = os.environ if environ is None else environ
-    # All callers share: split files < profile < environment < explicit overrides.
+    # Role overlays are independent of deployment selection and cannot change credentials.
     origins = {key: "split_files" for key in _leaf_paths(raw)}
     selected_profile = profile_path or values.get("NOVELTY_EXPERIMENT_PROFILE")
     if selected_profile:
         profile = read_json(selected_profile)
         _merge_config(raw, profile)
         origins.update({key: "profile" for key in _leaf_paths(profile)})
+    agent_profile = agent_profile_path or values.get("NOVELTY_AGENT_PROFILE")
+    if agent_profile:
+        modes = read_json(agent_profile)
+        if not modes or any(
+            role not in CONTRACTS or not isinstance(settings, dict)
+            or not settings or set(settings) - {"execution_mode", "standard"}
+            for role, settings in modes.items()
+        ):
+            raise ValueError("agent profile accepts only per-role execution_mode and standard settings")
+        _merge_config(raw, modes)
+        origins.update({key: "agent_profile" for key in _leaf_paths(modes)})
     before_env = copy.deepcopy(raw)
     _apply_model_overrides(raw, values)
     if values.get("NOVELTY_TIMEOUT_SECONDS"):
@@ -88,14 +101,23 @@ def load_application_config(
     if overrides:
         _merge_config(raw, overrides)
         origins.update({key: "explicit_override" for key in _leaf_paths(overrides)})
-    config = ApplicationConfig.model_validate(raw)
     paths = dict(project=project_path, models=models_path, researcher=researcher_path,
                  search_planner=search_planner_path, coordinator=coordinator_path,
                  point_extractor=point_extractor_path, reviewer=reviewer_path)
+    defaults = dict(researcher=DEFAULT_RESEARCHER_PATH, search_planner=DEFAULT_SEARCH_PLANNER_PATH,
+                    coordinator=DEFAULT_COORDINATOR_PATH, point_extractor=DEFAULT_POINT_EXTRACTOR_PATH,
+                    reviewer=DEFAULT_REVIEWER_PATH)
+    resolve_modes(raw, origins, custom_files={
+        name for name, default in defaults.items() if Path(paths[name]).resolve() != default.resolve()
+    })
+    config = ApplicationConfig.model_validate(raw)
     if selected_profile:
         paths["profile"] = selected_profile
+    if agent_profile:
+        paths["agent_profile"] = agent_profile
     config._resolution = {
-        "precedence": ["schema_defaults", "split_files", "profile", "environment", "explicit_override"],
+        "precedence": ["schema_defaults", "split_files", "profile", *(["agent_profile"] if agent_profile else []),
+                       "environment", "explicit_override"],
         "sources": {name: {"path": str(Path(path).resolve()),
                            "sha256": hashlib.sha256(Path(path).read_bytes()).hexdigest()}
                     for name, path in paths.items()},
@@ -165,6 +187,9 @@ def legacy_shape(config: ApplicationConfig) -> dict[str, Any]:
 
     db = config.researcher.tools.database_search
     return {
+        # The historical dict omits some role contracts. Preserve the typed
+        # input when it is needed to validate or reconstruct a migrated graph.
+        **({"standard_application": config.model_dump(mode="json")} if has_standard_roles(config) else {}),
         **config.project.model_dump(mode="python"),
         "models": {
             alias: item.model_dump(mode="python")
@@ -176,22 +201,34 @@ def legacy_shape(config: ApplicationConfig) -> dict[str, Any]:
                 "temperature": config.researcher.model.temperature,
             },
             "search_planner": {
+                "execution_mode": config.search_planner.execution_mode,
+                "standard": (config.search_planner.standard.model_dump(mode="json")
+                             if config.search_planner.execution_mode == "standard" else None),
                 "model": config.search_planner.model.alias,
                 "temperature": config.search_planner.model.temperature,
             },
             "coordinator": {
+                "execution_mode": config.coordinator.execution_mode,
+                "standard": (config.coordinator.standard.model_dump(mode="json")
+                             if config.coordinator.execution_mode == "standard" else None),
                 "model": config.coordinator.model.alias,
                 "model_options": config.coordinator.model.model_dump(mode="python"),
                 "prompt_names": config.coordinator.prompt_names.model_dump(mode="json"),
                 "temperature": config.coordinator.model.temperature,
             },
             "point_extractor": {
+                "execution_mode": config.point_extractor.execution_mode,
+                "standard": (config.point_extractor.standard.model_dump(mode="json")
+                             if config.point_extractor.execution_mode == "standard" else None),
                 "model": config.point_extractor.model.alias,
                 "model_options": config.point_extractor.model.model_dump(mode="python"),
                 "harness": config.point_extractor.harness.model_dump(mode="json"),
                 "temperature": config.point_extractor.model.temperature,
             },
             "reviewer": {
+                "execution_mode": config.reviewer.execution_mode if config.reviewer else "legacy",
+                "standard": (config.reviewer.standard.model_dump(mode="json")
+                             if config.reviewer and config.reviewer.execution_mode == "standard" else None),
                 "enabled": bool(config.reviewer and config.reviewer.enabled),
                 "controlled_reading": config.reviewer.controlled_reading if config.reviewer else True,
                 "support_prompt": config.reviewer.support_prompt if config.reviewer else "reviewer/review_support",
@@ -234,6 +271,9 @@ def legacy_shape(config: ApplicationConfig) -> dict[str, Any]:
             },
         },
         "task_researcher": {
+            "execution_mode": config.researcher.execution_mode,
+            "standard": (config.researcher.standard.model_dump(mode="json")
+                         if config.researcher.execution_mode == "standard" else None),
             "guided_reading": config.researcher.harness.guided_reading,
             "text_choices": config.researcher.harness.text_choices,
             "runtime_state_projection": config.researcher.harness.runtime_state_projection,

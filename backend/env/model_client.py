@@ -17,16 +17,20 @@ import uuid
 import urllib.error
 import urllib.request
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field, replace
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
 from .model_switch import MODEL_ORDER, ModelSwitchSession, model_switch_session
+from .dispatch_limits import DispatchLimits, run_limits
+from .chat_history import check_request, check_switch, has_active_history, preview_request
 from .luna_chat import is_luna_chat, needs_result_wrapper, prepare_luna_payload, unwrap_luna_content
 
 from .context_admission import (ContextAdmissionConfig, ContextTokenMeasurement, ContextRecordingError, ContextMeasurementUnavailable,
-    TokenCounter, count_vllm_tokens, diagnostic_endpoint, evaluate_context_admission)
+    EstimateCalibration, TokenCounter, count_vllm_tokens, diagnostic_endpoint, estimate_text_admission,
+    evaluate_context_admission)
 
 
 def _load_dev_env() -> None:
@@ -133,6 +137,9 @@ def set_model_call_observer(
 ) -> contextvars.Token[ModelCallObserver | None]:
     """Install a task-local observer and return the token needed to restore it."""
 
+    owner = run_limits.get().observer
+    if owner is not None and observer != owner:
+        raise ValueError("cannot replace the active run budget observer")
     return _model_call_observer.set(observer)
 
 
@@ -143,7 +150,17 @@ def reset_model_call_observer(
 
 
 def set_model_call_budget(budget: ModelCallObserver) -> contextvars.Token[ModelCallObserver | None]:
+    if run_limits.get().owns_cost:
+        raise ValueError("only one model cost budget may own a run")
     return _model_call_budget.set(budget)
+
+
+def bind_dispatch_limits(limits: DispatchLimits):
+    if limits.owns_cost and _model_call_budget.get() is not None:
+        raise ValueError("only one model cost budget may own a run")
+    if run_limits.get() != DispatchLimits():
+        raise ValueError("cannot replace an active bounded run")
+    return run_limits.set(limits)
 
 
 def reset_model_call_budget(token: contextvars.Token[ModelCallObserver | None]) -> None:
@@ -172,7 +189,7 @@ def _release_undispatched(start: ModelCallEvent, error: BaseException) -> None:
 
 def _emit_model_call(event: ModelCallEvent) -> None:
     _notify_budget(event)
-    observer = _model_call_observer.get()
+    observer = run_limits.get().observer or _model_call_observer.get()
     if observer is None:
         return
     try:
@@ -214,6 +231,7 @@ class ModelToolCall:
     arguments: Mapping[str, Any]
     # Native history must echo even a rejected argument string byte for byte.
     raw_arguments: str | None = field(default=None, repr=False)
+    index: int | None = None
 
 
 @dataclass(frozen=True)
@@ -222,6 +240,7 @@ class ChatMessage:
     content: str | Sequence[ContentPart] | None = None
     tool_calls: Sequence[ModelToolCall] = ()
     tool_call_id: str | None = None
+    native_ref: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
@@ -237,6 +256,8 @@ class ModelCallOptions:
     extra_body: Mapping[str, Any] = field(default_factory=dict)
     # A native loop validates the whole envelope before decoding individual calls.
     defer_tool_parsing: bool = False
+    # Standard roles require a verified count or a separately declared conservative bound.
+    standard_admission: bool = False
 
 
 @dataclass(frozen=True)
@@ -251,6 +272,10 @@ class ModelResponse:
     def native_message(self) -> Mapping[str, Any] | None:
         """Ordered provider message, including private blocks. In-memory use only."""
         return _assistant_message(_first_choice(self.raw))
+
+    @property
+    def finish_reason(self) -> str | None:
+        return _string_field(_first_choice(self.raw), "finish_reason")
 
 
 @dataclass(frozen=True)
@@ -305,6 +330,55 @@ class ModelProfile:
     supported_params: frozenset[str] = frozenset()
     defaults: Mapping[str, Any] = field(default_factory=dict)
     context_admission: ContextAdmissionConfig = field(default_factory=ContextAdmissionConfig)
+    chat: Mapping[str, Any] | None = None
+
+
+def _order_hash(value: Any) -> str:
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+
+
+def _input_hash(messages, options):
+    # Transport time may shrink after a projection. It is never part of the chat body.
+    return _order_hash([[asdict(m) for m in messages], asdict(replace(options, timeout_seconds=None))])
+
+
+@dataclass(frozen=True, repr=False)
+class PreparedRequest:
+    """An in-memory chat body, bound to its originating adapter and logical input."""
+
+    messages: tuple[ChatMessage, ...]
+    admission: Mapping[str, Any]
+    wire_hash: str
+    _owner: Any
+    _input: str
+    _payload: dict[str, Any]
+    _bounds: tuple[int, int | None, int | None]
+    on_admitted: Callable[[Mapping[str, Any]], None] | None = None
+
+    @property
+    def has_tools(self) -> bool:
+        return bool(self._payload.get("tools") or self._payload.get("functions"))
+
+    def _checked_body(self, owner, messages, options):
+        if (self._owner is not owner or self._input != _input_hash(messages, options)
+                or self.wire_hash != _order_hash(self._payload)):
+            raise ModelContextAdmissionError({"code": "CONTEXT_PREPARATION_CHANGED"})
+        return self._payload
+
+    @contextmanager
+    def activate(self):
+        if self.admission["decision"] != "allow":
+            raise ModelContextAdmissionError(self.admission)
+        token = _prepared_request.set(self)
+        try:
+            yield
+        finally:
+            _prepared_request.reset(token)
+
+
+_prepared_request: contextvars.ContextVar[PreparedRequest | None] = contextvars.ContextVar(
+    "prepared_chat_request", default=None,
+)
 
 
 class ModelClient(Protocol):
@@ -331,6 +405,7 @@ class OpenAICompatibleChatClient:
     def __init__(self, profile: ModelProfile | ModelRuntimeConfig, *,
                  token_counter: TokenCounter | None = None,
                  fallback_profiles: Sequence[ModelProfile] = (),
+                 calibration: EstimateCalibration | None = None,
                  switch_session: ModelSwitchSession | None = None) -> None:
         if isinstance(profile, ModelRuntimeConfig):
             profile = ModelProfile(
@@ -348,7 +423,13 @@ class OpenAICompatibleChatClient:
         self._fallback_profiles = tuple(fallback_profiles)
         self._switch_session = switch_session or ModelSwitchSession()
         self._token_counter = token_counter
+        self._calibration = calibration or EstimateCalibration()
+        self._deployment = (profile.provider, profile.base_url.rstrip("/"), profile.model)
         self._context_measurement_mismatch: dict[str, Any] | None = None
+
+    @property
+    def continuation_allowed(self) -> bool:
+        return self._context_measurement_mismatch is None and not self._calibration.blocked(self._deployment)
 
     def complete(
         self,
@@ -365,10 +446,14 @@ class OpenAICompatibleChatClient:
         profiles = (self.profile, *self._fallback_profiles)
         chain = tuple(profile.alias for profile in profiles)
         index = session.selected(chain)
+        if index:
+            check_switch()
         attempt_number = 1
         while True:
             session.check(operation.cancelled.is_set)
-            client = self if index == 0 else OpenAICompatibleChatClient(profiles[index], switch_session=session)
+            client = self if index == 0 else OpenAICompatibleChatClient(
+                profiles[index], switch_session=session, calibration=self._calibration,
+            )
             try:
                 return client._complete_once(messages, options=options, operation=operation,
                                              attempt_number=attempt_number)
@@ -381,8 +466,11 @@ class OpenAICompatibleChatClient:
                 if exc.failure_reason == "http_status":
                     status = getattr(exc.__cause__, "code", None)
                     retryable = status in {401, 402, 403, 408, 429} or (isinstance(status, int) and status >= 500)
-                if not retryable or index + 1 >= len(profiles):
+                # Another deployment needs its own serialization, measurement and continuation check.
+                if _prepared_request.get() is not None or not retryable or index + 1 >= len(profiles):
                     raise
+                run_limits.get().remaining()
+                check_switch()
                 index += 1
                 reason = "传输超时" if isinstance(exc, ModelTransportTimeout) else {
                     "model.transport": "连接失败",
@@ -393,6 +481,68 @@ class OpenAICompatibleChatClient:
                 operation.current = None
                 session.switch(chain, index, reason, operation.cancelled.is_set)
                 attempt_number += 1
+
+    def _snapshot_payload(self, messages, options):
+        return json.loads(json.dumps(self._build_payload(messages, options), ensure_ascii=False))
+
+    def _measure(self, payload, observe, bounds=None):
+        config = self.profile.context_admission
+        if bounds is not None:
+            config = replace(config, mode="enforce", on_unavailable="reject")
+        counter = self._token_counter
+        if counter is None and config.counter == "vllm":
+            counter = lambda body: count_vllm_tokens(
+                body, base_url=self.profile.base_url, api_key=self.profile.api_key,
+                config=config, observe=observe,
+            )
+        if self._context_measurement_mismatch is not None:
+            def invalid_counter(_payload):
+                raise ContextMeasurementUnavailable("prior_measurement_usage_mismatch",
+                                                    previous=self._context_measurement_mismatch)
+            counter = invalid_counter
+        if bounds is not None and counter is None and config.hosted_text_estimate is not None:
+            admission = estimate_text_admission(payload, window=self.profile.context_window, config=config)
+            if self._calibration.blocked(self._deployment):
+                admission.update(status="measurement_unavailable", code="CONTEXT_MEASUREMENT_UNAVAILABLE",
+                                 decision="reject", would_reject=True, reason="prior_estimate_bound_exceeded")
+        else:
+            admission = evaluate_context_admission(payload, profile_context_window=self.profile.context_window,
+                                                   config=config, counter=counter)
+        if bounds is not None and admission["status"] in {"admitted", "context_limit"}:
+            margin, input_limit, output_limit = bounds
+            margin = max(margin, admission.get("margin_tokens", 0))
+            output = admission["output_tokens_reserved"]
+            budget = admission["effective_context_window"] - output - margin
+            budget = min(budget, input_limit) if input_limit is not None else budget
+            admission.update(input_budget=budget, margin_tokens=margin, input_limit=input_limit,
+                             output_limit=output_limit)
+            if budget <= 0 or admission["input_tokens"] > budget or (
+                output_limit is not None and output > output_limit
+            ):
+                admission.update(status="context_limit", code="CONTEXT_LIMIT_EXCEEDED",
+                                 decision="reject", would_reject=True)
+        return admission
+
+    def prepare_request(
+        self, messages: Sequence[ChatMessage], *, options: ModelCallOptions,
+        margin_tokens: int = 0, input_limit: int | None = None, output_limit: int | None = None,
+        observe=None,
+    ) -> PreparedRequest:
+        """Measure the actual native body without starting or charging a chat call.
+
+        Preparation requires a count or declared text bound. Dispatch checks the same
+        object again, including any intervening counter mismatch or window change.
+        """
+        if (type(margin_tokens) is not int or margin_tokens < 0
+                or any(n is not None and (type(n) is not int or n < 1) for n in (input_limit, output_limit))):
+            raise ValueError("invalid request limits")
+        messages = tuple(messages)
+        binding = _input_hash(messages, options)
+        body = self._snapshot_payload(messages, options)
+        preview_request(self.profile, messages, body)
+        bounds = (margin_tokens, input_limit, output_limit)
+        admission = self._measure(body, observe, bounds)
+        return PreparedRequest(messages, admission, _order_hash(body), self, binding, body, bounds)
 
     def _complete_once(
         self,
@@ -408,7 +558,15 @@ class OpenAICompatibleChatClient:
         effective_options = options or ModelCallOptions()
         # Snapshot once: count, trace and transport must refer to identical
         # serialized input even if a caller later mutates a defaults mapping.
-        request_payload = json.loads(json.dumps(self._build_payload(messages, effective_options), ensure_ascii=False))
+        prepared = _prepared_request.get()
+        request_payload = (prepared._checked_body(self, messages, effective_options) if prepared
+                           else self._snapshot_payload(messages, effective_options))
+        check_request(self.profile, messages, request_payload)
+        bounds = prepared._bounds if prepared else (
+            (0, None, None) if (effective_options.standard_admission or has_active_history()
+                                or run_limits.get().require_measurement) else None
+        )
+        wire_hash = _order_hash(request_payload) if bounds is not None else None
         request_options = {
             "timeout_seconds": (effective_options.timeout_seconds
                                 if effective_options.timeout_seconds is not None
@@ -430,30 +588,49 @@ class OpenAICompatibleChatClient:
                 try:
                     _emit_model_call(ModelCallEvent(**common, duration_ms=0,
                         phase=phase, details=details))
+                except ModelCallBudgetExceeded:
+                    raise
                 except Exception as exc:
                     raise ContextRecordingError("context admission trace could not be recorded") from exc
 
-            config = self.profile.context_admission
-            counter = self._token_counter
-            if counter is None and config.counter == "vllm":
-                counter = lambda payload: count_vllm_tokens(payload,
-                    base_url=self.profile.base_url, api_key=self.profile.api_key,
-                    config=config, observe=measurement_event)
-            if self._context_measurement_mismatch is not None:
-                def invalid_counter(_payload):
-                    raise ContextMeasurementUnavailable("prior_measurement_usage_mismatch",
-                        previous=self._context_measurement_mismatch)
-                counter = invalid_counter
-            admission = evaluate_context_admission(request_payload,
-                profile_context_window=self.profile.context_window, config=config, counter=counter)
-            if config.mode != "off":
-                measurement_event("CONTEXT_ADMISSION", admission)
+            # START and measurement observers share the trace body. Refuse drift
+            # before a remote count, and again before publishing or sending a view.
+            def check_body():
+                if prepared:
+                    prepared._checked_body(self, messages, effective_options)
+                elif wire_hash is not None and wire_hash != _order_hash(request_payload):
+                    raise ModelContextAdmissionError({"code": "CONTEXT_PREPARATION_CHANGED"})
+                if has_active_history():
+                    preview_request(self.profile, messages, request_payload)
+
+            check_body()
+            admission = self._measure(request_payload, measurement_event, bounds)
+            if admission["mode"] != "off":
+                measurement_event("CONTEXT_ADMISSION", dict(admission))
             if admission["decision"] == "reject":
                 raise ModelContextAdmissionError(admission)
-            if operation.cancelled.is_set():
-                raise asyncio.CancelledError("model call cancelled before chat dispatch")
-            (model_switch_session.get() or self._switch_session).check()
+
+            def check_dispatch():
+                if operation.cancelled.is_set():
+                    raise asyncio.CancelledError("model call cancelled before chat dispatch")
+                (model_switch_session.get() or self._switch_session).check()
+                check_body()
+                if admission.get("measurement") == "estimate" and self._calibration.blocked(self._deployment):
+                    raise ModelContextAdmissionError({"code": "CONTEXT_MEASUREMENT_UNAVAILABLE",
+                                                      "reason": "prior_estimate_bound_exceeded"})
+                run_limits.get().remaining()
+
+            check_dispatch()
+            if prepared and prepared.on_admitted is not None:
+                prepared.on_admitted(dict(admission))
+                check_dispatch()
             response = replace(self._complete(messages, options=options), client_call_id=call_id)
+            if admission.get("measurement") == "estimate":
+                verification = self._calibration.observe(self._deployment, admission, response.usage or {})
+                measurement_event("CONTEXT_MEASUREMENT_VERIFIED", verification)
+                if verification["blocked"]:
+                    raise ModelContextAdmissionError({"code": "CONTEXT_MEASUREMENT_UNAVAILABLE",
+                                                      "reason": "estimate_bound_exceeded"})
             if admission["exact"]:
                 usage = response.usage if isinstance(response.usage, Mapping) else {}
                 actual = usage.get("prompt_tokens", usage.get("input_tokens"))
@@ -513,6 +690,7 @@ class OpenAICompatibleChatClient:
         timeout = call_options.timeout_seconds
         if timeout is None:
             timeout = self.profile.defaults.get("timeout_seconds", 60.0)
+        timeout = run_limits.get().timeout(timeout)
         request = urllib.request.Request(
             endpoint,
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -539,7 +717,10 @@ class OpenAICompatibleChatClient:
         try:
             milestone("TRANSPORT_INVOKED", timeout_seconds=timeout,
                       request_body_sha256=hashlib.sha256(request.data).hexdigest())
+            timeout = run_limits.get().timeout(timeout)
             if operation is not None:
+                if operation.cancelled.is_set():
+                    raise asyncio.CancelledError("model call cancelled before chat dispatch")
                 operation.dispatched = True
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 headers = getattr(response, "headers", None)
@@ -569,6 +750,7 @@ class OpenAICompatibleChatClient:
             status = urllib.error.HTTPError("", exc.code, "HTTP request failed", {}, None)
             raise ModelClientError(f"模型 HTTP 调用失败: {exc.code}", failure_reason='http_status') from status
         except TimeoutError as exc:
+            run_limits.get().remaining()
             raise ModelTransportTimeout(f"模型传输超时: {_transport_detail(exc)}") from None
         except urllib.error.URLError as exc:
             if isinstance(exc.reason, TimeoutError):
@@ -892,6 +1074,7 @@ class ModelRegistry:
         self._fallback_order = tuple(fallback_order)
         self._switch_session = ModelSwitchSession()
         self._clients: dict[str, ModelClient] = {}
+        self._calibration = EstimateCalibration()
 
     def client_for(self, alias: str) -> ModelClient:
         profile = self._profiles.get(alias)
@@ -902,7 +1085,7 @@ class ModelRegistry:
                          if alias in self._fallback_order else ())
             self._clients[alias] = OpenAICompatibleChatClient(
                 profile, fallback_profiles=[self._profiles[name] for name in remaining if name in self._profiles],
-                switch_session=self._switch_session,
+                switch_session=self._switch_session, calibration=self._calibration,
             )
         return self._clients[alias]
 

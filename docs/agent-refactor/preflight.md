@@ -28,7 +28,7 @@ PYTHONPATH=backend/src:. python scripts/inspect_config.py \
 - `configured` 是配置值。`owner` 是在所列 `scope` 内执行检查的对象。值为 null 时该入口不适用、未启用或缺少接线依据，不得把该值当作有效上限。自定义入口、外部注入的工具和没有传播运行上下文的调用需额外核验。
 - 默认 `max_rounds=2` 含首轮，最多补检一次。图按 `NoveltyWorkflow._plan_supplement` 和回边条件共同约束。
 - 默认 `max_model_calls=210` 由当前 `RuntimeArtifactManager.record_model_call` 在 START 预留。实际派发、已知用量和费用需另行对账。PDF 处理不在该管理器范围内。
-- 默认物理请求额度 48 按阶段执行和并发子任务分别计算。调研与 Validator 分别覆盖为 16、40，只计接入预留接口的路径。没有跨阶段统一物理上限。详见[工具请求预算](../工具请求预算.md)。
+- 默认物理请求额度 48 按阶段执行和并发子任务分别计算。调研与 Validator 分别覆盖为 16、40。可另设整次运行、阶段名和来源的累计上限。标准网页读取需显式选择直连静态 HTML，预检拒绝无法逐次计量的 Playwright。计入范围及来源键见[工具请求预算](../工具请求预算.md)。
 - Web 服务仅在设置 `NOVELTY_RUN_MODEL_BUDGET_RMB` 时安装 `RunModelBudget`。它在图外也可约束处理模型的费用预留和可选尝试次数。独立检查脚本没有服务实例，故不声明这两项生效。只设置尝试次数不会激活该账本。
 
 ## 如何核验
@@ -50,3 +50,8 @@ PYTHONPATH=backend/src:. python -m pytest \
 | `openai-gpt6-luna` | `gpt-6-luna` | 320 |
 
 21 份清单均出现 `context_input_not_preflighted`。该警告说明至少一个活动角色缺少精确输入计数和不可用时拒绝的组合。配置窗口值本身不能证明请求已通过精确准入。合成凭据只用于检查配置映射，真实模型和检索结果另行记录。
+
+
+## 标准模式的窗口检查
+
+上面的 21 份清单记录旧角色基线。标准模式的启动清单按角色显示实际的强制准入方式。使用项目声明的纯文本上界时会给出 `standard_text_estimate` 警告。计量策略、校准偏差及历史整理的限制见[标准请求的窗口准入与历史整理](context-admission.md)。

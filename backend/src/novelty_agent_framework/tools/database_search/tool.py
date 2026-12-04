@@ -18,6 +18,7 @@ from ...schemas import (
     StructuredSourceRetrievalRequest,
     TaskResearchRequest,
 )
+from ..provider_http import require_request_budget
 from .structured_retrieval import StructuredSourceRetrievalTool
 
 
@@ -63,6 +64,7 @@ class DatabaseSearchTool:
         self,
         tools_by_source: Mapping[str, StructuredSourceRetrievalTool],
         reference_store: ReferenceStore,
+        *, require_meter: bool = False,
     ) -> None:
         normalized = {key.strip().lower(): value for key, value in tools_by_source.items()}
         if not normalized:
@@ -75,6 +77,7 @@ class DatabaseSearchTool:
             if tool.reference_store is not reference_store:
                 raise ValueError("all database retrieval tools must share reference_store")
         self.tools_by_source = normalized
+        self.require_meter = require_meter
         self.reference_store = reference_store
         available = ", ".join(sorted(normalized))
         self.description = (
@@ -115,8 +118,9 @@ class DatabaseSearchTool:
                 search_plan=scope.search_plan,
             )
         acquisition = bool(arguments.full_text_source_record_ids)
-        bundle = (await retrieval.acquire_full_texts(request, arguments.full_text_source_record_ids)
-                  if acquisition else await retrieval.ainvoke(request))
+        with require_request_budget(self.require_meter):
+            bundle = (await retrieval.acquire_full_texts(request, arguments.full_text_source_record_ids)
+                      if acquisition else await retrieval.ainvoke(request))
         artifacts_by_record: dict[str, list[str]] = {}
         for artifact in bundle.artifacts:
             if artifact.source_record_id is not None and artifact.provenance.get("material_representation") != "raw":

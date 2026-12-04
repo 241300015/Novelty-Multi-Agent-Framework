@@ -28,6 +28,7 @@ from novelty_agent_framework.config.loader import load_application_config
 from novelty_agent_framework.config.experiment import freeze_config, preflight_config, prepare_startup
 from novelty_agent_framework.core.integrity_gates import validate_synthesis_input
 from novelty_agent_framework.core.run_identity import file_run_identity
+from novelty_agent_framework.core.target_paper_identity import identity_from_paper
 from novelty_agent_framework.core.runtime_artifacts import RuntimeArtifactManager, RuntimeDebugConfig
 from novelty_agent_framework.persistence import ReferenceStore
 from novelty_agent_framework.schemas import (
@@ -136,6 +137,7 @@ def terminal_result(task_status: TaskResearchStatus, gate_rejected: int) -> tupl
 
 async def main(args: argparse.Namespace) -> int:
     config = load_application_config(profile_path=getattr(args, "profile", None),
+                                     agent_profile_path=getattr(args, "agent_profile", None),
                                      environ={} if getattr(args, "isolated_config", False) else None)
     issues = preflight_config(config, require_reviewer=False, active_roles=("researcher",))
     if any(issue["severity"] == "error" for issue in issues):
@@ -167,6 +169,8 @@ async def main(args: argparse.Namespace) -> int:
         task_id=args.task_id,
         source_contents=source_contents,
     )
+    if config.researcher.execution_mode == "standard":
+        request = request.model_copy(update={"target_identity": identity_from_paper(paper)})
     label = f"{request.novelty_point.point_id}/{request.research_task.task_id}"
     print(f"论文 : {paper_id}")
     print(f"任务 : {label}  language={request.research_task.language}")
@@ -180,6 +184,8 @@ async def main(args: argparse.Namespace) -> int:
     workflow = build_workflow(config, output_root=output_root)
     frozen["input"].update(task_input_provenance(request, output_root, source_contents))
     researcher = workflow.services.task_researcher
+    enabled_tools = (frozen["execution_audit"]["researcher_registry"]["tools"]
+                     if config.researcher.execution_mode == "standard" else list(researcher.tools.names))
     manager = RuntimeArtifactManager(
         paper_id,
         config=runtime,
@@ -199,9 +205,9 @@ async def main(args: argparse.Namespace) -> int:
             "point_id": request.novelty_point.point_id,
             "task_id": request.research_task.task_id,
             "language": request.research_task.language,
-            "enabled_tools": list(researcher.tools.names),
+            "enabled_tools": enabled_tools,
         },
-        enabled_tools=list(researcher.tools.names),
+        enabled_tools=enabled_tools,
         stage_names=["run_research_task", "validate_synthesis_input"],
     )
     manager.activate()
@@ -214,7 +220,8 @@ async def main(args: argparse.Namespace) -> int:
     try:
         research_stage = manager.start_stage("run_research_task", request)
         try:
-            result = await researcher.ainvoke(request)
+            async with manager.time_limit():
+                result = await researcher.ainvoke(request)
         except BaseException as exc:
             manager.fail_stage(research_stage, exc)
             raise
@@ -238,6 +245,8 @@ async def main(args: argparse.Namespace) -> int:
                 paper_id=paper_id,
                 reference_store=ReferenceStore(output_root),
             )
+            manager.check_deadline()
+            manager.require_settled_budget()
         except BaseException as exc:
             manager.fail_stage(gate_stage, exc)
             raise
@@ -290,6 +299,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper-json", required=True, type=Path)
     parser.add_argument("--profile", type=Path)
+    parser.add_argument("--agent-profile", type=Path)
     parser.add_argument("--isolated-config", action="store_true")
     parser.add_argument("--point-id", required=True)
     parser.add_argument("--task-id", required=True)

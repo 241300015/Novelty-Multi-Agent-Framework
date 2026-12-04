@@ -10,7 +10,7 @@ from __future__ import annotations
 from .schemas.failures import FailureCode as C, CodedFailure
 from .report_inputs import (
     begin_report_inputs, finalize_report_inputs, record_report_input_files,
-    write_report_artifact,
+    report_commit, write_report_artifact,
 )
 
 import json
@@ -555,11 +555,12 @@ def persist_workflow_input(
     output_root: str | Path = DEFAULT_OUTPUTS_DIR,
     run_id: str | None = None,
     with_reading_reference: bool = False,
+    require_gate_b: bool = False,
 ) -> Path | tuple[Path, PaperReadingReference]:
     """确保直接通过 JSON/API 启动的工作流也具备完整 paper-input 目录。"""
 
     workspace = paper_workspace(paper, output_root=output_root)
-    begin_report_inputs(workspace, paper.paper_id, run_id)
+    begin_report_inputs(workspace, paper.paper_id, run_id, require_gate_b=require_gate_b)
     input_dir = workspace / "paper-input"
     full_path = input_dir / "full.md"
     content_list_path = input_dir / "content-list.json"
@@ -889,13 +890,15 @@ def persist_report(
     *,
     output_root: str | Path = DEFAULT_OUTPUTS_DIR,
     run_id: str | None = None,
+    require_gate_b: bool = False,
 ) -> Path:
-    """写出统一组装后的结构化报告；Gate B 不阻断，落盘完成后封存版本。"""
+    """写出统一组装后的结构化报告，落盘完成后封存版本。"""
 
     workspace = paper_workspace(paper, output_root=output_root)
     path = workspace / "report.json"
-    write_report_artifact(workspace, path, report.model_dump(mode="json"), run_id=run_id)
-    finalize_report_inputs(workspace, run_id=run_id)
+    with report_commit(workspace, run_id, require_gate_b=require_gate_b):
+        write_report_artifact(workspace, path, report.model_dump(mode="json"), run_id=run_id)
+        finalize_report_inputs(workspace, run_id=run_id)
     return path
 
 

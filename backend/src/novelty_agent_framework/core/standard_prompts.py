@@ -243,6 +243,26 @@ class LoadSkillTool:
         """Call after compaction with the IDs of surviving results that contain bodies."""
         self._visible = {key: eid for key, eid in self._visible.items() if eid in event_ids}
 
+    def restore_visible(self, observations: Sequence[ResearcherToolObservation]) -> None:
+        """Recheck authenticated public history against the frozen package before marking any body visible."""
+        if self._visible or self._root is None:
+            raise ValueError("skill recovery requires a fresh bound catalog")
+        restored = LoadSkillTool()
+        restored._bind(self._root, self._packages)
+        for observation in observations:
+            if observation.tool_name != self.name or not observation.succeeded:
+                raise ValueError("expected a successful skill receipt")
+            args = self.args_schema.model_validate(observation.arguments)
+            event_id = observation.payload.get("event_id")
+            result = restored._read(args)
+            expected = {"name": args.name, "resource": args.resource, "event_id": event_id, **result}
+            if (not isinstance(event_id, str) or not event_id or "code" in result
+                    or observation.payload != expected):
+                raise ValueError("skill receipt differs from the current authorized package")
+            if "body" in result:
+                restored._visible[args.name, args.resource or "SKILL.md"] = event_id
+        self._visible = restored._visible
+
     def _read(self, args: SkillRequest) -> dict:
         package = self._packages.get(args.name)
         resource = args.resource or "SKILL.md"
@@ -341,8 +361,13 @@ def freeze_standard_prompt(
     catalog_xml = _xml(catalog) if packages else ""
     schema = _json(result_type.model_json_schema())
     tools = _json([asdict(item) for item in definitions])
+    common = shared.decode().strip()
+    # Planner emits only route fields. Their language, including purpose and
+    # reading criteria, is fixed by the task and validated by RouteDraftSet.
+    if role != "planner_routes":
+        common = with_chinese_explanations(common)
     system = "\n\n".join(part for part in (
-        with_chinese_explanations(shared.decode().strip()), template.template.system, catalog_xml, "# 结束对象\n" + schema,
+        common, template.template.system, catalog_xml, "# 结束对象\n" + schema,
     ) if part)
     manifest = {
         "role": role, "name": template.template.name, "version": template.template.version,

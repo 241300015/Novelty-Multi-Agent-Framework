@@ -18,6 +18,7 @@ from novelty_agent_framework.config.experiment import freeze_config, preflight_c
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", type=Path)
+    parser.add_argument("--agent-profile", type=Path)
     parser.add_argument("--isolated-config", action="store_true")
     parser.add_argument("--entrypoint", choices=("paper_input", "full_workflow", "full_workflow_resume", "single_task",
                                                 "standard_full_workflow", "web_pdf", "web_paper_input"),
@@ -25,7 +26,7 @@ def main() -> int:
     parser.add_argument("--paper-json", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    config = load_application_config(profile_path=args.profile,
+    config = load_application_config(profile_path=args.profile, agent_profile_path=args.agent_profile,
                                      environ={} if args.isolated_config else None)
     result = freeze_config(config, entrypoint=args.entrypoint, input_path=args.paper_json)
     active_roles, processing = entry_scope(args.entrypoint)

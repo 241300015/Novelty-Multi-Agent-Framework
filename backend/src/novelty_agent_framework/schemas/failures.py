@@ -13,7 +13,7 @@ from enum import StrEnum
 from types import MappingProxyType
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 
 class FailureCode(StrEnum):
@@ -57,6 +57,7 @@ class FailureCode(StrEnum):
     EVIDENCE_MISSING = "evidence.missing"
     REVIEW_MISSING_FEATURES = "review.missing_features"
     REVIEW_SUMMARY_FAILED = "review.summary_failed"
+    COORDINATOR_UNRESOLVED = "coordinator.unresolved"
     UNKNOWN = "execution.unknown"
 
     # Specific observed causes; legacy family codes remain readable.
@@ -278,6 +279,7 @@ FAILURE_CATALOG = MappingProxyType({
     FailureCode.EVIDENCE_MISSING: D("researcher", "coverage", (A.RESEARCH_GAP, A.STOP)),
     FailureCode.REVIEW_MISSING_FEATURES: D("reviewer", "semantic", (A.READ_ARTIFACT, A.FETCH_FULLTEXT, A.RESEARCH_GAP, A.STOP), effect="blocks_point"),
     FailureCode.REVIEW_SUMMARY_FAILED: D("reviewer", "contract", (A.RESUME_REVIEW, A.STOP), 1, effect="blocks_point"),
+    FailureCode.COORDINATOR_UNRESOLVED: D("coordinator", "coverage", (A.STOP,), effect="blocks_point"),
     FailureCode.UNKNOWN: D("runtime", "unknown", (A.MANUAL, A.STOP), effect="unknown"),
 })
 
@@ -589,6 +591,7 @@ _FAILURE_FAMILY_DESCRIPTIONS = {
     FailureCode.EVIDENCE_MISSING: '有效证据不足以满足当前门槛',
     FailureCode.REVIEW_MISSING_FEATURES: 'Reviewer 完成判定后仍有明确技术特征缺口',
     FailureCode.REVIEW_SUMMARY_FAILED: 'Reviewer 汇总输出未形成可持久化结果',
+    FailureCode.COORDINATOR_UNRESOLVED: 'Coordinator 明确说明当前授权范围内无法提出补检任务',
     FailureCode.UNKNOWN: '执行异常已被观测，但当前证据不足以分类',
 }
 FAILURE_DESCRIPTIONS = MappingProxyType({
@@ -605,6 +608,9 @@ def _failure_route(code: FailureCode) -> tuple[str, str, str, str]:
 
     value = code.value
     routes = (
+        ("coordinator.unresolved", "Coordinator explicitly declines to propose a task for an authorized point.",
+         "coordinator.plan_supplement", "StandardCoordinatorHarness / _decline",
+         "Stop this point for this trigger. Keep its evidence gap open and preserve other independent plans."),
         ("validator.", "A bound metadata query or identity comparison reports a concrete failure.",
          "validate_evidence", "DefaultEvidenceValidator.validate",
          "Record the concrete cause and block the affected Card; do not invent a falsity verdict or grant extra requests."),
@@ -676,12 +682,12 @@ FAILURE_CATALOG = MappingProxyType({
         stop_boundary=_failure_route(code)[3],
         implementation_status=(
             "not_implemented" if code == FailureCode.MODEL_USAGE_UNAVAILABLE
-            else "partial" if code not in FAILURE_FAMILIES
+            else "partial" if code not in FAILURE_FAMILIES and code != FailureCode.COORDINATOR_UNRESOLVED
             else "implemented"
         ),
         verification_status=(
             "not_verified" if code == FailureCode.MODEL_USAGE_UNAVAILABLE
-            else "integration_only" if code not in FAILURE_FAMILIES
+            else "integration_only" if code not in FAILURE_FAMILIES and code != FailureCode.COORDINATOR_UNRESOLVED
             else "automated"
         ),
     )
@@ -1029,6 +1035,20 @@ class RecoverySearchFact(FailureContract):
     candidate_count: int = Field(ge=0)
 
 
+class WithdrawalNote(FailureContract):
+    receipt_id: str
+    reason: str
+
+
+class ResearcherSelfReport(FailureContract):
+    """Attributed model statements. They grant no evidence, coverage or recovery rights."""
+    authority: Literal["researcher_self_report_only"] = "researcher_self_report_only"
+    scope_note: str
+    open_questions: list[str]
+    no_evidence_reason: str | None
+    withdraw: list[WithdrawalNote]
+
+
 class RecoveryAttempt(FailureContract):
     """Compact, observed history supplied to Coordinator and the next Planner."""
     point_id: str
@@ -1041,3 +1061,13 @@ class RecoveryAttempt(FailureContract):
     produced_card_count: int = Field(ge=0)
     failure_codes: list[FailureCode] = Field(default_factory=list)
     searches: list[RecoverySearchFact] = Field(default_factory=list)
+    researcher_self_report: ResearcherSelfReport | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize_attempt(self, handler):
+        # Field(exclude_if=...) is unavailable at our supported Pydantic minimum.
+        # Preserve already frozen legacy prompts and histories when no close exists.
+        value = handler(self)
+        if self.researcher_self_report is None:
+            value.pop("researcher_self_report", None)
+        return value

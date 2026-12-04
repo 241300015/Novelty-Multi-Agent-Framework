@@ -1,8 +1,10 @@
 """查新点提取：完整 digest 导览、持久化分段阅读和受控生成审核。"""
 from __future__ import annotations
 
+import asyncio
 import re
-from collections.abc import Sequence
+from collections.abc import Awaitable, Sequence
+from contextvars import ContextVar
 from typing import Any
 
 from backend.env import ModelCallOptions, ModelClient, ModelRegistry, PromptLibrary
@@ -72,7 +74,13 @@ class NoveltyPointExtractorAgent(NoveltyPointExtractor):
         temperature: float = 0.2,
         model_options: ModelCallOptions | None = None,
         harness_config: ExtractorHarnessConfig | dict | None = None,
+        execution_mode: str = "legacy",
+        standard=None,
     ) -> None:
+        if execution_mode not in {"legacy", "standard"}:
+            raise ValueError("unsupported point extractor execution mode")
+        self.execution_mode = execution_mode
+        self.standard = standard
         self.model_client = model_client
         self._prompts = prompts
         self._models = models
@@ -81,7 +89,13 @@ class NoveltyPointExtractorAgent(NoveltyPointExtractor):
         self.model_options = model_options or ModelCallOptions(temperature=temperature)
         self.harness_config = (harness_config if isinstance(harness_config, ExtractorHarnessConfig)
                                else ExtractorHarnessConfig(**(harness_config or {})))
-        self.last_trace: dict[str, Any] = {}
+        self._sync_trace: dict[str, Any] = {}
+        self._async_trace: ContextVar[dict[str, Any] | None] = ContextVar("extractor_trace", default=None)
+
+    @property
+    def last_trace(self) -> dict[str, Any]:
+        trace = self._async_trace.get()
+        return self._sync_trace if trace is None else trace
 
     def extract(
         self,
@@ -89,16 +103,47 @@ class NoveltyPointExtractorAgent(NoveltyPointExtractor):
         *,
         previous_brief: NoveltyBrief | None,
         attempt: int,
-    ) -> Sequence[NoveltyPoint]:
+    ) -> Sequence[NoveltyPoint] | Awaitable[Sequence[NoveltyPoint]]:
         # Resolve the model lazily so input integrity failures are recorded even
         # when no model client is configured. Every request still uses one client.
+        if self.execution_mode == "standard":
+            try:
+                asyncio.get_running_loop()
+            except RuntimeError:
+                pass
+            else:
+                return self._extract_async(digest)
+            self._sync_trace = {}
+            harness = self._standard_harness()
+            self._sync_trace = harness.trace
+            return harness.run(digest)
         harness = ExtractorHarness(self, config=self.harness_config,
             prompts=self._prompts, model_options=self.model_options)
-        self.last_trace = harness.trace
+        self._sync_trace = harness.trace
         return harness.run(digest)
+
+    def _standard_harness(self):
+        from ..core.standard_extractor import StandardExtractorHarness
+        return StandardExtractorHarness(
+            self, config=self.harness_config, prompts=self._prompts, model_options=self.model_options,
+            standard=self.standard, resolve_client=self._client,
+        )
+
+    async def _extract_async(self, digest):
+        # The outer workflow reads this trace in the same task, including on failure.
+        self._async_trace.set({})
+        harness = self._standard_harness()
+        self._async_trace.set(harness.trace)
+        return await harness.arun(digest)
 
     def complete(self, messages, *, options=None):
         return self._client().complete(messages, options=options)
+
+    async def acomplete(self, messages, *, options=None):
+        client = self._client()
+        if hasattr(client, "acomplete"):
+            return await client.acomplete(messages, options=options)
+        return await asyncio.to_thread(client.complete, messages, options=options)
 
     def _client(self) -> ModelClient:
         if self.model_client is not None:

@@ -14,7 +14,7 @@ from backend.env import ModelToolCall
 
 from ..core.reviewer_choices import ReviewerSelectionError
 from ..schemas import ResearcherToolObservation, ReviewStatus
-from ..schemas.domain import ReviewerSummaryDraft
+from ..core.reviewer_summary import assemble_summary, conflicts
 from ..schemas.reviewer_handoff import ReviewerSummaryNarrative, SummaryRecheckTarget
 
 
@@ -65,12 +65,7 @@ class ReviewerSummaryPolicy:
                         for i, action in enumerate(actions)}
 
     def _conflicts(self):
-        groups = {}
-        for cid in self.active:
-            for c in self.cards[cid]["review"]["feature_comparisons"]:
-                key = (c["work_id"], c["feature_id"])
-                groups.setdefault(key, set()).add((c["relation"], c["basis_type"], c["source_context"]))
-        return [{"work_id": w, "feature_id": f} for (w, f), values in groups.items() if len(values) > 1]
+        return conflicts(self.cards, self.active)
 
     def _menu(self):
         conflict = bool(self._conflicts())
@@ -192,15 +187,7 @@ class ReviewerSummaryPolicy:
         selected_status = ReviewStatus.INSUFFICIENT_EVIDENCE if self.force_insufficient else ReviewStatus.REVIEWED
         if narrative.status is not selected_status:
             raise ValueError(f"return the model-selected summary status: {selected_status.value}; do not change the selected outcome")
-        facts = {}
-        for field in ("feature_comparisons", "highly_relevant_works"):
-            entries = [entry for cid in self.active for entry in self.cards[cid]["review"][field]]
-            # Only byte-equivalent structured facts collapse. Never merge or
-            # pick between different judgments for the same Work/feature.
-            facts[field] = list({json.dumps(entry, sort_keys=True, ensure_ascii=False): deepcopy(entry)
-                                 for entry in entries}.values())
-        return ReviewerSummaryDraft(novelty_point_id=self.request.novelty_point.point_id,
-                                    **narrative.model_dump(), **facts)
+        return assemble_summary(self.request.novelty_point.point_id, self.cards, self.active, narrative)
 
     def comparison_origins(self, review):
         return [{"feature_id": f.feature_id, "work_id": f.work_id, "mode": "inherited",

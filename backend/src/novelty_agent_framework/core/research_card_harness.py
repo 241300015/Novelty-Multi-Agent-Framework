@@ -5,101 +5,24 @@ spans; model outputs contain neither copied quotes nor provenance coordinates.
 """
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import dataclass, field, replace
 import hashlib
 import json
-import re
 import uuid
 
 from pydantic import ValidationError
 from backend.env import ChatMessage, ModelCallBudgetExceeded, ModelCallOptions
 
-from ..schemas import EvidenceCardBuilderResult, EvidenceCardDraft, EvidenceQuoteDraft, ResearchFinishDraft
-from ..schemas.domain import SearchStrategy
-from ..schemas.references import ArtifactNamespace, SearchExecutionStatus, SourceKind
+from ..schemas import EvidenceCardBuilderResult, EvidenceQuoteDraft
+from ..schemas.references import ArtifactNamespace
 from ..schemas.research_tools import ResearchCardSelectionDraft
 from ..schemas.failures import FailureCode as C, CodedFailure, FailureScope, make_failure
 from ..tools.evidence_card_builder import BoundQuote
+from .evidence_bindings import (
+    bind_selection, original_spans, project_search_route, retrieved_routes, span_coordinates, work_route_context,
+)
 from .failure_classification import model_failure_code, output_failure_code
 from .runtime_artifacts import current_runtime_artifacts
-
-
-def project_search_route(strategy: SearchStrategy) -> dict:
-    return {
-        "level": strategy.level,
-        "expression": strategy.expression,
-        "description": strategy.description,
-        "verify_on_read": strategy.verify_on_read,
-    }
-
-
-def _retrieved_routes(request, executions):
-    """Index executed route identity by actual, source-scoped result record."""
-    route_counts = Counter(
-        (strategy.strategy_id, strategy.level) for strategy in request.search_plan.strategies
-    )
-    routes = {}
-    for execution in executions:
-        parameters = execution.parameters
-        if (
-            execution.run_id != request.run_id
-            or parameters.get("task_id", request.research_task.task_id) != request.research_task.task_id
-            or parameters.get("novelty_point_id", request.novelty_point.point_id) != request.novelty_point.point_id
-            or execution.status not in {SearchExecutionStatus.SUCCEEDED, SearchExecutionStatus.PARTIAL}
-        ):
-            continue
-        strategy_id = parameters.get("strategy_id")
-        level = parameters.get("level")
-        if not isinstance(strategy_id, str) or not isinstance(level, str):
-            continue
-        base_strategy = parameters.get("base_strategy")
-        if parameters.get("variant_id") == strategy_id and isinstance(base_strategy, str):
-            strategy_id = base_strategy
-        key = (strategy_id, level)
-        if route_counts[key] != 1:
-            continue
-        for result in execution.results:
-            routes.setdefault((execution.source_id, result.source_record_id), set()).add(key)
-    return routes
-
-
-def _work_route_context(plan, records, work_id, retrieved_routes):
-    bound_routes = set()
-    for record in records:
-        if record.work_id == work_id and record.source_kind == SourceKind.STRUCTURED_DATABASE:
-            bound_routes.update(retrieved_routes.get((record.source_id, record.source_record_id), ()))
-    return {
-        "scope": "work_bound" if bound_routes else "task_reference",
-        "routes": [
-            project_search_route(strategy) for strategy in plan.strategies
-            if not bound_routes or (strategy.strategy_id, strategy.level) in bound_routes
-        ],
-    }
-
-
-def original_spans(text, *, max_chars=800):
-    """Partition paragraphs into bounded, exact slices; never normalize their text."""
-    if max_chars < 1:
-        raise ValueError("span length must be positive")
-    for match in re.finditer(r"\S[\s\S]*?(?=\n[ \t]*\n|\Z)", text):
-        start, end = match.span()
-        while end > start and text[end-1].isspace():
-            end -= 1
-        while start < end:
-            stop = min(start + max_chars, end)
-            if stop < end:
-                boundaries = [m.end() for m in re.finditer(r"\s+", text[start:stop])]
-                if boundaries and boundaries[-1] >= max_chars // 2:
-                    stop = start + boundaries[-1]
-            trimmed = stop
-            while trimmed > start and text[trimmed-1].isspace():
-                trimmed -= 1
-            if trimmed > start:
-                yield start, trimmed
-            start = stop
-            while start < end and text[start].isspace():
-                start += 1
 
 
 def selection_schema(options):
@@ -134,7 +57,7 @@ class ResearchCardHarness:
 
     async def run(self, request, reads, *, search_executions=(), stop_reason=None, model_budget_exhausted=False):
         result = CardGenerationResult()
-        retrieved_routes = _retrieved_routes(request, search_executions)
+        routes_by_record = retrieved_routes(request, search_executions)
         groups = {}
         # Catalogs are per invocation, including retries of the same Task/Work.
         invocation = uuid.uuid4().hex[:16]
@@ -166,8 +89,8 @@ class ResearchCardHarness:
                 if 'route_context' not in group['audit']:
                     records = (indexes[read.namespace].records.values()
                                if read.namespace == ArtifactNamespace.RESEARCH_REFERENCE else ())
-                    group['audit']['route_context'] = _work_route_context(
-                        request.search_plan, records, read.work_id, retrieved_routes,
+                    group['audit']['route_context'] = work_route_context(
+                        request.search_plan, records, read.work_id, routes_by_record,
                     )
                 for start, end in original_spans(read.text):
                     binding = BoundQuote(read, start, end)
@@ -177,11 +100,7 @@ class ResearchCardHarness:
                     if option in group['options']:
                         continue
                     group['options'][option] = binding
-                    group['audit']['options'][option] = {
-                        'read_id':read.read_id, 'artifact_id':read.artifact_id, 'sha256':read.sha256,
-                        'source_record_id':artifact.source_record_id,
-                        'char_start':read.char_start + start, 'char_end':read.char_start + end,
-                        'text_sha256':hashlib.sha256(binding.text.encode()).hexdigest()}
+                    group['audit']['options'][option] = span_coordinates(binding, artifact.source_record_id)
             except Exception as exc:
                 code = getattr(exc, 'code', C.READER_VERIFICATION_FAILED)
                 group['audit']['excluded_reads'].append({'read_id':read.read_id,
@@ -292,12 +211,8 @@ class ResearchCardHarness:
                 built = EvidenceCardBuilderResult(warnings=[f"No Card for {group['title']}: {draft.no_evidence_reason}"])
             else:
                 selections = draft.card.quote_selections
-                spans = [options[item.option_id] for item in selections]
-                card = EvidenceCardDraft(**draft.card.model_dump(exclude={'quote_selections'}), quotes=[
-                    EvidenceQuoteDraft(quote=span.text, interpretation=item.interpretation, confidence=item.confidence)
-                    for item, span in zip(selections, spans, strict=True)])
-                built = self.builder.build(ResearchFinishDraft(cards=[card]), scope=request,
-                    read_results=group['reads'], selected_quotes=spans)
+                finish, spans = bind_selection(draft.card, options)
+                built = self.builder.build(finish, scope=request, read_results=group['reads'], selected_quotes=spans)
                 if not built.rejections:
                     built.evidence = [e.model_copy(update={'provenance':{**e.provenance,
                         'quotation_option_id':item.option_id}})

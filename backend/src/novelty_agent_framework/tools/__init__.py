@@ -6,6 +6,7 @@ live under :mod:`novelty_agent_framework.tools.database_search`.
 
 from .browser import BrowserTool
 from .browser_backend import BrowserBackend, BrowserFetchResult, PlaywrightBrowserBackend
+from .http_browser import HttpBrowserBackend
 from .browser_runtime import (
     BrowserDependencyError,
     BrowserNetworkSettings,
@@ -46,6 +47,7 @@ __all__ = [
     "ChromiumRuntimeSettings",
     "DatabaseSearchTool",
     "EvidenceCardBuilder",
+    "HttpBrowserBackend",
     "MarkdownRenderer",
     "PlaywrightBrowserBackend",
     "ReaderTool",

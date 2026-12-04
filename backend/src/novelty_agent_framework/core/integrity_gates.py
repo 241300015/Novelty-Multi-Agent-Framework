@@ -693,9 +693,12 @@ def validate_report_integrity(
     evidence: Sequence[Evidence] = (),
     reference_store: ReferenceStore | None = None,
     card_reviews: Sequence[dict] | None = None,
+    target_paper=None,
 ) -> ReportIntegrityResult:
     """Check point, card, and authoritative Reviewer closure."""
     from .report_adoption import card_available_for_report, review_report_state
+    from .publication_timing import cutoff_from_paper, publication_notes
+    from .reviewer_publication import ReviewDates
 
     expected = Counter(point.point_id for point in novelty_points)
     actual = Counter(item.novelty_point_id for item in report.conclusions)
@@ -758,6 +761,19 @@ def validate_report_integrity(
             mismatches.append("incomplete_reason")
         if conclusion.summary_harness_state != review.summary_harness_state:
             mismatches.append("summary_harness_state")
+        try:
+            if not set(publication_notes(review)).issubset(report.limitations):
+                mismatches.append("publication_limits")
+            state = review.summary_harness_state
+            if target_paper is not None and state.get("execution_mode") == "standard" and state.get("stage") == "complete":
+                if target_paper.paper_id != report.paper_id:
+                    raise ValueError("different publication target")
+                dates = ReviewDates(report.paper_id, cutoff_from_paper(target_paper),
+                                    root=getattr(reference_store, "output_root", None))
+                point = next(p for p in novelty_points if p.point_id == point_id)
+                dates.verify_review(review, point, evidence)
+        except (AttributeError, KeyError, OSError, TypeError, ValueError):
+            mismatches.append("publication_timing")
         if conclusion.report_disposition != review.report_disposition:
             mismatches.append("report_disposition")
         if mismatches:

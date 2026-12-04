@@ -2,13 +2,22 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_serializer, model_validator
+from .agent_modes import ExecutionMode, StandardOptions, validate_modes
 
 
 class ConfigModel(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+
+
+class HostedTextEstimateSettings(ConfigModel):
+    model_config = ConfigDict(strict=True, str_strip_whitespace=True)
+    source: str = Field(min_length=1)
+    error_upper_bound_tokens: int = Field(ge=0)
+    margin_tokens: int = Field(ge=1)
 
 
 class ContextAdmissionSettings(ConfigModel):
@@ -18,6 +27,14 @@ class ContextAdmissionSettings(ConfigModel):
     on_unavailable: Literal["allow", "reject"] = "reject"
     timeout_seconds: float = Field(default=5.0, gt=0, le=60)
     tokenize_path: str = Field(default="/tokenize", min_length=1)
+    hosted_text_estimate: HostedTextEstimateSettings | None = None
+
+    @model_serializer(mode="wrap")
+    def _snapshot(self, handler):
+        data = handler(self)
+        if self.hosted_text_estimate is None:
+            data.pop("hosted_text_estimate", None)
+        return data
 
     @model_validator(mode="after")
     def same_origin_tokenize_path(self):
@@ -29,6 +46,62 @@ class ContextAdmissionSettings(ConfigModel):
         return self
 
 
+class ChatEvidence(ConfigModel):
+    """One tested deployment. The shipped transport supports public history only."""
+
+    model_config = ConfigDict(strict=True, str_strip_whitespace=True)
+    provider: str = Field(min_length=1)
+    endpoint: str = Field(min_length=1)
+    api_family: Literal["chat/completions"] = "chat/completions"
+    model: str = Field(min_length=1)
+    revision: str | None = Field(default=None, min_length=1)
+    service_version: str | None = None
+    template_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    parser_version: str | None = None
+    tested_on: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    source: str = Field(min_length=1)
+    history_rule: Literal["public"]
+    multi_call: bool | None = None
+    thinking_options: list[str] = Field(default_factory=list)
+    interleaved: bool | None = None
+    prefix_bound: bool | None = None
+    prefix_rewrite_source: str | None = Field(default=None, min_length=1)
+    legal_status_slot: Literal["tool_tail"] | None = None
+    status_replace: bool | None = None
+    user_followup: bool | None = None
+    context_edit: bool | None = None
+    cache_usage: bool | None = None
+
+    @property
+    def allows_prefix_rewrite(self) -> bool:
+        return self.prefix_bound is False and bool(self.prefix_rewrite_source)
+
+    @model_serializer(mode="wrap")
+    def _snapshot(self, handler):
+        data = handler(self)
+        if self.prefix_rewrite_source is None:
+            data.pop("prefix_rewrite_source", None)
+        return data
+
+    @field_validator("tested_on")
+    @classmethod
+    def valid_date(cls, value):
+        from datetime import date
+
+        return date.fromisoformat(value).isoformat()
+
+    @field_validator("endpoint")
+    @classmethod
+    def public_endpoint(cls, value):
+        from urllib.parse import urlsplit
+
+        parts = urlsplit(value)
+        if (parts.scheme not in {"http", "https"} or not parts.hostname
+                or parts.username is not None or parts.query or parts.fragment):
+            raise ValueError("Chat evidence needs the public deployment address")
+        return value
+
+
 class ModelCapabilities(ConfigModel):
     """Explicit deployment declarations; null means unverified, never inferred."""
 
@@ -37,6 +110,14 @@ class ModelCapabilities(ConfigModel):
     vision: bool | None = None
     tool_choices: list[str] = Field(default_factory=list)
     evidence: dict[str, str] = Field(default_factory=dict)
+    chat: ChatEvidence | None = None
+
+    @model_serializer(mode="wrap")
+    def _snapshot(self, handler):
+        data = handler(self)
+        if self.chat is None:
+            data.pop("chat", None)  # Keep existing legacy snapshots stable.
+        return data
 
 
 class ModelProfileConfig(ConfigModel):
@@ -119,7 +200,7 @@ class WebSearchConfig(ConfigModel):
 
 
 class BrowserConfig(ConfigModel):
-    backend: Literal["playwright"]
+    backend: Literal["playwright", "http"]
     # 与 web_search 同理：运行环境未安装浏览器运行库时该工具必然失败，却照样
     # 消耗模型预算（实测每轮白扔 2 次调用）。需要时显式打开并安装 playwright。
     enabled: bool = True
@@ -153,6 +234,8 @@ class ResearcherToolsConfig(ConfigModel):
 
 
 class ResearcherConfig(ConfigModel):
+    execution_mode: ExecutionMode = "legacy"
+    standard: StandardOptions = Field(default_factory=StandardOptions)
     version: int = Field(ge=1)
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)
@@ -172,6 +255,8 @@ class SearchPlannerLimitsConfig(ConfigModel):
 
 
 class SearchPlannerConfig(ConfigModel):
+    execution_mode: ExecutionMode = "legacy"
+    standard: StandardOptions = Field(default_factory=StandardOptions)
     version: int = Field(ge=1)
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)
@@ -198,6 +283,8 @@ class SearchPlannerConfig(ConfigModel):
 
 
 class ReviewerConfig(ConfigModel):
+    execution_mode: ExecutionMode = "legacy"
+    standard: StandardOptions = Field(default_factory=StandardOptions)
     version: int = Field(ge=1)
     enabled: bool = True
     controlled_reading: bool = True
@@ -229,6 +316,8 @@ class CoordinatorPromptConfig(ConfigModel):
 
 
 class CoordinatorConfig(RoleAgentConfig):
+    execution_mode: ExecutionMode = "legacy"
+    standard: StandardOptions = Field(default_factory=StandardOptions)
     prompt_names: CoordinatorPromptConfig = Field(default_factory=CoordinatorPromptConfig)
 
 
@@ -246,6 +335,8 @@ class ExtractorControlConfig(ConfigModel):
 
 
 class PointExtractorConfig(ConfigModel):
+    execution_mode: ExecutionMode = "legacy"
+    standard: StandardOptions = Field(default_factory=StandardOptions)
     version: int = Field(ge=1)
     model: ModelInvocationConfig
     harness: ExtractorControlConfig = Field(default_factory=ExtractorControlConfig)
@@ -279,13 +370,23 @@ class WorkflowConfig(ConfigModel):
         return validate_metadata_sources(sources)
 
 
+ProviderTotals = dict[Annotated[str, Field(pattern=r"^\S+$")], Annotated[int, Field(gt=0, strict=True)]]
+
+
 class RuntimeDebugSettingsConfig(ConfigModel):
     enabled: bool = True
     trajectory: Literal["off", "metadata", "approved"] = "off"
+    public_resume_ttl_seconds: int | None = Field(default=None, gt=0, strict=True)
     output_root: str = "outputs"
     archive_root: str = "docs/experiments/runtime"
     max_inline_bytes: int = Field(default=256_000, gt=0)
     max_physical_provider_requests: int = Field(default=48, gt=0)
+    max_run_provider_requests: int | None = Field(default=None, gt=0, strict=True)
+    max_run_model_tokens: int | None = Field(default=None, gt=0, strict=True)
+    max_run_model_cost_rmb: Decimal | None = Field(default=None, gt=0, allow_inf_nan=False)
+    max_run_seconds: float | None = Field(default=None, gt=0, strict=True, allow_inf_nan=False)
+    provider_totals_by_stage: ProviderTotals = Field(default_factory=dict)
+    provider_totals_by_source: ProviderTotals = Field(default_factory=dict)
     provider_request_limits_by_stage: dict[
         Annotated[str, Field(min_length=1, pattern=r"^\S+$")],
         Annotated[int, Field(gt=0, strict=True)],
@@ -345,4 +446,5 @@ class ApplicationConfig(ConfigModel):
                 unknown[f"processing.{key}"] = alias
         if unknown:
             raise ValueError(f"unknown model aliases: {unknown}")
+        validate_modes(self)
         return self

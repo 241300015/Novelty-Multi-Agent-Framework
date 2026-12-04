@@ -101,13 +101,25 @@ def _limits(config: ApplicationConfig, entrypoint: str, roles: set[str],
         },
         "max_model_calls": limit(debug.max_model_calls, "active_runtime_manager",
                                  "RuntimeArtifactManager.record_model_call" if manager else None),
+        **{name: limit(value, "active_runtime_manager", "RuntimeArtifactManager" if manager else None)
+           for name, value in (
+               ("max_run_model_tokens", debug.max_run_model_tokens),
+               ("max_run_model_cost_rmb", str(debug.max_run_model_cost_rmb)
+                if debug.max_run_model_cost_rmb is not None else None),
+               ("max_run_seconds", debug.max_run_seconds),
+           ) if value is not None},
         "provider_default": limit(debug.max_physical_provider_requests,
                                   "stage_invocation_task", physical),
         "provider_stages": {
             name: limit(value, "stage_invocation_task", physical if name in provider_stages else None)
             for name, value in debug.provider_request_limits_by_stage.items()
         },
-        "all_physical_requests": limit(None, "whole_run", None),
+        "all_physical_requests": limit(debug.max_run_provider_requests, "whole_run",
+                                       physical if debug.max_run_provider_requests is not None else None),
+        "provider_totals_by_stage": {name: limit(value, "stage_across_run", physical if name in provider_stages else None)
+                                     for name, value in debug.provider_totals_by_stage.items()},
+        "provider_totals_by_source": {name: limit(value, "provider_across_run", physical)
+                                      for name, value in debug.provider_totals_by_source.items()},
         "model_budget_rmb": limit(cap, "web_run_reservations", ledger),
         "model_max_attempts": limit(attempts, "web_run_reservations",
                                     ledger if attempts is not None else None),
@@ -119,9 +131,22 @@ def execution_audit(config: ApplicationConfig, *, entrypoint: str,
                     include_processing: bool | None = None,
                     runtime_controls: Mapping[str, Any] | None = None) -> dict[str, Any]:
     active_roles, include_processing = entry_scope(entrypoint, active_roles, include_processing)
-    roles = {name: _target(config, role.model.alias)
+    roles = {name: {**_target(config, role.model.alias), "execution_mode": role.execution_mode}
              for name, role in enabled_roles(config).items()
              if active_roles is None or name in active_roles}
+    debug = config.project.runtime_debug
+    metered = (entrypoint in GRAPH_ENTRIES or entrypoint == "single_task") and (
+        debug.max_run_model_tokens is not None or debug.max_run_model_cost_rmb is not None
+    )
+    for target in roles.values():
+        if target["execution_mode"] == "standard" or metered:
+            admission = config.models[target["alias"]].context_admission
+            target["context_admission"] = "enforce"
+            target["on_unavailable"] = "reject"
+            target["context_counter"] = (
+                "hosted_text_estimate" if admission.counter == "none" and admission.hosted_text_estimate
+                else admission.counter
+            )
     if entrypoint == "full_workflow_resume" and "point_extractor" in roles:
         # The factory still builds and checks this client. The experiment
         # replaces it only after loading and validating its saved points.
@@ -140,6 +165,11 @@ def execution_audit(config: ApplicationConfig, *, entrypoint: str,
         names = ["reference_search", "database_search"]
         names.extend(name for name in ("web_search", "browser") if getattr(tools, name).enabled)
         names.append("reader")
+        if config.researcher.execution_mode == "standard":
+            names.extend(["submit_evidence", "load_skill"])
+            if config.researcher.standard.todos_enabled:
+                names.extend(["rewrite_todo_list", "update_todo_status"])
+            names.sort()
         registry = {
             "tools": names,
             "sources": [name for name, source in tools.database_search.providers.items()

@@ -5,6 +5,7 @@ import asyncio
 import hashlib
 import json
 import re
+import time
 import uuid
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -18,6 +19,7 @@ from ..schemas import NoveltyPointReview, NoveltyPointReviewRequest, StrictModel
 from ..schemas.domain import parse_card_review
 from ..schemas.failures import FailureCode, FailureEvent, FailureScope, make_failure
 from ..core.integrity_gates import validate_card_integrity
+from ..core.runtime_artifacts import current_runtime_artifacts
 
 
 def canonical(value):
@@ -137,10 +139,34 @@ def _configuration(reviewer):
     # New card-only controls do not affect recovery of already frozen card facts.
     # Outcome selection changes the summary wire even when prompts are frozen.
     summary_config = {key: value for key, value in asdict(reviewer.config).items()
-                      if key not in {'controlled_reading', 'support_prompt_name'}}
+                      if key not in {'controlled_reading', 'support_prompt_name', 'execution_mode', 'standard'}}
+    if reviewer.config.execution_mode == 'standard':
+        from .reviewer_standard import freeze_manifests
+        manifests = freeze_manifests(reviewer)
+        summary_config['standard'] = reviewer.config.standard.model_dump(mode='json')
+        if options:
+            selected['extra_body_sha256'] = digest(options.extra_body)
+            selected['sampling_sha256'] = digest({'top_p': options.top_p, 'stop': options.stop})
+        if profile:
+            identity['supported_params'] = sorted(getattr(profile, 'supported_params', ()))
+            identity['chat_sha256'] = digest(getattr(profile, 'chat', None))
+            admission = getattr(profile, 'context_admission', None)
+            identity['admission_sha256'] = digest(asdict(admission) if admission is not None else None)
+        return {'reviewer': summary_config, 'model_options': selected, 'model_identity': identity,
+                'summary_contract_version': 'standard_adoption_v1',
+                'card_manifest': manifests['reviewer_card'], 'summary_manifest': manifests['reviewer_summary']}
+    # Preserve the exact old key set for checkpoints written before execution_mode existed.
     return {'reviewer': summary_config, 'model_options': selected, 'model_identity':identity,
             'summary_contract_version': 'selected_outcome_v1',
             'summary_prompt_sha256': hashlib.sha256(reviewer._summary_checkpoint_prompt().encode()).hexdigest()}
+
+
+def _budget_owner(runtime):
+    # Reopening a different manager would silently replenish run-wide limits.
+    if runtime is None:
+        return None
+    return {'paper_id': runtime.paper_id, 'run_id': runtime.run_id,
+            'started_at': runtime.started_at.isoformat()}
 
 
 class ReviewerSummaryCheckpoint:
@@ -159,11 +185,18 @@ class ReviewerSummaryCheckpoint:
         session = cls(request, output_root=output_root, run_id=run_id, checkpoint_id=uuid.uuid4().hex)
         rows = _rows(session.request, rows)
         sources = _source_snapshot(session.request, rows, output_root)
-        payload = {'schema_version': 1, 'checkpoint_id': session.checkpoint_id,
+        standard = reviewer.config.execution_mode == 'standard'
+        payload = {'schema_version': 2 if standard else 1, 'checkpoint_id': session.checkpoint_id,
             **session.identity, 'card_results': rows, 'source_snapshot': sources,
             'configuration': _configuration(reviewer),
             'summary_input_date': reviewer.config.summary_input_date or datetime.now(timezone.utc).date().isoformat(),
             'max_recovery_attempts': 1}
+        if standard:
+            runtime = current_runtime_artifacts()
+            payload.update(permission_version='card_feature_evidence_v1',
+                budget_owner=_budget_owner(runtime),
+                expires_at=time.time() + reviewer.config.summary_timeout_seconds,
+                recovery='summary_only', last_seq=runtime.trajectory_last_seq if runtime is not None else None)
         payload['content_sha256'] = digest(payload)
         session.directory.mkdir(parents=True, exist_ok=False)
         _atomic_write_json(session.path, payload)
@@ -175,8 +208,12 @@ class ReviewerSummaryCheckpoint:
         session = cls(request, output_root=output_root, run_id=run_id, checkpoint_id=checkpoint_id)
         payload = json.loads(session.path.read_text(encoding='utf-8'))
         checksum = payload.pop('content_sha256', None)
-        if checksum != digest(payload) or payload.get('schema_version') != 1:
+        standard = reviewer.config.execution_mode == 'standard'
+        if checksum != digest(payload) or payload.get('schema_version') != (2 if standard else 1):
             raise ValueError('summary checkpoint content hash/schema mismatch')
+        if standard and (payload.get('permission_version') != 'card_feature_evidence_v1'
+                         or payload.get('recovery') != 'summary_only'):
+            raise ValueError('summary checkpoint permission or recovery contract mismatch')
         if payload.get('checkpoint_id') != checkpoint_id or any(payload.get(key) != value for key,value in session.identity.items()):
             raise ValueError('summary checkpoint request/run scope mismatch')
         if payload.get('configuration') != _configuration(reviewer):
@@ -188,20 +225,61 @@ class ReviewerSummaryCheckpoint:
         session.payload = payload
         return session
 
+    def _previous_budget(self, prior):
+        """A recovery starts a fresh summary context under the remaining original limits."""
+        if not prior.is_file() or not (prior.parent / 'state.json').is_file():
+            raise ValueError('no reconciled initial summary result')
+        state = json.loads((prior.parent / 'state.json').read_text(encoding='utf-8'))
+        value = json.loads(prior.read_text(encoding='utf-8'))
+        if (state.get('status') != 'failed' or state.get('attempt_id') != 'initial'
+                or state.get('checkpoint_sha256') != self.payload['content_sha256']
+                or state.get('result_sha256') != digest(value)):
+            raise ValueError('unverified summary attempt or budget')
+        previous = ReviewSummaryAttempt.model_validate(value)
+        usage = previous.review.summary_harness_state
+        if (previous.checkpoint_id != self.checkpoint_id or previous.attempt_id != 'initial' or not previous.durable
+                or previous.partial_card_results != self.payload['card_results']
+                or previous.status != 'failed' or usage.get('stage') != 'incomplete'
+                or usage.get('execution_mode') != 'standard' or not usage.get('stop_reason')
+                or usage.get('stop_reason') in {'record_failed', 'dispatch_unresolved'}):
+            raise ValueError('no recoverable summary boundary')
+        if not isinstance(usage.get('tool_counts'), dict):
+            raise ValueError('missing summary tool budget')
+        counts = [usage.get('model_calls_used'), usage.get('read_chars'), *usage['tool_counts'].values()]
+        if any(type(n) is not int or n < 0 for n in counts):
+            raise ValueError('invalid summary budget')
+        return usage
+
     async def attempt(self, reviewer, *, recovery=False):
         # Exclusive directory reservation prevents concurrent retries and snapshot overwrite.
         attempt_id = 'recovery-1' if recovery else 'initial'
         prior = self.directory / 'initial' / 'result.json'
         if recovery and prior.exists() and json.loads(prior.read_text()).get('status') == 'completed':
             raise ValueError('summary already completed; recovery cannot resample a valid result')
+        standard = self.payload['schema_version'] == 2
+        if standard != (reviewer.config.execution_mode == 'standard'):
+            raise ValueError('summary checkpoint execution mode changed')
+        kwargs = {'_input_date': self.payload['summary_input_date']}
+        if standard:
+            runtime = current_runtime_artifacts()
+            if self.payload.get('budget_owner', {}) != _budget_owner(runtime):
+                raise ValueError('cannot verify the original run-wide summary budget')
+            seq = self.payload['last_seq']
+            if seq is not None and (runtime.trajectory_last_seq is None or runtime.trajectory_last_seq < seq):
+                raise ValueError('original summary trajectory is unavailable')
+            if self.payload['configuration'] != _configuration(reviewer):
+                raise ValueError('summary checkpoint configuration changed')
+            kwargs.update(_expected_manifest=self.payload['configuration']['summary_manifest'],
+                          _source_snapshot=self.payload['source_snapshot'],
+                          _expires_at=self.payload['expires_at'],
+                          _prior=self._previous_budget(prior) if recovery else None)
         attempt_dir = self.directory / attempt_id
         attempt_dir.mkdir(exist_ok=False)
         rows = self.payload['card_results']
         _atomic_write_json(attempt_dir / 'state.json', {'status':'running',
             'checkpoint_sha256':self.payload['content_sha256'], 'attempt_id':attempt_id})
         try:
-            review = await reviewer.summarize_reviews(self.request, rows,
-                _input_date=self.payload['summary_input_date'])
+            review = await reviewer.summarize_reviews(self.request, rows, **kwargs)
         except BaseException as exc:
             # Cancellation must propagate; recording it cannot erase card results.
             try:
@@ -212,12 +290,17 @@ class ReviewerSummaryCheckpoint:
                 pass
             raise
         failed = review.incomplete_reason in {'technical_error', 'budget_exhausted'}
+        if standard and review.summary_harness_state.get('stage') == 'complete':
+            # A valid disposition may still report limits inherited from an unfinished card.
+            failed = False
         result = ReviewSummaryAttempt(checkpoint_id=self.checkpoint_id, attempt_id=attempt_id,
             status='failed' if failed else 'completed', durable=True, review=review,
             partial_card_results=rows, execution_issues=review.execution_issues)
         try:
-            _atomic_write_json(attempt_dir / 'result.json', result.model_dump(mode='json'))
+            value = result.model_dump(mode='json')
+            _atomic_write_json(attempt_dir / 'result.json', value)
             _atomic_write_json(attempt_dir / 'state.json', {'status':result.status,
+                **({'result_sha256': digest(value)} if standard else {}),
                 'checkpoint_sha256':self.payload['content_sha256'], 'attempt_id':attempt_id})
         except OSError:
             issue = make_failure(FailureCode.SUMMARY_RESULT_WRITE,

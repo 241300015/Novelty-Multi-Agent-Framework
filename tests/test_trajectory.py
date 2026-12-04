@@ -26,6 +26,36 @@ def read(directory: Path, **kwargs):
     return list(replay(directory, **RUN, **kwargs))
 
 
+@pytest.mark.parametrize("change", ["expires", "revoked", "expires_during_read"])
+def test_suspended_replay_rechecks_continuation_authority(tmp_path, monkeypatch, change):
+    clock = [10]
+    monkeypatch.setattr(trajectory.time, "time", lambda: clock[0])
+    log = journal(tmp_path)
+    first = log.append("run.started", scope={}, payload={})
+    log.append("research.continuation", scope={}, parents=[first["event_id"]], operation_id="grant",
+               payload={"cursor": 42}, metrics={"authorized_at": 5, "expires_at": 15})
+    log.close()
+    stream = replay(tmp_path, **RUN, continuation_binding="grant")
+    assert next(stream)["kind"] == "run.started"
+    if change == "revoked":
+        head = json.loads((tmp_path / "events.head").read_bytes())
+        trajectory.dispose_continuations(tmp_path, **RUN, expected_head=head["sha256"])
+    elif change == "expires":
+        clock[0] = 15
+    original = trajectory._object
+
+    def check(*args):
+        assert change == "expires_during_read", "opened an object after access ended"
+        result = original(*args)
+        clock[0] = 15
+        return result
+
+    monkeypatch.setattr(trajectory, "_object", check)
+    denied = next(stream)
+    assert not denied["replayable"] and denied["payload_ref"] is None and denied["payload"] is None
+    assert denied["gap_reason"] == "continuation_access_required"
+
+
 def test_replay_preserves_wire_order_and_nested_unicode_without_resending(tmp_path):
     log = journal(tmp_path)
     payload = {"model": "synthetic", "messages": [{"role": "user", "content": "原文"}]}

@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from copy import deepcopy
 
 from .report_wording import incomplete_review_summary
+from .publication_timing import publication_notes
 from .report_adoption import card_available_for_report, review_report_state, report_evidence_cards
 
 from ..schemas import (
@@ -52,6 +53,7 @@ def assemble_report_from_draft(
     for point in novelty_points:
         review = reviews_by_id[point.point_id]
         narrative = narrative_by_id[point.point_id]
+        limitations.extend(publication_notes(review))
         _validate_card_groups(narrative, cards_by_id)
         _validate_adoption(narrative, review)
         values = {
@@ -244,6 +246,10 @@ def bind_reviews_to_report(
         conclusions.append(NoveltyConclusion.model_validate(values))
     values = draft.model_dump(mode="python")
     values["conclusions"] = conclusions
+    for review in novelty_reviews:
+        for note in publication_notes(review):
+            if note not in values["limitations"]:
+                values["limitations"].append(note)
     return NoveltyReport.model_validate(values)
 
 

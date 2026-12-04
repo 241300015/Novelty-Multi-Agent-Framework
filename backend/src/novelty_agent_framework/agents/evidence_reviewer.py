@@ -14,7 +14,7 @@ import time
 from datetime import date, datetime, timezone
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
-from typing import Any
+from typing import Any, Literal, TYPE_CHECKING
 
 from pydantic import ValidationError
 
@@ -158,6 +158,10 @@ _SUMMARY_CONTRACT = (
 )
 
 
+if TYPE_CHECKING:
+    from ..config.agent_modes import StandardOptions
+
+
 @dataclass(frozen=True)
 class EvidenceReviewerConfig:
     """Reviewer 运行配置。"""
@@ -179,8 +183,21 @@ class EvidenceReviewerConfig:
     summary_max_calls: int = 6
     summary_max_rechecks: int = 2
     summary_max_recheck_chars: int = 32_000
+    execution_mode: Literal["legacy", "standard"] = "legacy"
+    standard: StandardOptions | None = None
 
     def __post_init__(self) -> None:
+        if self.execution_mode not in {"legacy", "standard"}:
+            raise ValueError("unknown Reviewer execution_mode")
+        if self.execution_mode == "standard":
+            # Import lazily because the config package also exports the role factory.
+            from ..config.agent_modes import StandardOptions
+            options = StandardOptions.model_validate(self.standard if self.standard is not None else {})
+            if options.todos_enabled:
+                raise ValueError("Reviewer does not expose TODO tools")
+            object.__setattr__(self, "standard", options)
+        elif self.standard is not None:
+            raise ValueError("legacy Reviewer does not use standard options")
         if not 0.0 <= self.temperature <= 2.0:
             raise ValueError("temperature 必须位于 0 到 2 之间")
         if self.max_cards_per_call < 1:
@@ -232,6 +249,11 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
         self.config = config or EvidenceReviewerConfig()
         self.model_options = model_options
         self.tools = tool_registry or ResearcherToolRegistry()
+        if self.config.execution_mode == "standard":
+            from .reviewer_standard import freeze_manifests
+            self.harness = None
+            self._review_manifests = freeze_manifests(self)
+            return
         self.harness = ToolCallHarness(
             self._client(),
             self.tools,
@@ -252,6 +274,11 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
     ) -> Any:
         """评审一个查新点；旧的 cards 调用形状仅保留迁移兼容。"""
 
+        if self.config.execution_mode == "standard":
+            if not isinstance(request, NoveltyPointReviewRequest):
+                raise ValueError("standard Reviewer requires a scoped point request")
+            from .reviewer_standard import review_point
+            return review_point(self, request)
         if isinstance(request, NoveltyPointReviewRequest):
             return self._review_point(request)
         return self._review_cards_legacy(request, points=points, tasks=tasks)
@@ -379,6 +406,9 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
         """Assess one Card's support; retain an explicit legacy compatibility path."""
         if len(request.cards) != 1:
             raise ValueError("review_card requires exactly one card")
+        if self.config.execution_mode == "standard":
+            from .reviewer_standard import review_card
+            return await review_card(self, request)
         if self.config.controlled_reading:
             from .reviewer_card import review_controlled_card
             return await review_controlled_card(self, request.model_copy(deep=True))
@@ -400,15 +430,21 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
             checkpoint = ReviewerSummaryCheckpoint.create(self, request, card_reviews,
                 output_root=output_root, run_id=run_id)
         except (OSError, ValueError, TypeError) as exc:
-            # Legacy/unverifiable sources cannot authorize recovery. Preserve the
-            # existing summary path and explicitly report that durability failed.
-            review = await self.summarize_reviews(request, card_reviews)
+            # Standard summaries require durable, source-verified card results.
+            if self.config.execution_mode == "standard":
+                review = _insufficient_review(request.novelty_point.point_id,
+                    "单卡来源或检查点无法核验，未启动点级汇总。", cause="technical_error")
+            else:
+                review = await self.summarize_reviews(request, card_reviews)
             issue = make_failure(FailureCode.SUMMARY_CHECKPOINT_WRITE if isinstance(exc, OSError) else FailureCode.SUMMARY_CHECKPOINT_INVALID,
                 scope=FailureScope(paper_id=request.subject_paper_id, run_id=run_id,
                                    point_id=request.novelty_point.point_id),
                 message="Summary checkpoint unavailable: " + type(exc).__name__)
+            issues = [*review.execution_issues, issue]
+            if self.config.execution_mode == "standard":
+                review = review.model_copy(update={"execution_issues": issues})
             return ReviewSummaryAttempt(attempt_id="uncheckpointed", status="checkpoint_unavailable",
-                review=review, partial_card_results=card_reviews, execution_issues=[*review.execution_issues, issue])
+                review=review, partial_card_results=card_reviews, execution_issues=issues)
         return await checkpoint.attempt(self)
 
     async def recover_summary(self, request, *, output_root, run_id, checkpoint_id):
@@ -418,8 +454,15 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
             run_id=run_id, checkpoint_id=checkpoint_id)
         return await checkpoint.attempt(self, recovery=True)
 
-    async def summarize_reviews(self, request, card_reviews, *, _input_date=None) -> NoveltyPointReview:
+    async def summarize_reviews(self, request, card_reviews, *, _input_date=None,
+                                _expected_manifest=None, _prior=None, _expires_at=None,
+                                _source_snapshot=None) -> NoveltyPointReview:
         """Synthesize compact card reviews; validate against originals locally."""
+        if self.config.execution_mode == "standard":
+            from .reviewer_standard import summarize
+            return await summarize(self, request, card_reviews, input_date=_input_date,
+                                   expected_manifest=_expected_manifest, prior=_prior, expires_at=_expires_at,
+                                   snapshot=_source_snapshot)
         from ..workflows.reviewer_summary_policy import ReviewerSummaryPolicy, SummaryRecheckTool
         deadline = time.monotonic() + self.config.summary_timeout_seconds
         usable = [row for row in card_reviews if row.get("status") == "completed"
@@ -490,30 +533,7 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
             review = review.model_copy(update={"incomplete_reason":
                 _summary_incomplete_reason(rows) if review.status is ReviewStatus.INSUFFICIENT_EVIDENCE else None})
             phase = "reference"
-            incremental = [ReviewEvidence.model_validate(item) for row in rows
-                           for item in row.get("review_evidence", [])]
-            inherited_issues = {issue.event_id: issue for row in card_reviews
-                if row.get("status") == "completed"
-                for issue in parse_card_review(row["review"]).execution_issues}
-            if review.status is ReviewStatus.REVIEWED:
-                inherited_issues = {key: issue.model_copy(update={"conclusion_effect": "limits_coverage"})
-                                    for key, issue in inherited_issues.items()}
-            observations = {}
-            for row in rows:
-                for item in row.get("review", {}).get("reader_observations", []):
-                    key = item["read_id"]
-                    if key in observations and observations[key] != item:
-                        raise ValueError("conflicting Reader observations in summary")
-                    observations[key] = item
-            review = review.model_copy(update={"review_evidence": incremental,
-                                               "reader_observations": [ReviewerReadAudit.model_validate(x)
-                                                                       for x in observations.values()],
-                                               "execution_issues": list(inherited_issues.values())})
-            summary_refs = [eid for work in review.highly_relevant_works for eid in work.evidence_ids]
-            summary_refs += [eid for item in review.feature_comparisons for eid in item.evidence_refs]
-            if any(evidence_id not in validated_ids for evidence_id in summary_refs):
-                raise ValueError("summary cites evidence not selected in completed card handoff")
-            review = _validate_review_references(review, request)
+            review = _bind_summary_ledger(review, request, rows, validated_ids)
             verification.validate(review, adopted_card_ids=policy.active)
             comparison_origins = policy.comparison_origins(review)
             review = _validate_verdict_coverage(review, request)
@@ -1138,6 +1158,34 @@ def _verify_summary_payload(rows: list[dict[str, Any]], user: str, *, choices=No
     if actual != _summary_model_rows(rows):
         raise ValueError("summary payload changed card judgment handoff or selected evidence")
     return [dict(handle) for row in actual for handle in row["selected_evidence"]]
+
+
+def _bind_summary_ledger(review, request, rows, validated_ids):
+    """Keep every audit row while accepting only references from completed handoffs."""
+    incremental = [ReviewEvidence.model_validate(item) for row in rows
+                   for item in row.get("review_evidence", [])]
+    inherited_issues = {issue.event_id: issue for row in rows
+        if row.get("status") == "completed"
+        for issue in parse_card_review(row["review"]).execution_issues}
+    if review.status is ReviewStatus.REVIEWED:
+        inherited_issues = {key: issue.model_copy(update={"conclusion_effect": "limits_coverage"})
+                            for key, issue in inherited_issues.items()}
+    observations = {}
+    for row in rows:
+        for item in row.get("review", {}).get("reader_observations", []):
+            key = item["read_id"]
+            if key in observations and observations[key] != item:
+                raise ValueError("conflicting Reader observations in summary")
+            observations[key] = item
+    review = review.model_copy(update={"review_evidence": incremental,
+                                       "reader_observations": [ReviewerReadAudit.model_validate(x)
+                                                               for x in observations.values()],
+                                       "execution_issues": list(inherited_issues.values())})
+    summary_refs = [eid for work in review.highly_relevant_works for eid in work.evidence_ids]
+    summary_refs += [eid for item in review.feature_comparisons for eid in item.evidence_refs]
+    if any(evidence_id not in validated_ids for evidence_id in summary_refs):
+        raise ValueError("summary cites evidence not selected in completed card handoff")
+    return _validate_review_references(review, request)
 
 
 def _summary_incomplete_reason(rows: list[dict[str, Any]]) -> str:

@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import threading
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 INDEX_NAME = "report-inputs.json"
@@ -83,11 +86,13 @@ def _save(workspace: Path, index: dict[str, Any]) -> None:
     _atomic_write_json(workspace / INDEX_NAME, index)
 
 
-def begin_report_inputs(workspace: Path, paper_id: str, run_id: str | None = None) -> None:
+def begin_report_inputs(workspace: Path, paper_id: str, run_id: str | None = None, *,
+                        require_gate_b: bool = False) -> None:
     """新运行清空登记，不将目录中遗留的阶段产物纳入新运行。"""
     with _LOCK:
         _save(workspace, {"schema_version": 2, "paper_id": paper_id,
                          "run_id": run_id or f"run-{uuid.uuid4().hex}",
+                         **({"require_gate_b": True} if require_gate_b else {}),
                          "started_at": _now(), "materials_as_of": None,
                          "status": "collecting", "artifacts": {}})
 
@@ -95,6 +100,19 @@ def begin_report_inputs(workspace: Path, paper_id: str, run_id: str | None = Non
 def _check_run(index: dict[str, Any], run_id: str | None) -> None:
     if run_id is not None and index["run_id"] != run_id:
         raise ReportInputVersionError("报告产物运行 ID 不一致；当前工作目录已被另一运行使用")
+    if index.get("publication_blocked"):
+        raise ReportInputVersionError("Gate B 已阻止本次运行发布")
+
+
+def withhold_report(workspace: Path, run_id: str, reason: str) -> None:
+    """A late unresolved operation also blocks independent rendering of this run."""
+    with _LOCK:
+        if not (workspace / INDEX_NAME).is_file():
+            return
+        index = _read_index(workspace)
+        if index["run_id"] == run_id and index.get("require_gate_b"):
+            index.update(status="blocked", publication_blocked=reason)
+            _save(workspace, index)
 
 
 def _record(workspace: Path, index: dict[str, Any], relative: str, *, origin: str = "stage") -> None:
@@ -122,6 +140,66 @@ def record_report_input_files(workspace: Path, relatives: tuple[str, ...], *, ru
         _save(workspace, index)
 
 
+def report_digest(report: dict[str, Any]) -> str:
+    """Use the same compact JSON for the candidate, saved report and renderer."""
+    raw = json.dumps(report, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def check_report_approval(*, paper_id: str, run_id: str, report: dict, audit: dict) -> None:
+    if (audit.get("validation_passed") is not True or not run_id
+            or audit.get("run_id") != run_id or audit.get("paper_id") != paper_id
+            or report.get("paper_id") != paper_id
+            or audit.get("report_sha256") != report_digest(report)):
+        raise ReportInputVersionError("Gate B 未通过或与本次运行的最终报告不一致")
+
+
+def _check_registered_approval(index: dict, gate: bytes, report: dict) -> None:
+    entry = index["artifacts"].get("integrity/gate-b.json") or {}
+    if (entry.get("run_id") != index["run_id"]
+            or entry.get("sha256") != hashlib.sha256(gate).hexdigest()):
+        raise ReportInputVersionError("Gate B 审计版本不一致")
+    audit = json.loads(gate)
+    check_report_approval(paper_id=index["paper_id"], run_id=index["run_id"], report=report, audit=audit)
+    if index.get("approved_report_sha256") != audit["report_sha256"]:
+        raise ReportInputVersionError("Gate B 审批后报告发生变化")
+
+
+@contextmanager
+def report_commit(workspace: Path, run_id: str | None, *, require_gate_b: bool):
+    """Keep the previous report available if registration or sealing fails.
+
+    The ready index is the commit record. A process interruption leaves the
+    collecting index ineligible for rendering, even if a file was replaced.
+    """
+    with _LOCK:
+        index = _read_index(workspace) if (workspace / INDEX_NAME).exists() else None
+        if not (index and index.get("require_gate_b") is True):
+            if require_gate_b:
+                raise ReportInputVersionError("缺少本次运行的 Gate B 发布登记")
+            yield
+            return
+        _check_run(index, run_id)
+        path = workspace / "report.json"
+        with TemporaryDirectory(prefix=".prior-report-", dir=workspace) as temporary:
+            previous = Path(temporary) / path.name
+            if path.is_file():
+                shutil.copy2(path, previous)
+            try:
+                yield
+            except Exception:
+                current = _read_index(workspace)
+                if current["run_id"] == index["run_id"]:
+                    if previous.is_file():
+                        if not path.is_file() or path.read_bytes() != previous.read_bytes():
+                            previous.replace(path)
+                    else:
+                        path.unlink(missing_ok=True)
+                    if current != index:
+                        _save(workspace, index)
+                raise
+
+
 def write_report_artifact(workspace: Path, path: Path, payload: Any, *, run_id: str | None = None) -> None:
     """在阶段写入时记录版本；无运行入口的历史调用只保留原有落盘行为。"""
     from .persistence import _atomic_write_json
@@ -131,6 +209,21 @@ def write_report_artifact(workspace: Path, path: Path, payload: Any, *, run_id: 
             _check_run(index, run_id)
         elif run_id is not None:
             raise ReportInputVersionError("缺少报告运行版本记录，请先持久化工作流输入")
+        if index and index.get("require_gate_b"):
+            relative = path.relative_to(workspace).as_posix()
+            if relative == "integrity/gate-b.json":
+                approved = index.setdefault("approved_report_sha256", payload.get("report_sha256"))
+                if not approved or approved != payload.get("report_sha256"):
+                    raise ReportInputVersionError("同一次运行不能替换 Gate B 已核验的报告")
+            elif relative == "report.json":
+                gate = (workspace / "integrity/gate-b.json").read_bytes()
+                _check_registered_approval(index, gate, payload)
+            if relative in {"integrity/gate-b.json", "report.json"}:
+                entry = index["artifacts"].get(relative)
+                if entry and path.is_file():
+                    saved = path.read_bytes()
+                    if hashlib.sha256(saved).hexdigest() == entry["sha256"] and json.loads(saved) == payload:
+                        return
         _atomic_write_json(path, payload)
         if index is not None:
             _record(workspace, index, path.relative_to(workspace).as_posix())
@@ -144,6 +237,9 @@ def finalize_report_inputs(workspace: Path, *, run_id: str | None = None) -> Non
             return
         index = _read_index(workspace)
         _check_run(index, run_id)
+        if index.get("require_gate_b") and index["status"] == "ready":
+            load_verified_report_inputs(workspace)
+            return
         for relative in ("references/list.json", "subject_references/list.json"):
             if (workspace / relative).is_file():
                 _record(workspace, index, relative, origin="reference_input")
@@ -153,15 +249,23 @@ def finalize_report_inputs(workspace: Path, *, run_id: str | None = None) -> Non
             index["artifacts"].setdefault(relative, None)
         index["status"] = "ready"
         index["materials_as_of"] = _now()
+        if index.get("require_gate_b"):
+            _verify_report_inputs(workspace, sealing=index)
         _save(workspace, index)
 
 
 def load_verified_report_inputs(workspace: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
     """核验后返回同一批字节，Renderer 不再重新读取未核验的业务内容。"""
+    return _verify_report_inputs(workspace)
+
+
+def _verify_report_inputs(workspace: Path, *, sealing: dict | None = None):
     try:
         if not (workspace / INDEX_NAME).is_file():
             raise ReportInputVersionError("缺少报告版本记录 report-inputs.json；旧目录需重新落盘运行产物")
-        index = _read_index(workspace)
+        current = _read_index(workspace)
+        index = current if sealing is None else sealing
+        _check_run(current, index["run_id"])
         if index.get("status") != "ready":
             raise ReportInputVersionError("报告材料尚未封存，不能编译")
         start = datetime.fromisoformat(index["started_at"])
@@ -193,7 +297,9 @@ def load_verified_report_inputs(workspace: Path) -> tuple[dict[str, Any], dict[s
                 if (artifacts.get(dependency) or {}).get("sha256") != digest:
                     raise ReportInputVersionError(f"报告产物依赖版本已变化：{relative} → {dependency}")
             content[relative] = raw
-        if _read_index(workspace) != index:
+        if index.get("require_gate_b"):
+            _check_registered_approval(index, content["integrity/gate-b.json"], json.loads(content["report.json"]))
+        if _read_index(workspace) != current:
             raise ReportInputVersionError("报告核验期间版本记录发生变化，请重试")
         return index, content
     except ReportInputVersionError:

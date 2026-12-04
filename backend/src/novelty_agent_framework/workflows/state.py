@@ -50,6 +50,7 @@ class NoveltyState(TypedDict, total=False):
     current_task: ResearchTask
     current_search_plan: SearchPlan
     target_identity: TargetPaperIdentity
+    publication_cutoff_year: int
     search_plans: Annotated[list[SearchPlan], add]
     task_research_results: Annotated[list[TaskResearchResult], add]
     raw_evidence: Annotated[list[Evidence], add]

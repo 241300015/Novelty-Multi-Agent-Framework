@@ -279,6 +279,7 @@ def build_sciencedirect_source(config: Mapping[str, Any]) -> RetrievalSource:
     client = httpx.Client(timeout=timeout, follow_redirects=True)
     search_transport = ResilientHttpClient(
         client,
+        provider="sciencedirect",
         policy=HttpRequestPolicy(
             min_interval_seconds=float(
                 config.get("search_min_interval_seconds", 0.5)
@@ -289,6 +290,7 @@ def build_sciencedirect_source(config: Mapping[str, Any]) -> RetrievalSource:
     )
     article_transport = ResilientHttpClient(
         client,
+        provider="sciencedirect",
         policy=HttpRequestPolicy(
             min_interval_seconds=float(
                 config.get("article_min_interval_seconds", 0.1)

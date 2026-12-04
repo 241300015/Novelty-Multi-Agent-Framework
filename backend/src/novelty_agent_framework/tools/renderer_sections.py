@@ -140,11 +140,13 @@ def build_stage_context(data: Mapping[str, Any], workspace: Path, destination: P
              for pid, d in dispositions))
     integrity = data.get("gate_a") or reviews.get("integrity")
     gate_b = data.get("gate_b", {})
+    strict = data["version"].get("require_gate_b")
     gates = _table(["Gate", "落盘检查结果"], [
         ("Gate A", "通过" if integrity.get("validation_passed") is True else
          "未通过" if integrity.get("validation_passed") is False else MISSING)
         if isinstance(integrity, dict) else ("Gate A", MISSING),
-        ("Gate B", ("通过" if gate_b.get("validation_passed") else "未通过") + "（仅审计，不阻断）"
+        ("Gate B", ("通过" if gate_b.get("validation_passed") else "未通过")
+         + ("（发布前必检）" if strict else "（仅审计，不阻断）")
          if gate_b else "尚无独立工作区产物；不能由报告已生成推断检查通过。"),
     ])
     failures = _table(["节点", "查新点／任务", "错误码", "原因", "执行状态", "建议动作"], (
@@ -161,8 +163,8 @@ def build_stage_context(data: Mapping[str, Any], workspace: Path, destination: P
          item.get("action"), item.get("coordinator_status"), item.get("planned_task_ids"),
          item.get("reason")) for item in supplement
     )) + "\n\n补检规划完成不等于任务执行成功；实际执行情况见检索结果和候选审计。"
-    files = [(label, relative, link(relative))
-             for _, relative, label, _ in ARTIFACT_FILES]
+    files = [("Gate B 发布校验" if strict and name == "gate_b" else label, relative, link(relative))
+             for name, relative, label, _ in ARTIFACT_FILES]
     files.append(("材料版本记录", INDEX_NAME, link(INDEX_NAME)))
     files.append(("论文全文", "paper-input/full.md", link("paper-input/full.md")))
     # 仅列出本次落盘计划明确引用的任务，不扫描其他任务／历史运行目录。

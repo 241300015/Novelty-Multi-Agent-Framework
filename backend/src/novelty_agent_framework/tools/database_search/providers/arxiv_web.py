@@ -38,6 +38,7 @@ import uuid
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlsplit
 from .arxiv_scheduler import _runtime_recorder, retry_delay, provider_task_id
+from ...provider_http import meter_http
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -711,32 +712,29 @@ class ArxivWebSession:
                 error = None
                 delay = 0.0
                 try:
-                    recorder = _runtime_recorder()
-                    if recorder is not None:
-                        recorder.reserve_provider_request(provider="arxiv_web",
-                                                          operation=operation)
                     options = dict(params=params,
                         timeout=min(self._timeout, max(0.001, deadline - dispatched)),
                         follow_redirects=False)
-                    if max_bytes is None:
-                        response = self._client.get(url, **options)
-                    else:
-                        with self._client.stream("GET", url, **options) as streamed:
-                            response = streamed
-                            chunks, size = [], 0
-                            for chunk in streamed.iter_bytes(chunk_size=65536):
-                                size += len(chunk)
-                                if size > max_bytes:
-                                    raise ArxivBodyTooLarge("arxiv decoded response exceeds max_bytes")
-                                chunks.append(chunk)
-                            # Already decoded by iter_bytes; avoid a second gzip pass.
-                            headers = dict(streamed.headers)
-                            encoding = headers.pop("content-encoding", None)
-                            response = httpx.Response(streamed.status_code, headers=headers,
-                                content=b"".join(chunks), request=streamed.request,
-                                extensions=streamed.extensions)
-                            if encoding:
-                                response.headers["content-encoding"] = encoding
+                    with meter_http(self._client, "arxiv", operation, transport="web"):
+                        if max_bytes is None:
+                            response = self._client.get(url, **options)
+                        else:
+                            with self._client.stream("GET", url, **options) as streamed:
+                                response = streamed
+                                chunks, size = [], 0
+                                for chunk in streamed.iter_bytes(chunk_size=65536):
+                                    size += len(chunk)
+                                    if size > max_bytes:
+                                        raise ArxivBodyTooLarge("arxiv decoded response exceeds max_bytes")
+                                    chunks.append(chunk)
+                                # Already decoded by iter_bytes; avoid a second gzip pass.
+                                headers = dict(streamed.headers)
+                                encoding = headers.pop("content-encoding", None)
+                                response = httpx.Response(streamed.status_code, headers=headers,
+                                    content=b"".join(chunks), request=streamed.request,
+                                    extensions=streamed.extensions)
+                                if encoding:
+                                    response.headers["content-encoding"] = encoding
                     response.extensions["arxiv_request_id"] = request_id
                     if response.status_code != 200 and not response.is_redirect:
                         error = ArxivWebChannelError(f"HTTP {response.status_code} for {url}")

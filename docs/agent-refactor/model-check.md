@@ -26,6 +26,40 @@
 - 9B 保留 65536 配置，清除从旧别名继承的能力和过时依据。配置中的 evidence 指向本文的缺测记录。能力仍为空，预检会拒绝使用。实际服务提供 DEV-9B 后，先按下方命令改用其配置重测，再按结果更新能力与证据。
 - 切换模型、服务构建、模板、解析器或协议后重新验证。回退时对新运行选用原有已验证配置，不移植活动请求或历史推理。
 
+## 单独验证公开工具历史的修改
+
+新增两项探针，默认和 `--extended` 均不运行。DEV-4B、DEV-9B 的两项能力仍为未知。GPT 的[单独实测](gpt-check.md)已通过。离线测试只证明脚本能够识别正确响应、错误依赖和限流，不能作为部署依据。
+
+2026-12-04 的 GPT 原件 `outputs/refactor/probes/gpt-history.json` 由当时的探针采集。原件摘要与上面的实测记录一致。采集后补强了两组工具 ID 和第二组内容的核对，并把发送改写请求前的失败单列为能力未知。复核时禁用网络，按原件恢复随机值并回放公开回复。新版重建的 8 个请求体逐一匹配采集时的 SHA-256，两项均通过，客户端和投影代码摘要一致。此次离线复核沿用原实测的日期与适用范围，没有新增端点请求。
+
+| 探针版本 | 脚本 SHA-256 |
+|---|---|
+| GPT 实测采集 | `73fbfbdab6acd09551a654e74125f784c1ccb9ebe11730451923b8519e274a21` |
+| 离线复核 | `fa9e67c433c86a08ce5c54092a6af843910d7a7d9bc5913160809ee1e98aa86f` |
+
+在下节的工作树环境中，按已授权的模型和额度选择一项或两项。下面的命令只演示调用方式。输出路径必须尚不存在。
+
+```bash
+python scripts/probe_agent_protocol.py --profile config/profiles/local-dev-4b.json \
+  --llama --history-probe both --output "outputs/refactor/probes/history-4b-$(date +%s).json"
+python scripts/probe_agent_protocol.py --profile config/profiles/openai-gpt6-luna.json \
+  --history-probe compression --output "outputs/refactor/probes/history-gpt-$(date +%s).json"
+```
+
+| 参数值 | 实际检验 | Chat 请求上限 |
+|---|---|---|
+| `prefix` | 第二次请求已经发送第一组工具消息。第三次请求从该组移除旧状态，在最新工具结果中放入新的随机标记。下一次工具参数必须使用新标记。 | 4 |
+| `compression` | 第一组已发送的合成检索预览含随机标记与冗余句。按当前投影代码选择并复制原句，压短旧工具结果，保留调用、对应 ID 和完整的后续组。模型必须使用摘录里的标记。 | 4 |
+| `both` | 依次运行两项，各自使用新会话和新随机值。 | 8 |
+
+两项都要求模型把标记与第二次工具结果中的新随机值组合成第三次调用的精确参数，并读回第三次结果中首次出现的值。探针对照实发前后消息、调用配对、返回模型及可得指纹。工具 `database_search` 只在脚本内返回合成数据，不访问文献服务。每次请求配置最多 512 个输出 token。单项合计最多请求 2,048 个输出 token，两项合计 4,096 个。输入另计，费用按实际服务和用量核对，缺项保持未知。合成摘录不发摘要模型请求。可选 `--llama` 在这组检查前最多另发两个元数据 GET。历史探针与 `--extended` 互斥，既有的 5、12、14 次 Chat 上限不变。
+
+查看报告的 `public_history`、`checks` 和逐次请求摘要。未选或尚未发送改写请求的项在 `public_history` 中为 `unknown`。在 `checks` 中，已选但没有开始的检查为 `not_run`，准备阶段出错的检查为 `fail`。错误参数、旧标记、配对错误、模型变化或错误最终值均使本项失败。已发送的失败请求仍可能计费。只有确认实际改动并通过后续调用及最终值核验，才可把该项列为通过。失败本身不能证明服务强制绑定前缀。
+
+若要启用相应的客户端改写，先复核该部署的成功记录，在 `ChatEvidence` 保留实际端点、模型、测试日期、版本与公开历史规则。按验证范围填写 `prefix_bound=false`，并令非空的 `prefix_rewrite_source` 指向可核查的本次记录。状态替换还需单独核实合法位置和 `status_replace`。同时打算使用两种改写时分别核实两项。脚本不更新任何部署声明，也不会把未测结果改成通过。
+
+证据只适用于该次公开 Chat 历史和已测改动。压缩试验复用生产代码的完整组检查与摘录投影，直接从原请求核对摘录。未测模型自行摘要、归档恢复、服务端上下文编辑、缓存命中、长窗口质量、签名续接或私有推理保留。
+
 ## 复测
 
 从工作树根目录运行。模型凭据由当前进程或未跟踪的 `backend/.env` 提供。保留既有代理例外，再加入回环地址。输出文件须为新路径。
@@ -41,7 +75,7 @@ python scripts/probe_agent_protocol.py --profile config/profiles/local-dev-4b.js
 python -m pytest tests/test_agent_protocol_probe.py
 ```
 
-`--profile` 固定使用文件配置的 Researcher 部署，忽略角色环境覆盖，仍按配置变量取凭据。也可显式组合 `--base-url`、`--model` 和 `--key-env`。通用 Chat 检查最多发 5 次请求，`--extended` 额外最多 7 次。仅为 llama.cpp 指定 `--llama`，它先核实模型列表、窗口和模板，再额外测试两次思考开关。JSON 报告保留合成请求、公开消息、返回模型、完成原因和可得用量。失败记录类别与可得 HTTP 状态。退出码 0 表示本次选定检查均通过。
+`--profile` 固定使用文件配置的 Researcher 部署，忽略角色环境覆盖，仍按配置变量取凭据。也可显式组合 `--base-url`、`--model` 和 `--key-env`。通用 Chat 检查最多发 5 次请求，`--extended` 额外最多 7 次。仅为 llama.cpp 指定 `--llama`，它先核实模型列表、窗口和模板，在通用或扩展检查中额外测试两次思考开关。JSON 报告保留合成请求、公开消息、返回模型、完成原因和可得用量。失败记录类别与可得 HTTP 状态。退出码 0 表示本次选定检查均通过。
 
 当前[探针](../../scripts/probe_agent_protocol.py)直接使用模型客户端在参数校验前筛选的公开消息。即使工具参数格式错误，也能对照原始参数字符串、响应标识、结束原因、请求体字节摘要和可得 token 计数。缺失用量记为 `null`。报告中的 `reasoning_present` 表示服务消息带有推理字段或标记。完整解析后另记 `reasoning_content_nonempty`，用于区分空字段。相关[离线测试](../../tests/test_agent_protocol_probe.py)覆盖畸形响应和嵌套私有字段。
 

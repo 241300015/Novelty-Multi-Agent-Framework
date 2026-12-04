@@ -6,11 +6,13 @@ nor compresses source text, and never equates a valid citation with true support
 from __future__ import annotations
 
 import hashlib
+import json
+from copy import deepcopy
 
 from .review_validation import feature_catalog
 from .tool_call_harness import ToolCallBudgetExhausted
-from ..schemas.domain import parse_card_review, ReviewerSupportReview
-from ..schemas.reviewer_handoff import CardSummaryHandoff, CardJudgmentHandoff, SelectedEvidenceHandle
+from ..schemas.domain import parse_card_review, ReviewerSupportReview, ReviewerSummaryDraft
+from ..schemas.reviewer_handoff import CardSummaryHandoff, CardJudgmentHandoff, DatedEvidenceHandle, SelectedEvidenceHandle
 
 
 def card_handoff(row, review, evidence):
@@ -22,6 +24,7 @@ def card_handoff(row, review, evidence):
         [eid for work in review.highly_relevant_works for eid in work.evidence_ids]
         + [eid for feature in review.feature_comparisons for eid in feature.evidence_refs]))
     handles = []
+    timing = getattr(review, "harness_state", {}).get("publication_timing", {})
     for eid in selected:
         item = evidence.get(eid)
         if item is None:
@@ -29,7 +32,13 @@ def card_handoff(row, review, evidence):
         quote = getattr(item, "exact_quote", getattr(item, "quote", ""))
         if not quote:
             raise ValueError("handoff selected evidence has no retained source text")
-        handles.append(SelectedEvidenceHandle(evidence_id=eid, work_id=item.work_id, card_id=row["card_id"]))
+        if eid in timing:
+            dated = DatedEvidenceHandle(evidence_id=eid, card_id=row["card_id"], **timing[eid])
+            if dated.work_id != item.work_id:
+                raise ValueError("publication facts belong to a different Work")
+            handles.append(dated)
+        else:
+            handles.append(SelectedEvidenceHandle(evidence_id=eid, work_id=item.work_id, card_id=row["card_id"]))
     judgment = CardJudgmentHandoff(
         review_status=review.status,
         support_status=review.support_status if isinstance(review, ReviewerSupportReview) else None,
@@ -41,6 +50,25 @@ def card_handoff(row, review, evidence):
     return CardSummaryHandoff(**{key: row[key] for key in
         ("index", "card_id", "novelty_point_id", "document_title", "status")},
         review=judgment, selected_evidence=handles)
+
+
+def conflicts(cards, adopted):
+    groups = {}
+    for cid in adopted:
+        for item in cards[cid]["review"]["feature_comparisons"]:
+            key = (item["work_id"], item["feature_id"])
+            groups.setdefault(key, set()).add((item["relation"], item["basis_type"], item["source_context"]))
+    return [{"work_id": w, "feature_id": f} for (w, f), values in groups.items() if len(values) > 1]
+
+
+def assemble_summary(point_id, cards, adopted, narrative):
+    """Only identical structured facts collapse. The model cannot rewrite judgments."""
+    facts = {}
+    for field in ("feature_comparisons", "highly_relevant_works"):
+        entries = [entry for cid in adopted for entry in cards[cid]["review"][field]]
+        facts[field] = list({json.dumps(entry, sort_keys=True, ensure_ascii=False): deepcopy(entry)
+                             for entry in entries}.values())
+    return ReviewerSummaryDraft(novelty_point_id=point_id, **narrative.model_dump(), **facts)
 
 
 class SummaryVerification:
@@ -60,7 +88,7 @@ class SummaryVerification:
                         raise ValueError("conflicting summary evidence identity")
                     self.sources[e.evidence_id] = e
 
-    def recheck(self, target):
+    def _authorize(self, target, *, exact_feature):
         row = self.by_card.get(target.card_id)
         if row is None or row["status"] != "completed" or target.feature_id not in self.features:
             raise ValueError("summary recheck target is outside completed card/feature scope")
@@ -70,21 +98,46 @@ class SummaryVerification:
             raise ValueError("summary recheck evidence was not selected by this card and Work")
         if len(set(target.evidence_ids)) != len(target.evidence_ids):
             raise ValueError("duplicate summary recheck evidence")
-        if len(self.records) >= self.max_requests:
-            raise ToolCallBudgetExhausted("summary targeted verification request budget exhausted")
+        if exact_feature:
+            matches = [f for f in handoff.review.feature_comparisons
+                       if f.feature_id == target.feature_id and f.work_id == target.work_id] if handoff.review else []
+            if len(matches) != 1 or not set(target.evidence_ids) <= set(matches[0].evidence_refs):
+                raise ValueError("recheck requires evidence actually selected for this card, Work and feature")
+
+    def _quote(self, eid):
+        item = self.sources[eid]
+        return getattr(item, "exact_quote", getattr(item, "quote", ""))
+
+    def measure(self, target):
+        """Authorize the exact feature and reserve lengths before copying quotations."""
+        self._authorize(target, exact_feature=True)
+        return sum(len(self._quote(eid)) for eid in target.evidence_ids)
+
+    def inspect(self, target):
+        self._authorize(target, exact_feature=True)
+        return self._record(target)
+
+    def _record(self, target):
         quotes = []
         for eid in target.evidence_ids:
             item = self.sources[eid]
-            quote = getattr(item, "exact_quote", getattr(item, "quote", ""))
+            quote = self._quote(eid)
             quotes.append({"evidence_id": eid, "work_id": item.work_id,
                 "quote": quote, "quote_sha256": hashlib.sha256(quote.encode()).hexdigest()})
         count = sum(len(q["quote"]) for q in quotes)
+        record = {**target.model_dump(mode="json"), "quotes": quotes,
+                  "source": "retained_card_evidence", "new_reader_call": False}
+        return record, count
+
+    def recheck(self, target):
+        self._authorize(target, exact_feature=False)
+        if len(self.records) >= self.max_requests:
+            raise ToolCallBudgetExhausted("summary targeted verification request budget exhausted")
+        record, count = self._record(target)
         if not count or self.chars + count > self.max_chars:
             # Never silently truncate a source and authorize its complete evidence ID.
             raise ToolCallBudgetExhausted("summary targeted verification text budget exhausted")
         self.chars += count
-        record = {**target.model_dump(mode="json"), "quotes": quotes,
-                  "source": "retained_card_evidence", "new_reader_call": False}
         self.records.append(record)
         return record
 

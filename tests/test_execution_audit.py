@@ -204,3 +204,31 @@ def test_pdf_experiment_freezes_inputs_and_model_selection(config, tmp_path, mon
         assert "processing.llm_model" in report["roles"]
         assert "point_extractor" in report["roles"]
         assert (directory / "inputs/primary-input.pdf").read_bytes() == original
+
+
+@pytest.mark.parametrize("profile", ["local-dev-4b", "openai-gpt6-luna"])
+def test_standard_preflight_audits_estimate_and_rejects_unusable_or_absent_bound(profile):
+    profiles = Path(__file__).resolve().parents[1] / "config/profiles"
+    config = load_application_config(environ={}, profile_path=profiles / f"{profile}.json",
+                                     agent_profile_path=profiles / "agent-standard.json")
+    role = freeze_config(config, entrypoint="paper_input")["execution_audit"]["roles"]["search_planner"]
+    assert (role["context_admission"], role["on_unavailable"], role["context_counter"]) == (
+        "enforce", "reject", "hosted_text_estimate",
+    )
+
+    def codes():
+        return {issue["code"] for issue in preflight_config(
+            config, environ={}, active_roles=("search_planner",),
+        )}
+
+    assert "standard_text_estimate" in codes()
+    assert "standard_context_budget_conflict" not in codes()
+    model = config.models[role["alias"]]
+    estimate = model.context_admission.hosted_text_estimate
+    model.context_admission.hosted_text_estimate = estimate.model_copy(
+        update={"error_upper_bound_tokens": model.context_window}
+    )
+    assert "standard_context_budget_conflict" in codes()
+    model.context_admission.hosted_text_estimate = None
+    assert "context_counter_required" in codes()
+    assert "standard_text_estimate" not in codes()

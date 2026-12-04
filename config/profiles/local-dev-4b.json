@@ -6,13 +6,32 @@
       "supported_params": ["json_schema"],
       "context_admission": {
         "mode": "off",
-        "counter": "none"
+        "counter": "none",
+        "hosted_text_estimate": {
+          "source": "Project assumption for DEV-4B public text Chat. Serialized UTF-8 bytes plus an allowance for template overhead. No vendor guarantee.",
+          "error_upper_bound_tokens": 2048,
+          "margin_tokens": 512
+        }
       },
       "capabilities": {
         "tool_calling": true,
         "json_object": true,
         "tool_choices": ["auto", "none"],
         "vision": null,
+        "chat": {
+          "provider": "openai_compatible",
+          "endpoint": "http://127.0.0.1:8000/v1",
+          "model": "DEV-4B",
+          "tested_on": "2026-12-04",
+          "source": "docs/agent-refactor/model-check.md",
+          "template_sha256": "7f0e529032c25183bcd66c7f238da2d377f43be754a94e2725a58c4e16d2ed67",
+          "history_rule": "public",
+          "multi_call": true,
+          "thinking_options": ["chat_template_kwargs.enable_thinking", "reasoning_budget_tokens"],
+          "legal_status_slot": "tool_tail",
+          "user_followup": true,
+          "cache_usage": true
+        },
         "evidence": {
           "choice:auto": "docs/agent-refactor/model-check.md",
           "tools": "docs/agent-refactor/model-check.md",

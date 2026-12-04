@@ -124,6 +124,7 @@ def build_database_search_tool(
     source_registry: RetrievalSourceRegistry | None = None,
     max_concurrency: int = 4,
     include_testing_only: bool = True,
+    require_meter: bool = False,
 ) -> DatabaseSearchTool:
     """Build all sources; ``search_planner`` is constructor compatibility only."""
 
@@ -146,4 +147,4 @@ def build_database_search_tool(
             reference_store=reference_store,
             max_concurrency=max_concurrency,
         )
-    return DatabaseSearchTool(tools, reference_store)
+    return DatabaseSearchTool(tools, reference_store, require_meter=require_meter)

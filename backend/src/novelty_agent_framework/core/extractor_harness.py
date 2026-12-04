@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from contextlib import contextmanager
 from itertools import combinations
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -295,6 +296,12 @@ class ExtractorHarness:
 
     def _execute_reads(self, ids, menu, *, origin):
         segments = self._selected_segments(ids, menu)
+        self._execute_segments(segments, origin=origin)
+
+    def _read_segment(self, segment):
+        return self.reader.read(segment)
+
+    def _execute_segments(self, segments, *, origin):
         sizes = {row["segment_id"]: row["end"] - row["start"] for row in self.index["segments"]}
         for segment in segments:
             for retry in range(2):
@@ -306,7 +313,7 @@ class ExtractorHarness:
                 # and retries, so retries cannot bypass the cumulative limit.
                 self.read_attempt_chars += sizes[segment]
                 try:
-                    chunk = self.reader.read(segment)
+                    chunk = self._read_segment(segment)
                     break
                 except PaperReadingError as exc:
                     self._event(exc.code, "read", str(exc), segment_id=segment, action="stop")
@@ -396,6 +403,39 @@ class ExtractorHarness:
         self.trace["versions"].append({"version": self.version,
             "points": [p.model_dump(mode="json") for p in self.points.values()]})
 
+    def _check_judgments(self, review, pairs, pair_key):
+        """Apply identical coverage, citation and duplicate checks to both protocols."""
+        if (len(review.point_reviews) != len(self.points)
+                or {r.point_id for r in review.point_reviews} != set(self.points)):
+            raise ValueError("review every current point exactly once")
+        for row in review.point_reviews:
+            if (row.status == "pass") != (not row.issues):
+                raise ValueError("pass requires no issues; revise requires reasons")
+            for issue in row.issues:
+                self._source_check(issue.source_locations)
+                if (not set(issue.related_point_ids).issubset(self.points)
+                        or row.point_id in issue.related_point_ids):
+                    raise ValueError("invalid related point IDs")
+                if issue.code == "duplicate" and len(issue.related_point_ids) != 1:
+                    raise ValueError("duplicate needs exactly one related candidate")
+        for missing in review.missing_contributions:
+            self._source_check(missing.source_locations)
+        if (len(review.comparisons) != len(pairs)
+                or {pair_key(c) for c in review.comparisons} != set(pairs)):
+            raise ValueError("explicitly compare every issued candidate pair exactly once")
+        rows = {r.point_id: r for r in review.point_reviews}
+        for comparison in review.comparisons:
+            self._source_check(comparison.source_locations)
+            a, b = pairs[pair_key(comparison)]
+            duplicate_issues = [i for pid in (a, b) for i in rows[pid].issues
+                if i.code == "duplicate" and i.related_point_ids == [b if pid == a else a]]
+            if comparison.relation == "duplicate" and not duplicate_issues:
+                raise ValueError("duplicate pair must produce a corresponding revise/duplicate issue")
+            if comparison.relation != "duplicate" and duplicate_issues:
+                raise ValueError("pair relation conflicts with duplicate issue")
+            if comparison.relation == "uncertain" and all(rows[p].status == "pass" for p in (a, b)):
+                raise ValueError("uncertain pair cannot mark both candidates passed")
+
     def _review(self):
         menu = self._read_options()
         oid = f"{self.identity}:review:v{self.version}"
@@ -418,36 +458,7 @@ class ExtractorHarness:
                     raise ValueError("request reads before judging, not in the same response")
                 self._selected_segments([r.option_id for r in review.read_requests], menu)
                 return review
-            if (len(review.point_reviews) != len(self.points)
-                    or {r.point_id for r in review.point_reviews} != set(self.points)):
-                raise ValueError("review every current point exactly once")
-            for row in review.point_reviews:
-                if (row.status == "pass") != (not row.issues):
-                    raise ValueError("pass requires no issues; revise requires reasons")
-                for issue in row.issues:
-                    self._source_check(issue.source_locations)
-                    if (not set(issue.related_point_ids).issubset(self.points)
-                            or row.point_id in issue.related_point_ids):
-                        raise ValueError("invalid related point IDs")
-                    if issue.code == "duplicate" and len(issue.related_point_ids) != 1:
-                        raise ValueError("duplicate needs exactly one related candidate")
-            for missing in review.missing_contributions:
-                self._source_check(missing.source_locations)
-            if (len(review.comparisons) != len(pairs)
-                    or {c.option_id for c in review.comparisons} != set(pairs)):
-                raise ValueError("explicitly compare every issued candidate pair exactly once")
-            rows = {r.point_id: r for r in review.point_reviews}
-            for comparison in review.comparisons:
-                self._source_check(comparison.source_locations)
-                a, b = pairs[comparison.option_id]
-                duplicate_issues = [i for pid in (a, b) for i in rows[pid].issues
-                    if i.code == "duplicate" and i.related_point_ids == [b if pid == a else a]]
-                if comparison.relation == "duplicate" and not duplicate_issues:
-                    raise ValueError("duplicate pair must produce a corresponding revise/duplicate issue")
-                if comparison.relation != "duplicate" and duplicate_issues:
-                    raise ValueError("pair relation conflicts with duplicate issue")
-                if comparison.relation == "uncertain" and all(rows[p].status == "pass" for p in (a, b)):
-                    raise ValueError("uncertain pair cannot mark both candidates passed")
+            self._check_judgments(review, pairs, lambda row: row.option_id)
             return review
 
         result = self._request("review", context, validate)
@@ -484,10 +495,15 @@ class ExtractorHarness:
         response = self._request("generate", context, validate)
         option = menu[response["option_id"]]
         retained_id = option["point_id"]
+        self._retain(pair, retained_id, {"options": list(menu.values()), "response": response})
+
+    def _retain(self, pair, retained_id, audit):
+        if retained_id not in pair or not set(pair).issubset(self.points):
+            raise ValueError("retain one member of the reviewed duplicate pair")
         removed_ids = [pid for pid in pair if pid != retained_id]
         candidate = {pid: p for pid, p in self.points.items() if pid not in removed_ids}
         self.trace["corrections"].append({"kind": "deduplication", "before_version": self.version,
-            "options": list(menu.values()), "response": response,
+            **audit,
             "retained_point_id": retained_id, "removed_point_ids": removed_ids,
             "result_points": [p.model_dump(mode="json") for p in candidate.values()]})
         self.approved = {k: p for k, p in self.approved.items() if k in candidate}
@@ -495,13 +511,12 @@ class ExtractorHarness:
         self.generation_feedback = []
         self._save_version()
 
-    def _repair_options(self, review):
-        menu = {}
+    def _repair_rules(self, review):
+        rules = {}
 
         def add(group, action, targets, issues, minimum, maximum):
-            oid = f"{self.identity}:v{self.version}:{group}:{action}"
-            menu[oid] = dict(option_id=oid, group=group, action=action, target_ids=targets,
-                issues=issues, min_points=minimum, max_points=maximum)
+            rules[group, action] = dict(group=group, action=action, target_ids=targets,
+                                        issues=issues, min_points=minimum, max_points=maximum)
 
         for row in review.point_reviews:
             if row.status == "pass":
@@ -514,7 +529,52 @@ class ExtractorHarness:
         for i, missing in enumerate(review.missing_contributions):
             add(f"missing-{i}", "add", [], [missing.model_dump(mode="json")], 1, 2)
             add(f"missing-{i}", "request_recheck", [], [missing.model_dump(mode="json")], 0, 0)
+        return rules
+
+    def _repair_options(self, review):
+        menu = {}
+        for (group, action), rule in self._repair_rules(review).items():
+            oid = f"{self.identity}:v{self.version}:{group}:{action}"
+            menu[oid] = dict(option_id=oid, **rule)
         return menu
+
+    def _compile_repairs(self, changes, required):
+        selected, groups, targets, feedback = [], set(), set(), []
+        for option, item in changes:
+            if option is None or option["group"] in groups:
+                raise ValueError("choose one issued option per problem; no invented or stale options")
+            if targets.intersection(option["target_ids"]):
+                raise ValueError("overlapping patches are not allowed")
+            drafts = self._drafts(item["points"], minimum=option["min_points"], maximum=option["max_points"])
+            if option["action"] == "request_recheck":
+                if not isinstance(item.get("reason"), str) or not item["reason"].strip():
+                    raise ValueError("request_recheck requires a concrete reason; cannot silently skip the issue")
+                feedback.append({"issue": option["issues"], "reason": item["reason"]})
+            if option["action"] == "add":
+                basis = set(option["issues"][0]["source_locations"])
+                if any(not basis.intersection(p.source_locations) for p in drafts):
+                    raise ValueError("additions must cite the review-authorized missing contribution")
+            selected.append((option, drafts))
+            groups.add(option["group"])
+            targets.update(option["target_ids"])
+        if groups != required:
+            raise ValueError("address every review problem exactly once")
+        candidate = {k: p for k, p in self.points.items() if k not in targets}
+        next_id = self.next_id
+        for option, drafts in selected:
+            for i, draft in enumerate(drafts):
+                # Keep the target identity for a revision.
+                if i == 0 and option["target_ids"]:
+                    pid = option["target_ids"][0]
+                else:
+                    next_id += 1
+                    pid = f"NP-{next_id}"
+                candidate[pid] = NoveltyPoint(point_id=pid, **draft.model_dump())
+        if len(candidate) > 8:
+            raise ValueError("candidate limit exceeded")
+        if candidate == self.points and (not feedback or feedback == self.generation_feedback):
+            raise ValueError("correction made no change")
+        return candidate, next_id, feedback
 
     def _repair(self, review):
         if any(c.relation == "duplicate" for c in review.comparisons):
@@ -526,54 +586,27 @@ class ExtractorHarness:
         context = {**self._material_context(), "phase": "repair", "options": list(menu.values()),
                    "correction_procedure": correction.user, "point_schema": DraftPoint.model_json_schema()}
 
-        def validate(data):
-            if not isinstance(data, dict) or set(data) != {"repairs"} or not isinstance(data["repairs"], list):
-                raise ValueError("repair requires only a repairs array")
-            selected, groups, targets, feedback = [], set(), set(), []
-            for item in data["repairs"]:
+        def changes(items):
+            for item in items:
                 if (not isinstance(item, dict) or not {"option_id", "points"}.issubset(item)
                         or set(item) - {"option_id", "points", "reason"}):
                     raise ValueError("each repair contains option_id, points and optional recheck reason")
                 option = menu.get(item["option_id"]) if isinstance(item["option_id"], str) else None
-                if option is None or option["group"] in groups:
-                    raise ValueError("choose one issued option per problem; no invented or stale options")
-                if targets.intersection(option["target_ids"]):
-                    raise ValueError("overlapping patches are not allowed")
-                drafts = self._drafts(item["points"], minimum=option["min_points"], maximum=option["max_points"])
-                if option["action"] == "request_recheck":
-                    if not isinstance(item.get("reason"), str) or not item["reason"].strip():
-                        raise ValueError("request_recheck requires a concrete reason; cannot silently skip the issue")
-                    feedback.append({"issue": option["issues"], "reason": item["reason"]})
-                if option["action"] == "add":
-                    basis = set(option["issues"][0]["source_locations"])
-                    if any(not basis.intersection(p.source_locations) for p in drafts):
-                        raise ValueError("additions must cite the review-authorized missing contribution")
-                selected.append((option, drafts))
-                groups.add(option["group"])
-                targets.update(option["target_ids"])
-            required = {v["group"] for v in menu.values()}
-            if groups != required:
-                raise ValueError("address every review problem exactly once")
-            candidate = {k: p for k, p in self.points.items() if k not in targets}
-            next_id = self.next_id
-            for option, drafts in selected:
-                for i, draft in enumerate(drafts):
-                    # Keep the target identity for a revision.
-                    if i == 0 and option["target_ids"]:
-                        pid = option["target_ids"][0]
-                    else:
-                        next_id += 1
-                        pid = f"NP-{next_id}"
-                    candidate[pid] = NoveltyPoint(point_id=pid, **draft.model_dump())
-            if len(candidate) > 8:
-                raise ValueError("candidate limit exceeded")
-            if candidate == self.points and (not feedback or feedback == self.generation_feedback):
-                raise ValueError("correction made no change")
+                yield option, item
+
+        def validate(data):
+            if not isinstance(data, dict) or set(data) != {"repairs"} or not isinstance(data["repairs"], list):
+                raise ValueError("repair requires only a repairs array")
+            candidate, next_id, feedback = self._compile_repairs(
+                changes(data["repairs"]), {v["group"] for v in menu.values()})
             return candidate, next_id, data, feedback
 
         candidate, next_id, patch, feedback = self._request("generate", context, validate)
         self.trace["corrections"].append({"kind": "semantic", "before_version": self.version,
             "options": list(menu.values()), "patch": patch, "procedure_version": correction.version})
+        self._commit_repair(candidate, next_id, feedback)
+
+    def _commit_repair(self, candidate, next_id, feedback):
         self.approved = {k: p for k, p in self.approved.items() if candidate.get(k) == p}
         changed = candidate != self.points
         self.points, self.next_id = candidate, next_id
@@ -581,7 +614,8 @@ class ExtractorHarness:
         if changed:
             self._save_version()
 
-    def run(self, digest: PaperDigest):
+    @contextmanager
+    def _reading_session(self, digest: PaperDigest):
         self.trace["paper_id"] = digest.paper_id
         self.trace["reading"] = {"reference": digest.paper_source.model_dump(mode="json") if digest.paper_source else None,
             "reads": [], "unread_segments": [], "scope_decision": None, "generation_allowed": False}
@@ -589,7 +623,6 @@ class ExtractorHarness:
         self.read_attempt_chars = 0
         self.read_char_limit = self.config.max_read_chars
         self.read_segment_limit = self.config.max_read_segments
-        completed = False
         try:
             if digest.paper_source is None:
                 raise ExtractorHarnessError(C.READER_MANIFEST_INVALID, "controlled extraction requires persisted PaperInput")
@@ -610,6 +643,29 @@ class ExtractorHarness:
             self.metadata = [{"source_location": prefix + name, "text": getattr(self.paper, name)}
                 for name in ("abstract", "english_abstract", "claimed_contributions") if getattr(self.paper, name)]
             self.trace["reading"]["unread_segments"] = [r["segment_id"] for r in self.index["segments"]]
+            yield
+        except Exception as exc:
+            code = getattr(exc, "code", C.UNKNOWN)
+            self._event(code, "harness", str(exc), action="stop")
+            self.trace["execution_status"] = "failed"
+            self.trace["approved_points"] = [p.model_dump(mode="json") for p in self.approved.values()]
+            self.trace["unresolved_points"] = [p.model_dump(mode="json") for k, p in self.points.items() if k not in self.approved]
+            raise
+        finally:
+            self.trace["budgets"] = {"used": dict(self.used), "limits": self.limits,
+                "reader_attempts": self.read_attempts, "reader_limit": self.read_segment_limit,
+                "read_chars": sum(len(r["text"]) for r in self.reads.values()),
+                "read_attempt_chars": self.read_attempt_chars, "char_limit": self.read_char_limit,
+                "char_limit_mode": "twice_full_text" if self.config.max_read_chars is None else "fixed",
+                "reader_limit_mode": "twice_segment_count" if self.config.max_read_segments is None else "fixed"}
+            self.trace["total_model_calls_used"] = self._model_calls_used()
+
+    def _model_calls_used(self):
+        return sum(self.used.values())
+
+    def run(self, digest: PaperDigest):
+        with self._reading_session(digest):
+            completed = False
             menu = self._read_options()
             if not menu:
                 raise ExtractorHarnessError(C.BUDGET_TURNS, "no readable segment within configured budget")
@@ -654,21 +710,6 @@ class ExtractorHarness:
             if not completed:
                 self._event(C.BUDGET_TURNS, "harness", "review/repair budget ended with unresolved candidates", action="stop")
             return self._finish(completed)
-        except Exception as exc:
-            code = getattr(exc, "code", C.UNKNOWN)
-            self._event(code, "harness", str(exc), action="stop")
-            self.trace["execution_status"] = "failed"
-            self.trace["approved_points"] = [p.model_dump(mode="json") for p in self.approved.values()]
-            self.trace["unresolved_points"] = [p.model_dump(mode="json") for k, p in self.points.items() if k not in self.approved]
-            raise
-        finally:
-            self.trace["budgets"] = {"used": dict(self.used), "limits": self.limits,
-                "reader_attempts": self.read_attempts, "reader_limit": self.read_segment_limit,
-                "read_chars": sum(len(r["text"]) for r in self.reads.values()),
-                "read_attempt_chars": self.read_attempt_chars, "char_limit": self.read_char_limit,
-                "char_limit_mode": "twice_full_text" if self.config.max_read_chars is None else "fixed",
-                "reader_limit_mode": "twice_segment_count" if self.config.max_read_segments is None else "fixed"}
-            self.trace["total_model_calls_used"] = sum(self.used.values())
 
     def _finish(self, completed):
         result = list(self.approved.values())

@@ -301,12 +301,16 @@ class Trajectory:
                 elapsed = event["elapsed_ms"]
                 _checked_metrics(event["metrics"])
                 if event["replayable"]:
+                    if not _can_read(event, continuation_binding):
+                        raise TrajectoryError("continuation expired or authorization changed")
                     _, body = _object(self.directory, event["payload_sha256"])
                     payload = json.loads(body)
                     if _encode(payload) != body or _restricted(payload):
                         raise TrajectoryError("ineligible trajectory payload")
                     if event is events[-1] and payload is None:
                         raise TrajectoryError("missing continuation payload")
+            if any(not _can_read(e, continuation_binding) for e in events):
+                raise TrajectoryError("continuation expired or authorization changed")
             self._scopes, self._digest, self._size, self._elapsed_base = scopes, digest, size, elapsed
             return self
         except (OSError, ValueError, KeyError, TypeError):
@@ -482,19 +486,35 @@ def replay(run_dir: Path, *, run_id: str, paper_id: str,
     wanted = _identity(selector)
     if set(selector) - (_SCOPE | {"novelty_point_id"}) or any(v is None for v in selector.values()):
         raise TrajectoryError("ambiguous or unknown scope filter")
-    selected, _, _, _ = _index(directory, run, wanted, event_id)
+    selected, scopes, digest, _ = _index(directory, run, wanted, event_id)
+
+    def readable(event):
+        if not event["replayable"]:
+            return False
+        if event["kind"] != "research.continuation":
+            return True
+        # A consumer can pause between yields, including while the owner
+        # revokes a grant. Never use the initial check as a continuing lease.
+        head = directory / "events.head"
+        if (not head.is_symlink() and json.loads(head.read_bytes()) == {
+                **run, "seq": len(scopes), "sha256": digest
+        } and _can_read(event, continuation_binding)):
+            return True
+        event.update(replayable=False, payload_ref=None, gap_reason="continuation_access_required")
+        return False
+
     try:
         for event in selected:
-            if not _can_read(event, continuation_binding):
-                event.update(replayable=False, payload_ref=None, gap_reason="continuation_access_required")
-            if event["replayable"]:
+            if readable(event):
                 _object(directory, event["payload_sha256"])
         # Keep only the small index in memory. Recheck each object at delivery.
         for event in selected:
             payload = None
-            if event["replayable"]:
+            if readable(event):
                 _, body = _object(directory, event["payload_sha256"])
                 payload = json.loads(body)
+                if not readable(event):
+                    payload = None
             yield {**event, "payload": payload}
     except (OSError, ValueError, KeyError, TypeError):
         raise TrajectoryError("unreadable trajectory or missing object") from None

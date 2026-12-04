@@ -241,6 +241,7 @@ def build_ieee_xplore_source(config: Mapping[str, Any]) -> RetrievalSource:
             timeout=float(config.get("timeout_seconds", 30.0)),
             follow_redirects=True,
         ),
+        provider="ieee_xplore",
         policy=HttpRequestPolicy(
             min_interval_seconds=float(config.get("min_interval_seconds", 0.2)),
             max_retries=int(config.get("max_retries", 2)),

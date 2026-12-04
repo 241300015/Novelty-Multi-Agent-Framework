@@ -44,6 +44,7 @@ class ReportRenderer(ABC):
         save_path: str | Path,
         output_root: str | Path = DEFAULT_OUTPUTS_DIR,
         expected_run_id: str | None = None,
+        expected_report_sha256: str | None = None,
     ) -> Path:
         """读取 paper 工作目录并将报告写入 save_path。"""
 
@@ -61,13 +62,15 @@ class MarkdownRenderer(ReportRenderer):
         save_path: str | Path,
         output_root: str | Path = DEFAULT_OUTPUTS_DIR,
         expected_run_id: str | None = None,
+        expected_report_sha256: str | None = None,
     ) -> Path:
         template = Path(template_path)
         if not template.is_file():
             raise ReportRenderError(f"Markdown 模板不存在：{template}")
 
         workspace = paper_workspace(paper_name, output_root=output_root, create=False)
-        data = _load_workspace_data(workspace, expected_run_id=expected_run_id)
+        data = _load_workspace_data(workspace, expected_run_id=expected_run_id,
+                                    expected_report_sha256=expected_report_sha256)
         destination = Path(save_path)
         if destination.suffix.lower() != self.output_suffix:
             destination = destination.with_suffix(self.output_suffix)
@@ -114,6 +117,7 @@ def render_report(
     expected_run_id: str | None = None,
     *,
     template_name: str = "default",
+    expected_report_sha256: str | None = None,
 ) -> Path:
     """统一报告渲染入口。
 
@@ -151,6 +155,7 @@ def render_report(
         save_path=destination,
         output_root=output_root,
         expected_run_id=expected_run_id,
+        **({"expected_report_sha256": expected_report_sha256} if expected_report_sha256 is not None else {}),
     )
 
 
@@ -160,7 +165,8 @@ def _default_template(renderer: ReportRenderer) -> Path:
     raise ReportRenderError(f"{type(renderer).__name__} 未配置默认模板")
 
 
-def _load_workspace_data(workspace: Path, *, expected_run_id: str | None = None) -> dict[str, Any]:
+def _load_workspace_data(workspace: Path, *, expected_run_id: str | None = None,
+                         expected_report_sha256: str | None = None) -> dict[str, Any]:
     required = {name: workspace / relative for name, relative, _, required in ARTIFACT_FILES
                 if required}
     missing = [str(path) for path in required.values() if not path.is_file()]
@@ -170,6 +176,11 @@ def _load_workspace_data(workspace: Path, *, expected_run_id: str | None = None)
         version, verified = load_verified_report_inputs(workspace)
         if expected_run_id is not None and version["run_id"] != expected_run_id:
             raise ReportInputVersionError("报告输入与调用方要求的运行 ID 不一致")
+        if expected_report_sha256 is not None and (
+            version.get("require_gate_b") is not True
+            or version.get("approved_report_sha256") != expected_report_sha256
+        ):
+            raise ReportInputVersionError("报告输入与调用方要求的 Gate B 摘要不一致")
         data = {}
         for name, relative, _, _ in ARTIFACT_FILES:
             path = workspace / relative

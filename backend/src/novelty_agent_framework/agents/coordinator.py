@@ -11,11 +11,14 @@ import asyncio
 import json
 import re
 from collections.abc import Sequence
+from contextlib import nullcontext
 from dataclasses import replace
 from typing import Any
 from pathlib import Path
 
 from pydantic import ValidationError
+
+from backend.env.chat_history import ChatHistory
 
 from backend.env import (
     ChatMessage,
@@ -73,7 +76,13 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
         supplement_prompt_name: str = "coordinator/supplement",
         synthesis_prompt_name: str = "coordinator/synthesize",
         supplement_harness_config: ToolCallHarnessConfig | None = None,
+        execution_mode: str = "legacy",
+        standard=None,
     ) -> None:
+        if execution_mode not in {"legacy", "standard"}:
+            raise ValueError("unknown Coordinator execution mode")
+        self.execution_mode = execution_mode
+        self.standard = standard
         self.model_client = model_client
         self._prompts = prompts
         self._models = models
@@ -153,9 +162,14 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 raise ValueError("SupplementPlanningInput 与本次运行输入不一致")
         else:
             planning_input = expected
-        harness = CoordinatorRecoveryHarness(
+        harness_type = CoordinatorRecoveryHarness
+        if self.execution_mode == "standard":
+            from ..core.coordinator_standard import StandardCoordinatorHarness
+            harness_type = StandardCoordinatorHarness
+        harness = harness_type(
             self._client(), prompts=self._prompts or PromptLibrary(Path(__file__).resolve().parents[1] / "prompts"),
             output_root=material_root, config=self.supplement_harness_config,
+            **({"standard": self.standard} if self.execution_mode == "standard" else {}),
         )
         return asyncio.run(harness.run(request=planning_input, brief=brief,
             prompt_name=self.supplement_prompt_name,
@@ -181,6 +195,16 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
     ) -> ReportNarrativeDraft:
         """只生成并校验报告叙述草稿；权威字段及来源由统一组装入口绑定。"""
 
+        binding = nullcontext()
+        if self.execution_mode == "standard":
+            from ..core.standard_single import invocation
+            binding = invocation()
+        with binding:
+            return self._narrative(paper, brief, evidence, novelty_reviews, rejected_evidence,
+                                   insufficient_final_evidence_points)
+
+    def _narrative(self, paper, brief, evidence, novelty_reviews, rejected_evidence,
+                   insufficient_final_evidence_points):
         from ..core.report_adoption import report_evidence_cards, report_review_context
         evidence = report_evidence_cards(evidence, novelty_reviews)
         payload = {
@@ -199,45 +223,46 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 for item in insufficient_final_evidence_points
             ],
         }
-        variables = {
-                "paper_json": json.dumps(payload["paper"], ensure_ascii=False),
-                "brief_json": json.dumps(payload["brief"], ensure_ascii=False),
-                "evidence_json": json.dumps(payload["evidence"], ensure_ascii=False),
-                "novelty_reviews_json": json.dumps(
-                    payload["novelty_reviews"], ensure_ascii=False
-                ),
-                "rejected_evidence_json": json.dumps(
-                    payload["rejected_evidence"], ensure_ascii=False
-                ),
-                "insufficient_final_evidence_points_json": json.dumps(
-                    payload["insufficient_final_evidence_points"], ensure_ascii=False
-                ),
-                "draft_schema": json.dumps(
-                    ReportNarrativeDraft.model_json_schema(), ensure_ascii=False
-                ),
-            }
-        if self._prompts is not None:
-            rendered = self._prompts.render(self.synthesis_prompt_name, **variables)
+        if self.execution_mode == "standard":
+            from ..core.coordinator_standard import render_report
+            rendered = render_report(self._prompts, payload)
             system, user = rendered.system, rendered.user
         else:
-            system = self._system_prompt()
-            user = (
-                "只输出 ReportNarrativeDraft JSON：每点一段简短 summary、已授权卡片 ID 分组和"
-                "有限的表达性 limitations。不要输出 paper_id、Reviewer 裁定、证据对象或原文。"
-                "严格覆盖输入的全部查新点；检索覆盖未知时不要推断零命中。\n"
-                f"Draft schema: {variables['draft_schema']}\n"
-                f"输入数据：{json.dumps(payload, ensure_ascii=False)}"
+            variables = {f"{key}_json": json.dumps(value, ensure_ascii=False)
+                         for key, value in payload.items()}
+            variables["draft_schema"] = json.dumps(
+                ReportNarrativeDraft.model_json_schema(), ensure_ascii=False
             )
+            if self._prompts is not None:
+                rendered = self._prompts.render(self.synthesis_prompt_name, **variables)
+                system, user = rendered.system, rendered.user
+            else:
+                system = self._system_prompt()
+                user = (
+                    "只输出 ReportNarrativeDraft JSON：每点一段简短 summary、已授权卡片 ID 分组和"
+                    "有限的表达性 limitations。不要输出 paper_id、Reviewer 裁定、证据对象或原文。"
+                    "严格覆盖输入的全部查新点；检索覆盖未知时不要推断零命中。\n"
+                    f"Draft schema: {variables['draft_schema']}\n"
+                    f"输入数据：{json.dumps(payload, ensure_ascii=False)}"
+                )
         options = replace(
             self.model_options or ModelCallOptions(temperature=self.temperature),
             response_format={"type": "json_object"},
         )
+        history = ChatHistory() if self.execution_mode == "standard" else None
+        if history:
+            options = replace(options, tools=(), tool_choice=None, standard_admission=True)
         permitted_points = [point.point_id for point in brief.novelty_points]
         permitted_cards = [card.card_id for card in evidence]
         messages = [ChatMessage(role="system", content=with_chinese_explanations(system)), ChatMessage(role="user", content=user)]
         for attempt in range(2):
             try:
-                response = self._client().complete(messages, options=options)
+                if history:
+                    from ..core.standard_compression import complete_report
+                    with history.activate():
+                        response = complete_report(self._client(), messages, options, self.standard)
+                else:
+                    response = self._client().complete(messages, options=options)
             except ModelCallBudgetExceeded:
                 raise
             except ModelTransportTimeout as exc:
@@ -245,6 +270,9 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
             finish = _finish_reason(response.raw)
             if finish == "length":
                 raise ValueError("output_truncated: report narrative reached provider length limit")
+            if history:
+                from ..core.standard_single import bind_response
+                assistant = bind_response(history, response)
             if not response.content:
                 raise ValueError("response_unavailable: report narrative content missing")
             try:
@@ -261,6 +289,17 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                     ) from exc
                 if attempt:
                     raise ValueError(f"draft_contract_error: {exc}") from exc
+                if self.execution_mode == "standard":
+                    from ..core.standard_prompts import Source
+                    detail = Source(str(exc)[:500], "draft_validation", "diagnostic").xml()
+                    messages = [*messages,
+                        assistant,
+                        ChatMessage(role="user", content=(
+                            "报告草稿没有通过验证。仅修正错误，按原契约重新提交完整 JSON。\n"
+                            + detail
+                        )),
+                    ]
+                    continue
                 messages = [
                     *messages,
                     ChatMessage(role="assistant", content=response.content or ""),

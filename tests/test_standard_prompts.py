@@ -11,6 +11,7 @@ import pytest
 
 from backend.env import ChatMessage, ModelResponse, PromptLibrary, PromptRenderError, PromptTemplate, ToolDefinition
 from novelty_agent_framework.core.runtime_artifacts import RuntimeArtifactManager, RuntimeDebugConfig
+from novelty_agent_framework.core.standard_loop import Completion, LoopLimits, Permit, Verified, run_standard
 from novelty_agent_framework.core.standard_prompts import (
     ROOT, ROLES, LoadSkillTool, Source, freeze_standard_prompt, prompt_root,
 )
@@ -274,6 +275,18 @@ def test_failed_record_does_not_mark_the_missing_body_as_visible(monkeypatch):
     assert "body" in load(tools).payload
 
 
+def test_changed_registry_never_sends_the_wrong_contract():
+    tools = registry("reader")
+    frozen = freeze_standard_prompt("researcher", tools, Result)
+    tools.register(SimpleNamespace(name="browser", description="new", args_schema=Result))
+    result = asyncio.run(run_standard(
+        client=None, registry=tools, expected_tools=frozen.tools, scope=None, messages=[],
+        limits=LoopLimits(1, 1), authorize=lambda *_: Permit(), verify_result=lambda *_: Verified(),
+        verify_completion=lambda *_: Completion(None),
+    ))
+    assert result.reason == "tool_catalog_changed" and result.state.turns_used == 0
+
+
 def test_missing_unknown_duplicate_and_indirect_resources_do_not_load(bundle):
     tools = registry("reader")
     freeze_standard_prompt("researcher", tools, Result, root=bundle)
@@ -296,3 +309,51 @@ def test_missing_unknown_duplicate_and_indirect_resources_do_not_load(bundle):
     shutil.copytree(directory, directory.with_name("same_name"))
     with pytest.raises(PromptRenderError, match="duplicate"):
         freeze_standard_prompt("researcher", registry("reader"), Result, root=bundle)
+
+
+def test_native_history_has_exactly_one_body_and_the_original_call_id(tmp_path):
+    class Client:
+        def __init__(self):
+            self.requests = []
+
+        async def acomplete(self, messages, *, options):
+            self.requests.append((messages, options.tools))
+            n = len(self.requests)
+            if n <= 2:
+                call = {"id": f"c{n}", "type": "function",
+                        "function": {"name": "load_skill", "arguments": '{"name":"database-research"}'}}
+                message, reason = {"tool_calls": [call]}, "tool_calls"
+            else:
+                message, reason = {"content": '{"answer":"done"}'}, "stop"
+            return ModelResponse(content=message.get("content"),
+                                 raw={"choices": [{"finish_reason": reason, "message": message}]})
+
+    client = Client()
+    tools = registry("reader")
+    runtime = RuntimeArtifactManager("p", run_id="r", config=RuntimeDebugConfig(
+        enabled=True, trajectory="approved", output_root=tmp_path, archive_root=tmp_path / "archive"))
+    with runtime:
+        prompt = freeze_standard_prompt("researcher", tools, Result)
+        rendered = prompt.render(**task())
+        result = asyncio.run(run_standard(
+            client=client, registry=tools, scope=None, expected_tools=prompt.tools,
+            messages=[ChatMessage("system", rendered.system), ChatMessage("user", rendered.user)],
+            limits=LoopLimits(3, 2), authorize=lambda *_: Permit(), verify_result=lambda *_: Verified(),
+            verify_completion=lambda _, draft: Completion(Result.model_validate(draft)),
+        ))
+    assert result.status == "completed" and result.value.answer == "done"
+    assert result.state.tool_counts == {"load_skill": 2}
+    first, second, last = [messages for messages, _ in client.requests]
+    assert all(definitions == prompt.tools for _, definitions in client.requests)
+    assert first == second[:2] == last[:2]
+    assert [m.tool_call_id for m in last if m.role == "tool"] == ["c1", "c2"]
+    marker = "可连读方法段与限制段"
+    assert marker not in str(first)
+    assert marker in second[-1].content and str(last).count(marker) == 1
+    events = list(replay(runtime.run_dir, run_id="r", paper_id="p"))
+    rendered_event, = [e for e in events if e["kind"] == "prompt.rendered"]
+    assert rendered_event["payload"]["manifest"] == prompt.manifest
+    assert rendered_event["payload"]["user_sha256"] == hashlib.sha256(rendered.user.encode()).hexdigest()
+    loaded = [e["payload"] for e in events if e["kind"] == "skill.load"]
+    assert len(loaded) == 2 and loaded[1]["seen_event_id"] == loaded[0]["event_id"]
+    assert all("body" not in item for item in loaded)

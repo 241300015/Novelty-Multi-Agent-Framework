@@ -45,8 +45,8 @@ class ReviewerEvidenceLedger:
         previous = self.audits.get(audit.read_id)
         if previous is not None and previous != audit:
             raise ValueError("conflicting Reader receipt")
-        self.audits[audit.read_id] = audit
         if start == end:
+            self.audits[audit.read_id] = audit
             return None
         digest = hashlib.sha256(f"{card.card_id}\x1f{audit.read_id}\x1f{start}\x1f{end}".encode()).hexdigest()
         item = ReviewEvidence(evidence_id="rev_ev_" + digest[:24],
@@ -57,6 +57,7 @@ class ReviewerEvidenceLedger:
             read_id=audit.read_id, char_start=start, char_end=end, exact_quote=raw["text"],
             role=entry["role"], content_extent=raw.get("content_extent") or entry["content_extent"],
             version_label=entry["version_label"])
+        self.audits[audit.read_id] = audit
         self.evidence[item.evidence_id] = item
         return item
 

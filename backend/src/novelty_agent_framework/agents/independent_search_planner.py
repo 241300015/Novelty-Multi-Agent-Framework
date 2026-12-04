@@ -2,25 +2,43 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
+from dataclasses import replace
 import json
 from pathlib import Path
 
 from backend.env import ChatMessage, PromptLibrary
+from backend.env.chat_history import ChatHistory, HandoffRequired
 
 from ..core.failure_classification import model_failure_code, output_failure_code
 from ..core.runtime_artifacts import current_runtime_artifacts
 from ..schemas import NoveltyPoint, ResearchTask, SearchPlan
+from ..schemas.failures import FailureCode as C
 from ..schemas.search_routes import RouteDraftSet
 from .search_planner import SearchPlannerAgent, SearchPlannerExhaustedError
 
 
 class IndependentSearchPlannerAgent(SearchPlannerAgent):
+    def __init__(self, *args, execution_mode="legacy", standard=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if execution_mode not in {"legacy", "standard"}:
+            raise ValueError("unknown Planner execution mode")
+        self.execution_mode = execution_mode
+        self.standard = standard
+
     async def _plan(
         self, point: NoveltyPoint, task: ResearchTask, *, use_async_client: bool,
     ) -> SearchPlan:
         if task.novelty_point_id != point.point_id:
             raise ValueError("ResearchTask.novelty_point_id must match NoveltyPoint.point_id")
 
+        if self.execution_mode == "standard":
+            from ..core.standard_single import invocation
+            with invocation(point_id=point.point_id, task_id=task.task_id, attempt=task.attempt):
+                return await self._routes(point, task, use_async_client)
+        return await self._routes(point, task, use_async_client)
+
+    async def _routes(self, point, task, use_async_client):
         runtime = current_runtime_artifacts()
 
         def record(step, payload):
@@ -32,12 +50,15 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
                 })
 
         payload = _route_input(point, task)
-        prompts = self._prompts or PromptLibrary(Path(__file__).parents[1] / "prompts")
-        rendered = prompts.render(
-            self.prompt_name,
-            payload=json.dumps(payload, ensure_ascii=False),
-            schema=json.dumps(RouteDraftSet.model_json_schema(), ensure_ascii=False),
-        )
+        if self.execution_mode == "standard":
+            rendered = _standard_routes(self._prompts, task, payload)
+        else:
+            prompts = self._prompts or PromptLibrary(Path(__file__).parents[1] / "prompts")
+            rendered = prompts.render(
+                self.prompt_name,
+                payload=json.dumps(payload, ensure_ascii=False),
+                schema=json.dumps(RouteDraftSet.model_json_schema(), ensure_ascii=False),
+            )
         messages = [ChatMessage(role="system", content=rendered.system),
                     ChatMessage(role="user", content=rendered.user)]
         record("prepared_input", payload)
@@ -45,12 +66,21 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
         try:
             client = self._client()
             options = self._call_options("")
-            response = (await client.acomplete(messages, options=options) if use_async_client
-                        else client.complete(messages, options=options))
+            history = ChatHistory() if self.execution_mode == "standard" else None
+            if history:
+                options = replace(options, tool_choice=None, standard_admission=True)
+            with (history.activate() if history else nullcontext()):
+                response = (await client.acomplete(messages, options=options) if use_async_client
+                            else client.complete(messages, options=options))
             phase = "draft_validation"
+            if history:
+                from ..core.standard_single import bind_response
+                bind_response(history, response, forbidden=C.PLANNER_TOOL_CALL_FORBIDDEN)
             data = self._parse_model_response(response)
             record("parsed_model_json", data)
             plan = RouteDraftSet.model_validate(data).bind(task)
+        except HandoffRequired:
+            raise
         except Exception as exc:
             code = (model_failure_code(exc) if phase == "model_call" else output_failure_code(exc))
             event = {"attempt": 1, "node": phase, "code": code.value, "action": "stop",
@@ -64,6 +94,31 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
             raise error from exc
         record("compiled_plan", plan)
         return plan
+
+
+def _standard_routes(prompts, task, payload):
+    from ..core.standard_prompts import Source, freeze_standard_prompt, prompt_root
+
+    prompt = freeze_standard_prompt("planner_routes", None, RouteDraftSet, root=prompt_root(prompts))
+    scope = {"point_id": task.novelty_point_id, "task_id": task.task_id, "attempt": task.attempt,
+             "task_type": task.task_type, "language": task.language}
+    history = []
+    if "follow_up" in payload:
+        history.append(Source(json.dumps(payload["follow_up"], ensure_ascii=False),
+                              "coordinator", "follow_up", via=("supplement_context",)))
+    return prompt.render(
+        objective=Source("为本任务生成三条独立检索路线。", "workflow", "goal", "runtime"),
+        scope=Source(json.dumps(scope, ensure_ascii=False), "workflow", "task", "runtime"),
+        constraints=Source(
+            "For all three routes, write concepts, purpose and verify_on_read entirely in English. "
+            "Translate the input. No Chinese characters in these fields."
+            if task.language == "en" else "三条路线的检索词、目的和阅读核对项均用中文。",
+            "workflow", "route_language", "runtime",
+        ),
+        plan=Source(task.description, "coordinator", task.task_id, "proposal"),
+        materials=[Source(json.dumps(payload["novelty_point"], ensure_ascii=False),
+                          "point_extractor", task.novelty_point_id), *history],
+    )
 
 
 def _route_input(point: NoveltyPoint, task: ResearchTask) -> dict:
@@ -100,6 +155,13 @@ def _follow_up_facts(context: dict) -> dict:
             fields(search, "source_id", "query", "status", "candidate_count")
             for search in records(attempt.get("searches"))
         ]
+        report = attempt.get("researcher_self_report")
+        if isinstance(report, dict):
+            previous["researcher_self_report"] = {
+                "authority": "researcher_self_report_only",
+                **fields(report, "scope_note", "open_questions", "no_evidence_reason"),
+                "withdraw": [fields(w, "receipt_id", "reason") for w in records(report.get("withdraw"))],
+            }
         attempts.append(previous)
     return {
         **fields(context, "legacy_raw_context"),

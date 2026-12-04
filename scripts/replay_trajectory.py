@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "backend" / "src"))
 
 from novelty_agent_framework.core.trajectory import TrajectoryError, dispose_continuations, replay
+from novelty_agent_framework.core.request_prefix import summarize
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,6 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--invocation-id")
     parser.add_argument("--card-id")
     parser.add_argument("--event-id")
+    parser.add_argument("--prefix-summary", action="store_true",
+                        help="Compare actual public Chat requests and report cache usage coverage. No message text.")
     parser.add_argument("--revoke-and-delete-continuations", metavar="EXPECTED_HEAD",
                         help="Permanently revoke this run's public continuation objects. Requires a trusted head. "
                              "Keeps diagnostic events and independent business records.")
@@ -39,11 +42,17 @@ def main(argv: list[str] | None = None) -> int:
     found = False
     try:
         if args.revoke_and_delete_continuations is not None:
-            if scope or args.event_id or args.include_payload:
+            if scope or args.event_id or args.include_payload or args.prefix_summary:
                 parser.error("disposal is run-wide and cannot be combined with replay selectors")
             count = dispose_continuations(args.run_dir, run_id=args.run_id, paper_id=args.paper_id,
                                           expected_head=args.revoke_and_delete_continuations)
             print(json.dumps({"continuation_objects_disposed": count}))
+            return 0
+        if args.prefix_summary:
+            if args.event_id or args.include_payload:
+                parser.error("prefix summary requires whole request groups")
+            rows = replay(args.run_dir, run_id=args.run_id, paper_id=args.paper_id, scope=scope)
+            print(json.dumps(summarize(rows), ensure_ascii=False))
             return 0
         for event in replay(args.run_dir, run_id=args.run_id, paper_id=args.paper_id,
                             scope=scope, event_id=args.event_id):

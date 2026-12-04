@@ -88,8 +88,24 @@ class TaskResearcherConfig:
     runtime_state_projection: bool = False
     guided_reading: bool = False
     text_choices: bool = False
+    execution_mode: str = "legacy"
+    standard: object | None = None
 
     def __post_init__(self) -> None:
+        if self.execution_mode not in {"legacy", "standard"}:
+            raise ValueError("unknown researcher execution mode")
+        if self.execution_mode == "legacy" and self.standard is not None:
+            raise ValueError("standard researcher options require standard execution mode")
+        if self.execution_mode == "standard":
+            from ..config.agent_modes import StandardOptions
+            options = StandardOptions.model_validate({} if self.standard is None else self.standard)
+            object.__setattr__(self, "standard", options)
+        if self.execution_mode == "standard" and (
+            self.guided_reading or self.text_choices or self.enable_evidence_checkpoint
+            or self.runtime_state_projection or self.reuse_reader_results
+            or self.prompt_name != "standard/researcher"
+        ):
+            raise ValueError("standard researcher cannot use legacy menus, templates or checkpoints")
         if self.text_choices and not self.guided_reading:
             raise ValueError("text_choices requires guided_reading=true")
         if self.guided_reading and self.enable_evidence_checkpoint:
@@ -116,6 +132,8 @@ class TaskResearcherWorkflow:
         self.evidence_builder = evidence_builder
         self.prompts = prompts
         self.config = config or TaskResearcherConfig()
+        if self.config.execution_mode == "standard":
+            return
         self.harness = ToolCallHarness(
             model_client,
             tool_registry,
@@ -140,6 +158,9 @@ class TaskResearcherWorkflow:
 
     async def ainvoke(self, request: TaskResearchRequest) -> TaskResearchResult:
         request = TaskResearchRequest.model_validate(request)
+        if self.config.execution_mode == "standard":
+            from .standard_research import run_research
+            return await run_research(self, request)
         checkpoint = (EvidenceCheckpointSession(self.evidence_builder, request)
                       if self.config.enable_evidence_checkpoint else None)
         registry = EvidenceCheckpointRegistry(self.tools, checkpoint) if checkpoint else self.tools
@@ -170,8 +191,18 @@ class TaskResearcherWorkflow:
 
     def recover_checkpoint(self, request: TaskResearchRequest, *, invocation_id: str) -> TaskResearchResult:
         """Explicit recovery only; no task is restarted and no verdict is promoted."""
+        if self.config.execution_mode == "standard":
+            from .research_recovery import recover
+            return recover(self, TaskResearchRequest.model_validate(request), invocation_id)
         return EvidenceCheckpointSession.recover(self.evidence_builder, request,
                                                 invocation_id=invocation_id)
+
+    async def aresume_checkpoint(self, request: TaskResearchRequest, *, invocation_id: str) -> TaskResearchResult:
+        """Continue only a verified public single-task boundary with its original remaining budget."""
+        if self.config.execution_mode != "standard":
+            raise ValueError("active continuation requires the standard Researcher")
+        from .research_continuation import resume
+        return await resume(self, TaskResearchRequest.model_validate(request), invocation_id)
 
     async def _research(self, request: TaskResearchRequest, *, harness=None):
         request = TaskResearchRequest.model_validate(request)

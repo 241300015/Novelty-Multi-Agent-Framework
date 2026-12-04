@@ -121,7 +121,39 @@ def _arxiv_version_comparison(query, card):
     }
 
 
-def compare_metadata(query, result):
+def _bound_edition_comparison(validator, bound, query, result):
+    """Only an explicitly supplied verifier may attest a separately checked first edition."""
+    confirm = getattr(validator, "verify_arxiv_first_edition", None)
+    if confirm is None:
+        return _arxiv_version_comparison
+
+    def verify(card):
+        if (bound is None or result.status != "complete" or len(result.providers) != 1 or len(result.cards) != 1
+                or card.conflicts or len(card.records) != 1
+                or not query.arxiv_id or query.arxiv_version != 1
+                or (card.metadata.arxiv_id, card.metadata.arxiv_version) != (query.arxiv_id, 1)):
+            return None
+        record = next(iter(card.records.values()))
+        if (record.source_id != "arxiv" or (record.arxiv_id, record.arxiv_version) != (query.arxiv_id, 1)
+                or record.arxiv_version_history or record.arxiv_history_url or record.arxiv_history_sha256):
+            return None
+        day = confirm(query, record, bound)
+        if type(day) is not date or day.year != query.year or day.year != record.year:
+            return None
+        return {
+            "status": "same_version", "basis": "independent_atom_v1", "arxiv_id": query.arxiv_id,
+            "version_history_verified": False, "independent_publication_verified": False,
+            "first_public_date": day.isoformat(), "material_version": 1, "material_version_date": day.isoformat(),
+            "external_version": 1, "external_version_date": day.isoformat(),
+        }
+
+    # Reuse one decision for this bound source's selection, diagnostics and trace.
+    # Two sources sharing a query can have different local abstracts.
+    decisions = {id(card): verify(card) for card in result.cards}
+    return lambda request, card: decisions.get(id(card)) if request == query else None
+
+
+def compare_metadata(query, result, *, compare_edition=_arxiv_version_comparison):
     """Return passed/failed plus all observed comparison failures, never a catch-all label.
 
     A provider failure is recorded separately, even when another source proves
@@ -148,10 +180,14 @@ def compare_metadata(query, result):
         if query.arxiv_id and external_arxiv_id and external_arxiv_id != query.arxiv_id:
             finding(C.VALIDATOR_METADATA_IDENTITY_MISMATCH, "返回的 arXiv 标识与绑定作品不一致", ("arxiv_id",))
             continue
-        if query.arxiv_id and metadata.arxiv_id:
-            arxiv_comparison = _arxiv_version_comparison(query, card)
+        exact_first = compare_edition is not _arxiv_version_comparison
+        if exact_first or (query.arxiv_id and metadata.arxiv_id):
+            arxiv_comparison = compare_edition(query, card)
             if not arxiv_comparison:
-                finding(C.VALIDATOR_METADATA_FIELDS_MISSING, "无法核验 arXiv 来源和版本链", ("arxiv_version_history",))
+                if exact_first:
+                    finding(C.VALIDATOR_METADATA_FIELDS_MISSING, "未能独立核对同一 arXiv 首版", ("arxiv_version",))
+                else:
+                    finding(C.VALIDATOR_METADATA_FIELDS_MISSING, "无法核验 arXiv 来源和版本链", ("arxiv_version_history",))
                 continue
             if card.conflicts:
                 local_edition_conflict |= arxiv_comparison["status"] == "same_version"
@@ -315,7 +351,8 @@ def validate_with_external_metadata(validator, cards, *, tasks, evidence, novelt
                     emit(card, C.VALIDATOR_METADATA_NO_MATCH,
                          f"{provider.source_id}: 当前元数据核验未找到该文献", check=check,
                          provider=provider.source_id)
-            status, matched, findings = compare_metadata(query, result)
+            compare_edition = _bound_edition_comparison(validator, edition, query, result)
+            status, matched, findings = compare_metadata(query, result, compare_edition=compare_edition)
             # A successful source can return only unrelated candidates while
             # another source fails. Keep that scoped miss alongside the failure.
             for provider in result.providers:
@@ -323,7 +360,7 @@ def validate_with_external_metadata(validator, cards, *, tasks, evidence, novelt
                     continue
                 candidates = [candidate for candidate in result.cards if any(
                     ref.startswith(provider.source_id + ":") for ref in candidate.records)]
-                comparisons = [compare_metadata(query, replace(result, cards=(candidate,)))
+                comparisons = [compare_metadata(query, replace(result, cards=(candidate,)), compare_edition=compare_edition)
                                for candidate in candidates]
                 if comparisons and all(
                     candidate_status == "failed" and any(
@@ -340,7 +377,7 @@ def validate_with_external_metadata(validator, cards, *, tasks, evidence, novelt
             if matched:
                 check["matched_candidate_id"] = matched.candidate_id
                 check["doi_comparison"] = "matched" if query.doi and matched.metadata.doi else "not_available"
-                comparison = _arxiv_version_comparison(query, matched)
+                comparison = compare_edition(query, matched)
                 if comparison:
                     edition = matched.metadata
                     comparison["changed_fields"] = [

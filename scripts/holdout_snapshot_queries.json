@@ -1,0 +1,50 @@
+{
+  "limit": 20,
+  "through": {"timesaf": "20260331", "sparsepool": "20260331", "lohrec": "20251031", "anchored": "20260331"},
+  "custodian_supplement_before_runs": {
+    "sparsepool": [
+      ["diffpool", "ti:\"Hierarchical Graph Representation Learning with Differentiable Pooling\"", 2],
+      ["virtual-nodes", "all:\"virtual nodes\" AND all:\"graph classification\"", 4],
+      ["substructure-dictionaries", "(all:\"graphlets\" OR all:\"dictionary learning\" OR all:\"sparse coding\") AND all:\"graph classification\"", 6]
+    ],
+    "lohrec": [
+      ["tiger", "ti:\"Recommender Systems with Generative Retrieval\"", 2],
+      ["ranking-distillation", "all:\"ranking distillation\" AND all:\"recommendation\"", 5],
+      ["label-smoothing", "all:\"label smoothing\" AND all:\"recommendation\"", 5]
+    ],
+    "anchored": [
+      ["musicvae", "ti:\"A Hierarchical Latent Vector Model for Learning Long-Term Structure in Music Sequences\" OR ti:\"MusicVAE\"", 3],
+      ["musicvae-short-title", "ti:\"A Hierarchical Latent Vector Model\" AND ti:\"Music\"", 3],
+      ["pianotree", "ti:\"PianoTree\"", 3],
+      ["musemorphose", "ti:\"MuseMorphose\"", 3],
+      ["hierarchical-sketch", "(all:\"sketch\" OR all:\"hierarchical\") AND all:\"symbolic music generation\"", 5]
+    ],
+    "timesaf": [
+      ["timecma", "ti:\"TimeCMA\"", 2],
+      ["calf", "ti:\"CALF\" AND all:\"time series\"", 2],
+      ["mult", "ti:\"Multimodal Transformer for Unaligned Multimodal Language Sequences\"", 2]
+    ]
+  },
+  "directions": {
+    "timesaf": [
+      ["language-models", "all:\"time series forecasting\" AND all:\"large language models\""],
+      ["text-fusion", "all:\"time series\" AND (all:\"multimodal forecasting\" OR all:\"textual information\" OR all:\"text modalities\")"],
+      ["temporal-alignment", "(all:\"asynchronous\" OR all:\"unaligned\") AND (all:\"multimodal fusion\" OR all:\"time series forecasting\")"]
+    ],
+    "sparsepool": [
+      ["sparse-graphs", "(all:\"sparse representation\" OR all:\"sparse coding\" OR all:\"sparse pooling\") AND (all:\"graph classification\" OR all:\"graph pooling\")"],
+      ["hierarchical-pooling", "all:\"graph pooling\" AND (all:\"hierarchical\" OR all:\"differentiable pooling\")"],
+      ["node-selection", "all:\"graph pooling\" AND (all:\"node selection\" OR all:\"self-attention\" OR all:\"top-k\")"]
+    ],
+    "lohrec": [
+      ["generative-sequences", "all:\"generative recommendation\" AND (all:\"sequential\" OR all:\"autoregressive\")"],
+      ["hierarchical-identifiers", "all:\"recommendation\" AND (all:\"semantic IDs\" OR all:\"hierarchical identifiers\" OR all:\"residual quantization\")"],
+      ["interaction-order", "all:\"sequential recommendation\" AND (all:\"order-aware\" OR all:\"temporal order\" OR all:\"item order\")"]
+    ],
+    "anchored": [
+      ["long-structure", "all:\"music generation\" AND (all:\"long-term structure\" OR all:\"long-term dependency\" OR all:\"long-range\")"],
+      ["infilling", "all:\"music\" AND (all:\"music inpainting\" OR all:\"music infilling\" OR all:\"symbolic music infilling\")"],
+      ["theme-repetition", "all:\"music generation\" AND (all:\"repetition\" OR all:\"thematic\" OR all:\"musical structure\")"]
+    ]
+  }
+}

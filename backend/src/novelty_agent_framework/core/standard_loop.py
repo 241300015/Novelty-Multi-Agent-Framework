@@ -295,7 +295,8 @@ def _public_fields(value, supplied):
 
 
 def _validate(registry, call):
-    schema = registry.get(call.name).args_schema
+    tool = registry.get(call.name)
+    schema = tool.args_schema
     try:
         args = schema.model_validate(deepcopy(call.arguments), strict=True)
         # StrictModel strips whitespace. Other validators can normalize nested
@@ -308,7 +309,10 @@ def _validate(registry, call):
         issue = exc.errors(include_input=False, include_url=False)[0]
         bounds = {key: value for key, value in issue.get("ctx", {}).items()
                   if key in {"gt", "ge", "lt", "le", "min_length", "max_length", "expected"}}
-        return Problem(C.TOOL_ARGUMENT_SCHEMA.value, issue["type"],
+        # Only publish static hints owned by the tool. Validator text can echo
+        # arbitrary supplied values and is not safe as a runtime instruction.
+        message = getattr(tool, "argument_error_hints", {}).get(issue["type"], issue["type"])
+        return Problem(C.TOOL_ARGUMENT_SCHEMA.value, message,
                        ".".join(map(str, issue["loc"])) or "arguments", bounds or None, True)
     except ValueError:
         return Problem(C.TOOL_ARGUMENT_SCHEMA.value, "Use published fields without normalization.",

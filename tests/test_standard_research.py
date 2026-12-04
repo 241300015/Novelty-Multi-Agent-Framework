@@ -78,6 +78,29 @@ def run(monkeypatch, role, decide, request=None):
     return result, sent
 
 
+def test_reader_mixed_address_gets_actionable_feedback_without_dispatch(tmp_path, monkeypatch):
+    role = researcher(tmp_path, monkeypatch)
+    candidate = {}
+
+    def decide(turn, wire):
+        if turn == 1:
+            return [call("database_search", {"source_id": "arxiv"}, "find")]
+        view = json.loads(wire["messages"][-1]["content"])
+        if turn == 2:
+            candidate.update(source_record_id=view["data"]["results"][0]["source_record_id"], part="abstract")
+            return [call("reader", {"candidate": candidate, "namespace": "research_reference"}, "bad")]
+        if turn == 3:
+            assert view["status"] == "denied" and view["cost"]["dispatches"] == 0
+            assert "inside candidate" in view["error"]["message"]
+            assert candidate["source_record_id"] not in view["error"]["message"]
+            return [call("reader", {"candidate": {**candidate, "namespace": "research_reference"}}, "retry")]
+        assert view["status"] == "ok" and view["data"]["spans"]
+        return end()
+
+    result, _ = run(monkeypatch, role, decide)
+    assert len(result.read_results) == 1
+
+
 def test_discover_read_submit_reuse_and_repair_close(tmp_path, monkeypatch):
     role = researcher(tmp_path, monkeypatch)
     assert not hasattr(role, "harness")

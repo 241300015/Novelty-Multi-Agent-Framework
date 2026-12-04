@@ -192,12 +192,17 @@ def test_fb4_close_and_interruption_reconstruct_serialized_bundle(tmp_path):
 
 
 def test_no_visible_candidates_does_not_mean_provider_returned_nothing():
+    from novelty_agent_framework.agents.independent_search_planner import _route_input
+
     e = observation(ids=(), observed_hits=[{"rank": 1, "selection": "outside_window"}])
     result = TaskResearchResult(task_id=TASK.task_id, novelty_point_id=POINT.point_id, status="completed",
                                 search_executions=[e], steps_used=1)
     attempt, = recovery_attempts([TASK], [result], run_id="run")
     fact, = attempt.model_dump(mode="json")["searches"]
     assert fact["candidate_count"] == 0 and fact["observed_hit_count"] == 1
+    follow_up = TASK.model_copy(update={"supplement_context": {"previous_attempts": [attempt.model_dump(mode="json")]}})
+    shown, = _route_input(POINT, follow_up)["follow_up"]["previous_attempts"][0]["searches"]
+    assert shown["candidate_count"] == 0 and shown["observed_hit_count"] == 1
     args = dict(paper_id="paper", run_id="run", points=[POINT], results=[result], reviews=[],
                 insufficient=[], round_number=1, max_rounds=2)
     assert "coverage.no_match" not in str(plan_recovery(**args))

@@ -59,6 +59,7 @@ def _summarize_search_executions(
 class DatabaseSearchTool:
     name = "database_search"
     args_schema = DatabaseSearchArguments
+    report_candidate_window = False
 
     def __init__(
         self,
@@ -116,6 +117,7 @@ class DatabaseSearchTool:
                 novelty_point=scope.novelty_point,
                 research_task=scope.research_task,
                 search_plan=scope.search_plan,
+                report_candidate_window=self.report_candidate_window,
             )
         acquisition = bool(arguments.full_text_source_record_ids)
         with require_request_budget(self.require_meter):
@@ -161,11 +163,28 @@ class DatabaseSearchTool:
                 retrieval_incomplete_budget=bool(statuses["budget_blocked"]),
                 degraded=bool((issues or execution_summary["partial"]) and (statuses["positive"] or statuses["empty"])),
             )
+        elif request.report_candidate_window and not acquisition:
+            issues.extend(e.failure for e in bundle.search_executions if e.failure is not None)
+            execution_summary["retrieval_incomplete_budget"] |= any(
+                e.parameters.get("interrupted_reason") == "retrieval_incomplete_budget"
+                for e in bundle.search_executions
+            )
+            execution_summary["provider_failed"] = any(
+                e.status == SearchExecutionStatus.FAILED and not e.parameters.get("interrupted_reason")
+                for e in bundle.search_executions
+            )
+            incomplete = bool(issues or any(execution_summary[k] for k in (
+                "partial", "failed", "not_run", "requires_human",
+            )))
+            execution_summary["degraded"] = incomplete and bool(
+                execution_summary["succeeded"] or execution_summary["partial"]
+            )
+            execution_summary["window_reporting"] = True
         if acquisition:
             # No search was attempted: retain real execution history without inventing queries.
             execution_summary["no_execution"] = False
         warnings = list(bundle.warnings)
-        if execution_summary["degraded"] and not bundle.route_decisions:
+        if execution_summary["degraded"] and not bundle.route_decisions and not request.report_candidate_window:
             warnings.append(
                 "database search degraded: "
                 f"{execution_summary['failed']}/{execution_summary['total']} "
@@ -195,6 +214,8 @@ class DatabaseSearchTool:
             error = None
             if bundle.route_decisions and execution_summary["degraded"]:
                 summary += "。部分路线未完成，详见路线决策。"
+            elif request.report_candidate_window and execution_summary["degraded"]:
+                summary += "。部分路线或候选处理未完成，请核对各次执行记录。"
             elif execution_summary["degraded"]:
                 summary += (
                     "；部分执行失败："
@@ -227,6 +248,7 @@ class DatabaseSearchTool:
     ) -> dict[str, Any]:
         result = observation.payload["database_search_result"]
         decisions = (observation.payload.get("research_bundle") or {}).get("route_decisions", [])
+        execution = observation.payload["execution_summary"]
         # The audit retains every candidate key. Only selected material may enter
         # the model's candidate window, including from the deepening comparison.
         visible = [
@@ -248,7 +270,7 @@ class DatabaseSearchTool:
                               else "partial" if observation.succeeded else "failed"),
             "retrieval_status": (
                 "PROVIDER_FAILED" if observation.payload["execution_summary"].get("provider_failed")
-                else "PARTIAL" if decisions and observation.payload["execution_summary"].get("degraded")
+                else "PARTIAL" if (decisions or execution.get("window_reporting")) and execution.get("degraded")
                 else "ZERO_RESULT" if observation.succeeded and not result["results"]
                 else "HAS_RESULTS" if observation.succeeded else "FAILED"
             ),

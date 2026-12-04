@@ -896,11 +896,15 @@ def persist_task_retrieval_audit(
                     "started_at": execution.started_at.isoformat(),
                     "observed_hit_count": (execution.observed_hit_count
                                            if status in {"succeeded", "partial"} else None),
-                    **{k: execution.parameters.get(k) for k in (
-                        "route_policy", "base_strategy", "stage", "expression", "trigger_execution_id",
-                        "attempt", "search_id", "observed_hits",
-                    )},
-                } if execution.parameters.get("route_policy") == "fb4" else {}),
+                    "observed_hits": execution.parameters.get("observed_hits"),
+                } if execution.reports_candidate_window else {}),
+                **({"window_receipt_version": execution.parameters["window_receipt_version"],
+                    "candidate_output_limit": execution.parameters["candidate_output_limit"]}
+                   if "window_receipt_version" in execution.parameters else {}),
+                **({k: execution.parameters.get(k) for k in (
+                    "route_policy", "base_strategy", "stage", "expression", "trigger_execution_id",
+                    "attempt", "search_id",
+                )} if execution.parameters.get("route_policy") == "fb4" else {}),
                 "query": execution.query, "status": status, "result_marker": result_marker,
                 "error": execution.error,
                 "results": [item.model_dump(mode="json") for item in execution.results],

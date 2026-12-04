@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from ...core.failure_classification import provider_failure
-from ...schemas.failures import FailureScope, FailureCode, make_failure
+from ...schemas.failures import FailureEvent, FailureScope, FailureCode, make_failure
 
 import asyncio
 import hashlib
@@ -304,11 +304,13 @@ class StructuredSourceRetrievalTool:
         plan = request.search_plan
         chain = build_fallback_chain(plan, preserve_protected=self.fallback_protection)
         feedback = None
+        failures = []
         if plan.route_policy == "fb4":
             feedback = FeedbackSearch(self, request, _candidate_key)
             pending, failed, unique_hits, chain_warnings = await feedback.run(chain)
+            failures.extend(feedback.failures)
         else:
-            pending, failed, unique_hits, chain_warnings = await self._search(chain, request)
+            pending, failed, unique_hits, chain_warnings = await self._search(chain, request, failures)
         candidate_limit = feedback.candidate_limit if feedback else self.candidate_limit
         runtime = current_runtime_artifacts()
         if runtime is not None:
@@ -327,7 +329,6 @@ class StructuredSourceRetrievalTool:
                 ],
             })
         warnings = list(chain_warnings)
-        failures = list(feedback.failures) if feedback else []
         enriched_hits, acquisition_warnings = await self._enrich_metadata(unique_hits, request=request, failure_sink=failures)
         warnings.extend(acquisition_warnings)
 
@@ -351,21 +352,36 @@ class StructuredSourceRetrievalTool:
             mapped[key] = (work, record)
 
         executions = [*failed]
-        selected_ranks = {key: i for i, key in enumerate(unique_hits, 1)} if feedback else {}
+        report_window = feedback is not None or request.report_candidate_window
+        selected_ranks = {key: i for i, key in enumerate(unique_hits, 1)} if report_window else {}
+        version = {"fb4_receipt_version": 1} if feedback else {}
+        if report_window and not feedback:
+            version = {"window_receipt_version": 1}
         for item in pending:
             results: list[SearchResultRef] = []
+            observed = []
             seen_records: set[str] = set()
             partial = False
             for rank, original_hit in enumerate(item.hits, start=1):
-                pair = mapped.get(_candidate_key(original_hit))
+                key = _candidate_key(original_hit)
+                pair = mapped.get(key)
+                hit = {"rank": rank, "document_id": original_hit.document_id, "candidate_key": key}
+                if report_window:
+                    hit["candidate_rank"] = selected_ranks.get(key)
+                observed.append(hit)
                 if pair is None:
-                    # The FB4 window intentionally omits some successful hits.
-                    if not feedback or _candidate_key(original_hit) in unique_hits:
+                    if report_window and key not in unique_hits:
+                        hit["selection"] = "outside_window"
+                    else:
+                        hit["selection"] = "unmapped" if report_window else "not_selected_or_unmapped"
                         partial = True
                     continue
                 record_id = pair[1].source_record_id
+                if report_window:
+                    hit["source_record_id"] = record_id
+                hit["selection"] = "selected"
                 if record_id in seen_records:
-                    if feedback:
+                    if report_window:
                         continue
                     partial = True
                     warnings.append(
@@ -385,19 +401,8 @@ class StructuredSourceRetrievalTool:
                         **item.parameters,
                         "requests_budget": feedback.request_limit if feedback else self.max_provider_requests,
                         "candidate_output_limit": candidate_limit,
-                        **({"fb4_receipt_version": 1} if feedback else {}),
-                        "observed_hits": [
-                            {"rank": rank, "document_id": hit.document_id,
-                             "candidate_key": _candidate_key(hit),
-                             **({"candidate_rank": selected_ranks.get(_candidate_key(hit))} if feedback else {}),
-                             **({"source_record_id": mapped[_candidate_key(hit)][1].source_record_id}
-                                if feedback and _candidate_key(hit) in mapped else {}),
-                             "selection": ("selected" if _candidate_key(hit) in mapped
-                                           else "outside_window" if feedback and _candidate_key(hit) not in unique_hits
-                                           else "unmapped" if feedback
-                                           else "not_selected_or_unmapped")}
-                            for rank, hit in enumerate(item.hits, start=1)
-                        ],
+                        **version,
+                        "observed_hits": observed,
                     },
                     status=(
                         SearchExecutionStatus.PARTIAL
@@ -556,12 +561,13 @@ class StructuredSourceRetrievalTool:
         runtime = current_runtime_artifacts()
         parameters = {**_query_parameters(query, limit, variant=variant), **(extra or {})}
         feedback = parameters.get("route_policy") == "fb4"
+        track = feedback or request.report_candidate_window
 
         def record(status, **details):
             if runtime is not None:
                 runtime.record_retrieval_event({
                     "phase": "provider_query", "execution_id": execution_id,
-                    **({**parameters, "source_id": self.source_id, "query": query.query} if feedback else {}),
+                    **({**parameters, "source_id": self.source_id, "query": query.query} if track else {}),
                     "status": status, **details,
                 })
 
@@ -576,12 +582,12 @@ class StructuredSourceRetrievalTool:
         record("START", query=query.query, limit=limit, strategy_id=query.strategy_id,
                requests_used=requests_used, max_provider_requests=request_limit)
         try:
-            with (observe_provider_dispatches() if feedback else nullcontext()) as indices:
-                if feedback:
+            with (observe_provider_dispatches() if track else nullcontext()) as indices:
+                if track:
                     parameters["physical_dispatch_indices"] = indices
                 raw_hits = list(await _invoke_provider(self.source.search_tool.search, query.query, limit=limit))
             hits = [hit if isinstance(hit, SearchHit) else SearchHit(**hit) for hit in raw_hits]
-            if feedback:
+            if track:
                 # One provider owns the request. A missing optional source must
                 # deduplicate with the same record carrying an explicit source.
                 if any(hit.source_id and hit.source_id != self.source_id for hit in hits):
@@ -625,6 +631,7 @@ class StructuredSourceRetrievalTool:
         self,
         chain: Sequence[FallbackVariant],
         request: StructuredSourceRetrievalRequest,
+        failures: list[FailureEvent],
     ) -> tuple[
         list[_PendingExecution],
         list[SearchExecution],
@@ -670,7 +677,19 @@ class StructuredSourceRetrievalTool:
                 warnings.append(f"{variant.variant_id}: fallback_not_applicable; base strategy hit")
                 continue
             compiled = self._compile_variant(variant, request.search_plan)
+            if request.report_candidate_window and any(
+                (q.database, q.task_id, q.novelty_point_id, q.strategy_id, q.level) !=
+                (self.source_id, request.research_task.task_id, request.novelty_point.point_id,
+                 variant.variant_id, variant.level) or not q.query.strip() for q in compiled
+            ):
+                compiled = []
             if not compiled:
+                if request.report_candidate_window:
+                    failures.append(make_failure(
+                        FailureCode.COVERAGE_NOT_EXECUTED, scope=_failure_scope(request),
+                        message=f"Query compilation failed for {variant.variant_id}.",
+                        occurrence_id=variant.variant_id,
+                    ))
                 warnings.append(
                     f"fallback variant {variant.variant_id} failed to compile; skipped"
                 )
@@ -725,6 +744,8 @@ class StructuredSourceRetrievalTool:
                     if result.status == SearchExecutionStatus.NOT_RUN:
                         requests_used -= 1
                         physical_budget_exhausted = result.parameters["not_run_reason"] == "retrieval_incomplete_budget"
+                    elif result.parameters.get("interrupted_reason") == "retrieval_incomplete_budget":
+                        physical_budget_exhausted = True
                     else:
                         blocking_execution = result
                         provider_failed = True

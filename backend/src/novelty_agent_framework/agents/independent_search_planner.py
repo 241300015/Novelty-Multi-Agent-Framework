@@ -171,7 +171,7 @@ def _follow_up_facts(context: dict) -> dict:
         previous = fields(attempt, "task_type", "language", "description", "status", "attempt",
                           "produced_card_count", "failure_codes")
         previous["searches"] = [
-            fields(search, "source_id", "query", "status", "candidate_count")
+            fields(search, "source_id", "query", "status", "candidate_count", "observed_hit_count")
             for search in records(attempt.get("searches"))
         ]
         report = attempt.get("researcher_self_report")

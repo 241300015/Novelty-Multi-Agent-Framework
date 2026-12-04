@@ -357,17 +357,42 @@ class SearchResultRef(StrictModel):
     snippet: NonEmptyStr | None = None
 
 
-class SearchExecution(StrictModel):
-    def has_bound_fb4_results(self) -> bool:
-        """Match retained records to selection at their first provider rank."""
-        if self.parameters.get("fb4_receipt_version") != 1:
+def _consistent_window(hits, limit):
+    """A candidate keeps one disposition and no two keys can occupy the same slot."""
+    by_key, by_rank = {}, {}
+    for hit in hits:
+        key, rank = hit.get("candidate_key"), hit.get("candidate_rank")
+        if not isinstance(key, str) or not key.strip():
             return False
+        value = rank, hit["selection"], hit.get("source_record_id")
+        if by_key.setdefault(key, value) != value:
+            return False
+        if hit["selection"] == "outside_window":
+            if rank is not None:
+                return False
+        elif (type(rank) is not int or not 1 <= rank <= limit
+              or by_rank.setdefault(rank, key) != key):
+            return False
+    return True
+
+
+class SearchExecution(StrictModel):
+    @property
+    def reports_candidate_window(self) -> bool:
+        return self.parameters.get("route_policy") == "fb4" or "window_receipt_version" in self.parameters
+
+    def has_bound_fb4_results(self) -> bool:
+        version = self.parameters.get("fb4_receipt_version")
+        return type(version) is int and version == 1 and self._matches_selected_ranks()
+
+    def _matches_selected_ranks(self) -> bool:
+        """Match retained records to selection at their first provider rank."""
         hits = self.parameters.get("observed_hits")
         if not isinstance(hits, list):
             return False
         expected = {}
         for rank, hit in enumerate(hits, 1):
-            if not isinstance(hit, dict) or hit.get("rank") != rank:
+            if not isinstance(hit, dict) or type(hit.get("rank")) is not int or hit["rank"] != rank:
                 return False
             record = hit.get("source_record_id")
             if hit.get("selection") == "selected":
@@ -377,6 +402,19 @@ class SearchExecution(StrictModel):
             elif hit.get("selection") not in {"outside_window", "unmapped"} or record is not None:
                 return False
         return list(expected.items()) == [(r.source_record_id, r.rank) for r in self.results]
+
+    def has_bound_window_results(self) -> bool:
+        """Check ordinary queries without treating a deliberately omitted hit as a failed mapping."""
+        p = self.parameters
+        version, limit = p.get("window_receipt_version"), p.get("candidate_output_limit")
+        if (type(version) is not int or version != 1 or type(limit) is not int or limit < 1
+                or p.get("route_policy") is not None or not self._matches_selected_ranks()
+                or self.status not in {SearchExecutionStatus.SUCCEEDED, SearchExecutionStatus.PARTIAL}):
+            return False
+        hits = p["observed_hits"]
+        return (_consistent_window(hits, limit) and
+                (self.status == SearchExecutionStatus.PARTIAL or
+                 all(hit["selection"] != "unmapped" for hit in hits)))
 
     @property
     def observed_hit_count(self) -> int:
@@ -411,6 +449,8 @@ class SearchExecution(StrictModel):
     def validate_execution(self) -> SearchExecution:
         if self.completed_at is not None and self.completed_at < self.started_at:
             raise ValueError("completed_at must not be earlier than started_at")
+        if "window_receipt_version" in self.parameters and not self.has_bound_window_results():
+            raise ValueError("candidate window receipt disagrees with retained records or status")
         if self.parameters.get("route_policy") == "fb4" and self.status in {
             SearchExecutionStatus.SUCCEEDED, SearchExecutionStatus.PARTIAL,
         }:
@@ -489,6 +529,16 @@ class ResearchBundle(StrictModel):
     evidence: list[Evidence] = Field(default_factory=list)
     warnings: list[NonEmptyStr] = Field(default_factory=list)
 
+    @model_validator(mode="after")
+    def _check_shared_window(self):
+        receipts = [e.parameters for e in self.search_executions if "window_receipt_version" in e.parameters]
+        if receipts:
+            limits = {p["candidate_output_limit"] for p in receipts}
+            hits = [hit for p in receipts for hit in p["observed_hits"]]
+            if len(limits) != 1 or not _consistent_window(hits, next(iter(limits))):
+                raise ValueError("inconsistent candidate window across queries")
+        return self
+
     @model_serializer(mode="wrap")
     def _preserve_legacy_shape(self, handler):
         data = handler(self)
@@ -506,6 +556,8 @@ class StructuredSourceRetrievalRequest(StrictModel):
     research_task: ResearchTask
     search_plan: SearchPlan
     run_id: NonEmptyStr | None = None
+    # Internal to this invocation. This is never a model-supplied search argument.
+    report_candidate_window: bool = Field(default=False, exclude=True)
 
     @field_validator("source_id")
     @classmethod

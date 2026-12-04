@@ -34,6 +34,8 @@ def executed_routes(request, executions):
     matched, positive_pairs = [], set()
     for execution in executions:
         parameters = execution.parameters
+        if "window_receipt_version" in parameters and not execution.has_bound_window_results():
+            continue
         if (
             execution.run_id != request.run_id
             or parameters.get("task_id", request.research_task.task_id) != request.research_task.task_id

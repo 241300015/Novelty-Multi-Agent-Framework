@@ -23,7 +23,7 @@ from novelty_agent_framework.tools.database_search.providers.common import HttpR
 from novelty_agent_framework.tools.database_search.structured_retrieval import ReplayMissError
 from novelty_agent_framework.tools.database_search.tool import DatabaseSearchTool
 from novelty_agent_framework.workflows.research_task import _trusted_bundles
-from novelty_agent_framework.workflows.standard_research import _database, _event
+from novelty_agent_framework.workflows.standard_research import _database, _database_executions, _event
 from test_standard_research import call, end, researcher, run, task_request
 
 
@@ -384,3 +384,137 @@ def test_legacy_and_short_routes_never_use_feedback_or_change_bundle_shape(tmp_p
     assert ("frequency" in provider.calls[0][0]) is unmarked_three
     assert "route_decisions" not in bundle.model_dump(mode="json")
     assert all("route_policy" not in e.parameters for e in bundle.search_executions)
+
+
+def test_standard_short_routes_distinguish_window_from_failure_without_changing_legacy(tmp_path):
+    # Same return sizes, disjointness and ranking as B NP-3. No three-group path.
+    task = request((GROUPS[0][:2], *GROUPS[1:]))
+    replies = ([], list(range(1, 9)), list(range(9, 17)))
+    provider = Provider(*replies, *replies)
+    tool = retrieval(tmp_path, provider)
+    shared = DatabaseSearchTool({"arxiv": tool}, tool.reference_store)
+    bound = _database(shared, task)
+    args = DatabaseSearchArguments(source_id="arxiv")
+    obs = asyncio.run(bound.ainvoke(args, scope=task))
+    bundle = ResearchBundle.model_validate(obs.payload["research_bundle"])
+    assert not bundle.route_decisions
+    assert ids(bundle) == [1, 9, 2, 10, 3, 11, 4, 12]
+    assert [e.status for e in bundle.search_executions] == ["succeeded"] * 3
+    rows = bound.project_model_context(obs)["route_outcomes"]
+    assert [(r["observed_hit_count"], r["returned_records"], r["outside_window_count"])
+            for r in rows] == [(0, 0, 0), (8, 4, 4), (8, 4, 4)]
+    assert not obs.payload["execution_summary"]["partial"]
+    for e in bundle.search_executions[1:]:
+        hits = e.parameters["observed_hits"]
+        assert [h["selection"] for h in hits] == ["selected"] * 4 + ["outside_window"] * 4
+        assert [h["source_record_id"] for h in hits[:4]] == [r.source_record_id for r in e.results]
+        assert all("source_record_id" not in h and h["candidate_rank"] is None for h in hits[4:])
+    old = asyncio.run(shared.ainvoke(args, scope=task))
+    legacy = ResearchBundle.model_validate(old.payload["research_bundle"])
+    assert [e.status for e in legacy.search_executions] == ["succeeded", "partial", "partial"]
+    assert legacy.search_executions[-1].parameters["observed_hits"][-1]["selection"] == "not_selected_or_unmapped"
+    assert ids(legacy) == ids(bundle) and provider.calls[:3] == provider.calls[3:]
+
+
+def test_standard_short_mapping_failure_is_partial_even_with_other_hits_outside_window(tmp_path, monkeypatch):
+    task = request((GROUPS[0][:2], *GROUPS[1:]))
+    tool = retrieval(tmp_path, Provider([1, 2], [3], [4]), candidate_limit=2)
+    adapt = tool.adapter.adapt_hit
+
+    def broken(hit, *args):
+        if hit.title == "Article 1":
+            raise ValueError("fixture mapping failure")
+        return adapt(hit, *args)
+
+    monkeypatch.setattr(tool.adapter, "adapt_hit", broken)
+    obs, view = observe(tool, task)
+    bundle = ResearchBundle.model_validate(obs.payload["research_bundle"])
+    first, second, third = bundle.search_executions
+    assert [first.status, second.status, third.status] == ["partial", "succeeded", "succeeded"]
+    assert [h["selection"] for h in first.parameters["observed_hits"]] == ["unmapped", "outside_window"]
+    assert not third.results and view["route_outcomes"][2]["observed_hit_count"] == 1
+    assert view["route_outcomes"][2]["outside_window_count"] == 1
+    assert obs.payload["execution_summary"]["partial"] == 1
+    assert view["retrieval_status"] == "PARTIAL"
+    altered = third.model_dump(mode="json")
+    altered["results"] = second.model_dump(mode="json")["results"]
+    with pytest.raises(ValueError, match="window"):
+        type(third).model_validate(altered)
+    altered = first.model_dump(mode="json")
+    altered["status"] = "succeeded"
+    with pytest.raises(ValueError, match="window"):
+        type(first).model_validate(altered)
+
+
+@pytest.mark.parametrize("cause", ["mapping", "compile", "budget", "replay"])
+def test_short_partial_without_visible_records_is_never_a_zero_result(tmp_path, monkeypatch, cause):
+    task = request((GROUPS[0][:2], *GROUPS[1:]))
+    provider = Provider([1] if cause == "mapping" else [], ReplayMissError() if cause == "replay" else [], [])
+    tool = retrieval(tmp_path, provider, max_provider_requests=1 if cause == "budget" else 6,
+                     adapter=Refuse({"S2"}) if cause == "compile" else None)
+    if cause == "mapping":
+        def reject(*args):
+            raise ValueError("fixture mapping failure")
+        monkeypatch.setattr(tool.adapter, "adapt_hit", reject)
+    obs, view = observe(tool, task)
+    assert obs.succeeded and not view["results"]
+    assert view["execution_summary"]["degraded"]
+    assert (view["result_marker"], view["retrieval_status"]) == ("partial", "PARTIAL")
+    if cause != "mapping":
+        expected = {"compile": FailureCode.COVERAGE_NOT_EXECUTED, "budget": FailureCode.RETRIEVAL_BUDGET,
+                    "replay": FailureCode.RETRIEVAL_SKIPPED}[cause]
+        assert {i["code"] for i in view["execution_issues"]} == {expected}
+
+
+def test_short_duplicate_keeps_first_provider_rank_and_shared_slots_are_unique(tmp_path):
+    class Duplicate(Provider):
+        def search(self, query, *, limit):
+            hits = super().search(query, limit=limit)
+            return [*hits, replace(hits[0], source_id="arxiv")] if hits else []
+
+    task = request((GROUPS[0][:2], *GROUPS[1:]))
+    obs, view = observe(retrieval(tmp_path, Duplicate([1], [2], [3]), candidate_limit=2), task)
+    assert view["retrieval_status"] == "HAS_RESULTS"
+    bundle = ResearchBundle.model_validate(obs.payload["research_bundle"])
+    first, second, third = bundle.search_executions
+    assert [r.rank for r in first.results] == [1]
+    assert [h["candidate_rank"] for h in first.parameters["observed_hits"]] == [1, 1]
+    assert [h["candidate_rank"] for h in second.parameters["observed_hits"]] == [2, 2]
+    assert third.observed_hit_count == 2 and not third.results
+    altered = bundle.model_dump(mode="json")
+    for h in altered["search_executions"][1]["parameters"]["observed_hits"]:
+        h["candidate_rank"] = 1
+    with pytest.raises(ValueError, match="window across queries"):
+        ResearchBundle.model_validate(altered)
+    obs.payload["research_bundle"] = altered
+    with pytest.raises(ValueError, match="window across queries"):
+        _database_executions(obs)
+    obs.payload.pop("research_bundle")
+    with pytest.raises(ValueError, match="enclosing bundle"):
+        _database_executions(obs)
+    obs.payload["research_bundle"] = bundle.model_dump(mode="json")
+    obs.payload["search_executions"] = []
+    assert _database_executions(obs) == bundle.search_executions
+    one = first.model_dump(mode="json")
+    one["parameters"]["observed_hits"][1]["candidate_key"] = "another"
+    with pytest.raises(ValueError, match="window"):
+        type(first).model_validate(one)
+
+
+def test_short_budget_interruption_after_dispatch_is_a_failed_attempt(tmp_path):
+    class TwoRequests(Provider):
+        def search(self, query, *, limit):
+            for _ in range(2):
+                current_runtime_artifacts().reserve_provider_request(provider="arxiv", operation="fixture")
+            raise AssertionError("unexpected second dispatch")
+
+    task = request((GROUPS[0][:2], *GROUPS[1:]))
+    config = RuntimeDebugConfig(output_root=tmp_path, trajectory="approved", max_run_provider_requests=1)
+    with RuntimeArtifactManager("p", config=config):
+        obs, view = observe(retrieval(tmp_path, TwoRequests()), task)
+    first, *skipped = ResearchBundle.model_validate(obs.payload["research_bundle"]).search_executions
+    assert first.status == "failed" and first.parameters["physical_dispatch_indices"] == [1]
+    assert all(e.status == "not_run" and e.failure.code == FailureCode.RETRIEVAL_BUDGET for e in skipped)
+    assert view["execution_summary"]["retrieval_incomplete_budget"]
+    assert not view["execution_summary"]["provider_failed"] and not view["execution_summary"]["no_execution"]
+    assert not obs.succeeded and view["result_marker"] == "failed"

@@ -20,7 +20,7 @@ from ..core.standard_loop import BoundProblem, Completion, LoopLimits, Permit, P
 from ..core.standard_prompts import LoadSkillTool, Source, freeze_standard_prompt, prompt_root
 from ..core.standard_status import StatusBar, TodoList
 from ..core.tool_call_harness import ToolCallHarnessEvent
-from ..schemas import TaskResearchStatus
+from ..schemas import ResearchBundle, TaskResearchStatus
 from ..schemas.failures import FailureCode as C, RecoveryAction as A, make_failure
 from ..tools import ResearcherToolRegistry
 from ..tools.standard_reader import ReadAccess, StandardReaderTool
@@ -54,9 +54,40 @@ def _discovery_names(request, available):
     raise PermissionError("recovery does not authorize a new research invocation")
 
 
+def _database_executions(observation):
+    # Coverage, model projection and Reader must use the same validated bundle.
+    # Merging the redundant flat audit can reintroduce a rejected window.
+    bundle = observation.payload.get("research_bundle")
+    if bundle is not None:
+        rows = ResearchBundle.model_validate(bundle).search_executions
+    else:
+        rows = _search_audit([_event(observation)])
+        if any(e.reports_candidate_window for e in rows):
+            raise ValueError("candidate window requires its enclosing bundle")
+    if not observation.succeeded:
+        return [e for e in rows if e.status.value in {"failed", "not_run"} and not e.results]
+    return rows
+
+
+def _route_outcome(key, execution):
+    p = execution.parameters
+    row = {"strategy_id": key[0], "level": key[1], "execution_id": execution.execution_id,
+           "status": execution.status.value, "returned_records": len(execution.results)}
+    if execution.reports_candidate_window:
+        returned = execution.status.value in {"succeeded", "partial"}
+        row["observed_hit_count"] = execution.observed_hit_count if returned else None
+        row["outside_window_count"] = sum(
+            hit.get("selection") == "outside_window" for hit in p.get("observed_hits", [])
+        ) if returned else None
+    if p.get("route_policy") == "fb4":
+        row.update(variant_id=p["strategy_id"], query=execution.query,
+                   expression=p["expression"], stage=p["stage"])
+    return row
+
+
 def _database(tool, request):
-    # Preserve the registered implementation and store. Only the invocation's
-    # schema and description change, never the shared legacy catalog.
+    # Scope both the schema and the candidate reporting policy to this call.
+    # The same registered tool may also serve legacy tasks.
     sources = set(tool.tools_by_source)
     recovery = request.recovery
     if recovery and recovery.source_id:
@@ -64,6 +95,7 @@ def _database(tool, request):
     if not sources:
         raise PermissionError("no authorized database source")
     bound = copy(tool)
+    bound.report_candidate_window = True
     bound.args_schema = create_model("BoundDatabaseSearch", __base__=tool.args_schema,
                                      source_id=(Literal[tuple(sorted(sources))], ...))
     bound.description = (
@@ -74,17 +106,8 @@ def _database(tool, request):
     )
     def project(observation):
         view = tool.project_model_context(observation)
-        executions = _search_audit([_event(observation)])
-        view["route_outcomes"] = [
-            {"strategy_id": key[0], "level": key[1], "execution_id": execution.execution_id,
-             **({"variant_id": execution.parameters["strategy_id"], "query": execution.query,
-                 "observed_hit_count": (execution.observed_hit_count
-                                        if execution.status.value in {"succeeded", "partial"} else None),
-                 "expression": execution.parameters["expression"], "stage": execution.parameters["stage"]}
-                if execution.parameters.get("route_policy") == "fb4" else {}),
-             "status": execution.status.value, "returned_records": len(execution.results)}
-            for key, execution in executed_routes(request, executions)
-        ]
+        executions = _database_executions(observation)
+        view["route_outcomes"] = [_route_outcome(key, e) for key, e in executed_routes(request, executions)]
         candidates = []
         for result in view["results"]:
             matched = record_search_routes(request, executions, view["source_id"], result["source_record_id"])
@@ -299,7 +322,11 @@ class ResearchSession:
             return Verified(payload["status"], read_chars=payload["read_chars"],
                             error=Problem(error["code"], error["message"], retryable=True) if error else None)
         if name == "database_search":
-            self.ledger.observe_search(_search_audit([_event(observation)]))
+            try:
+                executions = _database_executions(observation)
+            except (ValueError, TypeError):
+                return Problem("search.failed", "The database result bundle could not be verified.", retryable=True)
+            self.ledger.observe_search(executions)
             if not observation.succeeded and "database_search_result" in payload:
                 return Verified("error", error=Problem("search.failed", "Check the failed routes.", retryable=True))
         if name in {"rewrite_todo_list", "update_todo_status"} and not observation.succeeded:

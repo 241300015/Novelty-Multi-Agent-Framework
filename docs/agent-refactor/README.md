@@ -2,7 +2,7 @@
 
 **当前保持试用，默认使用 legacy。** [验收记录](acceptance.md)按 T01–T08 列出已验证范围、修正与剩余条件。先读[运行和回退](operation.md)，再按需要查下表。
 
-六批核心功能已接入。标准版能从 PaperInput 运行到封存报告。消息顺序修正后的 `c6246bd42` 独立导出通过 3454 项测试，跳过 11 项，其中 6 项另行补测通过。本地长文实测仍失败，详见[验收记录](acceptance.md)。
+六批核心功能已接入。标准版能从 PaperInput 运行到封存报告。最终代码 `bd34a0653` 独立导出通过 3,628 项测试，跳过 11 项。本地长文实测仍失败，详见[验收记录](acceptance.md)。
 
 [真实 B 摘要](b-live.md)的两次新版复测均出报告。六次试跑均未开启标准历史整理。最后一次旧版在综合阶段因首份输入超窗停止。新版现可[按完整查新点拆分](context-admission.md)，用该次原始材料和模拟回复验证了分拆与合并。正常候选截取的修正也已离线回放。[多轮整理对照](evaluation.md)另用合成历史检查可见信息、原文回查和交接。
 
@@ -10,7 +10,7 @@
 
 标准版仅首条使用 system。运行时状态和纠正使用标源的 user，原生工具组保持配对。状态默认关闭，GPT 已验证可显式追加。4B 两次组合测试都漏写来源标签，暂不放行。见[操作说明](operation.md)。
 
-已获准核查四篇公开出版版并开展配对。见[预登记方案](holdout-protocol.md)。正式结果、独立双评与裁决仍须逐项验收。B 暴露了不同查新点漏查同一文献的问题。现阶段不能从报告数或引文匹配数推断质量提升。
+[配对试验](holdout-result.md)完成三篇论文共 12 次派发。标准版 3/6、旧版 6/6 出报告，标准版的完成率和覆盖表现未达到发布门槛。两位 AI 完成独立审核，助理完成分歧裁决，两套人评材料和空表已留存。
 
 | 要核对的内容 | 记录 |
 |---|---|
@@ -19,7 +19,7 @@
 | 本地模型 | [DEV-4B 与 DEV-9B](model-check.md) |
 | 检索与论文解析 | [三组概念的 FB4 策略](fb4.md) · [实网请求、Reader 和 MinerU](retrieval-check.md) |
 | 断点、过期和撤权 | [恢复与处置](recovery.md) |
-| 对照与发布 | [候选筛查](sample-screening.md) · [17 篇既往使用](sample-history.md) · [独立留出备选](holdout-candidates.md) · [消融、评审与判据](evaluation.md) |
+| 对照与发布 | [候选筛查](sample-screening.md) · [17 篇既往使用](sample-history.md) · [独立留出备选](holdout-candidates.md) · [消融、评审与判据](evaluation.md) · [正式结果与复算](holdout-result.md) |
 
 工作分支 `experiment/agent-refactor` 从 `625100e9824de16f8d30e14767e8a62fe84196b4` 开始。依据为 2026-12-04 的《Novelty 标准 Agent 架构重构技术设计》V1.1，SHA-256 为 `3fdfecabbd3d9f24fdf42a6c43b32a0c310f9b75eea7f9a86da3ee49d9c773c2`。参考李博杰《深入理解 AI Agent》中文 v3.0，326 页，文件摘要与任务书第 13 章一致。下文为印刷页，PDF 页码加 8。
 

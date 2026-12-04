@@ -1,0 +1,31 @@
+{
+  "models": {
+    "local-qwen2.5-7b": {
+      "model": "DEV-4B",
+      "context_window": 65536,
+      "supported_params": ["json_schema"],
+      "context_admission": {
+        "mode": "off",
+        "counter": "none"
+      },
+      "capabilities": {
+        "tool_calling": true,
+        "json_object": true,
+        "tool_choices": ["auto", "none"],
+        "vision": null,
+        "evidence": {
+          "choice:auto": "docs/agent-refactor/model-check.md",
+          "tools": "docs/agent-refactor/model-check.md",
+          "json": "docs/agent-refactor/model-check.md",
+          "choice:none": "docs/agent-refactor/model-check.md",
+          "json_schema": "docs/agent-refactor/model-check.md"
+        }
+      }
+    }
+  },
+  "reviewer": {
+    "model": {
+      "max_tokens": 2048
+    }
+  }
+}

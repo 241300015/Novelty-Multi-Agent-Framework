@@ -3,13 +3,17 @@
 from decimal import Decimal
 from dataclasses import replace
 from datetime import datetime, timezone
+import io
 import json
 
 import pytest
 
-from backend.env import (ChatMessage, ModelCallBudgetExceeded, ModelCallEvent, ModelCallOptions,
+from backend.env import (ChatMessage, ModelCallBudgetExceeded, ModelCallEvent, ModelCallOptions, ModelClientError,
                          ModelProfile, OpenAICompatibleChatClient,
-                         reset_model_call_budget, set_model_call_budget)
+                         reset_model_call_budget, reset_model_call_observer,
+                         set_model_call_budget, set_model_call_observer)
+from backend.env.model_client import ModelTraceError
+from novelty_agent_framework.core.runtime_artifacts import RuntimeArtifactManager, RuntimeDebugConfig
 from novelty_agent_framework.services.model_budget import RunModelBudget
 
 
@@ -118,3 +122,138 @@ def test_amount_only_budget_has_no_request_count_cap(tmp_path, token_field):
     ledger = json.loads((tmp_path / "budget-ledger.json").read_text())
     assert ledger["max_attempts"] is None
     assert len(ledger["attempts"]) == 81
+
+
+@pytest.fixture
+def billed(tmp_path, monkeypatch):
+    path = tmp_path / "budget-ledger.json"
+    budget = RunModelBudget(path, cap_rmb=Decimal("1"), max_attempts=2)
+    client = OpenAICompatibleChatClient(ModelProfile(
+        alias="deepseek-flash", model="deepseek-ai/DeepSeek-V4-Flash",
+        base_url="https://example.invalid/v1", api_key="test-only", defaults={"max_tokens": 8}))
+    calls = []
+    reply = {"choices": [{"message": {"content": "ok"}}],
+             "usage": {"prompt_tokens": 10, "completion_tokens": 2}}
+
+    def send(request, **kwargs):
+        calls.append(request.data)
+        return io.BytesIO(json.dumps(reply).encode())
+
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    token = set_model_call_budget(budget)
+    try:
+        yield client, path, calls, reply
+    finally:
+        reset_model_call_budget(token)
+
+
+@pytest.mark.parametrize("debug", [True, False])
+def test_runtime_count_denial_does_not_spend_web_reservation(billed, tmp_path, debug):
+    client, path, calls, _ = billed
+    manager = RuntimeArtifactManager("paper", config=RuntimeDebugConfig(
+        enabled=debug, max_model_calls=1, output_root=tmp_path / "runs", archive_root=None))
+    manager.activate()
+    try:
+        client.complete([ChatMessage("user", "accepted")])
+        before = json.loads(path.read_text())
+        with pytest.raises(ModelCallBudgetExceeded, match="model_call_budget_exhausted"):
+            client.complete([ChatMessage("user", "denied")])
+    finally:
+        manager.deactivate()
+    ledger = json.loads(path.read_text())
+    assert len(calls) == len(ledger["attempts"]) == 1
+    assert ledger["reserved_total_rmb"] == before["reserved_total_rmb"] > 0
+    assert ledger["attempts"] == before["attempts"]
+    assert ledger["attempts"][0]["usage_estimated_charge_rmb"] > 0
+    assert ledger["not_dispatched"][0]["error_type"] == "ModelCallBudgetExceeded"
+    # The Web dispatch cap and the runtime START cap are separate. A fresh runtime
+    # under the same Web budget can still dispatch exactly one request.
+    client.complete([ChatMessage("user", "accepted again")])
+    with pytest.raises(ModelCallBudgetExceeded, match="run model budget exhausted"):
+        client.complete([ChatMessage("user", "web cap")])
+    assert len(calls) == 2
+    resumed = RunModelBudget(path, cap_rmb=Decimal("1"), max_attempts=2, resume=True)
+    assert len(resumed._attempts) == 2
+
+
+@pytest.mark.parametrize("phase,dispatched", [
+    ("START", False), ("TRANSPORT_INVOKED", False), ("RESPONSE_PARSED", True),
+])
+def test_trace_failure_releases_only_proven_undispatched_requests(billed, phase, dispatched):
+    client, path, calls, _ = billed
+
+    def fail(event):
+        if event.phase == phase:
+            raise OSError("trace unavailable")
+
+    token = set_model_call_observer(fail)
+    try:
+        with pytest.raises(ModelTraceError):
+            client.complete([ChatMessage("user", "probe")])
+    finally:
+        reset_model_call_observer(token)
+    ledger = json.loads(path.read_text())
+    assert len(calls) == len(ledger["attempts"]) == int(dispatched)
+    if dispatched:
+        assert ledger["reserved_total_rmb"] > 0
+        assert ledger["attempts"][0]["usage_estimated_charge_rmb"] > 0
+    else:
+        assert ledger["reserved_total_rmb"] == 0
+        assert len(ledger["not_dispatched"]) == 1
+
+
+def test_invalid_response_keeps_usage_and_one_reservation(billed):
+    client, path, calls, reply = billed
+    reply["choices"] = []
+    with pytest.raises(ModelClientError):
+        client.complete([ChatMessage("user", "malformed")])
+    ledger = json.loads(path.read_text())
+    assert len(calls) == len(ledger["attempts"]) == 1
+    attempt = ledger["attempts"][0]
+    assert attempt["status"] == "failed_billing_unknown"
+    assert attempt["actual_bill_rmb"] is None
+    assert attempt["usage_estimated_charge_rmb"] > 0
+    assert ledger["reserved_total_rmb"] == attempt["reserved_rmb"]
+
+
+def test_credential_denial_is_known_before_transport(billed):
+    client, path, calls, _ = billed
+    missing = OpenAICompatibleChatClient(replace(client.profile, api_key=None))
+    with pytest.raises(ModelClientError, match="API Key"):
+        missing.complete([ChatMessage("user", "no credential")])
+    ledger = json.loads(path.read_text())
+    assert not calls and not ledger["attempts"] and ledger["reserved_total_rmb"] == 0
+    assert ledger["not_dispatched"][0]["released_rmb"] > 0
+
+
+def test_ledger_start_write_failure_blocks_dispatch_and_rolls_back(billed, monkeypatch):
+    client, path, calls, _ = billed
+
+    def fail(_budget):
+        raise OSError("ledger unavailable")
+
+    with monkeypatch.context() as patched:
+        patched.setattr(RunModelBudget, "_write", fail)
+        with pytest.raises(ModelTraceError, match="budget recording failed"):
+            client.complete([ChatMessage("user", "not sent")])
+    assert not calls and not json.loads(path.read_text())["attempts"]
+    for _ in range(2):
+        client.complete([ChatMessage("user", "retry")])
+    assert len(calls) == 2
+
+
+def test_ledger_failure_after_transport_cannot_be_retried_as_network(billed, monkeypatch):
+    client, path, calls, _ = billed
+    write = RunModelBudget._write
+
+    def fail_after_dispatch(budget):
+        if calls:
+            raise OSError("ledger unavailable")
+        write(budget)
+
+    monkeypatch.setattr(RunModelBudget, "_write", fail_after_dispatch)
+    with pytest.raises(ModelTraceError, match="budget recording failed"):
+        client.complete([ChatMessage("user", "sent")])
+    ledger = json.loads(path.read_text())
+    assert len(calls) == len(ledger["attempts"]) == 1
+    assert ledger["reserved_total_rmb"] > 0

@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 import concurrent.futures
 import contextvars
+import hashlib
 import json
 import os
 import time
@@ -16,7 +17,7 @@ import uuid
 import urllib.error
 import urllib.request
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Protocol
@@ -93,23 +94,37 @@ class ModelCallEvent:
     details: Mapping[str, Any] = field(default_factory=dict)
     # Provider consumption can be known before choices/tool arguments validate.
     provider_usage: Mapping[str, Any] | None = None
+    operation_id: str = ""
+    attempt_number: int = 1
+    # Visible fields before argument validation. The recorder still applies its
+    # own retention policy to content and arguments, including malformed text.
+    wire_message: Mapping[str, Any] | None = field(default=None, repr=False)
+
+
+@dataclass
+class _CallOperation:
+    """Shared only by a single caller and its optional transport thread."""
+
+    operation_id: str = field(default_factory=lambda: uuid.uuid4().hex)
+    cancelled: threading.Event = field(default_factory=threading.Event)
+    current: ModelCallEvent | None = None
+    dispatched: bool = False
 
 
 ModelCallObserver = Callable[[ModelCallEvent], None]
-_serialized_call_payload: contextvars.ContextVar[dict[str, Any] | None] = (
-    contextvars.ContextVar("novelty_serialized_call_payload", default=None)
+_active_operation: contextvars.ContextVar[_CallOperation | None] = (
+    contextvars.ContextVar("novelty_active_operation", default=None)
+)
+# Pass cancellation state to the worker's first complete() only. A nested
+# complete() (e.g. from a token counter) must start a distinct operation.
+_pending_operation: contextvars.ContextVar[_CallOperation | None] = (
+    contextvars.ContextVar("novelty_pending_operation", default=None)
 )
 _model_call_observer: contextvars.ContextVar[ModelCallObserver | None] = (
     contextvars.ContextVar("novelty_model_call_observer", default=None)
 )
 _model_call_budget: contextvars.ContextVar[ModelCallObserver | None] = (
     contextvars.ContextVar("novelty_model_call_budget", default=None)
-)
-_async_call_id: contextvars.ContextVar[str | None] = contextvars.ContextVar(
-    "novelty_async_model_call_id", default=None
-)
-_async_cancel_event: contextvars.ContextVar[threading.Event | None] = contextvars.ContextVar(
-    "novelty_async_model_cancel_event", default=None
 )
 
 
@@ -135,18 +150,38 @@ def reset_model_call_budget(token: contextvars.Token[ModelCallObserver | None]) 
     _model_call_budget.reset(token)
 
 
-def _emit_model_call(event: ModelCallEvent) -> None:
+def _notify_budget(event: ModelCallEvent) -> None:
     budget = _model_call_budget.get()
-    if budget is not None:
+    if budget is None:
+        return
+    try:
         budget(event)
+    except ModelCallBudgetExceeded:
+        raise
+    except Exception as exc:
+        # In particular, a ledger OSError must never trigger paid fallback as
+        # though it were a network error from the provider.
+        raise ModelTraceError("trace_incomplete: model budget recording failed") from exc
+
+
+def _release_undispatched(start: ModelCallEvent, error: BaseException) -> None:
+    # Only the dispatching thread can prove that urlopen was never entered.
+    # A cancellation notification alone leaves the transport outcome unknown.
+    _notify_budget(replace(start, phase="NOT_DISPATCHED", error=error))
+
+
+def _emit_model_call(event: ModelCallEvent) -> None:
+    _notify_budget(event)
     observer = _model_call_observer.get()
     if observer is None:
         return
     try:
         observer(event)
-    except ModelCallBudgetExceeded:
-        raise
-    except Exception as exc:
+    except BaseException as exc:
+        if event.phase == "START":
+            _release_undispatched(event, exc)
+        if isinstance(exc, ModelCallBudgetExceeded) or not isinstance(exc, Exception):
+            raise
         raise ModelTraceError("trace_incomplete: model call recording failed") from exc
 
 
@@ -177,6 +212,8 @@ class ModelToolCall:
     id: str
     name: str
     arguments: Mapping[str, Any]
+    # Native history must echo even a rejected argument string byte for byte.
+    raw_arguments: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
@@ -198,14 +235,22 @@ class ModelCallOptions:
     tools: Sequence[ToolDefinition] | None = None
     tool_choice: str | Mapping[str, Any] | None = None
     extra_body: Mapping[str, Any] = field(default_factory=dict)
+    # A native loop validates the whole envelope before decoding individual calls.
+    defer_tool_parsing: bool = False
 
 
 @dataclass(frozen=True)
 class ModelResponse:
     content: str | None
     tool_calls: Sequence[ModelToolCall] = ()
-    raw: Mapping[str, Any] = field(default_factory=dict)
+    raw: Mapping[str, Any] = field(default_factory=dict, repr=False)
     usage: Mapping[str, Any] = field(default_factory=dict)
+    client_call_id: str = field(default="", compare=False, repr=False)
+
+    @property
+    def native_message(self) -> Mapping[str, Any] | None:
+        """Ordered provider message, including private blocks. In-memory use only."""
+        return _assistant_message(_first_choice(self.raw))
 
 
 @dataclass(frozen=True)
@@ -311,19 +356,22 @@ class OpenAICompatibleChatClient:
         *,
         options: ModelCallOptions | None = None,
     ) -> ModelResponse:
+        operation = _pending_operation.get()
+        if operation is None:
+            operation = _CallOperation()
+        else:
+            _pending_operation.set(None)
         session = model_switch_session.get() or self._switch_session
-        session.check(lambda: bool(_async_cancel_event.get() and _async_cancel_event.get().is_set()))
-        if not self._fallback_profiles:
-            return self._complete_once(messages, options=options)
         profiles = (self.profile, *self._fallback_profiles)
         chain = tuple(profile.alias for profile in profiles)
         index = session.selected(chain)
+        attempt_number = 1
         while True:
-            session.check(lambda: bool(_async_cancel_event.get() and _async_cancel_event.get().is_set()))
+            session.check(operation.cancelled.is_set)
             client = self if index == 0 else OpenAICompatibleChatClient(profiles[index], switch_session=session)
-            token = _async_call_id.set(None) if index else None
             try:
-                return client._complete_once(messages, options=options)
+                return client._complete_once(messages, options=options, operation=operation,
+                                             attempt_number=attempt_number)
             except ModelClientError as exc:
                 # Do not escalate schema/semantic failures, context refusals, trace
                 # failures or exhausted budgets into additional paid requests.
@@ -341,21 +389,22 @@ class OpenAICompatibleChatClient:
                     "model.config.credential_missing": "缺少模型凭据",
                     "http_status": "服务不可用、鉴权失败或额度受限",
                 }.get(exc.failure_reason, "调用失败")
-                session.switch(chain, index, reason,
-                               lambda: bool(_async_cancel_event.get() and _async_cancel_event.get().is_set()))
-            finally:
-                if token is not None:
-                    _async_call_id.reset(token)
+                # While waiting for consent, no new transport is in flight.
+                operation.current = None
+                session.switch(chain, index, reason, operation.cancelled.is_set)
+                attempt_number += 1
 
     def _complete_once(
         self,
         messages: Sequence[ChatMessage],
         *,
+        operation: _CallOperation,
+        attempt_number: int,
         options: ModelCallOptions | None = None,
     ) -> ModelResponse:
         started_at = datetime.now(timezone.utc)
         monotonic_started = time.monotonic()
-        call_id = _async_call_id.get() or uuid.uuid4().hex
+        call_id = uuid.uuid4().hex
         effective_options = options or ModelCallOptions()
         # Snapshot once: count, trace and transport must refer to identical
         # serialized input even if a caller later mutates a defaults mapping.
@@ -369,10 +418,13 @@ class OpenAICompatibleChatClient:
         common = dict(alias=self.profile.alias, provider=self.profile.provider,
                       model=self.profile.model, started_at=started_at,
                       message_count=len(messages), call_id=call_id,
+                      operation_id=operation.operation_id, attempt_number=attempt_number,
                       request_payload=request_payload, request_options=request_options)
-        _emit_model_call(ModelCallEvent(**common, duration_ms=0, phase="START"))
-        call_token = _async_call_id.set(call_id)
-        payload_token = _serialized_call_payload.set(request_payload)
+        start = ModelCallEvent(**common, duration_ms=0, phase="START")
+        _emit_model_call(start)
+        operation.current = start
+        operation.dispatched = False
+        operation_token = _active_operation.set(operation)
         try:
             def measurement_event(phase, details):
                 try:
@@ -398,11 +450,10 @@ class OpenAICompatibleChatClient:
                 measurement_event("CONTEXT_ADMISSION", admission)
             if admission["decision"] == "reject":
                 raise ModelContextAdmissionError(admission)
-            cancellation = _async_cancel_event.get()
-            if cancellation is not None and cancellation.is_set():
+            if operation.cancelled.is_set():
                 raise asyncio.CancelledError("model call cancelled before chat dispatch")
             (model_switch_session.get() or self._switch_session).check()
-            response = self._complete(messages, options=options)
+            response = replace(self._complete(messages, options=options), client_call_id=call_id)
             if admission["exact"]:
                 usage = response.usage if isinstance(response.usage, Mapping) else {}
                 actual = usage.get("prompt_tokens", usage.get("input_tokens"))
@@ -415,11 +466,14 @@ class OpenAICompatibleChatClient:
                     self._context_measurement_mismatch = verification
                 measurement_event("CONTEXT_MEASUREMENT_VERIFIED", verification)
         except BaseException as exc:
+            if not operation.dispatched:
+                _release_undispatched(start, exc)
             _emit_model_call(
                 ModelCallEvent(
                     **common,
                     phase=("CANCELLED" if isinstance(exc, (KeyboardInterrupt, asyncio.CancelledError))
                            else "COMPLETE"),
+                    details={"transport_invoked": operation.dispatched},
                     duration_ms=max(
                         0, int((time.monotonic() - monotonic_started) * 1000)
                     ),
@@ -428,8 +482,7 @@ class OpenAICompatibleChatClient:
             )
             raise
         finally:
-            _serialized_call_payload.reset(payload_token)
-            _async_call_id.reset(call_token)
+            _active_operation.reset(operation_token)
         _emit_model_call(
             ModelCallEvent(
                 **common,
@@ -451,7 +504,9 @@ class OpenAICompatibleChatClient:
             raise ModelClientError("缺少模型 API Key，请配置 NOVELTY_API_KEY 或 LLM_API_KEY", failure_reason='model.config.credential_missing')
 
         call_options = options or ModelCallOptions()
-        payload = _serialized_call_payload.get()
+        operation = _active_operation.get()
+        active = operation.current if operation else None
+        payload = active.request_payload if active is not None else None
         if payload is None:
             payload = self._build_payload(messages, call_options)
         endpoint = f"{self.profile.base_url.rstrip('/')}/chat/completions"
@@ -469,17 +524,23 @@ class OpenAICompatibleChatClient:
         )
 
         def milestone(phase: str, *, provider_usage: Mapping[str, Any] | None = None,
+                      wire_message: Mapping[str, Any] | None = None,
                       **details: Any) -> None:
             _emit_model_call(ModelCallEvent(
                 alias=self.profile.alias, provider=self.profile.provider,
                 model=self.profile.model, started_at=datetime.now(timezone.utc),
                 duration_ms=0, message_count=len(messages),
-                call_id=_async_call_id.get() or "", phase=phase, details=details,
-                provider_usage=provider_usage,
+                call_id=active.call_id if active else "", phase=phase, details=details,
+                operation_id=active.operation_id if active else "",
+                attempt_number=active.attempt_number if active else 1,
+                provider_usage=provider_usage, wire_message=wire_message,
             ))
 
         try:
-            milestone("TRANSPORT_INVOKED", timeout_seconds=timeout)
+            milestone("TRANSPORT_INVOKED", timeout_seconds=timeout,
+                      request_body_sha256=hashlib.sha256(request.data).hexdigest())
+            if operation is not None:
+                operation.dispatched = True
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 headers = getattr(response, "headers", None)
                 milestone("RESPONSE_HEADERS", http_status=getattr(response, "status", None),
@@ -487,28 +548,37 @@ class OpenAICompatibleChatClient:
                 body = response.read()
                 milestone("RESPONSE_BODY_COMPLETE", body_bytes=len(body))
                 raw = json.loads(body.decode("utf-8"))
-                provider_usage = raw.get("usage") if isinstance(raw, Mapping) else None
-                milestone("RESPONSE_PARSED", response_id=raw.get("id") if isinstance(raw, Mapping) else None,
+                envelope = raw if isinstance(raw, Mapping) else {}
+                choice = _first_choice(envelope)
+                message = _assistant_message(choice)
+                visible = _visible_message(message)
+                native = _native_state(message, visible)
+                provider_usage = envelope.get("usage")
+                milestone("RESPONSE_PARSED", response_id=_string_field(envelope, "id"),
+                          response_model=_string_field(envelope, "model"),
+                          finish_reason=_string_field(choice, "finish_reason"),
+                          system_fingerprint=_string_field(envelope, "system_fingerprint"),
+                          wire_message=visible, native_state=native,
+                          reasoning_present="reasoning" in native["kinds"],
                           usage_available=isinstance(provider_usage, Mapping) and bool(provider_usage),
                           provider_usage=provider_usage if isinstance(provider_usage, Mapping) else None)
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", errors="replace")
-            raise ModelClientError(f"模型 HTTP 调用失败: {exc.code} {detail}", failure_reason='http_status') from exc
+            # Bodies, URLs and status text may echo prompts or private provider
+            # state. Existing retry and failure classifiers use only cause.code.
+            exc.close()
+            status = urllib.error.HTTPError("", exc.code, "HTTP request failed", {}, None)
+            raise ModelClientError(f"模型 HTTP 调用失败: {exc.code}", failure_reason='http_status') from status
         except TimeoutError as exc:
-            raise ModelTransportTimeout(f"模型传输超时: {exc}") from exc
+            raise ModelTransportTimeout(f"模型传输超时: {_transport_detail(exc)}") from None
         except urllib.error.URLError as exc:
             if isinstance(exc.reason, TimeoutError):
-                raise ModelTransportTimeout(f"模型传输超时: {exc.reason}") from exc
-            raise ModelClientError(f"模型网络调用失败: {exc}", failure_reason='model.transport') from exc
+                raise ModelTransportTimeout(f"模型传输超时: {_transport_detail(exc.reason)}") from None
+            raise ModelClientError("模型网络调用失败", failure_reason='model.transport') from None
         except OSError as exc:
-            raise ModelClientError(f"模型网络调用失败: {exc}", failure_reason='model.transport') from exc
+            raise ModelClientError(f"模型网络调用失败: {_transport_detail(exc)}", failure_reason='model.transport') from None
 
-        try:
-            message = raw["choices"][0]["message"]
-        except (KeyError, IndexError, TypeError) as exc:
-            raise ModelClientError(f"模型返回格式不符合 chat completions: {raw}", failure_reason='model.response.envelope_invalid') from exc
-        if not isinstance(message, Mapping):
-            raise ModelClientError(f"模型返回格式不符合 chat completions: {raw}", failure_reason='model.response.envelope_invalid')
+        if message is None:
+            raise ModelClientError("模型返回格式不符合 chat completions", failure_reason='model.response.envelope_invalid')
 
         content = message.get("content")
         if content is not None and not isinstance(content, str):
@@ -516,7 +586,7 @@ class OpenAICompatibleChatClient:
         if (is_luna_chat(self.profile.base_url, self.profile.model)
                 and needs_result_wrapper(call_options.response_format or self.profile.defaults.get("response_format"))):
             content = unwrap_luna_content(content)
-        tool_calls = _parse_tool_calls(message.get("tool_calls"))
+        tool_calls = () if call_options.defer_tool_parsing else _parse_tool_calls(message.get("tool_calls"))
 
         return ModelResponse(
             content=content,
@@ -593,11 +663,7 @@ class OpenAICompatibleChatClient:
         *,
         options: ModelCallOptions | None = None,
     ) -> ModelResponse:
-        call_id = uuid.uuid4().hex
-        token = _async_call_id.set(call_id)
-        cancellation = threading.Event()
-        cancel_token = _async_cancel_event.set(cancellation)
-        started_at = datetime.now(timezone.utc)
+        operation = _CallOperation()
         try:
             # Poll a daemon transport thread. Some hosted event loops do not wake
             # reliably from the cross-thread callback used by asyncio.to_thread().
@@ -605,6 +671,7 @@ class OpenAICompatibleChatClient:
             # its observer records any late result under the same call_id.
             result: concurrent.futures.Future[ModelResponse] = concurrent.futures.Future()
             context = contextvars.copy_context()
+            context.run(_pending_operation.set, operation)
 
             def invoke() -> None:
                 if not result.set_running_or_notify_cancel():
@@ -614,30 +681,108 @@ class OpenAICompatibleChatClient:
                 except BaseException as exc:
                     result.set_exception(exc)
 
-            threading.Thread(target=invoke, name=f"model-call-{call_id[:8]}", daemon=True).start()
+            threading.Thread(target=invoke, name=f"model-call-{operation.operation_id[:8]}", daemon=True).start()
             while not result.done():
                 await asyncio.sleep(0.02)
             return result.result()
         except asyncio.CancelledError as exc:
-            cancellation.set()
-            effective_options = options or ModelCallOptions()
-            _emit_model_call(ModelCallEvent(
-                alias=self.profile.alias, provider=self.profile.provider,
-                model=self.profile.model, started_at=started_at,
-                duration_ms=max(0, int((datetime.now(timezone.utc) - started_at).total_seconds() * 1000)),
-                message_count=len(messages), call_id=call_id, phase="CANCELLED",
-                request_payload=self._build_payload(messages, effective_options),
-                request_options={
-                    "timeout_seconds": (effective_options.timeout_seconds
-                                        if effective_options.timeout_seconds is not None
-                                        else self.profile.defaults.get("timeout_seconds", 60.0)),
-                    "endpoint": diagnostic_endpoint(f"{self.profile.base_url.rstrip('/')}/chat/completions"),
-                }, error=exc,
-            ))
+            operation.cancelled.set()
+            active = operation.current
+            if active is not None:
+                elapsed = (datetime.now(timezone.utc) - active.started_at).total_seconds()
+                _emit_model_call(replace(active, phase="CANCELLED", duration_ms=max(0, int(elapsed * 1000)),
+                                         error=exc))
             raise
-        finally:
-            _async_cancel_event.reset(cancel_token)
-            _async_call_id.reset(token)
+
+
+def _transport_detail(exc: OSError) -> str:
+    """Keep familiar fixed diagnostics, never an arbitrary URL or server body."""
+    detail = str(exc)
+    if detail in ("offline", "socket read deadline", "timed out", "The read operation timed out"):
+        return detail
+    return type(exc).__name__
+
+
+def _first_choice(raw: Mapping[str, Any]) -> Mapping[str, Any]:
+    choices = raw.get("choices")
+    if isinstance(choices, list) and choices and isinstance(choices[0], Mapping):
+        return choices[0]
+    return {}
+
+
+def _assistant_message(choice: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    message = choice.get("message")
+    return message if isinstance(message, Mapping) else None
+
+
+def _string_field(obj: Mapping[str, Any], key: str) -> str | None:
+    value = obj.get(key)
+    return value if isinstance(value, str) else None
+
+
+def _visible_message(message: Mapping[str, Any] | None) -> dict[str, Any] | None:
+    """Project only Chat text and function fields, even on validation failure.
+
+    The original argument string matters for diagnostics. Never copy provider
+    extensions, including nested signatures attached to function calls.
+    """
+    if message is None:
+        return None
+
+    def fields(obj, *names):
+        return {k: obj[k] for k in names if k in obj and (obj[k] is None or isinstance(obj[k], str))}
+
+    visible = fields(message, "role", "content", "refusal", "name")
+    content = message.get("content")
+    if isinstance(content, list):
+        visible["content"] = [
+            fields(part, "type", "text") for part in content
+            if isinstance(part, Mapping) and part.get("type") in ("text", "output_text")
+        ]
+    calls = message.get("tool_calls")
+    if isinstance(calls, list):
+        visible["tool_calls"] = []
+        for call in calls:
+            if not isinstance(call, Mapping):
+                continue
+            item = fields(call, "id", "type")
+            if isinstance(call.get("index"), int):
+                item["index"] = call["index"]
+            if isinstance(call.get("function"), Mapping):
+                item["function"] = fields(call["function"], "name", "arguments")
+            visible["tool_calls"].append(item)
+    elif "tool_calls" in message and calls is None:
+        visible["tool_calls"] = None
+    return visible
+
+
+def _native_state(message: Mapping[str, Any] | None,
+                  visible: Mapping[str, Any] | None) -> dict[str, Any]:
+    """Public metadata only. Unknown extensions are also withheld by default."""
+    if message == visible:
+        return {"retention": "absent", "reason": "not_present" if message is not None else "message_unavailable",
+                "kinds": []}
+    kinds = set()
+    pending = [message]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, list):
+            pending.extend(node)
+        elif isinstance(node, Mapping):
+            pending.extend(node.values())
+            # A provider may send reasoning_content=null even with thinking
+            # disabled. Empty fields do not establish a returned reasoning block.
+            labels = {key for key, value in node.items() if value}
+            if isinstance(node.get("type"), str):
+                labels.add(node["type"])
+            if labels & {"reasoning", "reasoning_content", "reasoning_details", "thinking"}:
+                kinds.add("reasoning")
+            if labels & {"signature", "thought_signature", "thoughtSignature"}:
+                kinds.add("signature")
+            if labels & {"redacted_thinking", "encrypted_content", "opaque"}:
+                kinds.add("opaque")
+    return {"retention": "memory_only", "reason": "persistence_not_authorized",
+            "kinds": sorted(kinds or {"other"})}
 
 
 def _serialize_message(message: ChatMessage) -> dict[str, Any]:
@@ -692,7 +837,8 @@ def _serialize_model_tool_call(tool_call: ModelToolCall) -> dict[str, Any]:
         "type": "function",
         "function": {
             "name": tool_call.name,
-            "arguments": json.dumps(tool_call.arguments, ensure_ascii=False),
+            "arguments": (tool_call.raw_arguments if tool_call.raw_arguments is not None
+                          else json.dumps(tool_call.arguments, ensure_ascii=False)),
         },
     }
 

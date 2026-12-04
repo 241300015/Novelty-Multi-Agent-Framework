@@ -16,7 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "backend/src")]
 
-from novelty_agent_framework.core.trajectory import replay
+from novelty_agent_framework.core.trajectory import model_metering, replay
 
 MODEL = "gpt-6-luna"
 
@@ -101,12 +101,48 @@ def report(counts):
     return result
 
 
-def estimate(paths):
+def metered_observations(path):
+    """Numbered PaperInput runs only. Standard tier and text modality are operator assumptions."""
+    outer = json.loads((path / "run.json").read_bytes())
+    index, = path.glob("*/runtime/*/events.jsonl")
+    if (outer.get("runtime_run_id") != index.parent.name
+            or outer.get("status") not in {"SUCCESS", "FAILED", "INTERRUPTED"}):
+        raise ValueError("expected one finalized numbered run")
+    sent, responses, refused = {}, {}, set()
+    for event in model_metering(index.parent, run_id=index.parent.name, paper_id=outer["paper_id"]):
+        key = event["request_id"]
+        if not key:
+            raise ValueError("missing metering request identifier")
+        if event["kind"] == "model.not_dispatched":
+            refused.add(key)
+        elif event["kind"] == "model.transport_invoked":
+            if key in sent or event["actor"] != MODEL:
+                raise ValueError("duplicate dispatch or unexpected model")
+            sent[key] = event
+        else:
+            if key not in sent or key in responses or event["actor"] != MODEL:
+                raise ValueError("unexpected metered response")
+            responses[key] = event
+    if refused & responses.keys():
+        raise ValueError("response recorded for a refused request")
+    for key, dispatch in sent.items():
+        if key in refused:
+            continue
+        reply = responses.get(key)
+        m = reply["metrics"] if reply else {}
+        usage = {"prompt_tokens": m.get("input_tokens"), "completion_tokens": m.get("output_tokens"),
+                 "prompt_tokens_details": {"cached_tokens": m.get("cached_input_tokens"),
+                                           "cache_write_tokens": m.get("cache_write_input_tokens")}}
+        raw = json.dumps([dispatch, reply], sort_keys=True, allow_nan=False).encode()
+        yield key, usage, hashlib.sha256(raw).digest()
+
+
+def estimate(paths, *, metadata=False):
     rows, seen, total = [], set(), Counter()
     for path in paths:
         counts = Counter()
         records = hashlib.sha256()
-        for key, usage, digest in observations(path):
+        for key, usage, digest in (metered_observations if metadata else observations)(path):
             if not key or key in seen:
                 raise ValueError("missing or repeated call identifier")
             seen.add(key)
@@ -116,13 +152,20 @@ def estimate(paths):
             raise ValueError("no recorded dispatch")
         total.update(counts)
         source = path if path.is_file() else next(path.glob("*/runtime/*/events.jsonl"))
-        rows.append(dict(group=path.name, index_or_probe_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+        group = f"{path.parent.name}/{path.name}/{source.parent.name}" if metadata else path.name
+        rows.append(dict(group=group, index_or_probe_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                          ordered_record_hashes_sha256=records.hexdigest(), **report(counts)))
-    return {"model": MODEL, "basis": "2026-12-04 Standard short text, two write scenarios, measured calls only",
+    basis = "2026-12-04 Standard short text, two write scenarios, measured calls only"
+    if metadata:
+        basis += ". Journal metrics only. Service tier, modality and provider bill independently unverified."
+    return {"model": MODEL, "basis": basis,
             "account_bill": None, "groups": rows, "selected": report(total)}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--metadata", action="store_true",
+                        help="Use only journal metering from numbered PaperInput runs, including failed ones")
     parser.add_argument("paths", type=Path, nargs="+")
-    print(json.dumps(estimate(parser.parse_args().paths), indent=2))
+    args = parser.parse_args()
+    print(json.dumps(estimate(args.paths, metadata=args.metadata), indent=2))

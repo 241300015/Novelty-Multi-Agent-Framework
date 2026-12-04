@@ -26,6 +26,24 @@ def read(directory: Path, **kwargs):
     return list(replay(directory, **RUN, **kwargs))
 
 
+def test_dispatch_history_verifies_index_without_opening_payloads(tmp_path, monkeypatch):
+    log = journal(tmp_path)
+    first = log.append("run.started", scope={}, payload={"example": "internal"})
+    log.append("run.finished", scope={}, parents=[first["event_id"]], status="SUCCESS",
+               payload={}, metrics={"unresolved": 0})
+    log.close()
+    monkeypatch.setattr(trajectory, "_object", lambda *a: pytest.fail("opened an object"))
+    history = trajectory.dispatch_history(tmp_path, **RUN)
+    assert history["last_seq"] == 2 and history["unresolved"] == 0
+    assert history["head_sha256"] == json.loads((tmp_path / "events.head").read_bytes())["sha256"]
+    assert [r["kind"] for r in history["boundaries"]] == ["run.started", "run.finished"]
+    assert "payload" not in json.dumps(history)
+    with (tmp_path / "events.jsonl").open("ab") as stream:
+        stream.write(b"{")
+    with pytest.raises(TrajectoryError):
+        trajectory.dispatch_history(tmp_path, **RUN)
+
+
 @pytest.mark.parametrize("change", ["expires", "revoked", "expires_during_read"])
 def test_suspended_replay_rechecks_continuation_authority(tmp_path, monkeypatch, change):
     clock = [10]

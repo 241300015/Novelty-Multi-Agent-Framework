@@ -471,6 +471,47 @@ def _can_read(event, binding):
             and metrics.get("authorized_at", float("inf")) <= time.time() < metrics.get("expires_at", 0))
 
 
+def payload_fingerprint(value: Any) -> str:
+    """Match an independent stage result against the journal's original serialization."""
+    return _digest(_encode(value))
+
+
+def model_metering(run_dir: Path, *, run_id: str, paper_id: str) -> list[dict]:
+    """Project dispatch and accounting metadata from an authorized index, even after failure."""
+    rows, _, _, _ = _index(Path(run_dir), {"run_id": run_id, "paper_id": paper_id}, {}, None)
+    return [
+        {key: row.get(key) for key in ("kind", "request_id", "actor", "metrics")}
+        for row in rows if row["kind"] in {
+            "model.transport_invoked", "model.not_dispatched", "model.response",
+        }
+    ]
+
+
+def dispatch_history(run_dir: Path, *, run_id: str, paper_id: str) -> dict:
+    """Read verified run and stage boundaries without opening conversation objects.
+
+    Requires diagnostic access to the archive. The digest covers the committed
+    event index only. Never expose payload locations or continuation bindings.
+    """
+    rows, _, head, _ = _index(Path(run_dir), {"run_id": run_id, "paper_id": paper_id}, {}, None)
+    fields = ("seq", "kind", "status", "stage_id", "stage_name", "point_id", "task_id", "attempt")
+    end = next((row for row in reversed(rows) if row["kind"] == "run.finished"), None)
+    return {
+        "last_seq": len(rows),
+        "head_sha256": head,
+        "startup_sha256": rows[0].get("payload_sha256") if rows and rows[0]["kind"] == "run.started" else None,
+        "unresolved": end.get("metrics", {}).get("unresolved") if end else None,
+        "after_finish": [row["kind"] for row in rows[end["seq"] :]] if end else [],
+        "boundaries": [
+            {**{key: row.get(key) for key in fields},
+             "result_sha256": row.get("payload_sha256") if row["kind"] == "stage.finished" else None}
+            for row in rows if row["kind"] in {
+                "run.started", "run.finished", "stage.started", "stage.finished",
+            }
+        ],
+    }
+
+
 def replay(run_dir: Path, *, run_id: str, paper_id: str,
            scope: Mapping[str, Any] | None = None, event_id: str | None = None,
            continuation_binding: str | None = None) -> Iterator[dict]:

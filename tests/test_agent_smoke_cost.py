@@ -58,3 +58,33 @@ def test_probe_duplicate_and_usage_substitution_are_rejected(tmp_path):
         file.write_text(json.dumps(dict(call, client_call_id="a", provider_usage=altered)))
         with pytest.raises(ValueError, match="committed response"):
             estimate([tmp_path])
+
+
+def test_numbered_metadata_counts_failed_and_unsettled_sends_without_payloads(tmp_path, monkeypatch):
+    from novelty_agent_framework.core import trajectory
+
+    run = tmp_path / "paper/runtime/r"
+    log = trajectory.Trajectory(run, run_id="r", paper_id="paper", retain_payloads=False)
+    parent = log.append("run.started", scope={}, payload={})
+    for kind, key, metrics in [
+        ("transport_invoked", "a", {}),
+        ("response", "a", {"input_tokens": 100, "output_tokens": 10,
+                           "cached_input_tokens": 60, "cache_write_input_tokens": 10}),
+        ("transport_invoked", "b", {}),
+        ("not_dispatched", "c", {}),
+    ]:
+        parent = log.append("model." + kind, scope={}, payload={}, actor=MODEL, request_id=key,
+                            parents=[parent["event_id"]], metrics=metrics)
+    log.append("run.finished", parents=[parent["event_id"]], scope={}, payload={}, status="FAILED")
+    log.close()
+    monkeypatch.setattr(trajectory, "_object", lambda *a: pytest.fail("read a conversation"))
+    manifest = tmp_path / "run.json"
+    manifest.write_text(json.dumps(dict(runtime_run_id="r", paper_id="paper", status="FAILED")))
+    result = estimate([tmp_path], metadata=True)
+    assert result["account_bill"] is None
+    assert result["selected"] == report(measure(usage()) + measure(None))
+    with pytest.raises(ValueError, match="repeated"):
+        estimate([tmp_path, tmp_path], metadata=True)
+    manifest.write_text(json.dumps(dict(runtime_run_id="wrong", paper_id="paper", status="FAILED")))
+    with pytest.raises(ValueError, match="finalized"):
+        estimate([tmp_path], metadata=True)

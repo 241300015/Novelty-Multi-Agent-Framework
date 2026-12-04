@@ -24,6 +24,10 @@ def _load(path):
 def run(args):
     if args.action == "inventory":
         return inventory(args.directory)
+    if args.action == "inspect-run":
+        from novelty_agent_framework.experiments.agent_archive import inspect_archive
+
+        return inspect_archive(args.directory)
     if args.action == "matrix":
         return {"comparisons": COMPARISONS, "contracts": CONTRACTS, "violations": VIOLATIONS,
                 "schemas": {c.__name__: c.model_json_schema() for c in (Study, Trial, Review, ArtifactIndex)}}
@@ -47,11 +51,13 @@ def run(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    for name in ("inventory", "matrix", "plan", "blind", "score"):
+    for name in ("inventory", "inspect-run", "matrix", "plan", "blind", "score"):
         cmd = actions.add_parser(name)
         cmd.add_argument("--output", type=Path, help="New JSON file. Defaults to stdout.")
         if name == "inventory":
             cmd.add_argument("directory", type=Path, nargs="?", default=ROOT / "examples/paper-samples")
+        if name == "inspect-run":
+            cmd.add_argument("directory", type=Path, help="Archived runtime/run-* directory for a custodian worksheet")
         if name in {"plan", "blind", "score"}:
             cmd.add_argument("study", type=Path)
         if name in {"blind", "score"}:

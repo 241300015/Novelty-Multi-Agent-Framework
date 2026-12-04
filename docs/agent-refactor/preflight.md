@@ -54,6 +54,14 @@ PYTHONPATH=backend/src:. python -m pytest \
 
 ## 标准模式的窗口检查
 
+在代码冻结到 `530a2daa9` 后，沿用脚本的加载、冻结和校验函数复核全部七个入口。三份部署各搭配四份角色配置，共 84 份清单，保存在本树 `outputs/refactor/preflight/verified-530a2daa9/`。配置值采用隔离模式，按各部署指定的变量核实凭据存在性。没有在这一步向模型发请求。
+
+| 部署 | 通过静态检查 | 警告或拒绝原因 |
+|---|---:|---|
+| GPT | 28/28 | 纯文本窗口估算。只切换 Researcher 时另有六个入口含旧角色计量警告 |
+| DEV-4B | 28/28 | 同类估算与旧角色警告。另有七个整理组合必须保留旧前缀。在线连接仍中断 |
+| DEV-9B | 0/28 | 缺少已核验 Chat、工具选择和准入计数依据。状态组另缺位置验证。保留拒绝 |
+
 2026-12-04 用 GPT 部署搭配四份角色配置，各跑 `single_task`、`paper_input`、`full_workflow`、`web_paper_input`、`web_pdf` 五个入口。20 份清单均无错误。共 68 条 `standard_text_estimate`。只切换 Researcher 时，除单任务外的四个入口还有 `context_input_not_preflighted`，其余角色沿用旧检查。清单位于本树 `outputs/refactor/preflight/final/`。这是配置核对，完整运行结果另见[验收记录](acceptance.md)。
 
 上面的 21 份清单记录旧角色基线。标准模式的启动清单按角色显示实际的强制准入方式。使用项目声明的纯文本上界时会给出 `standard_text_estimate` 警告。计量策略、校准偏差及历史整理的限制见[标准请求的窗口准入与历史整理](context-admission.md)。

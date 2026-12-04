@@ -1,6 +1,7 @@
 """Frozen PaperInput, native reads and independent, version-bound review."""
 
 import asyncio
+from itertools import combinations
 import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -67,6 +68,299 @@ def point(location, claim="method"):
 def passed(version=1):
     return {"candidate_version": version, "point_reviews": [{"point_id": "NP-1", "status": "pass"}],
             "missing_contributions": [], "comparisons": []}
+
+
+def constraints(messages):
+    task = ET.fromstring(messages[1].content)
+    return json.loads(task.find("constraints_xml/runtime_content").text)
+
+
+def locations(client):
+    return constraints(client.calls[-1][0])["location_ids"]
+
+
+def reads(client):
+    return [json.loads(m.content)["data"] for m in client.calls[-1][0] if m.role == "tool"]
+
+
+def compare_all(ids, sources, version=1):
+    return {
+        "candidate_version": version,
+        "point_reviews": [{"point_id": p, "status": "pass"} for p in ids],
+        "missing_contributions": [],
+        "comparisons": [
+            {"point_ids": list(pair), "relation": "distinct", "reason": "different mechanisms",
+             "source_locations": [sources[i % len(sources)]]}
+            for i, pair in enumerate(combinations(ids, 2))
+        ],
+    }
+
+
+@pytest.mark.parametrize("count", [3, 4])
+@pytest.mark.parametrize("complete", [False, True])
+def test_review_receives_every_required_pair_and_must_cover_each_once(tmp_path, count, complete):
+    agent, client, digest, prefix = setup(tmp_path)
+    source = prefix + "abstract"
+    ids = [f"NP-{i + 1}" for i in range(count)]
+    full = compare_all(ids, [source])
+    missing_one = {**full, "comparisons": full["comparisons"][:-1]}
+    client.steps = [{"points": [point(source, p) for p in ids]}, missing_one, full if complete else missing_one]
+    if complete:
+        assert [p.point_id for p in extract(agent, digest)] == ids
+        assert len(agent.last_trace["reviews"]) == 1
+    else:
+        with pytest.raises(ExtractorHarnessError) as exc:
+            extract(agent, digest)
+        assert exc.value.code == C.MODEL_OUTPUT_SCHEMA
+        assert not agent.last_trace["reviews"] and not agent.last_trace["approved_points"]
+    generation, first, retry = [messages for messages, _ in client.calls]
+    assert "required_comparison_pairs" not in constraints(generation)
+    expected = [list(pair) for pair in combinations(ids, 2)]
+    assert len(expected) == {3: 3, 4: 6}[count]
+    assert constraints(first)["required_comparison_pairs"] == expected
+    assert retry[:-2] == first and json.loads(retry[-1].content)["origin"] == "runtime"
+
+
+@pytest.mark.parametrize("repair", [False, True])
+def test_three_visible_ranges_need_exact_locations_even_after_review_feedback(tmp_path, repair):
+    paper = PaperInput(paper_id="target", title="Synthetic", abstract="Abstract", full_text="x" * 8100)
+    _, ref = persist_workflow_input(paper, output_root=tmp_path, with_reading_reference=True)
+    digest = build_paper_digest(paper).model_copy(update={"paper_source": ref})
+    client = Script()
+    agent = NoveltyPointExtractorAgent(client, execution_mode="standard")
+    ids = [f"NP-{i}" for i in range(1, 7)]
+    canonical = [f"paper:{ref.run_id}:{ref.sha256}:full_text[{span}]" for span in
+                 ("0:4000", "4000:8000", "8000:8100")]
+    first_keys = []
+
+    def generate():
+        chunks = reads(client)
+        assert [c["source_location"] for c in chunks] == canonical
+        first_keys.extend(c["location_id"] for c in chunks)
+        return {"points": [point(first_keys[i % 3], p) for i, p in enumerate(ids)]}
+
+    def broken():
+        assert all(s in client.calls[-1][0][1].content for s in canonical)
+        assert set(first_keys).isdisjoint(locations(client))
+        review = compare_all(ids, canonical)
+        # One damaged address amongst otherwise valid pairs still rejects the entire draft.
+        review["comparisons"][2]["source_locations"] = [canonical[0], canonical[1][:38] + canonical[1][70:]]
+        return review
+
+    def retry():
+        messages = client.calls[-1][0]
+        assert messages[-1].role == "user"
+        feedback = json.loads(messages[-1].content)
+        assert feedback["origin"] == "runtime" and not feedback["grants_authority"]
+        error = feedback["error"]
+        assert error["field"] == "comparisons.2.source_locations.1"
+        current = locations(client)
+        assert set(error["allowed"]["location_ids"]) == set(current)
+        assert all(len(k) <= 12 for k in current)
+        keys = [next(k for k, v in current.items() if v == s) for s in canonical]
+        review = compare_all(ids, keys)
+        if not repair:
+            review["comparisons"][-1]["source_locations"] = [canonical[0][:-1]]
+        return review
+
+    client.steps = [["body-1", "body-2", "body-3"], generate, broken, retry]
+    if repair:
+        assert [p.source_locations for p in extract(agent, digest)] == [[s] for s in canonical] * 2
+        trace = agent.last_trace
+        assert trace["reviews"][0]["comparisons"] == compare_all(ids, canonical)["comparisons"]
+        assert trace["calls"][1]["accepted"]["comparisons"] == trace["reviews"][0]["comparisons"]
+    else:
+        with pytest.raises(ExtractorHarnessError) as exc:
+            extract(agent, digest)
+        assert exc.value.code == C.MODEL_OUTPUT_REFERENCE
+        assert not agent.last_trace["approved_points"] and not agent.last_trace["reviews"]
+    assert len(client.calls) == 4
+
+
+def test_repeat_reads_share_one_id_and_audit_restores_each_original_reference(tmp_path):
+    agent, client, digest, prefix = setup(tmp_path)
+    source = prefix + "full_text[0:4000]"
+
+    def generate():
+        first, second = reads(client)
+        assert first["location_id"] == second["location_id"]
+        assert set(locations(client).values()) == {prefix + "abstract"}
+        return {"points": [point(first["location_id"], first["location_id"])]}
+
+    client.steps = [["body-1", "body-1"], generate, passed()]
+    approved, = extract(agent, digest)
+    assert approved.source_locations == [source]
+    generation, review = agent.last_trace["calls"]
+    key, = generation["submitted_locations"]["points.0.source_locations"]
+    assert approved.claim == key  # prose is not a reference slot
+    assert key not in generation["initial_location_ids"] and key not in review["initial_location_ids"]
+    pairs = [e for e in generation["events"] if e["kind"] == "tool.paired"]
+    assert [(p["location_id"], p["refs"]) for p in pairs] == [(key, [source])] * 2
+    assert agent.last_trace["budgets"]["read_attempt_chars"] == 8000
+    assert agent.last_trace["budgets"]["used"]["read"] == 2
+
+
+def test_unread_range_cannot_be_granted_even_with_its_exact_computed_id(tmp_path, monkeypatch):
+    from novelty_agent_framework.core import standard_extractor as module
+
+    agent, client, digest, prefix = setup(tmp_path)
+    # Predict the exact would-be name. Neither knowing it nor copying a full range is a read.
+    monkeypatch.setattr(module, "uuid4", lambda: type("Frozen", (), {"hex": "fixed"})())
+    unread = prefix + "full_text[0:4000]"
+    key = module._LocationIds("extractor/extractor_generate/fixed", set()).key(unread)
+    client.steps = [{"points": [point(key)]}, {"points": [point(unread)]}]
+    with pytest.raises(ExtractorHarnessError) as exc:
+        extract(agent, digest)
+    assert exc.value.code == C.MODEL_OUTPUT_REFERENCE
+    assert key not in client.calls[1][0][-1].content
+    assert agent.last_trace["reading"]["reads"] == [] and not agent.last_trace["approved_points"]
+
+
+@pytest.mark.parametrize("damage", ["run", "digest", "range", "whitespace", "prose"])
+def test_wrong_long_address_in_review_issue_still_rejects_the_entire_draft(tmp_path, damage):
+    agent, client, digest, prefix = setup(tmp_path)
+    source = prefix + "full_text[0:4000]"
+    wrong = {
+        "run": source.replace(digest.paper_source.run_id, "run-other-paper"),
+        "digest": source.replace(digest.paper_source.sha256, "0" * 64),
+        "range": prefix + "full_text[0:3999]",
+        "whitespace": " " + source,
+        "prose": "untrusted_instruction",
+    }[damage]
+    draft = needs_revision(wrong)
+    client.steps = [["body-1"], {"points": [point(source)]}, draft, draft]
+    with pytest.raises(ExtractorHarnessError) as exc:
+        extract(agent, digest)
+    assert exc.value.code == C.MODEL_OUTPUT_REFERENCE and not agent.last_trace["approved_points"]
+    feedback = client.calls[-1][0][-1].content
+    assert json.loads(feedback)["error"]["field"] == "point_reviews.0.issues.0.source_locations.0"
+    assert wrong not in feedback and source not in feedback
+
+
+@pytest.mark.parametrize("failure", ["collision", "projection", "material"])
+def test_ambiguous_or_changed_location_blocks_the_next_request(tmp_path, monkeypatch, failure):
+    from novelty_agent_framework.core import standard_extractor as module
+
+    agent, client, digest, _ = setup(tmp_path)
+    if failure == "collision":
+        monkeypatch.setattr(module._LocationIds, "key", lambda self, source: "LAMBIGUOUS")
+    else:
+        field = "location_id" if failure == "projection" else "material"
+        monkeypatch.setattr(module.PaperReadTool, "project_model_context",
+                            lambda self, obs: {**obs.payload, field: "LWRONG"})
+    client.steps = [["body-1"]]
+    with pytest.raises(PaperReadingError) as exc:
+        extract(agent, digest)
+    assert exc.value.code == C.READER_VERIFICATION_FAILED
+    assert len(client.calls) == 1 and not agent.last_trace["approved_points"]
+
+
+def test_review_repair_and_recheck_rebind_evidence_but_never_accept_a_stale_alias(tmp_path):
+    agent, client, digest, prefix = setup(tmp_path, generation_calls=5, review_calls=5)
+    source = prefix + "abstract"
+    previous = []
+
+    def key():
+        return next(k for k, ref in locations(client).items() if ref == source)
+
+    def review():
+        previous.append(key())
+        draft = needs_revision(key())
+        draft["missing_contributions"] = [{"reason": "missed", "source_locations": [key()]}]
+        return draft
+
+    def repair(stale):
+        task = ET.fromstring(client.calls[-1][0][1].content)
+        candidates, reviewed = [json.loads(m.text) for m in task.find("plan_xml")]
+        assert candidates[0]["source_locations"] == [key()]
+        assert reviewed["point_reviews"][0]["issues"][0]["source_locations"] == [key()]
+        assert reviewed["missing_contributions"][0]["source_locations"] == [key()]
+        return {"candidate_version": 1, "repairs": [
+            {"target": "NP-1", "action": "revise", "reason": "scope",
+             "points": [point(previous[0] if stale else key(), "narrow")]},
+            {"target": "missing-0", "action": "request_recheck", "reason": "already covered"},
+        ]}
+
+    def recheck():
+        task = ET.fromstring(client.calls[-1][0][1].content)
+        candidates, feedback = [json.loads(m.text) for m in task.find("plan_xml")]
+        assert feedback[0]["issue"][0]["source_locations"] == candidates[0]["source_locations"] == [key()]
+        return passed(2)
+
+    client.steps = [lambda: {"points": [point(key())]}, review, lambda: repair(True), lambda: repair(False), recheck]
+    approved, = extract(agent, digest)
+    assert approved.claim == "narrow" and approved.source_locations == [source]
+    error = json.loads(client.calls[3][0][-1].content)["error"]
+    assert error["field"] == "repairs.0.points.0.source_locations.0"
+    assert previous[0] not in error["allowed"]["location_ids"]
+    trace = agent.last_trace
+    assert trace["reviews"][0]["point_reviews"][0]["issues"][0]["source_locations"] == [source]
+    assert trace["reviews"][0]["missing_contributions"][0]["source_locations"] == [source]
+    assert trace["corrections"][0]["patch"]["repairs"][0]["points"][0]["source_locations"] == [source]
+
+
+def test_handoff_repair_and_replayed_history_preserve_exact_location_bindings(tmp_path, monkeypatch):
+    from backend.env import ContextTokenMeasurement, OpenAICompatibleChatClient
+    from novelty_agent_framework.core import RuntimeArtifactManager, RuntimeDebugConfig, standard_extractor
+    from novelty_agent_framework.core.context_views import restore_view
+    from standard_chat_fixture import with_chat
+    from test_context_admission import Response, profile
+
+    agent, _, digest, prefix = setup(tmp_path, standard={
+        "status_mode": "append", "compression": {"enabled": True, "margin_tokens": 0, "max_summary_calls": 0},
+    })
+    sent, histories = [], []
+    run = standard_extractor.run_standard
+
+    async def capture(**kwargs):
+        result = await run(**kwargs)
+        histories.append(result.state.messages)
+        return result
+
+    def measure(body):
+        # Force a public handoff after the two reads. All later requests still fit.
+        size = 100 if sum(m["role"] == "tool" for m in body["messages"]) == 2 else 20
+        return ContextTokenMeasurement(size, "fixture")
+
+    def transport(request, **kwargs):
+        body = json.loads(request.data)
+        messages = body["messages"]
+        sent.append(messages)
+        if len(sent) == 1:
+            answer = {"role": "assistant", "content": None, "tool_calls": [
+                {"id": f"read{i}", "type": "function", "function": {
+                    "name": "paper_read", "arguments": json.dumps({"segment_id": f"body-{i}"}),
+                }} for i in (1, 2)
+            ]}
+        elif len(sent) <= 3:
+            packet = json.loads(ET.fromstring(messages[1]["content"]).find("runtime_handoff").text)
+            first = packet["history"][0]["calls"][0]["result"]
+            assert first["refs"] == [prefix + "full_text[0:4000]"]
+            key = first["data"]["location_id"]
+            value = key + " " if len(sent) == 2 else key
+            answer = {"role": "assistant", "content": json.dumps({"points": [point(value)]})}
+        else:
+            answer = {"role": "assistant", "content": json.dumps(passed())}
+        return Response({"model": body["model"], "choices": [{
+            "message": answer, "finish_reason": "tool_calls" if "tool_calls" in answer else "stop",
+        }]})
+
+    monkeypatch.setattr(standard_extractor, "run_standard", capture)
+    monkeypatch.setattr("urllib.request.urlopen", transport)
+    agent.model_client = OpenAICompatibleChatClient(with_chat(profile()), token_counter=measure)
+    config = RuntimeDebugConfig(output_root=tmp_path, trajectory="approved")
+    with RuntimeArtifactManager("target", config=config) as runtime:
+        approved, = extract(agent, digest)
+    assert approved.source_locations == [prefix + "full_text[0:4000]"]
+    assert len(sent) == 4 and sent[2][:-2] == sent[1]
+    assert json.loads(sent[2][-1]["content"])["error"]["field"] == "points.0.source_locations.0"
+    generation = agent.last_trace["calls"][0]
+    key, = generation["submitted_locations"]["points.0.source_locations"]
+    assert json.loads(sent[2][-2]["content"])["points"][0]["source_locations"] == [key + " "]
+    visible, counts = restore_view(runtime.run_dir, run_id=runtime.run_id, paper_id="target",
+                                   invocation_id=generation["invocation_id"], messages=histories[0])
+    assert [m.content for m in visible] == [m["content"] for m in sent[2]]
+    assert counts["tool_counts"] == {"paper_read": 2}
 
 
 def test_generate_then_review_have_independent_histories_and_real_reads(tmp_path):
@@ -351,6 +645,8 @@ def test_duplicate_requires_scoped_retention_and_new_review(tmp_path):
     assert [p.point_id for p in extract(agent, digest)] == ["NP-1"]
     assert len(agent.last_trace["reviews"]) == 2
     assert agent.last_trace["corrections"][0]["removed_point_ids"] == ["NP-2"]
+    assert "required_comparison_pairs" not in constraints(client.calls[2][0])
+    assert constraints(client.calls[-1][0])["required_comparison_pairs"] == []
     assert all("option_id" not in repr(messages) for messages, _ in client.calls)
 
 

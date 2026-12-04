@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import asyncio
+from base64 import b32encode
 from contextlib import nullcontext
+from copy import deepcopy
 from dataclasses import replace
+from hashlib import sha256
 from itertools import combinations
 import json
 from typing import Literal
@@ -66,7 +69,7 @@ class PaperRead(StrictModel):
 class PaperReadTool:
     name = "paper_read"
     description = (
-        "读取本次目标论文的一个分段。返回冻结版本、原文、可引用位置和未读分段。"
+        "读取本次目标论文的一个分段。返回冻结版本、原文、可引用的短位置 ID（location_id）、原址和未读分段。"
         "每次调用消耗一次工具额度，实际读取和重试按段数与字符数计。"
         "目录预览只用于定位。只有提供的元数据位置和成功读取的位置可以引用。"
     )
@@ -86,6 +89,7 @@ class PaperReadTool:
         return ResearcherToolObservation(
             tool_name=self.name, arguments=arguments.model_dump(), succeeded=True,
             payload={"version": scope.reader.reference.sha256, "segment_id": arguments.segment_id,
+                     "location_id": scope.locations.key(chunk["source_location"]),
                      "source_location": chunk["source_location"], "start": chunk["start"], "end": chunk["end"],
                      "material": _chunk_source(chunk).xml(), "charged_chars": scope.read_attempt_chars - before,
                      "unread_segments": list(scope.trace["reading"]["unread_segments"])},
@@ -110,6 +114,81 @@ def extractor_manifests(prompts: PromptLibrary | None = None) -> dict:
 
 def _json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def _location_lists(value, path=""):
+    """Only walk typed proposals and their saved copies, never external material or prose."""
+    if isinstance(value, StrictModel):
+        value = dict(value)
+    if isinstance(value, list):
+        for i, item in enumerate(value):
+            yield from _location_lists(item, f"{path}{i}.")
+    elif isinstance(value, dict):
+        for name, item in value.items():
+            if name == "source_locations":
+                yield path + name, item
+            elif name in {"points", "point_reviews", "issues", "missing_contributions",
+                          "comparisons", "repairs", "issue"}:
+                # Saved request_recheck feedback carries its original evidence under "issue".
+                yield from _location_lists(item, f"{path}{name}.")
+
+
+class _LocationIds:
+    """One invocation's exact, append-only bindings. Computing a name grants nothing."""
+
+    def __init__(self, invocation: str, sources: set[str]):
+        self.invocation = invocation
+        self.initial: dict[str, str] = {}
+        for source in sorted(sources):
+            self._bind(self.initial, source)
+
+    def key(self, source: str) -> str:
+        # The invocation is unique to this paper, role and candidate version.
+        digest = sha256(_json([self.invocation, source]).encode()).digest()
+        return "L" + b32encode(digest[:5]).decode("ascii")
+
+    def _bind(self, issued: dict[str, str], source: str) -> str:
+        key = self.key(source)
+        if issued.setdefault(key, source) != source:
+            raise PaperReadingError(C.READER_VERIFICATION_FAILED, "ambiguous location ID")
+        return key
+
+    def bindings(self, records) -> dict[str, str]:
+        # Reads enter scope only via paired, verified observations. Audit logging
+        # and the paper reader's mutable cache cannot grant a location.
+        issued = self.initial.copy()
+        for row in records:
+            view = row.view
+            if view["status"] in {"ok", "reused"}:
+                source, = view["refs"]
+                data = view["data"]
+                key = self._bind(issued, source)
+                if (not isinstance(data, dict) or data.get("source_location") != source
+                        or data.get("location_id") != key or data != row.observation.payload):
+                    raise PaperReadingError(C.READER_VERIFICATION_FAILED, "projected location mismatch")
+        return issued
+
+    def project(self, proposal) -> str:
+        visible = deepcopy(proposal)
+        by_source = {source: key for key, source in self.initial.items()}
+        for _, items in _location_lists(visible):
+            items[:] = [by_source[source] for source in items]
+        return _json(visible)
+
+    def restore(self, draft, raw, records) -> dict[str, list[str]] | BoundProblem:
+        # StrictModel strips surrounding whitespace. Compare the original JSON strings
+        # after schema validation, and replace only the freshly parsed model's fields.
+        issued = self.bindings(records)
+        sources = set(issued.values())
+        submitted = dict(_location_lists(raw))
+        for path, items in _location_lists(draft):
+            for i, value in enumerate(submitted[path]):
+                source = issued.get(value, value)
+                if source not in sources:
+                    return BoundProblem(C.MODEL_OUTPUT_REFERENCE.value, "Use an issued location.",
+                                        f"{path}.{i}", {"location_ids": list(issued)}, retryable=True)
+                items[i] = source
+        return submitted
 
 
 def _chunk_source(chunk):
@@ -157,6 +236,9 @@ class StandardExtractorHarness(ExtractorHarness):
         return {"paper_id": ref.paper_id, "run_id": ref.run_id, "sha256": ref.sha256,
                 "candidate_version": self.version}
 
+    def _comparison_pairs(self):
+        return {frozenset(pair): pair for pair in combinations(self.points, 2)}
+
     @property
     def compression_scope(self):
         # Reads and remaining budgets change during a turn sequence. The frozen
@@ -167,20 +249,25 @@ class StandardExtractorHarness(ExtractorHarness):
         ref = self.reader.reference
         snapshot = self._paper_scope()
         constraints = {
+            "location_ids": self.locations.initial,
             "remaining": {k: v - self.used[k] for k, v in self.limits.items()},
             "read_segments_left": self.read_segment_limit - self.read_attempts,
             "read_chars_left": self.read_char_limit - self.read_attempt_chars,
             "unread_segments": self.trace["reading"]["unread_segments"],
         }
+        if self.role == "extractor_review":
+            constraints["required_comparison_pairs"] = list(self._comparison_pairs().values())
         plan = []
         if self.points:
-            plan.append(Source(_json([p.model_dump() for p in self.points.values()]),
+            plan.append(Source(self.locations.project([p.model_dump() for p in self.points.values()]),
                                "extractor_generate", f"points-v{self.version}", "proposal"))
         if review is not None:
-            plan.append(Source(review.model_dump_json(), "extractor_review", f"review-v{self.version}", "proposal"))
+            plan.append(Source(self.locations.project(review.model_dump()),
+                               "extractor_review", f"review-v{self.version}", "proposal"))
             constraints["duplicate_pair"] = _duplicate_pair(review)
         elif self.generation_feedback:
-            plan.append(Source(_json(self.generation_feedback), "extractor_correct", "recheck", "proposal"))
+            plan.append(Source(self.locations.project(self.generation_feedback),
+                               "extractor_correct", "recheck", "proposal"))
         materials = [
             Source(_json({k: v for k, v in self.digest.items() if k != "paper_source"}),
                    "digest_preview", ref.sha256),
@@ -217,6 +304,7 @@ class StandardExtractorHarness(ExtractorHarness):
         paper, index = self.reader.load()
         if paper != self.paper or index != self.index:
             raise PaperReadingError(C.READER_MANIFEST_INVALID, "paper changed during extraction")
+        self.locations.bindings(state.records)
 
     def _verify_read(self, state, name, args, observation):
         data = observation.payload
@@ -227,6 +315,7 @@ class StandardExtractorHarness(ExtractorHarness):
         row = self.reads[args.segment_id]
         if (data["version"] != self.reader.reference.sha256 or data["segment_id"] != args.segment_id
                 or data["source_location"] != row["source_location"]
+                or data.get("location_id") != self.locations.key(row["source_location"])
                 or data["material"] != _chunk_source(row).xml()):
             return Verified(status="error", read_chars=data["charged_chars"],
                             error=Problem(C.READER_VERIFICATION_FAILED.value, "Paper read mismatch."),
@@ -240,8 +329,7 @@ class StandardExtractorHarness(ExtractorHarness):
         if result.candidate_version != self.version:
             raise ValueError("candidate_version must match the current version")
         if isinstance(result, Review):
-            pairs = {frozenset(pair): pair for pair in combinations(self.points, 2)}
-            self._check_judgments(result, pairs, lambda row: frozenset(row.point_ids))
+            self._check_judgments(result, self._comparison_pairs(), lambda row: frozenset(row.point_ids))
             return result, None
         pair = _duplicate_pair(review)
         if pair:
@@ -268,7 +356,9 @@ class StandardExtractorHarness(ExtractorHarness):
                             max_tool_calls=self.limits["read"] - self.used["read"],
                             max_read_chars=self.read_char_limit - self.read_attempt_chars)
         invocation = f"extractor/{role}/{uuid4().hex}"
-        audit = {"role": role, "candidate_version": self.version, "invocation_id": invocation, "events": []}
+        self.locations = _LocationIds(invocation, self._sources())
+        audit = {"role": role, "candidate_version": self.version, "invocation_id": invocation,
+                 "initial_location_ids": self.locations.initial.copy(), "events": []}
         self.trace["calls"].append(audit)
 
         def verify_completion(state, data):
@@ -282,7 +372,12 @@ class StandardExtractorHarness(ExtractorHarness):
                 return BoundProblem(C.MODEL_OUTPUT_SCHEMA.value, issue["type"],
                                     ".".join(map(str, path)), retryable=True)
             try:
-                return Completion(self._validate(result, review))
+                submitted = self.locations.restore(result, data, state.records)
+                if isinstance(submitted, BoundProblem):
+                    return submitted
+                completion = Completion(self._validate(result, review))
+                audit["submitted_locations"] = submitted
+                return completion
             except ValueError as exc:
                 code = getattr(exc, "code", C.MODEL_OUTPUT_SCHEMA)
                 return Problem(code.value, str(exc), retryable=True)
@@ -293,6 +388,8 @@ class StandardExtractorHarness(ExtractorHarness):
                 view = payload["view"]
                 payload = {"call_id": payload["call_id"], "status": view["status"],
                            "refs": view["refs"], "cost": view["cost"], "error": view["error"]}
+                if view["status"] in {"ok", "reused"}:
+                    payload["location_id"] = view["data"]["location_id"]
             audit["events"].append({"kind": kind, **payload})
 
         status = StatusBar(

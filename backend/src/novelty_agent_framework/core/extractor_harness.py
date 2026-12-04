@@ -39,6 +39,9 @@ class ExtractorHarnessConfig:
     review_prompt: str = "extractor/semantic_review"
     reader_prompt: str = "extractor/reader_choices"
     correction_prompt: str = "extractor/correct"
+    # Historical local replays include the file locations in the digest. A
+    # registered external run can omit them without changing reader identity.
+    hide_input_paths: bool = False
 
     def __post_init__(self):
         if self.enabled is not True:
@@ -637,7 +640,8 @@ class ExtractorHarness:
                 self.read_segment_limit = 2 * len(self.index["segments"])
             # Digest construction owns its content and size. Forward the full
             # validated input to every role, including corrective calls.
-            self.digest = digest.model_dump(mode="json")
+            hidden = {"paper_source": {"workspace", "index_path"}} if self.config.hide_input_paths else None
+            self.digest = digest.model_dump(mode="json", exclude=hidden)
             self.identity = "x" + _digest(digest.paper_source.model_dump(mode="json"))[:8]
             prefix = f"paper:{digest.paper_source.run_id}:{digest.paper_source.sha256}:"
             self.metadata = [{"source_location": prefix + name, "text": getattr(self.paper, name)}

@@ -19,6 +19,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from backend.env.chat_history import ChatHistory
+from backend.env.dispatch_limits import check_materials
 from backend.env.model_client import ModelContextRefused
 
 from backend.env import (
@@ -268,6 +269,7 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
         if client is None:
             client = self._client()
         for attempt in range(2):
+            check_materials()
             try:
                 if history:
                     from ..core.standard_compression import complete_report, prepare_report
@@ -306,6 +308,7 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 raise
             except ModelTransportTimeout as exc:
                 raise ValueError("response_unavailable: report narrative transport timeout") from exc
+            check_materials()
             finish = _finish_reason(response.raw)
             if finish == "length":
                 raise ValueError("output_truncated: report narrative reached provider length limit")

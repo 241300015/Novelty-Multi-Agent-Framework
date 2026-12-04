@@ -9,6 +9,7 @@ from ..schemas.failures import CodedFailure, FailureCode
 from ..schemas.materials import MaterialRef
 from ..schemas.reader import ReaderIssue, ReaderRead
 from ..tools.record_reader import RecordReader
+from ..tools.evidence_card_builder import _resolve_source_record
 from .evidence_log import digest
 from .paper_reading import PaperReader, latest_reading_reference
 from .publication_timing import publication_timing
@@ -56,11 +57,11 @@ def _verify_blocks(store, paper_id, read, record_id, page):
 
 
 class EvidenceSources:
-    def __init__(self, builder, request, revalidate, cutoff):
+    def __init__(self, builder, request, revalidate, cutoff, *, target=None):
         self.builder = builder
         self.request = request
         self.paper_id = request.subject_paper_id
-        self.target = target_identity(builder, request)
+        self.target = target if target is not None else target_identity(builder, request)
         self.revalidate = revalidate
         self.cutoff = cutoff
 
@@ -75,14 +76,20 @@ class EvidenceSources:
             max_chars=max(1, address["char_end"] - address["char_start"]),
         )
 
-    def verify(self, read: ReferenceReadResult, record_id, page):
+    def verify(self, read: ReferenceReadResult, record_id, page, *, legacy_record=False):
         """Return immutable location facts, or None for ineligible material such as web leads."""
         if self.revalidate is not None:
             self.revalidate(read.model_copy(deep=True))
         if not read.text.strip() or read.role.value == "metadata":
             return None
         address = read.model_dump(mode="json", exclude={"text"})
-        if self.reopen(address) != read:
+        current = self.reopen(address)
+        if legacy_record and read.content_extent is None:
+            # Older Reader receipts did not serialize this field. Bind the
+            # current extent for subsequent checks without changing the receipt.
+            read = read.model_copy(update={"content_extent": current.content_extent})
+            address = read.model_dump(mode="json", exclude={"text"})
+        if current != read:
             raise ValueError("Reader slice differs from the persisted original")
         indexes = self.builder._manifest_indexes(self.paper_id, [read])
         index = indexes[read.namespace]
@@ -96,10 +103,14 @@ class EvidenceSources:
                 return None
             raise
         artifact = index.artifacts[read.artifact_id]
-        if record_id is not None and artifact.source_record_id != record_id:
-            raise ValueError("source record differs from the Reader artifact")
         record = index.records.get(artifact.source_record_id)
         work = index.works.get(read.work_id)
+        if legacy_record and work is not None:
+            # Only the original legacy Builder contract admits a canonical Work record.
+            record = _resolve_source_record(artifact, work, index.records)
+        bound_record = record.source_record_id if record else artifact.source_record_id
+        if record_id is not None and bound_record != record_id:
+            raise ValueError("source record differs from the Reader artifact")
         if not work or (record and record.work_id != read.work_id):
             raise ValueError("missing or mismatched source work")
         if record is None and any(r.work_id == read.work_id for r in index.records.values()):
@@ -120,7 +131,7 @@ class EvidenceSources:
         ):
             raise ValueError("candidate address cannot be attached to an unrelated text artifact")
         result = {
-            "read": address, "source_record_id": artifact.source_record_id,
+            "read": address, "source_record_id": bound_record,
             "source_field": artifact.source_field, "version_label": artifact.version_label,
             "artifact_version_sha256": digest(artifact.model_dump(mode="json")),
             "source_identity_sha256": digest(record.model_dump(mode="json", include={

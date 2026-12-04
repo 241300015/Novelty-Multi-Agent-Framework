@@ -241,7 +241,7 @@ class ReviewIntegrityResult:
         }
 
 
-def _validate_review_reads(review, cards, evidence, *, paper_id, reference_store):
+def _validate_review_reads(review, cards, evidence, *, paper_id, reference_store, verified=None):
     """Validate point-level reads, then each Card's registered additions."""
     # Check every observation/citation, including unused reads, against the NP's
     # authorized Works. The per-Card pass below checks registration ownership.
@@ -251,7 +251,7 @@ def _validate_review_reads(review, cards, evidence, *, paper_id, reference_store
         return
     _validate_partial_review_reads(
         review.model_copy(update={"review_evidence": [], "read_citations": []}),
-        cards[0], evidence, paper_id=paper_id, reference_store=reference_store)
+        cards[0], evidence, paper_id=paper_id, reference_store=reference_store, verified=verified)
     for citation in review.read_citations:
         audit = next((x for x in review.reader_observations if x.read_id == citation.read_id), None)
         if audit is None:
@@ -270,7 +270,29 @@ def _validate_review_reads(review, cards, evidence, *, paper_id, reference_store
             "reader_observations": [x for x in review.reader_observations if x.read_id in read_ids]})
         _validate_partial_review_reads(subset, card,
             [x for x in evidence if x.evidence_id in card.evidence_ids],
-            paper_id=paper_id, reference_store=reference_store)
+            paper_id=paper_id, reference_store=reference_store, verified=verified)
+
+
+def verify_report_reads(request, review, reference_store):
+    """Replay adopted local receipts without repeating Validator's external lookups."""
+    paper_id = request.subject_paper_id
+    by_id = {}
+    for item in request.evidence:
+        if by_id.setdefault(item.evidence_id, item) != item:
+            raise ValueError("ambiguous report evidence")
+    tasks = {task.task_id for task in request.tasks}
+    for card in request.cards:
+        bound = [by_id[eid] for eid in card.evidence_ids]
+        if (not bound or card.task_id not in tasks or any(e.task_id != card.task_id for e in bound)
+                or _validate_card_locations(card, bound)):
+            raise ValueError("report card has no matching task and quotations")
+    card_ids = {c.card_id for c in request.cards}
+    if any(e.origin_card_id not in card_ids for e in review.review_evidence):
+        raise ValueError("incremental report evidence lacks an adopted card")
+    # Within this one check the per-card subsets refer to the very same
+    # point observations. Still check ownership and registration for each card.
+    _validate_review_reads(review, request.cards, request.evidence,
+                           paper_id=paper_id, reference_store=reference_store, verified={})
 
 
 def validate_review_integrity(
@@ -573,7 +595,7 @@ def _validate_evidence_chain(
     return reasons
 
 
-def _validate_partial_review_reads(review, card, evidence, *, paper_id, reference_store):
+def _validate_partial_review_reads(review, card, evidence, *, paper_id, reference_store, verified=None):
     """Recheck local Reader provenance; do not infer semantic support from quotes."""
     import hashlib
 
@@ -588,9 +610,15 @@ def _validate_partial_review_reads(review, card, evidence, *, paper_id, referenc
         namespace = ArtifactNamespace(audit.namespace)
         store = reference_store_for_artifact_namespace(
             namespace, output_root=reference_store.output_root)
-        artifact, _, _ = store.verify_artifact_file(paper_id, audit.artifact_id)
-        read = store.read_document_slice(paper_id, artifact_id=audit.artifact_id,
-            char_start=audit.char_start, max_chars=max(1, audit.char_end-audit.char_start))
+        key = namespace, audit.artifact_id, audit.read_id
+        if verified is not None and key in verified:
+            artifact, read = verified[key]
+        else:
+            artifact, _, _ = store.verify_artifact_file(paper_id, audit.artifact_id)
+            read = store.read_document_slice(paper_id, artifact_id=audit.artifact_id,
+                char_start=audit.char_start, max_chars=max(1, audit.char_end-audit.char_start))
+            if verified is not None:
+                verified[key] = artifact, read
         if (artifact.work_id != audit.work_id or read.work_id != audit.work_id
                 or read.namespace.value != audit.namespace or read.read_id != audit.read_id
                 or read.char_start != audit.char_start or read.char_end != audit.char_end
@@ -856,5 +884,6 @@ __all__ = [
     "validate_synthesis_input",
     "validate_card_integrity",
     "validate_review_integrity",
+    "verify_report_reads",
     "ReviewIntegrityResult",
 ]

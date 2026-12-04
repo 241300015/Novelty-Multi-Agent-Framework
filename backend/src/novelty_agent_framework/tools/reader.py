@@ -226,11 +226,11 @@ class ReviewerReaderTool(ReaderTool):
     args_schema = ReaderCallArguments
     description = "仅回读当前 Card 所绑定 Work 的已验证材料，支持 artifact_id 或 reads 批量读取。"
 
-    def material_catalog(self, scope: NoveltyPointReviewRequest) -> list[dict[str, object]]:
+    def material_catalog(self, scope: NoveltyPointReviewRequest, *, only=None) -> list[dict[str, object]]:
         """Resolve both the displayed catalog and the permission set from one source."""
-        return self._material_catalog(scope, {})
+        return self._material_catalog(scope, {}, only=only)
 
-    def _material_catalog(self, scope, pending):
+    def _material_catalog(self, scope, pending, *, only=None):
         cited = {eid for card in scope.cards for eid in card.evidence_ids}
         bound = [item for item in scope.evidence if item.evidence_id in cited]
         addresses = {(item.work_id,
@@ -266,7 +266,7 @@ class ReviewerReaderTool(ReaderTool):
                 registered = {a.artifact_id for a in manifest.artifacts}
                 originals = [a for a in manifest.artifacts if a.work_id == work_id
                              and a.source_record_id in cited_records and a.provenance.get("material_representation") == "raw"]
-                if originals:
+                if originals and only is None:
                     material_scope = MaterialScope(subject_paper_id=scope.subject_paper_id, namespace=namespace)
                     try:
                         selections = FullTextReader(store).text_selections(material_scope, manifest, cited_records)
@@ -276,6 +276,8 @@ class ReviewerReaderTool(ReaderTool):
                         selections = {}
                 for artifact in manifest.artifacts:
                     if artifact.work_id != work_id:
+                        continue
+                    if only is not None and (namespace.value, artifact.artifact_id) not in only:
                         continue
                     representation = artifact.provenance.get("material_representation")
                     if representation in {"raw", "parsed"} and artifact.source_record_id not in cited_records:

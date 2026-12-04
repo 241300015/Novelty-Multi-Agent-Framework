@@ -51,6 +51,14 @@ class ReviewDates:
         return (artifact.model_dump(mode="json"), works[artifact.work_id].model_dump(mode="json"),
                 record.model_dump(mode="json") if record else None)
 
+    def material_fingerprint(self, namespace, artifact_id):
+        """Bind the live artifact, Work and record across report dispatches."""
+        from .evidence_log import digest
+        metadata = self._metadata(namespace, artifact_id)
+        if metadata is None:
+            raise ValueError("missing report material")
+        return digest(metadata)
+
     def source_version(self, namespace, artifact_id):
         """Pin the material binding and the publication facts used for this comparison."""
         metadata = self._metadata(namespace, artifact_id)

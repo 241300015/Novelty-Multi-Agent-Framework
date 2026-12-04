@@ -24,6 +24,17 @@ def uses_standard_role(services: NoveltyWorkflowServices) -> bool:
                for role in roles for owner in (role, getattr(role, "config", None)))
 
 
+def record_material_stop(root: Path, failure) -> None:
+    """Record bounded diagnostics even when model transcript retention is off."""
+    runtime = current_runtime_artifacts()
+    if not runtime or not re.fullmatch(r"[A-Za-z0-9_-]+", runtime.run_id):
+        return
+    workspace = paper_workspace(runtime.paper_id, output_root=root)
+    path = workspace / "recovery" / runtime.run_id / "report-materials.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _atomic_write_json(path, {"schema_version": 1, "status": "blocked", **failure.detail})
+
+
 def _pending(state: NoveltyState) -> list[str]:
     runtime = current_runtime_artifacts()
     pending = runtime.publication_pending() if runtime else []

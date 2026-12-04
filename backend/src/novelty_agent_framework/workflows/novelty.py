@@ -1187,7 +1187,10 @@ class NoveltyWorkflow:
         }
 
     async def _synthesize_report(self, state: NoveltyState) -> dict[str, Any]:
+        from backend.env.dispatch_limits import check_materials, guard_materials
         from ..core.report_adoption import report_evidence_cards
+        from .report_materials import ReportMaterialStop, report_material_check
+        from .report_publication import record_material_stop
         integrity_rejected_ids = set(
             state.get("integrity_rejected_card_ids", [])
         )
@@ -1198,21 +1201,32 @@ class NoveltyWorkflow:
         ]
         try:
             synthesize = getattr(self.services.coordinator, "synthesize_draft", None) or self.services.coordinator.synthesize
-            report_value = synthesize(
-                state["paper"],
-                brief=state["brief"],
-                evidence=report_evidence_cards(state.get("evidence_cards", []),
-                                               state.get("novelty_reviews", [])),
-                novelty_reviews=state.get("novelty_reviews", []),
-                rejected_evidence=rejected_reasons,
-                insufficient_final_evidence_points=state.get(
-                    "insufficient_final_evidence_points", []
-                ),
-            )
-            draft = await _resolve(report_value)
+            researcher = self.services.task_researcher
+            standard = any(getattr(owner, "execution_mode", None) == "standard"
+                           for owner in (researcher, getattr(researcher, "config", None)))
+            check = (report_material_check(state, self.reference_store, standard=standard)
+                     if self._require_gate_b else None)
+            with guard_materials(check):
+                check_materials()
+                report_value = synthesize(
+                    state["paper"],
+                    brief=state["brief"],
+                    evidence=report_evidence_cards(state.get("evidence_cards", []),
+                                                   state.get("novelty_reviews", [])),
+                    novelty_reviews=state.get("novelty_reviews", []),
+                    rejected_evidence=rejected_reasons,
+                    insufficient_final_evidence_points=state.get(
+                        "insufficient_final_evidence_points", []
+                    ),
+                )
+                draft = await _resolve(report_value)
+                check_materials()
             with publication_step(state, self.output_root, "bind_report", {},
                                   required=self._require_gate_b, candidate=draft):
                 return self._bind_report(state, draft, rejected_reasons)
+        except ReportMaterialStop as exc:
+            record_material_stop(self.output_root, exc)
+            raise WorkflowExecutionError(str(exc)) from None
         except (ValidationError, TypeError, ValueError) as exc:
             raise WorkflowExecutionError(f"Coordinator 未生成合法 NoveltyReport：{exc}") from exc
 

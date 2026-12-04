@@ -369,6 +369,135 @@ def test_oversized_standard_report_preserves_all_points_and_seals(tmp_path, monk
     assert load_verified_report_inputs(archive) == (index, sealed)
 
 
+@pytest.mark.parametrize("boundary,expected", [
+    ("count", 0), ("correction", 1), ("split", 1), ("reply", 1),
+])
+def test_report_stops_if_adopted_material_changes(tmp_path, monkeypatch, request, boundary, expected):
+    from backend.env import OpenAICompatibleChatClient
+
+    workspace = tmp_path / "outputs" / PAPER.paper_id
+    manifest = workspace / "references/list.json"
+    counts, sent, revoked = [], [], []
+    measure, transport = OpenAICompatibleChatClient._measure, Chat.__call__
+
+    def revoke():
+        if not revoked:
+            data = read(manifest)
+            # All quoted text and its locations survive a version change.
+            for artifact in data["artifacts"]:
+                artifact["version_label"] = "changed-after-review"
+            manifest.write_text(encoded(data), encoding="utf-8")
+            revoked.append(True)
+
+    def counted(self, payload, *args, **kwargs):
+        result = measure(self, payload, *args, **kwargs)
+        if "ReportNarrativeDraft" in payload["messages"][0]["content"]:
+            counts.append(len(payload["messages"]))
+            if boundary == "count" or (boundary == "correction" and counts[-1] > 2):
+                revoke()
+        return result
+
+    def respond(self, req, **kwargs):
+        if "ReportNarrativeDraft" not in json.loads(req.data)["messages"][0]["content"]:
+            return transport(self, req, **kwargs)
+        sent.append(True)
+        assert len(sent) <= expected
+        response = transport(self, req, **kwargs)
+        if boundary == "correction":
+            data = json.loads(response.read())
+            data["choices"][0]["message"]["content"] = "{}"
+            return io.BytesIO(encoded(data).encode())
+        if boundary in {"reply", "split"}:
+            revoke()
+        return response
+
+    monkeypatch.setattr(OpenAICompatibleChatClient, "_measure", counted)
+    monkeypatch.setattr(Chat, "__call__", respond)
+    with pytest.raises(WorkflowExecutionError, match=r"report\.material_verification_failed"):
+        run(tmp_path, monkeypatch, request, scenario="split_report" if boundary == "split" else "normal")
+    assert counts and revoked and len(sent) == expected
+    assert not (workspace / "report.json").exists()
+    assert not list((workspace / "report").glob("*.md"))
+    diagnostic, = (workspace / "recovery").glob("*/report-materials.json")
+    detail = read(diagnostic)
+    assert set(detail) == {"schema_version", "status", "stage", "reason", "point_index"}
+    assert detail["status"] == "blocked" and detail["point_index"] in (0, 1)
+
+
+def test_report_replays_original_grants_even_before_first_count(tmp_path, monkeypatch, request):
+    from novelty_agent_framework.workflows import report_materials as materials
+
+    original = materials.report_material_check
+    captured = []
+
+    def capture(state, store, **kwargs):
+        captured.append((state, store, kwargs))
+        return original(state, store, **kwargs)
+
+    monkeypatch.setattr(materials, "report_material_check", capture)
+    workspace, _, _ = run(tmp_path, monkeypatch, request)
+    (state, store, options), = captured
+    assert options["standard"]
+    check = original(state, store, **options)
+    check()
+    result = next(r for r in state["task_research_results"] if r.evidence_cards)
+    close, = [a for a in result.card_generation_audit if a.get("kind") == "research_close"]
+    item = result.evidence[0]
+    audit, = [a for a in result.card_generation_audit if a.get("receipt_id") == item.provenance["receipt_id"]]
+    with monkeypatch.context() as patch:
+        patch.setitem(audit["options"], item.provenance["span_ref"], {})
+        with pytest.raises(materials.ReportMaterialStop, match="receipts"):
+            original(state, store, **options)()
+    with monkeypatch.context() as patch:
+        # A real task read alone cannot authorize a different, unselected interval.
+        binding = audit["options"][item.provenance["span_ref"]]
+        for source in (binding, item.provenance):
+            patch.setitem(source, "char_start", item.locator.char_start + 1)
+        with pytest.raises(materials.ReportMaterialStop, match="receipts"):
+            original(state, store, **options)()
+    with monkeypatch.context() as patch:
+        patch.setitem(close, "close_verified", False)
+        check()  # Partial research can still retain individually verified receipts.
+        patch.setitem(close, "retained_receipts", [])
+        with pytest.raises(materials.ReportMaterialStop, match="receipts"):
+            check()
+    with monkeypatch.context() as patch:
+        patch.setattr(result, "read_results", [])
+        with pytest.raises(materials.ReportMaterialStop, match="receipts"):
+            check()
+    with monkeypatch.context() as patch:
+        rid = result.evidence[0].provenance["read_id"]
+        duplicate = next(r for r in result.read_results if r.read_id == rid).model_copy(deep=True)
+        patch.setattr(result, "read_results", [*result.read_results, duplicate])
+        check()
+        duplicate.text = "different observation"
+        with pytest.raises(materials.ReportMaterialStop, match="receipts"):
+            check()
+    manifest = workspace / "references/list.json"
+    saved = manifest.read_bytes()
+    for change in ("summary", "identity", "version", "target"):
+        data = json.loads(saved)
+        if change == "identity":
+            for record in data["source_records"]:
+                record["external_id"] = "different-id"
+        elif change == "target":
+            for work in data["works"]:
+                work["title"] = state["paper"].title
+        else:
+            for artifact in data["artifacts"]:
+                if change == "summary":
+                    artifact["provenance"]["content_origin"] = "llm_summary"
+                else:
+                    artifact["version_label"] = "new-edition"
+        try:
+            manifest.write_text(encoded(data), encoding="utf-8")
+            with pytest.raises(materials.ReportMaterialStop, match="receipts"):
+                original(state, store, **options)()
+        finally:
+            manifest.write_bytes(saved)
+    check()
+
+
 def check_extraction(workspace, events):
     trace = read(workspace / "point_extraction_trace.json")
     calls = {c["invocation_id"]: c for c in trace["calls"]}

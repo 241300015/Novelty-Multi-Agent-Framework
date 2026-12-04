@@ -437,3 +437,6 @@ def test_production_researcher_reads_and_cites_the_versioned_abstract(tmp_path, 
         identity = check["sources"][0]["arxiv_identity"]
         assert identity["basis"] == "independent_atom_v1"
         assert not identity["version_history_verified"] and not identity["independent_publication_verified"]
+        assert identity["first_submission_date"] == "2019-05-07"
+        assert identity["date_basis"] == "arxiv_atom_published"
+        assert "first_public_date" not in identity

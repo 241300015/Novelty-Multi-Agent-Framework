@@ -143,8 +143,8 @@ def _bound_edition_comparison(validator, bound, query, result):
         return {
             "status": "same_version", "basis": "independent_atom_v1", "arxiv_id": query.arxiv_id,
             "version_history_verified": False, "independent_publication_verified": False,
-            "first_public_date": day.isoformat(), "material_version": 1, "material_version_date": day.isoformat(),
-            "external_version": 1, "external_version_date": day.isoformat(),
+            "first_submission_date": day.isoformat(), "material_version": 1,
+            "external_version": 1, "date_basis": "arxiv_atom_published",
         }
 
     # Reuse one decision for this bound source's selection, diagnostics and trace.

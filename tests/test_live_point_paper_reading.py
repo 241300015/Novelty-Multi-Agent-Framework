@@ -1,4 +1,4 @@
-"""Issue #20 live acceptance against the configured local vLLM endpoint."""
+"""Issue #20 live acceptance against the configured local Chat endpoint."""
 
 from __future__ import annotations
 
@@ -38,13 +38,37 @@ def _chunk(heading: str, sentence: str) -> str:
     return value[:4000]
 
 
+def _local_profile():
+    path = os.getenv("ISSUE20_LOCAL_PROFILE")
+    if path:
+        from novelty_agent_framework.config import build_model_registry, load_application_config
+
+        config = load_application_config(profile_path=Path(path), environ={})
+        profile = build_model_registry(config).client_for(config.point_extractor.model.alias).profile
+        if profile.base_url.rstrip("/") != "http://127.0.0.1:8000/v1" or not profile.api_key:
+            raise ValueError("This live test requires the configured local Chat endpoint and its key")
+        return profile
+    return ModelProfile(
+        alias="local-qwen2.5-7b",
+        model="qwen2.5-7b-instruct",
+        base_url="http://127.0.0.1:8000/v1",
+        api_key=os.getenv("LOCAL_VLLM_API_KEY"),
+        context_window=32768,
+        defaults={"temperature": 0.0, "timeout_seconds": 180.0},
+    )
+
+
 @pytest.mark.skipif(
-    not os.getenv("LOCAL_VLLM_API_KEY"),
-    reason="需要 LOCAL_VLLM_API_KEY 和可访问的本地 vLLM tunnel",
+    not (os.getenv("ISSUE20_LOCAL_PROFILE") or os.getenv("LOCAL_VLLM_API_KEY")),
+    reason="需要本地 Chat 服务和 ISSUE20_LOCAL_PROFILE 或 LOCAL_VLLM_API_KEY",
 )
 def test_live_persisted_reader_extracts_late_contribution(tmp_path) -> None:
     """A real model must read the persisted tail, then cite an issued location."""
 
+    profile = _local_profile()
+    timeout = int(os.getenv("ISSUE20_LIVE_TIMEOUT_SECONDS", "180"))
+    if timeout <= 0:
+        raise ValueError("ISSUE20_LIVE_TIMEOUT_SECONDS must be positive")
     first = _chunk(
         "INTRODUCTION — background only",
         " This passage describes established graph scheduling background only.",
@@ -82,7 +106,7 @@ def test_live_persisted_reader_extracts_late_contribution(tmp_path) -> None:
             llm_pricing_path=artifact_root / "local-vllm-unpriced.json",
         ),
         model_provider="openai_compatible",
-        model_name="qwen2.5-7b-instruct",
+        model_name=profile.model,
         stage_names=("extract_points",),
     )
     manager.activate()
@@ -99,21 +123,13 @@ def test_live_persisted_reader_extracts_late_contribution(tmp_path) -> None:
         )
         assert LATE_MARKER not in digest.full_text_excerpt
 
-        profile = ModelProfile(
-            alias="local-qwen2.5-7b",
-            model="qwen2.5-7b-instruct",
-            base_url="http://127.0.0.1:8000/v1",
-            api_key=os.getenv("LOCAL_VLLM_API_KEY"),
-            context_window=32768,
-            defaults={"temperature": 0.0, "timeout_seconds": 180.0},
-        )
         agent = NoveltyPointExtractorAgent(
             model_client=OpenAICompatibleChatClient(profile),
             prompts=PromptLibrary(PROMPTS_ROOT),
             model_options=ModelCallOptions(
                 temperature=0.0,
                 max_tokens=2048,
-                timeout_seconds=180.0,
+                timeout_seconds=float(timeout),
             ),
         )
         points = list(agent.extract(digest, previous_brief=None, attempt=1))
@@ -157,6 +173,8 @@ def test_live_persisted_reader_extracts_late_contribution(tmp_path) -> None:
         result = {
             "status": "SUCCESS",
             "model": profile.model,
+            "context_window": profile.context_window,
+            "timeout_seconds": timeout,
             "endpoint": profile.base_url,
             "duration_seconds": round(time.monotonic() - started, 3),
             "paper_characters": len(paper.full_text),
@@ -191,6 +209,9 @@ def test_live_persisted_reader_extracts_late_contribution(tmp_path) -> None:
     except BaseException as exc:
         failure = {
             "status": "FAILED",
+            "model": profile.model,
+            "context_window": profile.context_window,
+            "timeout_seconds": timeout,
             "error_type": type(exc).__name__,
             "error": str(exc),
             "duration_seconds": round(time.monotonic() - started, 3),

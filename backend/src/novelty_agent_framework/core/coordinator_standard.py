@@ -25,12 +25,16 @@ def _source(value, origin, source_id, trust="external"):
     return Source(json.dumps(value, ensure_ascii=False), origin, source_id, trust)
 
 
-def render_report(prompts, payload):
+def render_report(prompts, payload, *, single_point=False):
     frozen = freeze_standard_prompt(
         "coordinator_synthesize", None, ReportNarrativeDraft, root=prompt_root(prompts)
     )
     return frozen.render(
-        objective=Source("按点级审核结果撰写报告叙述。", "workflow", "goal", "runtime"),
+        objective=Source(
+            "本次只撰写所列一个查新点的叙述。结论、证据与限制只适用于该点。"
+            "保留条件、反证、未知和时间限制。拒绝记录来自全篇，只有明确属于本点的才能归于本点。"
+            "不得推断其他点或全篇的覆盖情况。"
+            if single_point else "按点级审核结果撰写报告叙述。", "workflow", "goal", "runtime"),
         scope=_source([p["point_id"] for p in payload["brief"]["novelty_points"]],
                       "workflow", "point_ids", "runtime"),
         constraints=[

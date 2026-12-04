@@ -25,6 +25,7 @@ from backend.env import (
     ModelCallOptions,
     ModelClient,
     ModelCallBudgetExceeded,
+    ModelContextAdmissionError,
     ModelTransportTimeout,
     ModelRegistry,
     PromptLibrary,
@@ -223,10 +224,13 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 for item in insufficient_final_evidence_points
             ],
         }
+        split = None
+        variables = {}
         if self.execution_mode == "standard":
             from ..core.coordinator_standard import render_report
             rendered = render_report(self._prompts, payload)
             system, user = rendered.system, rendered.user
+            split = payload
         else:
             variables = {f"{key}_json": json.dumps(value, ensure_ascii=False)
                          for key, value in payload.items()}
@@ -249,20 +253,44 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
             self.model_options or ModelCallOptions(temperature=self.temperature),
             response_format={"type": "json_object"},
         )
-        history = ChatHistory() if self.execution_mode == "standard" else None
-        if history:
+        if self.execution_mode == "standard":
             options = replace(options, tools=(), tool_choice=None, standard_admission=True)
-        permitted_points = [point.point_id for point in brief.novelty_points]
-        permitted_cards = [card.card_id for card in evidence]
         messages = [ChatMessage(role="system", content=with_chinese_explanations(system)), ChatMessage(role="user", content=user)]
+        return self._submit_draft(messages, options, brief.novelty_points, novelty_reviews, evidence,
+                                  split=split, variables=variables)
+
+    def _submit_draft(self, messages, options, points, novelty_reviews, evidence, *,
+                      split=None, variables=None, prepared=None, client=None, remaining_points=0):
+        history = ChatHistory() if self.execution_mode == "standard" else None
+        permitted_points = [point.point_id for point in points]
+        permitted_cards = [card.card_id for card in evidence]
+        if client is None:
+            client = self._client()
         for attempt in range(2):
             try:
                 if history:
-                    from ..core.standard_compression import complete_report
+                    from ..core.standard_compression import complete_report, prepare_report
                     with history.activate():
-                        response = complete_report(self._client(), messages, options, self.standard)
+                        if remaining_points:
+                            from ..core.report_partition import require_calls
+                            require_calls(remaining_points)
+                        elif (attempt == 0 and split is not None and len(points) > 1
+                              and callable(getattr(client, "prepare_request", None))):
+                            # A refused whole report must not consume a generation
+                            # slot needed by the individual points.
+                            prepared = prepare_report(client, messages, options, self.standard, required=True)
+                        response = complete_report(client, messages, options, self.standard,
+                                                   prepared=prepared if attempt == 0 else None)
                 else:
-                    response = self._client().complete(messages, options=options)
+                    response = client.complete(messages, options=options)
+            except ModelContextAdmissionError as exc:
+                # Only an unsent first submission can change scope. Never replay
+                # a correction, a transport failure or a point already split.
+                from ..core.report_partition import input_overflow, split_report
+                if attempt or split is None or len(points) < 2 or not input_overflow(exc.admission):
+                    raise
+                return split_report(client, self._prompts, self.standard, self._submit_draft, options,
+                                    split, points, novelty_reviews, evidence, exc.admission)
             except ModelCallBudgetExceeded:
                 raise
             except ModelTransportTimeout as exc:
@@ -280,7 +308,7 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                     json.loads(_complete_report_json(response.content))
                 )
                 validate_report_draft(draft, novelty_reviews=novelty_reviews,
-                    novelty_points=brief.novelty_points, evidence_cards=evidence)
+                    novelty_points=points, evidence_cards=evidence)
                 return draft
             except (json.JSONDecodeError, ValidationError, ValueError) as exc:
                 if _suspected_report_truncation(response, options.max_tokens, exc):

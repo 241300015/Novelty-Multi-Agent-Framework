@@ -45,16 +45,30 @@ def _measure(client, messages, options, config, record, purpose):
     return prepared
 
 
-def complete_report(client, messages, options, standard):
-    """Preserve the full report input and enforce role limits on both submissions."""
+def prepare_report(client, messages, options, standard, *, required=False, purpose="report"):
+    """Check a complete point before allowing any part of a split report to be sent."""
     config = _options(standard)
     if not config.enabled:
-        return client.complete(messages, options=options)
+        if not required:
+            return None
+        # Match mandatory standard admission, even with history compression off.
+        config = _options(None).model_copy(update={"margin_tokens": 0})
     if not callable(getattr(client, "prepare_request", None)):
         raise ModelContextAdmissionError({"code": "CONTEXT_MEASUREMENT_UNAVAILABLE"})
     runtime = current_runtime_artifacts()
     record = runtime.record_event if runtime else lambda *a, **kw: None
-    prepared = _measure(client, messages, options, config, record, "report")
+    prepared = _measure(client, messages, options, config, record, purpose)
+    if prepared.admission.get("decision") != "allow":
+        raise ModelContextAdmissionError(prepared.admission)
+    return prepared
+
+
+def complete_report(client, messages, options, standard, *, prepared=None):
+    """Recheck each actual send, including any correction with its longer history."""
+    if prepared is None:
+        prepared = prepare_report(client, messages, options, standard)
+    if prepared is None:
+        return client.complete(messages, options=options)
     with prepared.activate():
         return client.complete(prepared.messages, options=options)
 

@@ -243,12 +243,18 @@ def run(tmp_path, monkeypatch, request, *, scenario="normal", parser=None):
     # matching counter isolates the graph fixture from deployment estimates.
     build_registry = factory.build_model_registry
 
+    def count(body):
+        size = USAGE["prompt_tokens"]
+        if scenario == "split_report" and "ReportNarrativeDraft" in body["messages"][0]["content"]:
+            context = ET.fromstring(body["messages"][1]["content"])
+            if len(json.loads(context.find("scope_xml/*").text)) > 1:
+                size = 1_000_000
+        return ContextTokenMeasurement(size, "synthetic_workflow_fixture")
+
     def fixture_registry(*args, **kwargs):
         models = build_registry(*args, **kwargs)
         for alias in models.aliases:
-            models.client_for(alias)._token_counter = lambda body: ContextTokenMeasurement(
-                USAGE["prompt_tokens"], "synthetic_workflow_fixture",
-            )
+            models.client_for(alias)._token_counter = count
         return models
 
     monkeypatch.setattr(factory, "build_model_registry", fixture_registry)
@@ -268,6 +274,8 @@ def run(tmp_path, monkeypatch, request, *, scenario="normal", parser=None):
     profile = Path(__file__).resolve().parents[1] / "config/profiles/local-dev-4b.json"
     config = load_application_config(environ={}, profile_path=profile, overrides={
         **{role: {"execution_mode": "standard"} for role in ROLES},
+        **({"coordinator": {"execution_mode": "standard", "standard": {"compression": {"enabled": True}}}}
+           if scenario == "split_report" else {}),
         "project": {
             **({"processing": processing} if pdf else {}),
             "workflow": {"max_concurrency": 2, "max_rounds": 2 if scenario == "supplement" else 1,
@@ -336,6 +344,29 @@ def run(tmp_path, monkeypatch, request, *, scenario="normal", parser=None):
         assert read(workspace / "integrity/gate-b.json")["validation_passed"]
         assert events[-1]["status"] == "SUCCESS" and events[-1]["metrics"]["unresolved"] == 0
     return workspace, events, Counter(kind for kind, _ in chat.sent)
+
+
+def test_oversized_standard_report_preserves_all_points_and_seals(tmp_path, monkeypatch, request):
+    from novelty_agent_framework.report_inputs import load_verified_report_inputs
+
+    workspace, events, calls = run(tmp_path, monkeypatch, request, scenario="split_report")
+    assert calls["ReportNarrativeDraft"] == 2
+    split, = [e for e in events if e["kind"] == "report.partition"]
+    merged, = [e for e in events if e["kind"] == "report.partition_merged"]
+    parts = [e for e in events if e["kind"] == "report.point_drafted"]
+    assert split["payload"]["point_ids"] == [e["point_id"] for e in parts] == ["NP-1", "NP-2"]
+    assert {e["payload"]["batch"] for e in [*parts, merged]} == {split["payload"]["batch"]}
+    assert len({e["invocation_id"] for e in parts}) == 2
+    report = read(workspace / "report.json")
+    assert len(report["sources"]["cards"]) == 2
+    assert [c["novelty_point_id"] for c in report["conclusions"]] == ["NP-1", "NP-2"]
+    for point in report["conclusions"]:
+        card, = [c for c in report["sources"]["cards"] if c["novelty_point_id"] == point["novelty_point_id"]]
+        assert point["supporting_card_ids"] == [card["card_id"]]
+        assert point["verdict"] is None and point["review_status"] == "insufficient_evidence"
+    index, sealed = load_verified_report_inputs(workspace)
+    archive, = (tmp_path / "archive").glob(f"*/{index['run_id']}/workspace/{workspace.name}")
+    assert load_verified_report_inputs(archive) == (index, sealed)
 
 
 def check_extraction(workspace, events):

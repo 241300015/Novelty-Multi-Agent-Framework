@@ -210,7 +210,11 @@ def inspect_run(output, paper_id):
     runtime, = runs
     events = list(replay(runtime, run_id=runtime.name, paper_id=paper_id))
     responses = [e for e in events if e["kind"] == "model.response"]
-    phases = [e for e in events if e["kind"] == "model.transport_invoked"]
+    refused = {e["request_id"] for e in events if e["kind"] == "model.not_dispatched"}
+    phases = [e for e in events if e["kind"] == "model.transport_invoked" and e["request_id"] not in refused]
+    sent = {e["request_id"] for e in phases}
+    measured = {e["request_id"]: e["metrics"] for e in responses if e["request_id"] in sent
+                and all(e["metrics"].get(k) is not None for k in ("input_tokens", "output_tokens"))}
     admitted = [e["payload"] for e in events if e["kind"] == "model.context_admission"]
     logged = output / "dispatch.jsonl"
     attempts = [json.loads(line) for line in logged.read_text().splitlines()] if logged.exists() else []
@@ -223,9 +227,9 @@ def inspect_run(output, paper_id):
         "requests_by_stage": dict(Counter(e.get("stage_name", "unknown") for e in phases)),
         "admissions": dict(Counter(e.get("code", "unknown") for e in admitted)),
         "measurement": sorted({e.get("measurement") or "unknown" for e in admitted}),
-        "tokens_observed": {key: sum(e["metrics"].get(key) or 0 for e in responses)
+        "tokens_observed": {key: sum(row[key] for row in measured.values()) if measured else None
                             for key in ("input_tokens", "output_tokens")},
-        "missing_usage": sum(e["metrics"].get("input_tokens") is None for e in responses),
+        "missing_usage": len(sent - measured.keys()),
         "loop_stops": [e["payload"]["reason"] for e in events if e["kind"] == "loop.finish"],
         "failure_codes": sorted({e["code"] for e in events if e.get("code")}),
         "planner_stops": [
@@ -235,11 +239,18 @@ def inspect_run(output, paper_id):
     }
     report_path = workspace / "report.json"
     if report_path.exists():
-        report = json.loads(report_path.read_text(encoding="utf-8"))
+        from novelty_agent_framework.report_inputs import load_verified_report_inputs
+
+        index, files = load_verified_report_inputs(workspace)
+        if not index["require_gate_b"] or index["run_id"] != runtime.name:
+            raise ValueError("report is not approved for this run")
+        report = json.loads(files["report.json"])
         summary.update(
-            gates={g: json.loads((workspace / f"integrity/gate-{g}.json").read_text())["validation_passed"]
+            gates={g: json.loads(files[f"integrity/gate-{g}.json"])["validation_passed"]
                    for g in ("a", "b")},
             cards=len(report["sources"]["cards"]),
+            adopted_cards=len({cid for point in report["conclusions"]
+                               for cid in point["supporting_card_ids"] + point["counter_card_ids"]}),
             reviews=[{"point": c["novelty_point_id"], "status": c["review_status"], "verdict": c["verdict"]}
                      for c in report["conclusions"]],
             report_failures=[f["code"] for f in report["execution_failures"]],
@@ -286,7 +297,8 @@ def run(output, *, send, limit, live=False, expanded=False, all_words=False):
         except Exception as exc:
             summary["inspection_error_type"] = type(exc).__name__
         summary["report_with_card"] = bool(
-            summary.get("run_status") == "SUCCESS" and summary.get("cards")
+            summary.get("terminal_event") == "run.finished" and summary.get("run_status") == "SUCCESS"
+            and summary.get("adopted_cards")
             and summary["wire_hashes_match"] and all(summary["gates"].values())
             and not any(key.startswith("fixture_missing_") for key in catalog.queries)
         )

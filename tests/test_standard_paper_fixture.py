@@ -91,6 +91,26 @@ def test_dispatch_rejects_other_models_endpoints_and_counts_failures(tmp_path, l
         fixture.Dispatch(tmp_path, fail, limit=26)
 
 
+def test_review_recheck_must_match_both_the_original_and_the_observed_range():
+    from scripts.verify_standard_paper_fixture import check_recheck, digest
+
+    text = "abc"
+    version = digest(text.encode())
+    proof = dict(origin_card_id="C", source_record_id="S", artifact_id="A", artifact_hash=version,
+                 read_id="R", char_start=1, char_end=3, exact_quote="bc")
+    read = dict(read_id="R", artifact_id="A", artifact_hash=version, char_start=0, char_end=3, text_sha256=version)
+    review = {"review_evidence": [proof], "reader_observations": [read]}
+    args = (proof, review, "C", {"artifact_id": "A"}, {"source_record_id": "S"}, text)
+    check_recheck(*args)
+    proof["exact_quote"] = "ab"
+    with pytest.raises(ValueError, match="interval"):
+        check_recheck(*args)
+    proof["exact_quote"] = "bc"
+    read.update(char_end=2, text_sha256=digest(b"ab"))
+    with pytest.raises(ValueError, match="outside"):
+        check_recheck(*args)
+
+
 def test_failed_transport_keeps_the_single_attempt_and_no_private_error(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "synthetic-offline")
 
@@ -100,6 +120,7 @@ def test_failed_transport_keeps_the_single_attempt_and_no_private_error(tmp_path
     output = tmp_path / "failed"
     summary = fixture.run(output, send=fail, limit=1)
     assert summary["run_status"] == "FAILED" and not summary["report_with_card"]
+    assert summary["missing_usage"] == 1 and summary["tokens_observed"]["input_tokens"] is None
     assert summary["dispatches"] == 1 and summary["wire_hashes_match"]
     assert "synthetic-private-detail" not in (output / "summary.json").read_text()
 
@@ -148,6 +169,7 @@ def test_offline_full_run_with_selected_deployment(tmp_path, monkeypatch):
     output = tmp_path / "run"
     summary = fixture.run(output, send=send, limit=20)
     assert summary["report_with_card"] and not summary["live"], summary
+    assert summary["adopted_cards"] == 1 and summary["missing_usage"] == 0
     assert 0 < len(requests) == summary["dispatches"] <= summary["limit"] == 20
     assert summary["fixture_queries"] == {"fixture_match": 2, "fixture_no_match": 1}
     for payload in requests:
@@ -160,5 +182,14 @@ def test_offline_full_run_with_selected_deployment(tmp_path, monkeypatch):
         else:
             assert CHINESE_EXPLANATIONS in system["content"]
     assert "synthetic-offline" not in (output / "dispatch.jsonl").read_text()
+    from scripts.verify_standard_paper_fixture import verify
+
+    checked = verify(output)
+    assert checked["adopted_cards"] == 1 and checked["cited_features"] > 0
+    assert not checked["live"]
+    dispatches = output / "dispatch.jsonl"
+    dispatches.write_bytes(dispatches.read_bytes() * 2)
+    with pytest.raises(ValueError, match="dispatch or model"):
+        verify(output)
     with pytest.raises(FileExistsError):
         fixture.run(output, send=send, limit=20)

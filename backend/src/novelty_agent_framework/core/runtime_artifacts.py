@@ -197,6 +197,7 @@ class RuntimeArtifactManager:
         self._stage_counter = 0
         self._tool_counter = 0
         self._llm_call_counter = 0
+        self._model_reservations: set[str] = set()
         self._llm_call_paths: dict[str, Path] = {}
         self._archived_run_dir: Path | None = None
         self._finished_summary: dict[str, Any] | None = None
@@ -418,8 +419,6 @@ class RuntimeArtifactManager:
 
     def reserve_provider_request(self, *, provider: str, operation: str) -> int:
         """Reserve one physical HTTP dispatch before any database network I/O."""
-        if not self.config.enabled or self.run_dir is None:
-            return 0
         with self._lock:
             stage_name = _current_stage.get() or "unscoped"
             stage_id = _current_stage_id.get() or "unscoped"
@@ -439,7 +438,7 @@ class RuntimeArtifactManager:
                     f"for {stage_name} ({stage_id}, task={task_id}), limit={budget['limit']}"
                 )
             next_count = self._provider_dispatch_count + 1
-            self._write_json(self.run_dir / "provider_budget" / f"{next_count:04d}.json", {
+            reservation = {
                 "run_id": self.run_id, "dispatch_index": next_count,
                 "provider": provider, "operation": operation,
                 "scope": _current_scope.get(), "parent_stage_id": _current_stage_id.get(),
@@ -448,7 +447,9 @@ class RuntimeArtifactManager:
                 "stage_name": stage_name, "budget_task_id": task_id,
                 "scope_dispatch_index": budget["used"] + 1,
                 "max_physical_provider_requests": budget["limit"],
-            })
+            }
+            if self.config.enabled:
+                self._write_json(self.run_dir / "provider_budget" / f"{next_count:04d}.json", reservation)
             budget["used"] += 1
             self._provider_dispatch_count = next_count
             return next_count
@@ -508,13 +509,19 @@ class RuntimeArtifactManager:
     def record_model_call(self, event: ModelCallEvent) -> None:
         """Persist one model call and its normalized token/cost accounting."""
 
-        if not self.config.enabled or self.run_dir is None:
-            return
         reported_usage = event.provider_usage
         if reported_usage is None and event.response is not None:
             reported_usage = event.response.usage
         with self._lock:
             call_key = event.call_id or uuid.uuid4().hex
+            # START precedes admission and transport. A failed attempt still
+            # consumes its reservation. Late billing and cancellation do not.
+            if event.phase == "START" and call_key not in self._model_reservations:
+                if len(self._model_reservations) >= self.config.max_model_calls:
+                    raise ModelCallBudgetExceeded("model_call_budget_exhausted")
+                self._model_reservations.add(call_key)
+            if not self.config.enabled:
+                return
             existing = next((item for item in self._llm_call_records
                              if item.get("client_call_id") == call_key), None)
             # Cancellation/error notifications contain no consumption payload.
@@ -555,9 +562,6 @@ class RuntimeArtifactManager:
                 existing["transport_inflight_unknown"] = False
                 self._write_model_record(call_key, existing)
                 return
-            if (existing is None and event.phase == "START"
-                    and self._llm_call_counter >= self.config.max_model_calls):
-                raise ModelCallBudgetExceeded("model_call_budget_exhausted")
             path = self._llm_call_paths.get(call_key)
             if path is None:
                 self._llm_call_counter += 1
@@ -677,15 +681,13 @@ class RuntimeArtifactManager:
         started = _now()
         token = _current_stage.set(stage_name)
         scope_token = _current_scope.set(_scope_from_stage_input(stage_input))
-        if not self.config.enabled:
-            return StageHandle(
-                "", stage_name, None, started, time.monotonic(), token,
-                None, scope_token,
-            )
         with self._lock:
             self._stage_counter += 1
             stage_id = f"stage_{self._stage_counter:04d}"
             stage_id_token = _current_stage_id.set(stage_id)
+            if not self.config.enabled:
+                return StageHandle(stage_id, stage_name, None, started, time.monotonic(),
+                                   token, stage_id_token, scope_token)
             directory = self.run_dir / "stages" / (
                 f"{self._stage_counter:04d}_{_safe_segment(stage_name)}"
             )
@@ -1294,10 +1296,8 @@ class RuntimeArtifactManager:
 
 
 def current_runtime_artifacts() -> RuntimeArtifactManager | None:
-    """Return the active run recorder, if runtime debugging is enabled."""
-
-    manager = _current_run.get()
-    return manager if manager is not None and manager.config.enabled else None
+    """Budgets and stage identity apply even when debug files are disabled."""
+    return _current_run.get()
 
 
 def _new_run_id() -> str:

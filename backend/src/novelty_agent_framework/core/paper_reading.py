@@ -33,7 +33,8 @@ def persist_reading_snapshot(paper: PaperInput, workspace: Path, *, stage: str) 
 
     runtime = current_runtime_artifacts()
     snapshot_id = uuid.uuid4().hex
-    run_id = runtime.run_id if runtime else f"input-{snapshot_id}"
+    # Preserve the legacy snapshot identity (part of the model input digest).
+    run_id = runtime.run_id if runtime and runtime.config.enabled else f"input-{snapshot_id}"
     directory = workspace / "paper-input" / "snapshots" / snapshot_id
     directory.mkdir(parents=True, exist_ok=False)
     paper_path = directory / "paper.json"

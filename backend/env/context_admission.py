@@ -6,7 +6,7 @@ qualify as token measurements. Nothing in this module edits model input.
 """
 from __future__ import annotations
 
-from .dispatch_limits import run_limits
+from .dispatch_limits import DispatchStopped, check_materials, run_limits
 
 import hashlib
 import copy
@@ -17,6 +17,7 @@ import urllib.request
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Literal
+from uuid import uuid4
 
 
 @dataclass(frozen=True)
@@ -150,7 +151,7 @@ def evaluate_context_admission(
                       window_source="minimum_of_profile_and_server" if server_window is not None else "profile_only",
                       source=measured.source, measurement_details=dict(measured.details),
                       would_reject=exceeds)
-    except ContextRecordingError:
+    except (ContextRecordingError, DispatchStopped):
         raise
     except Exception as exc:
         unavailable = exc if isinstance(exc, ContextMeasurementUnavailable) else ContextMeasurementUnavailable(
@@ -305,16 +306,28 @@ def _json_request(
     request = urllib.request.Request(url,
         data=None if data is None else json.dumps(data, ensure_ascii=False).encode(),
         headers=headers, method="GET" if data is None else "POST")
-    if observe:
-        observe("CONTEXT_MEASUREMENT_REQUEST", {"kind": kind, "endpoint": diagnostic_endpoint(url),
-            "method": request.method, "payload_sha256": None if data is None else payload_fingerprint(data)})
+    measurement = {"kind": kind, "measurement_id": uuid4().hex}
+    check_materials()
     try:
-        with urllib.request.urlopen(request, timeout=run_limits.get().timeout(timeout)) as response:
+        if observe:
+            observe("CONTEXT_MEASUREMENT_REQUEST", {**measurement, "endpoint": diagnostic_endpoint(url),
+                "method": request.method, "payload_sha256": None if data is None else payload_fingerprint(data)})
+            # The observer can block, cancel the owner or invalidate a material grant.
+            check_materials()
+        effective_timeout = run_limits.get().timeout(timeout)
+    except BaseException as exc:
+        # Only this side of urlopen can prove that no request was dispatched.
+        # Include cancellation even when it is an asyncio.CancelledError.
+        if observe:
+            observe("CONTEXT_MEASUREMENT_NOT_DISPATCHED", {**measurement, "error_type": type(exc).__name__})
+        raise
+    try:
+        with urllib.request.urlopen(request, timeout=effective_timeout) as response:
             value = json.load(response)
         if not isinstance(value, dict):
             raise ContextMeasurementUnavailable("invalid_tokenizer_response", kind=kind)
     except Exception as exc:
-        details = {"kind": kind, "error_type": type(exc).__name__,
+        details = {**measurement, "error_type": type(exc).__name__,
                    **({"http_status": exc.code} if isinstance(exc, urllib.error.HTTPError) else {})}
         if observe:
             observe("CONTEXT_MEASUREMENT_FAILED", details)
@@ -322,7 +335,7 @@ def _json_request(
             raise
         raise ContextMeasurementUnavailable("tokenizer_request_failed", **details) from exc
     if observe:
-        observe("CONTEXT_MEASUREMENT_RESPONSE", {"kind": kind,
+        observe("CONTEXT_MEASUREMENT_RESPONSE", {**measurement,
             **({"count": value.get("count"), "max_model_len": value.get("max_model_len")}
                if kind == "tokenize" else {})})
     return value

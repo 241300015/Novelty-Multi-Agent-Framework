@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 import sqlite3
 
+from ..schemas.failures import FailureCode
 from .trajectory import restricted_payload
 
 
@@ -30,6 +31,7 @@ class EvidenceLog:
         self.readonly = readonly
         self.last_seq = 0
         self._head = ""
+        self._receipts = {}
         self.blocked = False
         self.restricted = False
 
@@ -64,9 +66,18 @@ class EvidenceLog:
                     payload = json.loads(raw)
                     if kind == "blocked" or restricted_payload([kind, payload]):
                         raise ValueError("restricted evidence checkpoint cannot be recovered")
+                    if kind == "progress" and (payload.get("phase") == "withheld" or (
+                        payload.get("phase") == "loop.finish"
+                        and payload.get("detail", {}).get("reason") == FailureCode.READER_VERIFICATION_FAILED.value
+                    )):
+                        raise PermissionError("Researcher history failed material verification")
                     records.append((kind, payload))
+                    if kind in {"read", "submit"}:
+                        self._receipts[seq] = digest([kind, raw, checksum])
                     self.last_seq, self._head = seq, checksum
                 self._check(db)
+        except PermissionError:
+            raise
         except (sqlite3.Error, OSError) as exc:
             raise ValueError("unreadable standard evidence checkpoint") from exc
         if not records or records[0] != ("open", header):
@@ -93,6 +104,23 @@ class EvidenceLog:
             self.blocked = True
             raise OSError("evidence checkpoint changed or missing, restore before continuing") from exc
 
+    def check_receipts(self):
+        """A matching tail alone cannot detect a deleted or altered earlier receipt."""
+        if self.blocked:
+            raise OSError("reconcile the evidence checkpoint before continuing")
+        try:
+            with closing(sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+                db.execute("BEGIN")
+                self._check(db)
+                if not self._receipts:
+                    return
+                rows = db.execute("SELECT seq, kind, payload, digest FROM events WHERE kind IN ('read', 'submit')")
+                actual = {seq: digest([kind, raw, checksum]) for seq, kind, raw, checksum in rows}
+        except sqlite3.Error as exc:
+            raise ValueError("unreadable evidence receipts") from exc
+        if actual != self._receipts:
+            raise ValueError("committed evidence receipts changed")
+
     def append(self, kind: str, payload: dict):
         if self.readonly:
             raise PermissionError("read-only evidence reconciliation")
@@ -116,6 +144,8 @@ class EvidenceLog:
         except sqlite3.Error as exc:
             raise OSError("evidence commit uncertain, restore before continuing") from exc
         self.last_seq, self._head = seq, checksum
+        if kind in {"read", "submit"}:
+            self._receipts[seq] = digest([kind, raw, checksum])
         if self.restricted:
             raise OSError("restricted content rejected, checkpoint cannot be recovered")
         self.blocked = False

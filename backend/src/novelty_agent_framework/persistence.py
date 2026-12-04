@@ -13,6 +13,7 @@ from .report_inputs import (
     report_commit, write_report_artifact,
 )
 
+import asyncio
 import json
 import hashlib
 import os
@@ -21,6 +22,8 @@ import shutil
 import tempfile
 import threading
 from collections.abc import Iterable
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -58,6 +61,53 @@ STORAGE_VERSION = "test-version-local-file"
 # （落盘文件仍在，但 list.json 里没有记录，reader 随即报 unknown artifact_id）。
 # 所有 manifest 写入共用一把可重入锁，并且合并必须在锁内重新读取。
 _MANIFEST_WRITE_LOCK = threading.RLock()
+
+
+def _reader_owner():
+    try:
+        task = asyncio.current_task()
+    except RuntimeError:
+        task = None
+    return threading.get_ident(), task
+
+
+class _ReferenceCheck:
+    def __init__(self):
+        self.owner = _reader_owner()
+        self.manifests: dict[Path, ReferenceManifest] = {}
+        # Citation replay can revisit the same large source map for every block.
+        self.last_parsed = None
+
+
+_reference_check: ContextVar[_ReferenceCheck | None] = ContextVar("reference_check", default=None)
+
+
+def _current_check():
+    check = _reference_check.get()
+    return check if check is not None and check.owner == _reader_owner() else None
+
+
+@contextmanager
+def read_only_references():
+    """Reopen existing references without bootstrapping missing stores.
+
+    Share parsed manifests only within this check. A task or worker inheriting
+    the context must obtain its own current view. Treat returned models as read-only.
+    """
+    check = _ReferenceCheck()
+    token = _reference_check.set(check)
+    try:
+        yield
+    finally:
+        check.owner = None
+        check.manifests.clear()
+        check.last_parsed = None
+        _reference_check.reset(token)
+
+
+def _require_reference_writer():
+    if _current_check() is not None:
+        raise PermissionError("reference writes are disabled during verification")
 
 
 def merge_reference_manifest(
@@ -138,7 +188,7 @@ def paper_workspace(
     paper_id = paper if isinstance(paper, str) else paper.paper_id
     safe_name = _safe_directory_name(paper_id)
     workspace = Path(output_root) / safe_name
-    if not create:
+    if not create or _current_check() is not None:
         return workspace
     for directory in (
         workspace / "paper-input" / "images",
@@ -213,6 +263,7 @@ def persist_reference_manifest(
 ) -> Path:
     """校验并原子替换论文参考文献清单。"""
 
+    _require_reference_writer()
     paper_id = paper if isinstance(paper, str) else paper.paper_id
     if manifest.subject_paper_id != paper_id:
         raise ValueError(
@@ -243,13 +294,18 @@ class ReferenceStore:
 
     def load_manifest(self, paper_id: str) -> ReferenceManifest:
         path = self._workspace(paper_id) / "list.json"
-        return ReferenceManifest.model_validate(
-            json.loads(path.read_text(encoding="utf-8"))
-        )
+        check = _current_check()
+        if check is not None and path in check.manifests:
+            return check.manifests[path]
+        manifest = ReferenceManifest.model_validate(json.loads(path.read_text(encoding="utf-8")))
+        if check is not None:
+            check.manifests[path] = manifest
+        return manifest
 
     def persist_manifest(
         self, paper_id: str, manifest: ReferenceManifest
     ) -> Path:
+        _require_reference_writer()
         if manifest.subject_paper_id != paper_id:
             raise ValueError("manifest subject_paper_id does not match paper_id")
         path = self._workspace(paper_id) / "list.json"
@@ -274,6 +330,7 @@ class ReferenceStore:
         更新会被整份覆盖掉，留下「文件已落盘但 manifest 无记录」的悬空制品。
         """
 
+        _require_reference_writer()
         with _MANIFEST_WRITE_LOCK:
             merged = merge_reference_manifest(
                 self.load_manifest(paper_id),
@@ -295,6 +352,7 @@ class ReferenceStore:
     ) -> Path:
         """原子写入 UTF-8 文本制品，路径段只接受内部安全 ID。"""
 
+        _require_reference_writer()
         safe_work_id = _safe_storage_id(work_id, "work_id")
         safe_artifact_id = _safe_storage_id(artifact_id, "artifact_id")
         suffix = extension.strip().lower().lstrip(".")
@@ -473,6 +531,7 @@ class SubjectReferenceStore(ReferenceStore):
     def persist_bootstrap(
         self, paper_id: str, manifest: ReferenceBootstrapManifest
     ) -> Path:
+        _require_reference_writer()
         if manifest.subject_paper_id != paper_id:
             raise ValueError("bootstrap subject_paper_id does not match paper_id")
         path = self._workspace(paper_id) / "bootstrap.json"

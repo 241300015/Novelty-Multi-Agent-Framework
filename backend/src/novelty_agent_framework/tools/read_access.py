@@ -103,6 +103,7 @@ class ReadAccess:
                 artifact = catalog.artifact(ref.artifact_id)
                 key = (ns, ref.artifact_id, artifact.source_record_id, artifact.work_id)
                 self._grants[key] = (catalog.version(*key[1:]), "recovery")
+        self._issued = self.snapshot_sha256(self.snapshot())
 
     @staticmethod
     def snapshot_sha256(snapshot: dict) -> str:
@@ -123,10 +124,90 @@ class ReadAccess:
         }
 
     def verify_snapshot(self, snapshot: dict) -> None:
-        if snapshot != self.snapshot() or any(not self(*key) for key in self._grants):
+        if (snapshot != self.snapshot() or self.snapshot_sha256(snapshot) != self._issued
+                or any(not self(*key) for key in self._grants)):
             raise PermissionError("Reader discovery grants or material versions changed")
         if any(not self.known_record(target[0], rid) for rid, target in self._fetch_targets.items()):
             raise PermissionError("Reader recovery target changed")
+
+    def revalidate_history(self, observations, *, web_records):
+        """Check discovery projections, including leads that never issued a Reader page.
+
+        Do not replay observe(). A deleted grant must stay deleted. Acquisition
+        may add artifacts, attach a Work to a web lead or improve access status.
+        """
+        catalogs = {}
+
+        def catalog(ns):
+            if ns not in catalogs:
+                catalogs[ns] = Catalog(self.reader, self.scope, ns)
+            return catalogs[ns]
+
+        def require(key):
+            if key not in self._grants:
+                raise PermissionError("historical discovery grant revoked")
+
+        self.verify_snapshot(self.snapshot())
+        for key in self._grants:
+            ns, aid, _, _ = key
+            if aid is not None:
+                catalog(ns).store.verify_artifact_file(self.scope.subject_paper_id, aid)
+
+        for observation in observations:
+            if not observation.succeeded:
+                continue
+            payload = observation.payload
+            if observation.tool_name == "database_search":
+                records = {row["source_record_id"]: row for row in payload["research_bundle"].get("source_records", ())}
+                for row in payload["database_search_result"]["results"]:
+                    rid, wid = row["source_record_id"], row["work_id"]
+                    current = catalog(RESEARCH)
+                    record = current.check(wid, rid)
+                    _check_work(current.works[wid], row)
+                    original = records[rid]
+                    fields = ("source_id", "external_id", "source_kind", "title", "authors", "publication_year",
+                              "identifiers", "abstract", "landing_url", "full_text_url")
+                    values = record.model_dump(mode="json", include=set(fields))
+                    if any(values[k] != original.get(k, [] if k in {"authors", "identifiers"} else None)
+                           for k in fields):
+                        raise PermissionError("database candidate changed")
+                    if record.access_status not in (row["access_status"], "full_text_acquired"):
+                        raise PermissionError("database candidate access changed")
+                    if not self._fetch_targets:
+                        require((RESEARCH, None, rid, wid))
+                    for aid in (*row.get("artifact_ids", ()), *row.get("full_text_artifact_ids", ())):
+                        require((RESEARCH, aid, rid, wid))
+            elif observation.tool_name == "reference_search":
+                for row in payload["reference_search_result"]["results"]:
+                    current = catalog(SUBJECT)
+                    wid = row["work_id"]
+                    current.check(wid, None)
+                    _check_work(current.works[wid], row)
+                    # ReferenceSearchTool displays the last matching record's preview.
+                    record = next((r for r in reversed(current.manifest.source_records) if r.work_id == wid), None)
+                    preview = record.abstract[:500] if record and record.abstract else None
+                    if "abstract_preview" in row and row["abstract_preview"] != preview:
+                        raise PermissionError("reference preview changed")
+                    for handle in row["artifact_handles"]:
+                        aid = handle["artifact_id"]
+                        require((SUBJECT, aid, current.artifact(aid).source_record_id, wid))
+            elif observation.tool_name == "web_search":
+                for row in payload.get("source_records", ()):
+                    rid = row["source_record_id"]
+                    record = catalog(RESEARCH).records.get(rid)
+                    if (rid not in web_records or record is None
+                            or any(getattr(record, k) != row.get(k) for k in (
+                                "source_id", "source_kind", "external_id", "title", "landing_url", "full_text_url"))
+                            or any(record.raw_metadata.get(k) != row.get("raw_metadata", {}).get(k)
+                                   for k in ("search_snippet", "published_at", "source_name"))):
+                        raise PermissionError("web lead changed")
+            elif observation.tool_name == "browser":
+                result = payload["browser_result"]
+                rid = result["source_record_id"]
+                if rid not in web_records:
+                    raise PermissionError("web lead revoked")
+                for artifact in result["artifacts"]:
+                    require((RESEARCH, artifact["artifact_id"], rid, result["work_id"]))
 
     def restore(self, snapshot: dict, *, expected_sha256: str) -> None:
         """Restore only from an independently authenticated invocation checkpoint.
@@ -176,6 +257,7 @@ class ReadAccess:
         if any(not self.known_record(target[0], rid) for rid, target in self._fetch_targets.items()):
             raise PermissionError("Reader recovery target changed")
         self._grants = grants
+        self._issued = self.snapshot_sha256(self.snapshot())
 
     def __call__(self, namespace, artifact_id, source_record_id, work_id) -> bool:
         key = (namespace, artifact_id, source_record_id, work_id)
@@ -252,6 +334,8 @@ class ReadAccess:
             raise PermissionError("discovery belongs to another invocation")
         if not observation.succeeded or observation.error:
             return
+        if self.snapshot_sha256(self.snapshot()) != self._issued:
+            raise PermissionError("cannot reissue a revoked grant")
         name = observation.tool_name
         payload = observation.payload
         recovery = self.scope.recovery
@@ -308,3 +392,9 @@ class ReadAccess:
                 for aid in set(row.artifact_ids + row.full_text_artifact_ids):
                     grant(aid, rid, row.work_id, source_id=result.source_id)
         self._grants.update(grants)
+        self._issued = self.snapshot_sha256(self.snapshot())
+
+
+def _check_work(work, row):
+    if any(k in row and row[k] != getattr(work, k) for k in ("title", "authors", "publication_year")):
+        raise PermissionError("discovered work changed")

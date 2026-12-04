@@ -456,13 +456,13 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
 
     async def summarize_reviews(self, request, card_reviews, *, _input_date=None,
                                 _expected_manifest=None, _prior=None, _expires_at=None,
-                                _source_snapshot=None) -> NoveltyPointReview:
+                                _source_snapshot=None, _source_root=None) -> NoveltyPointReview:
         """Synthesize compact card reviews; validate against originals locally."""
         if self.config.execution_mode == "standard":
             from .reviewer_standard import summarize
             return await summarize(self, request, card_reviews, input_date=_input_date,
                                    expected_manifest=_expected_manifest, prior=_prior, expires_at=_expires_at,
-                                   snapshot=_source_snapshot)
+                                   snapshot=_source_snapshot, source_root=_source_root)
         from ..workflows.reviewer_summary_policy import ReviewerSummaryPolicy, SummaryRecheckTool
         deadline = time.monotonic() + self.config.summary_timeout_seconds
         usable = [row for row in card_reviews if row.get("status") == "completed"

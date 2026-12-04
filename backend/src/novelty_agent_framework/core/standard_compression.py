@@ -10,6 +10,7 @@ from backend.env import ChatMessage, ModelCallBudgetExceeded, ModelClientError, 
 from backend.env.chat_history import ChatHistory, permits_prefix_rewrite
 from ..schemas.failures import FailureCode as C
 from .context_archive import ArchiveReader, digest, scope_hash
+from . import context_handoff
 from .context_projection_standard import (
     apply_edits, closed_groups, compile_selection, extract_slots, ingress, public_hash, summary_input,
 )
@@ -25,6 +26,27 @@ def _options(standard):
 
     value = standard.get("compression", {}) if isinstance(standard, Mapping) else getattr(standard, "compression", {})
     return CompressionOptions.model_validate(value)
+
+
+def smaller_after_refusal(prepared, refusal):
+    """Check both the measured candidate and the last count before dispatch."""
+    ceiling = refusal.input_tokens
+    previous = prepared.on_admitted
+
+    def check(admission):
+        used = admission.get("input_tokens")
+        if type(ceiling) is not int or type(used) is not int or used >= ceiling:
+            raise ModelContextAdmissionError({"code": "CONTEXT_LIMIT_EXCEEDED", "reason": "no_measured_reduction"})
+
+    def commit(admission):
+        check(admission)
+        if previous is not None:
+            previous(admission)
+
+    if prepared.wire_hash == refusal.wire_hash or prepared.body_bytes >= refusal.body_bytes:
+        raise ModelContextAdmissionError({"code": "CONTEXT_LIMIT_EXCEEDED", "reason": "no_wire_reduction"})
+    check(prepared.admission)
+    return replace(prepared, on_admitted=commit)
 
 
 def _measure(client, messages, options, config, record, purpose):
@@ -77,11 +99,11 @@ def build_archive(standard, *, invocation_id, scope):
     return ArchiveReader(invocation_id, scope) if _options(standard).enabled else None
 
 
-def build_compressor(standard, *, registry, scope):
+def build_compressor(standard, *, registry, scope, remaining=None):
     config = _options(standard)
     if not config.enabled:
         return None
-    return Compressor(config, registry=registry, scope=scope)
+    return Compressor(config, registry=registry, scope=scope, remaining=remaining)
 
 
 def _unique(pairs):
@@ -94,7 +116,7 @@ def _unique(pairs):
 class Compressor:
     """One invocation, one view chain. Original loop state always remains authoritative."""
 
-    def __init__(self, config, *, registry, scope, record=None):
+    def __init__(self, config, *, registry, scope, record=None, remaining=None):
         self.config = config
         self.binding = scope_hash(scope)
         self.runtime = current_runtime_artifacts()
@@ -106,6 +128,8 @@ class Compressor:
             self.archive.attach(registry, scope)
         self.calls = 0
         self.deferred = None
+        self.refused_hash = None
+        self._remaining = remaining
 
     def close(self):
         if self.archive is not None:
@@ -113,6 +137,11 @@ class Compressor:
 
     def _budgets(self):
         return self.runtime.budget_snapshot() if self.runtime else {}
+
+    def _describe(self, state, source, counts):
+        snapshot = {**counts, "seconds_left_at_boundary": self._remaining() if self._remaining else None}
+        return context_handoff.describe(state, source, binding=self.binding, counts=snapshot,
+                                        refused_hash=self.refused_hash)
 
     async def _prepare(self, client, messages, options, purpose):
         if not callable(getattr(client, "prepare_request", None)):
@@ -206,7 +235,7 @@ class Compressor:
                 raise ContextBlocked("handoff_required")
             if any(r.dispatched and r.observation is None for r in state.records):
                 raise ContextBlocked("reconciliation_required")
-            return await self._project(messages, options, client, counts)
+            return await self._project(state, messages, options, client, counts)
         except (ValueError, TypeError, PermissionError) as exc:
             reason = str(exc) if str(exc) in {
                 "protected_projection_exceeds_limit", "protected_batch_exceeds_limit",
@@ -240,16 +269,19 @@ class Compressor:
         }, status="partial")
         raise ContextBlocked(reason)
 
-    async def _project(self, source, options, client, counts):
+    async def _project(self, state, source, options, client, counts):
         cfg = self.config
-        messages = self.views.project(source)
+        handoff = self.views.handoff
+        messages = self.views.expanded(source)
         groups = closed_groups(messages)
         edits = {}
         for group in groups:
             if group.first >= len(self.views.original):
                 edits.update(ingress(messages, group, item_chars=cfg.item_chars, batch_chars=cfg.batch_chars))
         messages = apply_edits(messages, edits)
-        current = await self._prepare(client, messages, options, "decision")
+        if handoff is not None:
+            context_handoff.check_live(state, messages, handoff, self.archive)
+        current = await self._prepare(client, context_handoff.render(messages, handoff), options, "decision")
         admission = current.admission
         if admission["status"] not in {"admitted", "context_limit"}:
             raise ContextBlocked(C.MODEL_CONTEXT_UNAVAILABLE.value)
@@ -279,7 +311,10 @@ class Compressor:
                             eligible = eligible[len(batch):]
                             continue
                         break
-                    candidate = await self._prepare(client, apply_edits(messages, proposal), options, "candidate")
+                    changed = apply_edits(messages, proposal)
+                    candidate = await self._prepare(
+                        client, context_handoff.render(changed, handoff), options, "candidate",
+                    )
                     after = candidate.admission
                     eligible = eligible[len(covered):]
                     if (after["status"] not in {"admitted", "context_limit"}
@@ -287,17 +322,75 @@ class Compressor:
                         decisions["action"] = "no_gain"
                         continue
                     # Keep tentative batches together until the complete view passes.
-                    current, messages = candidate, candidate.messages
+                    current, messages = candidate, changed
                     archived.extend(covered)
                     edits.update(proposal)
                     if after["decision"] == "allow" and after["input_tokens"] <= cfg.target * after["input_budget"]:
                         break
                 if not archived:
                     self.deferred = fingerprint
+        counts.update(summary_calls=self.calls, budgets=self._budgets())
+        # Start a new public Chat input only after local projection fails the
+        # hard size check. Keep all authoritative loop state and deployment
+        # bindings. Never send an oversized request to obtain a handoff.
+        check = current.admission
+        if (check["status"] == "context_limit" and check["decision"] == "reject"
+                and check["input_tokens"] > check["input_budget"] > 0
+                and (not cfg.output_limit or check["output_tokens_reserved"] <= cfg.output_limit)
+                and permits_prefix_rewrite(client.profile)):
+            next_handoff = self._describe(state, source, counts)
+            if next_handoff is not None and (handoff is None or next_handoff["end"] > handoff["end"]):
+                context_handoff.check_live(state, messages, next_handoff, self.archive)
+                candidate = await self._prepare(
+                    client, context_handoff.render(messages, next_handoff), options, "handoff",
+                )
+                if candidate.admission.get("status") not in {"admitted", "context_limit"}:
+                    raise ContextBlocked(C.MODEL_CONTEXT_UNAVAILABLE.value)
+                decisions["handoff"] = {"end": next_handoff["end"], "before": check["input_tokens"],
+                                        "after": candidate.admission.get("input_tokens")}
+                if candidate.admission["decision"] == "allow":
+                    current, handoff = candidate, next_handoff
         if current.admission["decision"] != "allow":
             self._record("compress.blocked", decisions)
             raise ContextBlocked(C.MODEL_CONTEXT_LIMIT.value)
-        counts.update(summary_calls=self.calls, budgets=self._budgets())
+        return self._pending(state, source, client, messages, current, handoff, counts, decisions, edits, archived)
+
+    async def rebuild_refused(self, state, client, options, previous, refusal):
+        """A confirmed refusal consumed a turn. Never retry an ambiguous failure."""
+        source = state.messages
+        counts = {"turns_used": state.turns_used, "tool_counts": dict(state.tool_counts),
+                  "read_chars": state.read_chars, "summary_calls": self.calls, "budgets": self._budgets()}
+        reason = C.MODEL_CONTEXT_LIMIT.value
+        try:
+            if (self.refused_hash is not None or not permits_prefix_rewrite(client.profile)
+                    or scope_hash(state.scope) != self.binding or not self.views.head
+                    or previous.wire_hash != refusal.wire_hash or previous.messages != self.views.project(source)):
+                raise ContextBlocked(reason)
+            self.refused_hash = refusal.wire_hash
+            messages = self.views.expanded(source)
+            handoff = self._describe(state, source, counts)
+            if handoff is None or (self.views.handoff and handoff["end"] <= self.views.handoff["end"]):
+                raise ContextBlocked(reason)
+            context_handoff.check_live(state, messages, handoff, self.archive)
+            fresh = await self._prepare(client, context_handoff.render(messages, handoff), options, "provider_handoff")
+            if fresh.admission.get("status") not in {"admitted", "context_limit"}:
+                raise ContextBlocked(C.MODEL_CONTEXT_UNAVAILABLE.value)
+            if fresh.admission.get("decision") != "allow":
+                raise ContextBlocked(reason)
+            decisions = {"action": "provider_handoff", "refused_sha256": refusal.wire_hash,
+                         "before": refusal.input_tokens, "http_status": refusal.status}
+            pending = self._pending(state, source, client, messages, fresh, handoff, counts, decisions, {}, [])
+            return smaller_after_refusal(pending, refusal)
+        except ContextBlocked as exc:
+            self._handoff(state, counts, str(exc))
+        except PermissionError:
+            self._handoff(state, counts, C.READER_VERIFICATION_FAILED.value)
+        except ModelContextAdmissionError:
+            self._handoff(state, counts, reason)
+        except (ValueError, TypeError):
+            self._handoff(state, counts, "handoff_required")
+
+    def _pending(self, state, source, client, messages, current, handoff, counts, decisions, edits, archived):
         parent = self.views.head
 
         def commit(admission):
@@ -305,9 +398,13 @@ class Compressor:
             # budget rejection before final admission must leave the prior view live.
             if self.views.head != parent:
                 raise ContextBlocked("projection_parent_changed")
+            if handoff is not None:
+                if not permits_prefix_rewrite(client.profile) or scope_hash(state.scope) != self.binding:
+                    raise ContextBlocked("handoff_required")
+                context_handoff.check_live(state, messages, handoff, self.archive)
             final = replace(current, admission=admission)
-            decisions["target_met"] = admission["input_tokens"] <= cfg.target * admission["input_budget"]
+            decisions["target_met"] = admission["input_tokens"] <= self.config.target * admission["input_budget"]
             self.views.commit(source=source, prepared=final, edits=edits, groups=archived,
-                              counts=counts, decisions=decisions)
+                              counts=counts, decisions=decisions, handoff=handoff)
 
         return replace(current, on_admitted=commit)

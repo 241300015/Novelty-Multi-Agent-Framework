@@ -2,7 +2,7 @@
 
 import pytest
 
-from novelty_agent_framework.persistence import ReferenceStore, SubjectReferenceStore
+from novelty_agent_framework.persistence import ReferenceStore, SubjectReferenceStore, read_only_references
 from novelty_agent_framework.schemas import ResearcherToolObservation
 from novelty_agent_framework.schemas.failures import RecoveryDecision
 from novelty_agent_framework.schemas.research import TargetPaperIdentity
@@ -197,3 +197,40 @@ def test_restore_rechecks_recovery_and_origin_even_for_a_consistently_hashed_fil
     with pytest.raises(PermissionError):
         access.restore(saved, expected_sha256=access.snapshot_sha256(saved))
     assert not access(RESEARCH, "A1", "src_W1", "W1")
+
+
+def test_history_rechecks_unread_granted_bytes_and_never_reissues_a_removed_grant(materials):
+    access = ReadAccess(materials, scope=_scope())
+    observations = [database(materials), reference()]
+    for observation in observations:
+        access.observe(observation, scope=_scope())
+    saved = access.snapshot()
+    with read_only_references():
+        access.revalidate_history(observations, web_records=set())
+    assert access.snapshot() == saved
+    store = SubjectReferenceStore(materials.reference_store.output_root)
+    _, path, original = store.verify_artifact_file(PAPER_ID, "A1")
+    path.write_text("unread version changed")
+    with read_only_references(), pytest.raises(ValueError):
+        access.revalidate_history(observations, web_records=set())
+    path.write_bytes(original)
+    access._grants.clear()
+    with pytest.raises(PermissionError):
+        access.observe(observations[0], scope=_scope())
+    assert not access.snapshot()["grants"]
+
+
+def test_reference_preview_without_any_readable_artifact_is_still_history(materials):
+    access = ReadAccess(materials, scope=_scope())
+    store = SubjectReferenceStore(materials.reference_store.output_root)
+    manifest = store.load_manifest(PAPER_ID)
+    record = manifest.source_records[0]
+    observation = reference()
+    row = observation.payload["reference_search_result"]["results"][0]
+    row.update(artifact_handles=[], abstract_preview=record.abstract)
+    access.observe(observation, scope=_scope())
+    access.revalidate_history([observation], web_records=set())
+    record.abstract = "changed preview"
+    store.persist_manifest(PAPER_ID, manifest)
+    with pytest.raises(PermissionError):
+        access.revalidate_history([observation], web_records=set())

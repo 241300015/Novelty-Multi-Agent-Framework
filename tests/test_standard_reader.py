@@ -103,6 +103,9 @@ def test_batch_order_same_bare_id_and_private_receipts(materials):
     assert continued["next_ref"] is None
     _, eof = invoke(reader, **ADDRESS, char_start=len("research"))
     assert eof["text"] == "" and eof["spans"] == []
+    before = reader.snapshot()
+    reader.revalidate_history()
+    assert reader.snapshot() == before
     assert len(seen) == 3
 
 
@@ -124,6 +127,8 @@ def test_scope_revocation_and_changed_files_block_continuation_and_revalidation(
         reader.check_target(args, scope=_scope().model_copy(update={"run_id": "other"}))
     enabled = False
     blocked(reader, next_ref=next_ref)
+    with pytest.raises(PermissionError):
+        reader.revalidate_history()
     with pytest.raises(PermissionError):
         reader.revalidate(read)
     with pytest.raises(PermissionError):
@@ -194,6 +199,8 @@ def test_multiple_full_text_materials_require_selection_and_preserve_locators(co
         reader.revalidate(reader.trusted_reads[-1])
 
     saved = json.loads(json.dumps(reader.snapshot()))
+    reader.revalidate_history()
+    assert reader.snapshot() == saved
     restored = ReadAccess(base, scope=scope, invocation_id="full-pages")
     restored.restore(saved["access"], expected_sha256=access.snapshot_sha256(saved["access"]))
     resumed = StandardReaderTool(base, scope=scope, authorize=restored)
@@ -257,6 +264,11 @@ def test_browser_material_is_readable_without_evidence_rights(materials):
                                 issue_spans=lambda *a, **kw: pytest.fail("web citation"))
     _, view = invoke(reader, **ADDRESS)
     assert view["text"] == "research" and view["spans"] == [] and view["limitation"]
+    reader.revalidate_history()
+    _, path, _ = store.verify_artifact_file(PAPER_ID, "A1")
+    path.write_text("changed web lead")
+    with pytest.raises(ValueError):
+        reader.revalidate_history()
 
 
 def test_native_loop_reserves_requested_chars_and_settles_only_actual_pages(materials):
@@ -325,12 +337,15 @@ def test_history_read_is_opt_in_scoped_and_cannot_issue_evidence(materials):
     assert first["text"] == "arch" and first["trust"] == "external"
     assert "private" not in first and "span_ref" not in first
     assert observation.payload["read_chars"] == 4
+    reader.revalidate_archive(observation)
     assert not reader.trusted_reads and not reader.snapshot()["pages"]
     _, tail = invoke(reader, archive_ref="history", char_start=first["next_char_start"])
     assert tail["text"] == "ived observation" and not tail["has_more"]
     blocked(reader, archive_ref="other")
     validated = reader.args_schema.model_validate(args)
     archive.enabled = False
+    with pytest.raises(PermissionError):
+        reader.revalidate_archive(observation)
     blocked(reader, **args)
     revoked = asyncio.run(reader.ainvoke(validated, scope=reader.scope))
     assert not revoked.succeeded and revoked.payload["status"] == "denied"

@@ -51,6 +51,19 @@ class ReviewDates:
         return (artifact.model_dump(mode="json"), works[artifact.work_id].model_dump(mode="json"),
                 record.model_dump(mode="json") if record else None)
 
+    def source_version(self, namespace, artifact_id):
+        """Pin the material binding and the publication facts used for this comparison."""
+        metadata = self._metadata(namespace, artifact_id)
+        if metadata is None:
+            return None
+        artifact, work, record = metadata
+        fields = ("sha256", "work_id", "source_record_id", "version_label", "role", "content_extent")
+        return {
+            **{key: artifact[key] for key in fields},
+            "work_year": work.get("publication_year"),
+            "record": (record["work_id"], record.get("publication_year")) if record else None,
+        }
+
     def resolve(self, namespace, artifact_id, work_id, *, sha256=None, provenance=None):
         known = (provenance or {}).get("publication_years")
         if provenance and provenance.get("publication_cutoff_year", self.cutoff) != self.cutoff:

@@ -17,14 +17,14 @@ import uuid
 import urllib.error
 import urllib.request
 from collections.abc import Mapping, Sequence
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
 from .model_switch import MODEL_ORDER, ModelSwitchSession, model_switch_session
-from .dispatch_limits import DispatchLimits, run_limits
+from .dispatch_limits import DispatchLimits, check_materials, guard_materials, run_limits
 from .chat_history import check_request, check_switch, has_active_history, preview_request
 from .luna_chat import is_luna_chat, needs_result_wrapper, prepare_luna_payload, unwrap_luna_content
 
@@ -65,6 +65,51 @@ class ModelContextAdmissionError(ModelClientError):
         self.admission = dict(admission)
         self.code = str(admission["code"])
         super().__init__(f"{self.code}: {admission.get('reason') or 'input plus output exceeds effective context window'}")
+
+
+class ModelContextRefused(ModelClientError):
+    """The Chat service explicitly refused an already dispatched request."""
+
+    def __init__(self, *, status: int, wire_hash: str, input_tokens: int, body_bytes: int, input_budget: int):
+        super().__init__("Chat service refused the context length.", failure_reason="model.context_limit")
+        self.status = status
+        self.wire_hash = wire_hash
+        self.input_tokens = input_tokens
+        self.body_bytes = body_bytes
+        self.input_budget = input_budget
+
+    @property
+    def diagnostic(self) -> dict[str, Any]:
+        return {
+            "code": "context_length_exceeded", "status": self.status, "wire_hash": self.wire_hash,
+            "input_tokens": self.input_tokens, "body_bytes": self.body_bytes, "input_budget": self.input_budget,
+        }
+
+
+def _explicit_context_refusal(error: urllib.error.HTTPError) -> bool:
+    """Accept only an unambiguous, bounded JSON response. Never retain provider text."""
+    limit = 16 * 1024
+
+    def unique(pairs):
+        value = dict(pairs)
+        if len(value) != len(pairs):
+            raise ValueError("duplicate response key")
+        return value
+
+    def invalid_number(_):
+        raise ValueError("invalid JSON number")
+
+    try:
+        body = error.read(limit + 1)
+        declared = error.headers.get("Content-Length") if error.headers else None
+        if len(body) > limit or (declared is not None and int(declared) != len(body)):
+            return False
+        value = json.loads(body.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid_number)
+        return (isinstance(value, dict) and isinstance(value.get("error"), dict)
+                and value["error"].get("code") == "context_length_exceeded")
+    except Exception:
+        # Truncated, unreadable and malformed bodies retain the ordinary HTTP classification.
+        return False
 
 
 class ModelTransportTimeout(ModelClientError):
@@ -113,6 +158,7 @@ class _CallOperation:
     cancelled: threading.Event = field(default_factory=threading.Event)
     current: ModelCallEvent | None = None
     dispatched: bool = False
+    admitted_input: tuple[int, int] | None = None
 
 
 ModelCallObserver = Callable[[ModelCallEvent], None]
@@ -333,8 +379,12 @@ class ModelProfile:
     chat: Mapping[str, Any] | None = None
 
 
+def _wire_body(value: Any, *, allow_nan: bool = True) -> bytes:
+    return json.dumps(value, ensure_ascii=False, allow_nan=allow_nan).encode("utf-8")
+
+
 def _order_hash(value: Any) -> str:
-    return hashlib.sha256(json.dumps(value, ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+    return hashlib.sha256(_wire_body(value, allow_nan=False)).hexdigest()
 
 
 def _input_hash(messages, options):
@@ -358,6 +408,10 @@ class PreparedRequest:
     @property
     def has_tools(self) -> bool:
         return bool(self._payload.get("tools") or self._payload.get("functions"))
+
+    @property
+    def body_bytes(self) -> int:
+        return len(_wire_body(self._payload))
 
     def _checked_body(self, owner, messages, options):
         if (self._owner is not owner or self._input != _input_hash(messages, options)
@@ -486,6 +540,7 @@ class OpenAICompatibleChatClient:
         return json.loads(json.dumps(self._build_payload(messages, options), ensure_ascii=False))
 
     def _measure(self, payload, observe, bounds=None):
+        check_materials()
         config = self.profile.context_admission
         if bounds is not None:
             config = replace(config, mode="enforce", on_unavailable="reject")
@@ -620,10 +675,15 @@ class OpenAICompatibleChatClient:
                                                       "reason": "prior_estimate_bound_exceeded"})
                 run_limits.get().remaining()
 
+            check_materials()
             check_dispatch()
             if prepared and prepared.on_admitted is not None:
                 prepared.on_admitted(dict(admission))
                 check_dispatch()
+            operation.admitted_input = (
+                (admission["input_tokens"], admission["input_budget"])
+                if effective_options.standard_admission is True else None
+            )
             response = replace(self._complete(messages, options=options), client_call_id=call_id)
             if admission.get("measurement") == "estimate":
                 verification = self._calibration.observe(self._deployment, admission, response.usage or {})
@@ -645,12 +705,15 @@ class OpenAICompatibleChatClient:
         except BaseException as exc:
             if not operation.dispatched:
                 _release_undispatched(start, exc)
+            details: dict[str, Any] = {"transport_invoked": operation.dispatched}
+            if isinstance(exc, ModelContextRefused):
+                details["context_refusal"] = exc.diagnostic
             _emit_model_call(
                 ModelCallEvent(
                     **common,
                     phase=("CANCELLED" if isinstance(exc, (KeyboardInterrupt, asyncio.CancelledError))
                            else "COMPLETE"),
-                    details={"transport_invoked": operation.dispatched},
+                    details=details,
                     duration_ms=max(
                         0, int((time.monotonic() - monotonic_started) * 1000)
                     ),
@@ -693,7 +756,7 @@ class OpenAICompatibleChatClient:
         timeout = run_limits.get().timeout(timeout)
         request = urllib.request.Request(
             endpoint,
-            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            data=_wire_body(payload),
             headers={
                 "Authorization": f"Bearer {self.profile.api_key}",
                 "Content-Type": "application/json",
@@ -714,9 +777,13 @@ class OpenAICompatibleChatClient:
                 provider_usage=provider_usage, wire_message=wire_message,
             ))
 
+        wire_hash = hashlib.sha256(request.data).hexdigest()
+        body_bytes = len(request.data)
+        http_error = http_cause = None
         try:
             milestone("TRANSPORT_INVOKED", timeout_seconds=timeout,
-                      request_body_sha256=hashlib.sha256(request.data).hexdigest())
+                      request_body_sha256=wire_hash)
+            check_materials()
             timeout = run_limits.get().timeout(timeout)
             if operation is not None:
                 if operation.cancelled.is_set():
@@ -744,11 +811,16 @@ class OpenAICompatibleChatClient:
                           usage_available=isinstance(provider_usage, Mapping) and bool(provider_usage),
                           provider_usage=provider_usage if isinstance(provider_usage, Mapping) else None)
         except urllib.error.HTTPError as exc:
-            # Bodies, URLs and status text may echo prompts or private provider
-            # state. Existing retry and failure classifiers use only cause.code.
-            exc.close()
-            status = urllib.error.HTTPError("", exc.code, "HTTP request failed", {}, None)
-            raise ModelClientError(f"模型 HTTP 调用失败: {exc.code}", failure_reason='http_status') from status
+            admitted = operation.admitted_input if operation is not None and operation.dispatched else None
+            if admitted is not None and exc.code in (400, 413) and _explicit_context_refusal(exc):
+                inputs, budget = admitted
+                http_error = ModelContextRefused(status=exc.code, wire_hash=wire_hash, body_bytes=body_bytes,
+                                                 input_tokens=inputs, input_budget=budget)
+            else:
+                http_cause = urllib.error.HTTPError("", exc.code, "HTTP request failed", {}, None)
+                http_error = ModelClientError(f"模型 HTTP 调用失败: {exc.code}", failure_reason="http_status")
+            with suppress(Exception):  # A failed stream close can also contain provider text.
+                exc.close()
         except TimeoutError as exc:
             run_limits.get().remaining()
             raise ModelTransportTimeout(f"模型传输超时: {_transport_detail(exc)}") from None
@@ -758,6 +830,11 @@ class OpenAICompatibleChatClient:
             raise ModelClientError("模型网络调用失败", failure_reason='model.transport') from None
         except OSError as exc:
             raise ModelClientError(f"模型网络调用失败: {_transport_detail(exc)}", failure_reason='model.transport') from None
+
+        # Raise outside the HTTPError handler. Even a suppressed __context__ could
+        # otherwise retain the original URL, headers, reason and response stream.
+        if http_error is not None:
+            raise http_error from http_cause
 
         if message is None:
             raise ModelClientError("模型返回格式不符合 chat completions", failure_reason='model.response.envelope_invalid')
@@ -855,11 +932,19 @@ class OpenAICompatibleChatClient:
             context = contextvars.copy_context()
             context.run(_pending_operation.set, operation)
 
+            def check_cancelled():
+                if operation.cancelled.is_set():
+                    raise asyncio.CancelledError("model operation cancelled")
+
+            def complete_in_scope():
+                with guard_materials(check_cancelled):
+                    return self.complete(messages, options=options)
+
             def invoke() -> None:
                 if not result.set_running_or_notify_cancel():
                     return
                 try:
-                    result.set_result(context.run(self.complete, messages, options=options))
+                    result.set_result(context.run(complete_in_scope))
                 except BaseException as exc:
                     result.set_exception(exc)
 

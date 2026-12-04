@@ -219,6 +219,10 @@ class EvidenceLedger:
         return self._log.blocked
 
     @property
+    def restricted(self):
+        return self._log.restricted
+
+    @property
     def active_receipts(self):
         self._log.check()
         return [deepcopy(self._entries[key].receipt) for key in self._active.values()]
@@ -226,6 +230,23 @@ class EvidenceLedger:
     def assert_scope(self, request):
         if request != self._request:
             raise PermissionError("submission belongs to another research scope")
+
+    def revalidate_history(self, receipts):
+        """Recheck issued spans and historical submissions without committing or issuing anything."""
+        self._log.check_receipts()
+        active = {entry.receipt["card_id"]: key for key, entry in self._entries.items()
+                  if self._closed is None or key in self._closed.keep}
+        if active != self._active:
+            raise PermissionError("active evidence receipts changed")
+        for receipt in receipts:
+            entry = self._entries.get(receipt["receipt_id"])
+            if entry is None or receipt not in (entry.receipt, {**entry.receipt, "state": "superseded"}):
+                raise PermissionError("historical evidence receipt changed")
+        # Superseded submissions can still be visible in older tool groups.
+        # Verify each distinct source binding only once in this pass.
+        reads = {key: self._verify_read(key) for key in self._reads}
+        for entry in self._entries.values():
+            self._recheck(entry, verified=reads)
 
     def _ready(self):
         if self._expected is None:
@@ -332,7 +353,7 @@ class EvidenceLedger:
             raise ValueError("registered source or locator changed")
         return read
 
-    def _compile(self, draft: SubmitEvidence, receipt_id: str):
+    def _compile(self, draft: SubmitEvidence, receipt_id: str, *, verified=None):
         selected = [s.span_ref for s in draft.card.quote_selections]
         if len(set(selected)) != len(selected):
             raise ValueError("duplicate span_ref")
@@ -342,7 +363,7 @@ class EvidenceLedger:
                 raise ValueError(f"unknown span_ref at quote_selections[{index}] in this invocation")
             key, span = self._spans[ref]
             if key not in reads:
-                reads[key] = self._verify_read(key)
+                reads[key] = self._verify_read(key) if verified is None else verified[key]
             facts = self._reads[key][1]
             options[ref] = span
             coordinates = span_coordinates(span, facts["source_record_id"])
@@ -369,8 +390,8 @@ class EvidenceLedger:
             built.warnings.append("Publication precedence remains unverified for this source.")
         return built, bindings
 
-    def _recheck(self, entry):
-        current, _ = self._compile(entry.draft, entry.receipt["receipt_id"])
+    def _recheck(self, entry, *, verified=None):
+        current, _ = self._compile(entry.draft, entry.receipt["receipt_id"], verified=verified)
         if current != entry.built:
             raise ValueError("receipt no longer matches its original compiled evidence")
 

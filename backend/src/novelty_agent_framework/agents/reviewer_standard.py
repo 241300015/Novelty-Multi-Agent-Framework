@@ -31,6 +31,7 @@ from .evidence_reviewer import (
     _review_exception_issue, _summary_incomplete_reason, _summary_model_rows, _validate_verdict_coverage,
 )
 from .reviewer_standard_tools import callbacks, CardReader, PointRecheck
+from .reviewer_standard_history import summary_history
 
 
 def _source(value, origin, identity, trust="runtime", **labels):
@@ -165,7 +166,8 @@ def _invocation(point_id, role_id, attempt):
     return invocation, binding
 
 
-async def _run(reviewer, request, registry, prompt, limits, scope, materials, complete, *, invocation, prior=None):
+async def _run(reviewer, request, registry, prompt, limits, scope, materials, complete, *,
+               invocation, revalidate_history, prior=None):
     prior = prior or {}
     started = time.monotonic()
     point = request.novelty_point
@@ -211,7 +213,7 @@ async def _run(reviewer, request, registry, prompt, limits, scope, materials, co
         messages=[ChatMessage("system", rendered.system), ChatMessage("user", rendered.user)],
         expected_tools=prompt.tools, standard=standard, status=status,
         limits=limits, options=replace(options, response_format=None), authorize=authorize,
-        verify_result=verify_result, verify_completion=verify)
+        verify_result=verify_result, verify_completion=verify, revalidate_history=revalidate_history)
     if result.status == "cancelled":
         raise asyncio.CancelledError
     if result.status != "completed":
@@ -280,7 +282,7 @@ async def _review_card(reviewer, request, invocation):
             LoopLimits(cfg.max_steps, cfg.max_tool_calls, max_read_chars=cfg.max_total_read_chars,
                        timeout_seconds=max(0, deadline - time.monotonic())),
             {"card_id": card.card_id, "work_ids": sorted({e.work_id for e in request.evidence})},
-            materials, complete, invocation=invocation)
+            materials, complete, invocation=invocation, revalidate_history=tool.history.check)
     except Exception as exc:
         if not cfg.fail_closed:
             raise
@@ -322,9 +324,8 @@ def _completed(request, handoffs):
     return cards
 
 
-def _handoff_timing(request, rows, cards, verification, reader, snapshot):
+def _handoff_timing(rows, cards, verification, dates):
     """Verify dated handoffs and reconstruct historical handles from the same source."""
-    dates = ReviewDates.for_request(request, reader, snapshot=snapshot)
     timing = {}
     originals = {row["card_id"]: row for row in rows}
     for cid, card in cards.items():
@@ -392,18 +393,18 @@ def _adopt(request, rows, cards, verification, validated_ids, timing, wire, stat
 
 
 async def summarize(reviewer, request, card_reviews, *, input_date=None, expected_manifest=None,
-                    prior=None, expires_at=None, snapshot=None):
+                    prior=None, expires_at=None, snapshot=None, source_root=None):
     request = _request(request)
     point_id = request.novelty_point.point_id
     invocation, binding = _invocation(point_id, "summary/" + point_id, 2 if prior else 1)
     with binding:
         return await _summarize(reviewer, request, card_reviews, invocation, input_date=input_date,
                                 expected_manifest=expected_manifest, prior=prior or {}, expires_at=expires_at,
-                                snapshot=snapshot)
+                                snapshot=snapshot, source_root=source_root)
 
 
 async def _summarize(reviewer, request, card_reviews, invocation, *, input_date, expected_manifest,
-                     prior, expires_at, snapshot):
+                     prior, expires_at, snapshot, source_root):
     cfg = reviewer.config
     deadline = time.monotonic() + min(cfg.summary_timeout_seconds,
         expires_at - time.time() if expires_at is not None else cfg.summary_timeout_seconds)
@@ -424,7 +425,8 @@ async def _summarize(reviewer, request, card_reviews, invocation, *, input_date,
         verification = SummaryVerification(request, rows, max_chars=cfg.summary_max_recheck_chars,
                                             max_requests=cfg.summary_max_rechecks)
         reader = reviewer.tools.get("reader") if "reader" in reviewer.tools.names else None
-        timing = _handoff_timing(request, rows, cards, verification, reader, snapshot)
+        dates = ReviewDates.for_request(request, reader, snapshot=snapshot)
+        timing = _handoff_timing(rows, cards, verification, dates)
         registry, prompt = _bundle(reviewer, verification=verification, timing=timing, expected_manifest=expected_manifest)
         materials = [_source(h, "reviewer_card", cid, "proposal", via=("card_handoff",))
                      for cid, h in cards.items()]
@@ -439,7 +441,8 @@ async def _summarize(reviewer, request, card_reviews, invocation, *, input_date,
             timeout_seconds=max(0, deadline - time.monotonic()))
         review = await _run(reviewer, request, registry, prompt, limits, scope, materials,
             lambda wire, state, denied: _adopt(request, rows, cards, verification, validated_ids, timing, wire, state, denied),
-            prior=prior, invocation=invocation)
+            prior=prior, invocation=invocation,
+            revalidate_history=summary_history(request, reader, dates, cards, verification, source_root))
         _record_review_event("summary_result", request, {"rows": rows, "review": review.model_dump(mode="json"),
             "harness_state": review.summary_harness_state, "targeted_verifications": verification.records})
         return review

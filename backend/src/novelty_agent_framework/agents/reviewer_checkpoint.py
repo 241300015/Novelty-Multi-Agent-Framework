@@ -271,6 +271,7 @@ class ReviewerSummaryCheckpoint:
                 raise ValueError('summary checkpoint configuration changed')
             kwargs.update(_expected_manifest=self.payload['configuration']['summary_manifest'],
                           _source_snapshot=self.payload['source_snapshot'],
+                          _source_root=self.output_root,
                           _expires_at=self.payload['expires_at'],
                           _prior=self._previous_budget(prior) if recovery else None)
         attempt_dir = self.directory / attempt_id

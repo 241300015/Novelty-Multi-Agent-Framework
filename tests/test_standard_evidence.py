@@ -18,7 +18,7 @@ from novelty_agent_framework.agents import DefaultEvidenceValidator
 from novelty_agent_framework.core.standard_evidence import (
     EvidenceLedger, ResearchClose, SubmitEvidenceTool, checkpoint_path,
 )
-from novelty_agent_framework.persistence import ReferenceStore
+from novelty_agent_framework.persistence import ReferenceStore, read_only_references
 from novelty_agent_framework.schemas import SearchExecution
 from novelty_agent_framework.schemas.failures import FailureCode, make_failure
 from novelty_agent_framework.tools.reference_reader import ReferenceArtifactReaderTool
@@ -296,7 +296,13 @@ def test_html_and_pdf_bind_to_structural_maps_and_replay(corpus, tmp_path):
         obs, rest = invoke(reader, next_ref=first["next_ref"])
         assert obs.succeeded, obs
         refs.append(rest["spans"][0]["span_ref"])
-    receipt = ledger.submit(submit(*refs))["receipt_id"]
+    issued = ledger.submit(submit(*refs))
+    receipt = issued["receipt_id"]
+    position = ledger.checkpoint
+    with read_only_references():
+        reader.revalidate_history()
+        ledger.revalidate_history([issued])
+    assert ledger.checkpoint == position
     result = restore(case, ledger, revalidate=reader.revalidate, reopen=reader.reopen).close(close(receipt))
     locations = [item.provenance["location"] for item in result.evidence]
     assert {loc["citations"][0]["locator"]["origin"]["kind"] for loc in locations} == {"html_xpath", "pdf_page"}

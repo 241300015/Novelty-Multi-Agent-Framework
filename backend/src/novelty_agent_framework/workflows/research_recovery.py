@@ -11,6 +11,8 @@ from dataclasses import asdict
 
 from ..core.evidence_log import digest
 from ..core.standard_evidence import EvidenceLedger
+from ..schemas import TaskResearchResult, TaskResearchStatus
+from ..schemas.failures import FailureCode
 from ..schemas.research import CandidateAuditRecord
 from .candidate_audit import build_candidate_audit
 
@@ -108,6 +110,31 @@ class ResearchJournal:
     def checkpoint(self, phase, state, payload):
         self._save(phase, state, _detail(phase, state, payload))
         self.finished = phase == "loop.finish"
+
+    def withhold(self, outcome):
+        """Keep local receipts and charges while closing every export and recovery path."""
+        from .standard_research import _terminal_failure
+
+        reason = FailureCode.READER_VERIFICATION_FAILED.value
+        request = self.session.request
+        task = request.research_task
+        failure = _terminal_failure(request, reason)
+        audit = {
+            "kind": "research_close", "paper_id": request.subject_paper_id, "run_id": request.run_id,
+            "point_id": task.novelty_point_id, "task_id": task.task_id, "attempt": task.attempt,
+            "invocation_id": self.session.invocation_id, "budget": _budget(outcome.state),
+            "close_verified": False, "draft": None, "retained_receipts": [], "recoverable": False,
+            "interruption": reason, "loop_reason": outcome.reason, "failure_ids": [failure.event_id],
+        }
+        if not self.blocked and not self.session.ledger.blocked:
+            try:
+                self._save("withheld", outcome.state, audit)
+            except OSError:
+                audit["checkpoint_failed"] = True
+        return TaskResearchResult(
+            task_id=task.task_id, novelty_point_id=task.novelty_point_id, status=TaskResearchStatus.FAILED,
+            steps_used=outcome.state.turns_used, execution_failures=[failure], card_generation_audit=[audit],
+        )
 
     def finish(self, outcome, result):
         from .standard_research import _terminal_failure

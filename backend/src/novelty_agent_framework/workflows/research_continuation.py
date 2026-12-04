@@ -80,6 +80,12 @@ def boundary_callback(workflow, session):
         # The last call may have invalidated the deployment's token counter.
         if state.history_binding is None or _deployment(workflow) != deployment:
             return
+        try:
+            session.revalidate_history(state)
+        except (PermissionError, ValueError):
+            # The next request guard will stop the invocation. Never publish
+            # a portable copy of a group whose authority has already changed.
+            return
         # The manager may decline retention. The normal invocation continues.
         runtime.save_continuation({
             **_binding(session, deployment), "position": session.ledger.checkpoint,

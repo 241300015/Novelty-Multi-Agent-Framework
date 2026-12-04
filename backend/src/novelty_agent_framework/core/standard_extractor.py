@@ -211,6 +211,13 @@ class StandardExtractorHarness(ExtractorHarness):
             return Problem(C.BUDGET_EXHAUSTED.value, "Segment exceeds the remaining reading budget.")
         return Permit(read_chars=attempts * size, version=self.reader.reference.sha256)
 
+    def _revalidate_history(self, state):
+        # Reopen the frozen version without issuing a segment or charging a
+        # second research read. A later role may also see earlier segments.
+        paper, index = self.reader.load()
+        if paper != self.paper or index != self.index:
+            raise PaperReadingError(C.READER_MANIFEST_INVALID, "paper changed during extraction")
+
     def _verify_read(self, state, name, args, observation):
         data = observation.payload
         if self.read_failure is not None:
@@ -308,6 +315,7 @@ class StandardExtractorHarness(ExtractorHarness):
                 client=client, registry=self.registry, scope=self,
                 messages=self._messages(review), limits=limits, authorize=self._authorize,
                 verify_result=self._verify_read, verify_completion=verify_completion,
+                revalidate_history=self._revalidate_history,
                 expected_tools=self.frozen[role].tools, standard=self.standard, status=status,
                 options=replace(self.model_options, response_format=None), record=record,
             )
@@ -320,6 +328,9 @@ class StandardExtractorHarness(ExtractorHarness):
             self.trace["execution_status"] = "cancelled"
             raise asyncio.CancelledError
         if result.status != "completed":
+            if result.reason == C.READER_VERIFICATION_FAILED.value:
+                # Preserve the paper reader's specific persistent failure code.
+                self._revalidate_history(result.state)
             try:
                 code = C(result.reason)
             except ValueError:

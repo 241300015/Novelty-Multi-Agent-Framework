@@ -16,10 +16,11 @@ from pydantic import create_model
 from backend.env import ChatMessage
 from ..core.evidence_bindings import executed_routes, record_search_routes
 from ..core.runtime_artifacts import current_runtime_artifacts
-from ..core.standard_loop import BoundProblem, Completion, LoopLimits, Permit, Problem, Verified, run_standard
+from ..core.standard_loop import BoundProblem, Completion, LoopLimits, LoopState, Permit, Problem, Verified, run_standard
 from ..core.standard_prompts import LoadSkillTool, Source, freeze_standard_prompt, prompt_root
 from ..core.standard_status import StatusBar, TodoList
 from ..core.tool_call_harness import ToolCallHarnessEvent
+from ..persistence import read_only_references
 from ..schemas import ResearchBundle, TaskResearchStatus
 from ..schemas.failures import FailureCode as C, RecoveryAction as A, make_failure
 from ..tools import ResearcherToolRegistry
@@ -205,6 +206,7 @@ class ResearchSession:
         self.publication_cutoff_year = request.publication_cutoff_year
         self.invocation_id = invocation_id
         self.web_records = set()
+        self.history_invalid = False
         self.limits = LoopLimits(workflow.config.max_steps, workflow.config.max_tool_calls,
                                  dict(workflow.config.per_tool_limits), workflow.config.max_total_read_chars)
         original = workflow.tools.get("reader")
@@ -249,6 +251,43 @@ class ResearchSession:
             submission.ledger = self.ledger
             self.reader.issue_spans = self.ledger.issue_spans
             self.journal = ResearchJournal(self)
+
+    def revalidate_history(self, state: LoopState) -> None:
+        """Check the whole invocation, including material omitted from a compressed view."""
+        self._check_history(state, archives=True)
+
+    def _check_history(self, state, *, archives):
+        if self.history_invalid:
+            raise PermissionError("Researcher history is no longer available")
+        try:
+            with read_only_references():
+                self.ledger.assert_scope(state.scope)
+                if (self.access.scope != self.request or self.reader.scope != self.request
+                        or self.reader.authorize is not self.access or self.registry.get("reader") is not self.reader
+                        or self.registry.get("submit_evidence").ledger is not self.ledger):
+                    raise PermissionError("Researcher authority changed")
+                observations = [row.observation for row in state.records
+                                if row.dispatched and row.observation is not None]
+                if any(obs.tool_name not in self.registry.names for obs in observations):
+                    raise PermissionError("historical tool no longer authorized")
+                self.access.revalidate_history(observations, web_records=self.web_records)
+                self.reader.revalidate_history(
+                    page for obs in observations if obs.tool_name == "reader" for page in obs.payload.get("pages", ())
+                )
+                self.ledger.revalidate_history(
+                    obs.payload for obs in observations if obs.tool_name == "submit_evidence" and obs.succeeded
+                )
+                if archives:
+                    for obs in observations:
+                        if obs.tool_name == "reader" and obs.succeeded and obs.arguments.get("archive_ref"):
+                            self.reader.revalidate_archive(obs)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            # A transport or cancellation error may mask the original refusal.
+            # Never export this history, even if a later check could reopen it.
+            self.history_invalid = True
+            if isinstance(exc, (PermissionError, ValueError)):
+                raise
+            raise ValueError("Researcher history could not be verified") from exc
 
     def progress(self, state):
         pages = [page for row in state.records if row.dispatched and row.call.name == "reader"
@@ -393,11 +432,25 @@ async def drive_research(workflow, session, *, messages, resume_state=None):
         client=workflow.model_client, registry=session.registry, scope=request, messages=messages,
         limits=session.limits, options=workflow.config.model_options, expected_tools=session.prompt.tools,
         authorize=session.authorize, verify_result=session.verify, verify_completion=session.close,
+        revalidate_history=session.revalidate_history,
         status=session.status, standard=workflow.config.standard,
         cancelled=lambda: session.ledger.blocked or session.journal.blocked,
         checkpoint=session.journal.checkpoint, resume_state=resume_state,
         at_boundary=boundary_callback(workflow, session),
     )
+    # A final tool group can exhaust its budget or be cancelled without another
+    # request. Check its sources before exporting any bundles, audits or receipts.
+    # The loop has already disposed of the invocation-only observation archive.
+    if not session.ledger.restricted and not session.history_invalid:
+        try:
+            await asyncio.to_thread(session._check_history, outcome.state, archives=False)
+        except (PermissionError, ValueError):
+            session.history_invalid = True
+    if session.history_invalid or outcome.reason == C.READER_VERIFICATION_FAILED.value:
+        result = session.journal.withhold(outcome)
+        if outcome.reason == "cancelled":
+            raise asyncio.CancelledError
+        return result
     result = outcome.value
     if result is None:
         facts = session.facts(outcome.state)

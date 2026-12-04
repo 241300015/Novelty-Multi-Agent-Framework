@@ -206,6 +206,24 @@ def test_digest_mismatch_is_rejected_before_model(tmp_path):
     assert not client.calls
 
 
+def test_material_changed_after_read_cannot_enter_next_extractor_request(tmp_path, monkeypatch):
+    agent, client, digest, _ = setup(tmp_path)
+    original = PaperReader.read
+
+    def withdraw(reader, segment):
+        result = original(reader, segment)
+        ref = reader.reference
+        (Path(ref.workspace) / ref.index_path).with_name("paper.json").write_text("{}")
+        return result
+
+    monkeypatch.setattr(PaperReader, "read", withdraw)
+    client.steps = [["body-1"]]
+    with pytest.raises(PaperReadingError) as error:
+        extract(agent, digest)
+    assert error.value.code == C.READER_HASH_MISMATCH
+    assert len(client.calls) == 1 and agent.last_trace["budgets"]["reader_attempts"] == 1
+
+
 def test_hash_failure_stops_the_batch_and_does_not_call_model_again(tmp_path, monkeypatch):
     agent, client, digest, _ = setup(tmp_path)
 

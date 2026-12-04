@@ -1,5 +1,7 @@
 """Exercise local admission, independent point histories and atomic report assembly."""
 import json
+from io import BytesIO
+from urllib.error import HTTPError
 from xml.etree import ElementTree as ET
 
 import pytest
@@ -23,7 +25,7 @@ def scope(body):
     return json.loads(node.find("scope_xml/*").text)
 
 
-def fixture(monkeypatch, *, enabled=False, legacy=False, count=None, reply=None):
+def fixture(monkeypatch, *, enabled=False, legacy=False, count=None, reply=None, refuse_whole=False):
     measured, sent = [], []
 
     def counter(body):
@@ -36,6 +38,9 @@ def fixture(monkeypatch, *, enabled=False, legacy=False, count=None, reply=None)
         body = json.loads(request.data)
         ids = scope(body)
         sent.append(body)
+        if refuse_whole and len(ids) > 1:
+            raise HTTPError("http://fixture.test", 400, "error", {},
+                            BytesIO(b'{"error":{"code":"context_length_exceeded"}}'))
         value = reply(body) if reply else {
             "conclusions": [{"novelty_point_id": pid, "summary": pid} for pid in ids],
             "limitations": ["x" * 400] * 12,
@@ -102,6 +107,22 @@ def test_fit_uses_whole_report_and_legacy_keeps_refusal(monkeypatch):
     with pytest.raises(ModelContextAdmissionError):
         run()
     assert not sent
+
+
+def test_verified_provider_overflow_partitions_after_charging_first_dispatch(monkeypatch, tmp_path):
+    run, _, sent = fixture(monkeypatch, count=lambda body: 10 * len(scope(body)), refuse_whole=True)
+    with RuntimeArtifactManager("paper", config=RuntimeDebugConfig(output_root=tmp_path, max_model_calls=3)) as runtime:
+        assert len(run().conclusions) == 2
+        assert runtime.budget_snapshot()["model_calls"]["used"] == 3
+    assert [scope(b) for b in sent] == [["A", "B"], ["A"], ["B"]]
+
+
+def test_provider_overflow_does_not_send_any_point_if_one_is_not_smaller(monkeypatch):
+    run, _, sent = fixture(monkeypatch, count=lambda body: 10 if scope(body) == ["A"] else 20,
+                           refuse_whole=True)
+    with pytest.raises(ModelContextAdmissionError):
+        run()
+    assert [scope(b) for b in sent] == [["A", "B"]]
 
 
 def test_second_point_too_large_stops_before_sending_first(monkeypatch):

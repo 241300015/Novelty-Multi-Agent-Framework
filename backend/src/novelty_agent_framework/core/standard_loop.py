@@ -26,6 +26,8 @@ from backend.env import (
     ModelResponse, ModelToolCall, ToolDefinition,
 )
 from backend.env.chat_history import ChatHistory, HandoffRequired
+from backend.env.dispatch_limits import DispatchStopped, guard_materials
+from backend.env.model_client import ModelContextRefused
 from backend.env.model_client import PreparedRequest
 from ..schemas import ResearcherToolObservation, StrictModel
 from ..schemas.failures import FailureCode as C
@@ -325,7 +327,7 @@ def _view(status, *, data=None, refs=(), warnings=(), error=None, dispatched=Fal
             "error": asdict(error) if error else None}
 
 
-class _Stop(Exception):
+class _Stop(DispatchStopped):
     """Stop at the next closed boundary and refuse any remaining dispatches."""
 
 
@@ -339,12 +341,19 @@ def validate_resume_state(scope, limits, state, *, messages=None) -> None:
     The caller must also verify the source checkpoint, grants, external receipts
     and shared transport budgets. Only closed public tool groups are portable.
     """
+    if limits.timeout_seconds is not None:
+        raise ValueError("inconsistent public loop checkpoint")
+    validate_closed_ledger(scope, limits, state, messages=messages)
+
+
+def validate_closed_ledger(scope, limits, state, *, messages=None, refused_turns=0) -> None:
+    """Validate public pairs and debits. Live callers retain the original running clock."""
     def require(condition):
         if not condition:
             raise ValueError("inconsistent public loop checkpoint")
 
     try:
-        require(state.scope == scope and state.limits == limits and limits.timeout_seconds is None)
+        require(state.scope == scope and state.limits == limits)
         if state.history_binding is not None:
             require(len(state.history_binding) == 2 and all(
                 re.fullmatch("[a-f0-9]{64}", digest) for digest in state.history_binding))
@@ -390,7 +399,8 @@ def validate_resume_state(scope, limits, state, *, messages=None) -> None:
                 n += 1
         require(n == len(state.records) and counts == state.tool_counts)
         require(all(type(v) is int for v in state.tool_counts.values()))
-        require(type(state.turns_used) is int and turns == state.turns_used <= limits.max_turns)
+        require(type(refused_turns) is int and refused_turns in (0, 1))
+        require(type(state.turns_used) is int and turns + refused_turns == state.turns_used <= limits.max_turns)
         require(sum(counts.values()) <= limits.max_tool_calls)
         require(type(state.read_chars) is int and chars == state.read_chars)
         require(limits.max_read_chars is None or chars <= limits.max_read_chars)
@@ -654,6 +664,7 @@ class _Run:
         if left is not None:
             timeout = min(left, timeout) if timeout is not None else left
         prepared = nullcontext()
+        projected = None
         if prepare_request:
             tail = request[-1] if request else None
             async with asyncio.timeout(left):
@@ -666,9 +677,30 @@ class _Run:
             else:
                 request = tuple(projected)
             if status is not None and status.mode != "off" and (not tail or not _kept_status(tail, request)):
-                raise _Stop("status_tail_mismatch")
+                from .context_handoff import retains_status
+                from .standard_compression import Compressor
+                if not tail or not isinstance(prepare_request, Compressor) or not retains_status(tail, request):
+                    raise _Stop("status_tail_mismatch")
             seen.update(_closed_ids(request))
             self.remaining()
+        try:
+            return await self._send(client, options, continuation, request, prepared, timeout)
+        except ModelContextRefused as refusal:
+            from .context_handoff import retains_status
+            from .standard_compression import Compressor
+            if (not isinstance(prepare_request, Compressor) or not isinstance(projected, PreparedRequest)
+                    or self.state.turns_used >= self.state.limits.max_turns):
+                raise
+            async with asyncio.timeout(self.remaining()):
+                with continuation.activate():
+                    smaller = await prepare_request.rebuild_refused(self.state, client, options, projected, refusal)
+            if status is not None and status.mode != "off" and not retains_status(tail, smaller.messages):
+                raise _Stop("status_tail_mismatch")
+            seen.update(_closed_ids(smaller.messages))
+            self.remaining()
+            return await self._send(client, options, continuation, smaller.messages, smaller.activate(), timeout)
+
+    async def _send(self, client, options, continuation, request, prepared, timeout):
         self.request_id = ""
         self.state = replace(self.state, turns_used=self.state.turns_used + 1)
         self.save("model.reserved", {"turn": self.state.turns_used})
@@ -728,6 +760,7 @@ async def run_standard(
     options: ModelCallOptions | None = None, allowed: Collection[str] | None = None,
     expected_tools: Sequence[ToolDefinition] | None = None,
     user_followup: Callable[[LoopState], ChatMessage | None] | None = None,
+    revalidate_history: Callable[[LoopState], None] | None = None,
     prepare_next: Callable[[LoopState], Sequence[ChatMessage]] | None = None,
     prepare_request: Callable[[LoopState, Sequence[ChatMessage], ModelCallOptions, ModelClient],
                               Awaitable[Sequence[ChatMessage] | PreparedRequest]] | None = None,
@@ -769,7 +802,7 @@ async def run_standard(
                    else getattr(compression, "enabled", False))
         if enabled is True and prepare_request is None:
             from .standard_compression import build_compressor
-            auto_compressor = build_compressor(standard, registry=registry, scope=scope)
+            auto_compressor = build_compressor(standard, registry=registry, scope=scope, remaining=run.remaining)
             prepare_request = auto_compressor
         if (prepare_next or prepare_request) and status is not None and status.mode == "replace":
             return run.finish("status_replace_with_projection")
@@ -809,8 +842,25 @@ async def run_standard(
                     run.emit("input.amendment", {"message": amendment})
                     continuation.user_amended = True
                     run.state = replace(run.state, messages=(*run.state.messages, amendment))
-            response = await run.request(
-                client, options, continuation, seen, status, prepare_next, prepare_request)
+            def check_inputs():
+                run.remaining()
+                if revalidate_history is not None:
+                    try:
+                        revalidate_history(run.state)
+                    except _Stop:
+                        raise
+                    except Exception:
+                        # No material callback failure can authorize a send
+                        # or bypass pairing of an already received batch.
+                        raise ContextBlocked(C.READER_VERIFICATION_FAILED.value) from None
+                    run.remaining()
+
+            if revalidate_history is not None:
+                # Also cover scripted clients that do not use the HTTP adapter.
+                await asyncio.to_thread(check_inputs)
+            with guard_materials(check_inputs):
+                response = await run.request(
+                    client, options, continuation, seen, status, prepare_next, prepare_request)
             try:
                 assistant, batch = decode_native(response, seen)
             except (ValueError, TypeError):
@@ -824,6 +874,14 @@ async def run_standard(
                     run.stop = "handoff_required"
                     await run.close_group(assistant, batch, authorize, verify_result)
                 return run.handoff(str(exc))
+            if revalidate_history is not None:
+                try:
+                    await asyncio.to_thread(check_inputs)
+                except (_Stop, asyncio.CancelledError) as exc:
+                    if batch:
+                        run.stop = "cancelled" if isinstance(exc, asyncio.CancelledError) else str(exc)
+                        await run.close_group(assistant, batch, authorize, verify_result)
+                    raise
             if batch:
                 seen.update(call.id for call, _ in batch)
                 await run.close_group(assistant, batch, authorize, verify_result)
@@ -875,6 +933,8 @@ async def run_standard(
         return run.finish("deadline_exhausted")
     except ModelCallBudgetExceeded:
         return run.finish("model_call_budget_exhausted")
+    except ModelContextRefused:
+        return run.finish(C.MODEL_CONTEXT_LIMIT.value)
     except ModelClientError as exc:
         if seen and getattr(exc.__cause__, "code", None) == 400:
             return run.handoff("history_rejected")

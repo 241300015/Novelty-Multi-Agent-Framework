@@ -942,6 +942,7 @@ class RuntimeArtifactManager:
             milestone_phases = {"TRANSPORT_INVOKED", "RESPONSE_HEADERS",
                                 "RESPONSE_BODY_COMPLETE", "RESPONSE_PARSED", "CONTEXT_ADMISSION",
                                 "CONTEXT_MEASUREMENT_REQUEST", "CONTEXT_MEASUREMENT_RESPONSE",
+                                "CONTEXT_MEASUREMENT_NOT_DISPATCHED",
                                 "CONTEXT_MEASUREMENT_FAILED", "CONTEXT_MEASUREMENT_VERIFIED"}
             if existing is not None and event.phase in milestone_phases:
                 existing.setdefault("timeline", []).append({
@@ -1026,9 +1027,6 @@ class RuntimeArtifactManager:
                 "context_admission": existing.get("context_admission") if existing else None,
                 "context_measurement_verification": existing.get("context_measurement_verification") if existing else None,
                 "chat_transport_invoked": dispatched,
-                "context_measurement_requests": sum(
-                    item["phase"] == "CONTEXT_MEASUREMENT_REQUEST"
-                    for item in (existing.get("timeline", []) if existing else [])),
                 "transport_inflight_unknown": (
                     event.phase == "CANCELLED" and existing is not None
                     and dispatched
@@ -1066,7 +1064,9 @@ class RuntimeArtifactManager:
             "pricing_table": str(self.config.llm_pricing_path),
         }}
 
-    def _write_model_record(self, call_key: str, record: Mapping[str, Any]) -> None:
+    def _write_model_record(self, call_key: str, record: dict[str, Any]) -> None:
+        # A worker can prove non-dispatch after its owner has already recorded cancellation.
+        record["context_measurement_requests"] = _measurement_requests(record["timeline"])
         path = self._llm_call_paths[call_key]
         self._write_json(path, record)
         if self._archived_run_dir is not None:
@@ -2013,6 +2013,15 @@ def _format_known_cost(totals: Mapping[str, Any]) -> str:
         return display(amount)
     subtotal = totals.get("known_amount_rmb", 0)
     return f"Unknown (priced subtotal {display(subtotal)})"
+
+
+def _measurement_requests(timeline: list[dict[str, Any]]) -> int:
+    # Older request markers have no identifier. Keep counting them, along with
+    # in-flight requests and failures after entering the transport.
+    unsent = {item["measurement_id"] for item in timeline
+              if item["phase"] == "CONTEXT_MEASUREMENT_NOT_DISPATCHED" and item.get("measurement_id")}
+    return sum(item["phase"] == "CONTEXT_MEASUREMENT_REQUEST" and item.get("measurement_id") not in unsent
+               for item in timeline)
 
 
 def _summarize_llm_usage(records: list[dict[str, Any]]) -> dict[str, Any]:

@@ -19,6 +19,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from backend.env.chat_history import ChatHistory
+from backend.env.model_client import ModelContextRefused
 
 from backend.env import (
     ChatMessage,
@@ -283,6 +284,16 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                                                    prepared=prepared if attempt == 0 else None)
                 else:
                     response = client.complete(messages, options=options)
+            except ModelContextRefused as exc:
+                # Unlike local admission, this attempt reached the provider.
+                # Only replace a verified first whole request with smaller ones.
+                if (attempt or split is None or len(points) < 2 or prepared is None
+                        or prepared.wire_hash != exc.wire_hash):
+                    raise
+                from ..core.report_partition import split_report
+                return split_report(client, self._prompts, self.standard, self._submit_draft, options,
+                                    split, points, novelty_reviews, evidence,
+                                    {"input_tokens": exc.input_tokens, "input_budget": exc.input_budget}, refusal=exc)
             except ModelContextAdmissionError as exc:
                 # Only an unsent first submission can change scope. Never replay
                 # a correction, a transport failure or a point already split.

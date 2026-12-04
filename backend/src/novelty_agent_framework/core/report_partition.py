@@ -10,7 +10,7 @@ from ..schemas import ReportNarrativeDraft
 from .coordinator_standard import render_report
 from .report_binding import validate_report_draft
 from .runtime_artifacts import current_runtime_artifacts
-from .standard_compression import prepare_report
+from .standard_compression import prepare_report, smaller_after_refusal
 from .standard_single import invocation
 from .trajectory import payload_fingerprint
 
@@ -79,13 +79,15 @@ def require_calls(count):
         raise ModelCallBudgetExceeded(code)
 
 
-def split_report(client, prompts, standard, submit, options, payload, points, reviews, cards, admission):
+def split_report(client, prompts, standard, submit, options, payload, points, reviews, cards, admission, *, refusal=None):
     """Preflight all partitions, generate sequentially and revalidate the entire draft."""
     runtime = current_runtime_artifacts()
     batch = uuid4().hex
     if runtime:
         runtime.record_event("report.partition", {
             "batch": batch, "point_ids": [p.point_id for p in points],
+            "trigger": "provider_refusal" if refusal else "local_admission",
+            "refused_sha256": refusal.wire_hash if refusal else None,
             "input_sha256": payload_fingerprint(payload),
             "input_tokens": admission["input_tokens"], "input_budget": admission["input_budget"],
         })
@@ -99,6 +101,8 @@ def split_report(client, prompts, standard, submit, options, payload, points, re
         ]
         with invocation(point_id=pid), ChatHistory().activate():
             prepared = prepare_report(client, messages, options, standard, required=True, purpose="report_point")
+            if refusal is not None:
+                prepared = smaller_after_refusal(prepared, refusal)
         ready.append((pid, messages, prepared))
 
     conclusions, limitations = [], {}

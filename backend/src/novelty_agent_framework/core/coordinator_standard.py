@@ -138,7 +138,8 @@ class StandardCoordinatorHarness(TriggerPlanningHarness):
 
     async def _run_trigger(self, *, request, brief, prompt_name, options=None):
         code, spec = work_spec(request)
-        registry = ResearcherToolRegistry([StandardCoordinatorReader(self.output_root)])
+        reader = StandardCoordinatorReader(self.output_root)
+        registry = ResearcherToolRegistry([reader])
         frozen = freeze_standard_prompt("coordinator_supplement", registry, StandardSupplementDraft,
                                         root=prompt_root(self.prompts))
         guidance = {
@@ -166,6 +167,7 @@ class StandardCoordinatorHarness(TriggerPlanningHarness):
                 client=self.client, registry=registry, scope=request, expected_tools=frozen.tools,
                 messages=[ChatMessage("system", rendered.system), ChatMessage("user", rendered.user)],
                 limits=self.limits, authorize=authorize_read, verify_result=verify_read,
+                revalidate_history=reader.history_check(request),
                 verify_completion=verifier, record=record, status=status, standard=self.standard,
                 options=replace(options or ModelCallOptions(), response_format=None),
             )

@@ -276,6 +276,29 @@ class StandardReaderTool:
         """Recheck a trusted receipt, including one supplied by a verified checkpoint."""
         self._recheck(read)
 
+    def revalidate_history(self, receipts=None):
+        """Recheck every delivered page, even empty, non-citable and exhausted pages."""
+        if receipts is not None and list(receipts) != [self._receipt(page, key) for page, key in self._history]:
+            raise ValueError("Reader history differs from the delivered pages")
+        for page, key in self._history:
+            catalog, artifact = self._recheck(page.read)
+            if catalog.version(artifact.artifact_id, artifact.source_record_id, artifact.work_id) != page.version:
+                raise ValueError("Reader page version changed")
+            if key and self._pages.get(key) != page:
+                raise PermissionError("Reader continuation revoked")
+            if page.candidate_page:
+                self._check_candidate_page(page, catalog)
+
+    def revalidate_archive(self, observation):
+        """Archived views never enter the source receipt list or grant new rights."""
+        args = observation.arguments
+        if self.archive is None:
+            raise PermissionError("Reader archive unavailable")
+        ref, start, limit = args["archive_ref"], args["char_start"], args["max_chars"]
+        current = self.archive.read(ref, char_start=start, max_chars=limit)
+        if self._history_view(ref, start, limit, current) != observation.payload["view"]:
+            raise ValueError("archived observation changed")
+
     def reopen(self, address: dict) -> ReferenceReadResult:
         """Re-read only a currently permitted exact receipt supplied by a trusted owner."""
         read, _, _ = self._reopen(address)
@@ -586,32 +609,36 @@ class StandardReaderTool:
             "pages": [self._receipt(page, key) for page, key in self._history],
         }
 
+    def _check_candidate_page(self, page, catalog):
+        # Replay only the existing handle. Opening a candidate afresh could
+        # register new artifacts or advance past the previously delivered page.
+        self._candidates(_Candidate.model_validate(page.reopen["candidate"]))
+        candidate, read = page.candidate_page, page.read
+        request = ReaderRead(operation="read", handle=candidate["handle"], cursor=page.cursor,
+                             max_tokens=self._byte_limit(page.limit))
+        result = RecordReader(catalog.store, page.limit).read(self.scope.subject_paper_id, request)
+        if isinstance(result, ReaderIssue):
+            raise ValueError("candidate page unavailable")
+        citations = [b.model_dump(mode="json", include={"block_id", "locator"}) for b in result.blocks]
+        continuation = ({"handle": candidate["handle"], "cursor": result.next_cursor.model_dump(mode="json")}
+                        if result.next_cursor else None)
+        if (citations != candidate["citations"] or continuation != candidate["continuation"]
+                or not result.blocks or result.blocks[0].locator.start != read.char_start
+                or "".join(b.content for b in result.blocks) != read.text):
+            raise ValueError("candidate locator or continuation changed")
+
     def _restore_page(self, saved):
         address = saved["address"]
         limit = saved["max_chars"]
         read_args = saved["read"]
         candidate, cursor = saved["candidate_page"], saved["cursor"]
-        args = self.args_schema.model_validate({**address, "max_chars": limit})
+        self.args_schema.model_validate({**address, "max_chars": limit})
         if read_args["char_end"] - read_args["char_start"] > limit or (not candidate and cursor is not None):
             raise ValueError("invalid Reader checkpoint range or cursor")
         read, catalog, _ = self._reopen(read_args)
         page, _, _ = self._verify(read, address, limit, candidate, cursor, None)
         if candidate:
-            # Replay only this previously delivered page. This path never registers
-            # new artifacts or reads ahead to the next cursor.
-            self._candidates(args.candidate)
-            request = ReaderRead(operation="read", handle=candidate["handle"], cursor=cursor,
-                                 max_tokens=self._byte_limit(limit))
-            result = RecordReader(catalog.store, limit).read(self.scope.subject_paper_id, request)
-            if isinstance(result, ReaderIssue):
-                raise ValueError("candidate page unavailable")
-            citations = [b.model_dump(mode="json", include={"block_id", "locator"}) for b in result.blocks]
-            continuation = ({"handle": candidate["handle"], "cursor": result.next_cursor.model_dump(mode="json")}
-                            if result.next_cursor else None)
-            if (citations != candidate["citations"] or continuation != candidate["continuation"]
-                    or not result.blocks or result.blocks[0].locator.start != read.char_start
-                    or "".join(b.content for b in result.blocks) != read.text):
-                raise ValueError("candidate locator or continuation changed")
+            self._check_candidate_page(page, catalog)
         key = saved["next_ref"]
         can_continue = read.has_more and (candidate is None or candidate["continuation"] is not None)
         if (self._receipt(page, key) != saved or bool(key) != can_continue

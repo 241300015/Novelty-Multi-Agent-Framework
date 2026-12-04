@@ -44,16 +44,20 @@ class CoordinatorReaderTool:
     def __init__(self, output_root: str | Path):
         self.output_root = Path(output_root).resolve()
 
-    async def ainvoke(self, arguments: CoordinatorReadArguments, *, scope: SupplementPlanningInput):
-        ref = next((r for r in scope.material_index if r.material_id == arguments.material_id), None)
-        if ref is None:
-            raise CodedFailure(C.TOOL_SCOPE_DENIED, "material_id is outside this planning input")
+    def _verified_bytes(self, ref):
         path = (self.output_root / ref.path).resolve()
         if not path.is_relative_to(self.output_root):
             raise CodedFailure(C.READER_PATH_ESCAPE, "material path escaped output_root")
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != ref.sha256:
             raise CodedFailure(C.READER_HASH_MISMATCH, "material changed since the planning index was built")
+        return raw
+
+    async def ainvoke(self, arguments: CoordinatorReadArguments, *, scope: SupplementPlanningInput):
+        ref = next((r for r in scope.material_index if r.material_id == arguments.material_id), None)
+        if ref is None:
+            raise CodedFailure(C.TOOL_SCOPE_DENIED, "material_id is outside this planning input")
+        raw = self._verified_bytes(ref)
         try:
             record = _select(json.loads(raw), ref.json_pointer)
         except (ValueError, KeyError, IndexError, TypeError) as exc:

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .persistence import (
     ReferenceStore, _MANIFEST_WRITE_LOCK, _atomic_write_json, _safe_storage_id, paper_workspace,
-    artifact_namespace_for_reference_namespace,
+    _current_check, _require_reference_writer, artifact_namespace_for_reference_namespace,
 )
 from .schemas.materials import (
     MaterialManifest, MaterialRef, MaterialScope, ParsedMaterialArtifact,
@@ -41,7 +41,8 @@ class MaterialStore:
         root = workspace / directory
         if not root.resolve().is_relative_to(self.references.output_root.resolve()):
             raise ValueError("material scope escapes output root")
-        root.mkdir(parents=True, exist_ok=True)
+        if _current_check() is None:
+            root.mkdir(parents=True, exist_ok=True)
         return root.resolve()
 
     def _path(self, scope: MaterialScope, relative_path: str) -> Path:
@@ -61,6 +62,7 @@ class MaterialStore:
         return manifest
 
     def _write(self, scope: MaterialScope, path: str, body: bytes) -> None:
+        _require_reference_writer()
         target = self._path(scope, path)
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.exists():
@@ -96,6 +98,11 @@ class MaterialStore:
         return item, self._bytes(ref, item.relative_path, ref.sha256, item.byte_size)
 
     def parsed(self, ref: MaterialRef) -> tuple[ParsedMaterialArtifact, str, SourceMap]:
+        check = _current_check()
+        if check is not None:
+            key = (self._root(ref), ref)
+            if check.last_parsed is not None and check.last_parsed[0] == key:
+                return check.last_parsed[1]
         item = next((a for a in self.load(self.scope(ref)).parsed if a.ref == ref), None)
         if item is None:
             raise ValueError("parsed reference is not registered with this hash")
@@ -109,6 +116,8 @@ class MaterialStore:
         index = item.source_map
         mapping = SourceMap.model_validate_json(self._bytes(ref, index.relative_path, index.sha256, index.byte_size))
         self._validate_parsed(item, text, mapping, raw)
+        if check is not None:
+            check.last_parsed = key, (item, text, mapping)
         return item, text, mapping
 
     @staticmethod
@@ -128,6 +137,7 @@ class MaterialStore:
             raise ValueError("source-map does not cover parsed text")
 
     def save_raw(self, item: RawMaterialArtifact, body: bytes) -> RawMaterialArtifact:
+        _require_reference_writer()
         if digest(body) != item.ref.sha256 or len(body) != item.byte_size:
             raise ValueError("raw body does not match descriptor")
         scope = self.scope(item.ref)
@@ -149,6 +159,7 @@ class MaterialStore:
         return item
 
     def save_parsed(self, item: ParsedMaterialArtifact, text: str, mapping: SourceMap) -> ParsedMaterialArtifact:
+        _require_reference_writer()
         from .schemas.materials import canonical_material_json
         body = text.encode("utf-8")
         index_body = canonical_material_json(mapping.model_dump(mode="json")) + b"\n"

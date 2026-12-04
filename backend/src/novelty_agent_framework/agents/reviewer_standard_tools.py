@@ -13,6 +13,7 @@ from ..core.standard_prompts import Source
 from ..schemas import ReaderArguments, ReferenceReadResult, ResearcherToolObservation
 from ..schemas.failures import FailureCode as C, FailureEvent, FailureScope, make_failure
 from ..schemas.reviewer_handoff import SummaryRecheckTarget
+from .reviewer_standard_history import ReviewHistory
 
 
 class Address(ReaderArguments):
@@ -49,7 +50,11 @@ class CardReader:
         self.dates = ReviewDates.for_request(request, reader) if request is not None else None
         self.timing = {e.evidence_id: self.dates.evidence(e) for e in request.evidence} if request else {}
         self.issues = []
-        self._versions = {}
+        self.history = ReviewHistory(request, reader, self.dates) if request is not None else None
+        if request is not None:
+            for item in request.evidence:
+                if item.quote and item.evidence_id in request.cards[0].evidence_ids:
+                    self.history.evidence(request.cards[0].card_id, item)
         if reader is not None:
             limit = min(reader.reader.max_chars_per_read, 16_000)
             size = (int, Field(default=min(reader.default_chars_per_read, limit), ge=1, le=limit))
@@ -97,17 +102,14 @@ class CardReader:
                 or raw["work_id"] != entry["work_id"]):
             raise ValueError("Reader changed the resolved address")
         key = (raw["namespace"], raw["artifact_id"])
-        if raw["sha256"] != self._versions.get(key, raw["sha256"]):
-            raise ValueError("Reader changed the material version between pages")
         if raw["has_more"] and raw["char_end"] <= raw["char_start"]:
             raise ValueError("Reader did not advance the continuation")
         source = Source(raw["text"], "reader", raw["artifact_id"], namespace=raw["namespace"],
                         read_id=raw["read_id"]).xml()
         timing = self.dates.resolve(*key, raw["work_id"], sha256=raw["sha256"])
-        item = self.ledger.register(raw, obs)
+        item = self.history.register(self.ledger, raw, obs)
         if item:
             self.timing[item.evidence_id] = timing
-        self._versions[key] = raw["sha256"]
         next_page = {"namespace": key[0], "artifact_id": key[1], "char_start": raw["char_end"],
                      "max_chars": address.max_chars} if raw["has_more"] else None
         return {"evidence_id": item.evidence_id if item else None, **timing,

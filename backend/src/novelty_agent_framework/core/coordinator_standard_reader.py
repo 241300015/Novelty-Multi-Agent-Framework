@@ -7,7 +7,7 @@ from ..schemas import ResearcherToolObservation
 from ..schemas.failures import CodedFailure, FailureCode as C
 from ..tools.coordinator_reader import CoordinatorReadArguments, CoordinatorReaderTool
 from .failure_classification import material_failure_code
-from .standard_loop import Permit, Problem, Verified
+from .standard_loop import LoopState, Permit, Problem, Verified
 from .standard_prompts import Source
 
 
@@ -18,6 +18,34 @@ class ReadArguments(CoordinatorReadArguments):
 
 class StandardCoordinatorReader(CoordinatorReaderTool):
     args_schema = ReadArguments
+
+    def history_check(self, scope):
+        grants = {m.material_id: m.model_copy(deep=True) for m in scope.material_index}
+
+        def check(state: LoopState) -> None:
+            current = {m.material_id: m for m in state.scope.material_index}
+            if len(current) != len(state.scope.material_index):
+                raise PermissionError("ambiguous Coordinator material grant")
+            checked = set()
+            for row in state.records:
+                if row.call.name != self.name or row.view["status"] not in {"ok", "empty", "reused"}:
+                    continue
+                args = self.args_schema.model_validate(row.arguments)
+                ref = current.get(args.material_id)
+                if ref is None or ref != grants.get(args.material_id):
+                    raise PermissionError("Coordinator material grant changed")
+                read = row.observation.payload.get("read_result") if row.observation else None
+                if not read or row.version != ref.sha256 or not _matches(read, ref, args):
+                    raise ValueError("Coordinator read no longer matches its grant")
+                key = (ref.path, ref.sha256)
+                if key not in checked:
+                    try:
+                        self._verified_bytes(ref)
+                    except (OSError, RuntimeError) as exc:
+                        raise ValueError("Coordinator material is unavailable") from exc
+                    checked.add(key)
+
+        return check
 
     async def ainvoke(self, arguments, *, scope):
         try:
@@ -56,6 +84,15 @@ def verified_reads(state):
             if row.view["status"] == "ok"}
 
 
+def _matches(read, ref, args):
+    bound = {
+        "material_id": ref.material_id, "kind": ref.kind, "point_id": ref.point_id,
+        "path": ref.path, "json_pointer": ref.json_pointer + args.content_pointer,
+        "sha256": ref.sha256,
+    }
+    return all(read.get(k) == v for k, v in bound.items())
+
+
 def verify_read(state, name, args, observation):
     if not observation.succeeded:
         code = observation.payload["code"]
@@ -67,13 +104,8 @@ def verify_read(state, name, args, observation):
     ref = next(m for m in state.scope.material_index if m.material_id == args.material_id)
     read = observation.payload["read_result"]
     size = len(read["text"])
-    bound = {
-        "material_id": ref.material_id, "kind": ref.kind, "point_id": ref.point_id,
-        "path": ref.path, "json_pointer": ref.json_pointer + args.content_pointer,
-        "sha256": ref.sha256,
-    }
     if (observation.arguments != args.model_dump()
-            or any(read.get(k) != v for k, v in bound.items())
+            or not _matches(read, ref, args)
             or not read["read_id"] or read["read_id"] in verified_reads(state)
             or read["char_end"] != read["char_start"] + size or size > args.max_chars
             or not 0 <= read["char_start"] <= args.char_start

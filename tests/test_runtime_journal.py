@@ -1,13 +1,17 @@
 """Exercise the production observer and physical dispatch boundary, including debug off."""
 
 import json
+from dataclasses import replace
+from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
 from urllib.error import URLError
 
 import httpx
 import pytest
 
-from backend.env import ChatMessage, ModelProfile, OpenAICompatibleChatClient
+from backend.env import ChatMessage, ModelCallEvent, ModelProfile, ModelResponse, OpenAICompatibleChatClient
+from novelty_agent_framework.core.trajectory import replay
 from backend.env.model_client import ModelCallBudgetExceeded, ModelClientError
 from novelty_agent_framework.core.runtime_artifacts import (
     ProviderPhysicalBudgetExceeded, RuntimeArtifactManager, RuntimeDebugConfig,
@@ -56,3 +60,83 @@ def test_debug_does_not_control_dispatch_budgets(tmp_path, monkeypatch, enabled)
     assert len(physical) == 2 and len(attempts) == 1
     if not enabled:
         assert not list(tmp_path.iterdir())
+
+
+def history(run):
+    return list(replay(run.run_dir, run_id=run.run_id, paper_id=run.paper_id))
+
+
+@pytest.mark.parametrize("debug,mode,retained", [
+    (False, "metadata", False), (False, "approved", False),
+    (True, "metadata", False), (True, "approved", True),
+])
+def test_replay_retention_and_denial(tmp_path, monkeypatch, debug, mode, retained):
+    sent = []
+
+    def send(request, **kwargs):
+        sent.append(request.data)
+        return BytesIO(json.dumps({"choices": [{"message": {
+            "content": "OK", "reasoning_content": "private-native-state",
+        }}], "usage": {"prompt_tokens": 3, "completion_tokens": 1}}).encode())
+
+    monkeypatch.setattr("urllib.request.urlopen", send)
+    with manager(tmp_path, enabled=debug, trajectory=mode) as run:
+        client().complete([ChatMessage("user", "public fixture")])
+        with pytest.raises(ModelCallBudgetExceeded):
+            client().complete([ChatMessage("user", "not sent")])
+        _, archive = run.finish_run("SUCCESS")
+    events = history(run)
+    by_kind = {e["kind"]: e for e in events}
+    request = by_kind["model.request"]
+    assert len(sent) == 1
+    assert request["replayable"] is retained
+    if retained:
+        assert json.loads(sent[0]) == request["payload"]
+        assert by_kind["model.response_parsed"]["payload"]["message"]["content"] == "OK"
+    else:
+        assert request["payload"] is None
+        assert not (run.run_dir / "objects").exists()
+    assert by_kind["model.denied"]["metrics"] == {"reserved": 1, "limit": 1}
+    assert by_kind["model.response"]["metrics"]["input_tokens"] == 3
+    assert by_kind["model.response"]["metrics"]["cost"] is None
+    if archive:
+        assert not (archive / "objects").exists()
+    for path in tmp_path.rglob("*"):
+        if path.is_file():
+            assert b"private-native-state" not in path.read_bytes()
+            assert b"synthetic-private-key" not in path.read_bytes()
+
+
+def test_dispatched_cancellation_waits_for_late_transport_accounting(tmp_path):
+    start = ModelCallEvent("fixture", "chat", "fixture", datetime.now(timezone.utc),
+                           0, 1, phase="START", call_id="attempt-1")
+    with manager(tmp_path, enabled=False, trajectory="metadata") as run:
+        run.record_model_call(start)
+        run.record_model_call(replace(start, phase="TRANSPORT_INVOKED"))
+        run.record_model_call(replace(start, phase="CANCELLED"))
+        run.finish_run("INTERRUPTED")
+        run.record_model_call(replace(start, phase="COMPLETE", response=ModelResponse(
+            "late", usage={"prompt_tokens": 16, "completion_tokens": 2})))
+    events = {e["kind"]: e for e in history(run)}
+    assert events["run.finished"]["metrics"]["unresolved"] == 1
+    late = events["model.response"]
+    assert events["model.cancelled"]["event_id"] in late["parents"]
+    assert late["metrics"]["reserved"] == 1
+    assert late["metrics"]["input_tokens"] == 16
+
+
+def test_failed_journal_commit_never_dispatches_or_resets_allowance(tmp_path, monkeypatch):
+    def broken(*args, **kwargs):
+        raise OSError("simulated full disk")
+
+    from novelty_agent_framework.core import trajectory
+    with manager(tmp_path, enabled=False, trajectory="metadata") as run:
+        monkeypatch.setattr(trajectory, "_head", broken)
+        monkeypatch.setattr("urllib.request.urlopen", lambda *a, **kw: pytest.fail("sent"))
+        from backend.env.model_client import ModelTraceError
+        with pytest.raises(ModelTraceError):
+            client().complete([ChatMessage("user", "not sent")])
+        with pytest.raises(trajectory.TrajectoryError):
+            run.reserve_provider_request(provider="source", operation="search")
+    with pytest.raises(trajectory.TrajectoryError):
+        history(run)

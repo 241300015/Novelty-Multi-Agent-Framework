@@ -461,12 +461,7 @@ class ToolCallHarness:
                     ),
                     C.HARNESS_MULTIPLE_CALLS,
                 )
-                response = ModelResponse(
-                    content=response.content,
-                    tool_calls=original_tool_calls[:1],
-                    raw=response.raw,
-                    usage=response.usage,
-                )
+                response = replace(response, tool_calls=original_tool_calls[:1])
 
             assistant_message = ChatMessage(
                 role="assistant",
@@ -518,6 +513,7 @@ class ToolCallHarness:
                     agent_arguments=dict(selected_call.arguments),
                     resolved_arguments=resolved_arguments,
                     agent_tool_call_id=tool_call.id,
+                    model_request_id=getattr(response, "client_call_id", None),
                 )
                 if runtime is not None
                 else None

@@ -20,6 +20,7 @@ from ..schemas.domain import NoveltyPoint, PaperDigest, StrictModel
 from ..schemas.failures import FailureCode as C
 from .failure_classification import model_failure_code, output_failure_code
 from .paper_reading import PaperReader, PaperReadingError
+from .runtime_artifacts import current_runtime_artifacts
 
 SUGGESTED_POINT_COUNT = 3
 
@@ -222,6 +223,9 @@ class ExtractorHarness:
                 raise ExtractorHarnessError(code, str(exc)) from exc
             record["output"] = response.content
             record["usage"] = dict(response.usage)
+            runtime = current_runtime_artifacts()
+            request_id = getattr(response, "client_call_id", None)
+            counts = {"role_used": self.used[role], "role_limit": self.limits[role]}
             try:
                 if response.tool_calls:
                     raise ExtractorHarnessError(C.HARNESS_NATIVE_CALL, "native tool calls are not authorized")
@@ -229,12 +233,14 @@ class ExtractorHarness:
                 record["validation_status"] = "passed"
                 if correction_record is not None:
                     correction_record["status"] = "verified"
-                return result
             except (ValueError, TypeError, KeyError) as exc:
                 record["validation_status"] = "failed"
                 record["validation_error"] = str(exc)
                 code = getattr(exc, "code", output_failure_code(exc))
                 failure = self._event(code, role, str(exc), action="correct_output")
+                if runtime:
+                    runtime.record_event("extractor.verify", failure, actor=role, status="FAILED",
+                                         code=code.value, request_id=request_id, metrics=counts)
                 signature = _digest(response.content)
                 if signature in seen or attempt == 1:
                     if correction_record is not None:
@@ -249,6 +255,11 @@ class ExtractorHarness:
                 correction_record = {"kind": "legality", "role": role,
                     "failure": failure, "procedure_version": procedure.version, "status": "attempted"}
                 self.trace["corrections"].append(correction_record)
+                continue
+            if runtime:
+                runtime.record_event("extractor.verify", {"corrected": correction_record is not None},
+                                     actor=role, status="SUCCESS", request_id=request_id, metrics=counts)
+            return result
 
     def _read_options(self):
         remaining = [row for row in self.index["segments"] if row["segment_id"] not in self.reads]

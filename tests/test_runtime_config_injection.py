@@ -101,7 +101,7 @@ def test_perturbed_config_reaches_runtime_objects(tmp_path):
 
 
 def test_default_runtime_is_english_only_with_expanded_tool_budgets():
-    config = load_application_config()
+    config = load_application_config(environ={})
     workflow = build_workflow(config)
 
     assert workflow.services.coordinator.research_languages == ("en",)

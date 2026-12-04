@@ -1,0 +1,384 @@
+{
+  "baseline": "625100e9824de16f8d30e14767e8a62fe84196b4",
+  "calls": [
+    {
+      "role": "extractor",
+      "request_sha256": "ea50a4d6113804595dc7e0ce543d4531224560cb1b89f1f61ef6179e2d913fcd",
+      "reply": {
+        "option_ids": [
+          "not_issued"
+        ],
+        "reason": "录制一次无效选项，验证纠正。"
+      }
+    },
+    {
+      "role": "extractor",
+      "request_sha256": "e31a1e5d2e94c6d5e4ae1a6253e3f8b0526fcda94f408555171a499037aa3fb9",
+      "reply": {
+        "option_ids": [
+          "x<handle-2>:read:body-1"
+        ],
+        "reason": "读论文。"
+      }
+    },
+    {
+      "role": "extractor",
+      "request_sha256": "3e9453e080445e99cffd0214ce065177de362eb246bc86adda988b59af74d7f5",
+      "reply": {
+        "option_id": "x<handle-2>:generate:v0",
+        "points": [
+          {
+            "claim": "用频率草图记录节点次数",
+            "technical_features": [
+              "用频率草图记录节点次数"
+            ],
+            "source_locations": [
+              "paper:<input-run>:<verified-index-hash>:full_text[0:35]"
+            ]
+          },
+          {
+            "claim": "在新事件到达时更新调度队列",
+            "technical_features": [
+              "在新事件到达时更新调度队列"
+            ],
+            "source_locations": [
+              "paper:<input-run>:<verified-index-hash>:full_text[0:35]"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "role": "extractor",
+      "request_sha256": "4715f3d62cc0694e3b9b155e1711a50043c0cd1ce8ef813959cd4b77d28d87b9",
+      "reply": {
+        "point_reviews": [
+          {
+            "point_id": "NP-1",
+            "status": "pass",
+            "issues": []
+          },
+          {
+            "point_id": "NP-2",
+            "status": "pass",
+            "issues": []
+          }
+        ],
+        "missing_contributions": [],
+        "read_requests": [],
+        "comparisons": [
+          {
+            "option_id": "compare-NP-1-NP-2",
+            "relation": "distinct",
+            "reason": "技术机制不同。",
+            "source_locations": [
+              "paper:<input-run>:<verified-index-hash>:full_text[0:35]"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "role": "planner",
+      "request_sha256": "0e3d9173694b38bc3808e9aa3464f7e2ff6838e02faeee5ebceeef16114ffd53",
+      "reply": {
+        "routes": [
+          {
+            "level": "direct_precedent",
+            "purpose": "Check earlier work.",
+            "verify_on_read": "Check mechanism.",
+            "concepts": [
+              [
+                "frequency mechanism"
+              ]
+            ]
+          },
+          {
+            "level": "similar_mechanism",
+            "purpose": "Check earlier work.",
+            "verify_on_read": "Check mechanism.",
+            "concepts": [
+              [
+                "frequency method"
+              ]
+            ]
+          },
+          {
+            "level": "similar_effect",
+            "purpose": "Check earlier work.",
+            "verify_on_read": "Check mechanism.",
+            "concepts": [
+              [
+                "frequency effect"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "role": "planner",
+      "request_sha256": "90a290652f53281b6533a037f7e4737dad02aa24a3e3ca929efe766ca39e8fc9",
+      "reply": {
+        "routes": [
+          {
+            "level": "direct_precedent",
+            "purpose": "Check earlier work.",
+            "verify_on_read": "Check mechanism.",
+            "concepts": [
+              [
+                "event mechanism"
+              ]
+            ]
+          },
+          {
+            "level": "similar_mechanism",
+            "purpose": "Check earlier work.",
+            "verify_on_read": "Check mechanism.",
+            "concepts": [
+              [
+                "event method"
+              ]
+            ]
+          },
+          {
+            "level": "similar_effect",
+            "purpose": "Check earlier work.",
+            "verify_on_read": "Check mechanism.",
+            "concepts": [
+              [
+                "event effect"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "role": "researcher",
+      "request_sha256": "51df420975c74ac322d43c2936366403d324de85837bde05598382873a453f24",
+      "reply": {
+        "option_id": "v1_0"
+      }
+    },
+    {
+      "role": "researcher",
+      "request_sha256": "76e13dab90e30ab82639a377f5f12b1fcaf8bdc506040b509f6f71a30d3d5f76",
+      "reply": {
+        "option_id": "v2_0"
+      }
+    },
+    {
+      "role": "researcher",
+      "request_sha256": "0acbac6de42cdbcb35da38c11a7d28899a77e190797ef0ef854dfdd33b9e95ad",
+      "reply": {
+        "option_id": "v3_1"
+      }
+    },
+    {
+      "role": "researcher",
+      "request_sha256": "41e3a880fa45a11b27abcf8878de2dacfbb5d3676be61fbbafbe2a615f636b02",
+      "reply": {
+        "card": {
+          "main_contribution": "作者明确说明了同一技术机制。",
+          "overlaps": [
+            "技术机制相符。"
+          ],
+          "differences": [],
+          "quote_selections": [
+            {
+              "option_id": "span_<handle-3>",
+              "interpretation": "参考论文直接描述该机制。",
+              "confidence": 0.9
+            }
+          ],
+          "possible_baseline": true,
+          "relevance": 0.9,
+          "confidence": 0.9
+        },
+        "no_evidence_reason": null
+      }
+    },
+    {
+      "role": "researcher",
+      "request_sha256": "db6cdb83ee13563595f3e5d62e6e7959967589dbf4a9b53e8fd8586d755d370c",
+      "reply": {
+        "option_id": "v1_0"
+      }
+    },
+    {
+      "role": "researcher",
+      "request_sha256": "b61f6f7da779fd69692d63268341332085cf18ad16c56f8131b5f989d3c6e6f1",
+      "reply": {
+        "option_id": "v2_0"
+      }
+    },
+    {
+      "role": "researcher",
+      "request_sha256": "3ecc6076e63ec7eabed48637ca390afc9015927899ddc36e59aaf25b4b7b2148",
+      "reply": {
+        "option_id": "v3_1"
+      }
+    },
+    {
+      "role": "researcher",
+      "request_sha256": "ddfdcdee731652007515b5f9176d8db4d0916aa6c8633d36f0d852ba467aa32f",
+      "reply": {
+        "card": {
+          "main_contribution": "作者明确说明了同一技术机制。",
+          "overlaps": [
+            "技术机制相符。"
+          ],
+          "differences": [],
+          "quote_selections": [
+            {
+              "option_id": "span_<handle-4>",
+              "interpretation": "参考论文直接描述该机制。",
+              "confidence": 0.9
+            }
+          ],
+          "possible_baseline": true,
+          "relevance": 0.9,
+          "confidence": 0.9
+        },
+        "no_evidence_reason": null
+      }
+    },
+    {
+      "role": "card_reviewer",
+      "request_sha256": "475b84f6affcad8769e2993dc88c6bbe0b3f366ecd22309f17acd703f3c06013",
+      "reply": {
+        "option_id": "rv_<handle-6>_1_0"
+      }
+    },
+    {
+      "role": "card_reviewer",
+      "request_sha256": "7261b8f8c8b304a42dc08a37b865947d8131711948842388ba090f8baed81b99",
+      "reply": {
+        "option_id": "rv_<handle-6>_2_0"
+      }
+    },
+    {
+      "role": "card_reviewer",
+      "request_sha256": "acdaf64e3d1f15a18952f421bc8c215c33cd0b62c938ae876bcaa6ebb0674ee8",
+      "reply": {
+        "material_assessment": "仅依据摘要中的明确表述。",
+        "material_evidence_choices": [
+          "e<handle-5>_1"
+        ],
+        "feature_judgments": {
+          "comparison_1": {
+            "judgment_choice": "j<handle-5>_1",
+            "basis_choice": "b<handle-5>_1",
+            "attribution_choice": "a<handle-5>_1",
+            "evidence_choices": [
+              "e<handle-5>_1"
+            ],
+            "reason": "作者直接陈述了相同机制。"
+          }
+        },
+        "supplement_request": null
+      }
+    },
+    {
+      "role": "card_reviewer",
+      "request_sha256": "2504b629c64583f2f9fb098b46f9b4f85e7730628b076257616416fc4253556a",
+      "reply": {
+        "option_id": "rv_<handle-8>_1_0"
+      }
+    },
+    {
+      "role": "card_reviewer",
+      "request_sha256": "ad371ad7919e414bab3b603d149e2c3a334669842e06e130ba841bb569d2c9e9",
+      "reply": {
+        "option_id": "rv_<handle-8>_2_0"
+      }
+    },
+    {
+      "role": "card_reviewer",
+      "request_sha256": "62e4c38182af0fae11360b5f89561dab9095c8e4f543315620f5ab9eba7a3a83",
+      "reply": {
+        "material_assessment": "仅依据摘要中的明确表述。",
+        "material_evidence_choices": [
+          "e<handle-7>_1"
+        ],
+        "feature_judgments": {
+          "comparison_1": {
+            "judgment_choice": "j<handle-7>_1",
+            "basis_choice": "b<handle-7>_1",
+            "attribution_choice": "a<handle-7>_1",
+            "evidence_choices": [
+              "e<handle-7>_1"
+            ],
+            "reason": "作者直接陈述了相同机制。"
+          }
+        },
+        "supplement_request": null
+      }
+    },
+    {
+      "role": "point_reviewer",
+      "request_sha256": "b52e4b211a012b11aab695693becbd5b0d0ba7658b69e5a2e1071ef32e1418fb",
+      "reply": {
+        "option_id": "rs_<handle-10>_1_1"
+      }
+    },
+    {
+      "role": "point_reviewer",
+      "request_sha256": "3e8d1582a7d8233db89535f67b773eae228517c890afd2518319dd5a4aeac28f",
+      "reply": {
+        "status": "reviewed",
+        "verdict": "not_novel",
+        "verdict_reason": "前作摘要直接披露了该机制。",
+        "confidence": 0.7,
+        "supplement_request": null
+      }
+    },
+    {
+      "role": "point_reviewer",
+      "request_sha256": "602425808ccbbd6089ac8cf197418b1aabc6e8122bad11205c87e222e6d0797c",
+      "reply": {
+        "option_id": "rs_<handle-12>_1_1"
+      }
+    },
+    {
+      "role": "point_reviewer",
+      "request_sha256": "eaa5437230adbb6d92ed1132cd596b1c2a58cef3fdc56c33e2e64b3aaeca8b58",
+      "reply": {
+        "status": "reviewed",
+        "verdict": "not_novel",
+        "verdict_reason": "前作摘要直接披露了该机制。",
+        "confidence": 0.7,
+        "supplement_request": null
+      }
+    },
+    {
+      "role": "coordinator",
+      "request_sha256": "1f27260ffeb58a2fe5499524af8e4ebec82bf12fd0e6e1d8409933b3692cfb0a",
+      "reply": {
+        "conclusions": [
+          {
+            "novelty_point_id": "NP-1",
+            "summary": "前作明确描述了这一机制。",
+            "supporting_card_ids": [
+              "card_ba7fc83b56a719a3264fb20c"
+            ],
+            "counter_card_ids": []
+          },
+          {
+            "novelty_point_id": "NP-2",
+            "summary": "前作明确描述了这一机制。",
+            "supporting_card_ids": [
+              "card_0fa828b0a39a05c19959fa4c"
+            ],
+            "counter_card_ids": []
+          }
+        ],
+        "limitations": [
+          "比较限于合成摘要。"
+        ]
+      }
+    }
+  ],
+  "result_sha256": "8d571350710a59df6cf46fac95d217697c433f714dce4ba2b12da550257325a2"
+}

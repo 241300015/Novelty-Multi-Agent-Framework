@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import contextvars
+import hashlib
 import json
 import os
 import random
@@ -619,29 +620,36 @@ def main() -> int:
         # This experiment is intentionally a single-round control for both the
         # sampled and full MG19333vrw runs.
         config.project.workflow.max_rounds = 1
+        workspace = PROJECT_ROOT / "outputs" / args.paper_id
+        reused = None
+        if args.resume:
+            paths = (workspace / "paper-input" / "others" / "paper.json",
+                     workspace / "novelty-points.json",
+                     workspace / "subject_references" / "bootstrap.json")
+            if not all(path.is_file() for path in paths):
+                raise FileNotFoundError("--resume requires persisted paper.json, novelty-points.json, and bootstrap.json")
+            reused = {path.name: path.read_bytes() for path in paths}
         # Production full-pipeline preflight must happen before MinerU,
         # bootstrap, search, or any other costly work begins.
-        workflow = build_standard_full_workflow(config)
+        workflow = build_standard_full_workflow(
+            config, pdf_input=None if args.resume else args.pdf, reused_inputs=reused,
+        )
+        snapshot = config._startup_manifest["code"]["source_snapshot"]
+        metrics["startup"] = {"path": snapshot["path"], "sha256": snapshot["snapshot_sha256"]}
         metrics["model_overrides"] = {
             "active": [name for name in MODEL_OVERRIDE_ENV_NAMES if os.environ.get(name)],
             "verified_without_overrides": not any(
                 os.environ.get(name) for name in MODEL_OVERRIDE_ENV_NAMES
             ),
         }
-        workspace = PROJECT_ROOT / "outputs" / args.paper_id
         fixed_points = None
-        if args.resume:
-            paper_path = workspace / "paper-input" / "others" / "paper.json"
-            points_path = workspace / "novelty-points.json"
-            bootstrap_path = workspace / "subject_references" / "bootstrap.json"
-            if not all(path.is_file() for path in (paper_path, points_path, bootstrap_path)):
-                raise FileNotFoundError("--resume requires persisted paper.json, novelty-points.json, and bootstrap.json")
-            paper = PaperInput.model_validate_json(paper_path.read_text(encoding="utf-8"))
+        if reused is not None:
+            paper = PaperInput.model_validate_json(reused["paper.json"])
             if paper.metadata.get("source") != "mineru":
                 raise RuntimeError(f"Persisted PaperInput is not MinerU: {paper.metadata.get('source')}")
             fixed_points = [
                 NoveltyPoint.model_validate(item)
-                for item in json.loads(points_path.read_text(encoding="utf-8"))["novelty_points"]
+                for item in json.loads(reused["novelty-points.json"])["novelty_points"]
             ]
             all_point_count = len(fixed_points)
             if args.sample_one_task:
@@ -668,10 +676,20 @@ def main() -> int:
         else:
             processing_started = time.perf_counter()
             processor = _configure_processor(config, recorder)
+
+            def check_pdf() -> None:
+                # Preserve the original filename used by the processor while
+                # checking that its input still agrees with the frozen copy.
+                with args.pdf.open("rb") as source:
+                    if hashlib.file_digest(source, "sha256").hexdigest() != config._startup_manifest["input"]["sha256"]:
+                        raise ValueError("PDF changed after startup snapshot")
+
+            check_pdf()
             document = recorder.timed(
                 "MinerU + Paper processing",
                 lambda: processor.process(args.pdf, paper_id=args.paper_id),
             )
+            check_pdf()
             paper = processor.to_paper_input(document)
             persist_paper_input(document, paper)
             processing_elapsed = time.perf_counter() - processing_started

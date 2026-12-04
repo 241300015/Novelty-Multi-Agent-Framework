@@ -749,7 +749,7 @@ class NoveltyWorkflow:
 
                 async def review_point(point):
                     try:
-                        with provider_request_budget_task(f"point:{point.point_id}"):
+                        with provider_request_budget_task(f"point:{point.point_id}", point_id=point.point_id):
                             return await invoke_point(point), None
                     except Exception as exc:
                         safe_error = _safe_error(exc)
@@ -762,7 +762,8 @@ class NoveltyWorkflow:
                         )
 
                 async def review_card(request, card):
-                    with provider_request_budget_task(f"card:{card.novelty_point_id}:{card.card_id}"):
+                    with provider_request_budget_task(f"card:{card.novelty_point_id}:{card.card_id}",
+                                                      point_id=card.novelty_point_id, card_id=card.card_id):
                         return await review_card_body(request, card)
 
                 async def review_card_body(request, card):

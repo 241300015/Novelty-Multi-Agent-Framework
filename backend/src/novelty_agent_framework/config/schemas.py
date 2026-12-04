@@ -281,6 +281,7 @@ class WorkflowConfig(ConfigModel):
 
 class RuntimeDebugSettingsConfig(ConfigModel):
     enabled: bool = True
+    trajectory: Literal["off", "metadata", "approved"] = "off"
     output_root: str = "outputs"
     archive_root: str = "docs/experiments/runtime"
     max_inline_bytes: int = Field(default=256_000, gt=0)

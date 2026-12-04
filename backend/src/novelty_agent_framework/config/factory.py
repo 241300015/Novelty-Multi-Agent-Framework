@@ -511,6 +511,7 @@ def build_workflow(
             ),
             runtime_debug=RuntimeDebugConfig(
                 enabled=bool(raw.get("runtime_debug", {}).get("enabled", True)),
+                trajectory=raw.get("runtime_debug", {}).get("trajectory", "off"),
                 output_root=resolved_output_root,
                 archive_root=Path(
                     raw.get("runtime_debug", {}).get(
@@ -549,6 +550,8 @@ def build_standard_full_workflow(
     *,
     source_registry: RetrievalSourceRegistry | None = None,
     output_root: str | Path | None = None,
+    pdf_input: Path | None = None,
+    reused_inputs: Mapping[str, bytes] | None = None,
 ) -> NoveltyWorkflow:
     """构造标准 Full/PaperInput workflow，并强制 Reviewer 装配契约。"""
 
@@ -564,7 +567,15 @@ def build_standard_full_workflow(
         )
     from .experiment import prepare_startup
     resolved_root = Path(output_root if output_root is not None else config.project.runtime_debug.output_root)
-    prepare_startup(config, output_root=resolved_root, entrypoint="standard_full_workflow")
+    if pdf_input is not None and reused_inputs is not None:
+        raise ValueError("Choose either PDF processing or persisted experiment inputs")
+    entrypoint = "standard_full_workflow"
+    if pdf_input is not None:
+        entrypoint = "full_workflow"
+    elif reused_inputs is not None:
+        entrypoint = "full_workflow_resume"
+    prepare_startup(config, output_root=resolved_root, entrypoint=entrypoint,
+                    input_path=pdf_input, input_contents=reused_inputs)
     workflow = build_workflow(
         config, source_registry=source_registry, output_root=output_root
     )
@@ -777,6 +788,7 @@ def _build_workflow_from_application_config(
             candidate_limit_per_task=database.candidate_limit_per_task,
             runtime_debug=RuntimeDebugConfig(
                 enabled=runtime_debug.enabled,
+                trajectory=runtime_debug.trajectory,
                 output_root=resolved_output_root,
                 archive_root=Path(runtime_debug.archive_root),
                 max_inline_bytes=runtime_debug.max_inline_bytes,

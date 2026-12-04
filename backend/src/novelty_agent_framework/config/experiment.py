@@ -15,6 +15,9 @@ from pathlib import Path
 from typing import Any, Mapping
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from backend.env.context_admission import diagnostic_endpoint
+
+from .execution_audit import compatible_audit, enabled_roles, entry_scope, execution_audit, processing_models
 from .schemas import ApplicationConfig
 
 PROMPTS_ROOT = Path(__file__).resolve().parents[1] / "prompts"
@@ -33,6 +36,10 @@ def _secret_key(key: str) -> bool:
 def redact_config(value: Any) -> Any:
     """Preserve credential *references*, never credential values or signed URLs."""
     if isinstance(value, Mapping):
+        if "model" in value and isinstance(value.get("base_url"), str):
+            # Model endpoint queries and fragments can contain provider-specific
+            # secrets with arbitrary names. Keep only the diagnostic address.
+            value = {**value, "base_url": diagnostic_endpoint(value["base_url"])}
         return {str(key): "[REDACTED]" if _secret_key(str(key)) else redact_config(item)
                 for key, item in value.items()}
     if isinstance(value, (list, tuple)):
@@ -80,7 +87,12 @@ def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, st
     if guided_reading:
         result["researcher"]["card_selection"] = CARD_SELECTION_PROMPT
     if config.reviewer is not None and config.reviewer.enabled:
-        result["reviewer"] = {"review": config.reviewer.prompt}
+        result["reviewer"] = {
+            "review": config.reviewer.prompt,
+            "card": (config.reviewer.support_prompt if config.reviewer.controlled_reading
+                     else "reviewer/review_card"),
+            "summary": "reviewer/summarize_reviews",
+        }
     return result
 
 
@@ -108,7 +120,10 @@ def _selected_prompt_manifest(config: ApplicationConfig) -> dict[str, Any]:
     return result
 
 def freeze_config(config: ApplicationConfig, *, entrypoint: str = "workflow",
-                  input_path: Path | None = None, output_root: Path | None = None) -> dict[str, Any]:
+                  input_path: Path | None = None, output_root: Path | None = None,
+                  active_roles: tuple[str, ...] | None = None,
+                  include_processing: bool | None = None,
+                  runtime_controls: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """Validate again after caller mutations, then snapshot actual run settings."""
     raw = config.model_dump(mode="json")
     if output_root is not None:
@@ -151,6 +166,10 @@ def freeze_config(config: ApplicationConfig, *, entrypoint: str = "workflow",
                         "installed_packages": dict(sorted((item.metadata["Name"], item.version)
                                                           for item in distributions() if item.metadata.get("Name")))},
         "effective_config": effective, "effective_config_sha256": _sha(effective),
+        "execution_audit": redact_config(execution_audit(
+            config, entrypoint=entrypoint, active_roles=active_roles,
+            include_processing=include_processing, runtime_controls=runtime_controls,
+        )),
         "resolution": redact_config(resolution),
         "selected_prompts": _selected_prompt_manifest(config),
         "prompt_sha256": prompts, "code": {"commit": commit, "dirty": dirty,
@@ -175,11 +194,8 @@ def preflight_config(config: ApplicationConfig, *, environ: Mapping[str, str] | 
     def add(code: str, path: str, message: str, severity: str = "error") -> None:
         issues.append(dict(code=code, path=path, message=message, severity=severity))
 
-    roles = {name: getattr(config, name) for name in
-             ("researcher", "search_planner", "coordinator", "point_extractor")}
-    if config.reviewer and config.reviewer.enabled:
-        roles["reviewer"] = config.reviewer
-    elif require_reviewer:
+    roles = enabled_roles(config)
+    if require_reviewer and "reviewer" not in roles:
         add("reviewer_required", "reviewer", "This entrypoint requires an enabled Reviewer.")
     if active_roles is not None:
         unknown_roles = set(active_roles) - set(roles)
@@ -223,11 +239,7 @@ def preflight_config(config: ApplicationConfig, *, environ: Mapping[str, str] | 
                 add("unsupported_model_parameter", f"{name}.model.{param}",
                     "The client would silently discard this parameter.")
     if include_processing:
-        for field, alias in config.project.processing.items():
-            if field not in {"llm_model", "ocr_model"} or not alias:
-                continue
-            if field == "ocr_model" and not config.project.processing.get("ocr_fallback_enabled", True):
-                continue
+        for field, alias in processing_models(config).items():
             require_credential(alias)
             if field == "ocr_model":
                 require_capability(alias, "vision", "project.processing.ocr_model")
@@ -357,6 +369,10 @@ def verify_startup_snapshot(directory: Path) -> bool:
         raise ValueError("startup snapshot contains unlisted files")
     if _sha(manifest["snapshot_files"]) != manifest["snapshot_sha256"]:
         raise ValueError("startup snapshot manifest checksum mismatch")
+    if "execution-audit.json" in manifest["snapshot_files"]:
+        audit = json.loads((directory / "execution-audit.json").read_text(encoding="utf-8"))
+        if manifest.get("execution_audit") != audit:
+            raise ValueError("startup snapshot execution audit mismatch")
     return True
 
 
@@ -364,7 +380,7 @@ def prepare_startup(config: ApplicationConfig, *, output_root: Path,
                     entrypoint: str, snapshot_dir: Path | None = None,
                     input_path: Path | None = None,
                     input_contents: Mapping[str, bytes] | None = None,
-                    include_processing: bool = False,
+                    include_processing: bool | None = None,
                     active_roles: tuple[str, ...] | None = None,
                     require_reviewer: bool = True,
                     runtime_controls: Mapping[str, Any] | None = None) -> dict[str, Any]:
@@ -373,26 +389,38 @@ def prepare_startup(config: ApplicationConfig, *, output_root: Path,
     The archive captures dirty files as bytes, plus selected configuration and inputs.
     It does not claim to freeze external services, tokenizer servers or secret values.
     """
+    active_roles, include_processing = entry_scope(entrypoint, active_roles, include_processing)
     issues = require_preflight(config, include_processing=include_processing,
                                active_roles=active_roles, require_reviewer=require_reviewer)
     if config._startup_manifest:
         previous = config._startup_manifest
-        current = freeze_config(config, entrypoint=entrypoint, output_root=output_root)
+        current = freeze_config(config, entrypoint=entrypoint, output_root=output_root,
+                                active_roles=active_roles, include_processing=include_processing,
+                                runtime_controls=runtime_controls)
         if current["effective_config_sha256"] != previous["effective_config_sha256"]:
             raise ValueError("configuration changed after startup snapshot")
+        if not compatible_audit(previous["execution_audit"], current["execution_audit"]) or (
+            runtime_controls is not None and redact_config(runtime_controls) != previous["runtime_controls"]
+        ):
+            raise ValueError("execution scope or budget changed after startup snapshot")
         if input_path is not None and (previous.get("input") or {}).get("sha256") != hashlib.sha256(input_path.read_bytes()).hexdigest():
             raise ValueError("input changed after startup snapshot")
         for name, data in (input_contents or {}).items():
             if previous["code"]["source_snapshot"]["snapshot_files"].get("inputs/" + name) != hashlib.sha256(data).hexdigest():
                 raise ValueError("input contents changed after startup snapshot")
-        verify_startup_snapshot(Path(previous["code"]["source_snapshot"]["path"]))
+        directory = Path(previous["code"]["source_snapshot"]["path"])
+        verify_startup_snapshot(directory)
+        if previous["execution_audit"] != json.loads((directory / "execution-audit.json").read_text(encoding="utf-8")):
+            raise ValueError("execution audit changed after startup snapshot")
         expected_sources = previous["code"]["source_snapshot"]["source_files"]
         current_sources = {p.relative_to(PROJECT_ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                            for p in _startup_source_files()}
         if current_sources != expected_sources:
             raise ValueError("source changed after startup snapshot; restart with a new snapshot")
         return copy.deepcopy(previous)
-    frozen = freeze_config(config, entrypoint=entrypoint, input_path=input_path, output_root=output_root)
+    frozen = freeze_config(config, entrypoint=entrypoint, input_path=input_path, output_root=output_root,
+                           active_roles=active_roles, include_processing=include_processing,
+                           runtime_controls=runtime_controls)
     source_bytes = {p.relative_to(PROJECT_ROOT).as_posix(): p.read_bytes() for p in _startup_source_files()}
     source_hashes = {name: hashlib.sha256(data).hexdigest() for name, data in source_bytes.items()}
     # Reject a torn capture when a development edit races this startup.
@@ -430,6 +458,7 @@ def prepare_startup(config: ApplicationConfig, *, output_root: Path,
     for name, data in source_bytes.items():
         save("source/" + name, data)
     save("effective-config.json", (json.dumps(frozen["effective_config"], ensure_ascii=False, indent=2) + "\n").encode())
+    save("execution-audit.json", (json.dumps(frozen["execution_audit"], ensure_ascii=False, indent=2) + "\n").encode())
     # Reconstruct the default split-file loader too, without copying raw profiles
     # that might contain embedded credentials. These are generated effective values.
     config_root = Path(__file__).resolve().parent.relative_to(PROJECT_ROOT)

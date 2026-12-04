@@ -1,8 +1,4 @@
-"""Incremental, local runtime-debug artifacts owned by the Harness layer.
-
-The recorder is deliberately observational: it persists facts at run, stage and
-tool boundaries, but does not attempt root-cause diagnosis or replay.
-"""
+"""Run-scoped budgets, optional diagnostics and immutable replay events."""
 
 from __future__ import annotations
 
@@ -39,6 +35,8 @@ from ..diagnostics import (
     RuntimeDiagnosticContext,
 )
 from ..diagnostics.llm_usage import DEFAULT_PRICING_PATH, LlmPricingCatalog
+from .runtime_trace import RunTrace
+from .trajectory import Trajectory, restricted_field, restricted_text
 from ..schemas.failures import (
     CORRECTION_TRANSITIONS,
     CorrectionRecord,
@@ -101,14 +99,21 @@ _provider_budget_task: contextvars.ContextVar[str | None] = contextvars.ContextV
 
 
 @contextmanager
-def provider_request_budget_task(task_id: str):
+def provider_request_budget_task(task_id: str, *, point_id: str | None = None, card_id: str | None = None):
     """Give a parallel child task its own request allowance within its stage."""
     if not task_id:
         raise ValueError("budget task_id must be nonempty")
     token = _provider_budget_task.set(task_id)
+    scope = dict(_current_scope.get())
+    if point_id is not None:
+        scope["point_id"] = point_id
+    if card_id is not None:
+        scope["card_id"] = card_id
+    scope_token = _current_scope.set(scope)
     try:
         yield
     finally:
+        _current_scope.reset(scope_token)
         _provider_budget_task.reset(token)
 
 
@@ -125,8 +130,11 @@ class RuntimeDebugConfig:
     provider_request_limits_by_stage: dict[str, int] = dataclasses.field(default_factory=dict)
     max_model_calls: int = 80
     llm_pricing_path: Path = DEFAULT_PRICING_PATH
+    trajectory: str = "off"
 
     def __post_init__(self) -> None:
+        if self.trajectory not in {"off", "metadata", "approved"}:
+            raise ValueError("invalid trajectory retention mode")
         if self.max_inline_bytes < 1:
             raise ValueError("max_inline_bytes must be positive")
         if self.max_physical_provider_requests < 1:
@@ -222,8 +230,9 @@ class RuntimeArtifactManager:
         ) = None
         self._model_observer_token: contextvars.Token[Any] | None = None
         self._pricing_catalog: LlmPricingCatalog | None = None
+        self._trace: RunTrace | None = None
         self.run_dir: Path | None = None
-        if self.config.enabled:
+        if self.config.enabled or self.config.trajectory != "off":
             safe_paper_id = _safe_segment(paper_id)
             self.run_dir = (
                 Path(self.config.output_root)
@@ -231,6 +240,17 @@ class RuntimeArtifactManager:
                 / "runtime"
                 / _safe_segment(self.run_id)
             )
+            try:
+                self._pricing_catalog = LlmPricingCatalog.load(self.config.llm_pricing_path)
+            except (OSError, ValueError, json.JSONDecodeError):
+                # Preserve usage even if the price is unknown.
+                pass
+        if self.config.trajectory != "off":
+            journal = Trajectory(self.run_dir, run_id=self.run_id, paper_id=self.paper_id,
+                                 retain_payloads=self.config.enabled and self.config.trajectory == "approved")
+            self._trace = RunTrace(journal, {"identity": self.run_identity, "config": self.runtime_config,
+                                             "tools": self.enabled_tools})
+        if self.config.enabled:
             for child in ("stages", "tools", "llm_calls", "errors", "provider_requests",
                           "planner_events", "retrieval_events", "provider_budget",
                           "blobs", "config", "corrections"):
@@ -239,13 +259,6 @@ class RuntimeArtifactManager:
             if self.config.llm_pricing_path.is_file():
                 shutil.copy2(self.config.llm_pricing_path,
                              self.run_dir / "config" / "llm_pricing.json")
-            try:
-                self._pricing_catalog = LlmPricingCatalog.load(
-                    self.config.llm_pricing_path
-                )
-            except (OSError, ValueError, json.JSONDecodeError):
-                # Usage tracking remains useful even when a local price table is bad.
-                self._pricing_catalog = None
             self._write_correction_index()
             self._write_manifest("RUNNING")
 
@@ -270,6 +283,21 @@ class RuntimeArtifactManager:
             _current_run.reset(self._activation_token)
             self._activation_token = None
 
+    def _event_scope(self) -> dict[str, Any]:
+        stage = _current_stage_id.get()
+        child = _provider_budget_task.get()
+        invocation = stage or "run"
+        return {**_current_scope.get(), "stage_id": stage, "stage_name": _current_stage.get(),
+                "invocation_id": f"{invocation}/{child}" if child else invocation}
+
+    def record_event(self, kind: str, payload: Any, **fields: Any) -> None:
+        """Attach a domain observation to the active invocation, when opted in."""
+        if self._trace:
+            with self._lock:
+                scope = self._event_scope()
+                parent = self._trace.response_parent(scope, fields.get("request_id"))
+                self._trace.append(kind, scope, payload, parents=[parent], **fields)
+
     def record_outcome(self, outcome: Mapping[str, Any]) -> None:
         """Attach a compact, structured business outcome to the run summary."""
 
@@ -279,7 +307,8 @@ class RuntimeArtifactManager:
         """Link the existing run manifest to immutable business input indexes."""
         with self._lock:
             self._paper_reading_indexes.append(reference)
-            if self.run_dir is not None:
+            self.record_event("input.index", reference)
+            if self.config.enabled:
                 self._write_manifest("RUNNING")
 
     def record_correction(self, value: CorrectionRecord | Mapping[str, Any]) -> CorrectionRecord:
@@ -302,6 +331,7 @@ class RuntimeArtifactManager:
             })
         })
         if not self.config.enabled or self.run_dir is None:
+            self.record_event("correct", record, status=record.status.value)
             return record
         with self._lock:
             previous = self._correction_records.get(record.correction_id)
@@ -348,6 +378,7 @@ class RuntimeArtifactManager:
                 "recorded_at": record.recorded_at.isoformat(),
             })
             self._correction_records[record.correction_id] = record
+            self.record_event("correct", payload, status=record.status.value)
             self._write_correction_index()
             return record
 
@@ -396,6 +427,7 @@ class RuntimeArtifactManager:
     def record_provider_request(self, event: Mapping[str, Any]) -> None:
         """Persist a provider scheduler event without affecting business flow."""
 
+        self.record_event("provider.observation", event)
         if not self.config.enabled or self.run_dir is None:
             return
         with self._lock:
@@ -433,6 +465,9 @@ class RuntimeArtifactManager:
                 "limit": limit, "used": 0,
             })
             if budget["used"] >= budget["limit"]:
+                self.record_event("provider.denied", {"operation": operation, "budget_id": budget_id},
+                                  actor=provider, code="physical_request_limit",
+                                  metrics={"used": budget["used"], "limit": budget["limit"]})
                 raise ProviderPhysicalBudgetExceeded(
                     f"retrieval_incomplete_budget: physical provider request cap reached "
                     f"for {stage_name} ({stage_id}, task={task_id}), limit={budget['limit']}"
@@ -450,12 +485,15 @@ class RuntimeArtifactManager:
             }
             if self.config.enabled:
                 self._write_json(self.run_dir / "provider_budget" / f"{next_count:04d}.json", reservation)
+            self.record_event("provider.reserved", reservation, actor=provider,
+                              metrics={"used": budget["used"] + 1, "limit": budget["limit"]})
             budget["used"] += 1
             self._provider_dispatch_count = next_count
             return next_count
 
     def record_planner_event(self, event: Mapping[str, Any]) -> None:
         """Persist draft validation and compilation steps beside model calls."""
+        self.record_event("planner.verify", event)
         if not self.config.enabled or self.run_dir is None:
             return
         with self._lock:
@@ -478,6 +516,7 @@ class RuntimeArtifactManager:
 
     def record_retrieval_event(self, event: Mapping[str, Any]) -> None:
         """Persist provider-boundary objects and candidate-selection decisions."""
+        self.record_event("retrieval.observation", event)
         if not self.config.enabled or self.run_dir is None:
             return
         with self._lock:
@@ -495,6 +534,7 @@ class RuntimeArtifactManager:
 
     def record_reviewer_event(self, event: Mapping[str, Any]) -> None:
         """Persist Reviewer materials, registered reads, shadows and summary inputs."""
+        self.record_event("reviewer.verify", event)
         if not self.config.enabled or self.run_dir is None:
             return
         with self._lock:
@@ -518,8 +558,15 @@ class RuntimeArtifactManager:
             # consumes its reservation. Late billing and cancellation do not.
             if event.phase == "START" and call_key not in self._model_reservations:
                 if len(self._model_reservations) >= self.config.max_model_calls:
+                    self.record_event("model.denied", event.request_payload, request_id=call_key,
+                                      code="model_call_budget_exhausted",
+                                      metrics={"reserved": len(self._model_reservations),
+                                               "limit": self.config.max_model_calls})
                     raise ModelCallBudgetExceeded("model_call_budget_exhausted")
                 self._model_reservations.add(call_key)
+            if self._trace:
+                self._trace.model(self._event_scope(), event, call_key, len(self._model_reservations),
+                                  self.config.max_model_calls, self._model_accounting)
             if not self.config.enabled:
                 return
             existing = next((item for item in self._llm_call_records
@@ -685,6 +732,16 @@ class RuntimeArtifactManager:
             self._stage_counter += 1
             stage_id = f"stage_{self._stage_counter:04d}"
             stage_id_token = _current_stage_id.set(stage_id)
+            if self._trace:
+                parent = stage_id_token.old_value
+                try:
+                    self._trace.start_stage(self._event_scope(), parent if isinstance(parent, str) else None,
+                                            stage_input)
+                except BaseException:
+                    _current_stage_id.reset(stage_id_token)
+                    _current_scope.reset(scope_token)
+                    _current_stage.reset(token)
+                    raise
             if not self.config.enabled:
                 return StageHandle(stage_id, stage_name, None, started, time.monotonic(),
                                    token, stage_id_token, scope_token)
@@ -723,13 +780,21 @@ class RuntimeArtifactManager:
                 stage_id_token, scope_token,
             )
 
+    def _leave_stage(self, handle: StageHandle, value: Any, status: str) -> None:
+        try:
+            if self._trace:
+                with self._lock:
+                    self._trace.finish_stage(self._event_scope(), value, status)
+        finally:
+            if handle.stage_id_token is not None:
+                _current_stage_id.reset(handle.stage_id_token)
+            if handle.scope_token is not None:
+                _current_scope.reset(handle.scope_token)
+            if handle.context_token is not None:
+                _current_stage.reset(handle.context_token)
+
     def finish_stage(self, handle: StageHandle, stage_output: Any) -> None:
-        if handle.stage_id_token is not None:
-            _current_stage_id.reset(handle.stage_id_token)
-        if handle.scope_token is not None:
-            _current_scope.reset(handle.scope_token)
-        if handle.context_token is not None:
-            _current_stage.reset(handle.context_token)
+        self._leave_stage(handle, stage_output, "SUCCESS")
         if not self.config.enabled or handle.directory is None:
             return
         finished = _now()
@@ -758,12 +823,7 @@ class RuntimeArtifactManager:
             self._write_json(handle.directory / "meta.json", _public_record(record))
 
     def fail_stage(self, handle: StageHandle, exc: BaseException) -> None:
-        if handle.stage_id_token is not None:
-            _current_stage_id.reset(handle.stage_id_token)
-        if handle.scope_token is not None:
-            _current_scope.reset(handle.scope_token)
-        if handle.context_token is not None:
-            _current_stage.reset(handle.context_token)
+        self._leave_stage(handle, {"error_type": type(exc).__name__}, "FAILED")
         if not self.config.enabled or handle.directory is None:
             return
         finished = _now()
@@ -789,16 +849,19 @@ class RuntimeArtifactManager:
         resolved_arguments: Any,
         agent_tool_call_id: str | None = None,
         stage_name: str | None = None,
+        model_request_id: str | None = None,
     ) -> ToolCallHandle:
         started = _now()
         stage = stage_name if stage_name is not None else _current_stage.get()
-        if not self.config.enabled:
-            return ToolCallHandle(
-                "", tool_name, stage, None, started, time.monotonic(), agent_tool_call_id
-            )
         with self._lock:
             self._tool_counter += 1
             tool_call_id = f"tool_{self._tool_counter:04d}"
+            if self._trace:
+                self._trace.start_tool(self._event_scope(), tool_call_id, tool_name, agent_tool_call_id,
+                                       agent_arguments, resolved_arguments, model_request_id)
+            if not self.config.enabled:
+                return ToolCallHandle(tool_call_id, tool_name, stage, None, started,
+                                      time.monotonic(), agent_tool_call_id)
             path = self.run_dir / "tools" / (
                 f"{self._tool_counter:04d}_{_safe_segment(tool_name)}.json"
             )
@@ -843,7 +906,7 @@ class RuntimeArtifactManager:
             return None
         scope = _current_scope.get()
         for record in reversed(self._llm_call_records):
-            if record.get("scope") != scope:
+            if record.get("scope") != scope or record.get("parent_stage_id") != _current_stage_id.get():
                 continue
             response = record.get("response") or {}
             if any(getattr(call, "id", None) == agent_tool_call_id
@@ -863,6 +926,13 @@ class RuntimeArtifactManager:
         business_status: str | None = None,
         failure_phase: str | None = None,
     ) -> None:
+        if self._trace:
+            with self._lock:
+                self._trace.finish_tool(self._event_scope(), handle, {
+                    "raw_result": raw_result, "observation": normalized_result,
+                    "business_status": business_status,
+                    "error": type(error).__name__ if isinstance(error, BaseException) else error,
+                }, succeeded, failure_phase)
         if not self.config.enabled or handle.path is None:
             return
         with self._lock:
@@ -929,6 +999,12 @@ class RuntimeArtifactManager:
     ) -> tuple[Path | None, Path | None]:
         if status not in RUN_STATUSES - {"RUNNING"}:
             raise ValueError(f"invalid terminal run status {status!r}")
+        if self._trace:
+            with self._lock:
+                self._trace.finish(status, self._outcome, error, {
+                    "model_reservations": len(self._model_reservations),
+                    "provider_reservations": self._provider_dispatch_count,
+                })
         if not self.config.enabled:
             return None, None
         with self._lock:
@@ -952,7 +1028,11 @@ class RuntimeArtifactManager:
                 / _safe_segment(self.run_id)
             )
             archive.mkdir(parents=True, exist_ok=False)
-            shutil.copytree(self.run_dir, archive, dirs_exist_ok=True)
+            # Approval for local replay does not authorize publishing the
+            # journal and its objects to the experiment archive.
+            shutil.copytree(self.run_dir, archive, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns("events.jsonl", "events.head", "objects")
+                            if self._trace else None)
             self._archived_run_dir = archive
             self._finished_summary = summary
             workspace = Path(self.config.output_root) / _safe_segment(self.paper_id)
@@ -1049,6 +1129,8 @@ class RuntimeArtifactManager:
             "python_version": platform.python_version(),
             "os": platform.platform(),
             "runtime_debug_enabled": self.config.enabled,
+            "trajectory": ({"location": "original_run_only", "last_seq": self._trace.journal.last_seq,
+                            "mode": self.config.trajectory} if self._trace else None),
             "paper_reading_indexes": self._paper_reading_indexes,
             "correction_index": {
                 "schema_version": 1,
@@ -1364,6 +1446,8 @@ def _prepare_value(value: Any, *, max_inline_bytes: int, key: str | None = None,
     elif dataclasses.is_dataclass(value) and not isinstance(value, type):
         value = dataclasses.asdict(value)
     if isinstance(value, Mapping):
+        if value.get("type") in ("reasoning", "thinking", "redacted_thinking"):
+            return _REDACTED
         return {
             str(item_key): _prepare_value(
                 item_value, max_inline_bytes=max_inline_bytes, key=str(item_key),
@@ -1394,6 +1478,8 @@ def _prepare_value(value: Any, *, max_inline_bytes: int, key: str | None = None,
         redacted = _SENSITIVE_TEXT.sub(lambda match: f"{match.group(1)}={_REDACTED}", value)
         redacted = _SENSITIVE_URL_VALUE.sub(lambda match: f"{match.group(1)}{_REDACTED}", redacted)
         redacted = _URL_USERINFO.sub(lambda match: f"{match.group(1)}{_REDACTED}@", redacted)
+        if restricted_text(value):
+            return _REDACTED
         encoded = redacted.encode("utf-8")
         if len(encoded) > max_inline_bytes:
             if blob_writer is not None:
@@ -1413,7 +1499,7 @@ def _prepare_value(value: Any, *, max_inline_bytes: int, key: str | None = None,
 
 def _is_sensitive_key(key: str) -> bool:
     normalized = re.sub(r"[^a-z0-9]", "", key.lower())
-    return normalized in _SENSITIVE_KEYS or normalized.endswith(
+    return restricted_field(key) or normalized in _SENSITIVE_KEYS or normalized.endswith(
         ("apikey", "token", "secret", "password", "authorization", "cookie")
     )
 

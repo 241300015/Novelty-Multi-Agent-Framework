@@ -409,13 +409,15 @@ def validate_closed_ledger(scope, limits, state, *, messages=None, refused_turns
 
 
 class _Run:
-    def __init__(self, state, registry, names, cancelled, record, checkpoint):
+    def __init__(self, state, registry, names, cancelled, record, checkpoint, revalidate_history):
         self.state = state
         self.registry = registry
         self.names = names
         self.cancelled = cancelled
         self.record = record
         self.checkpoint = checkpoint
+        self.revalidate_history = revalidate_history
+        self.history_verification_failed = False
         self.runtime = current_runtime_artifacts()
         self.request_id = ""
         self.stop = ""
@@ -436,6 +438,21 @@ class _Run:
         if left <= 0:
             raise _Stop("deadline_exhausted")
         return left
+
+    def check_inputs(self, history: LoopState | None = None) -> None:
+        self.remaining()
+        if self.revalidate_history is not None:
+            try:
+                self.revalidate_history(self.state if history is None else history)
+            except _Stop as exc:
+                if str(exc) == C.READER_VERIFICATION_FAILED.value:
+                    self.history_verification_failed = True
+                raise
+            except Exception:
+                # Record this failure on the pair even if no terminal checkpoint follows.
+                self.history_verification_failed = True
+                raise ContextBlocked(C.READER_VERIFICATION_FAILED.value) from None
+            self.remaining()
 
     def save(self, kind, payload):
         if self.checkpoint is not None:
@@ -494,7 +511,7 @@ class _Run:
         else:
             self.failures.pop(key, None)
 
-    async def invoke(self, call, problem, authorize, verify_result):
+    async def invoke(self, call, problem, authorize, verify_result, history):
         """Reserve at the registry's actual dispatch edge, after its scope gates."""
         dispatched = False
         observation = reusable = handle = args = resolved = key = None
@@ -506,7 +523,7 @@ class _Run:
             self.remaining()
             self.emit("tool.reserve", {"name": call.name, "read_chars": permit.read_chars,
                                        "version": permit.version}, call_id=call.id)
-            self.remaining()
+            self.check_inputs(history)
             before = self.state
             counts = dict(self.state.tool_counts)
             counts[call.name] = counts.get(call.name, 0) + 1
@@ -516,8 +533,13 @@ class _Run:
             try:
                 self.save("tool.reserved", {"call_id": call.id, "name": call.name,
                                             "request_id": self.request_id, "read_chars": charge})
-                self.remaining()
-            except _Stop:
+                # The durable write can block while a material grant changes.
+                # Recheck against the same paired history, before dispatch.
+                if self.checkpoint is not None:
+                    self.check_inputs(history)
+                else:
+                    self.remaining()
+            except (_Stop, asyncio.CancelledError):
                 # A failed write still needs reconciliation. No dispatch occurred.
                 self.state, charge = before, 0
                 raise
@@ -565,6 +587,9 @@ class _Run:
             if problem:
                 view = _view("denied", error=problem)
             else:
+                if reusable is not None:
+                    # The registry returns a reusable observation without reserving.
+                    self.check_inputs(history)
                 async with asyncio.timeout(self.remaining()):
                     with tool_call_identity(self.request_id, call.id):
                         observation = await self.registry.execute_validated(
@@ -632,6 +657,8 @@ class _Run:
                 if phase == "UNRESOLVED":
                     self.runtime.require_reconciliation("dispatch_unresolved")
             pair = {"call_id": call.id, "name": call.name, "request_id": self.request_id, "view": view}
+            if self.history_verification_failed:
+                pair["history_verification_failed"] = True
             self.save("tool.paired", pair)
             if self.record:
                 self.record("tool.paired", pair)
@@ -719,7 +746,15 @@ class _Run:
 
     async def close_group(self, assistant, batch, authorize, verify_result):
         """Always pair every declared ID, including calls denied after a stop."""
-        replies = [await self.invoke(call, problem, authorize, verify_result) for call, problem in batch]
+        replies = []
+        for call, problem in batch:
+            history = self.state
+            if replies and self.revalidate_history is not None and not self.stop:
+                # Validation sees only the already paired prefix and its debits.
+                # Never bind, persist or send this partial assistant projection.
+                prefix = replace(assistant, tool_calls=assistant.tool_calls[:len(replies)], native_ref=None)
+                history = replace(history, messages=(*history.messages, prefix, *replies))
+            replies.append(await self.invoke(call, problem, authorize, verify_result, history))
         self.state = replace(self.state, messages=(*self.state.messages, assistant, *replies))
 
     def finish(self, reason, completion=None):
@@ -780,7 +815,7 @@ async def run_standard(
     """
     names = frozenset(registry.names if allowed is None else allowed)
     run = _Run(LoopState(scope, tuple(messages), limits), registry, names, cancelled, record,
-               None if resume_state is not None else checkpoint)
+               None if resume_state is not None else checkpoint, revalidate_history)
     continuation = ChatHistory(status_mode=status.mode if status is not None else "off")
     auto_compressor = None
     repaired = False
@@ -842,23 +877,10 @@ async def run_standard(
                     run.emit("input.amendment", {"message": amendment})
                     continuation.user_amended = True
                     run.state = replace(run.state, messages=(*run.state.messages, amendment))
-            def check_inputs():
-                run.remaining()
-                if revalidate_history is not None:
-                    try:
-                        revalidate_history(run.state)
-                    except _Stop:
-                        raise
-                    except Exception:
-                        # No material callback failure can authorize a send
-                        # or bypass pairing of an already received batch.
-                        raise ContextBlocked(C.READER_VERIFICATION_FAILED.value) from None
-                    run.remaining()
-
             if revalidate_history is not None:
                 # Also cover scripted clients that do not use the HTTP adapter.
-                await asyncio.to_thread(check_inputs)
-            with guard_materials(check_inputs):
+                await asyncio.to_thread(run.check_inputs)
+            with guard_materials(run.check_inputs):
                 response = await run.request(
                     client, options, continuation, seen, status, prepare_next, prepare_request)
             try:
@@ -876,7 +898,7 @@ async def run_standard(
                 return run.handoff(str(exc))
             if revalidate_history is not None:
                 try:
-                    await asyncio.to_thread(check_inputs)
+                    await asyncio.to_thread(run.check_inputs)
                 except (_Stop, asyncio.CancelledError) as exc:
                     if batch:
                         run.stop = "cancelled" if isinstance(exc, asyncio.CancelledError) else str(exc)

@@ -66,11 +66,13 @@ class EvidenceLog:
                     payload = json.loads(raw)
                     if kind == "blocked" or restricted_payload([kind, payload]):
                         raise ValueError("restricted evidence checkpoint cannot be recovered")
-                    if kind == "progress" and (payload.get("phase") == "withheld" or (
-                        payload.get("phase") == "loop.finish"
-                        and payload.get("detail", {}).get("reason") == FailureCode.READER_VERIFICATION_FAILED.value
-                    )):
-                        raise PermissionError("Researcher history failed material verification")
+                    if kind == "progress":
+                        phase, detail = payload.get("phase"), payload.get("detail", {})
+                        if (phase == "withheld"
+                                or (phase == "tool.paired" and detail.get("history_verification_failed") is True)
+                                or (phase == "loop.finish"
+                                    and detail.get("reason") == FailureCode.READER_VERIFICATION_FAILED.value)):
+                            raise PermissionError("Researcher history failed material verification")
                     records.append((kind, payload))
                     if kind in {"read", "submit"}:
                         self._receipts[seq] = digest([kind, raw, checksum])

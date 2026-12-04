@@ -1066,7 +1066,8 @@ class RuntimeArtifactManager:
 
     def _write_model_record(self, call_key: str, record: dict[str, Any]) -> None:
         # A worker can prove non-dispatch after its owner has already recorded cancellation.
-        record["context_measurement_requests"] = _measurement_requests(record["timeline"])
+        if "timeline" in record:
+            record["context_measurement_requests"] = _measurement_requests(record["timeline"])
         path = self._llm_call_paths[call_key]
         self._write_json(path, record)
         if self._archived_run_dir is not None:

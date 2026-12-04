@@ -58,7 +58,10 @@ def _pair(row):
 
 def _detail(phase, state, payload):
     if phase == "tool.paired":
-        return _pair(state.records[-1])
+        detail = _pair(state.records[-1])
+        if payload.get("history_verification_failed") is True:
+            detail["history_verification_failed"] = True
+        return detail
     if phase == "verify.completion":
         return {"accepted": payload["accepted"], "code": (payload["problem"] or {}).get("code")}
     if phase in {"model.reserved", "tool.reserved", "loop.finish"}:

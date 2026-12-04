@@ -1,6 +1,7 @@
 """The Researcher must still have authority over everything carried forward."""
 
 import asyncio
+import json
 import sqlite3
 
 import pytest
@@ -17,6 +18,80 @@ from test_standard_research_recovery import decisions
 
 
 INVALID = FailureCode.READER_VERIFICATION_FAILED.value
+
+
+def _paired_reads():
+    choose = decisions()
+
+    def decide(turn, wire):
+        answer = choose(turn, wire)
+        if turn == 2:
+            return [*answer, {**answer[0], "id": "second"}]
+        return answer
+
+    return decide
+
+
+def test_paired_reader_prefix_remains_usable_and_recoverable(tmp_path, monkeypatch):
+    role = researcher(tmp_path, monkeypatch)
+    req = task_request()
+    result, sent = run(monkeypatch, role, _paired_reads(), req)
+    replies = sent[2]["messages"][-2:]
+    assert [r["tool_call_id"] for r in replies] == ["read", "second"]
+    assert [json.loads(r["content"])["status"] for r in replies] == ["ok", "ok"]
+    audit = result.card_generation_audit[-1]
+    assert audit["close_verified"] and audit["budget"]["tools"]["reader"] == 2
+    assert role.recover_checkpoint(req, invocation_id=audit["invocation_id"]) == result
+
+
+@pytest.mark.parametrize("interrupt", [False, True])
+def test_revocation_during_second_reservation_is_durable_at_pairing(tmp_path, monkeypatch, interrupt):
+    class Interrupted(BaseException):
+        pass
+
+    role = researcher(tmp_path, monkeypatch)
+    req = task_request()
+    store = role.evidence_builder.reference_store
+    path = paper_workspace(req.subject_paper_id, output_root=tmp_path, create=False) / "references/list.json"
+    checkpoint = ResearchJournal.checkpoint
+    saved = []
+
+    def revoke(self, phase, state, payload):
+        checkpoint(self, phase, state, payload)
+        if payload.get("call_id") != "second":
+            return
+        if phase == "tool.reserved":
+            saved.append((self.session.invocation_id, path.read_bytes()))
+            manifest = store.load_manifest(req.subject_paper_id)
+            manifest.source_records[0].abstract = "withdrawn before dispatch"
+            store.persist_manifest(req.subject_paper_id, manifest)
+        elif phase == "tool.paired" and interrupt:
+            # No terminal checkpoint can attest the failed verification.
+            raise Interrupted()
+
+    monkeypatch.setattr(ResearchJournal, "checkpoint", revoke)
+    if interrupt:
+        with pytest.raises(Interrupted):
+            run(monkeypatch, role, _paired_reads(), req)
+    else:
+        result, sent = run(monkeypatch, role, _paired_reads(), req)
+        assert len(sent) == 2 and [f.code.value for f in result.execution_failures] == [INVALID]
+        assert not result.read_results and not result.evidence
+    (invocation, original), = saved
+    with sqlite3.connect(checkpoint_path(role.evidence_builder, req, invocation)) as db:
+        rows = [json.loads(raw) for raw, in db.execute("SELECT payload FROM events WHERE kind='progress' ORDER BY seq")]
+        assert db.execute("SELECT count(*) FROM events WHERE kind='read'").fetchone() == (1,)
+    pair, = [r for r in rows if r["phase"] == "tool.paired" and r["detail"]["call_id"] == "second"]
+    assert pair["detail"]["history_verification_failed"] is True
+    assert pair["detail"]["dispatched"] is False and pair["detail"]["status"] == "denied"
+    assert pair["detail"]["error_code"] == INVALID and pair["detail"]["read_chars"] == 0
+    assert pair["budget"]["tools"]["reader"] == 1
+    assert pair["budget"]["read_chars"] == len(CASE["materials"][0]["abstract"])
+    if interrupt:
+        assert rows[-1] == pair
+    path.write_bytes(original)
+    with pytest.raises(PermissionError, match="material verification"):
+        role.recover_checkpoint(req, invocation_id=invocation)
 
 
 @pytest.mark.parametrize(("change", "after", "turns"), [

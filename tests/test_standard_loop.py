@@ -337,6 +337,94 @@ def test_cancellation_and_deadline_prevent_new_work():
     assert run(Client(ModelCallBudgetExceeded())).reason == "model_call_budget_exhausted"
 
 
+def test_batch_revalidation_sees_paired_records_without_changing_the_native_group():
+    tool = Tool()
+    client = Client(reply(call("old")), reply(call("a"), call("b", '{"query":"unknown"}'), call("c")), DONE)
+    checked, checkpoints = [], []
+
+    def authorize(state, name, args):
+        if args.query == "unknown":
+            # A bad new address does not revoke already verified history.
+            return Problem(C.READER_VERIFICATION_FAILED.value, "Unknown address")
+        return Permit()
+
+    def verify(state):
+        calls = [c for message in state.messages for c in message.tool_calls]
+        replies = [m for m in state.messages if m.role == "tool"]
+        assert calls == [row.call for row in state.records]
+        assert [c.id for c in calls] == [m.tool_call_id for m in replies]
+        assert [json.loads(m.content) for m in replies] == [row.view for row in state.records]
+        assert state.tool_calls_used == sum(row.dispatched for row in state.records)
+        checked.append([c.id for c in calls])
+
+    result = run(client, tool, authorize=authorize, revalidate_history=verify,
+                 checkpoint=lambda kind, state, payload: checkpoints.append(payload))
+    assert result.status == "completed" and pairs(result) == ["ok", "ok", "denied", "ok"]
+    assert all("history_verification_failed" not in p for p in checkpoints)
+    assert ["old", "a", "b"] in checked
+    assert [[c.id for c in m.tool_calls] for m in client.sent[-1][0] if m.tool_calls] == [
+        ["old"], ["a", "b", "c"],
+    ]
+
+
+@pytest.mark.parametrize("withdraw", ["paired", "reserve", "checkpoint", "reuse"])
+def test_revocation_inside_batch_denies_remaining_ids_without_dispatch_or_debit(withdraw, tmp_path, monkeypatch):
+    tool = Tool()
+    revoked = False
+    paired, reserved, sent = [], [], []
+
+    def transport(request, **kwargs):
+        sent.append(request.data)
+        return BytesIO(json.dumps(reply(call("a"), call("b"), call("c")).raw).encode())
+
+    def check(state):
+        if revoked:
+            raise PermissionError("private revocation detail")
+
+    def authorize(state, name, args):
+        nonlocal revoked
+        if withdraw == "reuse" and state.records:
+            revoked = True
+            return Permit(version="v1", reuse_call_id="a")
+        return Permit(read_chars=9, version="v1")
+
+    def record(kind, payload):
+        nonlocal revoked
+        if withdraw == "reserve" and kind == "tool.reserve" and len(tool.seen) == 1:
+            revoked = True
+
+    def checkpoint(kind, state, payload):
+        nonlocal revoked
+        if kind == "tool.reserved":
+            reserved.append(payload["call_id"])
+            if withdraw == "checkpoint" and payload["call_id"] == "b":
+                revoked = True
+        if kind == "tool.paired":
+            paired.append(payload)
+            if withdraw == "paired" and payload["call_id"] == "a":
+                revoked = True
+
+    monkeypatch.setattr("urllib.request.urlopen", transport)
+    config = RuntimeDebugConfig(trajectory="approved", output_root=tmp_path / "out", archive_root=tmp_path / "archive")
+    with RuntimeArtifactManager("paper", config=config) as runtime:
+        result = run(fixture_client(), tool, authorize=authorize, verify_result=lambda *a: Verified(read_chars=2),
+                     revalidate_history=check, record=record, checkpoint=checkpoint)
+        assert not runtime.publication_pending()
+    assert result.reason == C.READER_VERIFICATION_FAILED.value and len(sent) == 1
+    assert pairs(result) == ["ok", "denied", "denied"]
+    assert [r.dispatched for r in result.state.records] == [True, False, False]
+    assert result.state.tool_calls_used == len(tool.seen) == 1
+    assert result.state.read_chars == 2 and result.state.reused == 0
+    assert reserved == (["a", "b"] if withdraw == "checkpoint" else ["a"])
+    assert [p["call_id"] for p in paired] == ["a", "b", "c"]
+    assert [p.get("history_verification_failed") for p in paired] == [None, True, True]
+    assert "private revocation detail" not in repr(paired)
+    events = replay(runtime.run_dir, run_id=runtime.run_id, paper_id="paper")
+    finished = [e for e in events if e["kind"] == "tool.finished"]
+    assert [e["payload"]["observation"] for e in finished] == [r.view for r in result.state.records]
+    assert [e["code"] for e in finished[1:]] == ["PRE_TOOL", "PRE_TOOL"]
+
+
 def test_verified_stop_settles_before_closing_group_and_prohibits_publication():
     client = Client(reply(call("a"), call("b")), DONE)
     result = run(client, Tool(), authorize=lambda *a: Permit(8),

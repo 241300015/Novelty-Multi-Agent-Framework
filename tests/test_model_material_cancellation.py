@@ -151,17 +151,26 @@ def test_measurement_accounting_matches_the_transport_boundary(monkeypatch, tmp_
     monkeypatch.setattr("urllib.request.urlopen", transport)
     monkeypatch.setattr(manager, "record_model_call", observe)
     client = OpenAICompatibleChatClient(profile(ContextAdmissionConfig(mode="enforce", counter="vllm")))
+
+    async def finish_before_worker_returns():
+        try:
+            await client.acomplete(TASK)
+        finally:
+            # The caller cannot tell whether the second request left the worker.
+            # Its late non-dispatch marker must reconcile even a finished summary.
+            manager.finish_run("FAILED")
+
     with manager, guard_materials(live):
         if outcome == "cancelled":
             with pytest.raises(asyncio.CancelledError):
-                asyncio.run(pause.cancel(client.acomplete(TASK)))
+                asyncio.run(pause.cancel(finish_before_worker_returns()))
             pause.join()
         else:
             error = {"revoked": DispatchStopped, "observer_failed": ContextRecordingError}.get(
                 outcome, ModelContextAdmissionError)
             with pytest.raises(error):
                 client.complete(TASK)
-    manager.finish_run("FAILED")
+            manager.finish_run("FAILED")
     dispatched = outcome in {"transport_failed", "legacy"}
     assert sent == (["openapi.json", "tokenize"] if dispatched else ["openapi.json"])
     call_record = saved(manager)

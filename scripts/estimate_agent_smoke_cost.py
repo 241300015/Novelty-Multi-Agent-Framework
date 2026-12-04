@@ -93,6 +93,8 @@ def measure(usage):
 
 def report(counts):
     result = {k: counts[k] for k in ("calls", "measured", "missing", "input", "output", "cache_read", "cache_write")}
+    if counts.get("failed_before_transport"):
+        result["failed_before_transport"] = counts["failed_before_transport"]
     ordinary = counts["input"] - counts["cache_read"] - counts["cache_write"]
     for label, rate in (("30m", "0.125"), ("12h", "0.25")):
         cost = (ordinary * Decimal("0.10") + counts["output"] * Decimal("0.50")
@@ -119,6 +121,12 @@ def metered_observations(path):
             if key in sent or event["actor"] != MODEL:
                 raise ValueError("duplicate dispatch or unexpected model")
             sent[key] = event
+        elif event.get("failed_before_transport"):
+            if event["actor"] != MODEL:
+                raise ValueError("unexpected model on local failure")
+            raw = json.dumps(event, sort_keys=True, allow_nan=False).encode()
+            # None is distinct from a dispatched call with missing usage metrics.
+            yield key, None, hashlib.sha256(raw).digest()
         else:
             if key not in sent or key in responses or event["actor"] != MODEL:
                 raise ValueError("unexpected metered response")
@@ -147,7 +155,10 @@ def estimate(paths, *, metadata=False):
                 raise ValueError("missing or repeated call identifier")
             seen.add(key)
             records.update(digest)
-            counts.update(measure(usage))
+            if metadata and usage is None:
+                counts["failed_before_transport"] += 1
+            else:
+                counts.update(measure(usage))
         if not counts:
             raise ValueError("no recorded dispatch")
         total.update(counts)

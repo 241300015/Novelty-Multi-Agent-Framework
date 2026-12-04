@@ -476,15 +476,49 @@ def payload_fingerprint(value: Any) -> str:
     return _digest(_encode(value))
 
 
+def _failed_before_transport(events: list[dict]) -> bool:
+    """A failed local completion can follow admission without any chat dispatch.
+
+    Require the whole committed chain. The absence of usage alone proves nothing.
+    This classification says nothing about the reason for the local failure.
+    """
+    if [e["kind"] for e in events] != [
+        "model.options", "model.request", "model.context_admission", "model.response",
+    ]:
+        return False
+    options, request, admission, response = events
+    if (request["status"] != "RUNNING" or admission["status"] != "RUNNING"
+            or response["status"] != "FAILED" or not request.get("operation_id")
+            or type(request.get("try")) is not int or request["try"] <= 0
+            or request["parents"] != [options["event_id"]]
+            or admission["parents"] != [request["event_id"]] or response["parents"] != [admission["event_id"]]):
+        return False
+    if any(e.get("code") is not None or e["metrics"].get("http_status") is not None for e in events):
+        return False
+    if not {"input_tokens", "output_tokens", "cost"}.issubset(response["metrics"]):
+        return False
+    if any(len({e.get(k) for e in events[1:]}) != 1 for k in ("actor", "operation_id", "try", "stage_id")):
+        return False
+    return all(value is None or key in {"reserved", "limit", "duration_ms"}
+               for e in events for key, value in e["metrics"].items())
+
+
 def model_metering(run_dir: Path, *, run_id: str, paper_id: str) -> list[dict]:
     """Project dispatch and accounting metadata from an authorized index, even after failure."""
     rows, _, _, _ = _index(Path(run_dir), {"run_id": run_id, "paper_id": paper_id}, {}, None)
-    return [
-        {key: row.get(key) for key in ("kind", "request_id", "actor", "metrics")}
-        for row in rows if row["kind"] in {
-            "model.transport_invoked", "model.not_dispatched", "model.response",
-        }
-    ]
+    by_request = {}
+    for row in rows:
+        if row["kind"].startswith("model."):
+            by_request.setdefault(row.get("request_id"), []).append(row)
+    result = []
+    for row in rows:
+        if row["kind"] not in {"model.transport_invoked", "model.not_dispatched", "model.response"}:
+            continue
+        entry = {key: row.get(key) for key in ("kind", "request_id", "actor", "metrics")}
+        if row["kind"] == "model.response" and _failed_before_transport(by_request[row.get("request_id")]):
+            entry["failed_before_transport"] = True
+        result.append(entry)
+    return result
 
 
 def dispatch_history(run_dir: Path, *, run_id: str, paper_id: str) -> dict:

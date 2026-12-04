@@ -88,3 +88,54 @@ def test_numbered_metadata_counts_failed_and_unsettled_sends_without_payloads(tm
     manifest.write_text(json.dumps(dict(runtime_run_id="wrong", paper_id="paper", status="FAILED")))
     with pytest.raises(ValueError, match="finalized"):
         estimate([tmp_path], metadata=True)
+
+
+@pytest.mark.parametrize("change", ["none", "billable", "success", "wrong_parent", "wrong_actor",
+                                    "wrong_operation", "missing_admission", "late_dispatch", "no_metrics",
+                                    "no_options", "bad_try", "transport_code", "http_status", "extra_usage"])
+def test_local_admission_failure_requires_a_complete_unbilled_chain(tmp_path, change):
+    from novelty_agent_framework.core.trajectory import Trajectory
+
+    root = tmp_path / "paper/runtime/r"
+    log = Trajectory(root, run_id="r", paper_id="paper", retain_payloads=False)
+    start = log.append("run.started", scope={}, payload={})
+    sent = log.append("model.transport_invoked", actor=MODEL, request_id="sent", scope={}, payload={},
+                      parents=[start["event_id"]])
+    parent = sent
+    if change != "no_options":
+        parent = log.append("model.options", scope={}, payload={}, request_id="local", parents=[sent["event_id"]])
+    for phase in ("request", "context_admission", "response"):
+        if phase == "context_admission" and change == "missing_admission":
+            continue
+        final = phase == "response"
+        metrics = dict(input_tokens=None, output_tokens=None, cost=None) if final and change != "no_metrics" else {}
+        if final and change == "billable":
+            metrics["input_tokens"] = 12
+        if final and change == "http_status":
+            metrics["http_status"] = 400
+        if final and change == "extra_usage":
+            metrics["total_tokens"] = 100
+        parent = log.append(
+            "model." + phase, scope={}, payload={}, request_id="local",
+            actor="other" if change == "wrong_actor" and not final else MODEL,
+            operation_id="different" if change == "wrong_operation" and final else "op",
+            parents=[(sent if change == "wrong_parent" and final else parent)["event_id"]],
+            metrics=metrics, attempt_number=None if change == "bad_try" else 1,
+            code="model.transport" if change == "transport_code" and final else None,
+            status=("SUCCESS" if change == "success" else "FAILED") if final else "RUNNING",
+        )
+    if change == "late_dispatch":
+        parent = log.append("model.transport_invoked", scope={}, payload={}, request_id="local",
+                            actor=MODEL, parents=[parent["event_id"]])
+    log.append("run.finished", scope={}, payload={}, status="FAILED", parents=[parent["event_id"]])
+    log.close()
+    (tmp_path / "run.json").write_text(json.dumps(dict(runtime_run_id="r", paper_id="paper", status="FAILED")))
+    if change != "none":
+        with pytest.raises(ValueError, match="unexpected metered response"):
+            estimate([tmp_path], metadata=True)
+        return
+    result = estimate([tmp_path], metadata=True)["selected"]
+    assert result["calls"] == result["missing"] == result["failed_before_transport"] == 1
+    assert result["measured"] == 0 and result["measured_usd_if_30m"] is None
+    with pytest.raises(ValueError, match="repeated"):
+        estimate([tmp_path, tmp_path], metadata=True)

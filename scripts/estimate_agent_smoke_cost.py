@@ -1,0 +1,109 @@
+"""Offline USD list-price scenarios for explicitly selected GPT-6 Luna smoke files.
+
+Frozen on 2026-12-04 from https://developers.openai.com/api/docs/models/gpt-6-luna
+and https://developers.openai.com/api/docs/pricing. For short Standard text calls only.
+Does not change runtime limits, account billing or the project's RMB catalog.
+"""
+
+import argparse
+from collections import Counter
+from decimal import Decimal
+import hashlib
+import json
+from pathlib import Path
+
+MODEL = "gpt-6-luna"
+
+
+def observations(path):
+    if path.is_file():
+        raw = path.read_bytes()
+        probe = json.loads(raw)
+        if probe["model"] != MODEL:
+            raise ValueError("unexpected probe model")
+        for check in probe["checks"].values():
+            for call in check["calls"]:
+                # Early probe files have a returned model and usage but no marker.
+                sent = call.get("transport_invoked")
+                if sent is False:
+                    continue
+                if sent is not True and not (call.get("model") == MODEL and call.get("usage")):
+                    raise ValueError("unconfirmed probe dispatch")
+                if call.get("model") not in (None, MODEL):
+                    raise ValueError("unexpected response model")
+                if call.get("request", {}).get("service_tier") not in (None, "default", "auto"):
+                    raise ValueError("unexpected service tier")
+                yield call["call_id"], call.get("usage"), hashlib.sha256(raw).digest()
+        return
+    run, = path.glob("*/runtime/*/events.jsonl")
+    events = [json.loads(line) for line in run.read_bytes().splitlines()]
+    refused = {e["request_id"] for e in events if e["kind"] == "model.not_dispatched"}
+    sends = [e for e in events if e["kind"] == "model.transport_invoked" and e["request_id"] not in refused]
+    calls = []
+    for file in sorted((run.parent / "llm_calls").glob("*.json")):
+        raw = file.read_bytes()
+        call = json.loads(raw)
+        if call["chat_transport_invoked"]:
+            calls.append((call, hashlib.sha256(raw).digest()))
+    if sorted(c["client_call_id"] for c, _ in calls) != sorted(e["request_id"] for e in sends):
+        raise ValueError("dispatch identity differs from usage records")
+    for call, digest in calls:
+        body = call["request_payload"]
+        if (call["model"] != MODEL or body["model"] != MODEL
+                or body.get("service_tier") not in (None, "default", "auto")):
+            raise ValueError("unexpected model or service tier")
+        yield call["client_call_id"], call.get("provider_usage"), digest
+
+
+def measure(usage):
+    if not usage:
+        return Counter(calls=1, missing=1)
+    details = usage.get("prompt_tokens_details") or {}
+    counts = (usage.get("prompt_tokens"), usage.get("completion_tokens"),
+              details.get("cached_tokens"), details.get("cache_write_tokens"))
+    if any(n is None for n in counts):
+        return Counter(calls=1, missing=1)
+    if any(type(n) is not int or n < 0 for n in counts):
+        raise ValueError("invalid token count")
+    inputs, outputs, reads, writes = counts
+    if (inputs > 272000 or reads + writes > inputs or details.get("audio_tokens")
+            or (usage.get("completion_tokens_details") or {}).get("audio_tokens")):
+        raise ValueError("outside short text pricing assumptions")
+    return Counter(calls=1, measured=1, input=inputs, output=outputs, cache_read=reads, cache_write=writes)
+
+
+def report(counts):
+    result = {k: counts[k] for k in ("calls", "measured", "missing", "input", "output", "cache_read", "cache_write")}
+    ordinary = counts["input"] - counts["cache_read"] - counts["cache_write"]
+    for label, rate in (("30m", "0.125"), ("12h", "0.25")):
+        cost = (ordinary * Decimal("0.10") + counts["output"] * Decimal("0.50")
+                + counts["cache_read"] * Decimal("0.01") + counts["cache_write"] * Decimal(rate))
+        result[f"measured_usd_if_{label}"] = format(cost / 1_000_000, "f") if counts["measured"] else None
+    return result
+
+
+def estimate(paths):
+    rows, seen, total = [], set(), Counter()
+    for path in paths:
+        counts = Counter()
+        records = hashlib.sha256()
+        for key, usage, digest in observations(path):
+            if not key or key in seen:
+                raise ValueError("missing or repeated call identifier")
+            seen.add(key)
+            records.update(digest)
+            counts.update(measure(usage))
+        if not counts:
+            raise ValueError("no recorded dispatch")
+        total.update(counts)
+        source = path if path.is_file() else next(path.glob("*/runtime/*/events.jsonl"))
+        rows.append(dict(group=path.name, index_or_probe_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                         ordered_record_hashes_sha256=records.hexdigest(), **report(counts)))
+    return {"model": MODEL, "basis": "2026-12-04 Standard short text, two write scenarios, measured calls only",
+            "account_bill": None, "groups": rows, "selected": report(total)}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paths", type=Path, nargs="+")
+    print(json.dumps(estimate(parser.parse_args().paths), indent=2))

@@ -78,6 +78,10 @@
 | 旧版 1 | 12 | 31 | 47 |
 | 旧版 2，原运行在综合前被窗口准入拦下 | 22 | 50 | 102 |
 
+[消息顺序复核](audit_message_order.py)在已封存且获准回放的工作流上按实际发送请求检查角色，按调用所在范围和 ID 序列核对后续返回。命令为 `PYTHONPATH=backend/src:. python docs/agent-refactor/audit_message_order.py <运行目录> --paper <论文编号>`。历史重复展示单列，不重复计算同一次原生答复。没有后续展示、无法区分的 ID 或缺失正文保留未知。它不能单独证明调用参数、来源资格或工具实际执行。
+
+下述双点样本的旧版 25 次、标准版 20 次请求均没有后置 system。标准版 7 次原生调用答复均找到完整配对，历史中共展示 13 组。旧版该样本无原生调用答复。六次 B 的 623 份请求在此回放接口下没有正文，不能据此给出角色比例。
+
 ## 固定版本的补充核对
 
 `c6246bd42` 单独通过三项旧 Reviewer、FastAPI、装配和公开 arXiv 检索。见 `paired-user-check.log` 及 `live-user-check.log`。旧版 `run-74f7f5c9474d4097a1fcafa110ea93d1` 和标准版 `run-7ee674d2ae5846429c9a5e08cf7c7502` 的合成双点各回查 2/2，结果为 `remain_trial`。原件在 `outputs/refactor/paired-user-final/paired/`。同版本 DEV-4B 标准长文提取未通过格式检查，单列在[本地记录](model-check.md)。

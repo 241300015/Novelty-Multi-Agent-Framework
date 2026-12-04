@@ -77,7 +77,10 @@ def recovery_attempts(tasks, results, *, run_id):
             failure_codes=list(dict.fromkeys(f.code for f in failures)),
             researcher_self_report=_researcher_notes(task, result, run_id),
             searches=[RecoverySearchFact(execution_id=e.execution_id, source_id=e.source_id,
-                      query=e.query, status=e.status.value, candidate_count=len(e.results))
+                      query=e.query, status=e.status.value, candidate_count=len(e.results),
+                      observed_hit_count=e.observed_hit_count if (
+                          e.parameters.get("route_policy") == "fb4" and e.status.value in {"succeeded", "partial"}
+                      ) else None)
                       for e in executions.values()],
         ))
     return attempts

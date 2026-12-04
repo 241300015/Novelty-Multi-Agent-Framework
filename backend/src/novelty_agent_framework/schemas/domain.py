@@ -7,7 +7,7 @@ from copy import deepcopy
 import json
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 from .failures import FailureEvent, RecoveryDecision
 from .task_context import split_task_description
@@ -214,6 +214,31 @@ class SearchPlan(StrictModel):
     concepts: list[SearchConcept] = Field(min_length=1)
     strategies: list[SearchStrategy] = Field(min_length=1)
     protected_concept_ids: list[str] = Field(default_factory=list)
+    route_policy: Literal["fb4"] | None = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_plan(self, handler):
+        # Keep ordinary plans and frozen legacy records byte-compatible.
+        data = handler(self)
+        if self.route_policy is None:
+            data.pop("route_policy", None)
+        return data
+
+    @model_validator(mode="after")
+    def _check_route_policy(self):
+        if self.route_policy == "fb4":
+            from .search_routes import validate_fb4_plan
+
+            validate_fb4_plan(self)
+        return self
+
+    def fb4_group_ids(self, strategy: SearchStrategy) -> tuple[str, ...]:
+        """Return the ordered groups, rechecking mutable plans before execution."""
+        from .search_routes import validate_fb4_plan
+
+        if self.route_policy != "fb4" or strategy not in self.strategies:
+            raise ValueError("FB4 requires a bound strategy from this plan")
+        return validate_fb4_plan(self)[strategy.strategy_id]
 
     @property
     def is_independent_routes(self) -> bool:

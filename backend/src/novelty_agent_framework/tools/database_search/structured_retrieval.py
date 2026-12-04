@@ -12,6 +12,7 @@ import re
 import weakref
 import uuid
 from collections.abc import Awaitable, Callable, Mapping, Sequence
+from contextlib import nullcontext
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from typing import Any, TypeVar, cast
@@ -39,9 +40,10 @@ from ...schemas import (
     SearchStrategy,
 )
 from .adapter import CompiledQuery
+from .route_execution import FeedbackSearch, round_robin
 from ...agents.search_plan_compiler import FallbackVariant, build_fallback_chain
 from ...core.runtime_artifacts import (ProviderPhysicalBudgetExceeded,
-                                       current_runtime_artifacts)
+                                       current_runtime_artifacts, observe_provider_dispatches)
 from .retrieval_sources import RetrievalSource
 
 T = TypeVar("T")
@@ -74,7 +76,8 @@ class _PendingExecution:
     started_at: datetime
     completed_at: datetime
     hits: list[SearchHit]
-    variant: FallbackVariant | None = None
+    variant: FallbackVariant
+    parameters: dict
 
 
 class StructuredRetrievalAdapter:
@@ -300,7 +303,13 @@ class StructuredSourceRetrievalTool:
             )
         plan = request.search_plan
         chain = build_fallback_chain(plan, preserve_protected=self.fallback_protection)
-        pending, failed, unique_hits, chain_warnings = await self._search(chain, request)
+        feedback = None
+        if plan.route_policy == "fb4":
+            feedback = FeedbackSearch(self, request, _candidate_key)
+            pending, failed, unique_hits, chain_warnings = await feedback.run(chain)
+        else:
+            pending, failed, unique_hits, chain_warnings = await self._search(chain, request)
+        candidate_limit = feedback.candidate_limit if feedback else self.candidate_limit
         runtime = current_runtime_artifacts()
         if runtime is not None:
             runtime.record_retrieval_event({
@@ -308,7 +317,8 @@ class StructuredSourceRetrievalTool:
                 "point_id": request.research_task.novelty_point_id,
                 "task_id": request.research_task.task_id,
                 "attempt": request.research_task.attempt,
-                "candidate_limit": self.candidate_limit,
+                "candidate_limit": candidate_limit,
+                **({"route_decisions": [d.model_dump(mode="json") for d in feedback.decisions]} if feedback else {}),
                 "selected_keys": list(unique_hits),
                 "observed_by_execution": [
                     {"execution_id": item.execution_id,
@@ -317,7 +327,7 @@ class StructuredSourceRetrievalTool:
                 ],
             })
         warnings = list(chain_warnings)
-        failures = []
+        failures = list(feedback.failures) if feedback else []
         enriched_hits, acquisition_warnings = await self._enrich_metadata(unique_hits, request=request, failure_sink=failures)
         warnings.extend(acquisition_warnings)
 
@@ -341,6 +351,7 @@ class StructuredSourceRetrievalTool:
             mapped[key] = (work, record)
 
         executions = [*failed]
+        selected_ranks = {key: i for i, key in enumerate(unique_hits, 1)} if feedback else {}
         for item in pending:
             results: list[SearchResultRef] = []
             seen_records: set[str] = set()
@@ -348,10 +359,14 @@ class StructuredSourceRetrievalTool:
             for rank, original_hit in enumerate(item.hits, start=1):
                 pair = mapped.get(_candidate_key(original_hit))
                 if pair is None:
-                    partial = True
+                    # The FB4 window intentionally omits some successful hits.
+                    if not feedback or _candidate_key(original_hit) in unique_hits:
+                        partial = True
                     continue
                 record_id = pair[1].source_record_id
                 if record_id in seen_records:
+                    if feedback:
+                        continue
                     partial = True
                     warnings.append(
                         f"search execution {item.execution_id} returned duplicate source record {record_id}"
@@ -367,14 +382,16 @@ class StructuredSourceRetrievalTool:
                     source_id=self.source_id,
                     query=item.query.query,
                     parameters={
-                        **_query_parameters(item.query, self.per_query_limit,
-                                            variant=item.variant),
-                        "requests_budget": self.max_provider_requests,
-                        "candidate_output_limit": self.candidate_limit,
+                        **item.parameters,
+                        "requests_budget": feedback.request_limit if feedback else self.max_provider_requests,
+                        "candidate_output_limit": candidate_limit,
                         "observed_hits": [
                             {"rank": rank, "document_id": hit.document_id,
                              "candidate_key": _candidate_key(hit),
+                             **({"candidate_rank": selected_ranks.get(_candidate_key(hit))} if feedback else {}),
                              "selection": ("selected" if _candidate_key(hit) in mapped
+                                           else "outside_window" if feedback and _candidate_key(hit) not in unique_hits
+                                           else "unmapped" if feedback
                                            else "not_selected_or_unmapped")}
                             for rank, hit in enumerate(item.hits, start=1)
                         ],
@@ -390,7 +407,11 @@ class StructuredSourceRetrievalTool:
                 )
             )
 
-        executions.sort(key=lambda item: (item.started_at, item.execution_id))
+        if feedback:
+            order = {d.execution_id: i for i, d in enumerate(feedback.decisions)}
+            executions.sort(key=lambda item: order[item.execution_id])
+        else:
+            executions.sort(key=lambda item: (item.started_at, item.execution_id))
 
         artifacts: dict[str, Artifact] = {}
         # Search abstracts are already persisted on SourceRecord in list.json.
@@ -471,9 +492,8 @@ class StructuredSourceRetrievalTool:
                 self.source_id,
             ),
             producer=f"{self.name}:{self.source_id}",
-            search_executions=sorted(
-                executions, key=lambda value: value.started_at
-            ),
+            search_executions=executions,
+            route_decisions=feedback.decisions if feedback else [],
             works=list(works.values()),
             source_records=list(records.values()),
             artifacts=list(artifacts.values()),
@@ -514,10 +534,89 @@ class StructuredSourceRetrievalTool:
                 ]
             }
         )
+        if plan.route_policy == "fb4":
+            # Compile only the active expression. An unused third group cannot
+            # invalidate its preceding pair or another route in the plan.
+            ids = set(variant.expression.split(" AND "))
+            single = single.model_copy(update={
+                "route_policy": None, "concepts": [c for c in plan.concepts if c.concept_id in ids],
+            })
+            return list(self.source.query_adapter.compile(single))
         try:
             return list(self.source.query_adapter.compile(single))
-        except Exception as exc:
+        except Exception:
             return []
+
+    async def _dispatch_query(self, request, variant, query, *, execution_id, started,
+                              requests_used, request_limit, limit, extra=None):
+        """Use one provider boundary and one failure classification for all route policies."""
+        runtime = current_runtime_artifacts()
+        parameters = {**_query_parameters(query, limit, variant=variant), **(extra or {})}
+        feedback = parameters.get("route_policy") == "fb4"
+
+        def record(status, **details):
+            if runtime is not None:
+                runtime.record_retrieval_event({
+                    "phase": "provider_query", "execution_id": execution_id,
+                    **({**parameters, "source_id": self.source_id, "query": query.query} if feedback else {}),
+                    "status": status, **details,
+                })
+
+        def failed(status, failure, *, error=None, **fields):
+            return SearchExecution(
+                execution_id=execution_id, run_id=request.run_id, tool_name=self.name,
+                source_id=self.source_id, query=query.query, parameters={**parameters, **fields},
+                status=status, failure=failure, error=error,
+                started_at=started, completed_at=datetime.now(timezone.utc),
+            )
+
+        record("START", query=query.query, limit=limit, strategy_id=query.strategy_id,
+               requests_used=requests_used, max_provider_requests=request_limit)
+        try:
+            with (observe_provider_dispatches() if feedback else nullcontext()) as indices:
+                if feedback:
+                    parameters["physical_dispatch_indices"] = indices
+                raw_hits = list(await _invoke_provider(self.source.search_tool.search, query.query, limit=limit))
+            hits = [hit if isinstance(hit, SearchHit) else SearchHit(**hit) for hit in raw_hits]
+            if feedback:
+                # One provider owns the request. A missing optional source must
+                # deduplicate with the same record carrying an explicit source.
+                if any(hit.source_id and hit.source_id != self.source_id for hit in hits):
+                    raise ValueError("search hit belongs to another source")
+                hits = [hit if hit.source_id else replace(hit, source_id=self.source_id) for hit in hits]
+        except ProviderPhysicalBudgetExceeded:
+            if parameters.get("physical_dispatch_indices"):
+                message = "Physical provider budget interrupted a query after dispatch."
+                record("FAILED", reason="retrieval_incomplete_budget", budget_unit="physical_provider_request")
+                return failed(SearchExecutionStatus.FAILED, make_failure(
+                    FailureCode.RETRIEVAL_BUDGET, scope=_failure_scope(request),
+                    message=message, occurrence_id=execution_id,
+                ), error=message, interrupted_reason="retrieval_incomplete_budget",
+                    budget_unit="physical_provider_request")
+            record("NOT_RUN", reason="retrieval_incomplete_budget", budget_unit="physical_provider_request")
+            return failed(SearchExecutionStatus.NOT_RUN, make_failure(
+                FailureCode.RETRIEVAL_BUDGET, scope=_failure_scope(request),
+                message="Physical provider request budget refused this query before execution.",
+                occurrence_id=execution_id,
+            ), not_run_reason="retrieval_incomplete_budget", budget_unit="physical_provider_request")
+        except ReplayMissError:
+            record("REPLAY_MISS", capture_boundary="offline_fixture")
+            return failed(SearchExecutionStatus.NOT_RUN, make_failure(
+                FailureCode.RETRIEVAL_SKIPPED, scope=_failure_scope(request),
+                message="Offline replay has no exact captured response; query did not execute.",
+                occurrence_id=execution_id,
+            ), not_run_reason="replay_miss")
+        except Exception as exc:
+            record("FAILED", error=_safe_error(exc))
+            return failed(SearchExecutionStatus.FAILED,
+                          provider_failure(exc, scope=_failure_scope(request), occurrence_id=execution_id),
+                          error=_safe_error(exc))
+        completed = datetime.now(timezone.utc)
+        record("SUCCEEDED", capture_boundary="SearchTool.search", raw_result=raw_hits, normalized_hits=hits)
+        if feedback:
+            parameters["provider_hit_count"] = len(hits)
+            hits = hits[:limit]
+        return _PendingExecution(execution_id, query, started, completed, hits, variant, parameters)
 
     async def _search(
         self,
@@ -614,119 +713,21 @@ class StructuredSourceRetrievalTool:
                         })
                     continue
                 requests_used += 1
-                if runtime is not None:
-                    runtime.record_retrieval_event({
-                        "phase": "provider_query", "execution_id": execution_id,
-                        "status": "START", "query": query.query,
-                        "limit": self.per_query_limit,
-                        "strategy_id": query.strategy_id,
-                        "requests_used": requests_used,
-                        "max_provider_requests": self.max_provider_requests,
-                    })
-                try:
-                    raw_hits = list(
-                        await _invoke_provider(
-                            self.source.search_tool.search,
-                            query.query,
-                            limit=self.per_query_limit,
-                        )
-                    )
-                    hits = [
-                        hit if isinstance(hit, SearchHit) else SearchHit(**hit)
-                        for hit in raw_hits
-                    ]
-                except ProviderPhysicalBudgetExceeded:
-                    requests_used -= 1
-                    physical_budget_exhausted = True
-                    failed.append(SearchExecution(
-                        execution_id=execution_id, run_id=request.run_id,
-                        tool_name=self.name, source_id=self.source_id,
-                        query=query.query,
-                        parameters={**_query_parameters(query, self.per_query_limit,
-                                                        variant=variant),
-                                    "not_run_reason": "retrieval_incomplete_budget",
-                                    "budget_unit": "physical_provider_request"},
-                        status=SearchExecutionStatus.NOT_RUN,
-                        failure=make_failure(FailureCode.RETRIEVAL_BUDGET, scope=_failure_scope(request),
-                            message="Physical provider request budget refused this query before execution.", occurrence_id=execution_id),
-                        started_at=started,
-                        completed_at=datetime.now(timezone.utc),
-                    ))
-                    if runtime is not None:
-                        runtime.record_retrieval_event({
-                            "phase": "provider_query", "execution_id": execution_id,
-                            "status": "NOT_RUN", "reason": "retrieval_incomplete_budget",
-                            "budget_unit": "physical_provider_request",
-                        })
-                    continue
-                except ReplayMissError:
-                    requests_used -= 1
-                    failed.append(SearchExecution(
-                        execution_id=execution_id, run_id=request.run_id,
-                        tool_name=self.name, source_id=self.source_id,
-                        query=query.query,
-                        parameters={**_query_parameters(query, self.per_query_limit,
-                                                        variant=variant),
-                                    "not_run_reason": "replay_miss"},
-                        status=SearchExecutionStatus.NOT_RUN,
-                        failure=make_failure(FailureCode.RETRIEVAL_SKIPPED, scope=_failure_scope(request),
-                            message="Offline replay has no exact captured response; query did not execute.", occurrence_id=execution_id),
-                        started_at=started,
-                        completed_at=datetime.now(timezone.utc),
-                    ))
-                    if runtime is not None:
-                        runtime.record_retrieval_event({
-                            "phase": "provider_query", "execution_id": execution_id,
-                            "status": "REPLAY_MISS", "capture_boundary": "offline_fixture",
-                        })
-                    continue
-                except Exception as exc:
-                    if runtime is not None:
-                        runtime.record_retrieval_event({
-                            "phase": "provider_query", "execution_id": execution_id,
-                            "status": "FAILED", "error": _safe_error(exc),
-                        })
-                    failed.append(
-                        SearchExecution(
-                            execution_id=execution_id,
-                            run_id=request.run_id,
-                            tool_name=self.name,
-                            source_id=self.source_id,
-                            query=query.query,
-                            parameters=_query_parameters(
-                                query, self.per_query_limit, variant=variant
-                            ),
-                            status=SearchExecutionStatus.FAILED,
-                            started_at=started,
-                            completed_at=datetime.now(timezone.utc),
-                            error=_safe_error(exc),
-                            failure=provider_failure(exc, scope=FailureScope(
-                                paper_id=request.subject_paper_id, run_id=request.run_id,
-                                point_id=request.novelty_point.point_id,
-                                task_id=request.research_task.task_id,
-                                attempt=request.research_task.attempt, provider=self.source_id,
-                            ), occurrence_id=execution_id),
-                        )
-                    )
-                    blocking_execution = failed[-1]
-                    provider_failed = True
-                    continue
-                pending.append(
-                    _PendingExecution(
-                        execution_id=execution_id,
-                        query=query,
-                        started_at=started,
-                        completed_at=datetime.now(timezone.utc),
-                        hits=hits,
-                        variant=variant,
-                    )
+                result = await self._dispatch_query(
+                    request, variant, query, execution_id=execution_id, started=started,
+                    requests_used=requests_used, request_limit=self.max_provider_requests, limit=self.per_query_limit,
                 )
-                if runtime is not None:
-                    runtime.record_retrieval_event({
-                        "phase": "provider_query", "execution_id": execution_id,
-                        "status": "SUCCEEDED", "capture_boundary": "SearchTool.search",
-                        "raw_result": raw_hits, "normalized_hits": hits,
-                    })
+                if isinstance(result, SearchExecution):
+                    failed.append(result)
+                    if result.status == SearchExecutionStatus.NOT_RUN:
+                        requests_used -= 1
+                        physical_budget_exhausted = result.parameters["not_run_reason"] == "retrieval_incomplete_budget"
+                    else:
+                        blocking_execution = result
+                        provider_failed = True
+                    continue
+                pending.append(result)
+                hits = result.hits
                 if hits:
                     base_hit[variant.base_strategy_id] = True
                 if legacy_candidate_stop:
@@ -734,20 +735,7 @@ class StructuredSourceRetrievalTool:
                         legacy_unique.setdefault(_candidate_key(hit), hit)
                     if len(legacy_unique) >= self.candidate_limit:
                         break
-        # Rotate among base directions, then their fallbacks. A fast or early
-        # response cannot monopolize the bounded final candidate set.
-        groups: dict[str, list[SearchHit]] = {}
-        for item in pending:
-            group = groups.setdefault(item.variant.base_strategy_id, [])
-            group.extend(item.hits)
-        unique: dict[str, SearchHit] = {}
-        while any(groups.values()) and len(unique) < self.candidate_limit:
-            for group in groups.values():
-                if group:
-                    hit = group.pop(0)
-                    unique.setdefault(_candidate_key(hit), hit)
-                    if len(unique) >= self.candidate_limit:
-                        break
+        unique = round_robin(pending, self.candidate_limit, _candidate_key)
         if requests_used >= self.max_provider_requests and any(
             item.status == SearchExecutionStatus.NOT_RUN for item in failed
         ):

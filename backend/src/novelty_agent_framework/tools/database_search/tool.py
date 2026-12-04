@@ -150,11 +150,22 @@ class DatabaseSearchTool:
                 )
             )
         execution_summary = _summarize_search_executions(bundle.search_executions)
+        issues = list(bundle.execution_failures)
+        if bundle.route_decisions:
+            statuses = Counter(d.status for d in bundle.route_decisions)
+            issues.extend(e.failure for e in bundle.search_executions if e.failure is not None)
+            execution_summary.update(
+                compile_failed=statuses["compile_failed"],
+                not_triggered=statuses["not_triggered"],
+                provider_failed=bool(statuses["provider_failed"]),
+                retrieval_incomplete_budget=bool(statuses["budget_blocked"]),
+                degraded=bool((issues or execution_summary["partial"]) and (statuses["positive"] or statuses["empty"])),
+            )
         if acquisition:
             # No search was attempted: retain real execution history without inventing queries.
             execution_summary["no_execution"] = False
         warnings = list(bundle.warnings)
-        if execution_summary["degraded"]:
+        if execution_summary["degraded"] and not bundle.route_decisions:
             warnings.append(
                 "database search degraded: "
                 f"{execution_summary['failed']}/{execution_summary['total']} "
@@ -182,7 +193,9 @@ class DatabaseSearchTool:
             if acquisition:
                 summary = f"按需全文获取完成，返回 {len(items)} 篇文献的可用制品；全文不可用时保留摘要"
             error = None
-            if execution_summary["degraded"]:
+            if bundle.route_decisions and execution_summary["degraded"]:
+                summary += "。部分路线未完成，详见路线决策。"
+            elif execution_summary["degraded"]:
                 summary += (
                     "；部分执行失败："
                     f"{execution_summary['failed']}/{execution_summary['total']}"
@@ -194,7 +207,7 @@ class DatabaseSearchTool:
             summary=summary,
             payload={
                 "research_bundle": bundle.model_dump(mode="json"),
-                "execution_issues": [issue.model_dump(mode="json") for issue in bundle.execution_failures],
+                "execution_issues": [issue.model_dump(mode="json") for issue in issues],
                 "database_search_result": result.model_dump(mode="json"),
                 "search_executions": [
                     item.model_dump(mode="json") for item in bundle.search_executions
@@ -213,7 +226,17 @@ class DatabaseSearchTool:
         self, observation: ResearcherToolObservation
     ) -> dict[str, Any]:
         result = observation.payload["database_search_result"]
+        decisions = (observation.payload.get("research_bundle") or {}).get("route_decisions", [])
+        # The audit retains every candidate key. Only selected material may enter
+        # the model's candidate window, including from the deepening comparison.
+        visible = [
+            {**{k: v for k, v in d.items() if k not in {"additional_keys", "additional_selected_keys"}},
+             "additional_count": len(d["additional_keys"]),
+             "additional_selected_count": len(d["additional_selected_keys"])}
+            for d in decisions
+        ]
         return {
+            **({"route_decisions": visible} if visible else {}),
             "succeeded": observation.succeeded,
             "summary": observation.summary,
             "error": observation.error,
@@ -225,6 +248,7 @@ class DatabaseSearchTool:
                               else "partial" if observation.succeeded else "failed"),
             "retrieval_status": (
                 "PROVIDER_FAILED" if observation.payload["execution_summary"].get("provider_failed")
+                else "PARTIAL" if decisions and observation.payload["execution_summary"].get("degraded")
                 else "ZERO_RESULT" if observation.succeeded and not result["results"]
                 else "HAS_RESULTS" if observation.succeeded else "FAILED"
             ),

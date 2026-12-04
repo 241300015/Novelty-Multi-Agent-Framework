@@ -102,6 +102,20 @@ _current_scope: contextvars.ContextVar[dict[str, Any]] = contextvars.ContextVar(
 _provider_budget_task: contextvars.ContextVar[str | None] = contextvars.ContextVar(
     "novelty_provider_budget_task", default=None
 )
+_provider_dispatches: contextvars.ContextVar[list[int] | None] = contextvars.ContextVar(
+    "novelty_provider_dispatches", default=None
+)
+
+
+@contextmanager
+def observe_provider_dispatches():
+    """Link admitted physical hops to one logical call, including its worker thread."""
+    indices: list[int] = []
+    token = _provider_dispatches.set(indices)
+    try:
+        yield indices
+    finally:
+        _provider_dispatches.reset(token)
 
 
 @contextmanager
@@ -797,6 +811,9 @@ class RuntimeArtifactManager:
                 self.record_event("provider.not_dispatched", {"operation": operation}, actor=provider,
                                   code="run_deadline_exhausted", metrics={"dispatch_index": next_count})
                 raise ProviderPhysicalBudgetExceeded("run_deadline_exhausted")
+            indices = _provider_dispatches.get()
+            if indices is not None:
+                indices.append(next_count)
             return next_count
 
     def record_planner_event(self, event: Mapping[str, Any]) -> None:

@@ -38,7 +38,7 @@ def plan_recovery(*, paper_id, run_id, points, results, reviews, insufficient,
         # Point-level, current round: at least one succeeded query and zero
         # candidates across ALL queries. Other failed queries remain visible.
         zero_candidates = (any(e.status.value == 'succeeded' for e in current_executions)
-                           and not any(e.results for e in current_executions))
+                           and not any(e.results or e.observed_hit_count for e in current_executions))
         point_failures = [e.failure for e in execution_rows if e.failure is not None]
         point_failures += list(getattr(review, 'execution_issues', [])) if review else []
         for result in rows:

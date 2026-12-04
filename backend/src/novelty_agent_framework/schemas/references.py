@@ -8,7 +8,7 @@ from math import isfinite
 from pathlib import PurePosixPath
 from typing import Annotated, Any, Literal
 
-from pydantic import Field, StringConstraints, field_validator, model_validator
+from pydantic import Field, StringConstraints, field_validator, model_serializer, model_validator
 
 from .domain import NoveltyPoint, ResearchTask, SearchPlan, StrictModel
 from .failures import FailureEvent
@@ -358,6 +358,12 @@ class SearchResultRef(StrictModel):
 
 
 class SearchExecution(StrictModel):
+    @property
+    def observed_hit_count(self) -> int:
+        """Count the provider return before the shared candidate window and mapping."""
+        observed = self.parameters.get("observed_hits")
+        return len(observed) if isinstance(observed, list) else len(self.results)
+
     execution_id: NonEmptyStr
     run_id: NonEmptyStr | None = None
     tool_name: NonEmptyStr
@@ -394,16 +400,68 @@ class SearchExecution(StrictModel):
         return self
 
 
+class RouteDecision(StrictModel):
+    """One planned FB4 step. An uncompiled step has no provider query receipt."""
+
+    route_policy: Literal["fb4"] = "fb4"
+    search_id: NonEmptyStr
+    attempt: int = Field(ge=1)
+    source_id: NonEmptyStr
+    task_id: NonEmptyStr
+    novelty_point_id: NonEmptyStr
+    strategy_id: NonEmptyStr
+    base_strategy: NonEmptyStr
+    level: NonEmptyStr
+    expression: NonEmptyStr
+    stage: Literal["pair", "deepening", "full"]
+    status: Literal["positive", "empty", "compile_failed", "provider_failed", "budget_blocked",
+                    "source_blocked", "not_triggered", "replay_miss"]
+    reason: NonEmptyStr
+    query: NonEmptyStr | None = None
+    execution_id: NonEmptyStr | None = None
+    trigger_execution_id: NonEmptyStr | None = None
+    failure_event_id: NonEmptyStr | None = None
+    requests_used: int = Field(ge=0, le=6)
+    requests_budget: int = Field(ge=1, le=6)
+    per_query_limit: int = Field(ge=1, le=8)
+    candidate_output_limit: int = Field(ge=1, le=8)
+    hit_count: int | None = Field(default=None, ge=0)
+    additional_keys: list[str] = Field(default_factory=list)
+    additional_selected_keys: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_receipt(self):
+        if (self.query is None) != (self.execution_id is None):
+            raise ValueError("a compiled query and its execution record must stay together")
+        if self.status in {"positive", "empty"}:
+            if (self.execution_id is None or self.hit_count is None
+                    or (self.status == "positive") != (self.hit_count > 0)):
+                raise ValueError("successful queries require the observed hit count")
+        elif self.hit_count is not None:
+            raise ValueError("an unsuccessful step has no observed hit count")
+        if self.status in {"not_triggered", "source_blocked", "compile_failed"} and self.execution_id is not None:
+            raise ValueError("a skipped or uncompiled step cannot have a provider execution")
+        return self
+
+
 class ResearchBundle(StrictModel):
     execution_failures: list[FailureEvent] = Field(default_factory=list)
     bundle_id: NonEmptyStr
     producer: NonEmptyStr
     search_executions: list[SearchExecution] = Field(default_factory=list)
+    route_decisions: list[RouteDecision] = Field(default_factory=list)
     works: list[Work] = Field(default_factory=list)
     source_records: list[SourceRecord] = Field(default_factory=list)
     artifacts: list[Artifact] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
     warnings: list[NonEmptyStr] = Field(default_factory=list)
+
+    @model_serializer(mode="wrap")
+    def _preserve_legacy_shape(self, handler):
+        data = handler(self)
+        if not self.route_decisions:
+            data.pop("route_decisions", None)
+        return data
 
 
 class StructuredSourceRetrievalRequest(StrictModel):

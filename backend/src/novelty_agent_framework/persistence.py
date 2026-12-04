@@ -629,12 +629,23 @@ def persist_novelty_points(
     return path
 
 
+def _fb4_totals(decisions):
+    """A candidate new to several route pairs can still be a single result in this run."""
+    counts = {}
+    for field in ("additional_keys", "additional_selected_keys"):
+        keys = [(d["source_id"], key) for d in decisions if d["stage"] == "deepening"
+                for key in d[field]]
+        counts[field] = {"route_occurrences": len(keys), "distinct_in_run": len(set(keys))}
+    return counts
+
+
 def persist_retrieval_plans(
     paper: PaperInput,
     tasks: Sequence[ResearchTask],
     *,
     search_plans: Sequence[SearchPlan] = (),
     executed_queries: Sequence[Mapping[str, Any]] = (),
+    route_decisions: Sequence[Mapping[str, Any]] = (),
     rounds: int,
     point_order: Sequence[str] = (),
     output_root: str | Path = DEFAULT_OUTPUTS_DIR,
@@ -655,8 +666,11 @@ def persist_retrieval_plans(
         point_id = str(query.get("novelty_point_id", ""))
         grouped_queries.setdefault(point_id, []).append(query)
 
+    decisions = {}
+    for row in route_decisions:
+        decisions.setdefault(row["novelty_point_id"], []).append(dict(row))
     ordered_point_ids = list(
-        dict.fromkeys([*point_order, *grouped, *grouped_plans, *grouped_queries])
+        dict.fromkeys([*point_order, *grouped, *grouped_plans, *grouped_queries, *decisions])
     )
     plans = []
     for sequence, point_id in enumerate(ordered_point_ids, start=1):
@@ -674,9 +688,11 @@ def persist_retrieval_plans(
                     plan.model_dump(mode="json") for plan in point_plans
                 ],
                 "executed_queries": [dict(query) for query in point_queries],
+                **({"route_decisions": decisions[point_id]} if point_id in decisions else {}),
                 "query_plan": {
                     "queries": _unique(
                         str(query.get("query", "")) for query in point_queries
+                        if query.get("route_policy") != "fb4" or query.get("status") != "not_run"
                     ),
                     "attempts": sorted({task.attempt for task in point_tasks}),
                 },
@@ -688,6 +704,7 @@ def persist_retrieval_plans(
             "paper_id": paper.paper_id,
             "rounds": rounds,
             "novelty_point_plans": plans,
+            **({"fb4_totals": _fb4_totals(route_decisions)} if route_decisions else {}),
         },
         run_id=run_id,
     )
@@ -855,19 +872,35 @@ def persist_task_retrieval_audit(
         run_id=run_id,
     )
     executed_queries: list[dict[str, Any]] = []
+    route_decisions = []
     for result in results:
+        for bundle in result.research_bundles:
+            for decision in bundle.route_decisions:
+                if (decision.task_id, decision.novelty_point_id) != (result.task_id, result.novelty_point_id):
+                    raise ValueError("route decision belongs to another task")
+                route_decisions.append(decision.model_dump(mode="json"))
         executions = {(execution.execution_id, execution.started_at): execution for bundle in result.research_bundles
                       for execution in bundle.search_executions}
         executions.update({(execution.execution_id, execution.started_at): execution for execution in result.search_executions})
         for execution in executions.values():
             status = execution.status.value
-            result_marker = ("zero_hits" if status == "succeeded" and not execution.results else
+            result_marker = ("zero_hits" if status == "succeeded" and not execution.observed_hit_count else
                              "has_hits" if status == "succeeded" else status)
             executed_queries.append({
                 "database": execution.source_id, "task_id": result.task_id,
                 "novelty_point_id": result.novelty_point_id,
                 "strategy_id": execution.parameters.get("strategy_id", ""),
                 "level": execution.parameters.get("level", ""),
+                **({
+                    "execution_id": execution.execution_id,
+                    "started_at": execution.started_at.isoformat(),
+                    "observed_hit_count": (execution.observed_hit_count
+                                           if status in {"succeeded", "partial"} else None),
+                    **{k: execution.parameters.get(k) for k in (
+                        "route_policy", "base_strategy", "stage", "expression", "trigger_execution_id",
+                        "attempt", "search_id", "observed_hits",
+                    )},
+                } if execution.parameters.get("route_policy") == "fb4" else {}),
                 "query": execution.query, "status": status, "result_marker": result_marker,
                 "error": execution.error,
                 "results": [item.model_dump(mode="json") for item in execution.results],
@@ -877,6 +910,7 @@ def persist_task_retrieval_audit(
         tasks,
         search_plans=search_plans,
         executed_queries=executed_queries,
+        route_decisions=route_decisions,
         rounds=rounds,
         point_order=point_order,
         output_root=output_root,

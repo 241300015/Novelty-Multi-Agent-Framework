@@ -1033,6 +1033,14 @@ class RecoverySearchFact(FailureContract):
     query: str
     status: Literal["not_run", "succeeded", "partial", "failed", "requires_human"]
     candidate_count: int = Field(ge=0)
+    observed_hit_count: int | None = Field(default=None, ge=0)
+
+    @model_serializer(mode="wrap")
+    def _omit_unknown_count(self, handler):
+        row = handler(self)
+        if self.observed_hit_count is None:
+            row.pop("observed_hit_count", None)
+        return row
 
 
 class WithdrawalNote(FailureContract):

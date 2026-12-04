@@ -14,7 +14,7 @@ from uuid import uuid4
 from pydantic import create_model
 
 from backend.env import ChatMessage
-from ..core.evidence_bindings import executed_routes, project_search_route, retrieved_routes
+from ..core.evidence_bindings import executed_routes, record_search_routes
 from ..core.runtime_artifacts import current_runtime_artifacts
 from ..core.standard_loop import BoundProblem, Completion, LoopLimits, Permit, Problem, Verified, run_standard
 from ..core.standard_prompts import LoadSkillTool, Source, freeze_standard_prompt, prompt_root
@@ -75,21 +75,23 @@ def _database(tool, request):
     def project(observation):
         view = tool.project_model_context(observation)
         executions = _search_audit([_event(observation)])
-        routes = retrieved_routes(request, executions)
         view["route_outcomes"] = [
             {"strategy_id": key[0], "level": key[1], "execution_id": execution.execution_id,
+             **({"variant_id": execution.parameters["strategy_id"], "query": execution.query,
+                 "observed_hit_count": (execution.observed_hit_count
+                                        if execution.status.value in {"succeeded", "partial"} else None),
+                 "expression": execution.parameters["expression"], "stage": execution.parameters["stage"]}
+                if execution.parameters.get("route_policy") == "fb4" else {}),
              "status": execution.status.value, "returned_records": len(execution.results)}
             for key, execution in executed_routes(request, executions)
         ]
         candidates = []
         for result in view["results"]:
-            matched = routes.get((view["source_id"], result["source_record_id"]), set())
+            matched = record_search_routes(request, executions, view["source_id"], result["source_record_id"])
             context = {
                 "scope": "record_bound" if matched else "no_observed_route",
                 "origin": "planner", "authority": "proposal",
-                "routes": [{"strategy_id": strategy.strategy_id, **project_search_route(strategy)}
-                           for strategy in request.search_plan.strategies
-                           if (strategy.strategy_id, strategy.level) in matched],
+                "routes": matched,
             }
             candidates.append({**result, "origin": "external_material", "route_context": context})
         return {**view, "results": candidates}

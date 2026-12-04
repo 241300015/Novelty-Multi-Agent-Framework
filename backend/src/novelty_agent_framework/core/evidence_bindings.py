@@ -28,6 +28,10 @@ def executed_routes(request, executions):
     route_counts = Counter(
         (strategy.strategy_id, strategy.level) for strategy in request.search_plan.strategies
     )
+    fb4 = getattr(request.search_plan, "route_policy", None) == "fb4"
+    groups_by_id = ({s.strategy_id: request.search_plan.fb4_group_ids(s)
+                     for s in request.search_plan.strategies} if fb4 else {})
+    matched, positive_pairs = [], set()
     for execution in executions:
         parameters = execution.parameters
         if (
@@ -45,7 +49,41 @@ def executed_routes(request, executions):
             strategy_id = base_strategy
         key = (strategy_id, level)
         if route_counts[key] == 1:
-            yield key, execution
+            if fb4:
+                # Only a direction actually compiled for this task can bind
+                # a candidate. In particular a pair is not a three-group hit.
+                groups = groups_by_id[strategy_id]
+                phase = parameters.get("stage")
+                batch = parameters.get("search_id")
+                variant = f"{strategy_id}-fb4-pair" if phase == "pair" else strategy_id
+                if (parameters.get("route_policy") != "fb4"
+                        or not isinstance(batch, str) or not batch.strip()
+                        or base_strategy != strategy_id or parameters.get("variant_id") != variant
+                        or parameters.get("strategy_id") != variant
+                        or parameters.get("task_id") != request.research_task.task_id
+                        or parameters.get("novelty_point_id") != request.novelty_point.point_id
+                        or type(parameters.get("attempt")) is not int
+                        or parameters["attempt"] != request.research_task.attempt
+                        or execution.observed_hit_count < len(execution.results)
+                        or phase not in ({"pair", "deepening"} if len(groups) == 3 else {"full"})
+                        or parameters.get("expression") != " AND ".join(groups[:2] if phase == "pair" else groups)):
+                    continue
+                # A successful provider return can become PARTIAL later when
+                # mapping records. Its triggered query still has a real origin.
+                positive = (execution.status == SearchExecutionStatus.SUCCEEDED and execution.observed_hit_count
+                            or execution.status == SearchExecutionStatus.PARTIAL and parameters.get("observed_hits"))
+                if phase == "pair" and positive:
+                    positive_pairs.add((execution.source_id, key, batch, execution.execution_id))
+            matched.append((key, execution))
+    # Persisted bundles may list failures ahead of successes. Link by the
+    # original execution ID and batch, independently of collection order.
+    for key, execution in matched:
+        p = execution.parameters
+        if fb4 and p["stage"] == "deepening" and (
+            execution.source_id, key, p["search_id"], p.get("trigger_execution_id")
+        ) not in positive_pairs:
+            continue
+        yield key, execution
 
 
 def retrieved_routes(request, executions):
@@ -55,21 +93,51 @@ def retrieved_routes(request, executions):
         if execution.status not in {SearchExecutionStatus.SUCCEEDED, SearchExecutionStatus.PARTIAL}:
             continue
         for result in execution.results:
-            routes.setdefault((execution.source_id, result.source_record_id), set()).add(key)
+            address = (execution.source_id, result.source_record_id)
+            matched = routes.setdefault(address, {}).setdefault(key, [])
+            if execution.parameters.get("route_policy") == "fb4":
+                matched.append({
+                    "source_id": execution.source_id, "source_record_id": result.source_record_id,
+                    "execution_id": execution.execution_id, "started_at": execution.started_at.isoformat(),
+                    "strategy_id": execution.parameters["strategy_id"],
+                    "expression": execution.parameters["expression"],
+                })
     return routes
 
 
+def _project_matches(plan, matched, *, include_id):
+    routes = []
+    for strategy in plan.strategies:
+        key = strategy.strategy_id, strategy.level
+        if key not in matched:
+            continue
+        route = project_search_route(strategy)
+        if include_id:
+            route = {"strategy_id": strategy.strategy_id, **route}
+        if matched[key]:
+            # Keep the proposal distinct from the expressions that returned
+            # this record. Do not infer the third concept from a pair hit.
+            route["planned_expression"] = route.pop("expression")
+            route["matched_queries"] = matched[key]
+        routes.append(route)
+    return routes
+
+
+def record_search_routes(request, executions, source_id, source_record_id):
+    matched = retrieved_routes(request, executions).get((source_id, source_record_id), {})
+    return _project_matches(request.search_plan, matched, include_id=True)
+
+
 def work_route_context(plan, records, work_id, retrieved_routes):
-    bound_routes = set()
+    bound_routes = {}
     for record in records:
         if record.work_id == work_id and record.source_kind == SourceKind.STRUCTURED_DATABASE:
-            bound_routes.update(retrieved_routes.get((record.source_id, record.source_record_id), ()))
+            for key, queries in retrieved_routes.get((record.source_id, record.source_record_id), {}).items():
+                bound_routes.setdefault(key, []).extend(queries)
     return {
         "scope": "work_bound" if bound_routes else "task_reference",
-        "routes": [
-            project_search_route(strategy) for strategy in plan.strategies
-            if not bound_routes or (strategy.strategy_id, strategy.level) in bound_routes
-        ],
+        "routes": (_project_matches(plan, bound_routes, include_id=False) if bound_routes else
+                   [project_search_route(strategy) for strategy in plan.strategies]),
     }
 
 

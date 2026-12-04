@@ -557,9 +557,21 @@ def _trusted_bundles(trace) -> tuple[list[ResearchBundle], list[str]]:
     warnings: list[str] = []
     for event in trace:
         observation = event.observation
-        if event.kind != "tool_result" or observation is None or not observation.succeeded:
+        if event.kind != "tool_result" or observation is None:
             continue
         payload = observation.payload.get("research_bundle")
+        if not observation.succeeded:
+            if (observation.tool_name != "database_search" or not isinstance(payload, dict)
+                    or not payload.get("route_decisions")):
+                continue
+            # A failed FB4 search may have no actual query (e.g. compilation failed).
+            # Preserve its decisions and errors without admitting any materials.
+            failed_rows = [row for row in payload.get("search_executions", []) if isinstance(row, dict)
+                           and row.get("status") in {"failed", "not_run"} and not row.get("results")]
+            payload = {key: payload[key] for key in (
+                "bundle_id", "producer", "route_decisions", "execution_failures", "warnings",
+            ) if key in payload}
+            payload["search_executions"] = failed_rows
         if payload is None and observation.tool_name == "structured_source_retrieval":
             payload = observation.payload.get("bundle")
         if payload is None:

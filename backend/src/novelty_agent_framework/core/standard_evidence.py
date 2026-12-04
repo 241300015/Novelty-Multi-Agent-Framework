@@ -17,6 +17,7 @@ from ..schemas import (
     ArtifactNamespace, EvidenceCardBuilderResult, ReferenceReadResult, ResearcherToolObservation,
     SearchExecution, StrictModel, TaskResearchRequest, TaskResearchResult, TaskResearchStatus,
 )
+from ..schemas.references import ResearchBundle
 from ..schemas.research_tools import ResearchCardAssessment
 from ..schemas.failures import FailureCode, make_failure
 from ..tools.evidence_card_builder import BoundQuote, EvidenceCardBuilder
@@ -417,12 +418,35 @@ class EvidenceLedger:
         self._active[card.card_id] = receipt_id
         return deepcopy(receipt)
 
-    def _coverage(self):
+    def _coverage(self, bundles=()):
         """Describe actual attempts independently of the model's scope statement."""
         plan = self._request.search_plan
         routes = list(executed_routes(self._request, self._searches.values()))
         attempted = {key for key, e in routes if e.status.value != "not_run"}
         covered = {key for key, e in routes if e.status.value == "succeeded"}
+        if getattr(plan, "route_policy", None) == "fb4":
+            # A successful broad query with hits requires a second successful
+            # query on the same source and route. An empty broad result is final.
+            completed = {(e.source_id, e.parameters.get("search_id"), key, e.execution_id, e.parameters["stage"]): e
+                         for key, e in routes if e.status.value == "succeeded"}
+            covered = {key for (_, _, key, _, stage), e in completed.items()
+                       if stage == "full" or (stage == "pair" and not e.observed_hit_count)}
+            for bundle in bundles:
+                for d in bundle.route_decisions:
+                    key = d.base_strategy, d.level
+                    pair = completed.get((d.source_id, d.search_id, key, d.trigger_execution_id, "pair"))
+                    deep = completed.get((d.source_id, d.search_id, key, d.execution_id, "deepening"))
+                    if (d.stage == "deepening" and d.status in {"positive", "empty"}
+                            and d.task_id == self._request.research_task.task_id
+                            and d.novelty_point_id == self._request.novelty_point.point_id
+                            and d.attempt == self._request.research_task.attempt
+                            and pair and pair.observed_hit_count and deep
+                            and d.strategy_id == deep.parameters["strategy_id"]
+                            and d.expression == deep.parameters["expression"] and d.query == deep.query
+                            and d.hit_count == deep.observed_hit_count
+                            and d.status == ("positive" if deep.observed_hit_count else "empty")
+                            and deep.parameters.get("trigger_execution_id") == pair.execution_id):
+                        covered.add(key)
         absent, incomplete = [], []
         for strategy in plan.strategies:
             key = (strategy.strategy_id, strategy.level)
@@ -457,12 +481,14 @@ class EvidenceLedger:
         for entry in entries:
             notes.extend(entry.built.warnings)
         searches = list(self._searches.values())
+        # Replayed close receipts and interrupted checkpoints hold JSON data.
+        research_bundles = [ResearchBundle.model_validate(b) for b in research_bundles]
         audit = {
             "kind": "research_close", **_scope(self._request, self.invocation_id),
             "close_verified": close is not None and interruption is None,
             "draft": close.model_dump(mode="json") if close else None,
             "interruption": interruption, "retained_receipts": list(ids),
-            **self._coverage(),
+            **self._coverage(research_bundles),
             "failure_ids": [], "verified_read_count": len(reads),
         }
         if audit["close_verified"]:
@@ -489,7 +515,7 @@ class EvidenceLedger:
         task = self._request.research_task
         result = TaskResearchResult(
             task_id=task.task_id, novelty_point_id=task.novelty_point_id, status=status,
-            steps_used=steps_used, research_bundles=list(research_bundles), read_results=list(reads.values()),
+            steps_used=steps_used, research_bundles=research_bundles, read_results=list(reads.values()),
             search_executions=searches, execution_failures=list(execution_failures),
             warnings=list(dict.fromkeys(notes)),
             evidence=[item for e in entries for item in e.built.evidence],

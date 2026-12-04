@@ -14,7 +14,7 @@ from ..core.failure_classification import model_failure_code, output_failure_cod
 from ..core.runtime_artifacts import current_runtime_artifacts
 from ..schemas import NoveltyPoint, ResearchTask, SearchPlan
 from ..schemas.failures import FailureCode as C
-from ..schemas.search_routes import RouteDraftSet
+from ..schemas.search_routes import FB4RouteDraftSet, RouteDraftSet, validate_fb4_plan
 from .search_planner import SearchPlannerAgent, SearchPlannerExhaustedError
 
 
@@ -78,7 +78,14 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
                 bind_response(history, response, forbidden=C.PLANNER_TOOL_CALL_FORBIDDEN)
             data = self._parse_model_response(response)
             record("parsed_model_json", data)
-            plan = RouteDraftSet.model_validate(data).bind(task)
+            contract = FB4RouteDraftSet if history is not None else RouteDraftSet
+            plan = contract.model_validate(data).bind(task)
+            if plan.route_policy == "fb4":
+                record("route_policy", {
+                    "policy": plan.route_policy,
+                    "ordered_groups": {k: list(v) for k, v in validate_fb4_plan(plan).items()},
+                    "third_group_requires_pair_hit": True,
+                })
         except HandoffRequired:
             raise
         except Exception as exc:
@@ -99,7 +106,7 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
 def _standard_routes(prompts, task, payload):
     from ..core.standard_prompts import Source, freeze_standard_prompt, prompt_root
 
-    prompt = freeze_standard_prompt("planner_routes", None, RouteDraftSet, root=prompt_root(prompts))
+    prompt = freeze_standard_prompt("planner_routes", None, FB4RouteDraftSet, root=prompt_root(prompts))
     scope = {"point_id": task.novelty_point_id, "task_id": task.task_id, "attempt": task.attempt,
              "task_type": task.task_type, "language": task.language}
     history = []
@@ -109,12 +116,24 @@ def _standard_routes(prompts, task, payload):
     return prompt.render(
         objective=Source("为本任务生成三条独立检索路线。", "workflow", "goal", "runtime"),
         scope=Source(json.dumps(scope, ensure_ascii=False), "workflow", "task", "runtime"),
-        constraints=Source(
-            "For all three routes, write concepts, purpose and verify_on_read entirely in English. "
-            "Translate the input. No Chinese characters in these fields."
-            if task.language == "en" else "三条路线的检索词、目的和阅读核对项均用中文。",
-            "workflow", "route_language", "runtime",
-        ),
+        constraints=[
+            Source(
+                "For all three routes, write concepts, purpose and verify_on_read entirely in English. "
+                "Translate the input. No Chinese characters in these fields."
+                if task.language == "en" else "三条路线的检索词、目的和阅读核对项均用中文。",
+                "workflow", "route_language", "runtime",
+            ),
+            Source(
+                "Check all 3 routes. Each concepts array has 1 to 3 ordered groups. "
+                "Each group has 1 to 3 interchangeable phrases. For FB4, choose a useful first pair. "
+                "Only a successful search with hits for that pair triggers a second search with all 3 groups. "
+                "Put any further conditions in verify_on_read."
+                if task.language == "en" else
+                "逐条检查三条路线。每条 concepts 含 1 至 3 个有序组，每组含 1 至 3 个可替换短语。"
+                "三组时按 FB4 先检索前两组，成功且有命中才追加三组检索。更多条件写入 verify_on_read。",
+                "workflow", "route_limits", "runtime",
+            ),
+        ],
         plan=Source(task.description, "coordinator", task.task_id, "proposal"),
         materials=[Source(json.dumps(payload["novelty_point"], ensure_ascii=False),
                           "point_extractor", task.novelty_point_id), *history],

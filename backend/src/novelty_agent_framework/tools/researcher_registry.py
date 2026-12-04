@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import re
 import time
-from collections.abc import Mapping
+from collections.abc import Callable, Collection, Mapping
 from typing import Any, Protocol
+
+from backend.env import ToolDefinition
 
 from ..schemas import (
     ResearcherToolObservation,
@@ -65,6 +67,16 @@ class ResearcherToolRegistry:
     def names(self) -> tuple[str, ...]:
         return tuple(self._tools)
 
+    def definitions(self, allowed: Collection[str] | None = None) -> tuple[ToolDefinition, ...]:
+        """Freeze a role's public native catalog in a deterministic order."""
+        names = set(self.names if allowed is None else allowed)
+        if not names.issubset(self._tools):
+            raise ValueError("the role requested an unregistered tool")
+        return tuple(
+            ToolDefinition(name, self.get(name).description, self.get(name).args_schema.model_json_schema())
+            for name in sorted(names)
+        )
+
     async def execute(
         self,
         tool_name: str,
@@ -114,12 +126,16 @@ class ResearcherToolRegistry:
         *,
         scope: Any,
         started: float | None = None,
+        before_dispatch: Callable[[], None] | None = None,
+        reuse: ResearcherToolObservation | None = None,
     ) -> ResearcherToolObservation:
-        """Execute one already-canonicalized argument object."""
+        """Execute a validated request. Native callers own correction and reservation."""
 
         invoked_at = time.monotonic() if started is None else started
+        if reuse is not None and before_dispatch is None:
+            raise ValueError("reuse requires native authorization")
         correction_key = _correction_key(scope, tool_name)
-        pending = self._pending_corrections.pop(correction_key, None)
+        pending = self._pending_corrections.pop(correction_key, None) if before_dispatch is None else None
         if pending is not None:
             from ..core.correction_trace import record_execution
             pending = record_execution(
@@ -142,7 +158,10 @@ class ResearcherToolRegistry:
             gate_key = (run_id, paper_id) if identity and run_id and paper_id else None
             record_request = getattr(arguments, "request", None)
             candidate = getattr(arguments, "candidate", None)
-            if gate_key and tool_name == "reader" and (record_request is not None or candidate is not None):
+            if before_dispatch is not None and tool_name == "reader" and hasattr(tool, "check_target"):
+                # A scoped reader resolves joint addresses and continuation handles itself.
+                tool.check_target(arguments, scope=scope)
+            elif gate_key and tool_name == "reader" and (record_request is not None or candidate is not None):
                 if candidate is not None:
                     record_id = candidate.source_record_id
                 else:
@@ -164,6 +183,12 @@ class ResearcherToolRegistry:
                     if (record_id in self._blocked_target_records.get(gate_key, set()) or
                             source_record_is_target(tool.reference_store, paper_id, record_id, identity)):
                         raise PermissionError("target paper source record is excluded from full-text acquisition")
+            if before_dispatch is not None:
+                if reuse is not None:
+                    # The caller reauthorized the version and arguments. The
+                    # target checks above still apply to a historical result.
+                    return reuse
+                before_dispatch()
             observation = await tool.ainvoke(arguments, scope=scope)
             if gate_key and tool_name in {"database_search", "reference_search"}:
                 observation, blocked = filter_target_observation(observation, identity)
@@ -202,6 +227,8 @@ class ResearcherToolRegistry:
                     )
             return observation
         except Exception as exc:
+            if before_dispatch is not None:
+                raise
             if pending is not None:
                 from ..core.correction_trace import record_verification
                 failed = record_verification(

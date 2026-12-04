@@ -358,6 +358,26 @@ class SearchResultRef(StrictModel):
 
 
 class SearchExecution(StrictModel):
+    def has_bound_fb4_results(self) -> bool:
+        """Match retained records to selection at their first provider rank."""
+        if self.parameters.get("fb4_receipt_version") != 1:
+            return False
+        hits = self.parameters.get("observed_hits")
+        if not isinstance(hits, list):
+            return False
+        expected = {}
+        for rank, hit in enumerate(hits, 1):
+            if not isinstance(hit, dict) or hit.get("rank") != rank:
+                return False
+            record = hit.get("source_record_id")
+            if hit.get("selection") == "selected":
+                if not isinstance(record, str) or not record.strip():
+                    return False
+                expected.setdefault(record, rank)
+            elif hit.get("selection") not in {"outside_window", "unmapped"} or record is not None:
+                return False
+        return list(expected.items()) == [(r.source_record_id, r.rank) for r in self.results]
+
     @property
     def observed_hit_count(self) -> int:
         """Count the provider return before the shared candidate window and mapping."""
@@ -391,6 +411,19 @@ class SearchExecution(StrictModel):
     def validate_execution(self) -> SearchExecution:
         if self.completed_at is not None and self.completed_at < self.started_at:
             raise ValueError("completed_at must not be earlier than started_at")
+        if self.parameters.get("route_policy") == "fb4" and self.status in {
+            SearchExecutionStatus.SUCCEEDED, SearchExecutionStatus.PARTIAL,
+        }:
+            hits = self.parameters.get("observed_hits")
+            count, limit = self.parameters.get("provider_hit_count"), self.parameters.get("limit")
+            if (type(count) is not int or count < 0 or type(limit) is not int or not 1 <= limit <= 8
+                    or not isinstance(hits, list) or len(hits) != min(count, limit)
+                    or len(self.results) > len(hits)):
+                raise ValueError("FB4 observed hits disagree with the provider receipt")
+            # Older unversioned archives remain inspectable. Their legacy
+            # projections cannot grant a new binding to a selected record.
+            if "fb4_receipt_version" in self.parameters and not self.has_bound_fb4_results():
+                raise ValueError("FB4 selected records do not match provider ranks")
         ranks = [result.rank for result in self.results]
         if len(ranks) != len(set(ranks)):
             raise ValueError("results contain duplicate rank")

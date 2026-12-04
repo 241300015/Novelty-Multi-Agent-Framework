@@ -385,10 +385,13 @@ class StructuredSourceRetrievalTool:
                         **item.parameters,
                         "requests_budget": feedback.request_limit if feedback else self.max_provider_requests,
                         "candidate_output_limit": candidate_limit,
+                        **({"fb4_receipt_version": 1} if feedback else {}),
                         "observed_hits": [
                             {"rank": rank, "document_id": hit.document_id,
                              "candidate_key": _candidate_key(hit),
                              **({"candidate_rank": selected_ranks.get(_candidate_key(hit))} if feedback else {}),
+                             **({"source_record_id": mapped[_candidate_key(hit)][1].source_record_id}
+                                if feedback and _candidate_key(hit) in mapped else {}),
                              "selection": ("selected" if _candidate_key(hit) in mapped
                                            else "outside_window" if feedback and _candidate_key(hit) not in unique_hits
                                            else "unmapped" if feedback

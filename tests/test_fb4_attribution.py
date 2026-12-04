@@ -32,7 +32,10 @@ def case():
 def observation(stage="pair", ids=("A",), **overrides):
     pair = stage == "pair"
     variant = "S1-fb4-pair" if pair else "S1"
+    hits = overrides.get("observed_hits", [{"rank": i, "source_record_id": ident, "selection": "selected"}
+                                         for i, ident in enumerate(ids, 1)])
     parameters = dict(task_id=TASK.task_id, novelty_point_id=POINT.point_id, attempt=TASK.attempt,
+                      fb4_receipt_version=1, provider_hit_count=len(hits), limit=8, observed_hits=hits,
                       strategy_id=variant, variant_id=variant, base_strategy="S1", level="direct_precedent",
                       route_policy="fb4", stage=stage, search_id="batch", trigger_execution_id=None if pair else "pair",
                       expression="C1 AND C2" if pair else "C1 AND C2 AND C3")
@@ -64,9 +67,36 @@ def test_pair_only_return_keeps_planned_conditions_separate_at_record_and_work()
 @pytest.mark.parametrize("override", [{"expression": "C1 AND C3"}, {"attempt": 99},
                                       {"novelty_point_id": "other"}, {"route_policy": None},
                                       {"strategy_id": "S9", "variant_id": "S9"}, {"search_id": ""},
-                                      {"attempt": None}, {"observed_hits": []}])
+                                      {"attempt": None}])
 def test_misbound_returns_cannot_supply_fb4_context(override):
     assert not record_search_routes(case(), [observation(**override)], "arxiv", "A")
+
+
+def test_a_missing_preselection_receipt_cannot_be_counted_as_an_empty_search():
+    original = observation(ids=(), observed_hits=[{"rank": 1, "selection": "outside_window"}])
+    for hits in (None, []):
+        row = original.model_dump()
+        if hits is None:
+            del row["parameters"]["observed_hits"]
+        else:
+            row["parameters"]["observed_hits"] = hits
+        with pytest.raises(ValueError, match="provider receipt"):
+            SearchExecution.model_validate(row)
+    with pytest.raises(ValueError, match="provider receipt"):
+        observation(observed_hits=[])
+
+
+def test_outside_window_hit_cannot_be_replaced_by_a_broad_query_record():
+    pair = observation()
+    deep = observation("deepening", ids=(), observed_hits=[{"rank": 1, "selection": "outside_window"}])
+    deep.results = pair.results
+    with pytest.raises(ValueError, match="provider ranks"):
+        SearchExecution.model_validate(deep.model_dump())
+    route, = record_search_routes(case(), [pair, deep], "arxiv", "A")
+    assert [q["execution_id"] for q in route["matched_queries"]] == ["pair"]
+    del deep.parameters["fb4_receipt_version"]
+    historical = SearchExecution.model_validate(deep.model_dump())
+    assert not historical.has_bound_fb4_results()
 
 
 def test_deepening_requires_positive_pair_from_the_same_search_even_out_of_order():
@@ -103,7 +133,7 @@ def test_positive_pair_requires_its_linked_deepening_but_empty_pair_is_terminal(
 
     b = bundle()
     assert incomplete([observation(ids=())], []) == []
-    assert incomplete([observation(ids=(), observed_hits=[{"rank": 1}])], []) == ["S1"]
+    assert incomplete([observation(ids=(), observed_hits=[{"rank": 1, "selection": "outside_window"}])], []) == ["S1"]
     assert incomplete([observation()], [bundle("compile_failed")]) == ["S1"]
     assert incomplete(b.search_executions, [b]) == []
     b.route_decisions[0].trigger_execution_id = "other"
@@ -162,7 +192,7 @@ def test_fb4_close_and_interruption_reconstruct_serialized_bundle(tmp_path):
 
 
 def test_no_visible_candidates_does_not_mean_provider_returned_nothing():
-    e = observation(ids=(), observed_hits=[{"rank": 1, "selection": "not_selected_or_unmapped"}])
+    e = observation(ids=(), observed_hits=[{"rank": 1, "selection": "outside_window"}])
     result = TaskResearchResult(task_id=TASK.task_id, novelty_point_id=POINT.point_id, status="completed",
                                 search_executions=[e], steps_used=1)
     attempt, = recovery_attempts([TASK], [result], run_id="run")

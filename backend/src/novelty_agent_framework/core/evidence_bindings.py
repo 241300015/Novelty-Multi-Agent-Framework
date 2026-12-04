@@ -65,6 +65,8 @@ def executed_routes(request, executions):
                         or type(parameters.get("attempt")) is not int
                         or parameters["attempt"] != request.research_task.attempt
                         or execution.observed_hit_count < len(execution.results)
+                        or (execution.status in {SearchExecutionStatus.SUCCEEDED, SearchExecutionStatus.PARTIAL}
+                            and not execution.has_bound_fb4_results())
                         or phase not in ({"pair", "deepening"} if len(groups) == 3 else {"full"})
                         or parameters.get("expression") != " AND ".join(groups[:2] if phase == "pair" else groups)):
                     continue

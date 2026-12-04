@@ -6,6 +6,7 @@ One synthetic window unit is one serialized Chat body byte. No provider tokens i
 
 import asyncio
 from dataclasses import asdict, replace
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -14,6 +15,7 @@ import socket
 import pytest
 
 import test_standard_compression as fixture
+import test_public_context_handoff as public
 from backend.env import ChatMessage, ContextTokenMeasurement, OpenAICompatibleChatClient
 from novelty_agent_framework.config.context_options import CompressionOptions
 from novelty_agent_framework.core import standard_compression as production
@@ -44,7 +46,10 @@ def source(n, numbered):
     body = " ".join(["Ordinary discovery prose."] * (110 if n < 3 else 170)
                     + [fact(n, numbered), *CONDITIONS])
     call, result = fixture._group(n, body=body)
+    action, = call.tool_calls
+    call = replace(call, tool_calls=(replace(action, raw_arguments="{}"),))
     view = json.loads(result.content)
+    view["cost"]["read_chars"] = 0
     view["data"].update(next_ref=f"K{n}", receipts=[f"C{n}"], sha256=hashlib.sha256(body.encode()).hexdigest())
     return call, replace(result, content=encode(view).decode())
 
@@ -105,7 +110,6 @@ def verify(messages, original, archive, numbered):
             assert after == before
             visible = body
         else:
-            before.pop("agent_status")
             first = archive.read(body["archive_ref"], char_start=0, max_chars=32)
             tail = archive.read(body["archive_ref"], char_start=first["next_char_start"], max_chars=9999)
             reads += 2
@@ -187,13 +191,70 @@ def exercise(mode, budget, numbered, patch):
         compressor.close()
 
 
+def public_boundary(mode, patch):
+    """Use the real loop, including Chat serialization and debits, with an in-memory transport."""
+    status_bar = public.StatusBar
+    patch.setattr(public, "StatusBar", lambda *a, **kw: status_bar(
+        *a, **kw, clock=lambda: datetime(2026, 12, 4, tzinfo=timezone.utc), monotonic=lambda: 0.0,
+    ))
+    steps = [public.read_turn(i) for i in range(1, 7)]
+    if mode == "provider":
+        steps.append("refused")
+    steps.append(public.DONE)
+    budget = 50000 if mode == "provider" else 9500
+    result, sent, measured = public.exercise(
+        patch, steps, budget=budget, timeout_seconds=None, verified=mode != "unverified",
+    )
+    assert result.state.tool_counts == {"read": 6}
+    assert result.state.turns_used == len(sent)
+    if mode == "provider":
+        before = sent[-2]
+    else:
+        before, = [body for body, size in measured if size > budget]
+        assert before not in sent
+    messages = before["messages"]
+    assert [m["role"] for m in messages] == ["system", "user"] + ["assistant", "tool", "user"] * 6
+    tools = [m for m in messages if m["role"] == "tool"]
+    for seq, message in enumerate(messages[4::3], 1):
+        envelope = json.loads(message["content"])
+        assert envelope["source"] == "agent_status" and envelope["origin"] == "runtime"
+        assert envelope["user_amendment"] is False and envelope["grants_authority"] is False
+        assert envelope["agent_status"]["calls"]["executed"] == seq
+    assert all("agent_status" not in json.loads(tool["content"]) for tool in tools)
+    after = None
+    if mode == "unverified":
+        assert result.status == "partial" and result.reason == "model.context_limit" and len(sent) == 6
+    else:
+        assert result.status == "completed" and len(sent) == len(steps)
+        bundle = public.packet(sent[-1])
+        assert bundle["last_rendered_status"]["calls"]["executed"] == 6
+        checkpoint = bundle["checkpoint"]
+        limits, used = checkpoint["limits"], checkpoint["used"]
+        assert limits["max_turns"] - used["turns_used"] == 1
+        assert limits["max_tool_calls"] - sum(used["tool_counts"].values()) == 6
+        refused = hashlib.sha256(request_bytes(before)).hexdigest() if mode == "provider" else None
+        assert checkpoint["refused_chat_sha256"] == refused
+        calls = [c for group in bundle["history"] for c in group["calls"]]
+        assert [c["id"] for c in calls] == [f"r{i}" for i in range(1, 7)]
+        for call, tool in zip(calls, tools, strict=True):
+            assert call["id"] == tool["tool_call_id"]
+            assert call["result"] == json.loads(tool["content"])
+        after = len(request_bytes(sent[-1]))
+        assert after < len(request_bytes(before)) and after <= budget
+    return {"case": mode, "budget": budget, "outcome": result.status, "reason": result.reason,
+            "original_bytes": len(request_bytes(before)), "rebuilt_bytes": after,
+            "mock_chat_dispatches": len(sent), "tool_dispatches": result.state.tool_calls_used}
+
+
 def fingerprints():
     root = Path(__file__).resolve().parents[2]
     core = root / "backend/src/novelty_agent_framework/core"
     paths = [Path(__file__).resolve(), root / "tests/test_standard_compression.py",
+             root / "tests/test_public_context_handoff.py", root / "tests/test_standard_loop.py",
              root / "tests/test_context_admission.py", root / "tests/standard_chat_fixture.py",
              root / "backend/env/model_client.py", *(core / name for name in (
                  "standard_compression.py", "context_projection_standard.py", "context_archive.py", "context_views.py",
+                 "context_handoff.py", "standard_loop.py", "standard_status.py", "runtime_messages.py",
              ))]
     return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
@@ -228,12 +289,18 @@ def run():
             assert individual["visible_target_facts"] == (2 if numbered else 0)
             assert one["visible_target_facts"] == batch["visible_target_facts"] == 2
             rows.extend(comparison)
+    boundary = []
+    for mode in ("unverified", "local", "provider"):
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(socket, "getaddrinfo", forbidden)
+            patch.setattr(socket.socket, "connect", forbidden)
+            boundary.append(public_boundary(mode, patch))
     assert fingerprints() == files
     return {
         "kind": "synthetic",
-        "scope": "Local projection only. Fixed summary replies. Decision not sent. Handoff stops without resuming.",
+        "scope": "Rows simulate projection and admission only. Public boundary cases use the loop with mock Chat.",
         "unit": "serialized Chat body bytes for inputs, UTF-8 text bytes for summary outputs",
-        "provider_tokens": None, "provider_cost": None, "files": files, "rows": rows,
+        "provider_tokens": None, "provider_cost": None, "files": files, "rows": rows, "public_boundary": boundary,
     }
 
 

@@ -2,6 +2,18 @@
 
 在工作树根目录运行下面的命令。脚本只校验本地配置，不发模型或数据库请求。替换入口和 profile 可比较不同运行条件。凭据通过进程环境或项目已配置的环境文件提供，避免写入命令或报告。
 
+## 独立 user 状态启用后的复核
+
+`c6246bd42` 按下面七个入口、四份角色配置重新核对。隔离配置覆盖，凭据存在性从工作树配置核实。84 份摘要只保留配置散列与问题代码，位于 `outputs/refactor/preflight/configured-c6246bd42/`。先前禁用环境文件的对照组均报缺少凭据，另存于 `verified-c6246bd42/`。
+
+| 部署 | 静态通过 | 限制 |
+|---|---:|---|
+| GPT | 28/28 | 可显式追加状态。未验证独立状态替换 |
+| DEV-4B | 21/28 | 七个状态组均因 `chat_status_unverified` 拒绝。其他配置能启动，长文提取实测仍失败 |
+| DEV-9B | 0/28 | 缺少部署能力及计数证据。状态组另缺位置验证 |
+
+下面早期数字按当时的消息布局保留。
+
 ```bash
 PYTHONPATH=backend/src:. python scripts/inspect_config.py \
   --isolated-config --profile config/profiles/local-workflow.json \
@@ -59,7 +71,7 @@ PYTHONPATH=backend/src:. python -m pytest \
 | 部署 | 通过静态检查 | 警告或拒绝原因 |
 |---|---:|---|
 | GPT | 28/28 | 纯文本窗口估算。只切换 Researcher 时另有六个入口含旧角色计量警告 |
-| DEV-4B | 28/28 | 同类估算与旧角色警告。另有七个整理组合必须保留旧前缀。在线连接仍中断 |
+| DEV-4B | 28/28 | 同类估算与旧角色警告。另有七个整理组合必须保留旧前缀。22:06 已恢复连接，摘录后调用的限制见[部署复测](model-check.md) |
 | DEV-9B | 0/28 | 缺少已核验 Chat、工具选择和准入计数依据。状态组另缺位置验证。保留拒绝 |
 
 2026-12-04 用 GPT 部署搭配四份角色配置，各跑 `single_task`、`paper_input`、`full_workflow`、`web_paper_input`、`web_pdf` 五个入口。20 份清单均无错误。共 68 条 `standard_text_estimate`。只切换 Researcher 时，除单任务外的四个入口还有 `context_input_not_preflighted`，其余角色沿用旧检查。清单位于本树 `outputs/refactor/preflight/final/`。这是配置核对，完整运行结果另见[验收记录](acceptance.md)。

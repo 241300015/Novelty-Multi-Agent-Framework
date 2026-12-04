@@ -27,9 +27,9 @@ GROUP = "live-b-fb4/legacy/0002"
 # Pin the observation in b-live.md. Future prompt or deployment drift must
 # not silently certify a different run with three smaller requests.
 EXPECTED_POINTS = [
-    ("NP-1", 8, 37, 437720),
-    ("NP-2", 6, 18, 232717),
-    ("NP-3", 8, 47, 549443),
+    ("NP-1", 8, 37, 438027),
+    ("NP-2", 6, 18, 233024),
+    ("NP-3", 8, 47, 549750),
 ]
 
 
@@ -151,7 +151,7 @@ def standard(agent, paper, inputs):
     assert whole["decision"] == "reject"
     assert len(parts) == 2 * len(calls) and parts[:len(calls)] == parts[len(calls):]
     assert all(part["decision"] == "allow" for part in parts)
-    assert whole["upper"] == 1172664 and all(m["budget"] == 1044880 for m in measurements)
+    assert whole["upper"] == 1172971 and all(m["budget"] == 1044880 for m in measurements)
     assert [(c["point"], c["cards"], c["review_evidence"], parts[i]["upper"])
             for i, c in enumerate(calls)] == EXPECTED_POINTS
     return {"whole": whole, "simulated": [dict(c, **m) for c, m in zip(calls, parts[:len(calls)], strict=True)]}

@@ -1,30 +1,36 @@
 {
   "kind": "synthetic",
-  "scope": "Local projection only. Fixed summary replies. Decision not sent. Handoff stops without resuming.",
+  "scope": "Rows simulate projection and admission only. Public boundary cases use the loop with mock Chat.",
   "unit": "serialized Chat body bytes for inputs, UTF-8 text bytes for summary outputs",
   "provider_tokens": null,
   "provider_cost": null,
   "files": {
-    "docs/agent-refactor/compare_history.py": "50a78d6951ace048de131a6a34aabe7996ac712b11cfc5abc76fb3f147876bad",
-    "tests/test_standard_compression.py": "092bdc225ad8bd1e6ef40b120b53f7f65b1cc817f1a4b36017cf518bd4ad7014",
+    "docs/agent-refactor/compare_history.py": "90500b69e233d89517e67fc24764c8fac28b5d97c34b59bbc22edc1301c945eb",
+    "tests/test_standard_compression.py": "d05101b11a14d2d8b2fb42fa4cd0030cd76e7b4bee606f3591a094df684cba94",
+    "tests/test_public_context_handoff.py": "26cb37d3258e749cf3c58039bb5fa1d6a8194b2ee4d88fae7891c6e69cee8758",
+    "tests/test_standard_loop.py": "f609692f1790db0f99fde3b72a84b89c102e34747d45387e7d0b7e854621445e",
     "tests/test_context_admission.py": "22edc4c4eef9c79dca641158dba40e491b8db8c0462769529fcd88e6cc14c436",
-    "tests/standard_chat_fixture.py": "c0a5488f9a510e2124012e4dab782e4a07e8388d8c265d600480d15c0639ea42",
-    "backend/env/model_client.py": "d653f694cee5121fc48c6affe1e3ef86077739658b654cc0709b6e2c876b2db3",
-    "backend/src/novelty_agent_framework/core/standard_compression.py": "4a5961249f780a4775179e5041ed0a56aa320aa0c089bda4cc0227992929780c",
-    "backend/src/novelty_agent_framework/core/context_projection_standard.py": "6f787fffb577fe59c84479acb89e2122e63176f80a1d931e38ec7ed3e6dc029d",
+    "tests/standard_chat_fixture.py": "2c0bf9fe4aba8a4d18f9d385f7b9007cd2c4b5a14903a6ed354a88d279ffa81f",
+    "backend/env/model_client.py": "dda6926358b1220970c59a90d953b102b24ad822aa593cd45607d8f25d723c40",
+    "backend/src/novelty_agent_framework/core/standard_compression.py": "a00fdf31030337b051b8dd7cd5e6359b42be9bfe258da1159da0ffdd3d35408a",
+    "backend/src/novelty_agent_framework/core/context_projection_standard.py": "4e4f225b8406f45684df63c6a8142ccb7326658824bd03b18659e2b51937e407",
     "backend/src/novelty_agent_framework/core/context_archive.py": "712652cc9cc6b1a5426f967d9b0767d31181cbec4c8d109b2fdd564d9602e6d0",
-    "backend/src/novelty_agent_framework/core/context_views.py": "f90d913be984bc1dcc867fc9667d7987b019e1694a5a230d0113a94d59574821"
+    "backend/src/novelty_agent_framework/core/context_views.py": "4ecdb060e95bb76b2b1e01ab1e9c7c4a9705f2256ff5cc1437d53a14f21117fc",
+    "backend/src/novelty_agent_framework/core/context_handoff.py": "8a4914d91ee23eeac979b9c8dae97ed236533df856e687c2cfad651eda838b1f",
+    "backend/src/novelty_agent_framework/core/standard_loop.py": "1a1f8deb962e35c59058494282cdc7baf6c95a700f4b908646a0adbd84bbf362",
+    "backend/src/novelty_agent_framework/core/standard_status.py": "5564ae0181d911861fd2fe833e614339568c429cbc0095772b2363e71e7645d1",
+    "backend/src/novelty_agent_framework/core/runtime_messages.py": "23c2b7c357c5dabc2cad46e62fd6b9d757553247594ace6f917fd3294db905fd"
   },
   "rows": [
     {
       "mode": "ingress_only",
       "numbered": true,
       "budget": 15000,
-      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
-      "initial_bytes": 12447,
+      "source": "356ee1d3d33d57af141be2d2923472c3a3235a4517e32baad494ef395d13733c",
+      "initial_bytes": 12411,
       "summary_calls": [],
       "outcome": "admitted",
-      "final_bytes": 12447,
+      "final_bytes": 12411,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 0,
@@ -34,8 +40,8 @@
       "mode": "independent",
       "numbered": true,
       "budget": 15000,
-      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
-      "initial_bytes": 12447,
+      "source": "356ee1d3d33d57af141be2d2923472c3a3235a4517e32baad494ef395d13733c",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 1,
@@ -51,7 +57,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
@@ -61,8 +67,8 @@
       "mode": "one_with_task",
       "numbered": true,
       "budget": 15000,
-      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
-      "initial_bytes": 12447,
+      "source": "356ee1d3d33d57af141be2d2923472c3a3235a4517e32baad494ef395d13733c",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 1,
@@ -78,7 +84,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
@@ -88,8 +94,8 @@
       "mode": "task_batch",
       "numbered": true,
       "budget": 15000,
-      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
-      "initial_bytes": 12447,
+      "source": "356ee1d3d33d57af141be2d2923472c3a3235a4517e32baad494ef395d13733c",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 2,
@@ -99,7 +105,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
@@ -109,8 +115,8 @@
       "mode": "ingress_only",
       "numbered": true,
       "budget": 12000,
-      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
-      "initial_bytes": 12447,
+      "source": "356ee1d3d33d57af141be2d2923472c3a3235a4517e32baad494ef395d13733c",
+      "initial_bytes": 12411,
       "summary_calls": [],
       "outcome": "handoff_stop",
       "reason": "model.context_limit",
@@ -121,8 +127,8 @@
       "mode": "independent",
       "numbered": true,
       "budget": 12000,
-      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
-      "initial_bytes": 12447,
+      "source": "356ee1d3d33d57af141be2d2923472c3a3235a4517e32baad494ef395d13733c",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 1,
@@ -138,7 +144,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
@@ -148,8 +154,8 @@
       "mode": "one_with_task",
       "numbered": true,
       "budget": 12000,
-      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
-      "initial_bytes": 12447,
+      "source": "356ee1d3d33d57af141be2d2923472c3a3235a4517e32baad494ef395d13733c",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 1,
@@ -165,7 +171,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
@@ -175,8 +181,8 @@
       "mode": "task_batch",
       "numbered": true,
       "budget": 12000,
-      "source": "39ad17d41fcac9cb8dec8618dd0452b05660f0a1ca1f21dc4a016f6ee99440c3",
-      "initial_bytes": 12447,
+      "source": "356ee1d3d33d57af141be2d2923472c3a3235a4517e32baad494ef395d13733c",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 2,
@@ -186,7 +192,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
@@ -196,11 +202,11 @@
       "mode": "ingress_only",
       "numbered": false,
       "budget": 15000,
-      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
-      "initial_bytes": 12447,
+      "source": "a0cc737b8ad470e5b59d7433ece5aa5fe0aca118b229165ccf85d3074587298e",
+      "initial_bytes": 12411,
       "summary_calls": [],
       "outcome": "admitted",
-      "final_bytes": 12447,
+      "final_bytes": 12411,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 0,
@@ -210,8 +216,8 @@
       "mode": "independent",
       "numbered": false,
       "budget": 15000,
-      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
-      "initial_bytes": 12447,
+      "source": "a0cc737b8ad470e5b59d7433ece5aa5fe0aca118b229165ccf85d3074587298e",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 1,
@@ -227,7 +233,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7343,
+      "final_bytes": 7365,
       "visible_target_facts": 0,
       "visible_conditions": 4,
       "restored": 2,
@@ -237,8 +243,8 @@
       "mode": "one_with_task",
       "numbered": false,
       "budget": 15000,
-      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
-      "initial_bytes": 12447,
+      "source": "a0cc737b8ad470e5b59d7433ece5aa5fe0aca118b229165ccf85d3074587298e",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 1,
@@ -254,7 +260,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
@@ -264,8 +270,8 @@
       "mode": "task_batch",
       "numbered": false,
       "budget": 15000,
-      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
-      "initial_bytes": 12447,
+      "source": "a0cc737b8ad470e5b59d7433ece5aa5fe0aca118b229165ccf85d3074587298e",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 2,
@@ -275,7 +281,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
@@ -285,8 +291,8 @@
       "mode": "ingress_only",
       "numbered": false,
       "budget": 12000,
-      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
-      "initial_bytes": 12447,
+      "source": "a0cc737b8ad470e5b59d7433ece5aa5fe0aca118b229165ccf85d3074587298e",
+      "initial_bytes": 12411,
       "summary_calls": [],
       "outcome": "handoff_stop",
       "reason": "model.context_limit",
@@ -297,8 +303,8 @@
       "mode": "independent",
       "numbered": false,
       "budget": 12000,
-      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
-      "initial_bytes": 12447,
+      "source": "a0cc737b8ad470e5b59d7433ece5aa5fe0aca118b229165ccf85d3074587298e",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 1,
@@ -314,7 +320,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7343,
+      "final_bytes": 7365,
       "visible_target_facts": 0,
       "visible_conditions": 4,
       "restored": 2,
@@ -324,8 +330,8 @@
       "mode": "one_with_task",
       "numbered": false,
       "budget": 12000,
-      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
-      "initial_bytes": 12447,
+      "source": "a0cc737b8ad470e5b59d7433ece5aa5fe0aca118b229165ccf85d3074587298e",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 1,
@@ -341,7 +347,7 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
@@ -351,8 +357,8 @@
       "mode": "task_batch",
       "numbered": false,
       "budget": 12000,
-      "source": "73544775b53d9b10a03812193e80a56a58f93df389070fe5c5085489464609c2",
-      "initial_bytes": 12447,
+      "source": "a0cc737b8ad470e5b59d7433ece5aa5fe0aca118b229165ccf85d3074587298e",
+      "initial_bytes": 12411,
       "summary_calls": [
         {
           "sources": 2,
@@ -362,11 +368,43 @@
         }
       ],
       "outcome": "admitted",
-      "final_bytes": 7447,
+      "final_bytes": 7469,
       "visible_target_facts": 2,
       "visible_conditions": 4,
       "restored": 2,
       "page_reads": 4
+    }
+  ],
+  "public_boundary": [
+    {
+      "case": "unverified",
+      "budget": 9500,
+      "outcome": "partial",
+      "reason": "model.context_limit",
+      "original_bytes": 10894,
+      "rebuilt_bytes": null,
+      "mock_chat_dispatches": 6,
+      "tool_dispatches": 6
+    },
+    {
+      "case": "local",
+      "budget": 9500,
+      "outcome": "completed",
+      "reason": "accepted",
+      "original_bytes": 10894,
+      "rebuilt_bytes": 6753,
+      "mock_chat_dispatches": 7,
+      "tool_dispatches": 6
+    },
+    {
+      "case": "provider",
+      "budget": 50000,
+      "outcome": "completed",
+      "reason": "accepted",
+      "original_bytes": 10894,
+      "rebuilt_bytes": 6817,
+      "mock_chat_dispatches": 8,
+      "tool_dispatches": 6
     }
   ]
 }

@@ -4,10 +4,10 @@
 
 ## 模型与默认配置
 
-| API 模型 ID | 模型和量化 | 视觉投影 | 默认窗口 | Novelty profile |
-| --- | --- | --- | --- | --- |
-| `DEV-4B` | Qwen3.5-4B Q8_0 | FP16 | 65,536 tokens | [local-dev-4b.json](../config/profiles/local-dev-4b.json) |
-| `DEV-9B` | Qwen3.5-9B Q4_K_M | FP16 | 65,536 tokens | [local-dev-9b.json](../config/profiles/local-dev-9b.json) |
+| API 模型 ID | 模型和量化        | 视觉投影 | 默认窗口      | Novelty profile                                          |
+| ----------- | ----------------- | -------- | ------------- | -------------------------------------------------------- |
+| `DEV-4B`  | Qwen3.5-4B Q8_0   | FP16     | 65,536 tokens | [local-dev-4b.json](../config/profiles/local-dev-4b.json) |
+| `DEV-9B`  | Qwen3.5-9B Q4_K_M | FP16     | 65,536 tokens | [local-dev-9b.json](../config/profiles/local-dev-9b.json) |
 
 两个模型各使用一张 RTX 2080 Ti。部署脚本默认选 GPU 1、端口 `8000` 和单请求并发。服务只监听服务器的 `127.0.0.1`。直接执行 `./start.sh` 会选择 DEV-9B，也可以显式指定模型。
 
@@ -587,18 +587,18 @@ nvidia-smi
 
 当前服务器部署：
 
-| 项目 | 当前配置 |
-| --- | --- |
-| Model | Qwen2.5-7B-Instruct |
-| Precision | BF16 |
-| GPU | 单张 RTX 3090 24GB |
-| vLLM | 0.8.5.post1 |
-| PyTorch | 2.6.0+cu124 |
-| Transformers | 4.51.3 |
-| Context Length | 32768 |
-| API | OpenAI-compatible |
-| Port | 8000 |
-| Bind | 127.0.0.1 |
+| 项目           | 当前配置            |
+| -------------- | ------------------- |
+| Model          | Qwen2.5-7B-Instruct |
+| Precision      | BF16                |
+| GPU            | 单张 RTX 3090 24GB  |
+| vLLM           | 0.8.5.post1         |
+| PyTorch        | 2.6.0+cu124         |
+| Transformers   | 4.51.3              |
+| Context Length | 32768               |
+| API            | OpenAI-compatible   |
+| Port           | 8000                |
+| Bind           | 127.0.0.1           |
 
 模型磁盘大小约 15 GB。
 

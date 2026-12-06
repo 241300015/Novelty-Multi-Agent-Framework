@@ -18,7 +18,7 @@ export function ResourceReportView({ id, onClose }: { id: string; onClose: () =>
       .catch(cause => { if (!controller.signal.aborted) setError(normalizeError(cause).message); });
     return () => controller.abort();
   }, [id]);
-  return <section aria-label="只读恢复报告资源">
+  return <section className="resource-report" aria-label="只读恢复报告资源">
     <div className="panel report-recovery-notice">
       <h1>历史运行的恢复报告</h1>
       <p>基于既有证据与真实模型响应重组。原完整运行失败；本次未重跑解析、检索或核验。自动结论保留原有局限，尚未获得独立正确性认证。</p>

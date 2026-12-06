@@ -1,0 +1,210 @@
+.reader.panel,
+.resource-report {
+  width: min(100%, 68rem);
+  min-width: 0;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.reader.panel {
+  align-self: flex-start;
+  padding: 0 0 clamp(2rem, 5vw, 4.5rem);
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+}
+
+.reader-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(1rem, 3vw, 2.25rem);
+  row-gap: .9rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--rule);
+}
+
+.reader-identity {
+  min-width: 0;
+  border-left: 2px solid var(--lilac);
+  padding-left: 1.1rem;
+}
+
+.reader .reader-identity h1 {
+  margin: 0;
+  font: 600 clamp(1rem, 2vw, 1.3rem)/1.45 var(--sans);
+  letter-spacing: -.01em;
+}
+
+.reader-identity p {
+  margin: .15rem 0 0;
+  color: var(--muted);
+  font: .8125rem/1.5 var(--mono);
+}
+
+.reader-action,
+.pdf-controls button,
+.resource-report > .panel > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  padding: .45rem .85rem;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  color: var(--ink);
+  background: transparent;
+  font: 500 .875rem/1.4 var(--sans);
+}
+
+.reader-action:hover,
+.pdf-controls button:hover:enabled,
+.resource-report > .panel > button:hover { background: var(--inset); border-color: var(--ink); }
+.reader-download { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.reader-download:hover { color: var(--ink); }
+
+.report-navigation {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: .75rem;
+}
+
+.report-navigation label {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  position: relative;
+  color: var(--muted);
+}
+
+.report-navigation svg { position: absolute; pointer-events: none; }
+.report-navigation svg:first-child { left: .6rem; }
+.report-navigation svg:last-child { right: .6rem; }
+.report-navigation select {
+  max-width: 100%;
+  width: 8.2rem;
+  min-height: 2.65rem;
+  appearance: none;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0 1.65rem 0 2.1rem;
+  cursor: pointer;
+  font: .875rem var(--sans);
+}
+
+.reader .markdown,
+.reader .structured-report,
+.reader .plain-text {
+  width: min(100%, 48rem);
+  margin: clamp(2.3rem, 5vw, 4.5rem) auto 0;
+  font: 400 1rem/1.95 var(--sans);
+  letter-spacing: .008em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.reader .report-navigation + .markdown { margin-top: clamp(1rem, 2vw, 2rem); }
+.reader :is(.markdown, .structured-report) h1,
+.reader .structured-report > h2:first-of-type {
+  margin: 0 0 1.8rem;
+  font: 600 clamp(1.9rem, 4vw, 3.25rem)/1.22 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.reader :is(.markdown, .structured-report) h2 {
+  margin: 2.7rem 0 1rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rule);
+  font: 600 clamp(1.35rem, 2.4vw, 1.8rem)/1.5 var(--serif);
+  scroll-margin-top: 4rem;
+}
+
+.reader :is(.markdown, .structured-report) h3 {
+  margin: 1.65rem 0 .55rem;
+  font: 650 1.1rem/1.55 var(--sans);
+}
+
+.reader :is(.markdown, .structured-report) :is(ul, ol) { padding-inline-start: 1.45rem; }
+.reader :is(.markdown, .structured-report) li + li { margin-top: .35rem; }
+.reader :is(.markdown, .structured-report) p { margin: .75rem 0 1rem; line-height: inherit; }
+.reader :is(.markdown, .structured-report) li > p { margin-block: .3rem; }
+.reader .markdown a,
+.resource-report a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 2px;
+}
+
+.reader .markdown a:hover,
+.resource-report a:hover { text-decoration-color: var(--ink); }
+.reader .markdown blockquote,
+.reader .structured-report .notice {
+  margin: 1.5rem 0;
+  border-left: 3px solid var(--lilac);
+  padding: .65rem 1.25rem;
+  background: var(--inset);
+}
+
+.reader .markdown hr { margin: 2rem 0; border: none; border-top: 1px solid var(--rule); }
+.reader .markdown code { font: .9em/1.65 var(--mono); background: var(--inset); padding: .1em .22em; }
+.reader .markdown pre { padding: 1rem; background: var(--inset); overflow-x: auto; }
+.reader .plain-text { white-space: pre-wrap; }
+.reader .table-scroll { max-width: 100%; overflow-x: auto; margin: 1.4rem 0; }
+.reader .markdown table { width: 100%; border-collapse: collapse; text-align: start; line-height: 1.65; }
+.reader .markdown :is(td, th) { min-width: 7em; padding: .65rem .8rem; border: 1px solid var(--rule); }
+.reader .markdown th { background: var(--inset); }
+
+.reader > :is(.reader-message, [role="status"], [role="alert"]),
+.reader .report-error { margin: 2.5rem auto; max-width: 48rem; font-size: 1rem; }
+.reader .report-error p { margin-bottom: 1rem; }
+
+.pdf-controls,
+.pdf-controls > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+}
+
+.pdf-controls { justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.5rem; padding-block: 1rem; }
+.pdf-controls span { min-width: 3.35rem; text-align: center; font: .875rem/1.5 var(--mono); }
+.pdf-controls button { flex-shrink: 0; min-width: 2.75rem; }
+.pdf-controls button:disabled { cursor: default; color: var(--muted); opacity: .55; }
+.pdf-stage { padding: clamp(.35rem, 1.8vw, 1.5rem); background: var(--inset); border: 1px solid var(--rule); }
+.pdf-canvas { width: 100%; overflow-x: auto; }
+.pdf-canvas .react-pdf__Page { width: max-content; margin-inline: auto; }
+.pdf-canvas canvas { display: block; }
+
+.resource-report .report-recovery-notice {
+  margin: 0 auto clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: 0;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--lilac);
+  background: var(--inset);
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+.report-recovery-notice h1 { margin-top: 0; font: 600 clamp(1.55rem, 3vw, 2.5rem)/1.4 var(--serif); }
+.report-recovery-notice ul { padding-inline-start: 1.4rem; }
+
+@media (max-width: 38rem) {
+  .reader-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .reader-action { justify-self: start; }
+  .reader-identity { grid-area: 2 / 1 / 3 / -1; padding-left: .75rem; }
+  .reader-download { grid-area: 1 / 2; }
+  .reader .markdown :is(td, th) { padding: .5rem .65rem; }
+  .pdf-controls { justify-content: center; }
+  .pdf-controls > div { gap: .15rem; }
+  .pdf-controls span { min-width: 2.8rem; }
+  .pdf-controls button { padding-inline: .5rem; }
+}

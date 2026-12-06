@@ -57,6 +57,8 @@ class RunReport(BaseModel):
 
     available_formats: list[Literal["md", "pdf"]]
     preview_url: str
+    concise_url: str | None = None
+    has_incomplete_reviews: bool = False
     downloads: dict[Literal["md", "pdf"], str]
     corrections_url: str | None = None
 
@@ -156,9 +158,11 @@ class InMemoryRunStore:
             error=error,
         )
 
-    def get(self, task_id: str) -> RunSnapshot | None:
+    def get(self, task_id: str, *, reader_view: bool = False) -> RunSnapshot | None:
         with self._lock:
             snapshot = self._runs.get(task_id)
+            if reader_view and snapshot and snapshot.report and snapshot.report.concise_url:
+                snapshot = snapshot.model_copy(update={"result": None})
             return snapshot.model_copy(deep=True) if snapshot else None
 
     def get_report_path(self, task_id: str) -> Path | None:

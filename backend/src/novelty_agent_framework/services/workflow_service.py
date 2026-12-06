@@ -268,7 +268,8 @@ class NoveltyWorkflowService:
             result = await asyncio.to_thread(
                 lambda: asyncio.run(workflow.arun(paper, progress_callback=progress))
             )
-            rendered = workflow.last_rendered_report_path
+            concise = workflow.last_rendered_report_paths.get("concise")
+            rendered = concise or workflow.last_rendered_report_path
             report_path = Path(rendered).resolve() if rendered else None
             if (
                 report_path is None
@@ -277,9 +278,13 @@ class NoveltyWorkflowService:
             ):
                 raise RuntimeError("workflow completed without a task-scoped report")
             base_url = f"/api/novelty/runs/{task_id}/report"
+            json_path = self._concise_path(task_id, report_path) if concise else None
             report = RunReport(
                 available_formats=["md"],
                 preview_url=f"{base_url}?disposition=inline",
+                concise_url=f"{base_url}/concise" if json_path else None,
+                has_incomplete_reviews=any(c.incomplete_reason not in {None, "semantic_evidence"}
+                                           for c in result.report.conclusions),
                 downloads={"md": f"{base_url}?disposition=attachment"},
                 corrections_url=f"/api/novelty/runs/{task_id}/corrections",
             )
@@ -302,8 +307,8 @@ class NoveltyWorkflowService:
                 ),
             )
 
-    def get_run(self, task_id: str) -> RunSnapshot | None:
-        snapshot = self.store.get(task_id)
+    def get_run(self, task_id: str, *, reader_view: bool = False) -> RunSnapshot | None:
+        snapshot = self.store.get(task_id, reader_view=reader_view)
         if snapshot is None or snapshot.progress is None:
             return snapshot
         payload = self.get_corrections(task_id)
@@ -339,11 +344,22 @@ class NoveltyWorkflowService:
         return payload if isinstance(payload, dict) else None
 
     def get_report(self, task_id: str) -> tuple[Path, str] | None:
-        snapshot = self.store.get(task_id)
+        snapshot = self.store.get(task_id, reader_view=True)
         path = self.store.get_report_path(task_id)
         if snapshot is None or snapshot.report is None or path is None or not path.is_file():
             return None
         return path, f"{task_id}-查新报告.md"
+
+    def _concise_path(self, task_id: str, markdown: Path) -> Path | None:
+        path = markdown.with_suffix(".json").resolve()
+        return path if path.is_relative_to(self._run_dir(task_id)) and path.is_file() else None
+
+    def get_concise_report(self, task_id: str) -> Path | None:
+        snapshot = self.store.get(task_id, reader_view=True)
+        markdown = self.store.get_report_path(task_id)
+        if not (snapshot and snapshot.report and snapshot.report.concise_url and markdown):
+            return None
+        return self._concise_path(task_id, markdown)
 
     def _run_dir(self, task_id: str) -> Path:
         path = (self.runs_root / task_id).resolve()

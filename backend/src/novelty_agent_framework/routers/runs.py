@@ -18,6 +18,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, StrictBool
 
 from novelty_agent_framework.schemas import PaperInput
+from novelty_agent_framework.schemas.concise import ConciseReport
 from novelty_agent_framework.services.jobs import RunSnapshot
 
 from ..services import NoveltyWorkflowService, UploadValidationError
@@ -92,9 +93,10 @@ async def create_file_run(
 @router.get("/{task_id}", response_model=RunSnapshot)
 async def get_run(
     task_id: str,
+    view: Literal["full", "reader"] = "full",
     service: NoveltyWorkflowService = Depends(get_novelty_workflow_service),
 ) -> RunSnapshot:
-    snapshot = service.get_run(task_id)
+    snapshot = service.get_run(task_id, reader_view=view == "reader")
     if snapshot is None:
         raise HTTPException(status_code=404, detail="查新任务不存在")
     return snapshot
@@ -129,6 +131,17 @@ async def decide_model_switch(
         return service.decide_model_switch(task_id, decision.request_id, decision.allowed)
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.get("/{task_id}/report/concise", response_model=ConciseReport)
+def get_concise_report(
+    task_id: str,
+    service: NoveltyWorkflowService = Depends(get_novelty_workflow_service),
+) -> FileResponse:
+    path = service.get_concise_report(task_id)
+    if path is None:
+        raise HTTPException(status_code=404, detail="简版报告数据不存在")
+    return FileResponse(path, media_type="application/json")
 
 
 @router.get("/{task_id}/report", response_class=FileResponse)

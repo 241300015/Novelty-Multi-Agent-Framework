@@ -1,4 +1,4 @@
-import { reportResourceSchema, snapshotSchema } from './contracts';
+import { conciseReportSchema, reportResourceSchema, snapshotSchema } from './contracts';
 export class ApiError extends Error {
   constructor(public code: 'network' | 'timeout' | 'http' | 'contract' | 'unavailable', message: string, public status?: number) { super(message); }
 }
@@ -36,7 +36,12 @@ export const api = {
     try { return reportResourceSchema.parse(await response.json()); }
     catch { throw new ApiError('contract', '报告资源元数据格式不兼容。'); }
   },
-  getRun: async (id: string, signal: AbortSignal) => snapshot(await request(`/api/novelty/runs/${encodeURIComponent(id)}`, { signal })),
+  getRun: async (id: string, signal: AbortSignal) => snapshot(await request(`/api/novelty/runs/${encodeURIComponent(id)}?view=reader`, { signal })),
+  getConciseReport: async (path: string, signal: AbortSignal) => {
+    const response = await request(path, { signal, headers: { Accept: 'application/json' } });
+    try { return conciseReportSchema.parse(await response.json()); }
+    catch { throw new ApiError('contract', '简版报告的数据格式不兼容。'); }
+  },
   createRun: async (paper: File, signal: AbortSignal, submissionId: string) => {
     if (import.meta.env.VITE_FILE_API_ENABLED === 'false') throw new ApiError('unavailable', '当前服务尚未开放文件查新，请待服务升级后重试。');
     const body = new FormData(); body.append('paper', paper);

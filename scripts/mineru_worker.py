@@ -5,7 +5,7 @@
 
 用法示例:
     python scripts/mineru_worker.py \
-      --input examples/MF2033k6lC.pdf \
+      --input examples/paper-samples/MF2033k6lC.pdf \
       --output outputs/.mineru \
       --backend pipeline \
       --method auto \

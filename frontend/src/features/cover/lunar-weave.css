@@ -1,0 +1,51 @@
+.cover-art, .lunar-surface { position: absolute; inset: 0; }
+
+.lunar-surface {
+  isolation: isolate;
+  touch-action: pinch-zoom;
+  user-select: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.lunar-impression {
+  pointer-events: none;
+  position: absolute;
+  left: 53%;
+  top: 46.5%;
+  width: min(100vw, 132vh);
+  width: min(100vw, 132dvh);
+  aspect-ratio: 1440 / 854;
+  transform: translate(-50%, -48%);
+}
+@media (max-aspect-ratio: 92/100) {
+  .lunar-impression { left: 50.5%; width: min(157vw, 129vh); width: min(157vw, 129dvh); }
+}
+
+.lunar-surface:focus-visible {
+  outline: 2px solid #3794ff;
+  outline-offset: -6px;
+}
+.lunar-surface[data-dragging="true"] { cursor: grabbing; }
+
+.lunar-print,
+.lunar-threads {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lunar-silk { animation: weave-drift 7s ease-in-out infinite alternate; }
+.lunar-threads { visibility: hidden; }
+.lunar-surface[data-tension="true"] .lunar-threads { visibility: visible; }
+.lunar-surface[data-tension="true"] .lunar-silk { visibility: hidden; }
+.lunar-surface[data-paused="true"] .lunar-silk { animation: none; }
+.lunar-surface[data-visible="false"] .lunar-silk { animation-play-state: paused; }
+@keyframes weave-drift {
+  from { transform: translateY(-.15%) rotate(-.15deg); }
+  to { transform: translateY(.3%) rotate(.22deg); }
+}
+
+.lunar-assistive { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

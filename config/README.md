@@ -10,6 +10,25 @@
 
 私人 DeepSeek 官方凭据使用 `profiles/private-cloud-workflow.json` 和 `DEEPSEEK_API_KEY`，端点为 `https://api.deepseek.com`。该部署的工具调用、auto/none 和 JSON 输出已用合成消息验证，记录见 `docs/experiments/20261010_web_retirement/official-capabilities.json`。两个显式云端 profile 均启用硅基流动 PDF OCR；PaperInput 入口不调用 PDF 解析与 OCR。
 
+私人 OpenAI 的 GPT-6 Luna 使用 `profiles/openai-gpt6-luna.json`，密钥放在
+`backend/.env` 的 `OPENAI_API_KEY`；设置
+`NOVELTY_EXPERIMENT_PROFILE=config/profiles/openai-gpt6-luna.json` 即可用于正式工作流。
+五个查新角色均使用 `gpt-6-luna`，Chat Completions 的 `reasoning_effort=none`。
+本地 MinerU 和关闭 OCR 兜底的设置保持不变。该 profile 的运行上限为 320 次模型调用，
+Provider 请求默认额度为每阶段／并行任务 96 次，既有分阶段覆盖继续生效。
+
+官方 Luna 传输边界把内部 `max_tokens` 转成 `max_completion_tokens`，无工具时省略
+`tool_choice`，并将严格 JSON Schema 转成 OpenAI 接受的形式。顶层 `anyOf` 使用
+`result` 对象包装后再解包；原始响应与 usage 保留在调用日志中，领域校验照常执行。
+该适配只作用于 `https://api.openai.com/v1` 的 `gpt-6-luna`。
+
+Luna 的人民币价格记录在 `llm_pricing.json` 的模型条目中，依据
+[OpenAI 官方单价](https://developers.openai.com/api/docs/models/gpt-6-luna)（2026-11-16 核对），
+按固定 1 美元 = 7.20 元估算。每百万普通输入、缓存读取、缓存写入和输出分别为
+0.72、0.072、0.90、3.60 元；输入超过 272000 tokens 时，整次请求的输入／缓存费率
+乘 2，输出费率乘 1.5。缓存读取和写入是输入的子集，不重复计入总 Token。
+日志中的金额是估算，未返回 usage 的调用保留未知费用。
+
 正式入口通过 `load_application_config` 解析、`preflight_config` 校验和 `prepare_startup` 保存启动快照。配置优先级为schema默认→配置分片→profile→支持的环境覆盖→显式override/CLI；对象合并，数组整体替换。实际值与字段来源、选用Prompt、源码内容、依赖声明及输入一起保存。
 
 正式默认配置启用本轮五部分机制：Extractor 持久化阅读与生成／审核 Harness、Researcher

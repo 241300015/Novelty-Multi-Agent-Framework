@@ -311,6 +311,12 @@ Renderer 只消费通过核验的同一批文件字节。缺少记录、材料�
 `backend/src/novelty_agent_framework/config/llm_pricing.json`，未知单价会标为
 `UNPRICED`，不会按 0 元处理。
 
+排查 Qwen 的回答或工具选择时，打开对应调用的 JSON，在 `timeline` 的
+`RESPONSE_PARSED` 事件中查看 `reasoning_content`，再与同一文件的
+`response.content`、`response.tool_calls` 或 `error` 对照。此字段只在服务返回
+非空的 `message.reasoning_content` 或 `message.reasoning` 字符串时出现。
+长文本按同一运行目录下的 `blobs/` 路径读取。追踪沿用本次请求的思考模式设置。
+
 `retrieval-plans.json` 按查新点保存 `research_tasks`、数据库无关 `search_plans`、真正执行的 `executed_queries`，以及供现有 Renderer 使用的 `query_plan.queries`。
 
 ## 环境和安装
@@ -354,12 +360,12 @@ pip install -U "mineru[core]==3.4.5"
 
 # 默认走 MinerU，失败自动回退
 python -m novelty_agent_framework.processing.cli \
-  --input examples/MF2033k6lC.pdf \
+  --input examples/paper-samples/MF2033k6lC.pdf \
   --output outputs
 
 # 强制走旧文本层/OCR
 python -m novelty_agent_framework.processing.cli \
-  --input examples/MF2033k6lC.pdf \
+  --input examples/paper-samples/MF2033k6lC.pdf \
   --output outputs --parser text_layer
 ```
 
@@ -444,7 +450,7 @@ pytest -m live tests/test_live_arxiv_tools.py -s
 
 ## 第一次真实原型实验
 
-`examples/MF2033k6lC.pdf` 已完成一次成功的两轮真实流程：
+`examples/paper-samples/MF2033k6lC.pdf` 已完成一次成功的两轮真实流程：
 
 | 指标 | 结果 |
 | --- | ---: |

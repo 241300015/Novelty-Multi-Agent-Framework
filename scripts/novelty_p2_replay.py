@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+from dataclasses import fields
 import json
 from pathlib import Path
 import tempfile
@@ -138,9 +139,12 @@ async def replay(temporary, html, *, legacy_projection, new_projection):
     ))
     config = RuntimeDebugConfig(output_root=temporary, archive_root=temporary / "archive")
     settings = {}
-    if new_projection:
+    if new_projection or any(field.name == "harness_status" for field in fields(TaskResearcherConfig)):
         from novelty_agent_framework.schemas.harness_status import HarnessStatusConfig
-        settings["harness_status"] = HarnessStatusConfig(mode="status_and_protocol")
+
+        settings["harness_status"] = HarnessStatusConfig(
+            mode="status_and_protocol" if new_projection else "off",
+        )
     researcher = TaskResearcherWorkflow(
         client, ResearcherToolRegistry([DatabaseSearchTool({"arxiv": retrieval}, store),
                                        ReaderTool(ReferenceArtifactReaderTool(store))]),

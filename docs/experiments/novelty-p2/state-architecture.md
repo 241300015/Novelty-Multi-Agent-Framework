@@ -31,11 +31,11 @@ flowchart LR
 | 模式 | 运行行为 |
 | --- | --- |
 | S0 | 原提交与原始配置。 |
-| S1 | `harness_status.mode=off` 默认值。继续执行既有旧投影开关和 Reader/Budget 提示。 |
-| S2 | `status_and_protocol` 启用本协议和末尾状态。原本由旧动态 System 状态栏承载的内容只按新的角色投影呈现。旧配置关闭时原有 Reader/Budget 提示继续保留。 |
+| S1 | 显式设置 `harness_status.mode=off`。继续执行既有旧投影开关和 Reader/Budget 提示。 |
+| S2 | 默认 `status_and_protocol`，启用本协议和末尾状态。原本由旧动态 System 状态栏承载的内容只按新的角色投影呈现。旧配置关闭时原有 Reader/Budget 提示继续保留。 |
 | 仅作协议对照 | `status_only` 使用同一状态和末尾机制。 |
 
-拆分设置路径为 `project.workflow.harness_status`。legacy 形状为 `workflow.harness_status`。字段白名单为 `planner_fields`、`researcher_fields`，可用组为 `progress`、`search`、`evidence`、`semantics`。只有选定的这两个角色消费新增投影，其他角色以原有接口运行。阶段建议的配置生效条件与证据见 [字段准入报告](field-selection-report.md)。
+拆分设置路径为 `project.workflow.harness_status`。legacy 形状为 `workflow.harness_status`。字段白名单为 `planner_fields`、`researcher_fields`，可用组为 `progress`、`search`、`evidence`、`semantics`。只有选定的这两个角色消费新增投影，其他角色以原有接口运行。默认字段配置如下。Phase 2 的分组证据见 [字段准入报告](field-selection-report.md)。
 
 ```json
 {

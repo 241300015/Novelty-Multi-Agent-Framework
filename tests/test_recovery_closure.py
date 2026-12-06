@@ -411,7 +411,9 @@ def test_wrong_tool_choice_is_returned_to_model_and_classified_without_aborting_
     assert len(model.messages)==2
     assert result.status.value=='completed'
     assert any(f.code==C.TOOL_NOT_REGISTERED for f in result.execution_failures)
-    assert 'tool.dispatch.not_registered' in model.messages[1][-1].content
+    observation = next(message for message in model.messages[1] if message.role == 'tool')
+    assert observation.tool_call_id == 'bad'
+    assert 'tool.dispatch.not_registered' in observation.content
 
 
 def test_invalid_tool_arguments_have_a_distinct_code_and_never_execute():

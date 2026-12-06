@@ -11,8 +11,8 @@ StatusMode = Literal["off", "status_only", "status_and_protocol"]
 class HarnessStatusConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    mode: StatusMode = "off"
-    planner_fields: tuple[StatusField, ...] = ("progress", "search", "semantics")
+    mode: StatusMode = "status_and_protocol"
+    planner_fields: tuple[StatusField, ...] = ("progress", "search")
     researcher_fields: tuple[StatusField, ...] = ("progress", "search", "evidence")
 
     @field_validator("planner_fields", "researcher_fields")

@@ -273,16 +273,19 @@ def test_text_choices_and_protocol_off_serialize_no_synthetic_tool(monkeypatch):
     assert _snapshot(dispatches[-1])["search"]["observed_tool_executions"] == 1
 
 
-def test_planner_default_mode_status_is_opt_in_and_no_new_model_request():
+def test_planner_default_mode_adds_status_and_protocol_without_a_new_model_request():
     old, new = (PlannerClient(json.dumps(route_payload())) for _ in range(2))
-    one = IndependentSearchPlannerAgent(old, prompt_name="search_planner/routes")
-    two = IndependentSearchPlannerAgent(new, prompt_name="search_planner/routes", harness_status=MODE)
+    one = IndependentSearchPlannerAgent(old, prompt_name="search_planner/routes",
+                                        harness_status=HarnessStatusConfig(mode="off"))
+    two = IndependentSearchPlannerAgent(new, prompt_name="search_planner/routes")
     assert one.plan(POINT, TASK) == asyncio.run(two.aplan(POINT, TASK)) == PLAN
     assert len(old.calls) == len(new.calls) == 1
     assert old.calls[0][1] == new.calls[0][1]
     assert new.calls[0][0][0] == old.calls[0][0][0]
     assert new.calls[0][0][1].content.startswith(old.calls[0][0][1].content + "\n\n")
     assert STATUS_PREFIX not in old.calls[0][0][1].content
+    assert new.calls[0][0][1].content.count(STATUS_PREFIX) == 1
+    assert "Harness status usage" in new.calls[0][0][1].content
 
 
 def test_incremental_counts_preserve_unknown_scopes_and_same_point_prior_queries():
@@ -341,17 +344,27 @@ def test_parallel_role_invocations_isolate_latest_versions_and_material():
     assert left["state_version"] == right["state_version"] == 2
 
 
-def test_typed_and_legacy_factory_wire_roles_only(tmp_path):
+@pytest.mark.parametrize(("settings", "mode", "planner_fields"), [
+    (None, "status_and_protocol", ("progress", "search")),
+    ({"mode": "status_only", "planner_fields": ["search"]}, "status_only", ("search",)),
+    ({"mode": "off"}, "off", ("progress", "search")),
+])
+def test_typed_and_legacy_factory_wire_roles_only(tmp_path, settings, mode, planner_fields):
     from novelty_agent_framework.config.factory import build_workflow
     from novelty_agent_framework.config.loader import legacy_shape, load_application_config
 
-    config = load_application_config(environ={}, overrides={
-        "project": {"workflow": {"harness_status": {"mode": "status_only", "planner_fields": ["search"]}}},
-    })
-    for name, source in (("typed", config), ("legacy", legacy_shape(config))):
+    overrides = {} if settings is None else {"project": {"workflow": {"harness_status": settings}}}
+    config = load_application_config(environ={}, overrides=overrides)
+    legacy = legacy_shape(config)
+    if settings is None:
+        legacy["workflow"].pop("harness_status", None)
+    for name, source in (("typed", config), ("legacy", legacy)):
         workflow = build_workflow(source, output_root=tmp_path / name)
-        assert workflow.config.harness_status.enabled
-        assert workflow.services.search_planner.harness_status.planner_fields == ("search",)
-        assert workflow.services.task_researcher.config.harness_status.mode == "status_only"
+        status = workflow.config.harness_status
+        assert status.mode == mode
+        assert status.planner_fields == planner_fields
+        assert status.researcher_fields == ("progress", "search", "evidence")
+        assert workflow.services.search_planner.harness_status == status
+        assert workflow.services.task_researcher.config.harness_status == status
         assert not isinstance(workflow.services.coordinator.model_client, StatusModelClient)
         assert not isinstance(workflow.services.point_extractor.model_client, StatusModelClient)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable
 from contextvars import ContextVar
 from dataclasses import dataclass, field
@@ -81,6 +81,12 @@ class CandidateState(StateRecord):
     full_text_artifact_ids: tuple[str, ...] = ()
     access_status: str | None = None
     source: str
+
+
+class SubjectReferenceState(StateRecord):
+    reference_id: str
+    work_id: str
+    artifact_ids: tuple[str, ...] = ()
 
 
 class ReadState(StateRecord):
@@ -173,6 +179,7 @@ _FACT_KEYS = {
     ProgressState: lambda fact: "current",
     QueryState: lambda fact: fact.execution_id,
     CandidateState: lambda fact: (fact.namespace, fact.work_id, fact.source_record_id),
+    SubjectReferenceState: lambda fact: fact.reference_id,
     ReadState: lambda fact: (fact.namespace, fact.artifact_id, fact.source_record_id, fact.artifact_sha256, fact.read_id),
     EvidenceState: lambda fact: fact.card_id,
     SemanticState: lambda fact: fact.item_id,
@@ -183,11 +190,24 @@ _FACT_KEYS = {
 }
 
 
+def _counts(fact: StateRecord) -> tuple[str, ...]:
+    if isinstance(fact, ModelDispatch):
+        return ("model_call_count",)
+    if isinstance(fact, ToolState) and not fact.reused:
+        return ("observed_tool_executions",)
+    if isinstance(fact, FailureState) and fact.retried:
+        return ("retry_count",)
+    if isinstance(fact, QueryState) and fact.outcome not in {"unknown", "not_run"}:
+        return ("observed_executed_logical_queries",)
+    return ()
+
+
 @dataclass
 class _ScopedState:
     version: int = 0
     events: dict[str, tuple[StateRecord, ...]] = field(default_factory=dict)
     latest: dict[type[StateRecord], dict] = field(default_factory=lambda: defaultdict(dict))
+    counts: Counter[str] = field(default_factory=Counter)
 
 
 class HarnessRunState:
@@ -235,7 +255,11 @@ class HarnessRunState:
                 return False
             cell.events[event_id] = items
             for kind, key, fact in keyed:
+                previous = cell.latest[kind].get(key)
+                if previous is not None:
+                    cell.counts.subtract(_counts(previous))
                 cell.latest[kind][key] = fact
+                cell.counts.update(_counts(fact))
                 if isinstance(fact, EvidenceState):
                     self._card_scopes[fact.card_id].add(scope)
             cell.version += 1
@@ -245,6 +269,25 @@ class HarnessRunState:
         with self._lock:
             cell = self._scopes[scope]
             return cell.version, {kind: tuple(values.values()) for kind, values in cell.latest.items()}
+
+    def counts(self, scope: StateScope) -> Counter[str]:
+        with self._lock:
+            return self._scopes[scope].counts.copy()
+
+    def prior_queries(self, scope: StateScope) -> tuple[tuple[StateScope, QueryState], ...]:
+        """Read observed earlier attempts for this point, with their original scopes."""
+        if scope.attempt is None or scope.invocation_id is not None:
+            raise ValueError("prior queries require a task scope")
+        with self._lock:
+            self._scopes[scope]
+            earlier = sorted(
+                (item for item in self._scopes
+                 if item.point_id == scope.point_id and item.invocation_id is not None
+                 and item.attempt < scope.attempt),
+                key=lambda item: (item.attempt, item.task_id, item.invocation_id),
+            )
+            return tuple((item, query) for item in earlier
+                         for query in self._scopes[item].latest.get(QueryState, {}).values())
 
     def handoff(
         self,

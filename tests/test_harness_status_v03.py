@@ -258,7 +258,8 @@ def test_text_choices_and_protocol_off_serialize_no_synthetic_tool(monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", transport)
     profile = ModelProfile(alias="fixture", base_url="http://fixture.test/v1",
                            model="compat", api_key="test-only")
-    client = StatusModelClient(OpenAICompatibleChatClient(profile), "researcher")
+    inner = StatusModelClient(OpenAICompatibleChatClient(profile), "researcher")
+    client = StatusModelClient(inner, "researcher")
     harness = ToolCallHarness(client, Registry(), config=ToolCallHarnessConfig(text_choices=True),
                               action_policy_factory=_TextPolicy)
     status_only = HarnessStatusConfig(mode="status_only")
@@ -268,6 +269,7 @@ def test_text_choices_and_protocol_off_serialize_no_synthetic_tool(monkeypatch):
     assert all("tools" not in request for request in dispatches)
     assert all(m["role"] != "tool" for request in dispatches for m in request["messages"])
     assert all("Harness status usage" not in request["messages"][-1]["content"] for request in dispatches)
+    assert all(request["messages"][-1]["content"].count(STATUS_PREFIX) == 1 for request in dispatches)
     assert _snapshot(dispatches[-1])["search"]["observed_tool_executions"] == 1
 
 
@@ -281,3 +283,75 @@ def test_planner_default_mode_status_is_opt_in_and_no_new_model_request():
     assert new.calls[0][0][0] == old.calls[0][0][0]
     assert new.calls[0][0][1].content.startswith(old.calls[0][0][1].content + "\n\n")
     assert STATUS_PREFIX not in old.calls[0][0][1].content
+
+
+def test_incremental_counts_preserve_unknown_scopes_and_same_point_prior_queries():
+    run = HarnessRunState("R")
+    token = current_harness_run.set(run)
+    prior = TASK.model_copy(update={"attempt": 1})
+    next_task = TASK.model_copy(update={"attempt": 2, "task_id": "T-R2"})
+    other_point = TASK.model_copy(update={"novelty_point_id": "NP-X"})
+    try:
+        with status_invocation(MODE, role="researcher", task=prior, run_id="R") as source:
+            missing = QueryState(execution_id="q", source_id="arxiv", query="old", outcome="not_run")
+            source.observe((missing,), origin="planned", event_id="planned")
+            assert source.project()["search"]["observed_executed_logical_queries"] == 0
+            empty = missing.model_copy(update={"outcome": "succeeded_empty", "raw_document_ids": ()})
+            source.observe((empty,), origin="returned", event_id="returned")
+            source.observe((empty,), origin="repeated_receipt", event_id="returned")
+            assert source.project()["search"]["observed_executed_logical_queries"] == 1
+        with status_invocation(MODE, role="researcher", task=other_point, run_id="R") as other:
+            other.observe((QueryState(execution_id="secret", source_id="arxiv", query="other point",
+                                     outcome="succeeded"),), origin="other_point")
+        with status_invocation(MODE, role="planner", task=next_task, run_id="R") as planner:
+            search = planner.project()["search"]
+            assert search["observed_executed_logical_queries"] == 0
+            assert len(search["prior_queries"]) == 1
+            assert search["prior_queries"][0]["scope"]["attempt"] == 1
+            assert search["prior_queries"][0]["outcome"] == "succeeded_empty"
+        reused = PLAN.model_copy(update={"task_id": "T-R2"})
+        receipt, _ = run.handoff(run_id="R", task=next_task, recipient="researcher", plan=reused)
+        assert receipt.sender == "coordinator" and receipt.handoff_count == 1
+    finally:
+        current_harness_run.reset(token)
+
+
+def test_parallel_role_invocations_isolate_latest_versions_and_material():
+    async def call(task, title):
+        with status_invocation(MODE, role="researcher", task=task, run_id="shared") as current:
+            await asyncio.sleep(0)
+            current.observe((EvidenceState(card_id=title, stage="built", source="local"),),
+                            origin="builder")
+            await asyncio.sleep(0)
+            return current.project()
+
+    async def scenario():
+        token = current_harness_run.set(HarnessRunState("shared"))
+        try:
+            return await asyncio.gather(call(TASK, "left"), call(
+                TASK.model_copy(update={"task_id": "T-other", "novelty_point_id": "NP-2"}), "right"
+            ))
+        finally:
+            current_harness_run.reset(token)
+
+    left, right = asyncio.run(scenario())
+    assert [r["evidence"]["cards"][0]["card_id"] for r in (left, right)] == ["left", "right"]
+    assert left["scope"]["point_id"] == "NP-1" and right["scope"]["point_id"] == "NP-2"
+    assert left["scope"]["invocation_id"] != right["scope"]["invocation_id"]
+    assert left["state_version"] == right["state_version"] == 2
+
+
+def test_typed_and_legacy_factory_wire_roles_only(tmp_path):
+    from novelty_agent_framework.config.factory import build_workflow
+    from novelty_agent_framework.config.loader import legacy_shape, load_application_config
+
+    config = load_application_config(environ={}, overrides={
+        "project": {"workflow": {"harness_status": {"mode": "status_only", "planner_fields": ["search"]}}},
+    })
+    for name, source in (("typed", config), ("legacy", legacy_shape(config))):
+        workflow = build_workflow(source, output_root=tmp_path / name)
+        assert workflow.config.harness_status.enabled
+        assert workflow.services.search_planner.harness_status.planner_fields == ("search",)
+        assert workflow.services.task_researcher.config.harness_status.mode == "status_only"
+        assert not isinstance(workflow.services.coordinator.model_client, StatusModelClient)
+        assert not isinstance(workflow.services.point_extractor.model_client, StatusModelClient)

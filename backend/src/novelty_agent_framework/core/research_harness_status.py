@@ -9,7 +9,9 @@ from pydantic import BaseModel, ValidationError
 from ..schemas import ResearchTask, ResearcherToolObservation, SearchExecution
 from ..schemas.reader import FullTextHandle, ReaderRead, RecordReadResult
 from ..schemas.research_tools import DatabaseSearchItem, ReferenceReadResult, ReferenceSearchItem
-from .harness_state import CandidateState, EvidenceState, QueryState, ReadState, SemanticState, StateRecord
+from .harness_state import (
+    CandidateState, EvidenceState, QueryState, ReadState, SemanticState, StateRecord, SubjectReferenceState,
+)
 
 
 def _parsed(model: type[BaseModel], value):
@@ -54,7 +56,7 @@ def _queries(observation, run_id, round_index) -> Iterator[QueryState]:
         )
 
 
-def _candidates(observation) -> Iterator[CandidateState]:
+def _candidates(observation) -> Iterator[CandidateState | SubjectReferenceState]:
     if observation.tool_name == "database_search":
         result = observation.payload.get("database_search_result")
         if isinstance(result, dict):
@@ -73,11 +75,9 @@ def _candidates(observation) -> Iterator[CandidateState]:
             for row in _rows(result.get("results")):
                 item = _parsed(ReferenceSearchItem, row)
                 if item is not None:
-                    yield CandidateState(
-                        namespace="subject_reference", work_id=item.work_id,
-                        source_record_id=item.reference_id,
+                    yield SubjectReferenceState(
+                        reference_id=item.reference_id, work_id=item.work_id,
                         artifact_ids=tuple(handle.artifact_id for handle in item.artifact_handles),
-                        source="reference_search",
                     )
 
 

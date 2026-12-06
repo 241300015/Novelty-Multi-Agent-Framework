@@ -85,7 +85,7 @@ from ..schemas import (
 from .state import NoveltyState, NoveltyWorkflowConfig, NoveltyWorkflowServices
 from ..core.supplement_input import build_supplement_input, persisted_material_index
 from ..core.harness_state import HarnessRunState, current_harness_run
-from ..core.harness_status import record_handoff, record_validation
+from ..core.harness_status import record_handoff, record_task_outcome, record_validation
 from ..schemas.supplement_planning import SupplementPlanningResult
 from ..core.recovery_policy import plan_recovery
 from ..core.recovery_planning import (SUPPLEMENT_ACTIONS, recovery_attempts, decision_key,
@@ -620,6 +620,7 @@ class NoveltyWorkflow:
                     task_id=task.task_id,
                 )
             ]
+        record_task_outcome(task, run_id=request.run_id, phase=result.status.value)
         persist_task_research_result(
             state["subject_paper_id"],
             result,

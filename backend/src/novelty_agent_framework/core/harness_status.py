@@ -29,6 +29,7 @@ from .harness_state import (
     SemanticState,
     StateRecord,
     StateScope,
+    SubjectReferenceState,
     ToolState,
     current_harness_run,
 )
@@ -100,6 +101,20 @@ def record_validation(accepted, rejected) -> None:
             })
 
 
+def record_task_outcome(task: ResearchTask, *, run_id: str, phase: str) -> None:
+    run = current_harness_run.get()
+    if run is None:
+        return
+    scope = run.register_task(task, run_id=run_id)
+    outcome = ProgressState(phase=phase)
+    if run.apply(scope, f"result:{phase}", (outcome,)):
+        version, _ = run.view(scope)
+        _trace("update", {
+            "scope": scope.model_dump(mode="json"), "version": version,
+            "origin": "task_result", "facts": [dict(type="ProgressState", **outcome.model_dump(mode="json"))],
+        })
+
+
 class StatusInvocation:
     """The decision-facing seam. Business adapters submit only observed facts."""
 
@@ -153,6 +168,7 @@ class StatusInvocation:
         fields = self.config.planner_fields if self.role == "planner" else self.config.researcher_fields
         version, facts = self.run.view(self.scope)
         _, task_facts = self.run.view(self.scope.task())
+        counts = self.run.counts(self.scope)
 
         def recent(values):
             if not values:
@@ -172,7 +188,7 @@ class StatusInvocation:
                 "local_budget": self._progress.budget.model_dump(mode="json")
                 if self._progress.budget is not None else None,
                 "workflow_model_budget": global_budget.model_dump(mode="json") if global_budget else None,
-                "model_call_count": len(facts.get(ModelDispatch, ())),
+                "model_call_count": counts["model_call_count"],
                 "handoff": current.model_dump(mode="json") if current is not None else None,
             }
         if "search" in fields:
@@ -185,13 +201,21 @@ class StatusInvocation:
                      "bounded_hits": len(q.raw_document_ids) if q.raw_document_ids is not None else None}
                     for q in queries[-_STATE_WINDOW:]
                 ] if queries else None,
-                "observed_executed_logical_queries": sum(q.outcome not in {"unknown", "not_run"} for q in queries),
+                "observed_executed_logical_queries": counts["observed_executed_logical_queries"],
                 "retrieval_round": max((q.round_index for q in queries if q.outcome != "not_run"), default=None),
                 "tools": recent(tools),
-                "observed_tool_executions": sum(not item.reused for item in tools),
+                "observed_tool_executions": counts["observed_tool_executions"],
                 "failure_codes": [item.code for item in failures[-_STATE_WINDOW:]],
-                "retry_count": sum(item.retried for item in failures),
+                "retry_count": counts["retry_count"],
             }
+            if self.role == "planner":
+                history = self.run.prior_queries(self.scope.task())
+                if history:
+                    snapshot["search"]["prior_queries"] = [
+                        {"scope": address.model_dump(mode="json"),
+                         **query.model_dump(mode="json", exclude={"raw_document_ids"})}
+                        for address, query in history[-_STATE_WINDOW:]
+                    ]
         if "evidence" in fields:
             snapshot["evidence"] = {
                 "candidates": recent(facts.get(CandidateState, ())),
@@ -199,6 +223,8 @@ class StatusInvocation:
                 "cards": recent(facts.get(EvidenceState, ())),
                 "required_reader_artifact_ids": self._progress.required_reader_artifact_ids,
             }
+        if "evidence" in fields and facts.get(SubjectReferenceState):
+            snapshot["evidence"]["subject_references"] = recent(facts[SubjectReferenceState])
         if "semantics" in fields:
             snapshot["semantics"] = recent(facts.get(SemanticState, ()))
         return _safely_serializable(snapshot)
@@ -261,7 +287,8 @@ class StatusModelClient:
     """Decorate role decisions without changing transport options or tool policy."""
 
     def __init__(self, client: ModelClient, role: AgentRole) -> None:
-        self._client, self._role = client, role
+        self._client = client._client if isinstance(client, StatusModelClient) else client
+        self._role = role
 
     def __getattr__(self, name):
         return getattr(self._client, name)

@@ -84,6 +84,8 @@ from ..schemas import (
 )
 from .state import NoveltyState, NoveltyWorkflowConfig, NoveltyWorkflowServices
 from ..core.supplement_input import build_supplement_input, persisted_material_index
+from ..core.harness_state import HarnessRunState, current_harness_run
+from ..core.harness_status import record_handoff, record_validation
 from ..schemas.supplement_planning import SupplementPlanningResult
 from ..core.recovery_policy import plan_recovery
 from ..core.recovery_planning import (SUPPLEMENT_ACTIONS, recovery_attempts, decision_key,
@@ -520,6 +522,7 @@ class NoveltyWorkflow:
         # Planner owns bounded correction. A terminal failure must propagate to
         # the graph; it is not a completed research result or an evidence gap.
         planner = self.services.search_planner
+        record_handoff(task, "planner")
         async_plan = getattr(planner, "aplan", None)
         if callable(async_plan):
             plan_value = await async_plan(point, task)
@@ -589,6 +592,7 @@ class NoveltyWorkflow:
             recovery=state.get("current_recovery"),
         )
         try:
+            record_handoff(task, "researcher", request.search_plan)
             result = TaskResearchResult.model_validate(
                 await self.services.task_researcher.ainvoke(request)
             )
@@ -652,6 +656,7 @@ class NoveltyWorkflow:
             reference_store=self.reference_store,
         )
         result = await _resolve(result_value)
+        record_validation(result.accepted, result.rejected)
         failures = list({event.event_id: event for event in (
             *state.get("failure_events", []), *getattr(result, "failure_events", ()),
         )}.values())
@@ -1372,6 +1377,9 @@ class NoveltyWorkflow:
         )
         manager.activate()
         progress_token = _progress_callback.set(progress_callback)
+        harness_token = current_harness_run.set(
+            HarnessRunState(run_id) if self.config.harness_status.enabled else None
+        )
         owned_metadata = None
         validator_token = None
         metadata_source_ids: list[str] = []
@@ -1449,6 +1457,7 @@ class NoveltyWorkflow:
             finally:
                 if validator_token is not None:
                     self._run_validator.reset(validator_token)
+                current_harness_run.reset(harness_token)
                 _progress_callback.reset(progress_token)
                 manager.deactivate()
 

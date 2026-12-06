@@ -28,6 +28,7 @@ from ..agents import (
 from ..agents.independent_search_planner import IndependentSearchPlannerAgent
 from ..agents.search_plan_compiler import SemanticLimits
 from ..core.runtime_artifacts import RuntimeDebugConfig
+from ..schemas.harness_status import HarnessStatusConfig
 from ..tools import (
     BaiduSearchBackend,
     BrowserTool,
@@ -212,6 +213,7 @@ def build_search_planner(
         ),
         max_attempts=int(runtime.get("max_attempts", 3)),
         semantic_limits=SemanticLimits(**(runtime.get("limits") or {})),
+        harness_status=_legacy_harness_status(config),
         prompt_name=str(runtime.get("routes_prompt", "search_planner/routes") if independent
                         else legacy_prompt),
     )
@@ -262,6 +264,10 @@ def build_structured_source_retrieval_tool(
         source_registry=source_registry,
         max_concurrency=int(workflow_cfg.get("max_concurrency", 4)),
     )
+
+
+def _legacy_harness_status(config: Mapping[str, Any]) -> HarnessStatusConfig:
+    return HarnessStatusConfig.model_validate(config.get("workflow", {}).get("harness_status", {}))
 
 
 def build_workflow(
@@ -458,6 +464,7 @@ def build_workflow(
         prompts=prompts,
         config=TaskResearcherConfig(
             runtime_state_projection=bool(budget_cfg.get("runtime_state_projection", False)),
+            harness_status=_legacy_harness_status(raw),
             guided_reading=bool(budget_cfg.get("guided_reading", False)),
             text_choices=bool(budget_cfg.get("text_choices", False)),
             reuse_reader_results=bool(budget_cfg.get("reuse_reader_results", False)),
@@ -499,6 +506,7 @@ def build_workflow(
         ),
         config=NoveltyWorkflowConfig(
             max_rounds=int(workflow_cfg.get("max_rounds", 2)),
+            harness_status=_legacy_harness_status(raw),
             metadata_verification_enabled=workflow_cfg.get("metadata_verification_enabled", True),
             metadata_sources=metadata_sources,
             recovery_provider_order=tuple(workflow_cfg.get("recovery_provider_order", [])),
@@ -631,6 +639,7 @@ def _build_workflow_from_application_config(
         max_attempts=planner_config.max_attempts,
         semantic_limits=SemanticLimits(**planner_config.limits.model_dump()),
         prompt_name=planner_config.active_prompt,
+        harness_status=config.project.workflow.harness_status,
     )
     database = config.researcher.tools.database_search
     retrieval = {
@@ -739,6 +748,7 @@ def _build_workflow_from_application_config(
         prompts=prompts,
         config=TaskResearcherConfig(
             runtime_state_projection=researcher.harness.runtime_state_projection,
+            harness_status=config.project.workflow.harness_status,
             guided_reading=researcher.harness.guided_reading,
             text_choices=researcher.harness.text_choices,
             reuse_reader_results=researcher.harness.reuse_reader_results,
@@ -767,6 +777,7 @@ def _build_workflow_from_application_config(
         ),
         config=NoveltyWorkflowConfig(
             max_rounds=workflow.max_rounds,
+            harness_status=workflow.harness_status,
             metadata_verification_enabled=workflow.metadata_verification_enabled,
             metadata_sources=workflow.metadata_sources,
             recovery_provider_order=tuple(workflow.recovery_provider_order),

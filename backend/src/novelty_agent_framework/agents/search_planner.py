@@ -29,6 +29,9 @@ from backend.env.model_client import ModelCallBudgetExceeded
 
 from ..response_language import with_chinese_explanations
 from ..core.failure_classification import model_failure_code
+from ..core.harness_status import StatusModelClient, active_status, status_invocation
+from ..core.research_harness_status import supplement_leads
+from ..schemas.harness_status import HarnessStatusConfig
 from ..core.planner_repair import PlannerRepairHarness
 from ..ports import SearchPlanner
 from ..schemas import NoveltyPoint, ResearchTask, SearchPlan, SearchPlanDraft
@@ -107,6 +110,7 @@ class SearchPlannerAgent(SearchPlanner):
         max_attempts: int = 3,
         semantic_limits: SemanticLimits | None = None,
         prompt_name: str = "search_planner/plan",
+        harness_status: HarnessStatusConfig | None = None,
     ) -> None:
         self.model_client = model_client
         self._prompts = prompts
@@ -122,6 +126,7 @@ class SearchPlannerAgent(SearchPlanner):
         self.max_attempts = max_attempts
         self.semantic_limits = semantic_limits
         self.prompt_name = prompt_name
+        self.harness_status = harness_status or HarnessStatusConfig()
 
     def plan(self, point: NoveltyPoint, task: ResearchTask) -> SearchPlan:
         """将 NoveltyPoint + ResearchTask 转换为经过补全的运行时 SearchPlan。"""
@@ -129,12 +134,18 @@ class SearchPlannerAgent(SearchPlanner):
         try:
             asyncio.get_running_loop()
         except RuntimeError:
-            return asyncio.run(self._plan(point, task, use_async_client=False))
+            return asyncio.run(self._plan_in_scope(point, task, use_async_client=False))
         raise RuntimeError("事件循环中请使用 await planner.aplan(point, task)")
 
     async def aplan(self, point: NoveltyPoint, task: ResearchTask) -> SearchPlan:
         """异步生成、校验和编译方案；等待模型期间不阻塞其他任务。"""
-        return await self._plan(point, task, use_async_client=True)
+        return await self._plan_in_scope(point, task, use_async_client=True)
+
+    async def _plan_in_scope(self, point, task, *, use_async_client):
+        with status_invocation(self.harness_status, role="planner", task=task) as state:
+            if state is not None:
+                state.observe(supplement_leads(task), origin="coordinator_supplement")
+            return await self._plan(point, task, use_async_client=use_async_client)
 
     async def _plan(
         self, point: NoveltyPoint, task: ResearchTask, *, use_async_client: bool,
@@ -263,6 +274,9 @@ class SearchPlannerAgent(SearchPlanner):
                 if repair is not None:
                     event["repair"] = repair.audit()
                 history.append(event)
+                status = active_status("planner")
+                if status is not None:
+                    status.failure(code.value, retry=not terminal_reason)
                 record(attempt, step, {**event, "error": str(exc), "previous_output": output})
                 if terminal_reason:
                     error = SearchPlannerExhaustedError(
@@ -386,13 +400,12 @@ class SearchPlannerAgent(SearchPlanner):
         return cls._parse_response(response.content)
 
     def _client(self) -> ModelClient:
-        if self.model_client is not None:
-            return self.model_client
-        if self._models is not None:
-            return self._models.client_for(self._model_alias or "search_planner")
-        raise NotImplementedError(
-            "SearchPlannerAgent 需要注入 ModelClient 或 ModelRegistry"
-        )
+        client = self.model_client
+        if client is None and self._models is not None:
+            client = self._models.client_for(self._model_alias or "search_planner")
+        if client is None:
+            raise NotImplementedError("SearchPlannerAgent 需要注入 ModelClient 或 ModelRegistry")
+        return StatusModelClient(client, "planner") if self.harness_status.enabled else client
 
     @staticmethod
     def _system_prompt() -> str:

@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 import concurrent.futures
 import contextvars
+from contextlib import contextmanager
 import json
 import os
 import time
@@ -125,6 +126,29 @@ def reset_model_call_observer(
     token: contextvars.Token[ModelCallObserver | None],
 ) -> None:
     _model_call_observer.reset(token)
+
+
+@contextmanager
+def observe_model_calls(observer: ModelCallObserver):
+    """Add a decision-local observer without replacing the runtime recorder."""
+    previous = _model_call_observer.get()
+
+    def record(event: ModelCallEvent) -> None:
+        if previous is not None:
+            previous(event)
+        observer(event)
+
+    token = set_model_call_observer(record)
+    try:
+        yield
+    finally:
+        reset_model_call_observer(token)
+
+
+def model_budget_reservations_remaining() -> int | None:
+    """Read the active ledger if it exposes this authority. Never reserve here."""
+    budget = _model_call_budget.get()
+    return getattr(budget, "remaining_reservations", None)
 
 
 def set_model_call_budget(budget: ModelCallObserver) -> contextvars.Token[ModelCallObserver | None]:

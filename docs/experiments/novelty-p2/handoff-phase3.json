@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "source_task": "NOVELTY-P2",
+  "spec_version": "V0.3",
+  "status": "COMPLETE",
+  "b0_raw": "625100e9824de16f8d30e14767e8a62fe84196b4",
+  "b0_harness_candidate": "efe68df3a6f3459e776a43790c74e34d56ff47e3",
+  "study_code": "938ff9637500cca348471373509f601315897220",
+  "identical_request_shapes": 112,
+  "request_shapes_sha256": "3a2985099eea9c6be9c4c21c47dc746fe7d227c640bacd8e2905c11a111e13f6",
+  "default_mode": "S1",
+  "candidate_s2_overrides": {
+    "project": {
+      "workflow": {
+        "harness_status": {
+          "mode": "status_and_protocol",
+          "planner_fields": [
+            "progress",
+            "search"
+          ],
+          "researcher_fields": [
+            "progress",
+            "search",
+            "evidence"
+          ]
+        }
+      }
+    }
+  },
+  "experiment": {
+    "model": "local DEV-4B (Qwen3.5-4B-Q8_0)",
+    "case_count": 16,
+    "distinct_conditions": 7,
+    "repetitions": 3,
+    "dispatch_cap": 336,
+    "physical_dispatches": 336,
+    "result_rows": 336,
+    "study_fingerprint": "452c789395baef7f6b2548d58b2aa52fd6e72c457627950a26fdf2f83a78e112",
+    "f_all_vs_f0": {
+      "better": 1,
+      "worse": 0,
+      "tied": 47
+    },
+    "p2_vs_p1": {
+      "better": 0,
+      "worse": 0,
+      "tied": 48
+    },
+    "counterexample_by_condition": {
+      "P1": {
+        "n": 3,
+        "acceptable": 3
+      },
+      "F-All": {
+        "n": 3,
+        "acceptable": 3
+      },
+      "F2": {
+        "n": 3,
+        "acceptable": 0
+      },
+      "F4": {
+        "n": 3,
+        "acceptable": 0
+      },
+      "F3": {
+        "n": 3,
+        "acceptable": 0
+      },
+      "F1": {
+        "n": 3,
+        "acceptable": 0
+      },
+      "F0": {
+        "n": 3,
+        "acceptable": 2
+      }
+    },
+    "case_origins": {
+      "historical_projection": 2,
+      "historical_inspired": 5,
+      "synthetic": 9
+    },
+    "usage": {
+      "input_tokens": {
+        "observed_rows": 336,
+        "sum": 190266
+      },
+      "output_tokens": {
+        "observed_rows": 336,
+        "sum": 2016
+      },
+      "cached_input_tokens": {
+        "observed_rows": 336,
+        "sum": 48622
+      },
+      "total_elapsed_seconds": 2467.9
+    },
+    "p1_vs_p0": {
+      "better": 1,
+      "worse": 0,
+      "tied": 47
+    },
+    "nonacceptable_decisions": [
+      "PFX13/F2/1",
+      "PFX13/F4/1",
+      "PFX13/F3/1",
+      "PFX13/F1/1",
+      "PFX13/F0/1",
+      "PFX13/F3/2",
+      "PFX13/F4/2",
+      "PFX13/F2/2",
+      "PFX13/F1/2",
+      "PFX13/F3/3",
+      "PFX13/F2/3",
+      "PFX13/F1/3",
+      "PFX13/F4/3"
+    ],
+    "archive_sha256": {
+      "experiment-results.jsonl": "4820ac454377ee0c13252b0fa07afac08240e870cfce6111a03949a944069048",
+      "experiment-results.dispatch.jsonl": "20a72c12efb14537d4074511c3f1ec1cbd38d7f029f1f9c772172e7640c9308b",
+      "experiment-results.manifest.json": "7768f5d28049bc88d25511a3eef476dc7721fbc5de6a144731d13940de013da9"
+    },
+    "candidate_requests_verified": 336
+  },
+  "regression": {
+    "s0_existing_tests_passed": 263,
+    "s0_s1_fixed_replay_equal": true,
+    "full_non_live_passed": 2447,
+    "skipped": 5,
+    "live_deselected": 8
+  },
+  "research_boundary": [
+    "继续独立标注核心相关文献；保留 R_raw、R_candidate、R_read 和 R_valid 的不同含义。",
+    "角色白名单为候选工程配置，在收敛后复验 PFX13 和更多未见前缀。组合状态的差异不能归因到某个单字段。",
+    "实际文本请求只验证本机模型。其他配置接口的消息协议在隔离 Mock HTTP 下验证。",
+    "仅通用的状态、投影和交接接口供 H1/H2 复用，后续通过各自适配器接入。"
+  ],
+  "references": [
+    "task-spec.md",
+    "baseline-manifest.json",
+    "existing-state-audit.md",
+    "state-architecture.md",
+    "state-field-catalog.json",
+    "handoff-contract.md",
+    "status-usage-protocol.md",
+    "trajectory-prefix-dataset.jsonl",
+    "evaluation-rubric.json",
+    "experiment-matrix.csv",
+    "experiment-results.jsonl",
+    "experiment-results.dispatch.jsonl",
+    "experiment-results.manifest.json",
+    "field-selection-report.md",
+    "regression-report.md",
+    "report.md"
+  ],
+  "study_entrypoints": {
+    "offline_preflight": "scripts/novelty_p2_status_experiment.py --check",
+    "regression": "scripts/novelty_p2_replay.py",
+    "result_validation": "scripts/novelty_p2_summarize.py"
+  }
+}

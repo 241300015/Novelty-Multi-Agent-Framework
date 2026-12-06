@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "source_task": "NOVELTY-P1",
+  "status": "FOUND",
+  "phase2_blocked": false,
+  "history_retrieval_complete": true,
+  "historical_study": "cross-domain-generalization",
+  "report_anchor": "de85447f:docs/experiments/cross-domain-generalization/REPORT.md:115",
+  "reproduction": {
+    "archived_statistics_byte_exact": true,
+    "original_pairs": [
+      {
+        "sample": "S13",
+        "candidate_intersection": 2,
+        "candidate_union": 39,
+        "jaccard": 0.05128205128205128
+      },
+      {
+        "sample": "S15",
+        "candidate_intersection": 2,
+        "candidate_union": 36,
+        "jaccard": 0.05555555555555555
+      },
+      {
+        "sample": "S17",
+        "candidate_intersection": 4,
+        "candidate_union": 43,
+        "jaccard": 0.09302325581395349
+      }
+    ],
+    "path": "jaccard-reproduction.csv"
+  },
+  "fixtures": [
+    {
+      "type": "extraction_prefix",
+      "sample_ids": [
+        "S13",
+        "S15"
+      ],
+      "use": "控制规范化 PaperInput，记录模型可见内容与运行绑定标识，验证读段选择和 NoveltyPoint 输出",
+      "inputs": [
+        "workflow/paper-input.json",
+        "stages/0001_extract_points",
+        "llm_calls/0001_gpt-6-luna.json",
+        "llm_calls/0002_gpt-6-luna.json"
+      ]
+    },
+    {
+      "type": "parser_fallback",
+      "sample_ids": [
+        "S17"
+      ],
+      "use": "验证解析降级状态和实际 PaperInput 传递",
+      "inputs": [
+        "terminal.json",
+        "workflow/paper-input.json"
+      ]
+    },
+    {
+      "type": "logical_search_and_candidate_prefix",
+      "sample_ids": [
+        "S13",
+        "S15",
+        "S17"
+      ],
+      "use": "验证路线条件、队列失败、轮转及 K8 截断",
+      "inputs": [
+        "retrieval-plans.json",
+        "search-executions.private.jsonl",
+        "provider-http.jsonl",
+        "candidate-audit.json"
+      ]
+    },
+    {
+      "type": "reader_validator_reviewer",
+      "sample_ids": [
+        "S13",
+        "S15",
+        "S17"
+      ],
+      "use": "验证读段和材料引用闭包、卡片状态及报告采纳",
+      "inputs": [
+        "research-runs/",
+        "evidence-cards.json",
+        "novelty-reviews.json",
+        "report.json"
+      ]
+    }
+  ],
+  "prioritized_observability": [
+    {
+      "priority": 1,
+      "fields": [
+        "解析器及降级原因",
+        "原 PDF、规范化 PaperInput 和模型可见内容各自的哈希",
+        "任务前快照及读取选段"
+      ]
+    },
+    {
+      "priority": 2,
+      "fields": [
+        "Draft → 编译 → 逻辑请求 → 物理请求关联",
+        "实际脱敏参数、排序、页码、候选限额、回执路径及哈希",
+        "缓存、未执行、失败、成功零返回"
+      ]
+    },
+    {
+      "priority": 3,
+      "fields": [
+        "Provider 排名、合并去重、K8 前后、映射后候选",
+        "阅读材料版本、卡片验证、Reviewer 与报告的独立采纳状态"
+      ]
+    }
+  ],
+  "unknowns": [
+    "外部 Provider 的 HTTP 原请求和响应体",
+    "同请求排名的跨次差异以及实时索引独立贡献",
+    "服务端模型内部版本和独立 Skill 快照",
+    "正式核心相关文献标注"
+  ],
+  "replay_limits": {
+    "strict_provider_wire_replay_available": false,
+    "logical_result_fixture_available": true,
+    "source_note": "逐项从已登记原始路径校验；历史检索集没有核心相关真值标签。"
+  },
+  "references": [
+    "asset-inventory.json",
+    "experiment-identity.json",
+    "jaccard-definition.md",
+    "failure-analysis.md",
+    "observability-gaps.md",
+    "report.md"
+  ]
+}

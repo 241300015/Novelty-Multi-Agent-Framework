@@ -1,0 +1,1620 @@
+{
+  "task_id": "NOVELTY-P1",
+  "spec_version": "V0.3",
+  "checked_on": "2026-12-06",
+  "scope": {
+    "ref_counts": {
+      "local": 60,
+      "remote_tracking_including_origin_HEAD": 45,
+      "tags": 4
+    },
+    "unique_searched_git_tips_including_stash_parents": 79,
+    "git_tip_search": {
+      "extensions": [
+        ".md",
+        ".py",
+        ".json",
+        ".jsonl",
+        ".csv",
+        ".log",
+        ".txt"
+      ],
+      "terms": [
+        "Jaccard",
+        "交并比",
+        "个位数…重合/重叠"
+      ],
+      "distinct_paths": 127,
+      "included_task_spec_hit": true
+    },
+    "keyword_commit_subjects": [
+      "jaccard",
+      "overlap",
+      "stability",
+      "retriev",
+      "rerank",
+      "recall"
+    ],
+    "keyword_path_names": [
+      "jaccard",
+      "overlap",
+      "stability",
+      "retrieval",
+      "rerank",
+      "recall"
+    ],
+    "worktree_counts": {
+      "registered": 35,
+      "scanned_historical": 29,
+      "missing_prunable": 5,
+      "excluded_investigation": 1
+    },
+    "filesystem_totals": {
+      "enumerated": 230515,
+      "content_scanned": 95526,
+      "oversize": 1,
+      "nested_repo_excluded": 1,
+      "distinct_metric_paths": 125
+    },
+    "filesystem_method": {
+      "roots": "worktree 顶层及 inventoried directories；直接遍历文件系统，覆盖未跟踪及 Git 忽略产物；不跟随符号链接",
+      "extensions": [
+        ".json",
+        ".jsonl",
+        ".csv",
+        ".md",
+        ".py",
+        ".log",
+        ".txt",
+        ".yaml",
+        ".yml",
+        ".tsv"
+      ],
+      "content_priority": "Markdown/Python/CSV/TSV 及命名表明是统计、结果、评阅、回执、报告、日志等文件；10 MB 初筛，六条目标轨迹及原始统计输入做定向读取",
+      "excluded": "重复嵌套仓库、隐藏目录、缓存、全文、模型和 Runtime 深载荷、常见依赖目录及敏感配置；已定位目标的 Runtime/全文路径只按证据需要定向读取，不复制正文",
+      "coverage_limit": "有界盘点；没有远程 fetch、不可达对象恢复、外部磁盘或会话附件全盘追溯；已登记的 Git refs 是本地观测。 个别历史 venv 源码命中经路径审查归为第三方误命中。"
+    },
+    "refs": [
+      {
+        "ref": "refs/heads/backup/planner-two-stage-before-split-20261027",
+        "object": "49aee45f433bdc249d99f7d7be1945792a850a2e"
+      },
+      {
+        "ref": "refs/heads/backup/researcher-runtime-framework",
+        "object": "fdcdaf6ac95eae7bd44538f7b42dc83639dfdf61"
+      },
+      {
+        "ref": "refs/heads/experiment/agent-refactor",
+        "object": "9ccb4e1db355ec994c22f7e6f79ce0eb6cf2c186"
+      },
+      {
+        "ref": "refs/heads/experiment/arxiv-batch-01",
+        "object": "ba266c246429d3b4901797cc589cdf7844756a44"
+      },
+      {
+        "ref": "refs/heads/experiment/context-management-tools",
+        "object": "e5cc5f10bf41718730bffabb04960c937bb0fea9"
+      },
+      {
+        "ref": "refs/heads/experiment/extractor-harness-20261019",
+        "object": "54a658565cf89d420d0399771f97586160808252"
+      },
+      {
+        "ref": "refs/heads/experiment/formal-workflow-revalidation",
+        "object": "5b0af47227f31953ad27efa6c3e8b4e5616e0926"
+      },
+      {
+        "ref": "refs/heads/experiment/harness-choice-only-20261016",
+        "object": "021ddfa5fc2a96c84ccf2a16ca7217ff196a8eb9"
+      },
+      {
+        "ref": "refs/heads/experiment/iterative-retrieval",
+        "object": "3461b17687d9fc4cb49ef7241456da2bd12ad730"
+      },
+      {
+        "ref": "refs/heads/experiment/local-llm-baseline",
+        "object": "2bd79ff672658605b3962d6833e121506751b7b9"
+      },
+      {
+        "ref": "refs/heads/experiment/novelty-p1",
+        "object": "b30b705197e48dcd315134ddc0a3f5e52c24763d"
+      },
+      {
+        "ref": "refs/heads/experiment/paper-sample-generalization-20261130",
+        "object": "3fd3661448b12cfd8d0230053b9bc267fe03715d"
+      },
+      {
+        "ref": "refs/heads/experiment/plan-recovery-20261018",
+        "object": "75f0582c71f7bd03f482a08a545267806fff9619"
+      },
+      {
+        "ref": "refs/heads/experiment/planner-group-ablation",
+        "object": "b1adb3197e8b86e81ab773a20d2124b503e982ae"
+      },
+      {
+        "ref": "refs/heads/experiment/planner-independent-routes",
+        "object": "5b27ab7b20819d459b0e36fdefc3b07f5eeb2254"
+      },
+      {
+        "ref": "refs/heads/experiment/planner-live-20261018",
+        "object": "f9794dc380fe502819a9818403e6b63c9f022928"
+      },
+      {
+        "ref": "refs/heads/experiment/planner-query-execution-strategies",
+        "object": "7892cacb79f12e5cd9ba8f0471a7cafa9ac664a6"
+      },
+      {
+        "ref": "refs/heads/experiment/planner-scope-correction-20261018",
+        "object": "2221127e551f8c41a5c8d2c8140902457f102474"
+      },
+      {
+        "ref": "refs/heads/experiment/renderer-acceptance-20261019",
+        "object": "11ff33b9767967c0e5cb174f49474f7896c7a10d"
+      },
+      {
+        "ref": "refs/heads/experiment/retrieval-return-count",
+        "object": "470da7c40117eaaa17e020bfbd9619af1c29b834"
+      },
+      {
+        "ref": "refs/heads/experiment/validator-doi-api-mainland-probe",
+        "object": "5b7acf08c0e4d8a574b59d2f140a35802441e960"
+      },
+      {
+        "ref": "refs/heads/failed-experiment-8d1a58e",
+        "object": "8d1a58e42f03f2d91243803d17d12ff872a285c0"
+      },
+      {
+        "ref": "refs/heads/feat/context-compressor-agent",
+        "object": "05828f0833eb44567150883ce5e5659badf6bd7f"
+      },
+      {
+        "ref": "refs/heads/feat/frontend",
+        "object": "625100e9824de16f8d30e14767e8a62fe84196b4"
+      },
+      {
+        "ref": "refs/heads/feat/metadata-source-config",
+        "object": "c2578f46236a8cc4290ec4d898a7cc7cabe9292b"
+      },
+      {
+        "ref": "refs/heads/feat/p0-06-renderer-default",
+        "object": "d5e3fcffe6e80c08071d1c4d8da345c50a9b3eda"
+      },
+      {
+        "ref": "refs/heads/feat/p0-07-concise-report",
+        "object": "ed153969d68a1569515ee2985087de2c0d274e25"
+      },
+      {
+        "ref": "refs/heads/feat/report-sources-stage-budgets",
+        "object": "278087b2885f5073bbfb80ee3b25be5497d7bcb0"
+      },
+      {
+        "ref": "refs/heads/feat/runtime-reasoning-trace",
+        "object": "f2817df56fc116d1bbdd47e1ca427cf3a34ccb16"
+      },
+      {
+        "ref": "refs/heads/feature/planner-minimal-loop",
+        "object": "39882752158812b29d4cf274a027191e30a693cd"
+      },
+      {
+        "ref": "refs/heads/fix/arxiv-provider",
+        "object": "ed63d374f9e1bda57d7ab00932f1aba1a6a6c109"
+      },
+      {
+        "ref": "refs/heads/fix/arxiv-rate-limit-final",
+        "object": "ce3c20d809ea484aaea7f4e4f71adebf07238330"
+      },
+      {
+        "ref": "refs/heads/fix/async-search-planner",
+        "object": "d7948cc455ceb235a23e448f056859d993b76ee5"
+      },
+      {
+        "ref": "refs/heads/fix/coordinator-reader-budget",
+        "object": "fd74f791156b35202b947fccd4e48d411217d41b"
+      },
+      {
+        "ref": "refs/heads/fix/evidence-loss-diagnostics",
+        "object": "2b4800f5722bc79ecba32dff5c0c1a29a2077b2e"
+      },
+      {
+        "ref": "refs/heads/fix/planner-failure-consistency",
+        "object": "86b3a5104ba5dbe57e0a1fee82d556c2df221a71"
+      },
+      {
+        "ref": "refs/heads/fix/planner-scope-correction",
+        "object": "71848954c8c968711b02a543925272e14e69d3ff"
+      },
+      {
+        "ref": "refs/heads/fix/reviewer-read-extent",
+        "object": "1591144317c2b9cbb6209ed51af3f58e7e697698"
+      },
+      {
+        "ref": "refs/heads/frontend",
+        "object": "fffb2e2f8d57e946fee30dfd26010e10cd8a7f2f"
+      },
+      {
+        "ref": "refs/heads/frontend-original-ui",
+        "object": "fd3bfb8b419441f0d114c94a1f0b41a1abb48148"
+      },
+      {
+        "ref": "refs/heads/frontend-real-workflow",
+        "object": "be08402d90f34760d40ba7d97ef25575d717b235"
+      },
+      {
+        "ref": "refs/heads/hyl",
+        "object": "848edac289bce3710636f0ec34f8fdc89f6679b4"
+      },
+      {
+        "ref": "refs/heads/integration/doi-planner-researcher-20261027",
+        "object": "325127566764cca232afff4024ac418fa33a2c06"
+      },
+      {
+        "ref": "refs/heads/integration/planner-main",
+        "object": "81b5fa423b6ef9a131b6f8dd7d87609b5db9b856"
+      },
+      {
+        "ref": "refs/heads/integration/planner-route-context",
+        "object": "68823218c2e5790a9bb816386f75f99daa56c2dc"
+      },
+      {
+        "ref": "refs/heads/integration/researcher-migration-temp",
+        "object": "95c8f70678c764ffa0144ad7a463f9d86e02b974"
+      },
+      {
+        "ref": "refs/heads/lya",
+        "object": "9fa7fdb3773c10a6e825cd5fe334c369cabbc909"
+      },
+      {
+        "ref": "refs/heads/main",
+        "object": "625100e9824de16f8d30e14767e8a62fe84196b4"
+      },
+      {
+        "ref": "refs/heads/pre-baseline-reset-def1c27",
+        "object": "def1c27fb3300a7a28b0fd1b457bfb3093b95e63"
+      },
+      {
+        "ref": "refs/heads/publication/paper-sample-generalization-20261130",
+        "object": "f75e7eb32c95d7c4fded273a514f1f18e62e289b"
+      },
+      {
+        "ref": "refs/heads/refactor/planner-two-stage",
+        "object": "a34b7abf027b2a1349fa1907082e2392575138c7"
+      },
+      {
+        "ref": "refs/heads/refactor/researcher-source-binding",
+        "object": "ff87044dc52715bc070434844e18cd823afbc106"
+      },
+      {
+        "ref": "refs/heads/refactor/reviewer",
+        "object": "f60436e2bf9e24e362d271b31007c49a3a5064bf"
+      },
+      {
+        "ref": "refs/heads/refactor/reviewer-rebuild-from-main",
+        "object": "946f58ff637d962aae98d5ec4a67556967c9c672"
+      },
+      {
+        "ref": "refs/heads/refactor/reviewer-worktree",
+        "object": "93c69f17373d96c4807e921f9b0f166a66f39875"
+      },
+      {
+        "ref": "refs/heads/snapshot/codex-149e-20261129",
+        "object": "6945e5687f7ec57056157a48a0ad3cdc800c95c3"
+      },
+      {
+        "ref": "refs/heads/snapshot/codex-7919-20261129",
+        "object": "9178cdce991738bf208c9a313a60446f4744dd18"
+      },
+      {
+        "ref": "refs/heads/snapshot/codex-e16d-20261129",
+        "object": "b4594278f18b4fb7a1db8d7a2c33ad7ac7c0aeb3"
+      },
+      {
+        "ref": "refs/heads/snapshot/doi-worktree-20261129",
+        "object": "a373cc4b4ece0cd2c8bd7d28f9fac6f969c179c8"
+      },
+      {
+        "ref": "refs/heads/snapshot/runtime-reasoning-trace-full-20261129",
+        "object": "bbeb7e8094ac85db0fdd0130256daaf7e15421d1"
+      },
+      {
+        "ref": "refs/remotes/origin/0914",
+        "object": "5b3ff2cf8e3d7d78fbb817e5fa294ab0f36ae75e"
+      },
+      {
+        "ref": "refs/remotes/origin/0919v1",
+        "object": "8c2631713a6f1025b7344f947091bef591b30c29"
+      },
+      {
+        "ref": "refs/remotes/origin/HEAD",
+        "object": "625100e9824de16f8d30e14767e8a62fe84196b4"
+      },
+      {
+        "ref": "refs/remotes/origin/backup/researcher-runtime-framework",
+        "object": "fdcdaf6ac95eae7bd44538f7b42dc83639dfdf61"
+      },
+      {
+        "ref": "refs/remotes/origin/database",
+        "object": "bfae677d9e49bea6bf2b3cbb6fcb09f1874c6854"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/agent-refactor",
+        "object": "9ccb4e1db355ec994c22f7e6f79ce0eb6cf2c186"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/extractor-harness-20261019",
+        "object": "54a658565cf89d420d0399771f97586160808252"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/formal-workflow-revalidation",
+        "object": "5b0af47227f31953ad27efa6c3e8b4e5616e0926"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/harness-choice-only-20261016",
+        "object": "021ddfa5fc2a96c84ccf2a16ca7217ff196a8eb9"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/iterative-retrieval",
+        "object": "3461b17687d9fc4cb49ef7241456da2bd12ad730"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/local-llm-baseline",
+        "object": "3bd1d7f282e61fb2b3b599c4f37ca586da1e8238"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/paper-sample-generalization-20261130",
+        "object": "f75e7eb32c95d7c4fded273a514f1f18e62e289b"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/plan-recovery-20261018",
+        "object": "75f0582c71f7bd03f482a08a545267806fff9619"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/planner-group-ablation",
+        "object": "b1adb3197e8b86e81ab773a20d2124b503e982ae"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/planner-independent-routes",
+        "object": "5b27ab7b20819d459b0e36fdefc3b07f5eeb2254"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/planner-query-execution-strategies",
+        "object": "7892cacb79f12e5cd9ba8f0471a7cafa9ac664a6"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/renderer-acceptance-20261019",
+        "object": "11ff33b9767967c0e5cb174f49474f7896c7a10d"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/retrieval-return-count",
+        "object": "470da7c40117eaaa17e020bfbd9619af1c29b834"
+      },
+      {
+        "ref": "refs/remotes/origin/experiment/validator-doi-api-mainland-probe",
+        "object": "4cf8996b968f9be3cda781ceae2f040c5d40feb8"
+      },
+      {
+        "ref": "refs/remotes/origin/feat/metadata-source-config",
+        "object": "c2578f46236a8cc4290ec4d898a7cc7cabe9292b"
+      },
+      {
+        "ref": "refs/remotes/origin/feat/p0-07-concise-report",
+        "object": "ed153969d68a1569515ee2985087de2c0d274e25"
+      },
+      {
+        "ref": "refs/remotes/origin/feat/report-sources-stage-budgets",
+        "object": "278087b2885f5073bbfb80ee3b25be5497d7bcb0"
+      },
+      {
+        "ref": "refs/remotes/origin/feat/reviewer-validated-integration-20261116",
+        "object": "485a0248702b7a442f9bf341075cb12ac41b53d2"
+      },
+      {
+        "ref": "refs/remotes/origin/feat/runtime-reasoning-trace",
+        "object": "f2817df56fc116d1bbdd47e1ca427cf3a34ccb16"
+      },
+      {
+        "ref": "refs/remotes/origin/fix/arxiv-provider",
+        "object": "ed63d374f9e1bda57d7ab00932f1aba1a6a6c109"
+      },
+      {
+        "ref": "refs/remotes/origin/fix/coordinator-reader-budget",
+        "object": "fd74f791156b35202b947fccd4e48d411217d41b"
+      },
+      {
+        "ref": "refs/remotes/origin/fix/evidence-loss-diagnostics",
+        "object": "2b4800f5722bc79ecba32dff5c0c1a29a2077b2e"
+      },
+      {
+        "ref": "refs/remotes/origin/fix/reviewer-read-extent",
+        "object": "1591144317c2b9cbb6209ed51af3f58e7e697698"
+      },
+      {
+        "ref": "refs/remotes/origin/frontend",
+        "object": "8ab4727cc9345fb58fc4645656f2facf494b01c2"
+      },
+      {
+        "ref": "refs/remotes/origin/frontend_p",
+        "object": "3e086f6459ccc13ca066755ec2c4caff433f73c6"
+      },
+      {
+        "ref": "refs/remotes/origin/hyl",
+        "object": "b672d2540f3a579ab37e1a826ea0298da0c6b26b"
+      },
+      {
+        "ref": "refs/remotes/origin/integration/planner-main",
+        "object": "81b5fa423b6ef9a131b6f8dd7d87609b5db9b856"
+      },
+      {
+        "ref": "refs/remotes/origin/integration/planner-route-context",
+        "object": "68823218c2e5790a9bb816386f75f99daa56c2dc"
+      },
+      {
+        "ref": "refs/remotes/origin/integration/researcher-migration-temp",
+        "object": "95c8f70678c764ffa0144ad7a463f9d86e02b974"
+      },
+      {
+        "ref": "refs/remotes/origin/issue-sdq",
+        "object": "f9f83f3c53f33ca49aa4875412e6a11643b2700e"
+      },
+      {
+        "ref": "refs/remotes/origin/lya",
+        "object": "b4b6623731762098d8a915fd0416cfa092f06183"
+      },
+      {
+        "ref": "refs/remotes/origin/main",
+        "object": "625100e9824de16f8d30e14767e8a62fe84196b4"
+      },
+      {
+        "ref": "refs/remotes/origin/refactor/planner-two-stage",
+        "object": "a34b7abf027b2a1349fa1907082e2392575138c7"
+      },
+      {
+        "ref": "refs/remotes/origin/refactor/planner-two-stage_sdq",
+        "object": "c4ad37693a730e973eb5a1f08ab100c93fe9ac5e"
+      },
+      {
+        "ref": "refs/remotes/origin/refactor/researcher-source-binding",
+        "object": "ff87044dc52715bc070434844e18cd823afbc106"
+      },
+      {
+        "ref": "refs/remotes/origin/refactor/reviewer",
+        "object": "f60436e2bf9e24e362d271b31007c49a3a5064bf"
+      },
+      {
+        "ref": "refs/remotes/origin/refactor/reviewer-rebuild-from-main",
+        "object": "946f58ff637d962aae98d5ec4a67556967c9c672"
+      },
+      {
+        "ref": "refs/remotes/origin/refactor/reviewer-worktree",
+        "object": "93c69f17373d96c4807e921f9b0f166a66f39875"
+      },
+      {
+        "ref": "refs/remotes/origin/sdq",
+        "object": "82c609a7ec0176bfd627ace9ca2d44c8cb68ee4f"
+      },
+      {
+        "ref": "refs/remotes/origin/snapshot/doi-worktree-20261129",
+        "object": "a373cc4b4ece0cd2c8bd7d28f9fac6f969c179c8"
+      },
+      {
+        "ref": "refs/tags/coverage-final-evidence-sufficiency-v0-baseline",
+        "object": "a7ddd5734e9ed4a784942c4a85310ff85e1da260"
+      },
+      {
+        "ref": "refs/tags/cross-domain-raw-2026-11-30",
+        "object": "de85447f845e277b37d6d4a35dc66bfd8688fa00"
+      },
+      {
+        "ref": "refs/tags/freeze/context-management-tools-20261116",
+        "object": "dda72c059cb83018989ab95fc773c7e4d56573c1"
+      },
+      {
+        "ref": "refs/tags/v0.1.0-demo",
+        "object": "b0a25f4464f0fada6a4c16dc96ea6ee7bc6fba39"
+      }
+    ],
+    "matched_commit_subjects": [
+      "307f0606e Distinguish standard candidate limits from retrieval failures and preserve observed counts through follow-up",
+      "c7b2ac643 Bind FB4 selections to provider ranks and document conditional retrieval",
+      "6ea558dae Plan six gated agent migrations and record retrieval readiness",
+      "3461b1768 experiment: trace backward citations and evaluate iterative retrieval hypotheses",
+      "837142c97 docs: record verified Planner baseline and initialize iterative retrieval research",
+      "7892cacb7 experiment(planner): compare seven execution strategies with matched real retrieval and blind screening",
+      "b1adb3197 experiment(planner): archive matched retrieval, candidate judgments and group ablation report",
+      "4f5871d9a Record Luna workflow adoption and development retrieval scores",
+      "796312580 Bind planner reading guidance to retrieved works and reviewed cards",
+      "dc20eecfe Record the Luna LoRA retrieval miss diagnosis",
+      "6168bf718 fix(retrieval): scope cached results to selected strategy IDs",
+      "e2742653a feat(retrieval): execute and persist versioned plans across workflows",
+      "4cf8996b9 test: keep retrieval debug smoke offline",
+      "54a658565 experiment(extractor): archive local acceptance and workflow stability runs",
+      "5e89370c3 test(audit): archive live retrieval and local context boundary probes",
+      "4eed07e66 Archive Reviewer stability live acceptance batches",
+      "3ca091d0b Repair retrieval stability and archive bounded full run",
+      "002560913 Document single-point stability Part 0 baseline",
+      "2d7aec0ad Add single-point stability offline audit",
+      "be08402d9 Add single-point stability offline audit",
+      "b0a25f446 Stabilize v0.1 retrieval and archive two release regressions",
+      "76b494da4 fix(research): repair reference prefilter, reader budget and coverage verdict",
+      "ba266c246 docs(experiments): record provider trials and report query audit",
+      "bbf5c9de9 chore: remove legacy retrieval symbols and archive experiment outputs",
+      "5b3ff2cf8 feat(research): coverage gate, arXiv rate policy, GB/T citation parsing, point-aware reference prefilter",
+      "6313f7069 feat(workflow): gate task languages and fix retrieval execution order",
+      "d6f5596e7 test(arxiv): add layered access and recall smoke",
+      "b55e48811 docs(audit): record run D retrieval evidence funnel",
+      "d479ad89e docs(perf): record arxiv retrieval regression validation",
+      "3f8b32639 fix(search): move sync retrieval io off event loop",
+      "809285942 test: reproduce the manifest lost-update race locally without network or model",
+      "ac2c2cb78 fix: stop manifest lost-updates and reader-requirement deadlock",
+      "25c1b4080 fix: write text artifacts as byte-exact LF so declared sha256 verifies",
+      "eeb9ba72d feat: integrate reference bootstrap corpus as full default feature",
+      "5e12b64e4 feat: harden search planner compilation and retrieval fallback chain",
+      "ed3dbf988 prompt: refine researcher retrieval and grounding policy",
+      "a80be5901 refactor: encapsulate database retrieval under database_search",
+      "def1c27fb feat: add Chinese literature retrieval sandbox",
+      "2a83c13b3 feat: add structured source retrieval tool",
+      "f3b805641 fix: enforce retrieval source selection boundaries",
+      "725c5a3d5 refactor: decouple retrieval adapters from database implementations",
+      "848edac28 docs: add X-MOL Chinese retrieval usage guide",
+      "21de1745e feat: integrate X-MOL Chinese retrieval with token fallback",
+      "b414bfabf feat: integrate retrieval workflow pipeline"
+    ],
+    "known_lead_commits": [
+      "6b1eb444a chore: 清理为可运行代码版本",
+      "3ca091d0b Repair retrieval stability and archive bounded full run",
+      "002560913 Document single-point stability Part 0 baseline",
+      "2d7aec0ad Add single-point stability offline audit",
+      "be08402d9 Add single-point stability offline audit",
+      "00205761c Archive novelty coverage and evidence-boundary experiments"
+    ],
+    "stash": {
+      "entry": "2942019a065ef15d37e18d3e54aa7c45e7434d7a On refactor/reviewer: preserve reviewer changes before user-requested main rerun 2026-11-16",
+      "files": [
+        "backend/.env.example",
+        "backend/env/model_client.py",
+        "backend/src/novelty_agent_framework/config/experiment.py",
+        "backend/src/novelty_agent_framework/config/factory.py",
+        "backend/src/novelty_agent_framework/config/llm_pricing_openai_luna_rmb.json",
+        "backend/src/novelty_agent_framework/config/schemas.py",
+        "backend/src/novelty_agent_framework/core/runtime_artifacts.py",
+        "backend/src/novelty_agent_framework/diagnostics/llm_usage.py",
+        "backend/src/novelty_agent_framework/services/model_budget.py",
+        "backend/src/novelty_agent_framework/services/workflow_service.py",
+        "config/README.md",
+        "config/profiles/openai-luna-workflow.json",
+        "tests/test_llm_usage_tracking.py",
+        "tests/test_openai_profile.py",
+        "tests/test_web_model_budget.py",
+        "tests/test_workflow.py"
+      ],
+      "finding": "包含运行追踪、模型预算、配置与测试，未定位到目标统计资产；未应用 stash"
+    },
+    "worktrees": [
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework",
+        "head": "f2817df56fc116d1bbdd47e1ca427cf3a34ccb16",
+        "branch": "refs/heads/feat/runtime-reasoning-trace",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 6642,
+          "content_scanned": 2640
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/20261019_extractor_controlled/stability",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 8
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-agent-refactor",
+        "head": "9ccb4e1db355ec994c22f7e6f79ce0eb6cf2c186",
+        "branch": "refs/heads/experiment/agent-refactor",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 116748,
+          "content_scanned": 48913
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14",
+          "outputs/refactor/batch2/docs/experiments/20260916_233840",
+          "outputs/refactor/batch2/docs/experiments/20260917_141500_single_point_stability",
+          "outputs/refactor/batch2/docs/experiments/20260917_191302_single_point_stability",
+          "outputs/refactor/batch2/docs/experiments/20260917_214820_retrieval_repair",
+          "outputs/refactor/batch2/docs/experiments/20260918_reviewer_stability_acceptance",
+          "outputs/refactor/batch2/docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14",
+          "outputs/refactor/history-baseline.yx3E2grb/docs/experiments/20260916_233840",
+          "outputs/refactor/history-baseline.yx3E2grb/docs/experiments/20260917_141500_single_point_stability",
+          "outputs/refactor/history-baseline.yx3E2grb/docs/experiments/20260917_191302_single_point_stability"
+        ],
+        "matching_paths": 51
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-arxiv",
+        "head": "ed63d374f9e1bda57d7ab00932f1aba1a6a6c109",
+        "branch": "refs/heads/fix/arxiv-provider",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 4616,
+          "content_scanned": 1561
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-context-management-tools",
+        "head": "e5cc5f10bf41718730bffabb04960c937bb0fea9",
+        "branch": "refs/heads/experiment/context-management-tools",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2848,
+          "content_scanned": 1336
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-doi",
+        "head": "a373cc4b4ece0cd2c8bd7d28f9fac6f969c179c8",
+        "branch": null,
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 4200,
+          "content_scanned": 1430,
+          "oversize": 1
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-frontend",
+        "head": "625100e9824de16f8d30e14767e8a62fe84196b4",
+        "branch": "refs/heads/feat/frontend",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2738,
+          "content_scanned": 1287
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-iterative-retrieval",
+        "head": "3461b17687d9fc4cb49ef7241456da2bd12ad730",
+        "branch": "refs/heads/experiment/iterative-retrieval",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 3196,
+          "content_scanned": 1319
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14",
+          "docs/experiments/iterative-retrieval"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner",
+        "head": "a34b7abf027b2a1349fa1907082e2392575138c7",
+        "branch": "refs/heads/refactor/planner-two-stage",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 13168,
+          "content_scanned": 2743
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean",
+        "head": "5b27ab7b20819d459b0e36fdefc3b07f5eeb2254",
+        "branch": "refs/heads/experiment/planner-independent-routes",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 10980,
+          "content_scanned": 5999,
+          "nested_repo_excluded": 1
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14",
+          "outputs/workflow-test-20261123/mf2033k6lc-live.cPFOa6/np2-t1-retrieval-Aj02lUsI"
+        ],
+        "matching_paths": 20
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/cross-domain-publication-20261130",
+        "head": "f75e7eb32c95d7c4fded273a514f1f18e62e289b",
+        "branch": "refs/heads/publication/paper-sample-generalization-20261130",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2869,
+          "content_scanned": 1391
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 16
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/evidence-loss-diagnostics",
+        "head": "2b4800f5722bc79ecba32dff5c0c1a29a2077b2e",
+        "branch": "refs/heads/fix/evidence-loss-diagnostics",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 3459,
+          "content_scanned": 1473
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14",
+          "docs/experiments/retrieval-return-count"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/formal-workflow-revalidation",
+        "head": "5b0af47227f31953ad27efa6c3e8b4e5616e0926",
+        "branch": "refs/heads/experiment/formal-workflow-revalidation",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 4685,
+          "content_scanned": 1886
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/metadata-source-config",
+        "head": "c2578f46236a8cc4290ec4d898a7cc7cabe9292b",
+        "branch": "refs/heads/feat/metadata-source-config",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2741,
+          "content_scanned": 1287
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/paper-sample-generalization-20261130",
+        "head": "3fd3661448b12cfd8d0230053b9bc267fe03715d",
+        "branch": "refs/heads/experiment/paper-sample-generalization-20261130",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 4394,
+          "content_scanned": 1816
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 45
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/planner-group-ablation",
+        "head": "b1adb3197e8b86e81ab773a20d2124b503e982ae",
+        "branch": "refs/heads/experiment/planner-group-ablation",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 3479,
+          "content_scanned": 1305
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/planner-main",
+        "head": "81b5fa423b6ef9a131b6f8dd7d87609b5db9b856",
+        "branch": "refs/heads/integration/planner-main",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2738,
+          "content_scanned": 1279
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/planner-query-execution-strategies",
+        "head": "7892cacb79f12e5cd9ba8f0471a7cafa9ac664a6",
+        "branch": "refs/heads/experiment/planner-query-execution-strategies",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 4224,
+          "content_scanned": 1338
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/planner-route-context",
+        "head": "68823218c2e5790a9bb816386f75f99daa56c2dc",
+        "branch": "refs/heads/integration/planner-route-context",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2742,
+          "content_scanned": 1287
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/researcher-migration-temp",
+        "head": "95c8f70678c764ffa0144ad7a463f9d86e02b974",
+        "branch": "refs/heads/integration/researcher-migration-temp",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2750,
+          "content_scanned": 1285
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/retrieval-return-count",
+        "head": "470da7c40117eaaa17e020bfbd9619af1c29b834",
+        "branch": "refs/heads/experiment/retrieval-return-count",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 4385,
+          "content_scanned": 1841
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14",
+          "docs/experiments/retrieval-return-count"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/reviewer-read-extent",
+        "head": "1591144317c2b9cbb6209ed51af3f58e7e697698",
+        "branch": "refs/heads/fix/reviewer-read-extent",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2732,
+          "content_scanned": 1277
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/planner-main-audit-20261129/baseline-main",
+        "head": "ede08de7bb3cb9b2c5ef7c1a696766683e689f1d",
+        "branch": null,
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2732,
+          "content_scanned": 1277
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-researcher",
+        "head": "ff87044dc52715bc070434844e18cd823afbc106",
+        "branch": "refs/heads/refactor/researcher-source-binding",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2952,
+          "content_scanned": 1280
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-reviewer",
+        "head": "93c69f17373d96c4807e921f9b0f166a66f39875",
+        "branch": "refs/heads/refactor/reviewer-worktree",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2696,
+          "content_scanned": 1243
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-reviewer-rebuild",
+        "head": "946f58ff637d962aae98d5ec4a67556967c9c672",
+        "branch": "refs/heads/refactor/reviewer-rebuild-from-main",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 4995,
+          "content_scanned": 2045
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 4
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework/outputs/worktrees/integration-doi-planner-researcher-20261027",
+        "head": "325127566764cca232afff4024ac418fa33a2c06",
+        "branch": "refs/heads/integration/doi-planner-researcher-20261027",
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2725,
+          "content_scanned": 1257
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/mnt/d/dev/codex/149e/Novelty-Multi-Agent-Framework",
+        "head": "6945e5687f7ec57056157a48a0ad3cdc800c95c3",
+        "branch": null,
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2691,
+          "content_scanned": 1241
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/mnt/d/dev/codex/7919/Novelty-Multi-Agent-Framework",
+        "head": "9178cdce991738bf208c9a313a60446f4744dd18",
+        "branch": null,
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2691,
+          "content_scanned": 1241
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/mnt/d/dev/codex/e16d/Novelty-Multi-Agent-Framework",
+        "head": "b4594278f18b4fb7a1db8d7a2c33ad7ac7c0aeb3",
+        "branch": null,
+        "scan_status": "scanned",
+        "prunable_reason": null,
+        "directories": [
+          "docs",
+          "outputs",
+          "scripts",
+          "tests",
+          "config",
+          "backend/src/novelty_agent_framework/experiments",
+          "backend/src/novelty_agent_framework/data"
+        ],
+        "counts": {
+          "enumerated": 2699,
+          "content_scanned": 1249
+        },
+        "keyword_directory_examples": [
+          "docs/experiments/20260916_233840",
+          "docs/experiments/20260917_141500_single_point_stability",
+          "docs/experiments/20260917_191302_single_point_stability",
+          "docs/experiments/20260917_214820_retrieval_repair",
+          "docs/experiments/20260918_reviewer_stability_acceptance",
+          "docs/experiments/Run_D_Retrieval_Evidence_Funnel_2026-09-14"
+        ],
+        "matching_paths": 3
+      },
+      {
+        "path": "/mnt/d/dev/codex/novelty-p1/Novelty-Multi-Agent-Framework",
+        "head": "b30b705197e48dcd315134ddc0a3f5e52c24763d",
+        "branch": "refs/heads/experiment/novelty-p1",
+        "scan_status": "excluded investigation worktree",
+        "prunable_reason": null,
+        "directories": [],
+        "counts": {},
+        "keyword_directory_examples": [],
+        "matching_paths": 0
+      },
+      {
+        "path": "/tmp/novelty-context-compressor-20261116",
+        "head": "05828f0833eb44567150883ce5e5659badf6bd7f",
+        "branch": "refs/heads/feat/context-compressor-agent",
+        "scan_status": "unavailable",
+        "prunable_reason": "gitdir file points to non-existent location",
+        "directories": [],
+        "counts": {},
+        "keyword_directory_examples": [],
+        "matching_paths": 0
+      },
+      {
+        "path": "/tmp/novelty-coordinator-budget-pr.LwFh7q1C",
+        "head": "fd74f791156b35202b947fccd4e48d411217d41b",
+        "branch": "refs/heads/fix/coordinator-reader-budget",
+        "scan_status": "unavailable",
+        "prunable_reason": "gitdir file points to non-existent location",
+        "directories": [],
+        "counts": {},
+        "keyword_directory_examples": [],
+        "matching_paths": 0
+      },
+      {
+        "path": "/tmp/novelty-main-arxiv-reader.LL1msaQy",
+        "head": "8e2c3f06a29bbcdc568190f6fe2073453c489856",
+        "branch": null,
+        "scan_status": "unavailable",
+        "prunable_reason": "gitdir file points to non-existent location",
+        "directories": [],
+        "counts": {},
+        "keyword_directory_examples": [],
+        "matching_paths": 0
+      },
+      {
+        "path": "/tmp/novelty-main-coordinator-budget.ZTBAiE6M",
+        "head": "ede08de7bb3cb9b2c5ef7c1a696766683e689f1d",
+        "branch": null,
+        "scan_status": "unavailable",
+        "prunable_reason": "gitdir file points to non-existent location",
+        "directories": [],
+        "counts": {},
+        "keyword_directory_examples": [],
+        "matching_paths": 0
+      },
+      {
+        "path": "/tmp/novelty-report-budget-integration-20261102",
+        "head": "278087b2885f5073bbfb80ee3b25be5497d7bcb0",
+        "branch": "refs/heads/feat/report-sources-stage-budgets",
+        "scan_status": "unavailable",
+        "prunable_reason": "gitdir file points to non-existent location",
+        "directories": [],
+        "counts": {},
+        "keyword_directory_examples": [],
+        "matching_paths": 0
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "path": "docs/experiments/20260916_233840",
+      "commit": "00205761c",
+      "evidence": "solution.md；runs/full/0004–0006，同一 PaperInput 的历史比较组",
+      "disposition": "旁证，未见可绑定的原始个位数统计"
+    },
+    {
+      "path": "docs/experiments/20260917_141500_single_point_stability",
+      "commit": "be08402d9",
+      "evidence": "baseline.md:3–8；report.md:3–7；C0/C1 派生编译，后续执行 not_run",
+      "disposition": "旁证，R-03 后续纠正"
+    },
+    {
+      "path": "docs/experiments/20260917_191302_single_point_stability",
+      "commit": "002560913",
+      "evidence": "report.md:3–11；上游 NP-2 对象不同，同一回退结果各 8 篇",
+      "disposition": "旁证，严格重放 blocked_missing_fixture"
+    },
+    {
+      "path": "docs/experiments/20260917_214820_retrieval_repair",
+      "commit": "3ca091d0b",
+      "evidence": "known-issues.md:74–76；analysis/live-boundary-cross-validation.md:3–11",
+      "disposition": "旁证，一次 BFE，文字提及 Jaccard，无该目标的原始统计"
+    },
+    {
+      "path": "docs/experiments/20260915_184612",
+      "commit": "021ddfa5",
+      "evidence": "supplementary/compare/result.json 中 Jaccard 命中位于检得论文摘要",
+      "disposition": "文本命中，未关联目标统计"
+    },
+    {
+      "path": "docs/experiments/cross-domain-generalization/REPORT.md:115",
+      "commit": "de85447f845e277b37d6d4a35dc66bfd8688fa00",
+      "evidence": "报告、归档统计结果、计算脚本、原始输入与六条轨迹一致",
+      "disposition": "FOUND"
+    }
+  ],
+  "original_assets": {
+    "historical_private_root": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/paper-sample-generalization-20261130",
+    "ignored_path_rule": ".gitignore:15 (outputs/*) 经 git check-ignore 确认",
+    "archive_git_files_SHA256": {
+      "docs/experiments/cross-domain-generalization/stability.json": "2657a2558d3a806236670fab2368f02a56c27b83791dc11d2c63b19949e9947c",
+      "docs/experiments/cross-domain-generalization/runs.jsonl": "d13edacd56a2ba06aaaa46d1187b2b2b45937004fb0fca055b2ffe861549a78e",
+      "docs/experiments/cross-domain-generalization/assignments.jsonl": "aa556c24f476cc0e2e67aecd34b01b874ba826a9f02f806f118d54d72c516b39",
+      "docs/experiments/cross-domain-generalization/model-preflight.json": "343038f9ea30ec447522865739dd0a7d48606723d31965e7ee5961f14e12e96a",
+      "docs/experiments/cross-domain-generalization/fb4-execution.json": "e1796ab61425a0b5a07197e7cd1f993852dc11548d353c837068b3371191a62a",
+      "docs/experiments/cross-domain-generalization/frozen-experiment.json": "75d74cf908d03217db70d561a7a96720a973b549fd1fd020d066a1eab7e992b8",
+      "docs/experiments/cross-domain-generalization/startup-integrity.json": "b210e06c53122dac02a3b9c79651a2450820104da7d5d1c34cc952e261afc0ba",
+      "docs/experiments/cross-domain-generalization/REPORT.md": "001b2e91e4304ac0d7c074927bf16d078a52080c659d3b3a2c0ccee6d613dbba",
+      "docs/experiments/cross-domain-generalization/provider-requests.jsonl": "1c6d5423c4887dfc60711f3ffc833753d68175a28d32cda37a34dd188a0ca6ef",
+      "scripts/cross_domain/stability.py": "a415a7561b819c203a98c192a796a891a4c40fd37b9634615641c5d6d4cdccf3",
+      "scripts/cross_domain/evidence_audit.py": "4fa2f13f73e32c4524e8463b66dced8e64135e98f7c2f794128b38abe34513ca",
+      "scripts/cross_domain/source_audit.py": "9b6b9dc69ceffb1ddfb57feb9779df2e717707d124896dec756af27a9a07b246"
+    },
+    "frozen_statistics_inputs": [
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/paper-sample-generalization-20261130/outputs/cross-domain/evaluation-private/evidence-runs.private.jsonl",
+        "sha256": "72119a06481c5fcbb438f2224bb2c12158535cb749a2077fd47064a42838b43b",
+        "rows": 50,
+        "selected_lines": [
+          {
+            "run": "p2-s13-r2-01",
+            "line": 26
+          },
+          {
+            "run": "p2-s13-r3-01",
+            "line": 27
+          },
+          {
+            "run": "p2-s15-r2-01",
+            "line": 28
+          },
+          {
+            "run": "p2-s15-r3-01",
+            "line": 29
+          },
+          {
+            "run": "p2-s17-r2-01",
+            "line": 32
+          },
+          {
+            "run": "p2-s17-r3-01",
+            "line": 33
+          }
+        ]
+      },
+      {
+        "path": "/home/lya3106643285/projects/Novelty/Novelty-Multi-Agent-Framework-planner-clean/outputs/integration/paper-sample-generalization-20261130/outputs/cross-domain/evaluation-private/stability-judgments.jsonl",
+        "sha256": "6fb438a20f7bf758e568a988b0b20b62b1e6b9a0e11562caa09e0a7513b5dffd"
+      }
+    ],
+    "reusable": [
+      "逐样例 PDF 哈希、PaperInput 和段落索引",
+      "NoveltyPoint／ResearchTask／首轮与补检 SearchPlan",
+      "模型展开消息、请求选项和响应",
+      "逻辑检索已排序回执及候选审计",
+      "物理 Provider 账本",
+      "可校验 Reader 记录与绑定材料",
+      "Validator、Reviewer、报告和原始统计脚本",
+      "九月受阻记录与跨域预算终态"
+    ]
+  }
+}

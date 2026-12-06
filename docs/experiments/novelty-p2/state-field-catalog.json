@@ -2,7 +2,7 @@
   "task_id": "NOVELTY-P2",
   "schema_version": 1,
   "study_fingerprint": "452c789395baef7f6b2548d58b2aa52fd6e72c457627950a26fdf2f83a78e112",
-  "default_mode": "off",
+  "default_mode": "status_and_protocol",
   "candidate_role_projection": {
     "mode": "status_and_protocol",
     "planner_fields": [
@@ -149,7 +149,18 @@
         "projection": "启用状态时必需"
       },
       "observed_benefit": "关联前缀中 F0 为 11/12，F-All 为 12/12。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "envelope",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX20",
+          "PFX21"
+        ]
+      }
     },
     {
       "field_name": "phase",
@@ -200,7 +211,18 @@
         "projection": "启用状态时必需"
       },
       "observed_benefit": "关联前缀中 F0 为 6/6，F-All 为 6/6。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "envelope",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX19",
+          "PFX20"
+        ]
+      }
     },
     {
       "field_name": "local_budget",
@@ -268,7 +290,20 @@
         "projection": "按需采用"
       },
       "observed_benefit": "关联前缀中 F0 为 14/15，F-All 为 15/15。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "progress",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX13",
+          "PFX18",
+          "PFX20",
+          "PFX21"
+        ]
+      }
     },
     {
       "field_name": "workflow_model_budget",
@@ -319,7 +354,18 @@
         "projection": "有权威快照时按需采用"
       },
       "observed_benefit": "关联前缀中 F0 为 6/6，F-All 为 6/6。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "progress",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX18",
+          "PFX20"
+        ]
+      }
     },
     {
       "field_name": "handoff",
@@ -370,7 +416,17 @@
         "projection": "发生该角色交接时按需采用"
       },
       "observed_benefit": "关联前缀中 F0 为 6/6，F-All 为 6/6。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "progress",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX20"
+        ]
+      }
     },
     {
       "field_name": "query_history_and_execution_status",
@@ -425,7 +481,17 @@
         "projection": "按角色和上下文采用"
       },
       "observed_benefit": "关联前缀中 F0 为 18/18，F-All 为 18/18。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "search",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX17"
+        ]
+      }
     },
     {
       "field_name": "raw_returned_document_ids",
@@ -477,7 +543,17 @@
         "projection": "默认只投影计数"
       },
       "observed_benefit": "关联前缀中 F0 为 9/9，F-All 为 9/9。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "search",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX17"
+        ]
+      }
     },
     {
       "field_name": "tool_and_model_counters",
@@ -534,7 +610,18 @@
         "projection": "保留按需计数"
       },
       "observed_benefit": "关联前缀中 F0 为 9/9，F-All 为 9/9。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "progress/search",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX18",
+          "PFX20"
+        ]
+      }
     },
     {
       "field_name": "candidate_and_material_handles",
@@ -604,7 +691,18 @@
         "projection": "Researcher 按需采用"
       },
       "observed_benefit": "关联前缀中 F0 为 20/21，F-All 为 21/21。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "evidence",
+        "eligible_roles": [
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX13",
+          "PFX18",
+          "PFX21"
+        ]
+      }
     },
     {
       "field_name": "read_receipts_and_ranges",
@@ -672,7 +770,18 @@
         "projection": "Researcher 按需采用"
       },
       "observed_benefit": "关联前缀中 F0 为 14/15，F-All 为 15/15。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "evidence",
+        "eligible_roles": [
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX18",
+          "PFX19",
+          "PFX21"
+        ]
+      }
     },
     {
       "field_name": "evidence_stage",
@@ -724,7 +833,17 @@
         "projection": "有实质证据阶段差别时按需采用"
       },
       "observed_benefit": "关联前缀中 F0 为 9/9，F-All 为 9/9。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "evidence",
+        "eligible_roles": [
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX19",
+          "PFX21"
+        ]
+      }
     },
     {
       "field_name": "semantic_gaps_and_leads",
@@ -777,7 +896,14 @@
         "projection": "暂缓默认投影，有明确核验需求时按需采用"
       },
       "observed_benefit": "关联前缀中 F0 为 12/12，F-All 为 12/12。关联的对照改变整组，单字段收益及退化尚未隔离。",
-      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。"
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "semantics",
+        "eligible_roles": [],
+        "supplemental_cases": [
+          "PFX17"
+        ]
+      }
     },
     {
       "field_name": "citation_topology",
@@ -803,7 +929,38 @@
         "projection": "暂缓"
       },
       "observed_benefit": "V0.3 登记为后续扩展。",
-      "observed_downside": "本阶段无测量。"
+      "observed_downside": "本阶段无测量。",
+      "production_default": {
+        "projection_group": "reserved",
+        "eligible_roles": [],
+        "supplemental_cases": []
+      }
     }
-  ]
+  ],
+  "study_archive_default_mode": "off",
+  "effective_default_role_projection": {
+    "mode": "status_and_protocol",
+    "planner_fields": [
+      "progress",
+      "search"
+    ],
+    "researcher_fields": [
+      "progress",
+      "search",
+      "evidence"
+    ]
+  },
+  "effective_code_commit": "5da1841ed7f8e45fcc034ff4be933325de93f73b",
+  "closure_experiment": {
+    "design": "closure/study-design.json",
+    "results": "closure/results.jsonl",
+    "c2_c1_paired": {
+      "better": 0,
+      "worse": 0,
+      "tied": 18
+    },
+    "original_study_fingerprint": "452c789395baef7f6b2548d58b2aa52fd6e72c457627950a26fdf2f83a78e112",
+    "supplemental_study_fingerprint": "6b2d9db886753cd3cb73a534215a3a9f1b5daa963f298e10bcd589324141224c",
+    "decision": "保留当前默认角色配置。有来源的语义线索仅按需投影。分组结果未隔离单字段效果。"
+  }
 }

@@ -26,4 +26,4 @@
 
 静态来源含 Planner routes/plan 和 Researcher guided_exploration、native_tool_loop、card_selection。运行时还追加预定 schema、选项、修复反馈和工具观察。启动快照固定输入、模板和配置，typed factory 从快照加载。实际展开请求见 `llm_calls/*.json#request_payload`，超尺寸载荷由 Runtime Debug 的 blob 引用回查。见 `backend/env/prompt_library.py:87–137`、`config/experiment.py:64–162,328–471`、`config/factory.py:589–594`、`core/runtime_artifacts.py:508–628,1270–1286`。
 
-S0 旧回归在隔离网络命名空间中执行，13 模块 **263 通过**。第一次执行因子进程缺 `PYTHONPATH` 失败一项，补齐源码路径后整组通过。运行环境与配置指纹见 [基线清单](baseline-manifest.json)。Phase 1 的 `4e07c2e40:docs/experiments/novelty-p1/handoff-phase2.json` 记录历史查询和读取分歧、请求身份及候选排序缺口，为本阶段维护来源、材料层级和可读前缀提供证据。
+S0 旧回归在隔离网络命名空间中执行，13 模块 **263 通过**。第一次执行因子进程缺 `PYTHONPATH` 失败一项，补齐源码路径后整组通过。运行环境与配置指纹见 [基线清单](baseline-manifest.json)。Phase 1 的 `4e07c2e40` 已发布到 `experiment/novelty-p1`。其交接记录历史查询和读取分歧、请求身份及候选排序缺口，为本阶段维护来源、材料层级和可读前缀提供证据。[Phase 1 交接](https://github.com/RikoNJU/Novelty-Multi-Agent-Framework/blob/4e07c2e40faf160a64624c95608568cc635d1eda/docs/experiments/novelty-p1/handoff-phase2.json)

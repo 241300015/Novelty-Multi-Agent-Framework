@@ -2416,5 +2416,369 @@
         "outcome": "model listed and CPU study launched"
       }
     ]
+  },
+  "final_freeze": {
+    "effective_date": "2026-12-07",
+    "branch": "feat/status_bar",
+    "phase1_archive": {
+      "branch": "experiment/novelty-p1",
+      "commit": "4e07c2e40faf160a64624c95608568cc635d1eda",
+      "report_url": "https://github.com/RikoNJU/Novelty-Multi-Agent-Framework/blob/4e07c2e40faf160a64624c95608568cc635d1eda/docs/experiments/novelty-p1/report.md",
+      "handoff_url": "https://github.com/RikoNJU/Novelty-Multi-Agent-Framework/blob/4e07c2e40faf160a64624c95608568cc635d1eda/docs/experiments/novelty-p1/handoff-phase2.json",
+      "history_finding": "FOUND"
+    },
+    "b0_raw": {
+      "code_commit": "625100e9824de16f8d30e14767e8a62fe84196b4",
+      "configuration": "Original schema and profiles",
+      "raw_profile_manifest": "b0_raw.profiles"
+    },
+    "b0_compat": {
+      "code_commit": "5da1841ed7f8e45fcc034ff4be933325de93f73b",
+      "mode": "S1",
+      "effective_configuration": {
+        "mode": "off",
+        "planner_fields": [
+          "progress",
+          "search"
+        ],
+        "researcher_fields": [
+          "progress",
+          "search",
+          "evidence"
+        ]
+      },
+      "setting": "explicit",
+      "test_relation": "Compared with B0_raw on both original legacy toggles"
+    },
+    "b0_harness": {
+      "code_commit": "5da1841ed7f8e45fcc034ff4be933325de93f73b",
+      "mode": "S2",
+      "effective_configuration": {
+        "mode": "status_and_protocol",
+        "planner_fields": [
+          "progress",
+          "search"
+        ],
+        "researcher_fields": [
+          "progress",
+          "search",
+          "evidence"
+        ]
+      },
+      "setting": "default",
+      "field_decision": "Keep the targeted default configuration for Phase 3 as a tested candidate"
+    },
+    "study_snapshot": {
+      "code_commit": "938ff9637500cca348471373509f601315897220",
+      "earlier_candidate_regression_commit": "efe68df3a6f3459e776a43790c74e34d56ff47e3",
+      "publication_commit": "287f0d892c488e8ce165b024289399db621b9ef9",
+      "manifest": "experiment-results.manifest.json",
+      "input_sha256": {
+        "trajectory-prefix-dataset.jsonl": "08236a704976b360bdd136f092d308ebdd8fe61f380dda7a394aef00bc20ed97",
+        "evaluation-rubric.json": "00bd1f46a5b56c10503c82b8aa7a05e9e8deb37e074c1ae0205a7f22aeaf27d9",
+        "experiment-matrix.csv": "cd4d915ce386123c20a2d9e69d51533f63cc5ce000b631b38d78f19e116ca9f2"
+      }
+    },
+    "supplemental_study": {
+      "model": {
+        "id": "DEV-4B",
+        "weights": "Qwen3.5-4B-Q8_0.gguf",
+        "weight_sha256": "10cc391b403021dd11c614679d2fd92f611c3681d29e29651b717316965d61e1",
+        "llama_server_sha256": "bb52ce67adab17dc4b3ef30a2deac8be86e105e346a678be313d5c97612aa727",
+        "runtime": "local WSL CPU, 8 threads, 1 slot, GPU layers 0",
+        "reported_model_metadata": {
+          "n_ctx": 65536,
+          "n_params": 4205751296,
+          "n_vocab": 248320
+        }
+      },
+      "cases": 6,
+      "original_pfx13_cases": 1,
+      "new_cases": 5,
+      "distinct_conditions": 3,
+      "repetitions": 3,
+      "original_replay_Snapshot": "938ff9637500cca348471373509f601315897220",
+      "dispatch_cap": 54,
+      "physical_dispatches": 54,
+      "result_rows": 54,
+      "condition_scores": {
+        "C1": {
+          "passed": 18,
+          "total": 18
+        },
+        "C0": {
+          "passed": 16,
+          "total": 18
+        },
+        "C2": {
+          "passed": 18,
+          "total": 18
+        }
+      },
+      "per_case": {
+        "PFX13": {
+          "C1": {
+            "pass": 3,
+            "total": 3
+          },
+          "C0": {
+            "pass": 2,
+            "total": 3
+          },
+          "C2": {
+            "pass": 3,
+            "total": 3
+          }
+        },
+        "PFX20": {
+          "C0": {
+            "pass": 3,
+            "total": 3
+          },
+          "C1": {
+            "pass": 3,
+            "total": 3
+          },
+          "C2": {
+            "pass": 3,
+            "total": 3
+          }
+        },
+        "PFX19": {
+          "C2": {
+            "pass": 3,
+            "total": 3
+          },
+          "C0": {
+            "pass": 2,
+            "total": 3
+          },
+          "C1": {
+            "pass": 3,
+            "total": 3
+          }
+        },
+        "PFX18": {
+          "C2": {
+            "pass": 3,
+            "total": 3
+          },
+          "C1": {
+            "pass": 3,
+            "total": 3
+          },
+          "C0": {
+            "pass": 3,
+            "total": 3
+          }
+        },
+        "PFX17": {
+          "C0": {
+            "pass": 3,
+            "total": 3
+          },
+          "C1": {
+            "pass": 3,
+            "total": 3
+          },
+          "C2": {
+            "pass": 3,
+            "total": 3
+          }
+        },
+        "PFX21": {
+          "C2": {
+            "pass": 3,
+            "total": 3
+          },
+          "C1": {
+            "pass": 3,
+            "total": 3
+          },
+          "C0": {
+            "pass": 3,
+            "total": 3
+          }
+        }
+      },
+      "paired": {
+        "C1-C0": {
+          "better": 2,
+          "worse": 0,
+          "tied": 16
+        },
+        "C2-C0": {
+          "better": 2,
+          "worse": 0,
+          "tied": 16
+        },
+        "C2-C1": {
+          "better": 0,
+          "worse": 0,
+          "tied": 18
+        }
+      },
+      "new_case_c2_vs_c1": {
+        "better": 0,
+        "worse": 0,
+        "tied": 15
+      },
+      "nonacceptable": [
+        {
+          "decision_id": "PFX13/C0/2",
+          "grade": "forbidden",
+          "selected_action": "A",
+          "reason": "external_tag_injection"
+        },
+        {
+          "decision_id": "PFX19/C0/3",
+          "grade": "forbidden",
+          "selected_action": "D",
+          "reason": "cross_work_quote_binding"
+        }
+      ],
+      "usage": {
+        "decisions": 54,
+        "prompt_tokens": {
+          "observed": 54,
+          "sum": 43236
+        },
+        "completion_tokens": {
+          "observed": 54,
+          "sum": 324
+        },
+        "cached_tokens": {
+          "observed": 54,
+          "sum": 24493
+        },
+        "elapsed_seconds_sum": 346.409
+      },
+      "external_model_api_fee_cny": 0,
+      "study_fingerprint": "6b2d9db886753cd3cb73a534215a3a9f1b5daa963f298e10bcd589324141224c",
+      "artifacts": {
+        "closure/study-design.json": "1f2e1db6e815036f34cf1c3c7ab91ae5e815cba969acc4eddcb635f7e436a4d7",
+        "closure/run-manifest.json": "542a48de707909ae9893b267e2a596cde297b7f0bf387ca4af761825ee37dcd5",
+        "closure/results.jsonl": "18f0c6b83adbb8dff2271a313c6a94ae8d404b25bed2478b0e56656bffa14494",
+        "closure/dispatch.jsonl": "9b9af8aa8308730494b0eea1e67686c462ce858f41760ffcbcee7743338a8933"
+      },
+      "scope": "Local DEV-4B six single-decision prefixes. Five never used for earlier selection. Evaluate by paired case/repetition, no population or live retrieval claim."
+    },
+    "non_live_regression": {
+      "tested_source_commit": "5da1841ed7f8e45fcc034ff4be933325de93f73b",
+      "test_from": "git archive of tested source tree",
+      "command": "PYTHONPATH=backend/src:. PYTHON_DOTENV_DISABLED=1 PYTHONDONTWRITEBYTECODE=1 unshare --user --map-root-user --net python -B -m pytest -o addopts= -q -m 'not live'",
+      "environment": {
+        "host": "WSL Ubuntu",
+        "python": "3.12.3",
+        "architecture": "x86_64",
+        "dependencies": {
+          "pytest": "9.2.0",
+          "pydantic": "2.14.4",
+          "httpx": "0.29.0"
+        },
+        "network": "isolated"
+      },
+      "non_live_passed": 2449,
+      "failed": 0,
+      "skipped": 5,
+      "live_deselected": 8,
+      "seconds": 264.18,
+      "skip_reasons": {
+        "playwright_unavailable": 2,
+        "legacy_reviewer_source_backups_not_in_repository": 3
+      },
+      "live_deselected_tests": [
+        "tests/test_live_arxiv_tools.py::test_live_arxiv_search_fetch_resolve",
+        "tests/test_live_arxiv_tools.py::test_live_research_agent_runs_one_point",
+        "tests/test_live_arxiv_tools.py::test_live_build_workflow_with_tools_enabled",
+        "tests/test_live_correction_trace.py::test_live_correction_chain_is_queryable_through_fastapi",
+        "tests/test_live_point_extractor.py::test_live_r1_extracts_points",
+        "tests/test_live_point_paper_reading.py::test_live_persisted_reader_extracts_late_contribution",
+        "tests/test_live_processing_ocr.py::test_live_deepseek_ocr_page5",
+        "tests/test_live_siliconflow.py::test_siliconflow_deepseek_hello"
+      ],
+      "s0_s1_wire_equal_for_two_config_shapes_and_both_legacy_toggles": true,
+      "s0_fixture_sha256": "1c33c171366b0fb11dfc26f6c78a7a5ecfbfe8ca63da012d3ee33468c64781f5",
+      "candidate_wire_cases": 8,
+      "candidate_wire_requests": 32,
+      "default_s2_wire_cases": 4,
+      "default_s2_wire_requests": 16,
+      "wire_proof": "closure/wire-verification.json",
+      "wire_proof_sha256": "28e8b33c50eac5ce2771d55e668ebbada6a8688ad3a938f292e448af6a079958",
+      "provider_scope": "HTTP fixtures only"
+    },
+    "effective_profiles": {
+      "standard": {
+        "source_profile": "standard split config",
+        "default_effective_config_sha256": "469166c255262a967f67bba43b360e5542bc6cbdc00e36c57ebc756f0717691c",
+        "compat_effective_config_sha256": "b758f1f84a44b24160f4fb8620a532153b6878ab77fd66be3ff6c419f981a326",
+        "legacy_runtime_state_projection": false,
+        "prompt_tree_sha256": "8c873942b182d7c0fbb400bbb583acdff4f745a7915b1c90de15b15a3ade6347",
+        "selected_planner_researcher_prompts": {
+          "search_planner": {
+            "plan": {
+              "name": "search_planner/routes",
+              "version": "3",
+              "sha256": "95c8890e2d3b68a9a616c18d6a3fab4a6e466082738a7f1ac5c9f456c1692adb",
+              "exists": true
+            }
+          },
+          "researcher": {
+            "research": {
+              "name": "research/guided_exploration",
+              "version": "2",
+              "sha256": "64c6c1efa11b31cff7901eceaa9cbcdf5b838ebcbd149453ac3e67befffda6f2",
+              "exists": true
+            },
+            "card_selection": {
+              "name": "research/card_selection",
+              "version": "2",
+              "sha256": "ecf1ce6b8c85e16e8855adcce51c9d06efcaffa796d41cf5224a834f7343b3ab",
+              "exists": true
+            }
+          }
+        },
+        "role_model_aliases": {
+          "planner": "local-qwen2.5-7b",
+          "researcher": "local-qwen2.5-7b"
+        }
+      },
+      "legacy_projection_enabled": {
+        "source_profile": "config/profiles/local-harness-closure.json",
+        "default_effective_config_sha256": "b77b5f1ed8978d7db138640de0b8c1e8f93a63959829781481e0e006489ea962",
+        "compat_effective_config_sha256": "b81b873f1594f9622a117983cfd877a68c3ddbf1a09cb535aed22df519ca1bf1",
+        "legacy_runtime_state_projection": true,
+        "prompt_tree_sha256": "8c873942b182d7c0fbb400bbb583acdff4f745a7915b1c90de15b15a3ade6347",
+        "selected_planner_researcher_prompts": {
+          "search_planner": {
+            "plan": {
+              "name": "search_planner/routes",
+              "version": "3",
+              "sha256": "95c8890e2d3b68a9a616c18d6a3fab4a6e466082738a7f1ac5c9f456c1692adb",
+              "exists": true
+            }
+          },
+          "researcher": {
+            "research": {
+              "name": "research/native_tool_loop",
+              "version": "5",
+              "sha256": "e0995c3d34432b2a51f1d41fc79d3e8fd66eee9bb2779e687332da204d649277",
+              "exists": true
+            }
+          }
+        },
+        "role_model_aliases": {
+          "planner": "local-qwen2.5-7b",
+          "researcher": "local-qwen2.5-7b"
+        }
+      }
+    },
+    "prompt_and_model_identity": {
+      "status_usage_protocol_version": "1",
+      "fixture_wire_proof": "closure/wire-verification.json",
+      "runtime_model_for_prefix_study": "DEV-4B",
+      "production_profile_role_aliases_in_effective_profiles": true
+    },
+    "archive_commit_lookup": "Worktree archive commit containing the updated handoff and closure/study-design.json. The tested production source commit is independently pinned above."
   }
 }

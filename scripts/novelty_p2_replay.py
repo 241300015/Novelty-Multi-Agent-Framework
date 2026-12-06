@@ -119,7 +119,7 @@ def _normal_search(rows):
     return [row.model_dump(mode="json", exclude={"started_at", "completed_at", "execution_id"}) for row in rows]
 
 
-async def replay(temporary, html, *, legacy_projection, new_projection):
+async def replay(temporary, html, *, legacy_projection, new_projection, harness_status=None):
     provider_requests = []
 
     def provider(request):
@@ -139,7 +139,9 @@ async def replay(temporary, html, *, legacy_projection, new_projection):
     ))
     config = RuntimeDebugConfig(output_root=temporary, archive_root=temporary / "archive")
     settings = {}
-    if new_projection or any(field.name == "harness_status" for field in fields(TaskResearcherConfig)):
+    if harness_status is not None:
+        settings["harness_status"] = harness_status
+    elif new_projection or any(field.name == "harness_status" for field in fields(TaskResearcherConfig)):
         from novelty_agent_framework.schemas.harness_status import HarnessStatusConfig
 
         settings["harness_status"] = HarnessStatusConfig(

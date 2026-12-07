@@ -1,0 +1,42 @@
+.concise-article {
+  width: min(100%, 47rem);
+  margin: clamp(2.25rem, 6vw, 5rem) auto 0;
+  color: var(--ink);
+  font: 1rem/1.85 var(--sans);
+  overflow-wrap: anywhere;
+}
+.concise-heading { padding-bottom: 1.6rem; border-bottom: 1px solid var(--ink); }
+.concise-heading h2 {
+  margin: .5rem 0;
+  font: 600 clamp(1.95rem, 4.4vw, 3.8rem)/1.22 var(--serif);
+  letter-spacing: -.035em;
+}
+.concise-article p { margin: .7rem 0; white-space: pre-line; }
+.concise-article .concise-date, .concise-counts, .concise-translation, .concise-colophon { color: var(--muted); }
+.concise-date, .concise-counts, .concise-colophon, .comparison-scope { font-size: .875rem; }
+.concise-counts span { margin: 0 .6em; color: var(--muted); }
+.concise-article h3 { margin: 2.8rem 0 1rem; font: 600 clamp(1.35rem, 2.4vw, 1.8rem)/1.4 var(--serif); }
+.concise-finding { padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+.finding-index { display: flex; align-items: baseline; gap: .45rem 1rem; flex-wrap: wrap; font-size: .875rem; color: var(--muted); }
+.finding-verdict { padding-left: .6rem; border-left: 3px solid var(--lilac); color: var(--ink); }
+.concise-article h4 { margin: .5rem 0; font-size: 1.12rem; line-height: 1.55; }
+.concise-article summary { cursor: pointer; color: var(--ink); min-height: 44px; padding-block: .55rem; font-weight: 550; }
+.concise-article summary::marker { color: var(--muted); font-size: .8em; }
+.concise-article summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.work-comparison { border-left: 2px solid var(--lilac); padding-left: clamp(.8rem, 2vw, 1.45rem); margin: .6rem 0 1.4rem; }
+.work-comparison h5 { font-size: 1rem; line-height: 1.5; margin: 0 0 .5rem; }
+.work-comparison a, .reference-source { text-decoration-color: #7790ae; text-underline-offset: .23em; }
+.work-comparison a:hover, .reference-source:hover { text-decoration-color: currentColor; }
+.feature-list, .concise-method dl { margin: .75rem 0; }
+.concise-article dt { font-weight: 600; }
+.concise-article dd { margin: 0 0 1rem; white-space: pre-line; }
+.concise-bibliography { list-style: none; padding: 0; }
+.concise-bibliography li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; border-top: 1px solid var(--rule); padding: 1.05rem 0; scroll-margin: 1rem; }
+.concise-bibliography h4 { margin: .1rem 0; }
+.ref-number { font-family: var(--mono); color: var(--muted); }
+.reference-source { display: inline-block; margin-right: 1em; font-size: .88rem; }
+.concise-method { border-block: 1px solid var(--rule); margin: 1.6rem 0; padding: .45rem 0; }
+.concise-method ol, .concise-article ul { padding-left: 1.45rem; }
+.concise-method ol { margin: 0; }
+.concise-method code { font: .92em/1.6 var(--mono); }
+.concise-article .concise-colophon { margin-top: 2rem; padding-top: .75rem; border-top: 1px solid var(--rule); }

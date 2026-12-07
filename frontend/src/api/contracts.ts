@@ -1,5 +1,26 @@
 import { z } from 'zod';
 
+const strings = z.array(z.string());
+const workComparison = z.object({
+  reference_number: z.number().int().positive().nullable(), unlinked_work_id: z.string().nullable(),
+  adoption_note: z.string().nullable(), identity_note: z.string().nullable(), contributions: strings,
+  material_reviews: strings, material_note: z.string().nullable(), relevance: strings,
+  features: z.array(z.object({ feature: z.string(), reported_relation: z.string().nullable(), evidence_refs_verified: z.boolean(), assessment: z.string() })), scope_note: z.string().nullable(),
+});
+export const conciseReportSchema = z.object({
+  schema_version: z.literal(1), title: z.string(), title_en: z.string().nullable(), compiled_on: z.string(),
+  purpose: z.string(), technical_summary: z.string(), scope: z.string(),
+  search: z.object({ sources: strings, terms: strings, planned_queries: strings, metadata_sources: strings, metadata_note: z.string() }),
+  references: z.array(z.object({ number: z.number().int().positive(), title: z.string(), links: strings, contributions: strings })),
+  points: z.array(z.object({
+    number: z.number().int().positive(), claim: z.string(), review_status: z.string().nullable(), incomplete_reason: z.string().nullable(),
+    verdict: z.string().nullable(), verdict_label: z.string(), summary: z.string(), verdict_reason: z.string().nullable(), evidence_note: z.string().nullable(),
+    comparisons: z.array(workComparison),
+  })),
+  comparison_scope: z.string(), limitations: strings, generation_note: z.string(),
+});
+export type ConciseReport = z.infer<typeof conciseReportSchema>;
+
 export const reportResourceSchema = z.object({
   report_resource_id: z.string(), source_run_id: z.string(), source_runtime_id: z.string(),
   source_run_status: z.string(), live_recovery_id: z.string(), assembly_id: z.string(),
@@ -19,7 +40,8 @@ export const snapshotSchema = z.object({
   error: z.union([z.string(), z.object({ code: z.string(), message: z.string(), retryable: z.boolean() })]).nullable(),
   progress: z.object({ stage: z.enum(stages), round: z.number().nullable().optional() }).nullish(),
   result: z.object({ report: z.object({ paper_id: z.string(), conclusions: z.array(conclusion), limitations: z.array(z.string()).default([]), missing_references: z.array(z.string()).default([]), missing_baselines: z.array(z.string()).default([]), citation_issues: z.array(z.string()).default([]) }) }).nullish(),
-  report: z.object({ available_formats: z.array(z.enum(['md', 'pdf'])), preview_url: z.string(), downloads: z.object({ md: z.string().optional(), pdf: z.string().optional() }) }).nullish(),
+  report: z.object({ available_formats: z.array(z.enum(['md', 'pdf'])), preview_url: z.string(), concise_url: z.string().nullish(),
+    has_incomplete_reviews: z.boolean().optional(), downloads: z.object({ md: z.string().optional(), pdf: z.string().optional() }) }).nullish(),
 });
 export type RunSnapshot = z.infer<typeof snapshotSchema>;
 export type Stage = typeof stages[number];

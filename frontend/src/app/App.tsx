@@ -1,61 +1,137 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { BookOpen, Check, RotateCcw } from 'lucide-react';
 import { api, normalizeError } from '../api/client';
-import type { Phase } from '../api/contracts';
 import { UploadView } from '../features/upload/UploadView';
 import { useRun } from '../features/run-progress/useRun';
 import { ProgressView } from '../features/run-progress/ProgressView';
 import { ReportView } from '../features/report/ReportView';
 import { ResourceReportView } from '../features/report/ResourceReportView';
+import { Landing } from '../features/home/Landing';
+import ReferenceView from '../features/reference/ReferenceView';
+import { SiteFooter, SiteHeader, type Section } from './SiteHeader';
+
+const pageTitles: Record<Section, string> = {
+  home: '多智能体论文查新系统', workspace: '查新工作台', example: '示例报告', guide: '使用指南',
+};
+
 export default function App() {
-  const [params, setParams] = useSearchParams(); const id = params.get('run'); const resourceId = params.get('report_resource_id');
-  const [localPhase, setPhase] = useState<Phase>('landing');
+  const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const id = params.get('run');
+  const resourceId = params.get('report_resource_id');
+  const page = params.get('page');
+  const section: Section = id || resourceId || page === 'workspace' ? 'workspace'
+    : page === 'example' || page === 'guide' ? page : 'home';
+  const [lastWorkspace, setLastWorkspace] = useState('?page=workspace');
   const [paper, setPaper] = useState<File | null>(null);
-  const [submitError, setSubmitError] = useState<string | null>(null); const submitting = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submissionUncertain, setSubmissionUncertain] = useState(false);
   const controller = useRef<AbortController | null>(null);
-  const { snapshot, error, reconnecting, retry } = useRun(resourceId ? null : id);
-  const unfinished = snapshot?.result?.report.conclusions.some(c => c.incomplete_reason && c.incomplete_reason !== 'semantic_evidence') ?? false;
-  const phase: Phase = resourceId ? 'previewing' : id ? error ? 'failed' : snapshot?.status === 'succeeded' && params.get('view') === 'report' ? 'previewing' : snapshot?.status ?? 'running' : localPhase;
   const main = useRef<HTMLElement>(null);
-  const celebrated = useRef(new Set<string>());
-  const animateSuccess = !!id && !celebrated.current.has(id);
-  useEffect(() => { if (phase === 'succeeded' && id) celebrated.current.add(id); }, [phase, id]);
-  useEffect(() => { main.current?.focus(); }, [phase]);
+  const { snapshot, error, reconnecting, retry } = useRun(resourceId ? null : id);
+  const run = snapshot?.task_id === id ? snapshot : null;
+  const unfinished = run?.report?.has_incomplete_reviews ?? run?.result?.report.conclusions.some(c => c.incomplete_reason && c.incomplete_reason !== 'semantic_evidence');
+  const readingReport = run?.status === 'succeeded' && params.get('view') === 'report';
+  const status = error ? 'failed' : run?.status;
+
+  useEffect(() => {
+    if (section === 'workspace') setLastWorkspace(location.search);
+    document.title = 'XNovelty · ' + pageTitles[section];
+  }, [section, location.search]);
+
+  useEffect(() => {
+    main.current?.focus({ preventScroll: true });
+    if (!window.location.hash) window.scrollTo(0, 0);
+  }, [section, id, resourceId, readingReport, status]);
+
   useEffect(() => () => controller.current?.abort(), []);
-  const restart = () => { setParams({}); setPhase('editing'); setSubmitError(null); setSubmissionUncertain(false); };
-  const returnHome = () => {
-    controller.current?.abort(); submitting.current = false;
-    setParams({}); setPaper(null); setSubmitError(null); setSubmissionUncertain(false); setPhase('landing');
-  };
-  const submit = async () => {
-    if (!paper || submitting.current || submissionUncertain) return;
-    const requestController = new AbortController();
-    submitting.current = true; setPhase('submitting'); setSubmitError(null); controller.current = requestController;
+
+  function openUpload() {
+    setParams({ page: 'workspace' });
+  }
+
+  function restart() {
+    setPaper(null);
+    setSubmitError(null);
+    setSubmissionUncertain(false);
+    openUpload();
+  }
+
+  async function submit() {
+    if (!paper || controller.current || submissionUncertain) return;
+    const request = new AbortController();
+    controller.current = request;
+    setBusy(true);
+    setSubmitError(null);
     try {
-      const next = await api.createRun(paper, requestController.signal, crypto.randomUUID());
-      if (requestController.signal.aborted) return;
-      setParams({ run: next.task_id }); setPhase('editing'); setPaper(null); setSubmissionUncertain(false);
+      // getRandomValues also works over HTTP on a local network.
+      const submissionId = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+        byte => byte.toString(16).padStart(2, '0')).join('');
+      const next = await api.createRun(paper, request.signal, submissionId);
+      if (request.signal.aborted) return;
+      const target = new URLSearchParams({ run: next.task_id });
+      setPaper(null);
+      setLastWorkspace('?' + target.toString());
+      // A guide or example opened during upload can stay on screen.
+      if (new URLSearchParams(window.location.search).get('page') === 'workspace') setParams(target);
     } catch (cause) {
-      if (!requestController.signal.aborted) {
-        const failure = normalizeError(cause);
-        if (failure.code === 'timeout' || failure.code === 'network') setSubmissionUncertain(true);
-        setSubmitError(failure.code === 'timeout' || failure.code === 'network' ? '未能确认提交结果。任务可能已创建，请联系服务管理员确认后再提交，以免重复。' : failure.message); setPhase('editing');
-      }
-    } finally { submitting.current = false; }
-  };
+      if (request.signal.aborted) return;
+      const failure = normalizeError(cause);
+      const uncertain = failure.code === 'timeout' || failure.code === 'network';
+      setSubmissionUncertain(uncertain);
+      setSubmitError(uncertain ? '未能确认提交结果。任务可能已创建，请联系服务管理员确认后再提交，以免重复。' : failure.message);
+    } finally {
+      controller.current = null;
+      if (!request.signal.aborted) setBusy(false);
+    }
+  }
+
+  function renderWorkspace() {
+    if (resourceId) {
+      return <ResourceReportView key={resourceId} id={resourceId} onClose={() => setParams({})}/>;
+    }
+    if (!id) {
+      return <UploadView paper={paper} references={[]} onFiles={file => {
+        setPaper(file);
+        if (!submissionUncertain) setSubmitError(null);
+      }} onSubmit={() => void submit()} busy={busy} submitBlocked={submissionUncertain} error={submitError}/>;
+    }
+    if (status === 'failed') {
+      return <section className="panel failure">
+        <p className="eyebrow">本次查新未能完成</p>
+        <h1>{error?.status === 404 ? '任务已失效' : '暂时遇到问题'}</h1>
+        <p role="alert">{error?.message ?? '查新运行失败。请检查文件后重新开始，或联系服务管理员。'}</p>
+        <p className="task-id">任务编号 {id}</p>
+        <button className="primary" onClick={restart}><RotateCcw size={18}/>重新开始</button>
+        {error && error.status !== 404 && <button className="text-button" onClick={retry}>重新查询任务</button>}
+      </section>;
+    }
+    if (readingReport && run) {
+      return <ReportView key={id} run={run} onClose={() => setParams({ run: id })}/>;
+    }
+    if (status === 'succeeded') {
+      return <section className="panel completion">
+        <div className="success-mark"><Check size={36}/></div>
+        <p className="eyebrow">本次查新流程已结束</p>
+        <h1>{unfinished ? '部分核验未完成' : '查新完成'}</h1>
+        {unfinished && <p>报告包含未完成的核验，请查看各查新点的原因与证据范围。</p>}
+        <button className="primary" onClick={() => setParams({ run: id, view: 'report' })}><BookOpen size={18}/>查看查新报告</button>
+        <button className="text-button" onClick={restart}>开始新的查新</button>
+      </section>;
+    }
+    return <ProgressView key={id} snapshot={run} reconnecting={reconnecting}/>;
+  }
+
   return <div className="app-shell" onDragOver={e => e.preventDefault()} onDrop={e => e.preventDefault()}>
-    {phase !== 'landing' && <header className="brand">睿文查新</header>}
-    {(phase === 'editing' || phase === 'submitting') && <button type="button" className="page-back" aria-label="返回首页" onClick={returnHome}><ArrowLeft size={18}/><span>返回</span></button>}
-    <main ref={main} tabIndex={-1} className={phase === 'landing' ? 'landing-main' : 'workspace'}>
-      {phase === 'landing' && <section className="landing"><h1>睿文查新</h1><p>上传论文原文，自动完成查新点提取、文献检索和证据核验，<br className="desktop-break"/>生成可追溯的查新报告。</p><button className="primary start" onClick={() => setPhase('editing')}>开始<ArrowRight size={21}/></button></section>}
-      {(phase === 'editing' || phase === 'submitting') && <UploadView paper={paper} references={[]} onFiles={(p) => { setPaper(p); if (!submissionUncertain) setSubmitError(null); }} onSubmit={() => void submit()} busy={phase === 'submitting'} submitBlocked={submissionUncertain} error={submitError}/>}
-      {(phase === 'queued' || phase === 'running') && <ProgressView snapshot={snapshot} reconnecting={reconnecting}/>}
-      {phase === 'succeeded' && <section className="panel completion"><div className={`success-mark ${animateSuccess ? 'animate-success' : ''}`}><Check size={40}/></div><p className="eyebrow">本次查新流程已结束</p><h1>{unfinished ? '部分核验未完成' : '查新完成'}</h1>{unfinished && <p>报告包含未完成的核验，请查看各查新点的原因与证据范围。</p>}<button className="primary" onClick={() => setParams({ run: id!, view: 'report' })}>查看查新报告<ArrowRight size={18}/></button><button className="text-button" onClick={restart}>开始新的查新</button></section>}
-      {phase === 'previewing' && snapshot && <ReportView run={snapshot} onClose={() => setParams({ run: id! })}/>}
-      {resourceId && <ResourceReportView id={resourceId} onClose={returnHome}/>}
-      {phase === 'failed' && <section className="panel failure"><p className="eyebrow">本次查新未能完成</p><h1>{error?.status === 404 ? '任务已失效' : '暂时遇到问题'}</h1><p role="alert">{error?.message ?? '查新运行失败。请检查文件后重新开始，或联系服务管理员。'}</p><p className="task-id">任务编号 {id}</p><button className="primary" onClick={restart}>重新开始<RotateCcw size={18}/></button>{error && error.status !== 404 && <button className="text-button" onClick={retry}>重新查询任务</button>}</section>}
+    <a className="skip-link" href="#content">跳至主要内容</a>
+    {section !== 'home' && <SiteHeader section={section} workspaceLink={lastWorkspace}/>}
+    <main ref={main} id="content" tabIndex={-1} className={section === 'workspace' ? 'workspace' : section === 'home' ? 'home-main' : 'reference-main'}>
+      {section === 'home' && <Landing onStart={openUpload} workspaceLink={lastWorkspace}/>}
+      {(section === 'example' || section === 'guide') && <ReferenceView mode={section} onStart={openUpload}/>}
+      {section === 'workspace' && renderWorkspace()}
     </main>
+    {section !== 'home' && <SiteFooter/>}
   </div>;
 }

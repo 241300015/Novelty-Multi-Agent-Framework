@@ -1,0 +1,90 @@
+[
+  {
+    "json_schema": {
+      "$defs": {
+        "ConclusionNarrativeDraft": {
+          "additionalProperties": false,
+          "description": "Model-owned prose and card grouping, without Reviewer authority fields.",
+          "properties": {
+            "counter_card_ids": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 24,
+              "title": "Counter Card Ids",
+              "type": "array"
+            },
+            "novelty_point_id": {
+              "minLength": 1,
+              "title": "Novelty Point Id",
+              "type": "string"
+            },
+            "summary": {
+              "maxLength": 600,
+              "minLength": 1,
+              "title": "Summary",
+              "type": "string"
+            },
+            "supporting_card_ids": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 24,
+              "title": "Supporting Card Ids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "novelty_point_id",
+            "summary"
+          ],
+          "title": "ConclusionNarrativeDraft",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The complete model output contract for report synthesis.",
+      "properties": {
+        "conclusions": {
+          "items": {
+            "$ref": "#/$defs/ConclusionNarrativeDraft"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Conclusions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "conclusions"
+      ],
+      "title": "ReportNarrativeDraft",
+      "type": "object"
+    },
+    "messages": [
+      {
+        "content": "<role>\nEdit the language of the novelty assessment report. The Reviewer is the ONLY source of novelty adjudication. The program deterministically assembles the verdict, reason, confidence, relevant papers, verified Evidence, feature comparisons, and reasons for incomplete work from the Reviewer output.\n</role>\n\n<task>\n- Return ONLY ReportNarrativeDraft with a short synthesis per Novelty Point, a supporting/counter grouping of authorized EvidenceCard IDs, and limited wording-level limitations.\n- summary is the preferred body text for the report's novelty conclusion. It MUST read as a coherent synthesis for readers. MUST NOT restate fields one by one, list cards, or summarize execution status.\n- For each summary, explain what the literature covers, which similarities and differences are supported, and what the combined Evidence supports. Consolidate repeated comparisons and retain only technical material that affects the conclusion. You MAY refer to paper titles in the input. MUST NOT invent papers or identifiers.\n- If the Reviewer reached a verdict, match verdict and verdict_reason. MUST NOT present partial novelty as full novelty. If review is unfinished or Evidence is insufficient, you MAY summarize known papers and limited comparisons and explain that novelty cannot yet be adjudicated. MUST NOT present unknown Technical Features as confirmed differences.\n- Report ONLY supported judgments and necessary research limitations. MUST NOT mention tool calls, follow-up counts, budgets, error codes, Gates, check records, internal IDs, or execution traces in the synthesis. With usable material, SHOULD include substantive synthesis instead of a stock verification-status sentence. Without usable support, explain the limitation briefly and MUST NOT invent comparisons.\n- For unfinished points, MUST NOT claim a verdict or zero hits. Without search execution facts, MUST NOT infer source coverage or zero hits. If only a rejected card ID is provided, MUST NOT invent why it was rejected.\n- If neither valid Evidence nor verified Evidence exists, say ONLY that Evidence is insufficient and novelty cannot be determined. MUST NOT claim that the literature omits the technique, that no research exists, or that missing material proves a technical difference.\n</task>\n\n<constraints>\n- Use Simplified Chinese for summary, explanations, and limitations even if the search scope, paper, or Evidence is in English. Preserve paper titles and proper names in their original language. Preserve JSON field names, enum values, and IDs in schema format. MUST NOT translate or rewrite original quotations used for Evidence verification.\n- Cover every supplied Novelty Point exactly once. MUST NOT add, omit, or repeat IDs. Use each EvidenceCard ONLY for its own point.\n- MUST NOT output paper_id, review_status, verdict, verdict_reason, confidence, highly_relevant_works, review_evidence, feature_comparisons, incomplete_reason, original quote, source identity, or a full NoveltyReport.\n- MUST NOT fabricate papers, DOI values, URLs, Evidence locations, or technical conclusions.\n</constraints>\n\n<output>\nReturn a complete JSON object that strictly matches the draft schema, with no extra fields.\n</output>\n\n<response_language>\nUse Simplified Chinese for generated summaries, descriptions of contributions, comparisons, reasons for judgments, explanations, and user-facing prose, even when the search scope, the Query Paper, or ResearchTask.language is English.\nKeep search terms and expressions in the language required by the Research Task. Preserve paper titles, authors, proper names, URLs, DOI values, original quotations, and exact_quote. MUST NOT translate or rewrite quotations.\nPreserve the contract formats for JSON field names, enum values, IDs, tool names, option labels, and fields that explicitly require English, such as claim_en.\n</response_language>",
+        "role": "system"
+      },
+      {
+        "content": "<task>\nUse the following trusted inputs to prepare a brief ReportNarrativeDraft. Each summary MUST be at most 600 Chinese characters, with at most 12 limitations. Supply wording only. The program binds authoritative facts.\n</task>\n\n<query_paper>\n{\"paper_id\": \"synthetic-coordinator\", \"title\": \"双语样例 Synthetic title\", \"abstract\": \"合成原文。\", \"english_abstract\": \"\", \"claimed_contributions\": [], \"keywords_zh\": [], \"keywords_en\": []}\n</query_paper>\n\n<novelty_brief>\n{\"paper_summary\": \"摘要\", \"research_problem\": \"测试论文\", \"novelty_points\": [{\"point_id\": \"NP-1\", \"claim\": \"claim\", \"claim_en\": \"claim_en\", \"technical_features\": [], \"technical_features_en\": [], \"source_locations\": []}], \"keywords_zh\": [], \"keywords_en\": [], \"research_tasks\": []}\n</novelty_brief>\n\n<valid_evidence>\n[]\n</valid_evidence>\n\n<reviewer_verdicts>\nUse these to understand the verdicts. MUST NOT copy them as output fields.\n[{\"novelty_point_id\": \"NP-1\", \"status\": \"reviewed\", \"verdict\": \"partially_novel\", \"verdict_reason\": \"存在已知重合，但完整组合仍有差异。\", \"confidence\": 0.8, \"highly_relevant_works\": [], \"supplement_request\": null, \"read_citations\": [], \"review_evidence\": [], \"feature_comparisons\": [], \"incomplete_reason\": null, \"execution_issues\": [], \"reader_observations\": [], \"summary_harness_state\": {}, \"report_disposition\": null}]\n</reviewer_verdicts>\n\n<rejected_evidence>\n[]\n</rejected_evidence>\n\n<final_evidence_shortfalls>\n[]\n</final_evidence_shortfalls>\n\n<output_schema>\n{\"$defs\": {\"ConclusionNarrativeDraft\": {\"additionalProperties\": false, \"description\": \"Model-owned prose and card grouping, without Reviewer authority fields.\", \"properties\": {\"novelty_point_id\": {\"minLength\": 1, \"title\": \"Novelty Point Id\", \"type\": \"string\"}, \"summary\": {\"maxLength\": 600, \"minLength\": 1, \"title\": \"Summary\", \"type\": \"string\"}, \"supporting_card_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 24, \"title\": \"Supporting Card Ids\", \"type\": \"array\"}, \"counter_card_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 24, \"title\": \"Counter Card Ids\", \"type\": \"array\"}}, \"required\": [\"novelty_point_id\", \"summary\"], \"title\": \"ConclusionNarrativeDraft\", \"type\": \"object\"}}, \"additionalProperties\": false, \"description\": \"The complete model output contract for report synthesis.\", \"properties\": {\"conclusions\": {\"items\": {\"$ref\": \"#/$defs/ConclusionNarrativeDraft\"}, \"maxItems\": 32, \"minItems\": 1, \"title\": \"Conclusions\", \"type\": \"array\"}, \"limitations\": {\"items\": {\"maxLength\": 400, \"minLength\": 1, \"type\": \"string\"}, \"maxItems\": 12, \"title\": \"Limitations\", \"type\": \"array\"}}, \"required\": [\"conclusions\"], \"title\": \"ReportNarrativeDraft\", \"type\": \"object\"}\n</output_schema>",
+        "role": "user"
+      }
+    ],
+    "model": "snapshot",
+    "response_format": {
+      "type": "json_object"
+    },
+    "temperature": 0.2
+  }
+]

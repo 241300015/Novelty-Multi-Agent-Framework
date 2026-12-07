@@ -50,7 +50,7 @@ Reference for configuration precedence, model adapters (local Qwen / DeepSeek / 
 
 ```bash
 # 1. Full offline regression (must pass before finishing backend work)
-pytest -m "not live"
+PYTHONPATH=backend/src pytest -m "not live"
 
 # 2. Focused suites by area
 pytest tests/test_independent_search_routes.py tests/test_search_planner.py

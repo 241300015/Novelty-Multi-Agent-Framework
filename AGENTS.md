@@ -75,7 +75,7 @@ Run in the `Novelty` Conda environment from repo root:
 
 ```bash
 # Full offline regression suite (default gate before finishing any backend change)
-pytest -m "not live"
+PYTHONPATH=backend/src pytest -m "not live"
 
 # Targeted API / workflow checks
 pytest tests/test_api.py tests/test_workflow.py tests/test_workflow_reviewer.py

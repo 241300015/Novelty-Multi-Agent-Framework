@@ -15,7 +15,7 @@ Source-of-truth index for cross-module contracts on `experiment/agent-refactor`.
 - Schemas: `schemas/materials.py`, `schemas/reader.py`; implementation: `material_store.py`, `tools/reader.py`, `tools/reference_reader.py`, `tools/material_reader.py`.
 - Supports compound/nested candidate addresses and pagination (`artifact_id` + `namespace` across `references` and `subject_references`); mixed Reader arguments are rejected with explicit nested-address guidance.
 - Existing observations are reused only when original permissions and parameters re-match.
-- Archived payload example: [docs/archive/provider-reader-interface-v1.example.json](../archive/provider-reader-interface-v1.example.json).
+- Test-enforced v1 JSON fixture (do not move): [docs/provider-reader-interface-v1.example.json](../provider-reader-interface-v1.example.json).
 
 ## 3. Validator Metadata, Publication Timing & Author Names
 
@@ -27,6 +27,7 @@ Source-of-truth index for cross-module contracts on `experiment/agent-refactor`.
 ## 4. Failure Codes & Recovery Rules
 
 - Single source of truth: `core/errors.py`, `core/failure_classification.py`, `schemas/failures.py`.
+- Test-enforced catalog (do not move): [docs/error-and-supplement-codes.md](../error-and-supplement-codes.md).
 - Never mask provider HTTP/network failures (`FAILED` / `PROVIDER_FAILED`) as `ZERO_RESULT`.
 - Pre-transport local validation/admission failures are recorded without consuming an API call allowance.
 - Context-length rejections, schema/format errors, and budget exhaustion never trigger paid cloud model fallback.

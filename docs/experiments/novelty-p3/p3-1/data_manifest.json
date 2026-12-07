@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "task": "NOVELTY-P3-1C",
+  "task_spec_version": "V1.1",
+  "acceptance_date_asia_shanghai": "2026-12-07",
+  "gate_2": "passed",
+  "checks": {
+    "P3-1C-A01": "passed",
+    "P3-1C-A02": "passed",
+    "P3-1C-A03": "passed",
+    "P3-1C-A04": "passed"
+  },
+  "storage": {
+    "root_env": "NOVELTY_DATA_ROOT",
+    "wsl_download_root_hint": "~/download",
+    "data_root_relative_to_download_root": "novelty",
+    "path_kind": "relative to NOVELTY_DATA_ROOT",
+    "index_filesystem": "ext4 on WSL2",
+    "storage_outside_git": true,
+    "owner_only_subtrees": [
+      "openreview",
+      "manifests"
+    ]
+  },
+  "tools": {
+    "os": "Ubuntu 24.04.4 LTS WSL2",
+    "python": "3.12.3",
+    "sqlite": "3.45.1",
+    "openreview_py": "2.10.0",
+    "pypdf_inspection": "7.3.0"
+  },
+  "arxiv": {
+    "dataset": "https://www.kaggle.com/datasets/Cornell-University/arxiv",
+    "version_page": "https://www.kaggle.com/datasets/Cornell-University/arxiv/versions/315",
+    "download_url": "https://www.kaggle.com/api/v1/datasets/download/Cornell-University/arxiv?datasetVersionNumber=315",
+    "dataset_version": 315,
+    "retrieved_at_utc": "2026-12-07T06:02:27.460981+00:00",
+    "archive_path": "arxiv/raw/kaggle-arxiv-v315.zip",
+    "archive_bytes": 1914064983,
+    "archive_sha256": "6121c3977b5c320a2b2e1a18db2688bff4c0ac7bbb755933236e12eb95298c8d",
+    "metadata_member": "arxiv-metadata-oai-snapshot.json",
+    "metadata_path": "arxiv/metadata/kaggle-arxiv-v315.jsonl",
+    "metadata_bytes": 5776821150,
+    "metadata_sha256": "d694ac56624d0bf161de0f3af1abfacc4f45d7d7470da88af2cf0c2fb0814d2a",
+    "metadata_license": "CC0-1.0",
+    "published_last_updated_utc": "2026-12-05T20:13:40.73Z",
+    "version_metadata_source": "https://www.kaggle.com/api/v1/datasets/list?search=arxiv",
+    "storage_generation": "1796502205474627",
+    "provider_archive_crc32c_base64": "fFx/bA==",
+    "provider_crc32c_verified": true,
+    "zip_member_crc_verified_on_extraction": true,
+    "scope": "complete Kaggle v315 metadata snapshot without category or date filtering"
+  },
+  "fts5": {
+    "dataset_version": 315,
+    "metadata_sha256": "d694ac56624d0bf161de0f3af1abfacc4f45d7d7470da88af2cf0c2fb0814d2a",
+    "fields": {
+      "category_records": 127170,
+      "category_records_skipped": 16,
+      "indexed_records": 127154,
+      "invalid_version_history": 1454,
+      "lines": 3283256,
+      "missing_or_blank_doi": 1932360,
+      "nonchronological_version_dates": 48,
+      "nonconsecutive_version_labels": 1406,
+      "parsed_objects": 3283256,
+      "present_doi": 1350896
+    },
+    "category": "cs.CL",
+    "sqlite_version": "3.45.1",
+    "index_path": "arxiv/index/kaggle-arxiv-v315-cs.CL.sqlite3",
+    "index_bytes": 309907456,
+    "index_sha256": "2fb7343f0a28b05db7e1e819c71a0fdcb45ec6d4455c9bf49be7bde2bdb660a2",
+    "timing": {
+      "snapshot_scan_and_load_seconds": 53.859678532000544,
+      "fts_rebuild_check_and_commit_seconds": 5.826201362000575,
+      "audit_and_build_seconds": 59.6858816870008
+    },
+    "cutoff_utc_day_exclusive": "2024-09-27",
+    "order": [
+      "v1_utc_day DESC",
+      "arxiv_id BINARY ASC"
+    ],
+    "tokenizer": "unicode61",
+    "fts_columns": [
+      "title",
+      "abstract"
+    ],
+    "version_risk": {
+      "date_eligible": 69670,
+      "last_version_after_cutoff": 5211,
+      "last_version_on_cutoff_day": 35,
+      "record_updated_on_or_after_cutoff": 6114
+    },
+    "warm_repeats_per_query": 25,
+    "queries": {
+      "phrase": {
+        "match": "\"retrieval augmented generation\"",
+        "qualified_matches": 565,
+        "top_k": 8,
+        "top_ids": [
+          "2409.17648",
+          "2409.18164",
+          "2409.15699",
+          "2409.15815",
+          "2409.16146",
+          "2409.19019",
+          "2409.14924",
+          "2409.15076"
+        ],
+        "equal_cutoff_probe_utc_day": "2024-09-26",
+        "excluded_matching_rows_on_that_day": 2,
+        "latency_ms": {
+          "median": 5.943884,
+          "p95": 6.64297
+        }
+      },
+      "boolean_concepts": {
+        "match": "(\"retrieval augmented generation\" OR RAG) AND (\"large language model\" OR \"large language models\")",
+        "qualified_matches": 464,
+        "top_k": 8,
+        "top_ids": [
+          "2409.17648",
+          "2409.18164",
+          "2409.16605",
+          "2409.15699",
+          "2409.15815",
+          "2409.16146",
+          "2409.14924",
+          "2409.15076"
+        ],
+        "equal_cutoff_probe_utc_day": "2024-09-26",
+        "excluded_matching_rows_on_that_day": 2,
+        "latency_ms": {
+          "median": 8.827862,
+          "p95": 9.451806
+        }
+      }
+    }
+  },
+  "openreview": {
+    "api_sources": [
+      "https://api.openreview.net",
+      "https://api2.openreview.net"
+    ],
+    "license_source": "https://openreview.net/legal/terms",
+    "candidate_order": [
+      "fB0hRu9GZUS",
+      "HklBjCEKvH",
+      "hFCUPkSSRE"
+    ],
+    "candidates": [
+      {
+        "api_version": 1,
+        "forum_id": "fB0hRu9GZUS",
+        "source": "https://openreview.net/forum?id=fB0hRu9GZUS",
+        "retrieved_at_utc": "2026-12-07T06:10:44.082783+00:00",
+        "title": "Generate rather than Retrieve: Large Language Models are Strong Context Generators",
+        "counts": {
+          "decision": 1,
+          "author_reply": 16,
+          "other_comment": 2,
+          "review": 4
+        },
+        "public_replies": 23,
+        "absent_record_types": [
+          "meta_review"
+        ],
+        "discussion_threshold_met": true,
+        "license": {
+          "terms": "https://openreview.net/legal/terms",
+          "metadata": "CC0-1.0 within the scope of the Terms",
+          "comments": "CC-BY-4.0 within the scope of the Terms; retain source and signatures",
+          "current_article": null,
+          "initial_pdf": null
+        },
+        "initial_pdf": {
+          "path": "openreview/submissions/fB0hRu9GZUS-VPkXvSt1he.pdf",
+          "sha256": "9d74164a7c3eca7d5c9a06c9f4503a8b32579022dc5dec3ea63e60afd9631682",
+          "bytes": 555776,
+          "revision_id": "VPkXvSt1he",
+          "revision_type": "reference",
+          "invitation": "ICLR.cc/2023/Conference/-/Blind_Submission",
+          "forum_tcdate_ms": 1663849906577,
+          "revision_tcdate_ms": 1663273281449,
+          "revision_time_utc": "2022-09-15T20:21:21.449000+00:00",
+          "api_source": "https://api.openreview.net/references/pdf?id=VPkXvSt1he",
+          "matches_current_pdf_field": false
+        },
+        "discussion": {
+          "path": "openreview/discussions/fB0hRu9GZUS.json",
+          "sha256": "0b49131aba994ebee76bc62d8690ddd76edd1c36e0ea2f80c09b0ad3b3bc8a36",
+          "bytes": 103445
+        },
+        "role": "primary",
+        "pdf_pages": 22
+      },
+      {
+        "api_version": 1,
+        "forum_id": "HklBjCEKvH",
+        "source": "https://openreview.net/forum?id=HklBjCEKvH",
+        "retrieved_at_utc": "2026-12-07T06:10:47.300697+00:00",
+        "title": "Generalization through Memorization: Nearest Neighbor Language Models",
+        "counts": {
+          "other_comment": 6,
+          "decision": 1,
+          "author_reply": 8,
+          "review": 3
+        },
+        "public_replies": 18,
+        "absent_record_types": [
+          "meta_review"
+        ],
+        "discussion_threshold_met": true,
+        "license": {
+          "terms": "https://openreview.net/legal/terms",
+          "metadata": "CC0-1.0 within the scope of the Terms",
+          "comments": "CC-BY-4.0 within the scope of the Terms; retain source and signatures",
+          "current_article": null,
+          "initial_pdf": null
+        },
+        "initial_pdf": {
+          "path": "openreview/submissions/HklBjCEKvH-HyDT-YOPH.pdf",
+          "sha256": "10f2ec4311d9ff863a6c34bdd05c8a08259b006ed3c6b98c55b16a202338f40a",
+          "bytes": 335116,
+          "revision_id": "HyDT-YOPH",
+          "revision_type": "reference",
+          "invitation": "ICLR.cc/2020/Conference/-/Blind_Submission",
+          "forum_tcdate_ms": 1569439389110,
+          "revision_tcdate_ms": 1569391038647,
+          "revision_time_utc": "2019-09-25T05:57:18.647000+00:00",
+          "api_source": "https://api.openreview.net/references/pdf?id=HyDT-YOPH",
+          "matches_current_pdf_field": false
+        },
+        "discussion": {
+          "path": "openreview/discussions/HklBjCEKvH.json",
+          "sha256": "5a8e72b834f2663db3f1f30d29cb17b26fa0d49e507b35160292047e1ce042b8",
+          "bytes": 42518
+        },
+        "role": "alternate",
+        "pdf_pages": 12
+      },
+      {
+        "api_version": 1,
+        "forum_id": "hFCUPkSSRE",
+        "source": "https://openreview.net/forum?id=hFCUPkSSRE",
+        "retrieved_at_utc": "2026-12-07T06:10:50.117283+00:00",
+        "title": "Internet-augmented language models through few-shot prompting for open-domain question answering",
+        "counts": {
+          "decision": 1,
+          "other_comment": 2,
+          "author_reply": 5,
+          "review": 4
+        },
+        "public_replies": 12,
+        "absent_record_types": [
+          "meta_review"
+        ],
+        "discussion_threshold_met": true,
+        "license": {
+          "terms": "https://openreview.net/legal/terms",
+          "metadata": "CC0-1.0 within the scope of the Terms",
+          "comments": "CC-BY-4.0 within the scope of the Terms; retain source and signatures",
+          "current_article": null,
+          "initial_pdf": null
+        },
+        "initial_pdf": {
+          "path": "openreview/submissions/hFCUPkSSRE-bSkr2MsBx.pdf",
+          "sha256": "4d4ca5091f1a2c2b31cc3eb2d8f178627607ff371765cb61735f2e3f0aa99cc3",
+          "bytes": 697317,
+          "revision_id": "bSkr2MsBx",
+          "revision_type": "reference",
+          "invitation": "ICLR.cc/2023/Conference/-/Blind_Submission",
+          "forum_tcdate_ms": 1663850331572,
+          "revision_tcdate_ms": 1664398445867,
+          "revision_time_utc": "2022-09-28T20:54:05.867000+00:00",
+          "api_source": "https://api.openreview.net/references/pdf?id=bSkr2MsBx",
+          "matches_current_pdf_field": true
+        },
+        "discussion": {
+          "path": "openreview/discussions/hFCUPkSSRE.json",
+          "sha256": "4ad982853c48a47c8f626f6c6ce0d00e68da5d9a4736ca7eb7872fd3b8ecd6ac",
+          "bytes": 47840
+        },
+        "role": "alternate",
+        "pdf_pages": 24
+      }
+    ],
+    "excluded_after_screening": [
+      {
+        "api_version": 1,
+        "forum_id": "WE_vluYUL-X",
+        "source": "https://openreview.net/forum?id=WE_vluYUL-X",
+        "retrieved_at_utc": "2026-12-07T06:10:40.001069+00:00",
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "counts": {
+          "decision": 1,
+          "review": 3
+        },
+        "public_replies": 4,
+        "absent_record_types": [
+          "author_reply",
+          "meta_review",
+          "other_comment"
+        ],
+        "discussion_threshold_met": false,
+        "license": {
+          "terms": "https://openreview.net/legal/terms",
+          "metadata": "CC0-1.0 within the scope of the Terms",
+          "comments": "CC-BY-4.0 within the scope of the Terms; retain source and signatures",
+          "current_article": null,
+          "initial_pdf": null
+        },
+        "initial_pdf": {
+          "path": "openreview/submissions/WE_vluYUL-X-vmSHHELHHr.pdf",
+          "sha256": "ec0818f4fd7238dd1b32499093991242a4d3105714a82f6b812986b678bc0f84",
+          "bytes": 363092,
+          "revision_id": "vmSHHELHHr",
+          "revision_type": "reference",
+          "invitation": "ICLR.cc/2023/Conference/-/Blind_Submission",
+          "forum_tcdate_ms": 1663850394097,
+          "revision_tcdate_ms": 1664426744496,
+          "revision_time_utc": "2022-09-29T04:45:44.496000+00:00",
+          "api_source": "https://api.openreview.net/references/pdf?id=vmSHHELHHr",
+          "matches_current_pdf_field": false
+        },
+        "discussion": {
+          "path": "openreview/discussions/WE_vluYUL-X.json",
+          "sha256": "a1c4a30884b7fb7c4bac186bab45422e7626b7f0a7c3ed5dd660500b45ed73eb",
+          "bytes": 25579
+        },
+        "exclusion": "public discussion threshold not met"
+      },
+      {
+        "forum_id": "oU3tpaR8fm",
+        "source": "https://openreview.net/forum?id=oU3tpaR8fm",
+        "retrieved_at_utc": "2026-12-07T06:06:15.634301+00:00",
+        "title": "Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in RAG",
+        "counts": {
+          "decision": 1,
+          "meta_review": 1,
+          "author_reply": 22,
+          "other_comment": 7,
+          "review": 4
+        },
+        "public_replies": 35,
+        "absent_record_types": [],
+        "discussion_threshold_met": true,
+        "license": {
+          "terms": "https://openreview.net/legal/terms",
+          "metadata": "CC0-1.0 within the scope of the Terms",
+          "comments": "CC-BY-4.0 within the scope of the Terms; retain source and signatures",
+          "current_article": "CC BY 4.0",
+          "initial_pdf": null
+        },
+        "initial_pdf_issue": "No pre-deadline Submission or Full_Submission edit carrying a PDF",
+        "discussion": {
+          "path": "openreview/discussions/oU3tpaR8fm.json",
+          "sha256": "ae87e29c4a614947c98046c430a9ae5698801c157a08ae390f384676e85c6bd0",
+          "bytes": 120822
+        },
+        "exclusion": "no verifiable initial PDF exposed via public API v2 edits"
+      },
+      {
+        "forum_id": "nrvoWOWcyg",
+        "source": "https://openreview.net/forum?id=nrvoWOWcyg",
+        "retrieved_at_utc": "2026-12-07T06:06:18.271355+00:00",
+        "title": "Chunk-Distilled Language Modeling",
+        "counts": {
+          "decision": 1,
+          "meta_review": 1,
+          "author_reply": 31,
+          "other_comment": 6,
+          "review": 4
+        },
+        "public_replies": 43,
+        "absent_record_types": [],
+        "discussion_threshold_met": true,
+        "license": {
+          "terms": "https://openreview.net/legal/terms",
+          "metadata": "CC0-1.0 within the scope of the Terms",
+          "comments": "CC-BY-4.0 within the scope of the Terms; retain source and signatures",
+          "current_article": "CC BY 4.0",
+          "initial_pdf": null
+        },
+        "initial_pdf_issue": "No pre-deadline Submission or Full_Submission edit carrying a PDF",
+        "discussion": {
+          "path": "openreview/discussions/nrvoWOWcyg.json",
+          "sha256": "5df3b4b293de168fa10d9fc1dcdd382b987d9343f770427cfa6d744a62d57196",
+          "bytes": 120703
+        },
+        "exclusion": "no verifiable initial PDF exposed via public API v2 edits"
+      },
+      {
+        "forum_id": "Jjr2Odj8DJ",
+        "source": "https://openreview.net/forum?id=Jjr2Odj8DJ",
+        "retrieved_at_utc": "2026-12-07T06:06:20.246096+00:00",
+        "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+        "counts": {
+          "decision": 1,
+          "meta_review": 1,
+          "author_reply": 16,
+          "other_comment": 7,
+          "review": 4
+        },
+        "public_replies": 29,
+        "absent_record_types": [],
+        "discussion_threshold_met": true,
+        "license": {
+          "terms": "https://openreview.net/legal/terms",
+          "metadata": "CC0-1.0 within the scope of the Terms",
+          "comments": "CC-BY-4.0 within the scope of the Terms; retain source and signatures",
+          "current_article": "CC BY 4.0",
+          "initial_pdf": null
+        },
+        "initial_pdf_issue": "No pre-deadline Submission or Full_Submission edit carrying a PDF",
+        "discussion": {
+          "path": "openreview/discussions/Jjr2Odj8DJ.json",
+          "sha256": "5ce3f4e6ef8505bb44f42b30ea7a5e3eed485f80fa6e84d660ad5107cdf60f12",
+          "bytes": 105295
+        },
+        "exclusion": "no verifiable initial PDF exposed via public API v2 edits"
+      }
+    ],
+    "primary_candidate_utc_day_probe": {
+      "cutoff_day_exclusive": "2022-09-15",
+      "phrase_matches": 11,
+      "boolean_concepts_matches": 0
+    },
+    "local_index_receipts": [
+      "manifests/openreview-v1-candidates.json",
+      "manifests/openreview-v2-candidates.json"
+    ],
+    "access_contract": {
+      "local_mode_directories": "0700",
+      "local_mode_materials": "0600",
+      "production_agent_mount": "explicit evaluation input files and approved search data only",
+      "scorer_mount": "independent OS user or container with evaluation references",
+      "agent_tool_access_verification": "required when the Runner is implemented"
+    }
+  }
+}

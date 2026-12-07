@@ -24,3 +24,29 @@
 - 盲评的技术特征、三路线目的、覆盖和结论以语义而非措辞匹配。关注高层方法或目标遗漏、程度变化及实质结论反转。结论未知、证据不足和阶段失败不能按肯定或否定比较。
 - P1 对 P3 以相同 PDF 为运行配对记录完成率、逐阶段缺失、证据、成本与材料覆盖。报告全量计划分母、可比较的合法终态分母以及仅含部分结果的分析。模型部署差异和同期检索变化分别记录。
 - 公开数据只导出结构、稳定 ID、范围/哈希和评判标签。原文片段、报告原文、私有端点和提示审阅材料留在 WSL 运行产物目录。工具仅离线读取冻结的运行收据。
+
+## 离线复算
+
+从实验工作树执行以下命令。评价脚本只读取已经有 `terminal.json` 的物理运行。
+
+```bash
+publication=docs/experiments/cross-domain-generalization
+private=outputs/cross-domain/evaluation-private
+python3 -m scripts.cross_domain.evidence_audit \
+  --runs outputs/cross-domain --private "$private" --publication "$publication" \
+  --targets "$publication/evaluator-target-identities.json"
+python3 -m scripts.cross_domain.stability \
+  --runs "$private/evidence-runs.private.jsonl" --output "$publication/stability.json"
+```
+
+独立语义判断用 JSONL，行字段为 `key`、`label`、可选 `rationale`。从私有的 `masked-claims.private.jsonl` 取证，随后用 `--decisions` 加入判断结果重算。重复稳定性盲评从 `masked-stability-pairs.private.jsonl` 取样，评完再用私有 `stability-pair-decode.private.jsonl` 恢复左右运行编号。评价维度为 `novelty_features`、`route_purposes`、`technical_coverage`、`conclusion`。判断等级为 `aligned`、`minor_difference`、`material_difference`、`reversal`、`not_assessable`。
+
+复算表区分同一正式检索工具输入及其记录结果的差别。请求参数或真实返回体缺失时，对照边界为原生 `SearchExecution` 的编译查询和排序记录。由此能识别相同工具输入下的变化，HTTP 载荷差异须有相应收据才能确认。证据完整度的数值区分已发现的下界、全量独立复核和无最终报告。
+
+本轮按终态到达顺序收取报告，结构审计覆盖全部已归档引文。独立语义复核先取特征比较、保留理由、结论理由与正式摘要，再取其余已采纳卡片陈述，最后取其他诊断项。同一优先级以盲评键的十六进制数值升序。前两份已经分发全量盲评的报告保留原有批次，后续报告采用上述预先登记的入队顺序。若达到数据汇总时仍未全量评阅，公开各档的已评项数和待评项数，及相关结论的下界。评阅员只需访问对应盲评包。此前有会话背景的评阅与独立启动的盲评分别记录。
+
+技术特征分别报告完整支持、部分支持及有原文依据的反向比较。经独立评阅成立的作品保留理由和可追溯版本另列；日期未判定时可用于衡量检索相关性，合格前作的证据计数仍要求日期通过。未知的技术比较不计入覆盖。
+
+回顾性 arXiv 日期诊断可单列。条件为样例直接披露的唯一 arXiv 作品身份与已归档的有效版本核验历史一致。采用该历史中明确的 arXiv 首次公开日作为诊断参照，保留当日先后不明和身份自命中的状态。每个日期类别的去重作品数可有交叠，正式比较仍使用原登记截止日。本诊断不回填工作流输入。
+
+模型调用上限调整后，主队列仍按原 44 个计划槽位，已开始的原始运行保留自己的上限和终态。此前未开始的槽位在新上限下执行。已完成或停止的物理运行补测采用新运行编号，按原运行编号关联，并单独发布证据索引。相同模型调用上限的重复配对、跨上限配对、特殊补测形成的同上限敏感性配对分别保留。跨上限差异可以包含预算变更的影响。

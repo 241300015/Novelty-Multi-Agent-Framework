@@ -16,13 +16,7 @@ import json
 from pathlib import Path
 
 
-P2_SAMPLES = (
-    "MF2033k6lC",
-    "MG19333vrw",
-    "2024.emnlp-main.456",
-    "06-MobileNetV2",
-    "sichuan-basin-cropland-remote-sensing",
-)
+P2_SAMPLES = ("S16", "S17", "S13", "S06", "S15")
 WORK_STAGES = ("candidate_works", "read_works", "adopted_works", "verified_works")
 DIMENSIONS = ("novelty_features", "route_purposes", "technical_coverage", "conclusion")
 JUDGMENTS = {"aligned", "minor_difference", "material_difference", "reversal", "not_assessable"}
@@ -115,6 +109,9 @@ def summarize_run(row):
         "sample_id": row["sample_id"],
         "phase": row["phase"],
         "status": row["status"],
+        "max_calls": row.get("max_calls"),
+        "planner_policy": row.get("planner_policy", "A"),
+        "budget_condition": row.get("budget_condition"),
         "novelty_point_count": row.get("novelty_point_count"),
         "works_sha256": {field: fingerprint_list(row.get(field)) for field in WORK_STAGES},
         "read_depth_by_work_sha256": (
@@ -123,6 +120,8 @@ def summarize_run(row):
                     "characters": measure.get("characters"),
                     "materials": measure.get("materials"),
                     "full_text": measure.get("full_text"),
+                    "body_materials": measure.get("body_materials"),
+                    "abstract_materials": measure.get("abstract_materials"),
                 }
                 for work_id, measure in sorted(depth.items())
             }
@@ -290,6 +289,10 @@ def compare_repeats(left_slot, right_slot, runs, ratings):
         "right_status": right["status"] if right else None,
         "eligibility": "missing_repeat",
         "complete_pair": False,
+        "budget_comparability": "missing_repeat",
+        "planner_policy_comparability": "missing_repeat",
+        "planner_policies": [item["planner_policy"] if item else None for item in (left, right)],
+        "max_calls": [left["max_calls"] if left else None, right["max_calls"] if right else None],
         "work_overlap": None,
         "read_depth": None,
         "query_comparison": None,
@@ -299,10 +302,14 @@ def compare_repeats(left_slot, right_slot, runs, ratings):
         return pair
     pair_key = tuple(sorted((left["physical_id"], right["physical_id"])))
     complete = left["status"] == right["status"] == "completed"
+    caps = left["max_calls"], right["max_calls"]
+    budget_match = "unknown" if any(cap is None for cap in caps) else "equal_cap" if caps[0] == caps[1] else "cross_cap"
     pair.update(
         {
             "eligibility": "complete_pair" if complete else "partial_or_failed_pair",
             "complete_pair": complete,
+            "budget_comparability": budget_match,
+            "planner_policy_comparability": "same_policy" if left["planner_policy"] == right["planner_policy"] else "changed_policy",
             "work_overlap": {
                 field: overlap(left["works_sha256"][field], right["works_sha256"][field])
                 for field in WORK_STAGES
@@ -324,6 +331,7 @@ def stability_report(rows, judgment_rows=(), samples=P2_SAMPLES):
         raise ValueError("Duplicate stability sample")
     seen_physical_ids = set()
     excluded_recovery_ids = []
+    recoveries_by_sample = defaultdict(list)
     for row in rows:
         physical_id = row["physical_id"]
         if physical_id in seen_physical_ids:
@@ -335,6 +343,7 @@ def stability_report(rows, judgment_rows=(), samples=P2_SAMPLES):
             continue
         if row.get("recovery_of") is not None or row.get("role") == "recovery":
             excluded_recovery_ids.append(physical_id)
+            recoveries_by_sample[sample].append((row.get("recovery_of"), row.get("repeat"), summarize_run(row)))
             continue
         slot = row.get("repeat")
         if slot is None and phase == "P1":
@@ -348,17 +357,33 @@ def stability_report(rows, judgment_rows=(), samples=P2_SAMPLES):
     ratings = independent_judgments(judgment_rows)
     cohorts = []
     for sample_name in samples:
-        runs = by_sample[sample_key(sample_name)]
-        cohorts.append(
-            {
-                "sample_id": sample_name,
-                "repeat_runs": [{"repeat": slot, "run": runs.get(slot)} for slot in (1, 2, 3)],
-                "pairwise": [
-                    compare_repeats(left, right, runs, ratings)
-                    for left, right in combinations((1, 2, 3), 2)
-                ],
-            }
-        )
+        sample = sample_key(sample_name)
+        runs = by_sample[sample]
+        pairs = [compare_repeats(left, right, runs, ratings) for left, right in combinations((1, 2, 3), 2)]
+        sensitivity_pairs = []
+        for original_id, replaced_slot, replacement in recoveries_by_sample[sample]:
+            if replaced_slot not in runs or runs[replaced_slot]["physical_id"] != original_id:
+                continue
+            snapshot = {**runs, replaced_slot: replacement}
+            for other in sorted(set(runs).difference({replaced_slot})):
+                pair = compare_repeats(*sorted((replaced_slot, other)), snapshot, ratings)
+                if pair["budget_comparability"] == "equal_cap":
+                    sensitivity_pairs.append({**pair, "supplements_original": original_id,
+                                              "supplement_physical_id": replacement["physical_id"]})
+        cohorts.append({
+            "sample_id": sample_name,
+            "repeat_runs": [{"repeat": slot, "run": runs.get(slot)} for slot in (1, 2, 3)],
+            "pairwise": pairs,
+            "primary_pair_budget_counts": {
+                state: sum(pair["budget_comparability"] == state for pair in pairs)
+                for state in ("equal_cap", "cross_cap", "unknown", "missing_repeat")
+            },
+            "primary_pair_policy_counts": {
+                state: sum(pair["planner_policy_comparability"] == state for pair in pairs)
+                for state in ("same_policy", "changed_policy", "missing_repeat")
+            },
+            "supplemental_equal_cap_pairs": sensitivity_pairs,
+        })
     return {
         "schema_version": 1,
         "excluded_recovery_ids": sorted(excluded_recovery_ids),

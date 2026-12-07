@@ -102,13 +102,25 @@ def known_identifiers(record):
     return found
 
 
+def date_state(source_day, cutoff):
+    if not cutoff:
+        return "no_cutoff"
+    if not source_day:
+        return "unknown_version_date"
+    if source_day > cutoff:
+        return "post_cutoff"
+    if source_day == cutoff:
+        return "same_day_unknown_order"
+    return "eligible"
+
+
 def observed_depth(observations):
     intervals = defaultdict(list)
     for row in observations:
-        intervals[(row["work_id"], row["artifact_id"], row["role"])].append((row["char_start"], row["char_end"]))
+        intervals[(row["work_id"], row["artifact_id"], row["role"], row.get("content_extent"))].append((row["char_start"], row["char_end"]))
     depth = defaultdict(lambda: {"characters": 0, "materials": 0, "full_text": 0, "body_materials": 0,
                                  "abstract_materials": 0})
-    for (work_id, _, role), spans in intervals.items():
+    for (work_id, _, role, extent), spans in intervals.items():
         bounding_end = 0
         target = depth[work_id]
         for start, end in sorted(spans):
@@ -116,7 +128,7 @@ def observed_depth(observations):
             bounding_end = max(bounding_end, end)
         target["materials"] += 1
         target["body_materials"] += role == "extracted_text"
-        target["full_text"] += role == "extracted_text"
+        target["full_text"] += role == "extracted_text" and extent == "full"
         target["abstract_materials"] += role == "abstract"
     return dict(depth)
 
@@ -129,6 +141,7 @@ class SourceAudit:
         self.scope = scope
         self.works, self.sources, self.artifacts = {}, {}, {}
         self.reads, self.version_days = defaultdict(list), defaultdict(set)
+        self.first_arxiv_days = defaultdict(set)
         self.documents = {}
         for folder, namespace in (("references", SOURCE_NS), ("subject_references", "subject_reference")):
             directory = workspace / folder
@@ -167,7 +180,10 @@ class SourceAudit:
             version = row.get("material_version")
             actual_day = day(row.get("material_version_date"))
             if parsed and parsed[0] == "arxiv" and type(version) is int and version > 0 and actual_day:
-                self.version_days[work_identity(parsed), f"v{version}"].add(actual_day)
+                key = work_identity(parsed)
+                self.version_days[key, f"v{version}"].add(actual_day)
+                if first_day := day(row.get("first_public_date")):
+                    self.first_arxiv_days[key].add(first_day)
 
     def document(self, namespace, artifact_id):
         key = namespace, artifact_id
@@ -231,16 +247,20 @@ class SourceAudit:
             return edition, None, "version_date_conflict"
         return edition, next(iter(dates), None), "identified"
 
-    def target_match(self, namespace, handle, key):
-        if not key:
-            return "unavailable"
-        work = self.works.get((namespace, handle), {})
+    def target_identities(self):
         reliable = set()
         for raw in self.scope.get("tentative_identifiers", ()):
             if (raw.get("basis") or "").startswith(("PDF page 1 arXiv v", "PDF page 1 DOI")) or raw.get("reliable") is True:
                 parsed = link(raw.get("value"))
                 if parsed and parsed[0] == raw.get("namespace"):
                     reliable.add(work_identity(parsed))
+        return reliable
+
+    def target_match(self, namespace, handle, key):
+        if not key:
+            return "unavailable"
+        work = self.works.get((namespace, handle), {})
+        reliable = self.target_identities()
         if ({key} | known_identifiers(work)) & reliable:
             return "confirmed_self_match"
         original, found = self.scope.get("target_title"), work.get("title")
@@ -280,17 +300,17 @@ class SourceAudit:
         if evidence.get("version_label") not in (None, artifact.get("version_label")):
             version_state = "version_identity_mismatch"
         target_match = self.target_match(ns, work_handle, work_id)
-        cutoff = self.scope.get("independent_cutoff") or self.scope.get("workflow_cutoff")
-        date_state = (
-            "no_cutoff" if not cutoff else "unknown_version_date" if not source_day else "post_cutoff" if source_day > cutoff
-            else "same_day_unknown_order" if source_day == cutoff else "eligible"
-        )
+        independent_cutoff = self.scope.get("independent_cutoff")
+        workflow_cutoff = self.scope.get("workflow_cutoff")
+        comparison_date_state = date_state(source_day, independent_cutoff or workflow_cutoff)
         return {
             "evidence_id": evidence["evidence_id"], "work_id": work_id, "source_record_id": source_id,
             "namespace": ns, "read_id": read_id, "artifact_id": evidence.get("artifact_id"),
             "artifact_sha256": artifact.get("sha256"), "char_start": left, "char_end": right,
             "identity_bound": identity, "range_in_read": offsets, "match": match,
-            "edition": edition, "version_state": version_state, "version_date": source_day, "date_state": date_state,
+            "edition": edition, "version_state": version_state, "version_date": source_day, "date_state": comparison_date_state,
+            "workflow_date_state": date_state(source_day, workflow_cutoff),
+            "independent_date_state": date_state(source_day, independent_cutoff),
             "material_role": artifact.get("role"), "content_extent": artifact.get("content_extent"),
             "target_match": target_match, "quote_sha256": text_hash(quote), "quote": quote, "context": context,
         }

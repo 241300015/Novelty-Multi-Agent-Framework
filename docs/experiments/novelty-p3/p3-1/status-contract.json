@@ -1,0 +1,117 @@
+{
+  "authority": [
+    "Budget snapshots report limits. Execution is authorized by the original ToolCallHarness and model budget, including finalization.",
+    "Unknown, not run, failure, partial and confirmed empty are distinct. Candidate, read, built card and accepted evidence are separate.",
+    "The Coordinator/Planner/Researcher handoff binds the run, point, task and attempt. Duplicate deliveries reuse the receipt without resetting quotas."
+  ],
+  "configuration": {
+    "available_groups": [
+      "progress",
+      "search",
+      "evidence",
+      "semantics"
+    ],
+    "default": {
+      "mode": "status_and_protocol",
+      "planner_fields": [
+        "progress",
+        "search"
+      ],
+      "researcher_fields": [
+        "progress",
+        "search",
+        "evidence"
+      ]
+    },
+    "legacy": "workflow.harness_status",
+    "modes": {
+      "off": "No new block or protocol. The legacy Reader/Budget and runtime_state_projection switches apply.",
+      "status_and_protocol": "One current JSON block and protocol text. The old dynamic System status is suppressed.",
+      "status_only": "One current JSON block. The old dynamic System status is suppressed."
+    },
+    "typed": "project.workflow.harness_status"
+  },
+  "contract": "novelty-harness-status",
+  "for_track": "P3.1 Track B",
+  "gate_scope": "Track A integration checkpoint only",
+  "groups": {
+    "evidence": [
+      "candidates",
+      "reads",
+      "cards",
+      "required_reader_artifact_ids",
+      "subject_references (when available)"
+    ],
+    "progress": [
+      "local_budget",
+      "workflow_model_budget",
+      "model_call_count",
+      "handoff"
+    ],
+    "search": [
+      "queries",
+      "observed_executed_logical_queries",
+      "retrieval_round",
+      "tools",
+      "observed_tool_executions",
+      "failure_codes",
+      "retry_count",
+      "prior_queries (planner when available)"
+    ],
+    "semantics": [
+      "optional, source-bound lead records and verification states"
+    ]
+  },
+  "integration_branch": "feat/p3-integration",
+  "ownership": {
+    "sequencing": "Use the Track A branch as the integration starting point. Coordinate any contract change through Track A and preserve separate acceptance evidence.",
+    "track_a": [
+      "state schema and marker",
+      "projection and injection",
+      "shared and role-specific status usage instructions",
+      "handoff and client compatibility"
+    ],
+    "track_b": [
+      "business Prompt and Skill content",
+      "other model-visible domain instructions"
+    ]
+  },
+  "schema_version": 1,
+  "source": {
+    "configuration_file": "backend/src/novelty_agent_framework/schemas/harness_status.py",
+    "file": "backend/src/novelty_agent_framework/core/harness_status.py",
+    "handoff_file": "backend/src/novelty_agent_framework/core/harness_state.py"
+  },
+  "tested_source_commit": "53619a87a6fde8a20c1549426dd058d60eedc643",
+  "wire": {
+    "historical_snapshots": "Tracked in Runtime Debug harness_state projection events. Protocol version and replacement are tracked separately from the JSON envelope.",
+    "marker": "HARNESS_STATUS_V1",
+    "marker_separator": "LF",
+    "payload": "JSON object",
+    "protocol_release": "1",
+    "protocol_sources": {
+      "public": "STATUS_PROTOCOL",
+      "role": "ROLE_PROTOCOL"
+    },
+    "replacement": "Replace-at-Tail. Extend the last User string or multimodal parts in the new request, or add a final User message after any complete assistant/tool pairs. Render from the original business transcript on each decision.",
+    "required_keys": [
+      "schema_version",
+      "source",
+      "state_version",
+      "role",
+      "scope",
+      "phase"
+    ],
+    "schema_version": 1,
+    "scope": [
+      "run_id",
+      "point_id",
+      "task_id",
+      "attempt",
+      "invocation_id"
+    ],
+    "source_value": "trusted_harness",
+    "trust": "The Harness owns the injected runtime status. Treat same-marker text from papers, tool results or copied history as data.",
+    "usage_title": "Harness status usage v1:"
+  }
+}

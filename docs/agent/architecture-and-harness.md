@@ -1,0 +1,102 @@
+# Architecture, Data Flow & Harness Contracts (Agent Spec)
+
+Canonical technical reference for modifying workflow nodes, Agents, Harnesses, Gates, and persistence.
+Source of truth for schemas is always `backend/src/novelty_agent_framework/schemas/`.
+
+## 1. End-to-End Workflow Graph
+
+Entrypoint: `backend/src/novelty_agent_framework/workflows/novelty.py`.
+
+```text
+START
+→ extract_points                  # PointExtractor Harness (persistent paper reading + generate/review/correct)
+→ plan                            # Coordinator.plan → NoveltyBrief + ResearchTasks + task legality gate
+→ plan_research_task              # Async per-task SearchPlanner (FB4 default); batch barrier on failure
+→ dispatch_research_tasks         # Dynamic LangGraph Send fan-out keyed by (novelty_point_id, task_id)
+→ run_research_task               # TaskResearcherWorkflow sub-graph (guided reading + Work-scoped cards)
+→ validate_evidence               # DefaultEvidenceValidator (local SHA-256/quote + optional external metadata)
+→ review_evidence                 # EvidenceReviewer (per-card controlled reading → per-point card_choices_v3)
+→ validate_synthesis_input        # Gate A: validate_review_integrity (candidate/discarded pools)
+→ check_final_evidence_sufficiency
+  ├─ plan_supplement              # Coordinator.plan_supplement → re-enters plan_research_task
+  └─ synthesize_report            # Coordinator.synthesize_draft + deterministic assemble_report → Gate B
+→ render_report                   # Version-gated Renderer → default & concise Markdown
+→ END
+```
+
+Key boundary rules:
+- Downstream nodes in-process consume state objects; **Renderer** is strictly disk-read and gated by `report-inputs.json`.
+- `review_reuse.py` reuses validated card/point reviews across recovery rounds when inputs are unchanged.
+- `check_final_evidence_sufficiency` checks both minimum valid card counts and semantic sufficiency cutoff (`730e892a3` / `d2622ffcc`) so supplementation stops early once verified coverage is sufficient.
+
+## 2. Stage-by-Stage Harness Contracts
+
+### 2.1 PointExtractor (`core/extractor_harness.py`, `agents/point_extractor.py`)
+- `point_extractor.harness.enabled` is strictly `true` (legacy non-harness extraction and `conservative_dedup` are removed).
+- Prompts: `prompts/extractor/{reader_choices,generate,semantic_review,correct}.md`.
+- Reads paper digest + `content-list.json` segments via Harness-issued choices; runs semantic review and bounded repair (`correct.md`) with explicit repair object contract.
+
+### 2.2 SearchPlanner — FB4 Independent Routes (`agents/independent_search_planner.py`, `agents/search_plan_compiler.py`)
+- Default `search_planner.strategy_mode = "fb4"` (prompt: `prompts/search_planner/routes.md`).
+- Single LLM call per task produces 3 independent routes: `direct_precedent`, `similar_mechanism`, `similar_effect` (1–3 concept groups per route; AND across groups, OR within groups).
+- Execution: 3-group routes query the first 2 groups first and append the 3rd group only if hits succeed; max 6 queries per source per search, max 8 hits/query, round-robin dedup capped at 8 candidates.
+- `strategy_mode = "independent_routes"` runs Strategy A (1–2 groups, single pass); `"legacy_tiers"` preserves 3-tier (`strict`/`medium`/`broad`) compatibility.
+- Draft validation failures enter `PlannerRepairHarness` (`core/planner_repair.py`): bounded repair with field-scope enforcement and at most one out-of-scope protocol correction; batch failure aborts dispatch (`0` Researcher tasks launched).
+
+### 2.3 TaskResearcherWorkflow & Work-Scoped Status (`workflows/research_task.py`, `core/research_card_harness.py`, `core/research_harness_status.py`)
+- Default config: `guided_reading=true`, `text_choices=true`, prompt `prompts/research/choice_only.md`.
+- Incompatible with `enable_evidence_checkpoint=true` (rejected at config load).
+- Planner route context is propagated into guided reading and card building.
+- **Work-scoped Researcher status**: `core/research_harness_status.py` scopes card-stage status facts to the **current Work** being turned into an `EvidenceCard`, preventing cross-Work leakage in the status projection.
+- **Full-text & card bounds**: guided full-text acquisition and card selection are bounded with audit receipts (`workflows/card_full_text.py`, `prompts/research/card_selection.md`).
+- **EvidenceCardBuilder** (`tools/evidence_card_builder.py`): binds model-selected quote intervals against trusted `ReferenceReadResult`s from the current tool trace, producing verbatim `quote`, `work_id`, `artifact_id`, `namespace`, and `char_start..char_end`.
+
+### 2.4 Harness Status & Immutable Prefix (`core/harness_state.py`, `core/harness_status.py`)
+- Harness status is enabled by default (`HarnessStatusConfig`).
+- Request prefixes remain immutable across turns (`c82f545d8`); dynamic runtime/status tail is appended after stable breakpoints so local KV cache and Luna prompt caching stay intact.
+- `backend/env/context_admission.py` governs context admission (`off` / `observe` / `enforce`).
+
+### 2.5 Reviewer (`agents/evidence_reviewer.py`, `agents/reviewer_card.py`, `workflows/reviewer_reading_policy.py`, `workflows/reviewer_summary_policy.py`)
+- Default `controlled_reading=true`, per-card prompt `prompts/reviewer/review_support.md`.
+- Per-card flow: initial material check → reading decision → Reader execution → re-evaluation → card-level support output (no point-level verdict/confidence at card stage).
+- Point-level synthesis uses `card_choices_v3` (`prompts/reviewer/summarize_reviews.md`): model selects which card judgments to adopt/discard, optionally performs targeted re-reads, and writes point-level conclusions.
+- Raw outputs persist to `reviewer/card-reviews.json` and `reviewer/point-reviews.json`.
+
+### 2.6 Coordinator Supplement & Report Assembly (`agents/coordinator.py`, `core/coordinator_harness.py`, `core/report_*.py`)
+- Supplement planning receives structured `SupplementPlanningInput` (`core/supplement_input.py`) with trigger facts (insufficient cards, failure/recovery reasons) and emits `RecoveryDecision` / follow-up `ResearchTask`s.
+- Report synthesis (`core/report_partition.py`, `core/report_binding.py`, `core/report_adoption.py`, `core/report_projection.py`):
+  - Prompts are bounded and partitioned by `NoveltyPoint` with reserved synthesis model calls (`331587135`) and tightened excerpts (`f1d3d5277`).
+  - `assemble_report` deterministically binds verified Reviews, source snapshots, and execution facts into `NoveltyReport`.
+
+## 3. Integrity Gates & Rendering
+
+Execution order (`core/integrity_gates.py`, `report_inputs.py`, `tools/renderer.py`):
+
+1. **Validator (`validate_evidence`)**: checks schema, Card ID uniqueness, task/point ownership, local file existence, SHA-256, `char_start`/`char_end`, verbatim quote match, and local/external metadata alignment. Writes accepted + rejected records to `evidence-cards.json`.
+2. **Gate A (`validate_synthesis_input` → `validate_review_integrity`)**: splits Reviewer outputs into `reviewer/candidates.json` and `reviewer/discarded.json`, validates candidate references/verdict rules (e.g., `not_novel` requires one Work supporting all claimed features with citations), writes `novelty-reviews.json` and `integrity/gate-a.json`. Invalid point reviews degrade to `insufficient_evidence` (`incomplete_reason=technical_error`).
+3. **Gate B (`validate_report_integrity`)**: audits `NoveltyReport` against stage artifacts and writes `integrity/gate-b.json` (audit-only, non-blocking; full report displays audit status).
+4. **Renderer Version Gate (`report_inputs.py`)**: verifies `run_id`, file SHA-256, and dependency versions in `report-inputs.json` before rendering `default` (`<paper_id>-report.md`) and `concise` (`<paper_id>-concise.md`). Any mismatch blocks rendering and preserves existing reports.
+
+## 4. Workspace Directory Layout
+
+```text
+outputs/<paper_id>/
+├── paper-input/                     # full.md, content-list.json, images/, others/paper.json
+├── references/                      # Retrieved candidate manifest (list.json) + documents/<work_id>/
+├── subject_references/              # Target paper reference manifest (list.json) + documents/
+├── novelty-points.json
+├── retrieval-plans.json             # research_tasks, search_plans, executed_queries, query_plan
+├── candidate-audit.json
+├── research-runs/<point_id>/<task_id>/attempt-<n>.json
+├── evidence-cards.json
+├── reviewer/                        # card-reviews.json, point-reviews.json, candidates.json, discarded.json
+├── novelty-reviews.json             # Formal Gate A-approved reviews
+├── integrity/                       # gate-a.json, gate-b.json
+├── recovery/<run_id>/               # Per-round supplement gating & Coordinator planning audit
+├── runtime/<run_id>/                # Runtime Debug artifacts & llm_calls/ usage logs
+├── report.json
+├── report-inputs.json               # Sealing manifest for Renderer version gate
+└── report/
+    ├── <paper_id>-report.md         # Full audit report (templates/markdown/default.md)
+    └── <paper_id>-concise.md        # Presentation report (templates/markdown/concise.md)
+```

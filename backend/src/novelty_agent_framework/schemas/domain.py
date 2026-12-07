@@ -214,6 +214,7 @@ class SearchPlan(StrictModel):
     concepts: list[SearchConcept] = Field(min_length=1)
     strategies: list[SearchStrategy] = Field(min_length=1)
     protected_concept_ids: list[str] = Field(default_factory=list)
+    retrieval_policy: Literal["fb4"] | None = None
 
     @property
     def is_independent_routes(self) -> bool:
@@ -340,6 +341,7 @@ class SupplementRequest(StrictModel):
     reason: str = Field(min_length=1)
     missing_aspects: list[str] = Field(default_factory=list)
     suggested_focus: list[str] = Field(default_factory=list)
+    coverage_gap_kind: Literal["cross_language", "independent_technical_branch"] | None = None
 
 
 class ReviewReadCitation(StrictModel):

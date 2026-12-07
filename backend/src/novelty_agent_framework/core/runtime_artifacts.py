@@ -33,6 +33,8 @@ from backend.env import (
     set_model_call_observer,
 )
 
+from backend.env.model_client import model_call_start_guard
+
 from ..diagnostics import (
     DEFAULT_RUNTIME_DIAGNOSTICS,
     RuntimeDiagnostic,
@@ -121,9 +123,9 @@ class RuntimeDebugConfig:
     archive_root: Path = Path("docs/experiments/runtime")
     max_inline_bytes: int = 256_000
     # Default allowance per stage invocation / parallel task, not per run.
-    max_physical_provider_requests: int = 48
+    max_physical_provider_requests: int = 120
     provider_request_limits_by_stage: dict[str, int] = dataclasses.field(default_factory=dict)
-    max_model_calls: int = 80
+    max_model_calls: int = 600
     llm_pricing_path: Path = DEFAULT_PRICING_PATH
 
     def __post_init__(self) -> None:
@@ -197,6 +199,9 @@ class RuntimeArtifactManager:
         self._stage_counter = 0
         self._tool_counter = 0
         self._llm_call_counter = 0
+        self._reserved_synthesis_calls = 0
+        self._synthesis_reserve_denials: dict[str, int] = {}
+        self._report_partitions: list[dict[str, Any]] = []
         self._llm_call_paths: dict[str, Path] = {}
         self._archived_run_dir: Path | None = None
         self._finished_summary: dict[str, Any] | None = None
@@ -221,6 +226,7 @@ class RuntimeArtifactManager:
             contextvars.Token[RuntimeArtifactManager | None] | None
         ) = None
         self._model_observer_token: contextvars.Token[Any] | None = None
+        self._model_guard_token: contextvars.Token[Any] | None = None
         self._pricing_catalog: LlmPricingCatalog | None = None
         self.run_dir: Path | None = None
         if self.config.enabled:
@@ -261,8 +267,12 @@ class RuntimeArtifactManager:
             raise RuntimeError("runtime artifact manager is already active")
         self._activation_token = _current_run.set(self)
         self._model_observer_token = set_model_call_observer(self.record_model_call)
+        self._model_guard_token = model_call_start_guard.set(self._guard_model_start)
 
     def deactivate(self) -> None:
+        if self._model_guard_token is not None:
+            model_call_start_guard.reset(self._model_guard_token)
+            self._model_guard_token = None
         if self._model_observer_token is not None:
             reset_model_call_observer(self._model_observer_token)
             self._model_observer_token = None
@@ -521,6 +531,46 @@ class RuntimeArtifactManager:
                       "recorded_at": _iso(_now()), **dict(event)}
             self._write_json(directory / f"{index:04d}.json", record)
 
+    def reserve_synthesis_calls(self, point_count: int) -> None:
+        with self._lock:
+            self._reserved_synthesis_calls = min(
+                max(2, point_count + 1), self.remaining_report_calls())
+
+    def remaining_report_calls(self) -> int:
+        with self._lock:
+            return max(0, self.config.max_model_calls - self._llm_call_counter)
+
+    def synthesis_reserve_reached(self) -> bool:
+        with self._lock:
+            return (self.config.enabled and self._reserved_synthesis_calls > 0
+                    and self.remaining_report_calls() <= self._reserved_synthesis_calls)
+
+    def record_report_partition(self, **details) -> None:
+        event = {"event": "report.partition", "status": "partitioned", **details}
+        with self._lock:
+            self._report_partitions.append(event)
+            self.record_diagnostic_artifact("report_partitions.json", {"events": self._report_partitions})
+
+    def _check_model_call_limit(self, call_id):
+        if call_id and call_id in self._llm_call_paths:
+            return
+        stage = _current_stage.get() or "unknown"
+        if stage != "synthesize_report" and self.synthesis_reserve_reached():
+            self._synthesis_reserve_denials[stage] = self._synthesis_reserve_denials.get(stage, 0) + 1
+            raise ModelCallBudgetExceeded("synthesis_call_reserve_reached")
+        if not self.remaining_report_calls():
+            raise ModelCallBudgetExceeded("model_call_budget_exhausted")
+
+    @contextmanager
+    def _guard_model_start(self, event):
+        if not self.config.enabled:
+            yield
+            return
+        # Check atomically before the Web monetary ledger books a reservation.
+        with self._lock:
+            self._check_model_call_limit(event.call_id)
+            yield
+
     def record_model_call(self, event: ModelCallEvent) -> None:
         """Persist one model call and its normalized token/cost accounting."""
 
@@ -571,9 +621,8 @@ class RuntimeArtifactManager:
                 existing["transport_inflight_unknown"] = False
                 self._write_model_record(call_key, existing)
                 return
-            if (existing is None and event.phase == "START"
-                    and self._llm_call_counter >= self.config.max_model_calls):
-                raise ModelCallBudgetExceeded("model_call_budget_exhausted")
+            if existing is None and event.phase == "START":
+                self._check_model_call_limit(event.call_id)
             path = self._llm_call_paths.get(call_key)
             if path is None:
                 self._llm_call_counter += 1
@@ -1185,6 +1234,13 @@ class RuntimeArtifactManager:
             "provider_request_budget_scope": "stage_invocation_task",
             "provider_request_budgets": list(self._provider_budget_scopes.values()),
             "llm_usage": _summarize_llm_usage(self._llm_call_records),
+            "synthesis_budget": {
+                "max_model_calls": self.config.max_model_calls,
+                "reserved_synthesis_calls": self._reserved_synthesis_calls,
+                "remaining_model_calls": self.remaining_report_calls(),
+                "denied_starts_by_stage": dict(self._synthesis_reserve_denials),
+            },
+            "report_partitions": list(self._report_partitions),
             "errors": list(self._error_records),
             "corrections": {
                 "index": "corrections/index.json",
@@ -1570,6 +1626,7 @@ def _summarize_llm_usage(records: list[dict[str, Any]]) -> dict[str, Any]:
             "context_pre_dispatch_rejections": 0,
             "input_tokens": 0,
             "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
             "output_tokens": 0,
             "reasoning_tokens": 0,
             "total_tokens": 0,
@@ -1608,6 +1665,7 @@ def _summarize_llm_usage(records: list[dict[str, Any]]) -> dict[str, Any]:
             for key in (
                 "input_tokens",
                 "cached_input_tokens",
+                "cache_write_input_tokens",
                 "output_tokens",
                 "reasoning_tokens",
                 "total_tokens",

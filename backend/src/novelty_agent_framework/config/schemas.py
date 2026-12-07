@@ -96,7 +96,11 @@ class DatabaseSearchConfig(ConfigModel):
     per_query_limit: int | None = Field(default=None, gt=0)
     max_provider_requests: int = Field(default=6, gt=0)
     candidate_excerpt_chars: int = Field(gt=0)
-    full_text_limit_per_task: int = Field(ge=0)
+    full_text_limit_per_task: int = Field(default=2, ge=0, description=(
+        "Guided exploration: maximum distinct full-text acquisitions per task. Zero disables them. "
+        "For unguided retrieval this retains the legacy per-discovery meaning."))
+    card_full_text_limit_per_task: int = Field(default=3, ge=0, description=(
+        "Separate cap on automatic acquisition for grounded cards after exploration."))
     max_concurrency: int = Field(gt=0)
     providers: dict[str, dict[str, Any]]
 
@@ -156,6 +160,7 @@ class ResearcherToolsConfig(ConfigModel):
 
 
 class ResearcherConfig(ConfigModel):
+    max_cards_per_task: int = Field(default=3, gt=0)
     version: int = Field(ge=1)
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)
@@ -178,7 +183,7 @@ class SearchPlannerConfig(ConfigModel):
     version: int = Field(ge=1)
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)
-    strategy_mode: Literal["independent_routes", "legacy_tiers"] = "independent_routes"
+    strategy_mode: Literal["fb4", "independent_routes", "legacy_tiers"] = "fb4"
     routes_prompt: str = Field(default="search_planner/routes", min_length=1)
     max_attempts: int = Field(gt=0)
     limits: SearchPlannerLimitsConfig = Field(
@@ -197,7 +202,7 @@ class SearchPlannerConfig(ConfigModel):
 
     @property
     def active_prompt(self) -> str:
-        return self.routes_prompt if self.strategy_mode == "independent_routes" else self.prompt
+        return self.prompt if self.strategy_mode == "legacy_tiers" else self.routes_prompt
 
 
 class ReviewerConfig(ConfigModel):
@@ -271,6 +276,7 @@ class WorkflowConfig(ConfigModel):
     max_rounds: int = Field(gt=0)
     max_concurrency: int = Field(gt=0)
     min_final_evidence_cards_per_point: int = Field(ge=1)
+    semantic_supplement_sufficient_cards: int = Field(default=3, ge=1)
     research_languages: list[Literal["en", "zh"]] = Field(
         default_factory=lambda: ["en"], min_length=1
     )
@@ -288,12 +294,12 @@ class RuntimeDebugSettingsConfig(ConfigModel):
     output_root: str = "outputs"
     archive_root: str = "docs/experiments/runtime"
     max_inline_bytes: int = Field(default=256_000, gt=0)
-    max_physical_provider_requests: int = Field(default=48, gt=0)
+    max_physical_provider_requests: int = Field(default=120, gt=0)
     provider_request_limits_by_stage: dict[
         Annotated[str, Field(min_length=1, pattern=r"^\S+$")],
         Annotated[int, Field(gt=0, strict=True)],
     ] = Field(default_factory=dict)
-    max_model_calls: int = Field(default=80, gt=0)
+    max_model_calls: int = Field(default=600, gt=0)
     llm_pricing_path: str | None = None
 
 

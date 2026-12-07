@@ -25,6 +25,7 @@ class DatabaseSearchArguments(StrictModel):
     """Select one configured database; task and query scope stay runtime-owned."""
 
     source_id: NonEmptyStr
+    discovery_only: bool = False
     full_text_source_record_ids: list[NonEmptyStr] = Field(default_factory=list, max_length=4)
 
     @field_validator("source_id")

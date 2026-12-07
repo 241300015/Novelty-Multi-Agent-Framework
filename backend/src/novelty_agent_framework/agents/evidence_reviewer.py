@@ -177,7 +177,10 @@ _SUMMARY_CONTRACT = (
     "Omission from an abstract, passage, or truncated quotation does not establish that the paper "
     "did not use the feature. MUST NOT present unknowns, omissions, or missing materials as confirmed "
     "differences or use search failures or zero hits to establish novelty. Return status=insufficient_evidence "
-    "when a verdict depends on an unverified key difference. MUST NOT simply lower confidence.\n"
+    "when a verdict depends on an unverified key difference. MUST NOT simply lower confidence. "
+    "Set coverage_gap_kind=cross_language if follow-up search must cover a language absent from existing "
+    "materials, or independent_technical_branch if an independent technical branch is completely uncovered. "
+    "State the concrete boundary in reason. Set coverage_gap_kind to null for general unknowns or partial support.\n"
     "</summary_contract>"
 )
 

@@ -563,7 +563,7 @@ def test_reviewer_read_budget_rejects_once_then_accepts_smaller_request() -> Non
                 if event.kind == "tool_result" and event.message and event.message.tool_call_id == "r2"]
     assert rejected[0]["requested_chars"] == 6000
     assert rejected[0]["remaining_chars"] == 4603
-    assert '"remaining_read_chars": 4603' in model.calls[1][0][0].content
+    assert '"remaining_read_chars": 4603' in model.calls[1][0][-1].content
 
 
 def test_reviewer_tool_limit_finalizes_without_fifth_tool_request() -> None:

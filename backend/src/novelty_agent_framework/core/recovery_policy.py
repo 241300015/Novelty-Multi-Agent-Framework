@@ -13,7 +13,8 @@ from ..schemas.failures import (FailureCode as C, FailureScope, RecoveryAction a
 
 
 def plan_recovery(*, paper_id, run_id, points, results, reviews, insufficient,
-                  round_number, max_rounds, provider_order=(), history=(), current_task_keys=None):
+                  round_number, max_rounds, provider_order=(), history=(), current_task_keys=None,
+                  valid_card_counts=None, semantic_supplement_sufficient_cards=3):
     """Return RESEARCH_GAP / REPLAN_QUERY, or STOP when continuation is blocked.
 
     provider_order and history remain accepted for caller compatibility only.
@@ -22,6 +23,7 @@ def plan_recovery(*, paper_id, run_id, points, results, reviews, insufficient,
     """
     decisions, failures = [], {}
     deficient = {item.novelty_point_id for item in insufficient}
+    valid_card_counts = valid_card_counts or {}
     review_by_point = {review.novelty_point_id: review for review in reviews}
     for point in points:
         scope = FailureScope(paper_id=paper_id,run_id=run_id,point_id=point.point_id)
@@ -96,6 +98,16 @@ def plan_recovery(*, paper_id, run_id, points, results, reviews, insufficient,
         if failed and not successful:
             decisions.append(decision(A.STOP,'Search is technically blocked; provider switching and request retries belong to local correction, not task-level supplementation. This is not a no-match finding.'))
             continue
+        search_blocked = (any(_search_execution_blocks_convergence(e) for e in execution_rows)
+                          or any(event.layer in {"provider", "retrieval"} for event in point_failures)
+                          or any(row.status.value == "failed" for row in rows))
+        if (semantic_gap and point.point_id not in deficient and not zero_candidates and not search_blocked
+                and valid_card_counts.get(point.point_id, 0) >= semantic_supplement_sufficient_cards
+                and not _requires_new_coverage(review.supplement_request)):
+            decisions.append(decision(A.STOP,
+                "首轮检索和高相关文献核验已达到充分比较阈值。报告将按现有证据边界陈述仍未知或仅部分支持的特征。",
+                reason_code="semantic_supplement_coverage_sufficient"))
+            continue
         for code in trigger_codes:
             action = A.REPLAN_QUERY if code == C.COVERAGE_NO_MATCH else A.RESEARCH_GAP
             reason = {
@@ -108,3 +120,26 @@ def plan_recovery(*, paper_id, run_id, points, results, reviews, insufficient,
                                                 'cause_event_ids': list(dict.fromkeys(causes))},
                                               action=action, reason=reason))
     return decisions,list(failures.values())
+
+
+def _search_execution_blocks_convergence(execution):
+    if execution.failure is not None:
+        return True
+    if execution.status.value == "partial":
+        return execution.parameters.get("candidate_selection_only") is not True
+    if execution.status.value == "not_run":
+        return execution.parameters.get("not_run_reason") != "fb4_pair_no_hits"
+    return execution.status.value != "succeeded"
+
+
+def _requires_new_coverage(request):
+    if request is None:
+        return False
+    if request.coverage_gap_kind is not None:
+        return True
+    # Older Review artifacts can express the same gap in their prose.
+    text = " ".join([request.reason, *request.missing_aspects, *request.suggested_focus]).lower()
+    return any(marker in text for marker in (
+        "必须跨语种", "需跨语种", "cross-language search required", "requires cross-language",
+        "未覆盖的独立技术分支", "uncovered independent technical branch",
+    ))

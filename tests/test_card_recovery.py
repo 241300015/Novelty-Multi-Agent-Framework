@@ -148,7 +148,7 @@ def test_web_without_browser_prompt_is_explicit_and_budget_is_visible(tmp_path):
     first = model.calls[0][0]
     assert "browser is unavailable" in first[1].content
     assert "source_record_id" in first[1].content
-    assert '"remaining_tool_calls"' in first[0].content
+    assert '"remaining_tool_calls"' in first[-1].content
 
 
 def test_malformed_discovery_does_not_discard_valid_reader_evidence():

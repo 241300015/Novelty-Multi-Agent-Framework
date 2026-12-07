@@ -12,7 +12,7 @@ def _rows(value):
     return [row for row in value if isinstance(row, dict)] if isinstance(value, list) else []
 
 
-def build_candidate_audit(trace, reads, evidence, cards, *, interrupted=False):
+def build_candidate_audit(trace, reads, evidence, cards, *, interrupted=False, card_generation_audit=()):
     candidates = {}
 
     def add(namespace, row, artifact_ids=()):
@@ -92,13 +92,28 @@ def build_candidate_audit(trace, reads, evidence, cards, *, interrupted=False):
             record = add(namespace, {"work_id": item.work_id, "title": card.document_title})
             record["card_ids"] = list(dict.fromkeys([*record["card_ids"], card.card_id]))
 
+    for event in trace:
+        decision = event.policy_audit
+        if decision and decision["reason_code"].endswith("full_text_limit_reached"):
+            item = add(decision["namespace"], decision)
+            if item is not None:
+                codes = item.setdefault("full_text_reason_codes", [])
+                if decision["reason_code"] not in codes:
+                    codes.append(decision["reason_code"])
+
+    generation = {(row["namespace"], row["work_id"]): row for row in card_generation_audit}
     rows = []
     for item in candidates.values():
         has_abstract = item.pop("has_abstract", False)
         if item.get("status") == "excluded":
             rows.append(CandidateAuditRecord(**item))
             continue
-        if item["card_ids"]:
+        card_audit = generation.get((item["namespace"], item["work_id"]), {})
+        reason_code = card_audit.get("reason_code")
+        if reason_code in {"skipped_in_exploration", "capped_by_task_card_limit"}:
+            status, reason = "read_without_card", card_audit["reason"]
+            item["reason_code"] = reason_code
+        elif item["card_ids"]:
             status, reason = "card_produced", "Builder produced grounded evidence; final validation is separate."
         elif item["read_ids"]:
             status = "read_task_interrupted" if interrupted else "read_without_card"

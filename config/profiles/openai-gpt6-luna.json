@@ -6,21 +6,24 @@
       "model": "gpt-6-luna",
       "api_key_env": "OPENAI_API_KEY",
       "context_window": 1050000,
+      "timeout_seconds": 120,
       "supported_params": [
         "reasoning_effort"
       ],
       "capabilities": {
         "tool_calling": true,
         "json_object": true,
+        "vision": true,
         "tool_choices": [
           "auto",
           "none"
         ],
         "evidence": {
-          "tools": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-          "choice:auto": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-          "choice:none": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-          "json": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+          "tools": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+          "json": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+          "vision": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+          "choice:auto": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)",
+          "choice:none": "https://developers.openai.com/api/docs/models/gpt-6-luna (verified 2026-11-16)"
         }
       }
     }
@@ -28,13 +31,17 @@
   "project": {
     "processing": {
       "llm_model": "gpt-6-luna",
+      "ocr_model": "gpt-6-luna",
       "ocr_fallback_enabled": false
-    }
-  },
-  "search_planner": {
-    "model": {
-      "alias": "gpt-6-luna",
-      "reasoning_effort": "none"
+    },
+    "runtime_debug": {
+      "max_model_calls": 210,
+      "max_physical_provider_requests": 120,
+      "llm_pricing_path": "backend/src/novelty_agent_framework/config/llm_pricing.json",
+      "provider_request_limits_by_stage": {
+        "run_research_task": 32,
+        "validate_evidence": 160
+      }
     }
   },
   "researcher": {
@@ -44,6 +51,12 @@
     }
   },
   "reviewer": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  },
+  "search_planner": {
     "model": {
       "alias": "gpt-6-luna",
       "reasoning_effort": "none"

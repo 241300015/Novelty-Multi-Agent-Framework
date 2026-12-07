@@ -110,6 +110,7 @@ class DatabaseSearchTool:
                 subject_paper_id=scope.subject_paper_id,
                 run_id=scope.run_id,
                 source_id=source_id,
+                discovery_only=arguments.discovery_only,
                 novelty_point=scope.novelty_point,
                 research_task=scope.research_task,
                 search_plan=scope.search_plan,

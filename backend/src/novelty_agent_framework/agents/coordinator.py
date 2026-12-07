@@ -21,6 +21,7 @@ from backend.env import (
     ChatMessage,
     ModelCallOptions,
     ModelClient,
+    ModelClientError,
     ModelCallBudgetExceeded,
     ModelTransportTimeout,
     ModelRegistry,
@@ -39,6 +40,8 @@ from ..schemas import (
     ResearchTask,
 )
 from ..ports import NoveltyCoordinator
+from ..core.report_partition import estimate_report_input, is_context_overflow, point_inputs
+from ..core.runtime_artifacts import current_runtime_artifacts
 from ..core.report_binding import assemble_report_from_draft, validate_report_draft
 from ..core.recovery_planning import SUPPLEMENT_ACTIONS
 from ..core.coordinator_harness import CoordinatorRecoveryHarness
@@ -46,6 +49,9 @@ from ..core.tool_call_harness import ToolCallHarnessConfig
 from ..core.supplement_input import build_supplement_input
 from ..schemas.supplement_planning import SupplementPlanningInput, SupplementPlanningResult
 from ..schemas.failures import RecoveryAction, RecoveryAttempt, RecoveryDecision
+
+
+REPORT_INPUT_TOKEN_LIMIT = 32_000
 
 
 class NoveltyCoordinatorAgent(NoveltyCoordinator):
@@ -181,25 +187,69 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
     ) -> ReportNarrativeDraft:
         """只生成并校验报告叙述草稿；权威字段及来源由统一组装入口绑定。"""
 
-        from ..core.report_adoption import report_evidence_cards, report_review_context
+        from ..core.report_adoption import (
+            report_card_context, report_evidence_cards, report_point_context, report_review_context,
+        )
+
         evidence = report_evidence_cards(evidence, novelty_reviews)
+        points = brief.novelty_points
         payload = {
-            # The brief and reviews already contain the derived technical
-            # context. Resending full text and extracted assets here can dwarf
-            # the small narrative draft requested from the model.
             "paper": _report_paper_context(paper),
-            "brief": brief.model_dump(mode="json"),
-            "evidence": [item.model_dump(mode="json") for item in evidence],
-            "novelty_reviews": [
-                report_review_context(item) for item in novelty_reviews
-            ],
-            "rejected_evidence": list(rejected_evidence),
+            "brief": {"paper_summary": brief.paper_summary[:800],
+                      "research_problem": brief.research_problem[:500],
+                      "novelty_points": [report_point_context(point) for point in points]},
+            "evidence": [report_card_context(item) for item in evidence],
+            "novelty_reviews": [report_review_context(item) for item in novelty_reviews],
+            "rejected_evidence": [reason[:250] for reason in rejected_evidence[:24]],
             "insufficient_final_evidence_points": [
-                item.model_dump(mode="json")
-                for item in insufficient_final_evidence_points
-            ],
+                item.model_dump(mode="json") for item in insufficient_final_evidence_points],
         }
         draft_schema = ReportNarrativeDraft.model_json_schema()
+        schema_json = json.dumps(draft_schema, ensure_ascii=False)
+        model_options = self.model_options or ModelCallOptions(temperature=self.temperature)
+        options = replace(model_options, response_format={"type": "json_object"},
+                          extra_body={**model_options.extra_body, "json_schema": draft_schema})
+        client = self._client()
+        messages = self._render_report_messages(payload, schema_json)
+        profile = getattr(client, "profile", None)
+        limit = REPORT_INPUT_TOKEN_LIMIT
+        if profile is not None and profile.context_window:
+            reserved = options.max_tokens or profile.defaults.get("max_tokens") or 4096
+            limit = min(limit, max(1, profile.context_window - reserved))
+        estimated = estimate_report_input(messages, schema_json)
+        reason = "estimated_input_limit"
+        if len(points) == 1 or estimated <= limit:
+            try:
+                return self._submit_report_draft(client, messages, options, schema_json,
+                    points=points, reviews=novelty_reviews, cards=evidence)
+            except ModelClientError as exc:
+                if len(points) == 1 or not is_context_overflow(exc):
+                    raise
+                reason = "provider_context_limit"
+
+        runtime = current_runtime_artifacts()
+        if runtime is not None:
+            runtime.record_report_partition(
+                point_ids=[point.point_id for point in points], reason=reason,
+                estimated_input_tokens=estimated, input_token_limit=limit)
+            if runtime.config.enabled and runtime.remaining_report_calls() < len(points):
+                raise ModelCallBudgetExceeded("model_call_budget_exhausted: report partitions")
+        all_conclusions, all_limitations = [], []
+        for index, (pid, part) in enumerate(point_inputs(payload)):
+            draft = self._submit_report_draft(client, self._render_report_messages(part, schema_json),
+                options, schema_json, points=[point for point in points if point.point_id == pid],
+                reviews=[review for review in novelty_reviews if review.novelty_point_id == pid],
+                cards=[card for card in evidence if card.novelty_point_id == pid],
+                remaining_points=len(points) - index - 1)
+            all_conclusions.extend(draft.conclusions)
+            all_limitations.extend(draft.limitations)
+        merged = ReportNarrativeDraft(conclusions=all_conclusions,
+                                     limitations=list(dict.fromkeys(all_limitations))[:12])
+        validate_report_draft(merged, novelty_reviews=novelty_reviews, novelty_points=points,
+                              evidence_cards=evidence)
+        return merged
+
+    def _render_report_messages(self, payload, schema_json):
         variables = {
                 "paper_json": json.dumps(payload["paper"], ensure_ascii=False),
                 "brief_json": json.dumps(payload["brief"], ensure_ascii=False),
@@ -213,9 +263,7 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 "insufficient_final_evidence_points_json": json.dumps(
                     payload["insufficient_final_evidence_points"], ensure_ascii=False
                 ),
-                "draft_schema": json.dumps(
-                    draft_schema, ensure_ascii=False
-                ),
+                "draft_schema": schema_json,
             }
         if self._prompts is not None:
             rendered = self._prompts.render(self.synthesis_prompt_name, **variables)
@@ -232,18 +280,16 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 f"<output_schema>\n{variables['draft_schema']}\n</output_schema>\n"
                 f"<input_data>\n{json.dumps(payload, ensure_ascii=False)}\n</input_data>"
             )
-        model_options = self.model_options or ModelCallOptions(temperature=self.temperature)
-        options = replace(
-            model_options,
-            response_format={"type": "json_object"},
-            extra_body={**model_options.extra_body, "json_schema": draft_schema},
-        )
-        permitted_points = [point.point_id for point in brief.novelty_points]
-        permitted_cards = [card.card_id for card in evidence]
-        messages = [ChatMessage(role="system", content=with_chinese_explanations(system)), ChatMessage(role="user", content=user)]
+        return [ChatMessage(role="system", content=with_chinese_explanations(system)),
+                ChatMessage(role="user", content=user)]
+
+    def _submit_report_draft(self, client, messages, options, schema_json, *, points, reviews, cards,
+                             remaining_points=0):
+        permitted_points = [point.point_id for point in points]
+        permitted_cards = [card.card_id for card in cards]
         for attempt in range(2):
             try:
-                response = self._client().complete(messages, options=options)
+                response = client.complete(messages, options=options)
             except ModelCallBudgetExceeded:
                 raise
             except ModelTransportTimeout as exc:
@@ -257,15 +303,16 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                 draft = ReportNarrativeDraft.model_validate(
                     json.loads(_complete_report_json(response.content))
                 )
-                validate_report_draft(draft, novelty_reviews=novelty_reviews,
-                    novelty_points=brief.novelty_points, evidence_cards=evidence)
+                validate_report_draft(draft, novelty_reviews=reviews, novelty_points=points, evidence_cards=cards)
                 return draft
             except (json.JSONDecodeError, ValidationError, ValueError) as exc:
                 if _suspected_report_truncation(response, options.max_tokens, exc):
                     raise ValueError(
                         "suspected_output_truncation: report narrative ended near output limit"
                     ) from exc
-                if attempt:
+                runtime = current_runtime_artifacts()
+                if attempt or (runtime is not None and runtime.config.enabled
+                               and runtime.remaining_report_calls() <= remaining_points):
                     raise ValueError(f"draft_contract_error: {exc}") from exc
                 messages = [
                     *messages,
@@ -278,7 +325,7 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                             f"<error>\n{type(exc).__name__}: {str(exc)[:500]}\n</error>\n"
                             f"<allowed_points>{json.dumps(permitted_points, ensure_ascii=False)}</allowed_points>\n"
                             f"<allowed_cards>{json.dumps(permitted_cards, ensure_ascii=False)}</allowed_cards>\n"
-                            f"<output_schema>\n{variables['draft_schema']}\n</output_schema>"
+                            f"<output_schema>\n{schema_json}\n</output_schema>"
                         ),
                     ),
                 ]
@@ -339,9 +386,9 @@ def _report_paper_context(paper: PaperInput) -> dict[str, Any]:
     return {
         "paper_id": paper.paper_id,
         "title": paper.title,
-        "abstract": paper.abstract,
-        "english_abstract": paper.english_abstract,
-        "claimed_contributions": list(paper.claimed_contributions),
+        "abstract": (paper.abstract or "")[:1600],
+        "english_abstract": (paper.english_abstract or "")[:1600],
+        "claimed_contributions": [text[:240] for text in paper.claimed_contributions[:8]],
         "keywords_zh": list(paper.keywords_zh),
         "keywords_en": list(paper.keywords_en),
     }

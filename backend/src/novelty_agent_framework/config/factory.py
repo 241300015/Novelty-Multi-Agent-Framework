@@ -25,7 +25,7 @@ from ..agents import (
     NoveltyResearchAgent,
     SearchPlannerAgent,
 )
-from ..agents.independent_search_planner import IndependentSearchPlannerAgent
+from ..agents.independent_search_planner import FB4SearchPlannerAgent, IndependentSearchPlannerAgent
 from ..agents.search_plan_compiler import SemanticLimits
 from ..core.runtime_artifacts import RuntimeDebugConfig
 from ..schemas.harness_status import HarnessStatusConfig
@@ -179,6 +179,13 @@ def _validate_extractor_config(config):
                          "configure generate_prompt/review_prompt/reader_prompt/correction_prompt under harness")
 
 
+_SEARCH_PLANNERS = {
+    "fb4": FB4SearchPlannerAgent,
+    "independent_routes": IndependentSearchPlannerAgent,
+    "legacy_tiers": SearchPlannerAgent,
+}
+
+
 def build_search_planner(
     config: Mapping[str, Any],
     registry: ModelRegistry,
@@ -196,10 +203,10 @@ def build_search_planner(
     legacy_prompt = runtime.get("prompt", "search_planner/plan")
     default_mode = "independent_routes" if legacy_prompt == "search_planner/plan" else "legacy_tiers"
     mode = runtime.get("strategy_mode", default_mode)
-    if mode not in {"independent_routes", "legacy_tiers"}:
+    if mode not in _SEARCH_PLANNERS:
         raise ValueError(f"Unsupported search planner strategy_mode: {mode!r}")
-    independent = mode == "independent_routes"
-    agent_type = IndependentSearchPlannerAgent if independent else SearchPlannerAgent
+    independent = mode != "legacy_tiers"
+    agent_type = _SEARCH_PLANNERS[mode]
     return agent_type(
         prompts=prompts,
         models=registry,
@@ -466,6 +473,9 @@ def build_workflow(
             runtime_state_projection=bool(budget_cfg.get("runtime_state_projection", False)),
             harness_status=_legacy_harness_status(raw),
             guided_reading=bool(budget_cfg.get("guided_reading", False)),
+            full_text_limit_per_task=int(retrieval_cfg.get("full_text_limit_per_task", 2)),
+            card_full_text_limit_per_task=int(budget_cfg.get("card_full_text_limit_per_task", 3)),
+            max_cards_per_task=int(budget_cfg.get("max_cards_per_task", 3)),
             text_choices=bool(budget_cfg.get("text_choices", False)),
             reuse_reader_results=bool(budget_cfg.get("reuse_reader_results", False)),
             enable_evidence_checkpoint=bool(budget_cfg.get("enable_evidence_checkpoint", False)),
@@ -514,6 +524,9 @@ def build_workflow(
             min_final_evidence_cards_per_point=int(
                 workflow_cfg.get("min_final_evidence_cards_per_point", 1)
             ),
+            semantic_supplement_sufficient_cards=int(
+                workflow_cfg.get("semantic_supplement_sufficient_cards", 3)
+            ),
             candidate_limit_per_task=int(
                 retrieval_cfg.get("candidate_limit_per_task", 8)
             ),
@@ -529,12 +542,12 @@ def build_workflow(
                     raw.get("runtime_debug", {}).get("max_inline_bytes", 256_000)
                 ),
                 max_physical_provider_requests=int(
-                    raw.get("runtime_debug", {}).get("max_physical_provider_requests", 48)
+                    raw.get("runtime_debug", {}).get("max_physical_provider_requests", 120)
                 ),
                 provider_request_limits_by_stage=dict(
                     raw.get("runtime_debug", {}).get("provider_request_limits_by_stage", {})
                 ),
-                max_model_calls=int(raw.get("runtime_debug", {}).get("max_model_calls", 80)),
+                max_model_calls=int(raw.get("runtime_debug", {}).get("max_model_calls", 600)),
                 llm_pricing_path=Path(
                     raw.get("runtime_debug", {}).get("llm_pricing_path")
                     or RuntimeDebugConfig().llm_pricing_path
@@ -625,8 +638,7 @@ def _build_workflow_from_application_config(
         ),
     )
     planner_config = config.search_planner
-    planner_type = (IndependentSearchPlannerAgent if planner_config.strategy_mode == "independent_routes"
-                    else SearchPlannerAgent)
+    planner_type = _SEARCH_PLANNERS[planner_config.strategy_mode]
     search_planner = planner_type(
         prompts=prompts,
         models=registry,
@@ -750,6 +762,9 @@ def _build_workflow_from_application_config(
             runtime_state_projection=researcher.harness.runtime_state_projection,
             harness_status=config.project.workflow.harness_status,
             guided_reading=researcher.harness.guided_reading,
+            full_text_limit_per_task=database.full_text_limit_per_task,
+            card_full_text_limit_per_task=database.card_full_text_limit_per_task,
+            max_cards_per_task=researcher.max_cards_per_task,
             text_choices=researcher.harness.text_choices,
             reuse_reader_results=researcher.harness.reuse_reader_results,
             enable_evidence_checkpoint=researcher.harness.enable_evidence_checkpoint,
@@ -785,6 +800,7 @@ def _build_workflow_from_application_config(
             min_final_evidence_cards_per_point=(
                 workflow.min_final_evidence_cards_per_point
             ),
+            semantic_supplement_sufficient_cards=workflow.semantic_supplement_sufficient_cards,
             candidate_limit_per_task=database.candidate_limit_per_task,
             runtime_debug=RuntimeDebugConfig(
                 enabled=runtime_debug.enabled,

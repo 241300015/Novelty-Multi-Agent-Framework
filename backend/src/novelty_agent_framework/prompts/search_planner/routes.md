@@ -16,7 +16,7 @@ system: |
   - For follow-up, use the assigned Research Task and Evidence gap to pick routes. Use earlier search results to decide which terms or relationships to change.
 
   ## Search syntax
-  Use one or two concept groups per route. Groups combine with AND. Within a group, one to three alternative terms combine with OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. Put ideas that need to co-occur in separate groups. A distinctive term family may stand alone.
+  {concept_group_instruction} Groups combine with AND. Within a group, one to three alternative terms combine with OR. Each term is sent as an exact phrase. Use short phrases likely to occur verbatim in a title or abstract. Put ideas that need to co-occur in separate groups. A distinctive term family may stand alone.
   </task>
 
   <constraints>

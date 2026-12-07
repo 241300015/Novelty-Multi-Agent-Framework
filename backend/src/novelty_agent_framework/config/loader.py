@@ -247,6 +247,8 @@ def legacy_shape(config: ApplicationConfig) -> dict[str, Any]:
             ),
             "max_total_read_chars": config.researcher.tools.reader.max_total_read_chars,
             "per_tool_limits": config.researcher.harness.per_tool_limits,
+            "max_cards_per_task": config.researcher.max_cards_per_task,
+            "card_full_text_limit_per_task": db.card_full_text_limit_per_task,
         },
         "retrieval": {
             "active_source": db.active_source,

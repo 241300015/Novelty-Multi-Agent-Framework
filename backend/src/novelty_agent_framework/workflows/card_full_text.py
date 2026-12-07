@@ -8,7 +8,7 @@ from ..core.tool_call_harness import ToolCallHarnessEvent
 from ..schemas.failures import RecoveryAction
 
 
-async def acquire_card_full_texts(registry, request, result):
+async def acquire_card_full_texts(registry, request, result, *, limit=3):
     recovery = request.recovery
     if not result.evidence_cards or "database_search" not in registry.names:
         return (), []
@@ -36,9 +36,11 @@ async def acquire_card_full_texts(registry, request, result):
     catalog_loaded = False
     evidence = {item.evidence_id: item for item in result.evidence}
     by_source = {}
+    record_works = {}
     for card in result.evidence_cards:
         for evidence_id in card.evidence_ids:
-            origin = evidence[evidence_id].provenance
+            item = evidence[evidence_id]
+            origin = item.provenance
             if (origin.get("artifact_namespace") != "research_reference" or
                     origin.get("source_kind") != "structured_database"):
                 continue
@@ -60,14 +62,22 @@ async def acquire_card_full_texts(registry, request, result):
                              recovery.action == RecoveryAction.FETCH_FULLTEXT and
                              record_id not in recovery.source_record_ids):
                 continue
+            record_works[record_id] = item.work_id
             records = by_source.setdefault(source, {})
             card_ids = records.setdefault(record_id, [])
             if card.card_id not in card_ids:
                 card_ids.append(card.card_id)
 
     events = []
+    remaining = limit
     for source, records in by_source.items():
-        ids = list(records)
+        ids = list(records)[:remaining]
+        for record in list(records)[remaining:]:
+            events.append(ToolCallHarnessEvent(kind="policy_decision", policy_audit={
+                "namespace": "research_reference", "source_record_id": record,
+                "work_id": record_works[record], "reason_code": "card_full_text_limit_reached",
+            }))
+        remaining -= len(ids)
         # DatabaseSearchArguments accepts at most four records from one source.
         for start in range(0, len(ids), 4):
             batch = ids[start:start + 4]

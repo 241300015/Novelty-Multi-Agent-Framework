@@ -46,6 +46,7 @@ HarnessEventKind = Literal[
     "tool_result",
     "error",
     "finish",
+    "policy_decision",
 ]
 
 
@@ -60,6 +61,8 @@ class ToolCallHarnessEvent:
     detail: str | None = None
     failure_code: C | None = None
     reader_image: ImageContentPart | None = None
+    history_message: ChatMessage | None = None
+    policy_audit: dict[str, Any] | None = None
 
 
 class ToolCallHarnessError(RuntimeError):
@@ -232,8 +235,8 @@ class ToolCallHarness:
         )))
         try:
             context = _build_context(system_prompt, tuple(log))
-            if active_status("researcher") is None and self.config.runtime_state_projection and error.runtime_state is not None:
-                context = _with_runtime_state(context, error.runtime_state)
+            if self.config.runtime_state_projection and error.runtime_state is not None and active_status("researcher") is None:
+                context.append(ChatMessage(role="user", content=_runtime_state_text(error.runtime_state)))
             response = await self.model_client.acomplete(
                 context,
                 options=replace(options or ModelCallOptions(), tools=(), tool_choice="none"),
@@ -265,6 +268,15 @@ class ToolCallHarness:
             )
         )
         policy = self.action_policy_factory(self.registry, scope) if self.action_policy_factory else None
+        audit_policy = getattr(policy, "take_audit", None)
+        project_history = getattr(policy, "project_history", None)
+
+        def record_policy_audit():
+            if audit_policy is not None:
+                log.extend(ToolCallHarnessEvent(kind="policy_decision", policy_audit=row)
+                           for row in audit_policy())
+
+        record_policy_audit()
         scoped_budgets = self.config.round_budgets and policy is not None
         scope_count = policy.budget_scope_count if scoped_budgets else 1
         config = replace(self.config,
@@ -365,22 +377,22 @@ class ToolCallHarness:
                 _append_error(log, "tool-call exploration limit reached", C.BUDGET_TOOLS)
                 raise budget_error("tool-call exploration limit reached", C.BUDGET_TOOLS)
             context = _build_context(system_prompt, tuple(log))
+            runtime_context = []
             if self.config.runtime_state_projection and status is None:
-                context = _with_runtime_state(context,
-                    projected_state(remaining_turns=exploration_turns - turn + 1))
+                runtime_context.append(_runtime_state_text(
+                    projected_state(remaining_turns=exploration_turns - turn + 1)))
             if not self.config.runtime_state_projection and self.config.reuse_reader_results and reader_state.reads:
-                context[0] = replace(context[0], content=context[0].content +
-                    "\nReader state (verified observations in this task): " +
+                runtime_context.append("Reader state (verified observations in this task): " +
                     json.dumps(reader_state.project(), ensure_ascii=False))
             if not self.config.runtime_state_projection and (self.config.finalize_on_budget or self.config.report_budget):
-                context[0] = replace(context[0], content=context[0].content + "\nBudget context: " + json.dumps({
+                runtime_context.append("Budget context: " + json.dumps({
                     "remaining_research_turns": exploration_turns - turn + 1,
                     "remaining_exploration_turns": exploration_turns - turn + 1,
                     "remaining_tool_calls": config.max_tool_calls - tool_calls_used,
                     "remaining_read_chars": (None if config.max_total_read_chars is None
                                              else config.max_total_read_chars - total_read_chars),
                     "remaining_exploration_seconds": (
-                        max(0, round(self.model_client.deadline - time.monotonic(), 1))
+                        max(0, int(self.model_client.deadline - time.monotonic()))
                         if isinstance(getattr(self.model_client, "deadline", None), (int, float)) else None),
                     "finalization_reserved": self.config.finalize_on_budget and self.config.reserve_final_turn,
                     "remaining_per_tool": {
@@ -396,7 +408,9 @@ class ToolCallHarness:
                 }))
             if policy is not None:
                 if hasattr(policy, "model_context"):
-                    context.append(ChatMessage(role="user", content=policy.model_context()))
+                    policy_context = policy.model_context()
+                    if policy_context:
+                        runtime_context.append(policy_context)
                 if self.config.text_choices:
                     choices = policy.choices()
                     call_options = decision_options(options or ModelCallOptions(), choices)
@@ -410,9 +424,9 @@ class ToolCallHarness:
                         'final draft JSON when the choices are empty. Do not call functions or supply execution arguments. '
                         'If the choices are empty, finish with the evidence already observed.'
                     )
-                    context.append(ChatMessage(role="user", content=(
+                    runtime_context.insert(0,
                         "Current Harness choices (only these option_id values are valid):\n" +
-                        json.dumps(choices, ensure_ascii=False) + "\n" + decision_instruction)))
+                        json.dumps(choices, ensure_ascii=False) + "\n" + decision_instruction)
                 else:
                     definitions = policy.definitions()
                     call_options = replace(call_options, tools=definitions,
@@ -422,9 +436,16 @@ class ToolCallHarness:
                         if self.config.defer_final_output else
                         "You may finish with the required JSON when the menu is empty; complete pending stages first."
                     )
-                    context[0] = replace(context[0], content=context[0].content +
-                        "\nUse only the current tool definitions and their allowed options. The runtime owns all tool "
+                    runtime_context.append(
+                        "Use only the current tool definitions and their allowed options. The runtime owns all tool "
                         "arguments. Earlier tool names/options are not callable now. " + finish_instruction)
+            if runtime_context:
+                if not self.config.runtime_state_projection:
+                    marker = "HARNESS_RUNTIME_CONTEXT (generated by the workflow for this turn)"
+                    runtime_context.insert(int(self.config.text_choices), marker)
+                if self.config.text_choices:
+                    call_options = replace(call_options, stable_prefix_messages=len(context))
+                context.append(ChatMessage(role="user", content="\n\n".join(runtime_context)))
             sync_status(remaining_turns=exploration_turns - turn + 1)
             try:
                 response = await self.model_client.acomplete(
@@ -528,6 +549,7 @@ class ToolCallHarness:
             if policy is not None:
                 try:
                     tool_call = policy.resolve(selected_call)
+                    record_policy_audit()
                 except ValueError as exc:
                     # No I/O; bounded by model turns, not charged as a tool execution.
                     _append_error(log, f"action policy rejected selection: {exc}",
@@ -787,14 +809,18 @@ class ToolCallHarness:
                 result = observation.payload.get("record_result", {})
                 if (result.get("content") or {}).get("kind") == "image":
                     reader_image = self.registry.get("reader").model_image(observation, execution_scope)
+            projected = project_history(observation) if project_history is not None else None
             log.append(ToolCallHarnessEvent(
                 kind="tool_result", message=tool_message, reader_image=reader_image,
+                history_message=(self._tool_message(role="tool", tool_call_id=tool_call.id,
+                    content=_serialize_tool_result(projected)) if projected is not None else None),
                 tool_call=tool_call, observation=observation,
             ))
             record_tool(tool_call.name, succeeded=observation.succeeded, reused=reused,
                         observation=observation, round_index=budget_scope)
             if policy is not None:
                 policy.observe(tool_call, observation)
+                record_policy_audit()
                 if hasattr(policy, "project_model_context"):
                     model_context = policy.project_model_context(observation, model_context)
                     log[-1] = replace(log[-1], message=self._tool_message(
@@ -953,7 +979,7 @@ def _build_context(
     for event in trace:
         if event.message is None or event.kind not in {"initial_user_message", "assistant_response", "tool_result"}:
             continue
-        messages.append(event.message)
+        messages.append(event.history_message or event.message)
         if event.reader_image is not None:
             # Chat-completions providers accept vision parts on user messages.
             # Keep the native tool result and its tool_call_id intact.
@@ -1039,11 +1065,8 @@ def _record_budget_stop(*, scope, code, detail, occurrence_id, budget) -> None:
 RUNTIME_STATE_PREFIX = "MACHINE_RUNTIME_STATE\n"
 
 
-def _with_runtime_state(messages, state):
-    # The snapshot is rebuilt outside the trace: exactly one state message per
-    # model request. Original task, assistant and tool messages are untouched.
-    return [messages[0], ChatMessage(role="system", content=RUNTIME_STATE_PREFIX +
-        json.dumps(state, ensure_ascii=False, sort_keys=True)), *messages[1:]]
+def _runtime_state_text(state):
+    return RUNTIME_STATE_PREFIX + json.dumps(state, ensure_ascii=False, sort_keys=True)
 
 
 def _project_runtime_state(config, trace, *, scope, invocation_id, phase,
@@ -1163,7 +1186,7 @@ def _project_runtime_state(config, trace, *, scope, invocation_id, phase,
             "remaining_read_chars": None if config.max_total_read_chars is None else max(0, config.max_total_read_chars - total_read_chars),
             "remaining_per_tool": {name: max(0, limit - per_tool_counts.get(name, 0))
                                    for name, limit in sorted(config.per_tool_limits.items())},
-            "remaining_exploration_seconds": max(0, round(deadline - time.monotonic(), 1))
+            "remaining_exploration_seconds": max(0, int(deadline - time.monotonic()))
                 if isinstance(deadline, (int, float)) else None,
             "global_runtime_budget": "not_owned_by_this_harness"},
         "required_reader_artifact_ids": sorted(required_reader_artifact_ids),

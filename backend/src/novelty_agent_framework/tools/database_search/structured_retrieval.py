@@ -38,11 +38,12 @@ from ...schemas import (
     WorkType,
     SearchStrategy,
 )
-from .adapter import CompiledQuery
+from .adapter import CompiledQuery, QueryAdapterError
 from ...agents.search_plan_compiler import FallbackVariant, build_fallback_chain
 from ...core.runtime_artifacts import (ProviderPhysicalBudgetExceeded,
                                        current_runtime_artifacts)
 from .retrieval_sources import RetrievalSource
+from ...schemas.domain import INDEPENDENT_ROUTE_LEVELS
 
 T = TypeVar("T")
 
@@ -301,6 +302,7 @@ class StructuredSourceRetrievalTool:
         plan = request.search_plan
         chain = build_fallback_chain(plan, preserve_protected=self.fallback_protection)
         pending, failed, unique_hits, chain_warnings = await self._search(chain, request)
+        per_query_limit, request_limit, candidate_limit = self._search_limits(plan)
         runtime = current_runtime_artifacts()
         if runtime is not None:
             runtime.record_retrieval_event({
@@ -308,7 +310,8 @@ class StructuredSourceRetrievalTool:
                 "point_id": request.research_task.novelty_point_id,
                 "task_id": request.research_task.task_id,
                 "attempt": request.research_task.attempt,
-                "candidate_limit": self.candidate_limit,
+                "candidate_limit": candidate_limit,
+                **({"policy": "fb4"} if plan.retrieval_policy == "fb4" else {}),
                 "selected_keys": list(unique_hits),
                 "observed_by_execution": [
                     {"execution_id": item.execution_id,
@@ -345,10 +348,13 @@ class StructuredSourceRetrievalTool:
             results: list[SearchResultRef] = []
             seen_records: set[str] = set()
             partial = False
+            mapping_failed = False
             for rank, original_hit in enumerate(item.hits, start=1):
-                pair = mapped.get(_candidate_key(original_hit))
+                key = _candidate_key(original_hit)
+                pair = mapped.get(key)
                 if pair is None:
                     partial = True
+                    mapping_failed |= key in unique_hits
                     continue
                 record_id = pair[1].source_record_id
                 if record_id in seen_records:
@@ -367,10 +373,11 @@ class StructuredSourceRetrievalTool:
                     source_id=self.source_id,
                     query=item.query.query,
                     parameters={
-                        **_query_parameters(item.query, self.per_query_limit,
-                                            variant=item.variant),
-                        "requests_budget": self.max_provider_requests,
-                        "candidate_output_limit": self.candidate_limit,
+                        **_query_parameters(item.query, per_query_limit, variant=item.variant),
+                        "requests_budget": request_limit,
+                        "candidate_output_limit": candidate_limit,
+                        **({"candidate_selection_only": True}
+                           if plan.retrieval_policy == "fb4" and partial and not mapping_failed else {}),
                         "observed_hits": [
                             {"rank": rank, "document_id": hit.document_id,
                              "candidate_key": _candidate_key(hit),
@@ -393,13 +400,14 @@ class StructuredSourceRetrievalTool:
         executions.sort(key=lambda item: (item.started_at, item.execution_id))
 
         artifacts: dict[str, Artifact] = {}
+        discovery_limit = 0 if request.discovery_only else self.full_text_limit
         # Search abstracts are already persisted on SourceRecord in list.json.
         # Do not create a second, text-file representation during acquisition.
         if self.material_provider is not None:
             self.reference_store.merge_manifest(request.subject_paper_id,
                 works=list(works.values()), source_records=list(records.values()),
                 artifacts=list(artifacts.values()))
-            selected = list(records.values())[:self.full_text_limit]
+            selected = list(records.values())[:discovery_limit]
             if selected:
                 material_bundle = await self._acquire_material_records(request, selected, works)
                 warnings.extend(material_bundle.warnings)
@@ -410,7 +418,7 @@ class StructuredSourceRetrievalTool:
                     records[record.source_record_id] = record
         else:
             full_texts, full_text_warnings = await self._fetch_full_texts(
-                list(enriched_hits.items())[: self.full_text_limit], request=request, failure_sink=failures
+                list(enriched_hits.items())[:discovery_limit], request=request, failure_sink=failures
             )
             warnings.extend(full_text_warnings)
             if self.source.full_text_tool is None and any(
@@ -519,6 +527,11 @@ class StructuredSourceRetrievalTool:
         except Exception as exc:
             return []
 
+    def _search_limits(self, plan: SearchPlan) -> tuple[int, int, int]:
+        if plan.retrieval_policy == "fb4":
+            return min(self.per_query_limit, 8), min(self.max_provider_requests, 6), min(self.candidate_limit, 8)
+        return self.per_query_limit, self.max_provider_requests, self.candidate_limit
+
     async def _search(
         self,
         chain: Sequence[FallbackVariant],
@@ -529,7 +542,7 @@ class StructuredSourceRetrievalTool:
         dict[str, SearchHit],
         list[str],
     ]:
-        """Run base directions first, then eligible fallbacks under a request budget."""
+        """Run native routes or FB4 follow-ups under the same provider budgets."""
 
         pending: list[_PendingExecution] = []
         failed: list[SearchExecution] = []
@@ -539,12 +552,16 @@ class StructuredSourceRetrievalTool:
         provider_failed = False
         blocking_execution: SearchExecution | None = None
         physical_budget_exhausted = False
+        completed_fb4_pairs: set[str] = set()
+        per_query_limit, request_limit, candidate_limit = self._search_limits(request.search_plan)
 
         independent = request.search_plan.is_independent_routes
         legacy_candidate_stop = self.legacy_candidate_stop and not independent
         ordered = list(chain) if legacy_candidate_stop else [
             v for v in chain if v.variant_id == v.base_strategy_id
         ] + [v for v in chain if v.variant_id != v.base_strategy_id]
+        if request.search_plan.retrieval_policy == "fb4":
+            ordered = _fb4_variants(chain)
         fallback_bases = {v.base_strategy_id for v in chain
                           if v.variant_id != v.base_strategy_id}
         for variant in ordered:
@@ -559,15 +576,25 @@ class StructuredSourceRetrievalTool:
         legacy_unique: dict[str, SearchHit] = {}
         runtime = current_runtime_artifacts()
         for variant in ordered:
-            if legacy_candidate_stop and len(legacy_unique) >= self.candidate_limit:
+            if legacy_candidate_stop and len(legacy_unique) >= candidate_limit:
                 break
             if (
-                variant.variant_id != variant.base_strategy_id
+                variant.fb4_stage is None and variant.variant_id != variant.base_strategy_id
                 and base_hit.get(variant.base_strategy_id)
             ):
                 warnings.append(f"{variant.variant_id}: fallback_not_applicable; base strategy hit")
                 continue
+            if variant.fb4_stage == "deepening" and not base_hit.get(variant.base_strategy_id):
+                reason = ("fb4_pair_no_hits" if variant.base_strategy_id in completed_fb4_pairs
+                          else "fb4_pair_not_completed")
+                failed.append(self._fb4_uncompiled_execution(request, variant, reason, per_query_limit))
+                continue
             compiled = self._compile_variant(variant, request.search_plan)
+            if variant.fb4_stage and len(compiled) != 1:
+                failed.append(self._fb4_uncompiled_execution(
+                    request, variant, "fb4_query_compile_failed", per_query_limit))
+                warnings.append(f"FB4 variant {variant.variant_id} must compile to exactly one query")
+                continue
             if not compiled:
                 warnings.append(
                     f"fallback variant {variant.variant_id} failed to compile; skipped"
@@ -584,15 +611,15 @@ class StructuredSourceRetrievalTool:
                     query.query,
                     str(execution_index),
                 )
-                if provider_failed or physical_budget_exhausted or requests_used >= self.max_provider_requests:
+                if provider_failed or physical_budget_exhausted or requests_used >= request_limit:
                     reason = ("retrieval_incomplete_budget" if physical_budget_exhausted
-                              or requests_used >= self.max_provider_requests
+                              or requests_used >= request_limit
                               else "provider_failed")
                     failed.append(SearchExecution(
                         execution_id=execution_id, run_id=request.run_id,
                         tool_name=self.name, source_id=self.source_id,
                         query=query.query,
-                        parameters={**_query_parameters(query, self.per_query_limit, variant=variant),
+                        parameters={**_query_parameters(query, per_query_limit, variant=variant),
                                     "not_run_reason": reason,
                                     **({"blocked_by_execution_id": blocking_execution.execution_id,
                                         "blocked_by_failure_event_id": blocking_execution.failure.event_id,
@@ -600,7 +627,7 @@ class StructuredSourceRetrievalTool:
                                        if reason == "provider_failed" and blocking_execution is not None
                                        and blocking_execution.failure is not None else {}),
                                     "requests_used": requests_used,
-                                    "max_provider_requests": self.max_provider_requests},
+                                    "max_provider_requests": request_limit},
                         status=SearchExecutionStatus.NOT_RUN,
                         failure=make_failure(FailureCode.RETRIEVAL_BUDGET if reason == "retrieval_incomplete_budget" else FailureCode.RETRIEVAL_SKIPPED,
                             scope=_failure_scope(request), message="Query was not executed after an observed source or budget boundary.", occurrence_id=execution_id),
@@ -610,7 +637,7 @@ class StructuredSourceRetrievalTool:
                         runtime.record_retrieval_event({
                             "phase": "provider_query", "execution_id": execution_id,
                             "status": "NOT_RUN", "reason": reason,
-                            "query": query.query, "limit": self.per_query_limit,
+                            "query": query.query, "limit": per_query_limit,
                         })
                     continue
                 requests_used += 1
@@ -618,22 +645,23 @@ class StructuredSourceRetrievalTool:
                     runtime.record_retrieval_event({
                         "phase": "provider_query", "execution_id": execution_id,
                         "status": "START", "query": query.query,
-                        "limit": self.per_query_limit,
+                        "limit": per_query_limit,
                         "strategy_id": query.strategy_id,
+                        **_fb4_parameters(variant),
                         "requests_used": requests_used,
-                        "max_provider_requests": self.max_provider_requests,
+                        "max_provider_requests": request_limit,
                     })
                 try:
                     raw_hits = list(
                         await _invoke_provider(
                             self.source.search_tool.search,
                             query.query,
-                            limit=self.per_query_limit,
+                            limit=per_query_limit,
                         )
                     )
                     hits = [
                         hit if isinstance(hit, SearchHit) else SearchHit(**hit)
-                        for hit in raw_hits
+                        for hit in (raw_hits[:per_query_limit] if variant.fb4_stage else raw_hits)
                     ]
                 except ProviderPhysicalBudgetExceeded:
                     requests_used -= 1
@@ -642,7 +670,7 @@ class StructuredSourceRetrievalTool:
                         execution_id=execution_id, run_id=request.run_id,
                         tool_name=self.name, source_id=self.source_id,
                         query=query.query,
-                        parameters={**_query_parameters(query, self.per_query_limit,
+                        parameters={**_query_parameters(query, per_query_limit,
                                                         variant=variant),
                                     "not_run_reason": "retrieval_incomplete_budget",
                                     "budget_unit": "physical_provider_request"},
@@ -665,7 +693,7 @@ class StructuredSourceRetrievalTool:
                         execution_id=execution_id, run_id=request.run_id,
                         tool_name=self.name, source_id=self.source_id,
                         query=query.query,
-                        parameters={**_query_parameters(query, self.per_query_limit,
+                        parameters={**_query_parameters(query, per_query_limit,
                                                         variant=variant),
                                     "not_run_reason": "replay_miss"},
                         status=SearchExecutionStatus.NOT_RUN,
@@ -694,7 +722,7 @@ class StructuredSourceRetrievalTool:
                             source_id=self.source_id,
                             query=query.query,
                             parameters=_query_parameters(
-                                query, self.per_query_limit, variant=variant
+                                query, per_query_limit, variant=variant
                             ),
                             status=SearchExecutionStatus.FAILED,
                             started_at=started,
@@ -727,12 +755,14 @@ class StructuredSourceRetrievalTool:
                         "status": "SUCCEEDED", "capture_boundary": "SearchTool.search",
                         "raw_result": raw_hits, "normalized_hits": hits,
                     })
+                if variant.fb4_stage == "pair":
+                    completed_fb4_pairs.add(variant.base_strategy_id)
                 if hits:
                     base_hit[variant.base_strategy_id] = True
                 if legacy_candidate_stop:
                     for hit in hits:
                         legacy_unique.setdefault(_candidate_key(hit), hit)
-                    if len(legacy_unique) >= self.candidate_limit:
+                    if len(legacy_unique) >= candidate_limit:
                         break
         # Rotate among base directions, then their fallbacks. A fast or early
         # response cannot monopolize the bounded final candidate set.
@@ -741,25 +771,61 @@ class StructuredSourceRetrievalTool:
             group = groups.setdefault(item.variant.base_strategy_id, [])
             group.extend(item.hits)
         unique: dict[str, SearchHit] = {}
-        while any(groups.values()) and len(unique) < self.candidate_limit:
+        while any(groups.values()) and len(unique) < candidate_limit:
             for group in groups.values():
                 if group:
                     hit = group.pop(0)
                     unique.setdefault(_candidate_key(hit), hit)
-                    if len(unique) >= self.candidate_limit:
+                    if len(unique) >= candidate_limit:
                         break
-        if requests_used >= self.max_provider_requests and any(
-            item.status == SearchExecutionStatus.NOT_RUN for item in failed
-        ):
+        if any(item.parameters.get("not_run_reason") == "retrieval_incomplete_budget"
+               for item in failed):
             warnings.append("retrieval_incomplete_budget")
         if legacy_candidate_stop:
-            unique = dict(list(legacy_unique.items())[:self.candidate_limit])
+            unique = dict(list(legacy_unique.items())[:candidate_limit])
 
         return (
             pending,
             failed,
             unique,
             warnings,
+        )
+
+    def _fb4_uncompiled_execution(
+        self, request: StructuredSourceRetrievalRequest, variant: FallbackVariant,
+        reason: str, per_query_limit: int,
+    ) -> SearchExecution:
+        """Persist an FB4 decision even when no provider query was compiled."""
+        execution_id = self.adapter.stable_id(
+            "sex", request.run_id or request.subject_paper_id, request.research_task.task_id,
+            self.source_id, variant.variant_id, reason,
+        )
+        now = datetime.now(timezone.utc)
+        failure = (make_failure(FailureCode.PLANNER_COMPILE_INVALID, scope=_failure_scope(request),
+            message="FB4 variant did not compile to exactly one provider query.",
+            occurrence_id=execution_id) if reason == "fb4_query_compile_failed" else None)
+        parameters = {
+            "limit": per_query_limit,
+            "task_id": request.research_task.task_id,
+            "novelty_point_id": request.novelty_point.point_id,
+            "strategy_id": variant.variant_id,
+            "level": variant.level,
+            "variant_id": variant.variant_id,
+            "base_strategy": variant.base_strategy_id,
+            "query_representation": "plan_expression",
+            "not_run_reason": reason,
+            **_fb4_parameters(variant),
+        }
+        runtime = current_runtime_artifacts()
+        if runtime is not None:
+            runtime.record_retrieval_event({
+                "phase": "fb4_decision", "execution_id": execution_id, "source_id": self.source_id,
+                "status": "NOT_RUN", "reason": reason, **parameters,
+            })
+        return SearchExecution(
+            execution_id=execution_id, run_id=request.run_id, tool_name=self.name, source_id=self.source_id,
+            query=variant.expression, parameters=parameters, status=SearchExecutionStatus.NOT_RUN,
+            started_at=now, completed_at=now, failure=failure,
         )
 
     async def _enrich_metadata(
@@ -978,6 +1044,32 @@ def _candidate_key(hit: SearchHit) -> str:
     return f"title:{_normalize_text(hit.title)}"
 
 
+def _fb4_variants(chain: Sequence[FallbackVariant]) -> list[FallbackVariant]:
+    """Schedule each route's pair immediately ahead of its conditional refinement."""
+    if sorted(variant.level for variant in chain) != sorted(INDEPENDENT_ROUTE_LEVELS):
+        raise QueryAdapterError("FB4 requires exactly three distinct independent routes")
+    variants = []
+    for base in sorted(chain, key=lambda variant: INDEPENDENT_ROUTE_LEVELS.index(variant.level)):
+        groups = base.expression.split(" AND ")
+        if (base.variant_id != base.base_strategy_id or not 1 <= len(groups) <= 3
+                or any(re.fullmatch(r"C[0-9]+", group) is None for group in groups)
+                or len(set(groups)) != len(groups)):
+            raise QueryAdapterError("FB4 routes require one to three distinct AND-connected concept groups")
+        if len(groups) == 3:
+            variants.append(replace(base, variant_id=f"{base.variant_id}-fb4-pair",
+                expression=" AND ".join(groups[:2]), drop_reason="fb4_first_two_groups", fb4_stage="pair"))
+            variants.append(replace(base, fb4_stage="deepening"))
+        else:
+            variants.append(replace(base, fb4_stage="single"))
+    return variants
+
+
+def _fb4_parameters(variant: FallbackVariant) -> dict[str, str]:
+    if variant.fb4_stage is None:
+        return {}
+    return {"policy": "fb4", "fb4_stage": variant.fb4_stage}
+
+
 def _query_parameters(
     query: CompiledQuery,
     limit: int,
@@ -995,6 +1087,7 @@ def _query_parameters(
         parameters["variant_id"] = variant.variant_id
         parameters["base_strategy"] = variant.base_strategy_id
         parameters["fallback_reason"] = variant.drop_reason or None
+        parameters.update(_fb4_parameters(variant))
     return parameters
 
 

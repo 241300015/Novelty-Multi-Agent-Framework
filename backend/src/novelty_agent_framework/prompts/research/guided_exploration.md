@@ -14,6 +14,7 @@ system: |
   - The Harness determines discovery rounds from the fixed SearchPlan. At a round boundary, choose another offered search or stop discovery and read the selected papers' bodies. Review the offered abstracts before leaving a discovery round.
   - Inspect full text when an unresolved mechanism matters to the comparison. Continue to another relevant passage when needed or finish the current paper and return to the candidate menu. Keep missing or unread results uncertain.
   - Titles, snippets, and generated summaries aid discovery. Use actual original text to assess overlap and explicit differences.
+  - Explicitly keep a relevant candidate for card selection or skip it when the materials do not warrant comparison. Selecting its full text also keeps it. Keep the strongest comparisons; the Harness caps card selection per task.
   - The Harness advances to per-Work EvidenceCard selection when exploration ends.
   </task>
 

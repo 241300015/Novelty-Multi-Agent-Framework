@@ -458,3 +458,61 @@ def test_explicit_provider_recovery_registry_still_enforces_target():
     asyncio.run(execute())
     assert len(database.calls) == 1
     assert database.calls[0][0].source_id == 'openalex'
+
+
+@pytest.mark.parametrize("scenario,expected", [
+    ("covered", A.STOP), ("few_cards", A.RESEARCH_GAP), ("cross_language", A.RESEARCH_GAP),
+    ("independent_technical_branch", A.RESEARCH_GAP), ("technical_partial", A.RESEARCH_GAP),
+    ("count_gap", A.RESEARCH_GAP), ("zero_hits", A.REPLAN_QUERY),
+])
+def test_semantic_supplement_coverage_threshold_and_exceptions(scenario, expected):
+    from novelty_agent_framework.schemas import InsufficientFinalEvidence, NoveltyPoint
+    point = NoveltyPoint(point_id="NP-1", claim="claim")
+    review = NoveltyPointReview(novelty_point_id="NP-1", status="insufficient_evidence",
+        incomplete_reason="semantic_evidence", supplement_request=SupplementRequest(
+            reason="Mechanism remains unknown.",
+            coverage_gap_kind=scenario if scenario in {"cross_language", "independent_technical_branch"} else None))
+    counts = {"NP-1": 3 if scenario == "few_cards" else 4}
+    insufficient = [InsufficientFinalEvidence(
+        novelty_point_id="NP-1", valid_card_count=4, required_card_count=5)] if scenario == "count_gap" else []
+    status = "partial" if scenario == "technical_partial" else "succeeded"
+    results = [] if scenario == "zero_hits" else [{"source_record_id": "record", "rank": 1}]
+    execution = SearchExecution.model_validate({
+        **failed_search().model_dump(), "status": status, "failure": None, "error": None, "results": results})
+    rows = [task_result(search_executions=[execution])]
+    decisions, _ = plan_recovery(paper_id="paper", run_id="run-1", points=[point], results=rows,
+        reviews=[review], insufficient=insufficient, round_number=1, max_rounds=2,
+        valid_card_counts=counts, semantic_supplement_sufficient_cards=4)
+    assert expected in {decision.action for decision in decisions}
+    if scenario == "covered":
+        assert len(decisions) == 1
+        assert decisions[0].reason_code == "semantic_supplement_coverage_sufficient"
+
+
+def test_high_coverage_stops_only_the_point_that_needs_no_new_search():
+    from novelty_agent_framework.schemas import NoveltyPoint
+    points = [NoveltyPoint(point_id=pid, claim="claim") for pid in ["NP-1", "NP-2"]]
+    reviews = [NoveltyPointReview(novelty_point_id=point.point_id, status="insufficient_evidence",
+        incomplete_reason="semantic_evidence") for point in points]
+    decisions, _ = plan_recovery(paper_id="paper", run_id="run-1", points=points, results=[],
+        reviews=reviews, insufficient=[], round_number=1, max_rounds=2,
+        valid_card_counts={"NP-1": 5, "NP-2": 2}, semantic_supplement_sufficient_cards=5)
+    assert {row.point_id: row.action for row in decisions} == {"NP-1": A.STOP, "NP-2": A.RESEARCH_GAP}
+
+
+def test_fb4_expected_filtering_and_untriggered_refinement_preserve_coverage_stop():
+    from novelty_agent_framework.schemas import NoveltyPoint
+    point = NoveltyPoint(point_id="NP-1", claim="claim")
+    review = NoveltyPointReview(novelty_point_id="NP-1", status="insufficient_evidence",
+                               incomplete_reason="semantic_evidence")
+    defaults = {**failed_search().model_dump(), "failure": None, "error": None}
+    filtered = SearchExecution.model_validate({**defaults, "status": "partial",
+        "results": [{"source_record_id": "record", "rank": 1}],
+        "parameters": {"policy": "fb4", "candidate_selection_only": True}})
+    skipped = SearchExecution.model_validate({**defaults, "execution_id": "deepening",
+        "status": "not_run", "parameters": {"policy": "fb4", "not_run_reason": "fb4_pair_no_hits"}})
+    decisions, _ = plan_recovery(paper_id="paper", run_id="run-1", points=[point],
+        results=[task_result(search_executions=[filtered, skipped])], reviews=[review],
+        insufficient=[], round_number=1, max_rounds=2, valid_card_counts={"NP-1": 3})
+    assert len(decisions) == 1 and decisions[0].action == A.STOP
+    assert decisions[0].reason_code == "semantic_supplement_coverage_sufficient"

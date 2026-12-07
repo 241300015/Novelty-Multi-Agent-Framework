@@ -4,6 +4,8 @@ from copy import deepcopy
 from dataclasses import replace
 import json
 
+from reviewer_wire_fixtures import policy_wire_context
+
 import pytest
 from backend.env import ModelResponse
 from novelty_agent_framework.agents.evidence_reviewer import (
@@ -83,7 +85,7 @@ def test_empty_source_has_no_citable_options_but_can_preserve_unknown():
     request.novelty_point.technical_features = ["unknown mechanism"]
     class Empty(ChoosingClient):
         async def acomplete(self, messages, *, options=None):
-            context = next(json.loads(m.content) for m in reversed(messages) if m.content.startswith('{"state":'))
+            context = policy_wire_context(messages, "state")
             if context["state"]["stage"] != "draft":
                 return await super().acomplete(messages, options=options)
             assert context["evidence_choices"] == {}

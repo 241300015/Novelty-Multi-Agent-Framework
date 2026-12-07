@@ -8,7 +8,7 @@ import json
 import pytest
 
 from backend.env import (ChatMessage, ModelCallBudgetExceeded, ModelCallEvent, ModelCallOptions,
-                         ModelProfile, OpenAICompatibleChatClient,
+                         ModelProfile, ModelResponse, OpenAICompatibleChatClient,
                          reset_model_call_budget, set_model_call_budget)
 from novelty_agent_framework.services.model_budget import RunModelBudget
 
@@ -118,3 +118,33 @@ def test_amount_only_budget_has_no_request_count_cap(tmp_path, token_field):
     ledger = json.loads((tmp_path / "budget-ledger.json").read_text())
     assert ledger["max_attempts"] is None
     assert len(ledger["attempts"]) == 81
+
+
+def test_luna_reserves_long_context_cache_write_rate(tmp_path):
+    budget = RunModelBudget(tmp_path/"budget-ledger.json", cap_rmb=Decimal("1"), max_attempts=4)
+    now = datetime.now(timezone.utc)
+    payload = {"messages": [{"role": "user", "content": "a" * 272_001}], "max_completion_tokens": 20}
+    event = ModelCallEvent(alias="luna", provider="openai_compatible", model="gpt-6-luna",
+        call_id="fixture", phase="START", started_at=now, duration_ms=0, message_count=1, request_payload=payload)
+    budget(event)
+    ledger = json.loads(budget.path.read_text())
+    expected = (Decimal(len(json.dumps(payload, ensure_ascii=False).encode())) * Decimal("1.8")
+                + Decimal(20) * Decimal("5.4")) / 1_000_000
+    assert ledger["reserved_total_rmb"] == float(expected)
+    usage = {
+        "prompt_tokens": 280_000, "completion_tokens": 20,
+        "prompt_tokens_details": {"cached_tokens": 200_000, "cache_write_tokens": 30_000},
+    }
+    budget(replace(event, phase="COMPLETE",
+        response=ModelResponse(content="ok", usage=usage)))
+    billed = json.loads(budget.path.read_text())["attempts"][0]
+    assert billed["usage_estimate_status"] == "PRICED"
+    assert billed["usage_estimated_charge_rmb"] == 0.154908
+
+
+@pytest.mark.parametrize("model", ["qwen2.5-7b-instruct", "DEV-4B", "DEV-9B"])
+def test_self_hosted_models_have_explicit_free_rates(model):
+    from novelty_agent_framework.diagnostics.llm_usage import LlmPricingCatalog
+    bill = LlmPricingCatalog.load().calculate(model, {"prompt_tokens": 11, "completion_tokens": 1},
+        occurred_at=datetime.now(timezone.utc))["billing"]
+    assert bill["status"] == "FREE" and bill["amount"] == 0

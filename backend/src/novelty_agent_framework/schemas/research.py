@@ -132,6 +132,8 @@ class CandidateAuditRecord(StrictModel):
         "read_task_interrupted", "card_produced", "excluded",
     ]
     reason: NonEmptyStr
+    reason_code: str | None = None
+    full_text_reason_codes: list[str] = Field(default_factory=list)
     excluded_reason: Literal["target_paper"] | None = None
     identity_match: NonEmptyStr | None = None
 

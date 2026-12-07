@@ -6,7 +6,9 @@ import httpx
 import pytest
 
 from backend.env import ModelResponse
-from novelty_agent_framework.agents.independent_search_planner import IndependentSearchPlannerAgent
+from novelty_agent_framework.agents.independent_search_planner import (
+    FB4SearchPlannerAgent, IndependentSearchPlannerAgent,
+)
 from novelty_agent_framework.agents.search_planner import SearchPlannerExhaustedError
 from novelty_agent_framework.agents.search_plan_compiler import build_fallback_chain
 from novelty_agent_framework.config.experiment import configured_prompt_names
@@ -116,13 +118,15 @@ def test_invalid_or_failed_plan_stops_after_one_call(change, code):
 
 
 @pytest.mark.parametrize("mode, prompt", [
+    ("fb4", "search_planner/routes"),
     ("independent_routes", "search_planner/routes"),
     ("legacy_tiers", "search_planner/plan"),
 ])
 def test_config_selects_and_records_active_planner(mode, prompt):
     config = load_application_config(overrides={"search_planner": {"strategy_mode": mode}})
     planner = build_search_planner(legacy_shape(config), None, None)
-    assert isinstance(planner, IndependentSearchPlannerAgent) == (mode == "independent_routes")
+    assert isinstance(planner, IndependentSearchPlannerAgent) == (mode != "legacy_tiers")
+    assert isinstance(planner, FB4SearchPlannerAgent) == (mode == "fb4")
     assert planner.prompt_name == configured_prompt_names(config)["search_planner"]["plan"] == prompt
 
 

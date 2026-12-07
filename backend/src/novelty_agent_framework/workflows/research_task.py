@@ -93,13 +93,18 @@ class TaskResearcherConfig:
     harness_status: HarnessStatusConfig = field(default_factory=HarnessStatusConfig)
     guided_reading: bool = False
     text_choices: bool = False
+    full_text_limit_per_task: int = 2
+    card_full_text_limit_per_task: int = 3
+    max_cards_per_task: int = 3
 
     def __post_init__(self) -> None:
         if self.text_choices and not self.guided_reading:
             raise ValueError("text_choices requires guided_reading=true")
         if self.guided_reading and self.enable_evidence_checkpoint:
             raise ValueError("guided_reading currently requires enable_evidence_checkpoint=false")
-        if min(self.max_steps, self.max_tool_calls, self.max_chars_per_read,
+        if min(self.full_text_limit_per_task, self.card_full_text_limit_per_task) < 0:
+            raise ValueError("full-text quotas must be nonnegative")
+        if min(self.max_cards_per_task, self.max_steps, self.max_tool_calls, self.max_chars_per_read,
                self.max_total_read_chars) < 1:
             raise ValueError("researcher budgets must be positive")
 
@@ -126,7 +131,8 @@ class TaskResearcherWorkflow:
             self.model_client,
             tool_registry,
             action_policy_factory=(lambda registry, scope: ResearchReadingPolicy(
-                registry, scope, max_chars=min(self.config.max_chars_per_read, 16000)))
+                registry, scope, max_chars=min(self.config.max_chars_per_read, 16000),
+                full_text_limit=self.config.full_text_limit_per_task))
                 if self.config.guided_reading else None,
             config=ToolCallHarnessConfig(
                 round_budgets=self.config.guided_reading,
@@ -174,7 +180,8 @@ class TaskResearcherWorkflow:
         result, trace = await self._research(request, harness=harness)
         if checkpoint is not None:
             result = checkpoint.merge_into(result)
-        acquisition_trace, acquisition_warnings = await acquire_card_full_texts(registry, request, result)
+        acquisition_trace, acquisition_warnings = await acquire_card_full_texts(
+            registry, request, result, limit=self.config.card_full_text_limit_per_task)
         if acquisition_trace or acquisition_warnings:
             bundles, warnings = _trusted_bundles(acquisition_trace)
             result = result.model_copy(update={
@@ -189,6 +196,7 @@ class TaskResearcherWorkflow:
                                         "search_executions": _search_audit(trace), "candidate_audit": build_candidate_audit(
             trace, result.read_results, result.evidence, result.evidence_cards,
             interrupted=result.status == TaskResearchStatus.PARTIAL,
+            card_generation_audit=result.card_generation_audit,
         )})
 
     def recover_checkpoint(self, request: TaskResearchRequest, *, invocation_id: str) -> TaskResearchResult:
@@ -335,10 +343,11 @@ class TaskResearcherWorkflow:
                 self.model_client,
                 self.evidence_builder,
                 system_prompt=library.render(CARD_SELECTION_PROMPT).system,
-                options=self.config.model_options,
+                options=self.config.model_options, max_cards=self.config.max_cards_per_task,
             ).run(
                 request, reads, search_executions=_search_audit(trace, successful_only=True),
                 stop_reason=stop_reason,
+                decisions=[event.policy_audit for event in trace if event.policy_audit],
                 model_budget_exhausted=bool(
                     exploration_failure and exploration_failure.code == FailureCode.MODEL_CALL_BUDGET
                 ),

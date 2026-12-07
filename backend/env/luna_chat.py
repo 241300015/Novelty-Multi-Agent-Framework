@@ -70,6 +70,13 @@ def prepare_luna_payload(payload: dict) -> dict:
     if fmt and fmt.get("type") == "json_schema" and fmt.get("json_schema", {}).get("strict") is True:
         contract = deepcopy(fmt["json_schema"])
         schema = _strict_schema(contract["schema"])
+        if (contract.get("name") == "harness_decision"
+                and set(schema.get("properties", {})) == {"option_id"}):
+            selection = schema["properties"]["option_id"]
+            if selection.get("type") == "string":
+                # Structured output participates in the provider's prefix. The
+                # runtime menu and resolver still constrain valid option IDs.
+                selection.pop("enum", None)
         if needs_result_wrapper(fmt):
             definitions = schema.pop("$defs", None)
             schema = {"type": "object", "properties": {"result": schema},

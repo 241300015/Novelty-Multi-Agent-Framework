@@ -97,3 +97,38 @@ def test_extractor_review_union_retains_reading_constraints_and_unwraps_response
     assert "result" in json.loads(response.raw["choices"][0]["message"]["content"])
     assert response.usage["completion_tokens"] == 30
     assert schema == original
+
+
+def test_luna_text_menus_keep_the_same_wire_schema_and_prefix(monkeypatch):
+    import asyncio
+    from novelty_agent_framework.core.tool_call_harness import ToolCallHarness, ToolCallHarnessConfig
+    from novelty_agent_framework.tools import ResearcherToolRegistry
+    from novelty_agent_framework.workflows.research_reading_policy import ResearchReadingPolicy
+    from test_context_admission import Response, chat_response
+    from test_research_reading_policy import Database, Reader, task_scope
+
+    requests = []
+
+    def transport(request, **_):
+        wire = json.loads(request.data)
+        requests.append(wire)
+        menu = json.loads(wire["messages"][-1]["content"].splitlines()[1])
+        preferred = next((key for key, label in menu.items() if "纳入证据卡" in label or "停止检索" in label), None)
+        # Search the first offered route before stopping at the next boundary.
+        key = (preferred if len(requests) > 1 else None) or next(iter(menu))
+        raw = chat_response()
+        raw["choices"][0]["message"]["content"] = json.dumps({"option_id": key})
+        return Response(raw)
+
+    monkeypatch.setattr("urllib.request.urlopen", transport)
+    harness = ToolCallHarness(client(), ResearcherToolRegistry([Database(), Reader()]),
+        action_policy_factory=lambda registry, scope: ResearchReadingPolicy(registry, scope, full_text_limit=0),
+        config=ToolCallHarnessConfig(text_choices=True, defer_final_output=True))
+    result = asyncio.run(harness.run(system_prompt="stable system", initial_user_message="stable task",
+                                     scope=task_scope()))
+    assert len(requests) == 6 and result.tool_calls_used == 3
+    assert len({req["messages"][-1]["content"].splitlines()[1] for req in requests}) > 1
+    for first, second in zip(requests, requests[1:]):
+        prefix = first["messages"][:-1]
+        assert prefix == second["messages"][:len(prefix)]
+        assert first["response_format"] == second["response_format"]

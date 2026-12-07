@@ -29,7 +29,7 @@ system: |
   - Each choice removes one point before the whole list is reviewed again. Continue pair by pair if duplicates remain, subject to the existing budget.
 
   ## Repair: phase=repair
-  - Return ONLY the repairs array. Each repair has option_id and points. request_recheck additionally requires reason.
+  - Return a JSON object with ONLY the repairs array field. Each repair has option_id and points. request_recheck additionally requires reason.
   - Choose exactly one current option_id for each group. Each points array MUST respect the option's min_points and max_points.
   - Copy each complete option_id verbatim. MUST NOT invent IDs, operations, or paths. Modify ONLY the authorized target_ids and preserve every other candidate.
   - Supply empty points for withdraw, one corrected point for revise, and split the point in response to the specified issue for split.

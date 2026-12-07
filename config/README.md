@@ -53,7 +53,7 @@ PYTHONPATH=backend/src:. python scripts/inspect_config.py \
 
 改变模型能力需要该部署的明确声明，未知tool_calling/json_object/vision不会自动推断为支持。Context计数器示例针对本地vLLM 0.8.5协议；其他服务需选择正确计数方式，不能仅改窗口数字。
 
-`remote-baseline.json`、`local-baseline.json`、`local-reader-reuse.json` 和 `local-harness-guarded.json` 保留原实验条件。新实验使用新运行目录，不覆盖旧报告/配置/源码快照。配置冻结可以复现客户端条件，不保证远端模型或Provider随机结果一致。详细依据及恢复接口见 [本轮配置报告](../docs/experiments/20260927_harness_config_closure/configuration.md)、[恢复报告](../docs/experiments/20260927_harness_config_closure/recovery.md)和[Reviewer恢复说明](../docs/experiments/20260927_harness_config_closure/reviewer_recovery.md)。
+`remote-baseline.json`、`local-baseline.json`、`local-reader-reuse.json` 和 `local-harness-guarded.json` 保留原实验条件。新实验使用新运行目录，不覆盖旧报告/配置/源码快照。配置冻结可以复现客户端条件，不保证远端模型或Provider随机结果一致。当前配置、预算与模型适配规范见 [运行时与模型规范](../docs/agent/runtime-and-models.md)。
 
 arXiv 默认使用现有网页检索通道（`search_transport: "web"`），PaperInput/Web 启动时的参考文献初始化也读取同一份 Provider 配置。需要 API 时，显式设置 `researcher.tools.database_search.providers.arxiv.search_transport` 为 `"api"`。已有参考文献缓存继续复用。
 
@@ -79,4 +79,4 @@ arXiv 默认使用现有网页检索通道（`search_transport: "web"`），Pape
 Reviewer 默认 `controlled_reading=true`，单卡使用 `support_prompt=reviewer/review_support`，
 输出材料支撑性，不输出点级 verdict/confidence。原 `prompt` 和 `controlled_reading=false` 的旧路径保留。
 原有步骤、工具、字符和时间预算继续生效；新路径的格式修复也计入 `max_steps`。
-流程、兼容范围、成本与待验收事项见[Reviewer 受控阅读说明](../docs/reviewer-controlled-reading.md)。
+流程、兼容范围与交接契约见 [架构与 Harness 契约](../docs/agent/architecture-and-harness.md)。

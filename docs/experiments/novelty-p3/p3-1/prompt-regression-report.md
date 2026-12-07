@@ -90,3 +90,16 @@ PYTHONPATH=backend/src:.:tests PYTHON_DOTENV_DISABLED=1 \
 API 回报 1,482 输入、111 输出，共 1,593 token。输入含 1,479 个缓存写入 token，缓存读取为 0。按 OpenAI 短上下文标准费率估算约 US$0.000241，按固定 1 USD = 7.20 CNY 约 ¥0.00173。[OpenAI GPT-6 Luna 定价](https://developers.openai.com/api/docs/models/gpt-6-luna)
 
 这次云端调用替代初次归档中采用的本地模型冒烟结果。初次记录仍可按归档提交 `1efeef86256435b5f69f87d2b53fb56df517cba4` 追溯。
+
+## Luna 云端状态栏复验
+
+显式 profile 为 `config/profiles/openai-gpt6-luna.json`，受测提交为 `5b767f027899923571b02431639670a84c8e1b36`。推理走 OpenAI 托管 Chat Completions；检索返回与论文材料来自固定夹具。原工作流默认 profile 同前。
+
+| 角色 | 云端请求 | 实际验证 |
+| --- | ---: | --- |
+| Planner | 1 | 生成直接前作、相似机制、相似效果三条独立路线。实际消息尾部携带一条 `HARNESS_STATUS_V1`，字段为 `progress`、`search` |
+| Researcher | 5 | 使用 Planner 的真实输出完成 4 次探索决策和 1 次单篇成卡。每次消息尾部携带一条状态栏，字段为 `progress`、`search`、`evidence`。读到 2 条原文记录，生成 1 张引文绑定到夹具原文的证据卡。成卡时状态是 `evidence`，工具执行关闭 |
+
+配置及状态栏 Mock 回归 66 项通过。77 个文件的 Git 执行位从 `100755` 还原为 `100644`，逐文件核对了内容哈希及导出后权限。[云端回执和用量](rendered-prompt-snapshots/luna-planner-researcher-live.json)
+
+两条路径合计 14,991 token，按短上下文标准费率和固定 1 USD = 7.20 CNY 估算约 ¥0.01513。[OpenAI GPT-6 Luna 定价](https://developers.openai.com/api/docs/models/gpt-6-luna)

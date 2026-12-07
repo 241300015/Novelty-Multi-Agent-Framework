@@ -1,11 +1,12 @@
 {
   "archive_files_sha256": {
     "prompt-parity-audit.md": "b7987bee7cbd88289ab76f5fb877aa3a5c27dd30d566be65aebcdf7ea8a5c94c",
-    "prompt-regression-report.md": "9b174163ad15dd3d186be5d64f77babdd041f8cb951db3f8499206260199f87a",
+    "prompt-regression-report.md": "8238f5e939fe0871ded9f8fdb707818800f74a2e11d791a2eac71e6643225ca9",
     "rendered-prompt-snapshots/cloud-wire.json": "1ed6389de2428cb3112a986eca716b06973d5895998c706195e64a441d96beb7",
     "rendered-prompt-snapshots/coordinator.json": "0fadd5497b9241692e98ae6e3f7eb1544a21f8258b82648c7014de87a1593c0f",
     "rendered-prompt-snapshots/effective-config.json": "630c05da6ab86660b37cab91c4e99183f20cbfa02f077df3ab5385fd071cc7ce",
     "rendered-prompt-snapshots/fixed-replay-proof.json": "50518816b4742c892da0db76b55884cd894f6b442a7fa5bf35122942200adeda",
+    "rendered-prompt-snapshots/luna-planner-researcher-live.json": "b2576b37866e05b2f41ecc085963280d22a5dc410c78eabd311362b2e3b6bed1",
     "rendered-prompt-snapshots/luna-real-model-smoke.json": "269a6a889115b8693f9f719e1d41f82f8beb0537f9acd2b70183a95756345222",
     "rendered-prompt-snapshots/manifest.json": "123bc707811b8c27cfd06cd5a293021a7404c9e1a51b33106c42e245e04c445d",
     "rendered-prompt-snapshots/planner.json": "cc053ec76a4cdfdcac16b94dd80c7058f510b666acb4cceb8ecaf2e36ee436d4",
@@ -152,6 +153,19 @@
       "passed": 868,
       "skipped": 3,
       "source": "d45235aa894a63f313b2a074aafaeff76097eba8"
+    },
+    "luna_status_bar_followup": {
+      "estimated_cny": "0.01513296000",
+      "file": "rendered-prompt-snapshots/luna-planner-researcher-live.json",
+      "git_modes_restored": 77,
+      "planner": "passed",
+      "profile": "config/profiles/openai-gpt6-luna.json",
+      "profile_sha256": "5b1cffbc8f400c1166e50ba0817a8e317cc8243eca888cdd137498dd458a9f72",
+      "provider_calls": 6,
+      "researcher": "passed",
+      "retrieval": "synthetic fixtures",
+      "source": "5b767f027899923571b02431639670a84c8e1b36",
+      "total_tokens": 14991
     },
     "offline_backend": {
       "command": "PYTHONPATH=backend/src:. PYTHON_DOTENV_DISABLED=1 PYTHONDONTWRITEBYTECODE=1 unshare --user --map-root-user --net python -B -m pytest -o addopts= -q -rs --tb=short -m 'not live'",

@@ -1,0 +1,64 @@
+{
+  "models": {
+    "gpt-6-luna": {
+      "provider": "openai_compatible",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-6-luna",
+      "api_key_env": "OPENAI_API_KEY",
+      "context_window": 1050000,
+      "supported_params": [
+        "reasoning_effort"
+      ],
+      "capabilities": {
+        "tool_calling": true,
+        "json_object": true,
+        "tool_choices": [
+          "auto",
+          "none"
+        ],
+        "evidence": {
+          "tools": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "choice:auto": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "choice:none": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "json": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+        }
+      }
+    }
+  },
+  "project": {
+    "processing": {
+      "llm_model": "gpt-6-luna",
+      "ocr_fallback_enabled": false
+    }
+  },
+  "search_planner": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  },
+  "researcher": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  },
+  "reviewer": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  },
+  "coordinator": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  },
+  "point_extractor": {
+    "model": {
+      "alias": "gpt-6-luna",
+      "reasoning_effort": "none"
+    }
+  }
+}

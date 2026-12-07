@@ -20,6 +20,7 @@ from pydantic import ValidationError
 
 from novelty_agent_framework.core.errors import WorkflowExecutionError
 from novelty_agent_framework.core.integrity_gates import (
+    validate_card_review_integrity,
     validate_report_integrity,
     validate_review_integrity,
 )
@@ -82,6 +83,7 @@ from ..schemas import (
     TaskResearchStatus,
     WorkflowIssue,
 )
+from .review_reuse import card_review_fingerprint, point_review_fingerprint
 from .state import NoveltyState, NoveltyWorkflowConfig, NoveltyWorkflowServices
 from ..core.supplement_input import build_supplement_input, persisted_material_index
 from ..schemas.supplement_planning import SupplementPlanningResult
@@ -703,6 +705,12 @@ class NoveltyWorkflow:
         audit_decisions = None
         card_reviews = None
         summary_attempts = []
+        point_reviews = {}
+        round_number = state.get("rounds", 1)
+        prior_cards = {(row["novelty_point_id"], row["card_id"]): row
+                       for row in state.get("review_card_results") or []}
+        prior_points = state.get("review_point_results", {})
+        prior_reviews = {review.novelty_point_id: review for review in state.get("novelty_reviews", [])}
 
         if self.services.reviewer is None:
             reviews = [
@@ -735,9 +743,13 @@ class NoveltyWorkflow:
                     card_reviews = [
                         {"index": index, "card_id": card.card_id,
                          "novelty_point_id": card.novelty_point_id,
-                         "status": "pending", "review": None}
+                         "status": "pending", "review": None, "reused": False,
+                         "round": round_number}
                         for index, card in enumerate(validator_accepted, 1)
                     ]
+                rows_by_key = {(row["novelty_point_id"], row["card_id"]): row
+                               for row in card_reviews or []}
+
                 def checkpoint():
                     # Synchronous single-event-loop write; workers never replace
                     # the file with their own partial view.
@@ -766,18 +778,36 @@ class NoveltyWorkflow:
                         return await review_card_body(request, card)
 
                 async def review_card_body(request, card):
-                    row = next(r for r in card_reviews if r["card_id"] == card.card_id
-                               and r["novelty_point_id"] == card.novelty_point_id)
+                    key = (card.novelty_point_id, card.card_id)
+                    row = rows_by_key[key]
+                    single = request.model_copy(update={
+                        "cards": [card],
+                        "evidence": [e for e in request.evidence if e.evidence_id in card.evidence_ids],
+                    })
+                    row["input_fingerprint"] = card_review_fingerprint(single, self.reference_store)
+                    prior = prior_cards.get(key, {})
+                    if (prior.get("status") == "completed"
+                            and prior.get("input_fingerprint") == row["input_fingerprint"]):
+                        try:
+                            saved = parse_card_review(prior["review"])
+                            if saved.incomplete_reason not in {"technical_error", "budget_exhausted", "material_unavailable"}:
+                                validate_card_review_integrity(saved, single, self.reference_store)
+                                row.update(status="completed", review=prior["review"], reused=True,
+                                           source_round=prior.get("source_round", prior.get("round")),
+                                           reason_code="unchanged_validated_card_review")
+                                checkpoint()
+                                return row
+                            row["reason_code"] = "previous_card_review_incomplete"
+                        except (OSError, ValueError, TypeError, KeyError):
+                            row["reason_code"] = "previous_card_review_invalid"
+                    else:
+                        row["reason_code"] = ("card_review_input_changed" if prior.get("status") == "completed"
+                                              else "previous_card_review_failed" if prior
+                                              else "new_card")
                     async with semaphore:
                         row["status"] = "running"
                         checkpoint()
                         try:
-                            single = NoveltyPointReviewRequest(
-                                subject_paper_id=request.subject_paper_id,
-                                novelty_point=request.novelty_point, tasks=request.tasks,
-                                cards=[card], evidence=[e for e in request.evidence
-                                                       if e.evidence_id in card.evidence_ids],
-                            )
                             result = parse_card_review(await _resolve(
                                 self.services.reviewer.review_card(single)
                             ))
@@ -808,7 +838,7 @@ class NoveltyWorkflow:
                         cards=point_cards,
                         evidence=[
                             evidence_by_id[evidence_id]
-                            for evidence_id in requested_ids
+                            for evidence_id in sorted(requested_ids)
                             if evidence_id in evidence_by_id
                             and evidence_by_id[evidence_id].novelty_point_id
                             == point.point_id
@@ -816,6 +846,23 @@ class NoveltyWorkflow:
                     )
                     if two_stage and request.cards and request.evidence:
                         rows = await asyncio.gather(*(review_card(request, card) for card in request.cards))
+                        previous = prior_reviews.get(point.point_id)
+                        prior_point = prior_points.get(point.point_id, {})
+                        summary_row = {"round": round_number, "reused": False,
+                                       "reason_code": "point_review_inputs_changed_or_incomplete"}
+                        point_reviews[point.point_id] = summary_row
+                        if all(row["status"] == "completed" for row in rows):
+                            fingerprint = point_review_fingerprint(rows)
+                            summary_row["input_fingerprint"] = fingerprint
+                            if (all(row["reused"] for row in rows) and previous is not None
+                                    and previous.report_disposition is not None
+                                    and previous.report_disposition.gate_status == "passed"
+                                    and previous.incomplete_reason not in {
+                                        "technical_error", "budget_exhausted", "material_unavailable"}
+                                    and prior_point.get("input_fingerprint") == fingerprint):
+                                summary_row.update(reused=True, reason_code="unchanged_gate_a_point_review",
+                                    source_round=prior_point.get("source_round", prior_point.get("round")))
+                                return previous
                         if all(row["status"] == "failed" for row in rows):
                             return _insufficient_point_review(point.point_id, "全部单卡评审执行失败。")
                         async with semaphore:
@@ -942,7 +989,7 @@ class NoveltyWorkflow:
             run_id=state.get("run_id"),
         )
         persist_reviewer_artifact(state["paper"], "card-reviews",
-            {"card_reviews": card_reviews, "phase": "complete"},
+            {"card_reviews": card_reviews, "point_reviews": point_reviews, "phase": "complete"},
             output_root=self.output_root, run_id=state.get("run_id"))
         persist_reviewer_artifact(state["paper"], "point-reviews",
             {"reviews": [r.model_dump(mode="json") for r in reviews]},
@@ -954,6 +1001,7 @@ class NoveltyWorkflow:
             "novelty_reviews": reviews,
             "review_summary_attempts": summary_attempts,
             "review_card_results": card_reviews,
+            "review_point_results": point_reviews,
             "issues": issues,
         }
 

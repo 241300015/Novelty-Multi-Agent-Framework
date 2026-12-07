@@ -273,6 +273,15 @@ def _validate_review_reads(review, cards, evidence, *, paper_id, reference_store
             paper_id=paper_id, reference_store=reference_store)
 
 
+def validate_card_review_integrity(review, request, reference_store):
+    """Validate a single card's review against its live authorized materials."""
+    from .review_validation import validate_review_references
+
+    validate_review_references(review, request)
+    _validate_partial_review_reads(review, request.cards[0], request.evidence,
+        paper_id=request.subject_paper_id, reference_store=reference_store)
+
+
 def validate_review_integrity(
     reviews: Sequence[NoveltyPointReview], *, evidence_cards: Sequence[EvidenceCard],
     evidence: Sequence[Evidence], tasks: Sequence[ResearchTask],
@@ -338,9 +347,7 @@ def validate_review_integrity(
                 card = next(c for c in cards if c.card_id == row["card_id"])
                 single = request.model_copy(update={"cards": [card], "evidence": [
                     e for e in scoped_evidence if e.evidence_id in card.evidence_ids]})
-                validate_review_references(card_review, single)
-                _validate_partial_review_reads(card_review, card, single.evidence,
-                    paper_id=paper_id, reference_store=reference_store)
+                validate_card_review_integrity(card_review, single, reference_store)
             if review.status is ReviewStatus.REVIEWED:
                 if not cards or not scoped_evidence:
                     raise CodedFailure(C.GATE_CARDS_MISSING, "reviewed result requires accepted Cards and Evidence")

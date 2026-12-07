@@ -73,6 +73,7 @@ class NoveltyState(TypedDict, total=False):
     evidence_integrity: dict
     validator_sources_history: list[dict]
     review_card_results: list[dict] | None
+    review_point_results: dict[str, dict]
     synthesis_integrity: dict
     integrity_rejected_card_ids: Annotated[list[str], add]
     report_integrity: dict

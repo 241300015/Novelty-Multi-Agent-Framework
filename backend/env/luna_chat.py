@@ -59,13 +59,33 @@ def _strict_schema(schema: dict) -> dict:
     return node
 
 
-def prepare_luna_payload(payload: dict) -> dict:
+def _mark_stable_prefix(payload, message_count):
+    # Retain earlier breakpoints as history grows, up to Chat Completions'
+    # four-breakpoint limit. The transient runtime user message stays outside.
+    messages = payload["messages"][:message_count]
+    user_history = [message for message in messages if message.get("role") == "user"]
+    marked = False
+    for index in (0, 2, 6, 12):
+        if index >= len(user_history):
+            break
+        message = user_history[index]
+        if isinstance(message.get("content"), str) and message["content"]:
+            message["content"] = [{"type": "text", "text": message["content"],
+                                   "prompt_cache_breakpoint": {"mode": "explicit"}}]
+            marked = True
+    if marked:
+        payload.setdefault("prompt_cache_options", {"mode": "explicit", "ttl": "30m"})
+
+
+def prepare_luna_payload(payload: dict, *, stable_prefix_messages: int = 0) -> dict:
     """Adapt an already merged request; never mutate caller-owned schemas."""
     if "max_tokens" in payload:
         payload["max_completion_tokens"] = payload.pop("max_tokens")
     payload.setdefault("reasoning_effort", "none")
     if not payload.get("tools"):
         payload.pop("tool_choice", None)
+        if stable_prefix_messages:
+            _mark_stable_prefix(payload, stable_prefix_messages)
     fmt = payload.get("response_format")
     if fmt and fmt.get("type") == "json_schema" and fmt.get("json_schema", {}).get("strict") is True:
         contract = deepcopy(fmt["json_schema"])

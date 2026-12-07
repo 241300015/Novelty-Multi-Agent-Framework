@@ -127,8 +127,25 @@ def test_luna_text_menus_keep_the_same_wire_schema_and_prefix(monkeypatch):
     result = asyncio.run(harness.run(system_prompt="stable system", initial_user_message="stable task",
                                      scope=task_scope()))
     assert len(requests) == 6 and result.tool_calls_used == 3
+    for request in requests:
+        assert request["prompt_cache_options"] == {"mode": "explicit", "ttl": "30m"}
+        assert request["messages"][1]["content"] == [
+            {"type": "text", "text": "stable task", "prompt_cache_breakpoint": {"mode": "explicit"}}]
+        assert isinstance(request["messages"][-1]["content"], str)
+    assert sum(isinstance(message["content"], list) for message in requests[-1]["messages"]) == 2
     assert len({req["messages"][-1]["content"].splitlines()[1] for req in requests}) > 1
     for first, second in zip(requests, requests[1:]):
         prefix = first["messages"][:-1]
         assert prefix == second["messages"][:len(prefix)]
         assert first["response_format"] == second["response_format"]
+
+
+def test_prompt_cache_breakpoints_are_bounded_and_stable_across_long_history():
+    messages = [ChatMessage("system", "fixed system")] + [ChatMessage("user", f"history {i}")
+                for i in range(20)]
+    options = ModelCallOptions(stable_prefix_messages=20)
+    wire = client()._build_payload(messages, options)
+    assert sum(isinstance(message["content"], list) for message in wire["messages"]) == 4
+    assert wire["messages"][-1]["content"] == "history 19"
+    other = client("http://localhost:8000/v1")._build_payload(messages, options)
+    assert "prompt_cache_options" not in other and other["messages"][1]["content"] == "history 0"

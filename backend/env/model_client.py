@@ -210,6 +210,7 @@ class ModelCallOptions:
     tools: Sequence[ToolDefinition] | None = None
     tool_choice: str | Mapping[str, Any] | None = None
     extra_body: Mapping[str, Any] = field(default_factory=dict)
+    stable_prefix_messages: int = 0
 
 
 @dataclass(frozen=True)
@@ -607,7 +608,7 @@ class OpenAICompatibleChatClient:
                 else:
                     payload[key] = value
         if is_luna_chat(profile.base_url, profile.model):
-            return prepare_luna_payload(payload)
+            return prepare_luna_payload(payload, stable_prefix_messages=options.stable_prefix_messages)
         return payload
 
     async def acomplete(

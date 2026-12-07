@@ -28,7 +28,7 @@ Source-of-truth index for cross-module contracts. Always verify exact field defi
   - Provider returns `MaterialAcquisitionResult` containing persisted handles (`work_id`, `source_record_id`, `artifact_id`, `namespace`, format, SHA-256).
   - Reader consumes `artifact_id` + `namespace` (never bare filesystem paths from the LLM), reads bounded character/segment slices, and emits `ReferenceReadResult` with exact `char_start`, `char_end`, and `sha256`.
   - Both `references` and `subject_references` namespaces share the same Reader contract; cross-namespace bare ID collisions are expected and must be disambiguated by `namespace`.
-  - Historical v1 JSON payload example is archived at [docs/archive/provider-reader-interface-v1.example.json](../archive/provider-reader-interface-v1.example.json).
+  - Test-enforced v1 JSON contract fixture (do not move): [docs/provider-reader-interface-v1.example.json](../provider-reader-interface-v1.example.json) (validated by `tests/test_material_schemas.py`).
 
 ## 3. Validator Metadata Verification & Author-Name Matching
 
@@ -45,6 +45,7 @@ Source-of-truth index for cross-module contracts. Always verify exact field defi
 ## 4. Failure Codes & Recovery Actions
 
 - **Single source of truth**: `backend/src/novelty_agent_framework/core/errors.py`, `core/failure_classification.py`, `schemas/failures.py`.
+- **Test-enforced catalog (do not move)**: [docs/error-and-supplement-codes.md](../error-and-supplement-codes.md) — `tests/test_correction_trace.py` asserts every `FailureCode` in code is documented here.
 - Error taxonomy separates **layer**, **detecting node**, **category code**, and **specific cause code** (`FailureCode`), plus bounded **recovery actions** (`RecoveryAction`).
 - Design rules when adding or handling codes:
   - Never mask provider HTTP/network failures (`FAILED` / `PROVIDER_FAILED`) as empty search results (`ZERO_RESULT`).

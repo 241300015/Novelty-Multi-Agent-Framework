@@ -4,7 +4,7 @@
 
 2026-10-17 明确维护原则：本文件是集中维护的错误码目录文档，程序定义与之同步，其他文档和 Issue 引用本目录，不另建分散码表。统一错误码用于识别问题并调用所属节点、位置和层次的本地纠错逻辑；纠错实现分别保留在 Reader、Research、Builder、Validator、Reviewer、Harness 等责任位置，不要求统一算法或集中调度。
 
-P0-02 已将发生位置、适用上下文、拥有处理权的函数、停止边界及实现／验证状态加入程序目录；本文的逐码表与责任映射是人可读的集中目录。同一码在不同层次可有不同处理，`scope.node` 保留本次发现位置；不能仅凭建议动作宣称已自动纠错。具体分工见[后端代码审查与待办清单](后端代码审查与待办清单.md)。
+P0-02 已将发生位置、适用上下文、拥有处理权的函数、停止边界及实现／验证状态加入程序目录；本文的逐码表与责任映射是人可读的集中目录。同一码在不同层次可有不同处理，`scope.node` 保留本次发现位置；不能仅凭建议动作宣称已自动纠错。具体分工见[历史代码审查与待办清单](archive/后端代码审查与待办清单.md)。
 
 ## 错误码（FailureCode）
 
@@ -97,7 +97,7 @@ P0-02 已将发生位置、适用上下文、拥有处理权的函数、停止�
 
 - 总图的语义补检条件显式检查 `insufficient_evidence` 与 `semantic_evidence`；存在补查请求本身不保证触发恢复。
 - 默认替代来源列表为空；`max_rounds=1` 时不会执行第二轮补检；局部换来源不再通过补检主链调度。
-- 三类补检码各自进入独立 Coordinator Harness 工作流，由程序选择对应可执行策略；同码可覆盖多个点，同点多码保留独立决策和任务，task_type 分别为 research_gap / feature_supplement / replan_query。Coordinator 采用 choice-only：LLM 选择程序发放的 option_id，程序填写 Reader 参数并执行，阶段结束后 LLM 生成决策及任务。非法选项沿用已有 Harness 错误码；数据契约与任务校验边界见[任务级补检工作规范](任务级补检数据契约与Coordinator工作规范.md)。规划失败使用既有模型／输出错误码记录，转 STOP，不能伪造规则任务兜底。
+- 三类补检码各自进入独立 Coordinator Harness 工作流，由程序选择对应可执行策略；同码可覆盖多个点，同点多码保留独立决策和任务，task_type 分别为 research_gap / feature_supplement / replan_query。Coordinator 采用 choice-only：LLM 选择程序发放的 option_id，程序填写 Reader 参数并执行，阶段结束后 LLM 生成决策及任务。非法选项沿用已有 Harness 错误码；数据契约与任务校验边界见[架构与 Harness 契约](agent/architecture-and-harness.md)。规划失败使用既有模型／输出错误码记录，转 STOP，不能伪造规则任务兜底。
 - 报告保存错误事件、任务级恢复决策和纠错索引引用；索引保留已接入本地纠错的执行、结果与重新核验。未接入节点不会被伪造成已执行。
 - 单卡运行错误、汇总恢复、研究检查点和总图之间仍有未完成的业务回传边界；P0-02 的统一契约和可查询记录不等于端到端自动错误处理已完成。
 - 历史离线测试和限定动作验证不等于真实多来源切换及语义补检效果验收。
@@ -147,7 +147,7 @@ Planner 内部纠错由 `SearchPlannerAgent._plan()` 执行，同步及异步入
 `planner.draft.exclude_conflicts_positive_concept`、`planner.draft.undefined_concept` 的受控修复，
 以及当时越界即终止策略下的 `planner.repair.scope_violation` 与整批派发阻断。模型为 `qwen2.5-7b-instruct`，
 5 次修复均通过复核，2 次越界注入均按预期拒绝。原始草稿与修复响应均来自真实调用，
-故障由实验明确注入；这不构成自然错误率或一般修复成功率的估计。范围与记录位置见[数据链说明](data_flow.md)。
+故障由实验明确注入；这不构成自然错误率或一般修复成功率的估计。范围与记录位置见[架构与 Harness 契约](agent/architecture-and-harness.md)。
 
 随后增加受限协议纠正，最终版本本地真实验证 23 次调用、7 个场景检查符合预期：四种字段修复成功，
 非法字段编号由 `harness.decision.schema_invalid` 拒绝，成功/失败批分别派发 2/0 项。
@@ -405,7 +405,7 @@ pytest -m live tests/test_live_arxiv_tools.py::test_live_arxiv_search_fetch_reso
 选择参数错误按 `tool.arguments.schema_invalid` 留痕并允许一次反馈修正；预算终止记录
 `harness.budget.turns_exhausted`。摘要与持久化身份不符记录 `recovery.scope.changed`。
 生成和补充的来源必须来自实际读取记录，否则使用 `model.output_reference`。
-处理函数、trace 位置与尚未实现的语义检查见 [全文阅读契约](point-extractor-paper-reading.md)。
+处理函数、trace 位置与尚未实现的语义检查见 [架构与 Harness 契约](agent/architecture-and-harness.md)。
 该接入不新增错误码；trace 中的结构化记录不等同于全仓统一 FailureEvent 迁移完成。
 
 ### Validator 元数据核对（2026-10-27）

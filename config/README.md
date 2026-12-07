@@ -101,4 +101,4 @@ arXiv 默认使用现有网页检索通道（`search_transport: "web"`），Pape
 Reviewer 默认 `controlled_reading=true`，单卡使用 `support_prompt=reviewer/review_support`，
 输出材料支撑性，不输出点级 verdict/confidence。原 `prompt` 和 `controlled_reading=false` 的旧路径保留。
 原有步骤、工具、字符和时间预算继续生效；新路径的格式修复也计入 `max_steps`。
-流程、兼容范围、成本与待验收事项见[Reviewer 受控阅读说明](../docs/reviewer-controlled-reading.md)。
+流程、兼容范围与双模式差异见 [双模式与标准 Agent 架构](../docs/agent/architecture-and-harness.md)。

@@ -7,6 +7,9 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator
 
 
+from ..schemas.harness_status import HarnessStatusConfig
+
+
 class ConfigModel(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
 
@@ -261,6 +264,7 @@ class CorsConfig(ConfigModel):
 
 
 class WorkflowConfig(ConfigModel):
+    harness_status: HarnessStatusConfig = Field(default_factory=HarnessStatusConfig)
     recovery_provider_order: list[str] = Field(default_factory=list)
     metadata_verification_enabled: bool = True
     metadata_sources: dict[str, dict[str, Any]] | None = None

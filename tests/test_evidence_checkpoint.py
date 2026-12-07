@@ -371,7 +371,8 @@ def test_failed_disk_write_never_acknowledges_durable_checkpoint(builder, monkey
     monkeypatch.setattr(checkpoint_module, "_atomic_write_json", fail_write)
     model = FaultModel(reader(), submission(), RuntimeError("later model failure"))
     result = asyncio.run(workflow(builder, model).ainvoke(scope()))
-    observation = json.loads(model.calls[2][0][-1].content)
+    tool_message = next(message for message in reversed(model.calls[2][0]) if message.role == "tool")
+    observation = json.loads(tool_message.content)
     assert observation["succeeded"] is False
     assert "disk full" in observation["error"]
     assert observation.get("durable") is not True

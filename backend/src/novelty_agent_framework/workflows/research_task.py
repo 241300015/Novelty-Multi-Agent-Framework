@@ -16,6 +16,10 @@ from pydantic import ValidationError
 
 from ..core.format_repair import repair_json
 from ..core import ToolCallHarness, ToolCallHarnessConfig, ToolCallHarnessError
+from ..core.harness_state import EvidenceState
+from ..core.harness_status import StatusModelClient, status_invocation
+from ..core.research_harness_status import supplement_leads
+from ..schemas.harness_status import HarnessStatusConfig
 from ..core.research_card_harness import ResearchCardHarness, project_search_route
 from ..schemas import (
     ReferenceReadResult,
@@ -86,6 +90,7 @@ class TaskResearcherConfig:
     reuse_reader_results: bool = False
     enable_evidence_checkpoint: bool = False
     runtime_state_projection: bool = False
+    harness_status: HarnessStatusConfig = field(default_factory=HarnessStatusConfig)
     guided_reading: bool = False
     text_choices: bool = False
 
@@ -111,13 +116,14 @@ class TaskResearcherWorkflow:
         prompts: PromptLibrary | None = None,
         config: TaskResearcherConfig | None = None,
     ) -> None:
-        self.model_client = model_client
+        self.config = config or TaskResearcherConfig()
+        self.model_client = (StatusModelClient(model_client, "researcher")
+                             if self.config.harness_status.enabled else model_client)
         self.tools = tool_registry
         self.evidence_builder = evidence_builder
         self.prompts = prompts
-        self.config = config or TaskResearcherConfig()
         self.harness = ToolCallHarness(
-            model_client,
+            self.model_client,
             tool_registry,
             action_policy_factory=(lambda registry, scope: ResearchReadingPolicy(
                 registry, scope, max_chars=min(self.config.max_chars_per_read, 16000)))
@@ -140,6 +146,23 @@ class TaskResearcherWorkflow:
 
     async def ainvoke(self, request: TaskResearchRequest) -> TaskResearchResult:
         request = TaskResearchRequest.model_validate(request)
+        with status_invocation(self.config.harness_status, role="researcher",
+                               task=request.research_task, run_id=request.run_id) as status:
+            if status is not None:
+                status.observe(supplement_leads(request.research_task), origin="coordinator_supplement")
+            result = await self._invoke(request)
+            if status is not None:
+                evidence = {item.evidence_id: item for item in result.evidence}
+                status.observe(tuple(
+                    EvidenceState(
+                        card_id=card.card_id, stage="built", source="TaskResearchResult.evidence_cards",
+                        work_ids=tuple(sorted({evidence[key].work_id for key in card.evidence_ids})),
+                    )
+                    for card in result.evidence_cards
+                ), origin="research_completed")
+            return result
+
+    async def _invoke(self, request: TaskResearchRequest) -> TaskResearchResult:
         checkpoint = (EvidenceCheckpointSession(self.evidence_builder, request)
                       if self.config.enable_evidence_checkpoint else None)
         registry = EvidenceCheckpointRegistry(self.tools, checkpoint) if checkpoint else self.tools

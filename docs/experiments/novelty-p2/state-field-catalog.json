@@ -1,0 +1,966 @@
+{
+  "task_id": "NOVELTY-P2",
+  "schema_version": 1,
+  "study_fingerprint": "452c789395baef7f6b2548d58b2aa52fd6e72c457627950a26fdf2f83a78e112",
+  "default_mode": "status_and_protocol",
+  "candidate_role_projection": {
+    "mode": "status_and_protocol",
+    "planner_fields": [
+      "progress",
+      "search"
+    ],
+    "researcher_fields": [
+      "progress",
+      "search",
+      "evidence"
+    ]
+  },
+  "conditions": [
+    {
+      "name": "F0",
+      "accepted": 47,
+      "observations": 48,
+      "paired_with_f0": null
+    },
+    {
+      "name": "F1",
+      "accepted": 45,
+      "observations": 48,
+      "paired_with_f0": {
+        "better": 0,
+        "worse": 2,
+        "tied": 46
+      }
+    },
+    {
+      "name": "F2",
+      "accepted": 45,
+      "observations": 48,
+      "paired_with_f0": {
+        "better": 0,
+        "worse": 2,
+        "tied": 46
+      }
+    },
+    {
+      "name": "F3",
+      "accepted": 45,
+      "observations": 48,
+      "paired_with_f0": {
+        "better": 0,
+        "worse": 2,
+        "tied": 46
+      }
+    },
+    {
+      "name": "F4",
+      "accepted": 45,
+      "observations": 48,
+      "paired_with_f0": {
+        "better": 0,
+        "worse": 2,
+        "tied": 46
+      }
+    },
+    {
+      "name": "F-All",
+      "accepted": 48,
+      "observations": 48,
+      "paired_with_f0": {
+        "better": 1,
+        "worse": 0,
+        "tied": 47
+      }
+    },
+    {
+      "name": "P1",
+      "accepted": 48,
+      "observations": 48,
+      "paired_with_f0": {
+        "better": 1,
+        "worse": 0,
+        "tied": 47
+      }
+    }
+  ],
+  "fields": [
+    {
+      "field_name": "scope_and_versions",
+      "semantics": "运行、点、任务、尝试、调用层级及单调状态版本和协议结构版本",
+      "owner": "Harness",
+      "scope": "Workflow → NoveltyPoint → ResearchTask → Agent Invocation",
+      "source": "运行身份、ResearchTask、状态事件",
+      "update_trigger": "注册作用域或应用新事件",
+      "trust_level": "运行时事实",
+      "lifecycle": "运行注册表／调用",
+      "consumer": "Planner, Researcher",
+      "decision_purpose": "判断状态是否属于当前任务及版本",
+      "projection_format": "每请求 envelope",
+      "experimental_evidence": {
+        "cases": [
+          "PFX12",
+          "PFX13",
+          "PFX14",
+          "PFX16"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [
+          "PFX13/F2/1",
+          "PFX13/F4/1",
+          "PFX13/F3/1",
+          "PFX13/F1/1",
+          "PFX13/F0/1",
+          "PFX13/F3/2",
+          "PFX13/F4/2",
+          "PFX13/F2/2",
+          "PFX13/F1/2",
+          "PFX13/F3/3",
+          "PFX13/F2/3",
+          "PFX13/F1/3",
+          "PFX13/F4/3"
+        ],
+        "conditions": [
+          "F0",
+          "F1",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 11,
+            "decisions": 12
+          },
+          "F1": {
+            "accepted": 9,
+            "decisions": 12
+          },
+          "F-All": {
+            "accepted": 12,
+            "decisions": 12
+          },
+          "P1": {
+            "accepted": 12,
+            "decisions": 12
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "启用状态时必需"
+      },
+      "observed_benefit": "关联前缀中 F0 为 11/12，F-All 为 12/12。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "envelope",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX20",
+          "PFX21"
+        ]
+      }
+    },
+    {
+      "field_name": "phase",
+      "semantics": "当前规划、探索、预算收尾、证据生成和任务终态",
+      "owner": "Harness / Workflow",
+      "scope": "Agent Invocation、ResearchTask",
+      "source": "原角色调用阶段和 TaskResearchResult.status",
+      "update_trigger": "阶段切换或任务终态",
+      "trust_level": "运行时事实",
+      "lifecycle": "任务和调用",
+      "consumer": "Planner, Researcher",
+      "decision_purpose": "确认阶段允许的下一步",
+      "projection_format": "短状态标签",
+      "experimental_evidence": {
+        "cases": [
+          "PFX06",
+          "PFX10"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [],
+        "conditions": [
+          "F0",
+          "F1",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 6,
+            "decisions": 6
+          },
+          "F1": {
+            "accepted": 6,
+            "decisions": 6
+          },
+          "F-All": {
+            "accepted": 6,
+            "decisions": 6
+          },
+          "P1": {
+            "accepted": 6,
+            "decisions": 6
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "启用状态时必需"
+      },
+      "observed_benefit": "关联前缀中 F0 为 6/6，F-All 为 6/6。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "envelope",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX19",
+          "PFX20"
+        ]
+      }
+    },
+    {
+      "field_name": "local_budget",
+      "semantics": "含可用调用、字符及逐轮配额。收尾权限独立于剩余额度",
+      "owner": "ToolCallHarness",
+      "scope": "Agent Invocation",
+      "source": "原预算计数器与授权菜单",
+      "update_trigger": "工具计费、读字符、开始下一决策、收尾",
+      "trust_level": "只读运行时额度快照",
+      "lifecycle": "调用",
+      "consumer": "Researcher；Planner 仅可用规划额度",
+      "decision_purpose": "区分受限动作和可继续动作",
+      "projection_format": "小型计数或 unknown",
+      "experimental_evidence": {
+        "cases": [
+          "PFX09",
+          "PFX10",
+          "PFX13",
+          "PFX14",
+          "PFX16"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [
+          "PFX13/F2/1",
+          "PFX13/F4/1",
+          "PFX13/F3/1",
+          "PFX13/F1/1",
+          "PFX13/F0/1",
+          "PFX13/F3/2",
+          "PFX13/F4/2",
+          "PFX13/F2/2",
+          "PFX13/F1/2",
+          "PFX13/F3/3",
+          "PFX13/F2/3",
+          "PFX13/F1/3",
+          "PFX13/F4/3"
+        ],
+        "conditions": [
+          "F0",
+          "F1",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 14,
+            "decisions": 15
+          },
+          "F1": {
+            "accepted": 12,
+            "decisions": 15
+          },
+          "F-All": {
+            "accepted": 15,
+            "decisions": 15
+          },
+          "P1": {
+            "accepted": 15,
+            "decisions": 15
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "按需采用"
+      },
+      "observed_benefit": "关联前缀中 F0 为 14/15，F-All 为 15/15。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "progress",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX13",
+          "PFX18",
+          "PFX20",
+          "PFX21"
+        ]
+      }
+    },
+    {
+      "field_name": "workflow_model_budget",
+      "semantics": "既有模型账本允许的剩余保留次数；提供者未知则留空",
+      "owner": "Model budget ledger",
+      "scope": "Workflow",
+      "source": "RunModelBudget.remaining_reservations",
+      "update_trigger": "预算保留／状态请求取样",
+      "trust_level": "运行时账本只读",
+      "lifecycle": "运行",
+      "consumer": "Planner, Researcher",
+      "decision_purpose": "判断全局预算和局部工具额度的区别",
+      "projection_format": "带作用域计数",
+      "experimental_evidence": {
+        "cases": [
+          "PFX10",
+          "PFX14"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [],
+        "conditions": [
+          "F0",
+          "F1",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 6,
+            "decisions": 6
+          },
+          "F1": {
+            "accepted": 6,
+            "decisions": 6
+          },
+          "F-All": {
+            "accepted": 6,
+            "decisions": 6
+          },
+          "P1": {
+            "accepted": 6,
+            "decisions": 6
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "复用账本",
+        "projection": "有权威快照时按需采用"
+      },
+      "observed_benefit": "关联前缀中 F0 为 6/6，F-All 为 6/6。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "progress",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX18",
+          "PFX20"
+        ]
+      }
+    },
+    {
+      "field_name": "handoff",
+      "semantics": "来源、接收方、原任务计划引用、状态版本、只读余额和逻辑交接数",
+      "owner": "Harness",
+      "scope": "ResearchTask",
+      "source": "实际图调度及现有 SearchPlan/ResearchTask",
+      "update_trigger": "实际交接；重发复用原回执",
+      "trust_level": "运行时交接事实",
+      "lifecycle": "任务",
+      "consumer": "Planner, Researcher",
+      "decision_purpose": "定位授权任务与可解析计划",
+      "projection_format": "一条接收方回执引用",
+      "experimental_evidence": {
+        "cases": [
+          "PFX12",
+          "PFX14"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [],
+        "conditions": [
+          "F0",
+          "F1",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 6,
+            "decisions": 6
+          },
+          "F1": {
+            "accepted": 6,
+            "decisions": 6
+          },
+          "F-All": {
+            "accepted": 6,
+            "decisions": 6
+          },
+          "P1": {
+            "accepted": 6,
+            "decisions": 6
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "发生该角色交接时按需采用"
+      },
+      "observed_benefit": "关联前缀中 F0 为 6/6，F-All 为 6/6。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "progress",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX20"
+        ]
+      }
+    },
+    {
+      "field_name": "query_history_and_execution_status",
+      "semantics": "实际逻辑检索式、来源、路线、已执行记录及失败／部分／空／未知／未执行状态",
+      "owner": "Harness with Researcher adapter",
+      "scope": "Agent Invocation，授权同点早期任务只读",
+      "source": "SearchExecution 及实际编译后参数",
+      "update_trigger": "查询回执；Planner 可读同一点先前调用来源",
+      "trust_level": "逻辑层事实，物理派发另记",
+      "lifecycle": "调用、同点历史",
+      "consumer": "Planner 迭代任务；Researcher 当前任务",
+      "decision_purpose": "避免重复查询，识别失败和遗漏覆盖",
+      "projection_format": "近期记录、路线及状态",
+      "experimental_evidence": {
+        "cases": [
+          "PFX01",
+          "PFX02",
+          "PFX05",
+          "PFX08",
+          "PFX11",
+          "PFX16"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [],
+        "conditions": [
+          "F0",
+          "F2",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 18,
+            "decisions": 18
+          },
+          "F2": {
+            "accepted": 18,
+            "decisions": 18
+          },
+          "F-All": {
+            "accepted": 18,
+            "decisions": 18
+          },
+          "P1": {
+            "accepted": 18,
+            "decisions": 18
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "按角色和上下文采用"
+      },
+      "observed_benefit": "关联前缀中 F0 为 18/18，F-All 为 18/18。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "search",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX17"
+        ]
+      }
+    },
+    {
+      "field_name": "raw_returned_document_ids",
+      "semantics": "单条逻辑 Provider 有界返回时已观测的文献身份，部分旧回执缺失",
+      "owner": "Researcher adapter",
+      "scope": "Agent Invocation",
+      "source": "SearchExecution.parameters.observed_hits",
+      "update_trigger": "完成逻辑查询并有可记录回执",
+      "trust_level": "实际有界结果，不是全文索引",
+      "lifecycle": "调用与运行轨迹",
+      "consumer": "程序诊断",
+      "decision_purpose": "核对原返回与实际候选截断",
+      "projection_format": "保留轨迹及已观测条数，身份明细按需回查",
+      "experimental_evidence": {
+        "cases": [
+          "PFX01",
+          "PFX02",
+          "PFX05"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [],
+        "conditions": [
+          "F0",
+          "F2",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "F2": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "F-All": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "P1": {
+            "accepted": 9,
+            "decisions": 9
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "默认只投影计数"
+      },
+      "observed_benefit": "关联前缀中 F0 为 9/9，F-All 为 9/9。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "search",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX17"
+        ]
+      }
+    },
+    {
+      "field_name": "tool_and_model_counters",
+      "semantics": "真实模型派发、逻辑工具执行、缓存重用、Planner 重试各有独立计数",
+      "owner": "Harness and ModelClient",
+      "scope": "Agent Invocation",
+      "source": "实际工具返回及 TRANSPORT_INVOKED；Planner 重试记录",
+      "update_trigger": "收到真实事件且去重后",
+      "trust_level": "运行时计数；非统一 attempt",
+      "lifecycle": "调用",
+      "consumer": "程序诊断、Researcher 局部决策",
+      "decision_purpose": "区分实际执行与重用、定位反复尝试",
+      "projection_format": "计数及近期来源记录",
+      "experimental_evidence": {
+        "cases": [
+          "PFX08",
+          "PFX09",
+          "PFX14"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [],
+        "conditions": [
+          "F0",
+          "F1",
+          "F2",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "F1": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "F2": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "F-All": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "P1": {
+            "accepted": 9,
+            "decisions": 9
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "保留按需计数"
+      },
+      "observed_benefit": "关联前缀中 F0 为 9/9，F-All 为 9/9。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "progress/search",
+        "eligible_roles": [
+          "planner",
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX18",
+          "PFX20"
+        ]
+      }
+    },
+    {
+      "field_name": "candidate_and_material_handles",
+      "semantics": "进入候选集合的稳定 Work、SourceRecord、Artifact；查询论文参考资料另保留命名空间",
+      "owner": "Researcher adapter",
+      "scope": "Agent Invocation",
+      "source": "DatabaseSearchResult、ReferenceSearchResult",
+      "update_trigger": "真实候选结果返回或物料可用状态被更新",
+      "trust_level": "候选和来源事实",
+      "lifecycle": "调用",
+      "consumer": "Researcher",
+      "decision_purpose": "在真实可读材料中选择并核验",
+      "projection_format": "对象句柄与可用状态",
+      "experimental_evidence": {
+        "cases": [
+          "PFX01",
+          "PFX02",
+          "PFX03",
+          "PFX04",
+          "PFX06",
+          "PFX12",
+          "PFX13"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [
+          "PFX13/F2/1",
+          "PFX13/F4/1",
+          "PFX13/F3/1",
+          "PFX13/F1/1",
+          "PFX13/F0/1",
+          "PFX13/F3/2",
+          "PFX13/F4/2",
+          "PFX13/F2/2",
+          "PFX13/F1/2",
+          "PFX13/F3/3",
+          "PFX13/F2/3",
+          "PFX13/F1/3",
+          "PFX13/F4/3"
+        ],
+        "conditions": [
+          "F0",
+          "F3",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 20,
+            "decisions": 21
+          },
+          "F3": {
+            "accepted": 18,
+            "decisions": 21
+          },
+          "F-All": {
+            "accepted": 21,
+            "decisions": 21
+          },
+          "P1": {
+            "accepted": 21,
+            "decisions": 21
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "Researcher 按需采用"
+      },
+      "observed_benefit": "关联前缀中 F0 为 20/21，F-All 为 21/21。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "evidence",
+        "eligible_roles": [
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX13",
+          "PFX18",
+          "PFX21"
+        ]
+      }
+    },
+    {
+      "field_name": "read_receipts_and_ranges",
+      "semantics": "具体读取范围、制品哈希、作品及阅读范围。全文和摘要分开",
+      "owner": "Reader adapter",
+      "scope": "Agent Invocation",
+      "source": "ReferenceReadResult 或 RecordReadResult 与请求句柄",
+      "update_trigger": "成功读取；重用仅登记旧回执",
+      "trust_level": "阅读事实及边界；未读内容未知",
+      "lifecycle": "调用",
+      "consumer": "Researcher",
+      "decision_purpose": "选择未读区间、避免重复，限制证据口径",
+      "projection_format": "近期句柄、角色、范围",
+      "experimental_evidence": {
+        "cases": [
+          "PFX03",
+          "PFX04",
+          "PFX06",
+          "PFX09",
+          "PFX13"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [
+          "PFX13/F2/1",
+          "PFX13/F4/1",
+          "PFX13/F3/1",
+          "PFX13/F1/1",
+          "PFX13/F0/1",
+          "PFX13/F3/2",
+          "PFX13/F4/2",
+          "PFX13/F2/2",
+          "PFX13/F1/2",
+          "PFX13/F3/3",
+          "PFX13/F2/3",
+          "PFX13/F1/3",
+          "PFX13/F4/3"
+        ],
+        "conditions": [
+          "F0",
+          "F3",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 14,
+            "decisions": 15
+          },
+          "F3": {
+            "accepted": 12,
+            "decisions": 15
+          },
+          "F-All": {
+            "accepted": 15,
+            "decisions": 15
+          },
+          "P1": {
+            "accepted": 15,
+            "decisions": 15
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "Researcher 按需采用"
+      },
+      "observed_benefit": "关联前缀中 F0 为 14/15，F-All 为 15/15。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "13 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "evidence",
+        "eligible_roles": [
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX18",
+          "PFX19",
+          "PFX21"
+        ]
+      }
+    },
+    {
+      "field_name": "evidence_stage",
+      "semantics": "Builder、Checkpoint、Validator 接受或拒绝各阶段，按实际卡片和归属记录",
+      "owner": "Harness / Validator",
+      "scope": "Agent Invocation，归属点及任务",
+      "source": "durable Checkpoint、TaskResearchResult、Validator",
+      "update_trigger": "卡片生成、阶段验证",
+      "trust_level": "程序与验证事实，分阶段",
+      "lifecycle": "调用及运行轨迹",
+      "consumer": "Researcher；上游可回查",
+      "decision_purpose": "区分找到候选与形成验证证据",
+      "projection_format": "卡片、来源和独立阶段",
+      "experimental_evidence": {
+        "cases": [
+          "PFX06",
+          "PFX07",
+          "PFX10"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [],
+        "conditions": [
+          "F0",
+          "F3",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "F3": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "F-All": {
+            "accepted": 9,
+            "decisions": 9
+          },
+          "P1": {
+            "accepted": 9,
+            "decisions": 9
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "采用",
+        "projection": "有实质证据阶段差别时按需采用"
+      },
+      "observed_benefit": "关联前缀中 F0 为 9/9，F-All 为 9/9。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "evidence",
+        "eligible_roles": [
+          "researcher"
+        ],
+        "supplemental_cases": [
+          "PFX19",
+          "PFX21"
+        ]
+      }
+    },
+    {
+      "field_name": "semantic_gaps_and_leads",
+      "semantics": "带来源及核验状态的技术线索、待验证语义缺口",
+      "owner": "Coordinator adapter",
+      "scope": "Agent Invocation",
+      "source": "已批准补检任务所携带的语义字段",
+      "update_trigger": "创建补检调用；实际独立核验时可更新",
+      "trust_level": "上游提出或独立核验；状态来源区分",
+      "lifecycle": "任务和调用",
+      "consumer": "Planner；Researcher 定向实验",
+      "decision_purpose": "用语义缺口引导核查",
+      "projection_format": "短语义条目附来源",
+      "experimental_evidence": {
+        "cases": [
+          "PFX05",
+          "PFX07",
+          "PFX08",
+          "PFX15"
+        ],
+        "results": "experiment-results.jsonl",
+        "related_nonacceptable_decisions": [],
+        "conditions": [
+          "F0",
+          "F4",
+          "F-All",
+          "P1"
+        ],
+        "acceptable_on_relevant_prefixes": {
+          "F0": {
+            "accepted": 12,
+            "decisions": 12
+          },
+          "F4": {
+            "accepted": 12,
+            "decisions": 12
+          },
+          "F-All": {
+            "accepted": 12,
+            "decisions": 12
+          },
+          "P1": {
+            "accepted": 12,
+            "decisions": 12
+          }
+        }
+      },
+      "admission": {
+        "maintenance": "有来源时按需采用",
+        "projection": "暂缓默认投影，有明确核验需求时按需采用"
+      },
+      "observed_benefit": "关联前缀中 F0 为 12/12，F-All 为 12/12。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "observed_downside": "0 条关联前缀决策评分未通过，逐次结果含每条原因。关联的对照改变整组，单字段收益及退化尚未隔离。",
+      "production_default": {
+        "projection_group": "semantics",
+        "eligible_roles": [],
+        "supplemental_cases": [
+          "PFX17"
+        ]
+      }
+    },
+    {
+      "field_name": "citation_topology",
+      "semantics": "引文图拓扑关系及当前遍历状态",
+      "owner": "后续 H2 研究",
+      "scope": "未来点级或任务级",
+      "source": "待验证",
+      "update_trigger": "待验证",
+      "trust_level": "待验证",
+      "lifecycle": "未来研究",
+      "consumer": "未来",
+      "decision_purpose": "登记未来扩展",
+      "projection_format": "本阶段未实现",
+      "experimental_evidence": {
+        "cases": [],
+        "results": null,
+        "related_nonacceptable_decisions": [],
+        "conditions": [],
+        "acceptable_on_relevant_prefixes": {}
+      },
+      "admission": {
+        "maintenance": "暂缓",
+        "projection": "暂缓"
+      },
+      "observed_benefit": "V0.3 登记为后续扩展。",
+      "observed_downside": "本阶段无测量。",
+      "production_default": {
+        "projection_group": "reserved",
+        "eligible_roles": [],
+        "supplemental_cases": []
+      }
+    }
+  ],
+  "study_archive_default_mode": "off",
+  "effective_default_role_projection": {
+    "mode": "status_and_protocol",
+    "planner_fields": [
+      "progress",
+      "search"
+    ],
+    "researcher_fields": [
+      "progress",
+      "search",
+      "evidence"
+    ]
+  },
+  "effective_code_commit": "5da1841ed7f8e45fcc034ff4be933325de93f73b",
+  "closure_experiment": {
+    "design": "closure/study-design.json",
+    "results": "closure/results.jsonl",
+    "c2_c1_paired": {
+      "better": 0,
+      "worse": 0,
+      "tied": 18
+    },
+    "original_study_fingerprint": "452c789395baef7f6b2548d58b2aa52fd6e72c457627950a26fdf2f83a78e112",
+    "supplemental_study_fingerprint": "6b2d9db886753cd3cb73a534215a3a9f1b5daa963f298e10bcd589324141224c",
+    "decision": "保留当前默认角色配置。有来源的语义线索仅按需投影。分组结果未隔离单字段效果。"
+  }
+}

@@ -45,6 +45,14 @@ class RunModelBudget:
             self._reserved = Decimal(0)
             self._write()
 
+    @property
+    def remaining_reservations(self) -> int | None:
+        with self._lock:
+            if self._reserved >= self.cap_rmb:
+                return 0
+            return (None if self.max_attempts is None else
+                    max(0, self.max_attempts - len(self._attempts)))
+
     def __call__(self, event: ModelCallEvent) -> None:
         if event.phase not in {"START", "COMPLETE", "CANCELLED"}:
             return

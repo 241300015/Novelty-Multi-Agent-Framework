@@ -98,7 +98,7 @@ def plan_recovery(*, paper_id, run_id, points, results, reviews, insufficient,
         if failed and not successful:
             decisions.append(decision(A.STOP,'Search is technically blocked; provider switching and request retries belong to local correction, not task-level supplementation. This is not a no-match finding.'))
             continue
-        search_blocked = (any(e.status.value != "succeeded" or e.failure is not None for e in execution_rows)
+        search_blocked = (any(_search_execution_blocks_convergence(e) for e in execution_rows)
                           or any(event.layer in {"provider", "retrieval"} for event in point_failures)
                           or any(row.status.value == "failed" for row in rows))
         if (semantic_gap and point.point_id not in deficient and not zero_candidates and not search_blocked
@@ -120,6 +120,16 @@ def plan_recovery(*, paper_id, run_id, points, results, reviews, insufficient,
                                                 'cause_event_ids': list(dict.fromkeys(causes))},
                                               action=action, reason=reason))
     return decisions,list(failures.values())
+
+
+def _search_execution_blocks_convergence(execution):
+    if execution.failure is not None:
+        return True
+    if execution.status.value == "partial":
+        return execution.parameters.get("candidate_selection_only") is not True
+    if execution.status.value == "not_run":
+        return execution.parameters.get("not_run_reason") != "fb4_pair_no_hits"
+    return execution.status.value != "succeeded"
 
 
 def _requires_new_coverage(request):

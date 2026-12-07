@@ -16,6 +16,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
+from typing import Literal
 
 from ..core.search_plan_expression import (
     SearchPlanExpressionError,
@@ -444,7 +445,7 @@ def _describe(expression: str, by_id: dict[str, SearchConcept]) -> str:
 
 @dataclass(frozen=True)
 class FallbackVariant:
-    """一条零命中放宽变体（编译期预生成，纯数据）。"""
+    """A query variant associated with its original strategy."""
 
     variant_id: str
     base_strategy_id: str
@@ -453,6 +454,7 @@ class FallbackVariant:
     use_alias: bool
     use_exclude: bool = True
     drop_reason: str = ""
+    fb4_stage: Literal["single", "pair", "deepening"] | None = None
 
 
 def build_fallback_chain(

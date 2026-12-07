@@ -382,3 +382,29 @@ def test_skip_and_quota_audit_preserve_reader_text_and_avoid_model_calls(workflo
     assert len(projected_receipts) == 3
     assert all(text not in receipt for _, _, text in PAPERS for receipt in projected_receipts)
     assert len({row["reason_code"] for row in result.card_generation_audit if row.get("reason_code")}) == 2
+
+
+def test_formal_fb4_planner_hands_bound_pair_and_refinement_to_researcher(workflow_fixture):
+    from novelty_agent_framework.agents.independent_search_planner import FB4SearchPlannerAgent
+    from test_fb4_search_policy import fb4_payload
+    from test_independent_search_routes import PlannerClient
+
+    make, search, _ = workflow_fixture
+    client = ScriptedResearcher()
+    workflow = make(client)
+    planner = workflow.services.search_planner
+    assert isinstance(planner, FB4SearchPlannerAgent)
+    planner.model_client = PlannerClient(json.dumps(fb4_payload()))
+    req = request()
+    plan = planner.plan(req.novelty_point, req.research_task)
+    result = asyncio.run(workflow.services.task_researcher.ainvoke(
+        req.model_copy(update={"search_plan": plan})))
+
+    assert result.status.value == "completed"
+    assert len(search.queries) == 4
+    assert "frequency filter" not in search.queries[0]
+    assert "frequency filter" in search.queries[1]
+    assert [row.parameters["fb4_stage"] for row in result.search_executions] == [
+        "pair", "deepening", "single", "single"]
+    assert len(result.evidence_cards) == 3 and len(result.evidence) == 3
+    assert all(context["scope"] == "work_bound" for context in client.card_request_contexts.values())

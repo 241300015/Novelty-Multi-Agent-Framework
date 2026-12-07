@@ -496,3 +496,21 @@ def test_high_coverage_stops_only_the_point_that_needs_no_new_search():
         reviews=reviews, insufficient=[], round_number=1, max_rounds=2,
         valid_card_counts={"NP-1": 5, "NP-2": 2}, semantic_supplement_sufficient_cards=5)
     assert {row.point_id: row.action for row in decisions} == {"NP-1": A.STOP, "NP-2": A.RESEARCH_GAP}
+
+
+def test_fb4_expected_filtering_and_untriggered_refinement_preserve_coverage_stop():
+    from novelty_agent_framework.schemas import NoveltyPoint
+    point = NoveltyPoint(point_id="NP-1", claim="claim")
+    review = NoveltyPointReview(novelty_point_id="NP-1", status="insufficient_evidence",
+                               incomplete_reason="semantic_evidence")
+    defaults = {**failed_search().model_dump(), "failure": None, "error": None}
+    filtered = SearchExecution.model_validate({**defaults, "status": "partial",
+        "results": [{"source_record_id": "record", "rank": 1}],
+        "parameters": {"policy": "fb4", "candidate_selection_only": True}})
+    skipped = SearchExecution.model_validate({**defaults, "execution_id": "deepening",
+        "status": "not_run", "parameters": {"policy": "fb4", "not_run_reason": "fb4_pair_no_hits"}})
+    decisions, _ = plan_recovery(paper_id="paper", run_id="run-1", points=[point],
+        results=[task_result(search_executions=[filtered, skipped])], reviews=[review],
+        insufficient=[], round_number=1, max_rounds=2, valid_card_counts={"NP-1": 3})
+    assert len(decisions) == 1 and decisions[0].action == A.STOP
+    assert decisions[0].reason_code == "semantic_supplement_coverage_sufficient"

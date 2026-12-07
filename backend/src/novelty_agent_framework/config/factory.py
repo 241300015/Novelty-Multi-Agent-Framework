@@ -25,7 +25,7 @@ from ..agents import (
     NoveltyResearchAgent,
     SearchPlannerAgent,
 )
-from ..agents.independent_search_planner import IndependentSearchPlannerAgent
+from ..agents.independent_search_planner import FB4SearchPlannerAgent, IndependentSearchPlannerAgent
 from ..agents.search_plan_compiler import SemanticLimits
 from ..core.runtime_artifacts import RuntimeDebugConfig
 from ..tools import (
@@ -178,6 +178,13 @@ def _validate_extractor_config(config):
                          "configure generate_prompt/review_prompt/reader_prompt/correction_prompt under harness")
 
 
+_SEARCH_PLANNERS = {
+    "fb4": FB4SearchPlannerAgent,
+    "independent_routes": IndependentSearchPlannerAgent,
+    "legacy_tiers": SearchPlannerAgent,
+}
+
+
 def build_search_planner(
     config: Mapping[str, Any],
     registry: ModelRegistry,
@@ -195,10 +202,10 @@ def build_search_planner(
     legacy_prompt = runtime.get("prompt", "search_planner/plan")
     default_mode = "independent_routes" if legacy_prompt == "search_planner/plan" else "legacy_tiers"
     mode = runtime.get("strategy_mode", default_mode)
-    if mode not in {"independent_routes", "legacy_tiers"}:
+    if mode not in _SEARCH_PLANNERS:
         raise ValueError(f"Unsupported search planner strategy_mode: {mode!r}")
-    independent = mode == "independent_routes"
-    agent_type = IndependentSearchPlannerAgent if independent else SearchPlannerAgent
+    independent = mode != "legacy_tiers"
+    agent_type = _SEARCH_PLANNERS[mode]
     return agent_type(
         prompts=prompts,
         models=registry,
@@ -623,8 +630,7 @@ def _build_workflow_from_application_config(
         ),
     )
     planner_config = config.search_planner
-    planner_type = (IndependentSearchPlannerAgent if planner_config.strategy_mode == "independent_routes"
-                    else SearchPlannerAgent)
+    planner_type = _SEARCH_PLANNERS[planner_config.strategy_mode]
     search_planner = planner_type(
         prompts=prompts,
         models=registry,

@@ -57,7 +57,7 @@ arXiv 默认使用现有网页检索通道（`search_transport: "web"`），Pape
 
 ### Planner 三路线
 
-正式配置的 `search_planner.strategy_mode` 默认为 `independent_routes`。每个初始或补检任务用一次模型调用生成直接前作、相似机制和相似效果三条路线，英文任务在同一次调用中转换术语。编译器将每条路线的一个或两个概念组用 AND 连接，组内候选短语用 OR 连接。三条路线在同一检索轮次进入每个被选中的来源，受现有请求和候选预算约束。
+正式配置的 `search_planner.strategy_mode` 默认为 `fb4`。每个初始或补检任务用一次模型调用生成直接前作、相似机制和相似效果三条路线，英文任务在同一次调用中转换术语。每条路线允许一到三个概念组，组间用 AND、组内用 OR。三组路线先查前两组，成功且有命中才追加三组查询。每个来源单次检索最多执行六条查询，每条最多返回八个结果，按路线轮转去重后最多保留八个候选。来源配置和现有运行预算可以进一步收紧这些上限。将策略设为 `independent_routes` 可使用 A 策略，每条路线一到两个概念组并执行一次。
 
 `routes_prompt` 设置三路线提示词。格式无效、返回语言无效和模型调用失败会进入工作流现有的规划失败处理。已持久化的三档 `SearchPlan` 继续可读。复跑主线历史配置可显式设置 `strategy_mode: "legacy_tiers"`，同时使用原 `prompt`、`max_attempts` 和 `limits`。配置了旧自定义 `prompt` 的 profile 默认沿用三档契约。实验分支中的版本化计划和成绩可在 `experiment/planner-independent-routes` 复核。
 

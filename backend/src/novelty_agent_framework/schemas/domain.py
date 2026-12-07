@@ -214,6 +214,7 @@ class SearchPlan(StrictModel):
     concepts: list[SearchConcept] = Field(min_length=1)
     strategies: list[SearchStrategy] = Field(min_length=1)
     protected_concept_ids: list[str] = Field(default_factory=list)
+    retrieval_policy: Literal["fb4"] | None = None
 
     @property
     def is_independent_routes(self) -> bool:

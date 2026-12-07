@@ -10,11 +10,15 @@ from backend.env import ChatMessage, PromptLibrary
 from ..core.failure_classification import model_failure_code, output_failure_code
 from ..core.runtime_artifacts import current_runtime_artifacts
 from ..schemas import NoveltyPoint, ResearchTask, SearchPlan
-from ..schemas.search_routes import RouteDraftSet
+from ..schemas.search_routes import FB4RouteDraftSet, RouteDraftSet
 from .search_planner import SearchPlannerAgent, SearchPlannerExhaustedError
 
 
 class IndependentSearchPlannerAgent(SearchPlannerAgent):
+    strategy_mode = "independent_routes"
+    draft_schema = RouteDraftSet
+    concept_group_instruction = "Use one or two concept groups per route."
+
     async def _plan(
         self, point: NoveltyPoint, task: ResearchTask, *, use_async_client: bool,
     ) -> SearchPlan:
@@ -28,7 +32,7 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
                 runtime.record_planner_event({
                     "point_id": point.point_id, "task_id": task.task_id,
                     "task_attempt": task.attempt, "attempt": 1,
-                    "strategy_mode": "independent_routes", "step": step, "payload": payload,
+                    "strategy_mode": self.strategy_mode, "step": step, "payload": payload,
                 })
 
         payload = _route_input(point, task)
@@ -36,9 +40,13 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
         rendered = prompts.render(
             self.prompt_name,
             payload=json.dumps(payload, ensure_ascii=False),
-            schema=json.dumps(RouteDraftSet.model_json_schema(), ensure_ascii=False),
+            schema=json.dumps(self.draft_schema.model_json_schema(), ensure_ascii=False),
         )
-        messages = [ChatMessage(role="system", content=rendered.system),
+        slot = "{concept_group_instruction}"
+        system = rendered.system.replace(slot, self.concept_group_instruction)
+        if self.strategy_mode == "fb4" and slot not in rendered.system:
+            system = f"{system}\n{self.concept_group_instruction}"
+        messages = [ChatMessage(role="system", content=system),
                     ChatMessage(role="user", content=rendered.user)]
         record("prepared_input", payload)
         phase = "model_call"
@@ -50,7 +58,7 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
             phase = "draft_validation"
             data = self._parse_model_response(response)
             record("parsed_model_json", data)
-            plan = RouteDraftSet.model_validate(data).bind(task)
+            plan = self.draft_schema.model_validate(data).bind(task)
         except Exception as exc:
             code = (model_failure_code(exc) if phase == "model_call" else output_failure_code(exc))
             event = {"attempt": 1, "node": phase, "code": code.value, "action": "stop",
@@ -64,6 +72,16 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
             raise error from exc
         record("compiled_plan", plan)
         return plan
+
+
+class FB4SearchPlannerAgent(IndependentSearchPlannerAgent):
+    strategy_mode = "fb4"
+    draft_schema = FB4RouteDraftSet
+    concept_group_instruction = (
+        "Use one to three concept groups per route. For three groups, place the two groups "
+        "that form a meaningful broader query first and the narrowing group third. "
+        "The third group is queried only if the broader query succeeds and returns candidates."
+    )
 
 
 def _route_input(point: NoveltyPoint, task: ResearchTask) -> dict:

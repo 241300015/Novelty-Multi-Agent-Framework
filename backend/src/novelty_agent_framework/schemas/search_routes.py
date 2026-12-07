@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import Annotated, Literal
+from typing import Annotated, ClassVar, Literal
 
 from pydantic import Field, StringConstraints, model_validator
 
@@ -38,6 +38,7 @@ class RouteDraft(StrictModel):
 
 
 class RouteDraftSet(StrictModel):
+    retrieval_policy: ClassVar[Literal["fb4"] | None] = None
     routes: tuple[RouteDraft, ...] = Field(min_length=3, max_length=3)
 
     def bind(self, task: ResearchTask) -> SearchPlan:
@@ -77,7 +78,16 @@ class RouteDraftSet(StrictModel):
                 use_exclude=False,
             ))
         return SearchPlan(task_id=task.task_id, novelty_point_id=task.novelty_point_id,
-                          concepts=concepts, strategies=strategies)
+                          concepts=concepts, strategies=strategies, retrieval_policy=self.retrieval_policy)
+
+
+class FB4RouteDraft(RouteDraft):
+    concepts: tuple[ConceptGroup, ...] = Field(min_length=1, max_length=3)
+
+
+class FB4RouteDraftSet(RouteDraftSet):
+    retrieval_policy = "fb4"
+    routes: tuple[FB4RouteDraft, ...] = Field(min_length=3, max_length=3)
 
 
 def _term_key(term: str) -> str:

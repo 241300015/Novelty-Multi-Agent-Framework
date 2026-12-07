@@ -3,9 +3,28 @@
   "currency": "RMB",
   "unit_tokens": 1000000,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-09-07",
+  "updated_at": "2026-12-07",
   "source": "https://siliconflow.cn/pricing",
   "models": {
+    "gpt-6-luna": {
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-12-07",
+      "usd_to_rmb": 7.2,
+      "note": "OpenAI Standard text rates in RMB at 7.2 CNY/USD. Cache reads and reported writes are subsets of input. Provider invoice may vary.",
+      "default": {
+        "input": 0.72,
+        "cached_input": 0.072,
+        "cache_write_input": 0.9,
+        "output": 3.6
+      },
+      "long_context": {
+        "above_input_tokens": 272000,
+        "input": 1.44,
+        "cached_input": 0.144,
+        "cache_write_input": 1.8,
+        "output": 5.4
+      }
+    },
     "deepseek-ai/DeepSeek-V4-Flash": {
       "default": {
         "input": 3.0,
@@ -39,7 +58,42 @@
     },
     "Pro/zai-org/GLM-4.7": {
       "default": null,
-      "note": "The configured model is not listed on the referenced pricing page; token usage is tracked but cost remains UNPRICED."
+      "note": "Retired by SiliconFlow on 2026-06-11. Historical usage remains UNPRICED.",
+      "source": "https://api-docs.siliconflow.cn/docs/release-notes/overview"
+    },
+    "qwen2.5-7b-instruct": {
+      "default": {
+        "input": 0.0,
+        "cached_input": 0.0,
+        "output": 0.0
+      },
+      "note": "Self-hosted profile; no API token tariff."
+    },
+    "DEV-4B": {
+      "default": {
+        "input": 0.0,
+        "cached_input": 0.0,
+        "output": 0.0
+      },
+      "note": "Self-hosted profile; no API token tariff."
+    },
+    "DEV-9B": {
+      "default": {
+        "input": 0.0,
+        "cached_input": 0.0,
+        "output": 0.0
+      },
+      "note": "Self-hosted profile; no API token tariff."
+    },
+    "deepseek-flash": {
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "checked_at": "2026-12-07",
+      "default": {
+        "input": 2.0,
+        "cached_input": 0.04,
+        "output": 8.0
+      },
+      "note": "DeepSeek official peak RMB tariff, used as an upper estimate; the provider's calendar-based off-peak discounts are not applied."
     }
   }
 }

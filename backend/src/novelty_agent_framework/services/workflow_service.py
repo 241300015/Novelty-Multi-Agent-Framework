@@ -413,6 +413,9 @@ def build_real_workflow_service(settings: NoveltyWebSettings) -> NoveltyWorkflow
 
     def workflow_factory(output_root: Path) -> NoveltyWorkflow:
         run_config = config.model_copy(deep=True)
+        if budget_rmb is not None and max_attempts is not None:
+            run_config.project.runtime_debug.max_model_calls = min(
+                run_config.project.runtime_debug.max_model_calls, max_attempts)
         run_config.project.runtime_debug.output_root = str(output_root)
         run_config.project.runtime_debug.archive_root = str(
             output_root / "runtime-archive"
@@ -427,12 +430,13 @@ def build_real_workflow_service(settings: NoveltyWebSettings) -> NoveltyWorkflow
                         runtime_controls={"model_budget_rmb": str(budget_rmb) if budget_rmb is not None else None,
                                           "model_max_attempts": max_attempts,
                                           "sources": {"model_budget_rmb": "NOVELTY_RUN_MODEL_BUDGET_RMB",
-                                                      "model_max_attempts": "NOVELTY_RUN_MODEL_MAX_ATTEMPTS or default 80"}})
+                                                      "model_max_attempts": "NOVELTY_RUN_MODEL_MAX_ATTEMPTS or profile runtime limit"}})
         return build_standard_full_workflow(run_config, output_root=output_root)
 
     budget_rmb = Decimal(os.environ["NOVELTY_RUN_MODEL_BUDGET_RMB"]) if os.getenv("NOVELTY_RUN_MODEL_BUDGET_RMB") else None
-    max_attempts = (None if os.getenv("NOVELTY_RUN_MODEL_MAX_ATTEMPTS", "80").strip().lower() == "none"
-                    else int(os.getenv("NOVELTY_RUN_MODEL_MAX_ATTEMPTS", "80")))
+    configured_attempts = os.getenv(
+        "NOVELTY_RUN_MODEL_MAX_ATTEMPTS", str(config.project.runtime_debug.max_model_calls))
+    max_attempts = None if configured_attempts.strip().lower() == "none" else int(configured_attempts)
     return NoveltyWorkflowService(
         workflow_factory=workflow_factory,
         processor=processor,

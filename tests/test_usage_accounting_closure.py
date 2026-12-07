@@ -266,3 +266,18 @@ def test_cancelled_call_without_provider_usage_stays_unknown(tmp_path):
     assert totals["usage_unavailable_calls"] == 1
     assert totals["cost_completeness"] == "PARTIAL"
     assert totals["amount_rmb"] is None
+
+
+def test_luna_usage_closes_priced_runtime_totals(tmp_path):
+    manager = manager_at(tmp_path)
+    usage = {"prompt_tokens": 1000, "completion_tokens": 100,
+             "prompt_tokens_details": {"cached_tokens": 600, "cache_write_tokens": 300}}
+    manager.record_model_call(ModelCallEvent(alias="luna", provider="openai_compatible",
+        model="gpt-6-luna", call_id="luna-fixture", started_at=datetime.now(timezone.utc),
+        duration_ms=10, message_count=2, response=ModelResponse(content="ok", usage=usage)))
+    manager.finish_run("SUCCESS")
+    totals = summary(manager)["llm_usage"]["totals"]
+    assert totals["unpriced_calls"] == 0
+    assert totals["cost_completeness"] == "COMPLETE"
+    assert totals["cache_write_input_tokens"] == 300
+    assert totals["amount_rmb"] == 0.0007452

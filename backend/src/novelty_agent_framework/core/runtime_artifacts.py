@@ -1610,6 +1610,7 @@ def _summarize_llm_usage(records: list[dict[str, Any]]) -> dict[str, Any]:
             "context_pre_dispatch_rejections": 0,
             "input_tokens": 0,
             "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
             "output_tokens": 0,
             "reasoning_tokens": 0,
             "total_tokens": 0,
@@ -1648,6 +1649,7 @@ def _summarize_llm_usage(records: list[dict[str, Any]]) -> dict[str, Any]:
             for key in (
                 "input_tokens",
                 "cached_input_tokens",
+                "cache_write_input_tokens",
                 "output_tokens",
                 "reasoning_tokens",
                 "total_tokens",

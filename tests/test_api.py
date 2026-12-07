@@ -110,7 +110,8 @@ def test_real_pdf_processing_enters_current_task_api(tmp_path: Path) -> None:
 
 
 def test_real_mode_fails_closed_without_credentials(tmp_path: Path, monkeypatch) -> None:
-    for name in ("LOCAL_VLLM_API_KEY", "SILICONFLOW_API_KEY", "DEEPSEEK_API_KEY", "NOVELTY_API_KEY", "LLM_API_KEY"):
+    for name in ("LOCAL_VLLM_API_KEY", "SILICONFLOW_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY",
+                 "NOVELTY_API_KEY", "LLM_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     settings = NoveltyWebSettings(workflow_mode="real", runs_root=tmp_path)
     with TestClient(create_app(settings)) as client:

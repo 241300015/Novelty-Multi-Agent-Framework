@@ -73,21 +73,24 @@ class LlmPricingCatalog:
             return {"tokens": tokens, "billing": result}
 
         entry = self.models.get(model)
-        rates, rate_name = self._select_rates(entry, occurred_at)
+        rates, rate_name = self._select_rates(entry, occurred_at, input_tokens=tokens["input_tokens"])
         if rates is None:
             return {"tokens": tokens, "billing": result}
 
         input_rate = _decimal_rate(rates, "input")
         cached_rate = _decimal_rate(rates, "cached_input", default=input_rate)
+        write_rate = _decimal_rate(rates, "cache_write_input", default=input_rate)
         output_rate = _decimal_rate(rates, "output")
-        if input_rate is None or cached_rate is None or output_rate is None:
+        if input_rate is None or cached_rate is None or write_rate is None or output_rate is None:
             return {"tokens": tokens, "billing": result}
 
         cached = min(tokens["cached_input_tokens"], tokens["input_tokens"])
-        uncached = tokens["input_tokens"] - cached
+        writes = min(tokens["cache_write_input_tokens"], tokens["input_tokens"] - cached)
+        uncached = tokens["input_tokens"] - cached - writes
         amount = (
             Decimal(uncached) * input_rate
             + Decimal(cached) * cached_rate
+            + Decimal(writes) * write_rate
             + Decimal(tokens["output_tokens"]) * output_rate
         ) / Decimal(self.unit_tokens)
         amount = amount.quantize(_MONEY_PLACES)
@@ -98,16 +101,21 @@ class LlmPricingCatalog:
             rates_per_unit={
                 "input": float(input_rate),
                 "cached_input": float(cached_rate),
+                **({"cache_write_input": float(write_rate)} if "cache_write_input" in rates else {}),
                 "output": float(output_rate),
             },
         )
         return {"tokens": tokens, "billing": result}
 
     def _select_rates(
-        self, entry: Any, occurred_at: datetime
+        self, entry: Any, occurred_at: datetime, *, input_tokens: int = 0
     ) -> tuple[Mapping[str, Any] | None, str | None]:
         if not isinstance(entry, Mapping):
             return None, None
+        long_context = entry.get("long_context")
+        above = long_context.get("above_input_tokens") if isinstance(long_context, Mapping) else None
+        if type(above) is int and input_tokens > above:
+            return long_context, "long_context"
         local_time = occurred_at.astimezone(ZoneInfo(self.timezone_name)).time()
         overrides = entry.get("time_overrides", [])
         if isinstance(overrides, list):
@@ -135,7 +143,10 @@ def normalize_usage(usage: Mapping[str, Any] | None) -> dict[str, Any]:
     completion_details = raw.get(
         "completion_tokens_details", raw.get("output_tokens_details", {})
     )
-    cached_tokens = _detail_token_count(prompt_details, "cached_tokens")
+    cached_tokens = (_token_count(prompt_details.get("cached_tokens")) if isinstance(prompt_details, Mapping)
+                     else None)
+    if cached_tokens is None:
+        cached_tokens = _token_count(raw.get("prompt_cache_hit_tokens")) or 0
     reasoning_tokens = _detail_token_count(completion_details, "reasoning_tokens")
     available = (
         input_tokens is not None
@@ -152,6 +163,7 @@ def normalize_usage(usage: Mapping[str, Any] | None) -> dict[str, Any]:
         "billable_breakdown_available": billable_breakdown_available,
         "input_tokens": input_tokens,
         "cached_input_tokens": cached_tokens,
+        "cache_write_input_tokens": _detail_token_count(prompt_details, "cache_write_tokens"),
         "output_tokens": output_tokens,
         "reasoning_tokens": reasoning_tokens,
         "total_tokens": (

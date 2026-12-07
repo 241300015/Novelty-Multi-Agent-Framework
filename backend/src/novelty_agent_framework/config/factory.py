@@ -459,6 +459,9 @@ def build_workflow(
         config=TaskResearcherConfig(
             runtime_state_projection=bool(budget_cfg.get("runtime_state_projection", False)),
             guided_reading=bool(budget_cfg.get("guided_reading", False)),
+            full_text_limit_per_task=int(retrieval_cfg.get("full_text_limit_per_task", 2)),
+            card_full_text_limit_per_task=int(budget_cfg.get("card_full_text_limit_per_task", 3)),
+            max_cards_per_task=int(budget_cfg.get("max_cards_per_task", 3)),
             text_choices=bool(budget_cfg.get("text_choices", False)),
             reuse_reader_results=bool(budget_cfg.get("reuse_reader_results", False)),
             enable_evidence_checkpoint=bool(budget_cfg.get("enable_evidence_checkpoint", False)),
@@ -740,6 +743,9 @@ def _build_workflow_from_application_config(
         config=TaskResearcherConfig(
             runtime_state_projection=researcher.harness.runtime_state_projection,
             guided_reading=researcher.harness.guided_reading,
+            full_text_limit_per_task=database.full_text_limit_per_task,
+            card_full_text_limit_per_task=database.card_full_text_limit_per_task,
+            max_cards_per_task=researcher.max_cards_per_task,
             text_choices=researcher.harness.text_choices,
             reuse_reader_results=researcher.harness.reuse_reader_results,
             enable_evidence_checkpoint=researcher.harness.enable_evidence_checkpoint,

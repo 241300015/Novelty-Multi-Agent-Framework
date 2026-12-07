@@ -393,13 +393,14 @@ class StructuredSourceRetrievalTool:
         executions.sort(key=lambda item: (item.started_at, item.execution_id))
 
         artifacts: dict[str, Artifact] = {}
+        discovery_limit = 0 if request.discovery_only else self.full_text_limit
         # Search abstracts are already persisted on SourceRecord in list.json.
         # Do not create a second, text-file representation during acquisition.
         if self.material_provider is not None:
             self.reference_store.merge_manifest(request.subject_paper_id,
                 works=list(works.values()), source_records=list(records.values()),
                 artifacts=list(artifacts.values()))
-            selected = list(records.values())[:self.full_text_limit]
+            selected = list(records.values())[:discovery_limit]
             if selected:
                 material_bundle = await self._acquire_material_records(request, selected, works)
                 warnings.extend(material_bundle.warnings)
@@ -410,7 +411,7 @@ class StructuredSourceRetrievalTool:
                     records[record.source_record_id] = record
         else:
             full_texts, full_text_warnings = await self._fetch_full_texts(
-                list(enriched_hits.items())[: self.full_text_limit], request=request, failure_sink=failures
+                list(enriched_hits.items())[:discovery_limit], request=request, failure_sink=failures
             )
             warnings.extend(full_text_warnings)
             if self.source.full_text_tool is None and any(

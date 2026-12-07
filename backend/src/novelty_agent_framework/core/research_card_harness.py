@@ -127,12 +127,18 @@ class CardGenerationResult:
 
 
 class ResearchCardHarness:
-    def __init__(self, client, builder, *, system_prompt, options=None):
+    def __init__(self, client, builder, *, system_prompt, options=None, max_cards=3):
         self.client, self.builder = client, builder
         self.system_prompt = system_prompt
         self.options = options or ModelCallOptions()
+        self.max_cards = max_cards
 
-    async def run(self, request, reads, *, search_executions=(), stop_reason=None, model_budget_exhausted=False):
+    async def run(self, request, reads, *, search_executions=(), stop_reason=None,
+                  model_budget_exhausted=False, decisions=()):
+        intents = {(row["namespace"], row["work_id"]): row["reason_code"] for row in decisions
+                   if row.get("work_id") and row["reason_code"] in {
+                       "selected_in_exploration", "skipped_in_exploration", "full_text_selected_in_exploration"}}
+
         result = CardGenerationResult()
         retrieved_routes = _retrieved_routes(request, search_executions)
         groups = {}
@@ -190,10 +196,23 @@ class ResearchCardHarness:
                 if code not in {C.BUILDER_WEB_SUPPLEMENT, C.BUILDER_QUOTE_GENERATED}:
                     result.failures.append(self._failure(request, code, str(exc), read.work_id + ':' + read.read_id))
 
+        def priority(address):
+            intent = intents.get((address[0].value, address[1]))
+            route = groups[address]["audit"].get("route_context", {})
+            levels = {r["level"] for r in route.get("routes", [])} if route.get("scope") == "work_bound" else set()
+            return ({"full_text_selected_in_exploration": 0, "selected_in_exploration": 1}.get(intent, 2),
+                    not bool(levels & {"direct_precedent", "strict"}))
+
         budget_stopped = model_budget_exhausted
-        for (_, work_id), group in groups.items():
+        selected = 0
+        for address in sorted(groups, key=priority):
+            namespace, work_id = address
+            group = groups[address]
             audit = group['audit']
             result.audit.append(audit)
+            if intents.get((namespace.value, work_id)) == 'skipped_in_exploration':
+                self._skip(request, audit, 'skipped_in_exploration', 'The Researcher skipped this candidate.')
+                continue
             if not group['options']:
                 audit.update(status='excluded', reason='No eligible original-text options')
                 continue
@@ -202,6 +221,11 @@ class ResearchCardHarness:
                 result.failures.append(self._failure(request, C.MODEL_CALL_BUDGET,
                     audit['reason'], work_id))
                 continue
+            if selected >= self.max_cards:
+                self._skip(request, audit, 'capped_by_task_card_limit',
+                           'The task card selection quota was exhausted.')
+                continue
+            selected += 1
             try:
                 built, steps = await self._work(request, group, stop_reason=stop_reason)
                 result.steps += steps
@@ -228,6 +252,17 @@ class ResearchCardHarness:
         if not groups:
             result.built.warnings.append('No successful original-text reads; Harness generated no Cards.')
         return result
+
+    @staticmethod
+    def _skip(request, audit, code, reason):
+        audit.update(status="excluded", reason_code=code, reason=reason)
+        runtime = current_runtime_artifacts()
+        if runtime is not None:
+            stage = runtime.start_stage("research_card", {
+                "work_id": audit["work_id"], "namespace": audit["namespace"],
+                "task_id": request.research_task.task_id,
+            })
+            runtime.finish_stage(stage, audit)
 
     async def _work(self, request, group, *, stop_reason):
         options = group['options']

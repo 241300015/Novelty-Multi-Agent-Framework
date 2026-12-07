@@ -86,7 +86,7 @@ def test_menu_transitions_keep_handles_owned_by_runtime():
             policy.resolve(stale)
         with pytest.raises(ValueError):
             policy.resolve(ModelToolCall(id="x", name="reader", arguments={"artifact_id": "abstract_1"}))
-        assert len(policy.actions) == 2
+        assert len(policy.actions) == 3
         call, _ = await step("选择正文，留待")
         assert call.arguments["full_text_source_record_ids"] == ["src_1"]
         assert "读取已选文献全文" not in str(policy.choices())
@@ -126,7 +126,7 @@ class MenuModel:
         if not menu:
             return ModelResponse(content='{"cards":[],"no_evidence_reason":"test"}')
         # At the initial boundary search; after reading abstracts optionally stop.
-        prefer = ("选择正文，留待" if self.acquire else "继续处理本轮候选")
+        prefer = ("选择正文，留待" if self.acquire else "纳入证据卡候选")
         if self.stop and any("第 2 轮" in label for label in menu.values()):
             prefer = "停止检索"
         key = next((k for k, v in menu.items() if prefer in v), next(iter(menu)))
@@ -357,7 +357,8 @@ def test_deferred_body_reads_use_their_original_round_quotas(papers):
         config=ToolCallHarnessConfig(text_choices=True, round_budgets=True,
             max_turns=3 * papers + 2, max_tool_calls=3 * papers + 1,
             per_tool_limits={"database_search": papers + 1, "reader": 2 * papers}),
-        action_policy_factory=ResearchReadingPolicy)
+        action_policy_factory=lambda registry, scope: ResearchReadingPolicy(
+            registry, scope, full_text_limit=3 * papers))
     result = asyncio.run(harness.run(system_prompt="test", initial_user_message="test", scope=task_scope()))
     assert result.tool_calls_used == 3 * (3 * papers + 1) and not result.stop_reason
     database_calls = [e for e in result.trace if e.kind == "tool_call" and e.tool_call.name == "database_search"]
@@ -521,7 +522,7 @@ def test_discovery_recovery_preserves_frozen_scope_and_cannot_acquire_unrelated_
     for label in ("Paper 1", "Paper 2"):
         call = policy.resolve(choose(policy, label))
         policy.observe(call, asyncio.run(registry.execute(call.name, call.arguments, scope=request)))
-        assert all(a.name == "_skip" for a in policy.actions.values())
+        assert {a.name for a in policy.actions.values()} == {"_keep", "_skip"}
         assert policy.resolve(choose(policy, "继续处理本轮候选")) is None
     assert policy.can_finish and not policy._searches()
     with pytest.raises(ValueError, match="no remaining"):
@@ -765,7 +766,7 @@ def test_card_fetch_batches_distinct_records_and_preserves_cards_on_catalog_erro
     registry = ResearcherToolRegistry([db])
     records = [SimpleNamespace(source_record_id=str(i), source_id="arxiv") for i in range(5)]
     ids = ["missing", "0", "1", "2", "3", "4", "0"]
-    evidence = [SimpleNamespace(evidence_id=f"e{i}", provenance={
+    evidence = [SimpleNamespace(evidence_id=f"e{i}", work_id=f"work-{rid}", provenance={
         "artifact_namespace": "research_reference", "source_kind": "structured_database",
         "source_record_id": rid}) for i, rid in enumerate(ids)]
     cards = [SimpleNamespace(card_id=f"c{i}", evidence_ids=[e.evidence_id]) for i, e in enumerate(evidence)]
@@ -774,7 +775,7 @@ def test_card_fetch_batches_distinct_records_and_preserves_cards_on_catalog_erro
     runtime = RuntimeArtifactManager("paper", config=_config(tmp_path))
     runtime.activate()
     try:
-        events, warnings = asyncio.run(acquire_card_full_texts(registry, task_scope(), result))
+        events, warnings = asyncio.run(acquire_card_full_texts(registry, task_scope(), result, limit=5))
     finally:
         runtime.deactivate()
     assert db.batches == [["0", "1", "2", "3"], ["4"]]
@@ -782,6 +783,13 @@ def test_card_fetch_batches_distinct_records_and_preserves_cards_on_catalog_erro
     first = json.loads((runtime.run_dir / "tools/0001_database_search.json").read_text())
     assert first["business_status"] == "PARTIAL"
     assert first["normalized_result"]["card_ids_by_record"]["0"] == ["c1", "c6"]
+
+    before = len(db.batches)
+    limited, _ = asyncio.run(acquire_card_full_texts(registry, task_scope(), result, limit=1))
+    assert db.batches[before:] == [["0"]]
+    assert {event.policy_audit["source_record_id"] for event in limited if event.policy_audit} == {
+        "1", "2", "3", "4"}
+
 
 
 def test_original_provider_acquires_raw_when_card_already_has_legacy_text(tmp_path):
@@ -808,7 +816,7 @@ def test_original_provider_acquires_raw_when_card_already_has_legacy_text(tmp_pa
     store.merge_manifest(scope.subject_paper_id, artifacts=[historical])
     result = SimpleNamespace(
         research_bundles=[bundle.model_copy(update={"artifacts": [historical]})],
-        evidence=[SimpleNamespace(evidence_id="e1", provenance={"artifact_namespace": "research_reference",
+        evidence=[SimpleNamespace(evidence_id="e1", work_id=record.work_id, provenance={"artifact_namespace": "research_reference",
                   "source_kind": "structured_database", "source_record_id": record.source_record_id})],
         evidence_cards=[SimpleNamespace(card_id="c1", evidence_ids=["e1"])],
     )
@@ -837,3 +845,19 @@ def test_interrupted_discovery_distinguishes_unread_json_abstract_from_no_materi
     assert {item.source_record_id: item.status for item in audit} == {
         "with": "not_read", "without": "acquisition_unavailable",
     }
+
+
+@pytest.mark.parametrize("limit", [0, 1])
+def test_exploration_full_text_quota_applies_before_dispatch_and_is_audited(limit):
+    db, reader = RoundDatabase(papers=2), Reader()
+    model = MenuModel(acquire=True)
+    harness = ToolCallHarness(model, ResearcherToolRegistry([db, reader]),
+        config=ToolCallHarnessConfig(text_choices=True, defer_final_output=True, max_turns=20, max_tool_calls=15),
+        action_policy_factory=lambda registry, scope: ResearchReadingPolicy(registry, scope, full_text_limit=limit))
+    result = asyncio.run(harness.run(system_prompt="test", initial_user_message="task", scope=task_scope()))
+    database_calls = [e.tool_call.arguments for e in result.trace
+                      if e.kind == "tool_call" and e.tool_call.name == "database_search"]
+    assert database_calls[0]["discovery_only"]
+    assert sum(bool(call.get("full_text_source_record_ids")) for call in database_calls) == limit
+    assert len([event for event in result.trace if event.policy_audit
+                and event.policy_audit["reason_code"] == "exploration_full_text_limit_reached"]) == 2 - limit

@@ -61,7 +61,7 @@ class FixtureModel:
         elif last_text.startswith("Current Harness choices"):
             menu_text = last_text.split("valid):\n", 1)[1]
             menu, _ = json.JSONDecoder().raw_decode(menu_text)
-            skip = next((item for item, label in menu.items() if "继续处理本轮候选" in label), None)
+            skip = next((item for item, label in menu.items() if "纳入证据卡候选" in label), None)
             response = {"option_id": skip or next(iter(menu))}
         elif "ReportNarrativeDraft" in last_text:
             response = {

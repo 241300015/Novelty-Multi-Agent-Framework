@@ -93,7 +93,11 @@ class DatabaseSearchConfig(ConfigModel):
     per_query_limit: int | None = Field(default=None, gt=0)
     max_provider_requests: int = Field(default=6, gt=0)
     candidate_excerpt_chars: int = Field(gt=0)
-    full_text_limit_per_task: int = Field(ge=0)
+    full_text_limit_per_task: int = Field(default=2, ge=0, description=(
+        "Guided exploration: maximum distinct full-text acquisitions per task. Zero disables them. "
+        "For unguided retrieval this retains the legacy per-discovery meaning."))
+    card_full_text_limit_per_task: int = Field(default=3, ge=0, description=(
+        "Separate cap on automatic acquisition for grounded cards after exploration."))
     max_concurrency: int = Field(gt=0)
     providers: dict[str, dict[str, Any]]
 
@@ -153,6 +157,7 @@ class ResearcherToolsConfig(ConfigModel):
 
 
 class ResearcherConfig(ConfigModel):
+    max_cards_per_task: int = Field(default=3, gt=0)
     version: int = Field(ge=1)
     model: ModelInvocationConfig
     prompt: str = Field(min_length=1)

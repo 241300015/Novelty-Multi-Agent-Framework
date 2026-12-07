@@ -43,6 +43,7 @@ HarnessEventKind = Literal[
     "tool_result",
     "error",
     "finish",
+    "policy_decision",
 ]
 
 
@@ -57,6 +58,8 @@ class ToolCallHarnessEvent:
     detail: str | None = None
     failure_code: C | None = None
     reader_image: ImageContentPart | None = None
+    history_message: ChatMessage | None = None
+    policy_audit: dict[str, Any] | None = None
 
 
 class ToolCallHarnessError(RuntimeError):
@@ -258,6 +261,15 @@ class ToolCallHarness:
             )
         )
         policy = self.action_policy_factory(self.registry, scope) if self.action_policy_factory else None
+        audit_policy = getattr(policy, "take_audit", None)
+        project_history = getattr(policy, "project_history", None)
+
+        def record_policy_audit():
+            if audit_policy is not None:
+                log.extend(ToolCallHarnessEvent(kind="policy_decision", policy_audit=row)
+                           for row in audit_policy())
+
+        record_policy_audit()
         scoped_budgets = self.config.round_budgets and policy is not None
         scope_count = policy.budget_scope_count if scoped_budgets else 1
         config = replace(self.config,
@@ -353,7 +365,9 @@ class ToolCallHarness:
                 }))
             if policy is not None:
                 if hasattr(policy, "model_context"):
-                    runtime_context.append(policy.model_context())
+                    policy_context = policy.model_context()
+                    if policy_context:
+                        runtime_context.append(policy_context)
                 if self.config.text_choices:
                     choices = policy.choices()
                     call_options = decision_options(options or ModelCallOptions(), choices)
@@ -489,6 +503,7 @@ class ToolCallHarness:
             if policy is not None:
                 try:
                     tool_call = policy.resolve(selected_call)
+                    record_policy_audit()
                 except ValueError as exc:
                     # No I/O; bounded by model turns, not charged as a tool execution.
                     _append_error(log, f"action policy rejected selection: {exc}",
@@ -747,12 +762,16 @@ class ToolCallHarness:
                 result = observation.payload.get("record_result", {})
                 if (result.get("content") or {}).get("kind") == "image":
                     reader_image = self.registry.get("reader").model_image(observation, execution_scope)
+            projected = project_history(observation) if project_history is not None else None
             log.append(ToolCallHarnessEvent(
                 kind="tool_result", message=tool_message, reader_image=reader_image,
+                history_message=(self._tool_message(role="tool", tool_call_id=tool_call.id,
+                    content=_serialize_tool_result(projected)) if projected is not None else None),
                 tool_call=tool_call, observation=observation,
             ))
             if policy is not None:
                 policy.observe(tool_call, observation)
+                record_policy_audit()
                 if hasattr(policy, "project_model_context"):
                     model_context = policy.project_model_context(observation, model_context)
                     log[-1] = replace(log[-1], message=self._tool_message(
@@ -910,7 +929,7 @@ def _build_context(
     for event in trace:
         if event.message is None or event.kind not in {"initial_user_message", "assistant_response", "tool_result"}:
             continue
-        messages.append(event.message)
+        messages.append(event.history_message or event.message)
         if event.reader_image is not None:
             # Chat-completions providers accept vision parts on user messages.
             # Keep the native tool result and its tool_call_id intact.

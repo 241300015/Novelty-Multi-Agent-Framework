@@ -16,6 +16,9 @@ system: |
   and return to the candidate menu. A missing or unread result leaves uncertainty.
   Candidate titles, snippets and generated summaries are discovery aids. Use
   actual original text when assessing overlap and explicit differences.
+  Explicitly keep a relevant candidate for card selection or skip it when the
+  materials do not warrant comparison. Selecting its full text also keeps it.
+  Keep the strongest comparisons; the Harness caps card selection per task.
   The Harness advances to per-work card selection when exploration ends.
   This action stage accepts only the current decision, without cards or quotations.
 ---

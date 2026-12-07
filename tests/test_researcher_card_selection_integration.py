@@ -111,7 +111,7 @@ class ScriptedResearcher:
         assert menu, "unexpected mixed-work final model call"
         # Discover, read all offered abstracts, and let the existing automatic
         # card-full-text stage fetch originals only for works with built cards.
-        preferred = next((k for k, label in menu.items() if "继续处理本轮候选" in label), None)
+        preferred = next((k for k, label in menu.items() if "纳入证据卡候选" in label), None)
         option_id = preferred or next(iter(menu))
         if self.text_choices:
             return draft({"option_id": option_id})
@@ -166,7 +166,7 @@ def workflow_fixture(tmp_path, monkeypatch):
             material_provider_factory=lambda materials: ArxivMaterialProvider(materials, session=session),
         ))
 
-        def make(model, *, budget=None, guided=True):
+        def make(model, *, budget=None, guided=True, max_cards=3):
             monkeypatch.setattr(factory, "build_model_registry",
                                 lambda config: SimpleNamespace(client_for=lambda alias: model))
             harness = {} if budget is None else {"max_turns": budget}
@@ -174,9 +174,9 @@ def workflow_fixture(tmp_path, monkeypatch):
                 harness["text_choices"] = False
             if not guided:
                 harness["guided_reading"] = False
-            config = load_application_config(environ={}, overrides={"researcher": {"harness": harness}})
+            config = load_application_config(environ={}, overrides={"researcher": {"harness": harness, "max_cards_per_task": max_cards}})
             assert config.researcher.harness.guided_reading == guided
-            assert config.researcher.tools.database_search.full_text_limit_per_task == 0
+            assert config.researcher.tools.database_search.full_text_limit_per_task == 2
             return factory.build_workflow(config, output_root=tmp_path, source_registry=source_registry)
 
         yield make, search, full_text_urls
@@ -353,3 +353,32 @@ def test_researcher_propagates_cancellation_before_card_full_text_handoff(workfl
     assert json.loads((finished / "output.json").read_text())["card_ids"]
     assert json.loads((interrupted / "meta.json").read_text())["status"] == "FAILED"
     assert not (interrupted / "output.json").exists()
+
+
+def test_skip_and_quota_audit_preserve_reader_text_and_avoid_model_calls(workflow_fixture):
+    make, _, urls = workflow_fixture
+
+    class SkipFirst(ScriptedResearcher):
+        async def acomplete(self, messages, *, options):
+            if messages[-1].content.startswith("Current Harness choices") and PAPERS[0][2] in messages[-1].content:
+                menu = json.loads(messages[-1].content.splitlines()[1])
+                skip = next((key for key, label in menu.items() if "跳过此文献" in label), None)
+                if skip:
+                    self.exploration_calls.append((messages, options))
+                    return draft({"option_id": skip})
+            return await super().acomplete(messages, options=options)
+
+    client = SkipFirst()
+    result = asyncio.run(make(client, max_cards=1).services.task_researcher.ainvoke(request()))
+    assert len(client.card_calls) == len(result.evidence_cards) == len(urls) == 1
+    assert PAPERS[0][1] not in client.card_calls
+    assert {read.text for read in result.read_results} == {text for _, _, text in PAPERS}
+    assert {row.reason_code for row in result.candidate_audit} == {
+        None, "skipped_in_exploration", "capped_by_task_card_limit"}
+    for (earlier, _), (later, _) in zip(client.exploration_calls, client.exploration_calls[1:]):
+        assert earlier[:-1] == later[:len(earlier) - 1]
+    projected_receipts = [message.content for message in client.exploration_calls[-1][0][:-1]
+                          if "read_receipts" in (message.content or "")]
+    assert len(projected_receipts) == 3
+    assert all(text not in receipt for _, _, text in PAPERS for receipt in projected_receipts)
+    assert len({row["reason_code"] for row in result.card_generation_audit if row.get("reason_code")}) == 2

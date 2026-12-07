@@ -407,6 +407,7 @@ class ResearchBundle(StrictModel):
 
 
 class StructuredSourceRetrievalRequest(StrictModel):
+    discovery_only: bool = Field(default=False, exclude=True)
     """单个 ResearchTask 的结构化来源检索与读取请求。"""
 
     subject_paper_id: NonEmptyStr

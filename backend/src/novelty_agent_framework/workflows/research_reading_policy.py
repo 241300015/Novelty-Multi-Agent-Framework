@@ -21,10 +21,14 @@ class _Action:
 
 
 class ResearchReadingPolicy:
-    def __init__(self, registry, scope, *, max_chars=8000):
+    def __init__(self, registry, scope, *, max_chars=8000, full_text_limit=2):
         self.registry = registry
         self.scope = scope
         self.max_chars = max_chars
+        self.full_text_limit = full_text_limit
+        self.full_text_attempts = set()
+        self.audit = []
+        self.active_read = None
         self.sources = (tuple(registry.get("database_search").tools_by_source)
                         if "database_search" in registry.names else ())
         self.candidates = {}
@@ -74,7 +78,9 @@ class ResearchReadingPolicy:
         elif action == "fetch_fulltext":
             self.recovery_fetches = [_Action("获取补检指定文献全文", "database_search", {
                 "source_id": directive.source_id, "full_text_source_record_ids": [record]})
-                for record in directive.source_record_ids]
+                for record in directive.source_record_ids[:self.full_text_limit]]
+            for record in directive.source_record_ids[self.full_text_limit:]:
+                self._audit("exploration_full_text_limit_reached", {"source_record_id": record})
             self._next_candidate()
         else:
             if directive and directive.source_id:
@@ -86,7 +92,7 @@ class ResearchReadingPolicy:
             return []
         levels = ", ".join(s.level for s in self.rounds[self.round_index].strategies)
         return [_Action(f"执行第 {self.round_index + 1} 轮检索：{source}（{levels}）",
-                        "database_search", {"source_id": source}) for source in self.sources]
+                        "database_search", {"source_id": source, "discovery_only": True}) for source in self.sources]
 
     @property
     def can_finish(self):
@@ -170,7 +176,7 @@ class ResearchReadingPolicy:
     def _set(self, actions):
         self.version += 1
         self.actions = {f"v{self.version}_{i}": action for i, action in enumerate(actions)
-                        if action.name in self.registry.names or action.name in {"_skip", "_stop", "_finish_body"}}
+                        if action.name in self.registry.names or action.name in {"_keep", "_skip", "_stop", "_finish_body"}}
 
     def choices(self):
         self.issued_options.update(self.actions)
@@ -203,20 +209,69 @@ class ResearchReadingPolicy:
                 code = C.HARNESS_OPTION_STALE
             raise CodedFailure(code, "unknown or stale option_id; select from the current menu")
         action = self.actions[option]
+        self.active_read = None
         if action.name == "_finish_body":
             self.bodies.pop(action.arguments["key"], None)
             self._next_candidate()
             return None
-        if action.name == "_skip":
+        if action.name in {"_keep", "_skip"}:
+            self._audit("selected_in_exploration" if action.name == "_keep"
+                        else "skipped_in_exploration", self.active)
+            self.active = None
             self._next_candidate()
             return None
         if action.name == "_stop":
             self.search_stopped = True
             self._next_body()
             return None
+        records = action.arguments.get("full_text_source_record_ids", [])
+        if records:
+            record = (action.arguments["source_id"], records[0])
+            if record in self.full_text_attempts or len(self.full_text_attempts) >= self.full_text_limit:
+                raise ValueError("exploration full-text quota exhausted")
+            self.full_text_attempts.add(record)
+            if self.active is not None:
+                self._audit("full_text_selected_in_exploration", self.active)
+                self.active = None
         resolved = ModelToolCall(id=call.id, name=action.name, arguments=dict(action.arguments))
         self.execution_scope(resolved)  # Validate the remaining plan before any I/O.
         return resolved
+
+    def _audit(self, reason_code, record):
+        if record:
+            self.audit.append({"namespace": "research_reference", "reason_code": reason_code,
+                               **{key: record[key] for key in ("source_record_id", "work_id", "title")
+                                  if record.get(key)}})
+
+    def take_audit(self):
+        rows, self.audit = self.audit, []
+        return rows
+
+    def project_history(self, observation):
+        if observation.tool_name != "reader" or not observation.succeeded:
+            return None
+        reads = observation.payload.get("read_results") or [observation.payload.get("read_result")]
+        receipts = []
+        for row in reads:
+            if not isinstance(row, dict) or "text" not in row:
+                continue
+            receipt = {key: row[key] for key in ("namespace", "work_id", "artifact_id", "read_id",
+                        "role", "char_start", "char_end", "has_more") if key in row}
+            work_id = row.get("work_id")
+            title = next((record["title"] for record in self.candidates.values()
+                          if work_id and record.get("work_id") == work_id and record.get("title")), None)
+            if title:
+                receipt["title"] = title
+            receipts.append(receipt)
+        if receipts:
+            return {"succeeded": True, "status": "projected", "reason_code": "reader_text_in_current_turn_only",
+                    "read_receipts": receipts}
+        return None
+
+    def model_context(self):
+        if self.active_read is None:
+            return ""
+        return "Current Reader observation:\n" + json.dumps(self.active_read, ensure_ascii=False)
 
     def observe(self, call, observation):
         if call.name == "database_search":
@@ -289,6 +344,7 @@ class ResearchReadingPolicy:
             self.bodies.pop(aid, None)
             self._next_candidate()
             return
+        self.active_read = row
         end = row.get("char_end", start)
         if row.get("has_more") and isinstance(end, int) and end > start:
             page = observation.payload.get("candidate_page")
@@ -304,10 +360,16 @@ class ResearchReadingPolicy:
             record = self.candidates[aid]
             self.active = record
             label = "阅读此文献正文以核验细节" if isinstance(aid, tuple) else "选择正文，留待停止检索后阅读"
-            acquisitions = [] if self.discovery_recovery else [_Action(label, "database_search", {
-                "source_id": record["source_id"],
-                "full_text_source_record_ids": [record["source_record_id"]]})]
-            self._set(acquisitions + [_Action("继续处理本轮候选", "_skip", {})])
+            source_record = (record["source_id"], record["source_record_id"])
+            acquisitions = []
+            if not self.discovery_recovery and source_record not in self.full_text_attempts:
+                if len(self.full_text_attempts) < self.full_text_limit:
+                    acquisitions.append(_Action(label, "database_search", {
+                        "source_id": source_record[0], "full_text_source_record_ids": [source_record[1]]}))
+                else:
+                    self._audit("exploration_full_text_limit_reached", record)
+            self._set(acquisitions + [_Action("纳入证据卡候选（仅凭已读材料）", "_keep", {}),
+                                      _Action("跳过此文献，继续处理本轮候选", "_skip", {})])
         else:
             self.bodies.pop(aid, None)
             if isinstance(aid, tuple):

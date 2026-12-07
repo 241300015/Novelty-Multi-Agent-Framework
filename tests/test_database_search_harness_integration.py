@@ -110,17 +110,17 @@ class ScriptedFullToolModel:
         if self.step == 0:
             response = self._call("db", "database_search", {"source_id": "demo"})
         elif self.step == 1:
-            payload = json.loads(messages[-1].content)
+            payload = json.loads(next(m.content for m in reversed(messages) if m.role == "tool"))
             artifact_id = payload["results"][0]["artifact_ids"][0]
             response = self._call("read-db", "reader", {"artifact_id": artifact_id})
         elif self.step == 2:
             response = self._call("web", "web_search", {"query": "baseline", "max_results": 1})
         elif self.step == 3:
-            payload = json.loads(messages[-1].content)
+            payload = json.loads(next(m.content for m in reversed(messages) if m.role == "tool"))
             source_id = payload["results"][0]["source_record_id"]
             response = self._call("browse", "browser", {"source_record_id": source_id})
         elif self.step == 4:
-            payload = json.loads(messages[-1].content)
+            payload = json.loads(next(m.content for m in reversed(messages) if m.role == "tool"))
             artifact_id = payload["artifacts"][0]["artifact_id"]
             response = self._call("read-web", "reader", {"artifact_id": artifact_id})
         else:
@@ -155,7 +155,7 @@ class DatabaseReaderModel(ScriptedFullToolModel):
         if self.step == 0:
             response = self._call("db", "database_search", {"source_id": "demo"})
         elif self.step == 1:
-            payload = json.loads(messages[-1].content)
+            payload = json.loads(next(m.content for m in reversed(messages) if m.role == "tool"))
             response = self._call(
                 "read-db",
                 "reader",
@@ -206,7 +206,7 @@ class FailureAwareModel:
                 ],
             )
         else:
-            self.failure_context = json.loads(messages[-1].content)
+            self.failure_context = json.loads(next(m.content for m in reversed(messages) if m.role == "tool"))
             response = ModelResponse(
                 content=json.dumps(
                     {

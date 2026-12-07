@@ -155,6 +155,9 @@ _SUMMARY_CONTRACT = (
     "摘要、局部片段或截短引文未提及某特征，不能证明文献未采用该特征。"
     "单卡 unknown、未提及或材料缺失不能被写成已证实差异，检索失败和零命中不能证明新颖性。"
     "若裁定依赖尚未核验的关键差异，返回 status=insufficient_evidence，不仅降低 confidence。"
+    "若补检必须覆盖现有材料未检索的语种，写 coverage_gap_kind=cross_language；"
+    "若有完全未覆盖的独立技术分支，写 independent_technical_branch。"
+    "在 reason 中说明具体边界。一般未知或仅部分支持时将此字段设为 null。"
 )
 
 

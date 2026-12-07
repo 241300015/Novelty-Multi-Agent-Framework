@@ -380,7 +380,7 @@ def test_reader_eof_guard_preserves_unread_prefix_and_changed_ranges(tmp_path):
     reads, warnings = _trusted_reads(result.trace)
     assert not warnings
     assert [r.text for r in reads] == [TEXT[-10:], TEXT[:16], TEXT[8:24]]
-    assert "Reader state" in model.calls[-1][0][0].content
+    assert "Reader state" in model.calls[-1][0][-1].content
 
 
 def test_reader_cache_is_invocation_scoped_and_failed_reads_are_not_cached(tmp_path):

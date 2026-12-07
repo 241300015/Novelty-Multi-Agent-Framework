@@ -261,7 +261,7 @@ def test_review_card_and_summary_receive_evidence_boundary_templates():
     assert "card_choices_v3" in summary_system
     assert "原文与阅读账本留在数据面" in summary_system
     assert "option_id" in client.calls[1][0][-1].content
-    assert "review_schema" in client.calls[2][0][-2].content
+    assert "review_schema" in client.calls[2][0][-1].content
     assert client.calls[1][1].tool_choice == "none"
 
 

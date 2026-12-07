@@ -100,8 +100,8 @@ def test_perturbed_config_reaches_runtime_objects(tmp_path):
     assert "api_key\"" not in serialized and "secret" not in serialized.lower()
 
 
-def test_default_runtime_is_english_only_with_expanded_tool_budgets():
-    config = load_application_config()
+def test_luna_runtime_is_english_only_with_expanded_tool_budgets():
+    config = load_application_config(environ={}, profile_path="config/profiles/openai-gpt6-luna.json")
     workflow = build_workflow(config)
 
     assert workflow.services.coordinator.research_languages == ("en",)
@@ -116,7 +116,7 @@ def test_default_runtime_is_english_only_with_expanded_tool_budgets():
     }
     assert workflow.config.runtime_debug.max_model_calls == 210
     assert workflow.config.runtime_debug.provider_request_limits_by_stage == {
-        "run_research_task": 16, "validate_evidence": 40,
+        "run_research_task": 32, "validate_evidence": 160,
     }
     assert workflow.services.reviewer.config.max_steps == 14
     assert workflow.services.reviewer.config.max_tool_calls == 12

@@ -11,6 +11,8 @@ from backend.env import ModelCallBudgetExceeded, ModelResponse, ModelToolCall
 from novelty_agent_framework.config import factory
 from novelty_agent_framework.config.loader import load_application_config
 from novelty_agent_framework.core import RuntimeArtifactManager, RuntimeDebugConfig
+from novelty_agent_framework.core.harness_state import HarnessRunState, StateRef, StateScope, current_harness_run
+from novelty_agent_framework.core.harness_status import STATUS_PREFIX, record_handoff
 from novelty_agent_framework.ports import SearchHit
 from novelty_agent_framework.schemas import (
     NoveltyPoint,
@@ -66,6 +68,7 @@ class ScriptedResearcher:
         self.fail_at = fail_at
         self.exploration_calls = []
         self.card_calls = []
+        self.card_messages = []
         self.card_request_contexts = {}
 
     async def acomplete(self, messages, *, options):
@@ -78,6 +81,7 @@ class ScriptedResearcher:
             texts = set(span["text"] for span in payload["quotation_options"].values())
             assert texts == {expected}
             self.card_calls.append(title)
+            self.card_messages.append(messages)
             self.card_request_contexts[title] = payload["route_context"]
             if self.outcome:
                 response = self.outcome(title)
@@ -279,6 +283,59 @@ def test_card_routes_are_bound_to_each_works_actual_result_refs(workflow_fixture
         PAPERS[2][1]: ("task_reference", ["direct_precedent", "similar_mechanism", "similar_effect"]),
     }
     assert len(search.queries) == 3
+
+
+def test_card_status_limits_evidence_to_current_work_and_keeps_task_handoff(workflow_fixture):
+    make, _, _ = workflow_fixture
+    rejected_first_draft = False
+
+    def reject_once(title):
+        nonlocal rejected_first_draft
+        if title == PAPERS[0][1] and not rejected_first_draft:
+            rejected_first_draft = True
+            return draft({"unexpected": "invalid card draft"})
+
+    client = ScriptedResearcher(outcome=reject_once)
+    researcher = make(client).services.task_researcher
+    req = request()
+    run = HarnessRunState(req.run_id)
+    token = current_harness_run.set(run)
+    try:
+        record_handoff(req.research_task, "planner")
+        record_handoff(req.research_task, "researcher", req.search_plan)
+        result = asyncio.run(researcher.ainvoke(req))
+    finally:
+        current_harness_run.reset(token)
+
+    def status(messages):
+        tail = messages[-1]
+        assert tail.role == "user"
+        assert sum(message.content.count(STATUS_PREFIX) for message in messages if message.content) == 1
+        status_text = tail.content.rsplit(STATUS_PREFIX, 1)[1]
+        return json.JSONDecoder().raw_decode(status_text)[0]
+
+    assert result.status.value == "completed"
+    assert len(result.read_results) == len(result.evidence_cards) == 3
+    explored = status(client.exploration_calls[-1][0])
+    assert len(explored["evidence"]["candidates"]) == 3
+    assert "search" in explored and "work_scope" not in explored
+    assert client.card_calls == [PAPERS[0][1], PAPERS[0][1], PAPERS[1][1], PAPERS[2][1]]
+    by_title = dict(zip((paper[1] for paper in PAPERS), result.read_results, strict=True))
+    for title, messages in zip(client.card_calls, client.card_messages, strict=True):
+        snapshot = status(messages)
+        read = by_title[title]
+        assert snapshot["phase"] == "evidence"
+        assert snapshot["scope"] == explored["scope"]
+        assert snapshot["work_scope"] == {"namespace": read.namespace.value, "work_id": read.work_id}
+        assert "search" not in snapshot
+        assert [item["work_id"] for item in snapshot["evidence"]["candidates"]] == [read.work_id]
+        assert [item["read_id"] for item in snapshot["evidence"]["reads"]] == [read.read_id]
+        assert snapshot["evidence"]["cards"] is None
+        handoff = snapshot["progress"]["handoff"]
+        assert handoff == explored["progress"]["handoff"]
+        scope = StateScope.model_validate(snapshot["scope"])
+        assert run.resolve(StateRef.model_validate(handoff["task_ref"]), scope=scope) == req.research_task
+        assert run.resolve(StateRef.model_validate(handoff["plan_ref"]), scope=scope) == req.search_plan
 
 
 def test_legacy_prompt_preserves_expression_only_projection(workflow_fixture):

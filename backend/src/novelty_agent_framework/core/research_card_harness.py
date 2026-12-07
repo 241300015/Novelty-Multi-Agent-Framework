@@ -22,6 +22,7 @@ from ..schemas.research_tools import ResearchCardSelectionDraft
 from ..schemas.failures import FailureCode as C, CodedFailure, FailureScope, make_failure
 from ..tools.evidence_card_builder import BoundQuote
 from .failure_classification import model_failure_code, output_failure_code
+from .harness_status import research_card_status
 from .runtime_artifacts import current_runtime_artifacts
 
 
@@ -191,7 +192,7 @@ class ResearchCardHarness:
                     result.failures.append(self._failure(request, code, str(exc), read.work_id + ':' + read.read_id))
 
         budget_stopped = model_budget_exhausted
-        for (_, work_id), group in groups.items():
+        for (namespace, work_id), group in groups.items():
             audit = group['audit']
             result.audit.append(audit)
             if not group['options']:
@@ -203,7 +204,8 @@ class ResearchCardHarness:
                     audit['reason'], work_id))
                 continue
             try:
-                built, steps = await self._work(request, group, stop_reason=stop_reason)
+                with research_card_status(namespace, work_id):
+                    built, steps = await self._work(request, group, stop_reason=stop_reason)
                 result.steps += steps
                 result.built.evidence.extend(built.evidence)
                 result.built.evidence_cards.extend(built.evidence_cards)

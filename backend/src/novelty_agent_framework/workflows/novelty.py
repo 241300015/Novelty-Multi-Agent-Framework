@@ -14,6 +14,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable, Mapping, TypeVar, cast
 
+from backend.env import ModelCallBudgetExceeded
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 from pydantic import ValidationError
@@ -92,6 +93,9 @@ from ..core.recovery_planning import (SUPPLEMENT_ACTIONS, recovery_attempts, dec
     validate_planning_result, validate_supplement_tasks, INITIAL_PLANNING, task_validation_error)
 from ..schemas.failures import RecoveryAction, RecoveryDecision, FailureCode, FailureScope, make_failure
 
+SYNTHESIS_RESERVE_STOP = "synthesis_call_reserve_reached"
+SYNTHESIS_RESERVE_REASON = "调研或评审的模型调用额度已用完，剩余额度用于生成报告。报告依据已完成核验的材料。"
+
 T = TypeVar("T")
 ProgressCallback = Callable[[str, int | None], None | Awaitable[None]]
 
@@ -156,14 +160,14 @@ def _safe_error(exc: Exception) -> str:
 
 
 def _insufficient_point_review(
-    point_id: str, reason: str
+    point_id: str, reason: str, *, incomplete_reason="technical_error"
 ) -> NoveltyPointReview:
     """Workflow execution fallback; no semantic evidence judgment took place."""
     return NoveltyPointReview(
         novelty_point_id=point_id,
         status=ReviewStatus.INSUFFICIENT_EVIDENCE,
         supplement_request=SupplementRequest(reason=reason),
-        incomplete_reason="technical_error",
+        incomplete_reason=incomplete_reason,
     )
 
 
@@ -475,6 +479,9 @@ class NoveltyWorkflow:
         validate_supplement_tasks(brief.research_tasks, brief=brief, decisions=(),
             languages=languages, attempt=1, planning_type=INITIAL_PLANNING)
 
+        runtime = current_runtime_artifacts()
+        if runtime is not None:
+            runtime.reserve_synthesis_calls(len(points))
         return {
             "brief": brief,
             "research_tasks": list(brief.research_tasks),
@@ -506,6 +513,7 @@ class NoveltyWorkflow:
                     "current_point": points[task.novelty_point_id],
                     "current_task": task,
                     "subject_paper_id": state["paper"].paper_id,
+                    "run_id": state.get("run_id"),
                     "recovery_search_plans": state.get("recovery_search_plans", {}),
                 },
             )
@@ -523,12 +531,20 @@ class NoveltyWorkflow:
         # the graph; it is not a completed research result or an evidence gap.
         planner = self.services.search_planner
         async_plan = getattr(planner, "aplan", None)
-        if callable(async_plan):
-            plan_value = await async_plan(point, task)
-        else:
-            # Legacy synchronous planners must not block graph fan-out.
-            plan_value = await asyncio.to_thread(planner.plan, point, task)
-        plan = SearchPlan.model_validate(await _resolve(plan_value))
+        try:
+            if _synthesis_reserve_reached():
+                raise ModelCallBudgetExceeded(SYNTHESIS_RESERVE_STOP)
+            if callable(async_plan):
+                plan_value = await async_plan(point, task)
+            else:
+                # Legacy synchronous planners must not block graph fan-out.
+                plan_value = await asyncio.to_thread(planner.plan, point, task)
+            plan = SearchPlan.model_validate(await _resolve(plan_value))
+        except Exception as exc:
+            if not _synthesis_reserve_reached() or not _model_budget_failure(exc):
+                raise
+            result = self._budget_stopped_task(state, task, node="plan_research_task")
+            return {"budget_stopped_planning_tasks": [task], "task_research_results": [result]}
         if plan.task_id != task.task_id or plan.novelty_point_id != point.point_id:
             raise WorkflowExecutionError(
                 f"SearchPlan 与任务绑定不一致：{point.point_id} / {task.task_id}"
@@ -539,8 +555,10 @@ class NoveltyWorkflow:
         tasks = state.get("research_tasks", [])
         if not tasks:
             return "validate_evidence"
+        stopped = {_task_key(task) for task in state.get("budget_stopped_planning_tasks", [])}
         _require_complete_search_plans(
-            state.get("all_research_tasks", tasks), state.get("search_plans", [])
+            [task for task in state.get("all_research_tasks", tasks) if _task_key(task) not in stopped],
+            state.get("search_plans", []),
         )
         points = {item.point_id: item for item in state.get("novelty_points", [])}
         plans = {
@@ -558,6 +576,8 @@ class NoveltyWorkflow:
         )
         sends = []
         for task in tasks:
+            if _task_key(task) in stopped:
+                continue
             point = points.get(task.novelty_point_id)
             plan = plans.get((task.novelty_point_id, task.task_id))
             if point is None or plan is None:
@@ -578,8 +598,22 @@ class NoveltyWorkflow:
             )
         return sends or "validate_evidence"
 
+    def _budget_stopped_task(self, state, task, *, node):
+        event = make_failure(FailureCode.MODEL_CALL_BUDGET, scope=FailureScope(
+            node=node, paper_id=state["subject_paper_id"], run_id=state.get("run_id"),
+            point_id=task.novelty_point_id, task_id=task.task_id, attempt=task.attempt),
+            message=SYNTHESIS_RESERVE_REASON, occurrence_id=SYNTHESIS_RESERVE_STOP)
+        result = TaskResearchResult(task_id=task.task_id, novelty_point_id=task.novelty_point_id,
+            status=TaskResearchStatus.FAILED, warnings=[SYNTHESIS_RESERVE_REASON], execution_failures=[event], steps_used=0)
+        persist_task_research_result(state["subject_paper_id"], result, attempt=task.attempt,
+            output_root=self.output_root, run_id=state.get("run_id"))
+        return result
+
     async def _run_research_task(self, state: NoveltyState) -> dict[str, Any]:
         task = state["current_task"]
+        if _synthesis_reserve_reached():
+            return {"task_research_results": [self._budget_stopped_task(
+                state, task, node="run_research_task")]}
         point = state["current_point"]
         request = TaskResearchRequest(
             subject_paper_id=state["subject_paper_id"],
@@ -805,6 +839,11 @@ class NoveltyWorkflow:
                                               else "previous_card_review_failed" if prior
                                               else "new_card")
                     async with semaphore:
+                        if _synthesis_reserve_reached():
+                            row.update(status="failed", reason_code=SYNTHESIS_RESERVE_STOP,
+                                       error=SYNTHESIS_RESERVE_REASON)
+                            checkpoint()
+                            return row
                         row["status"] = "running"
                         checkpoint()
                         try:
@@ -863,9 +902,25 @@ class NoveltyWorkflow:
                                 summary_row.update(reused=True, reason_code="unchanged_gate_a_point_review",
                                     source_round=prior_point.get("source_round", prior_point.get("round")))
                                 return previous
-                        if all(row["status"] == "failed" for row in rows):
-                            return _insufficient_point_review(point.point_id, "全部单卡评审执行失败。")
                         async with semaphore:
+                            if _synthesis_reserve_reached():
+                                summary_row["reason_code"] = SYNTHESIS_RESERVE_STOP
+                                # A completed summary's recorded adoption scope is
+                                # still valid when every adopted card can be reused.
+                                if (previous is not None and previous.report_disposition is not None
+                                        and previous.report_disposition.gate_status == "passed"
+                                        and previous.incomplete_reason not in {"technical_error", "budget_exhausted"}
+                                        and previous.summary_harness_state.get("stage") in {"draft", "complete"}
+                                        and previous.report_disposition.candidate_card_ids
+                                        and set(previous.report_disposition.candidate_card_ids)
+                                        <= {row["card_id"] for row in rows if row["reused"]}):
+                                    summary_row.update(reused=True,
+                                        source_round=prior_point.get("source_round", prior_point.get("round")))
+                                    return previous
+                                return _insufficient_point_review(point.point_id, SYNTHESIS_RESERVE_REASON,
+                                                                  incomplete_reason="budget_exhausted")
+                            if all(row["status"] == "failed" for row in rows):
+                                return _insufficient_point_review(point.point_id, "全部单卡评审执行失败。")
                             save_summary = getattr(self.services.reviewer, "summarize_with_checkpoint", None)
                             if callable(save_summary):
                                 attempt = await _resolve(save_summary(request, rows, output_root=self.output_root,
@@ -877,6 +932,9 @@ class NoveltyWorkflow:
                                 review = await _resolve(self.services.reviewer.summarize_reviews(request, rows))
                     else:
                         async with semaphore:
+                            if _synthesis_reserve_reached():
+                                return _insufficient_point_review(point.point_id, SYNTHESIS_RESERVE_REASON,
+                                                                  incomplete_reason="budget_exhausted")
                             review = await _resolve(self.services.reviewer.review(request))
                     review = NoveltyPointReview.model_validate(review)
                     if review.novelty_point_id != point.point_id:
@@ -1040,6 +1098,14 @@ class NoveltyWorkflow:
             current_task_keys={_task_key(t) for t in state.get("research_tasks", [])},
         )
         failures = list({event.event_id:event for event in [*state.get("failure_events", []), *failures]}.values())
+        if _synthesis_reserve_reached():
+            affected = {event.scope.point_id for event in failures if event.code == FailureCode.MODEL_CALL_BUDGET}
+            affected.update(review.novelty_point_id for review in state.get("novelty_reviews", [])
+                            if review.incomplete_reason == "budget_exhausted")
+            affected.update(point_id for point_id, row in state.get("review_point_results", {}).items()
+                            if row["reason_code"] == SYNTHESIS_RESERVE_STOP)
+            affected.update(decision.point_id for decision in decisions if decision.action in SUPPLEMENT_ACTIONS)
+            decisions, failures = self._stop_for_synthesis_reserve(state, decisions, failures, affected)
         self._persist_recovery_audit(state, decisions, failures, phase="gate")
         history = [*state.get("recovery_history", []), *(d for d in state.get("recovery_decisions", [])
             if d.round_number is not None and d.round_number < state.get("rounds", 1))]
@@ -1108,6 +1174,29 @@ class NoveltyWorkflow:
              **({"validator_integrity": validator_integrity} if validator_integrity is not None else {}),
              "semantic_verdict_created": False},
         )
+
+    @staticmethod
+    def _stop_for_synthesis_reserve(state, decisions, failures, point_ids):
+        for point_id in sorted(point_ids - {None}):
+            event = make_failure(FailureCode.MODEL_CALL_BUDGET,
+                scope=FailureScope(node="workflow.synthesis_reserve",
+                    paper_id=state["paper"].paper_id, run_id=state.get("run_id"), point_id=point_id),
+                message=SYNTHESIS_RESERVE_REASON,
+                occurrence_id=f"round-{state.get('rounds', 1)}")
+            prior = [decision for decision in decisions if decision.point_id == point_id]
+            if not prior:
+                prior = [RecoveryDecision(point_id=point_id, action=RecoveryAction.STOP,
+                    reason=SYNTHESIS_RESERVE_REASON, max_additional_attempts=0,
+                    round_number=state.get("rounds", 1))]
+            decisions = [decision for decision in decisions if decision.point_id != point_id] + [
+                RecoveryDecision.model_validate({**decision.model_dump(), "action": RecoveryAction.STOP,
+                    "reason_code": SYNTHESIS_RESERVE_STOP, "reason": SYNTHESIS_RESERVE_REASON,
+                    "coordinator_status": "not_requested", "planned_task_ids": [], "planning_origin": "runtime",
+                    "max_additional_attempts": 0,
+                    "cause_event_ids": list(dict.fromkeys([*decision.cause_event_ids, event.event_id]))})
+                for decision in prior]
+            failures = list({item.event_id: item for item in [*failures, event]}.values())
+        return decisions, failures
 
     async def _plan_supplement(self, state: NoveltyState) -> dict[str, Any]:
         """Every authorized task-level action must pass Coordinator planning."""
@@ -1183,6 +1272,12 @@ class NoveltyWorkflow:
             enriched = [planned_by_key.get(decision_key(d), d) for d in decisions]
             failures = list({f.event_id: f for f in [*state.get("failure_events", []), *outcome.failure_events]}.values())
         except Exception as exc:
+            if _synthesis_reserve_reached() and _model_budget_failure(exc):
+                stopped, failures = self._stop_for_synthesis_reserve(state, decisions,
+                    state.get("failure_events", []), {decision.point_id for decision in active})
+                self._persist_recovery_audit(state, stopped, failures, phase="coordinator")
+                return {"research_tasks": [], "recovery_decisions": stopped, "failure_events": failures,
+                        "recovery_directives": {}, "recovery_search_plans": {}}
             from ..core.failure_classification import model_failure_code, output_failure_code
             code = getattr(exc, "code", None) or (output_failure_code(exc) if isinstance(exc, (ValidationError, TypeError, ValueError)) else model_failure_code(exc))
             event = make_failure(code, scope=FailureScope(node="coordinator.plan_supplement",
@@ -1521,6 +1616,20 @@ def _recovery_key(point_id: str, task_id: str) -> str:
 
 def _task_key(task: ResearchTask) -> tuple[str, str]:
     return task.novelty_point_id, task.task_id
+
+
+def _synthesis_reserve_reached():
+    runtime = current_runtime_artifacts()
+    return runtime is not None and runtime.synthesis_reserve_reached()
+
+
+def _model_budget_failure(error):
+    from ..core.failure_classification import model_failure_code
+    while error is not None:
+        if model_failure_code(error) == FailureCode.MODEL_CALL_BUDGET:
+            return True
+        error = error.__cause__
+    return False
 
 
 def _require_complete_search_plans(

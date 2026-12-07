@@ -16,6 +16,7 @@ import uuid
 import urllib.error
 import urllib.request
 from collections.abc import Mapping, Sequence
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -135,7 +136,18 @@ def reset_model_call_budget(token: contextvars.Token[ModelCallObserver | None]) 
     _model_call_budget.reset(token)
 
 
+ModelStartGuard = Callable[[ModelCallEvent], AbstractContextManager[None]]
+model_call_start_guard: contextvars.ContextVar[ModelStartGuard | None] = contextvars.ContextVar(
+    "novelty_model_call_start_guard", default=None)
+
+
 def _emit_model_call(event: ModelCallEvent) -> None:
+    guard = model_call_start_guard.get() if event.phase == "START" else None
+    with guard(event) if guard is not None else nullcontext():
+        _observe_model_call(event)
+
+
+def _observe_model_call(event: ModelCallEvent) -> None:
     budget = _model_call_budget.get()
     if budget is not None:
         budget(event)
@@ -493,7 +505,18 @@ class OpenAICompatibleChatClient:
                           provider_usage=provider_usage if isinstance(provider_usage, Mapping) else None)
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
-            raise ModelClientError(f"模型 HTTP 调用失败: {exc.code} {detail}", failure_reason='http_status') from exc
+            reason = "http_status"
+            if exc.code in {400, 413, 422}:
+                try:
+                    envelope = json.loads(detail)
+                    error = envelope.get("error", {}) if isinstance(envelope, Mapping) else {}
+                    code = error.get("code") if isinstance(error, Mapping) else None
+                except ValueError:
+                    code = None
+                if code in ("context_length_exceeded", "context_window_exceeded",
+                            "max_context_length_exceeded"):
+                    reason = "model.context_limit"
+            raise ModelClientError(f"模型 HTTP 调用失败: {exc.code} {detail}", failure_reason=reason) from exc
         except TimeoutError as exc:
             raise ModelTransportTimeout(f"模型传输超时: {exc}") from exc
         except urllib.error.URLError as exc:

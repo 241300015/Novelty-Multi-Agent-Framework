@@ -51,6 +51,7 @@ class NoveltyState(TypedDict, total=False):
     current_search_plan: SearchPlan
     target_identity: TargetPaperIdentity
     search_plans: Annotated[list[SearchPlan], add]
+    budget_stopped_planning_tasks: Annotated[list[ResearchTask], add]
     task_research_results: Annotated[list[TaskResearchResult], add]
     raw_evidence: Annotated[list[Evidence], add]
     raw_evidence_cards: Annotated[list[EvidenceCard], add]

@@ -977,6 +977,7 @@ class RecoveryDecision(FailureContract):
     action: RecoveryAction
     reason: str = Field(min_length=1)
     cause_event_ids: list[str] = Field(default_factory=list)
+    reason_code: str | None = None
     source_id: str | None = None
     artifacts: list[RecoveryArtifact] = Field(default_factory=list)
     source_record_ids: list[str] = Field(default_factory=list)

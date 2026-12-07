@@ -20,12 +20,54 @@ def report_evidence_cards(cards, reviews):
         c.card_id, states.get(c.novelty_point_id, {}))]
 
 
+def _short(values, *, items=8, length=220):
+    return [value[:length] for value in values[:items]]
+
+
+def report_point_context(point):
+    return {
+        "point_id": point.point_id,
+        "claim": point.claim[:700],
+        "claim_en": (point.claim_en or "")[:700],
+        "technical_features": _short(point.technical_features, items=12),
+        "technical_features_en": _short(point.technical_features_en, items=12),
+    }
+
+
+def report_card_context(card):
+    return {
+        "card_id": card.card_id, "novelty_point_id": card.novelty_point_id,
+        "document_title": card.document_title[:240], "main_contribution": card.main_contribution[:320],
+        "overlaps": _short(card.overlaps, items=4), "differences": _short(card.differences, items=4),
+        "evidence_ids": card.evidence_ids,
+        "sources": [{"title": source.title[:240], "location": source.location,
+                     "quote_excerpt": (source.quote or "")[:200]} for source in card.sources[:3]],
+    }
+
+
 def report_review_context(review):
-    """The model sees adopted sources; the persisted review keeps its audit ledger."""
-    context = review.model_dump(mode="json")
-    context["review_evidence"] = [e for e in context["review_evidence"]
-        if card_available_for_report(e["origin_card_id"], review_report_state(review))]
-    return context
+    """Project cited comparisons and excerpts, leaving the audit ledger in the review."""
+    comparisons = [{**row.model_dump(mode="json"), "reason": row.reason[:260]}
+                   for row in review.feature_comparisons]
+    works = [{**row.model_dump(mode="json"), "relevance_reason": row.relevance_reason[:260]}
+             for row in review.highly_relevant_works]
+    cited = {eid for row in comparisons for eid in row["evidence_refs"]}
+    cited.update(eid for work in works for eid in work["evidence_ids"])
+    disposition = review_report_state(review)
+    return {
+        "novelty_point_id": review.novelty_point_id, "status": review.status.value,
+        "verdict": review.verdict, "verdict_reason": (review.verdict_reason or "")[:600],
+        "confidence": review.confidence, "incomplete_reason": review.incomplete_reason,
+        "feature_comparisons": comparisons, "highly_relevant_works": works,
+        "review_evidence": [
+            {**row.model_dump(mode="json", include={
+                "evidence_id", "origin_card_id", "work_id", "artifact_id", "namespace",
+                "char_start", "char_end", "role"}),
+             "quote_excerpt": row.exact_quote[:240]}
+            for row in review.review_evidence if row.evidence_id in cited
+            and card_available_for_report(row.origin_card_id, disposition)
+        ],
+    }
 
 
 def report_adoption_state(data, conclusion):

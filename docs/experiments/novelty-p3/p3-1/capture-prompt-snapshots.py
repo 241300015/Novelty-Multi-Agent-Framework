@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from backend.env import ChatMessage, ModelProfile, OpenAICompatibleChatClient, PromptLibrary
+from backend.env.prompt_library import parse_front_matter
 from novelty_agent_framework.agents.coordinator import NoveltyCoordinatorAgent
 from novelty_agent_framework.core.harness_status import PROTOCOL_VERSION, STATUS_PREFIX
 from novelty_agent_framework.schemas import PaperInput
@@ -70,7 +71,7 @@ def extract(root):
     def run(client):
         paper = PaperInput(paper_id="synthetic-extractor", title="合成调度论文",
                            abstract="合成摘要", english_abstract="Synthetic abstract",
-                           full_text="背景说明。" * 900 + "后段方法：按事件更新队列，公式为 \(x_i\)。")
+                           full_text="背景说明。" * 900 + r"后段方法：按事件更新队列，公式为 \(x_i\)。")
         agent, _, digest, _ = setup(root, baseline, paper=paper)
         agent.model_client = client
         result = agent.extract(digest, previous_brief=None, attempt=1)
@@ -142,6 +143,27 @@ def verify_wire(role, requests):
     return {"requests": len(requests), "status_messages_per_request": count, "state_versions": observed}
 
 
+def count_authored_tags(path: Path) -> int:
+    """Check template structure without interpreting arbitrary data as XML."""
+    front, body = parse_front_matter(path.read_text(encoding="utf-8"))
+    count = 0
+    for region in (front.get("system", ""), body):
+        opened = []
+        for line in region.splitlines():
+            boundary = re.fullmatch(r"<(/?)([a-z_]+)>", line.strip())
+            if not boundary:
+                continue
+            closing, name = boundary.groups()
+            if closing:
+                assert opened and opened.pop() == name, (path, name)
+                count += 1
+            else:
+                opened.append(name)
+        assert not opened, (path, opened)
+        assert STATUS_PREFIX not in region, path
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -168,14 +190,17 @@ def main():
         rows[role] = verify_wire(role, requests)
         rows[role]["sha256"] = write(args.output / (role + ".json"), requests)
 
-    sources = {}
+    sources, tags = {}, {}
     for directory, glob in [("prompts", "**/*.md"), ("skills", "**/SKILL.md")]:
         for path in sorted((PATHS / directory).glob(glob)):
             if path.name != "README.md":
-                sources[path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+                filename = path.relative_to(ROOT).as_posix()
+                sources[filename] = hashlib.sha256(path.read_bytes()).hexdigest()
+                tags[filename] = count_authored_tags(path)
     write(args.output / "manifest.json", {
         "source_commit": args.source_commit, "capture": "mock HTTP on fixed repository fixtures",
         "harness_status_protocol": PROTOCOL_VERSION, "roles": rows, "source_sha256": sources,
+        "balanced_author_tag_pairs": tags,
         "replay_fixture_sha256": hashlib.sha256((ROOT / FIXTURE).read_bytes()).hexdigest(),
         "fixture_scope": "synthetic input and checked-in test material; no live paper, credentials, or headers",
     })

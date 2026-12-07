@@ -61,7 +61,7 @@ class Reader:
 
 def choose(policy, contains):
     definition = policy.definitions()[0]
-    labels = json.loads(definition.description.split("选项：", 1)[1])
+    labels = json.loads(definition.description.split("Options: ", 1)[1])
     selected = next(key for key, label in labels.items() if contains in label)
     return ModelToolCall(id="choice", name=definition.name, arguments={"option_id": selected})
 
@@ -80,24 +80,24 @@ def test_menu_transitions_keep_handles_owned_by_runtime():
             return call, selected
         await step("arxiv")
         definition = policy.definitions()[0]
-        assert "读取摘要" in definition.description and "阅读此文献正文" not in definition.description
+        assert "Read abstract" in definition.description and "Read this paper's body" not in definition.description
         _, stale = await step("Paper 1")
         with pytest.raises(ValueError, match="stale"):
             policy.resolve(stale)
         with pytest.raises(ValueError):
             policy.resolve(ModelToolCall(id="x", name="reader", arguments={"artifact_id": "abstract_1"}))
         assert len(policy.actions) == 2
-        call, _ = await step("选择正文，留待")
+        call, _ = await step("Select this body text")
         assert call.arguments["full_text_source_record_ids"] == ["src_1"]
-        assert "读取已选文献全文" not in str(policy.choices())
+        assert "Read the selected paper's full text" not in str(policy.choices())
         assert "Paper 2" in str(policy.choices())
         await step("Paper 2")
-        call, _ = await step("继续处理本轮候选")
+        call, _ = await step("Continue with candidates in this round")
         assert call is None  # A candidate decision has no tool call or budget charge.
-        assert "第 2 轮" in str(policy.choices())
-        await step("停止检索")
-        await step("读取已选")
-        call, _ = await step("下一段")
+        assert "Run search round 2" in str(policy.choices())
+        await step("Stop discovery")
+        await step("Read the selected")
+        call, _ = await step("next full-text passage")
         assert call.arguments == {"artifact_id": "body_1", "char_start": 13, "max_chars": 8000}
         assert policy.can_finish and not policy.definitions()
         assert [(c.artifact_id, c.char_start) for c in reader.calls] == [
@@ -113,7 +113,7 @@ class MenuModel:
 
     async def acomplete(self, messages, *, options):
         if self.native:
-            menu = (json.loads(options.tools[0].description.split("选项：", 1)[1])
+            menu = (json.loads(options.tools[0].description.split("Options: ", 1)[1])
                     if options.tools else {})
         else:
             assert options.tools == () and options.tool_choice == "none"
@@ -126,9 +126,9 @@ class MenuModel:
         if not menu:
             return ModelResponse(content='{"cards":[],"no_evidence_reason":"test"}')
         # At the initial boundary search; after reading abstracts optionally stop.
-        prefer = ("选择正文，留待" if self.acquire else "继续处理本轮候选")
-        if self.stop and any("第 2 轮" in label for label in menu.values()):
-            prefer = "停止检索"
+        prefer = ("Select this body text" if self.acquire else "Continue with candidates in this round")
+        if self.stop and any("Run search round 2" in label for label in menu.values()):
+            prefer = "Stop discovery"
         key = next((k for k, v in menu.items() if prefer in v), next(iter(menu)))
         if self.native:
             return ModelResponse(content=None, tool_calls=(ModelToolCall(id=key,
@@ -184,7 +184,7 @@ def test_read_recovery_uses_bound_artifacts_and_does_not_offer_unrelated_search(
         action=SimpleNamespace(value="read_artifact"),
         artifacts=[SimpleNamespace(artifact_id="bound_body")]))
     policy = ResearchReadingPolicy(registry, scope)
-    call = policy.resolve(choose(policy, "指定材料"))
+    call = policy.resolve(choose(policy, "material specified for follow-up"))
     assert call.arguments["artifact_id"] == "bound_body"
     policy.observe(call, ResearcherToolObservation(tool_name="reader", succeeded=False, error="missing file"))
     assert not policy.definitions()
@@ -522,7 +522,7 @@ def test_discovery_recovery_preserves_frozen_scope_and_cannot_acquire_unrelated_
         call = policy.resolve(choose(policy, label))
         policy.observe(call, asyncio.run(registry.execute(call.name, call.arguments, scope=request)))
         assert all(a.name == "_skip" for a in policy.actions.values())
-        assert policy.resolve(choose(policy, "继续处理本轮候选")) is None
+        assert policy.resolve(choose(policy, "Continue with candidates in this round")) is None
     assert policy.can_finish and not policy._searches()
     with pytest.raises(ValueError, match="no remaining"):
         policy.execution_scope(ModelToolCall(id="forged", name="database_search", arguments={"source_id":"arxiv"}))
@@ -549,13 +549,13 @@ def test_guided_menu_reads_record_abstract_and_acquired_raw_full_text(tmp_path):
         return obs
 
     async def run():
-        await select("执行第")
-        abstract = await select("读取摘要")
+        await select("Run search round")
+        abstract = await select("Read abstract")
         assert abstract.payload["read_result"]["text"] == "A search abstract."
-        acquisition = await select("阅读此文献正文")
+        acquisition = await select("Read this paper's body")
         raw, = acquisition.payload["research_bundle"]["artifacts"]
         assert raw["role"] == "full_text"
-        body = await select("读取已获取的候选全文")
+        body = await select("Read the acquired candidate full text")
         assert "Method uses a graph." in body.payload["read_result"]["text"]
         assert body.payload["candidate_page"]["handle"]["raw_id"] == raw["artifact_id"]
         for obs in (abstract, body):

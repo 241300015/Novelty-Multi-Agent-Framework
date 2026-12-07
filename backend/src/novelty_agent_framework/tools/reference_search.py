@@ -22,7 +22,7 @@ from ..schemas import (
 
 class ReferenceSearchTool:
     name = "reference_search"
-    description = "在论文作者自带的参考文献池中进行本地关键词检索。"
+    description = "Search the Query Paper authors' References using local keyword matching."
     args_schema = ReferenceSearchArguments
 
     def __init__(self, store: SubjectReferenceStore | None = None) -> None:
@@ -31,7 +31,7 @@ class ReferenceSearchTool:
     async def ainvoke(self, arguments: ReferenceSearchArguments, *, scope: TaskResearchRequest) -> ResearcherToolObservation:
         started = time.monotonic()
         result = self.search(scope.subject_paper_id, arguments)
-        return ResearcherToolObservation(tool_name=self.name, arguments=arguments.model_dump(mode="json"), succeeded=True, summary=f"从原论文参考文献中召回 {len(result.results)} 条", payload={"reference_search_result": result.model_dump(mode="json")}, elapsed_ms=int((time.monotonic() - started) * 1000))
+        return ResearcherToolObservation(tool_name=self.name, arguments=arguments.model_dump(mode="json"), succeeded=True, summary=f"Returned from the Query Paper's References: {len(result.results)} 条", payload={"reference_search_result": result.model_dump(mode="json")}, elapsed_ms=int((time.monotonic() - started) * 1000))
 
     def search(self, paper_id: str, arguments: ReferenceSearchArguments) -> ReferenceSearchResult:
         arguments = ReferenceSearchArguments.model_validate(arguments)

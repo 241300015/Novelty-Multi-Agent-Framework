@@ -63,9 +63,9 @@ def test_review_prompt_receives_trusted_current_date():
     reviewer.review([_card()], points=[], tasks=[])
     assert client.messages is not None
     user = client.messages[-1].content
-    assert re.search(r"当前可信日期（UTC）：\d{4}-\d{2}-\d{2}", user)
+    assert re.search(r"<trusted_date_utc>\n\d{4}-\d{2}-\d{2}\n</trusted_date_utc>", user)
     assert datetime.now(timezone.utc).date().isoformat() in user
-    assert "不得仅凭 arXiv 编号" in user
+    assert "arXiv identifier" in user
 
 
 def test_review_prompt_renders_today_when_prompt_library_is_used(tmp_path):
@@ -83,7 +83,7 @@ def test_review_prompt_renders_today_when_prompt_library_is_used(tmp_path):
     reviewer.review([_card()], points=[], tasks=[])
     assert client.messages is not None
     user = client.messages[-1].content
-    assert "当前可信日期（UTC）：" in user
+    assert "<trusted_date_utc>" in user
     assert datetime.now(timezone.utc).date().isoformat() in user
 
 def test_accept_returns_the_original_card_without_modification():

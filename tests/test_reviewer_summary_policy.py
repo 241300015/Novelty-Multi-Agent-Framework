@@ -110,7 +110,7 @@ def test_format_repair_repairs_narrative_only_and_preserves_adopted_facts():
 def test_targeted_verification_then_discard_whole_card_preserves_other_cards_and_audit():
     case = two_cards()
     before = deepcopy(case)
-    client = WireClient(["/ F3", "放弃这张", "采用剩余"])
+    client = WireClient(["/ F3", "Discard this card judgment", "Use the remaining card judgments"])
     result, client = run(client, case=case)
     assert result.incomplete_reason == "semantic_evidence", result
     assert result.summary_harness_state["discarded_card_ids"] == ["C-1"]
@@ -126,18 +126,18 @@ def test_targeted_verification_then_discard_whole_card_preserves_other_cards_and
 
 
 def test_recheck_then_keep_cannot_rewrite_any_judgment():
-    result, _ = run(WireClient(["/ F3", "保留这张", "采用剩余"]))
+    result, _ = run(WireClient(["/ F3", "Keep the original card judgment", "Use the remaining card judgments"]))
     assert result.model_dump(mode="json")["feature_comparisons"] == sample()[1][0]["review"]["feature_comparisons"]
     assert result.summary_harness_state["discarded_card_ids"] == []
 
 
 def test_all_discarded_forces_insufficiency_and_empty_comparisons_without_erasing_audit():
-    result, client = run(WireClient(["放弃这张", "证据不足"]))
+    result, client = run(WireClient(["Discard this card judgment", "insufficient"]))
     assert result.incomplete_reason == "semantic_evidence"
     assert not result.feature_comparisons and not result.highly_relevant_works
     assert len(result.review_evidence) == 7
     assert client.calls[-1][1].response_format["json_schema"]["schema"]["properties"]["status"]["enum"] == ["insufficient_evidence"]
-    result, _ = run(WireClient(["放弃这张", "证据不足"], final=lambda c, r:
+    result, _ = run(WireClient(["Discard this card judgment", "insufficient"], final=lambda c, r:
         {**narrative(), "status": "reviewed", "verdict": "novel", "verdict_reason": "unsupported", "confidence": .9}))
     assert result.incomplete_reason == "technical_error" and result.verdict is None
 
@@ -149,7 +149,7 @@ def test_conflicting_cards_cannot_be_adopted_for_a_verdict_until_a_card_is_disca
     assert len(result.feature_comparisons) == 6  # Conflict remains visible, not silently merged.
     assert client.context["summary_state"]["conflicts"]
     assert result.summary_harness_state["force_insufficient"]
-    result, _ = run(WireClient(["放弃这张", "作出点级裁定"], final=lambda c, r: {
+    result, _ = run(WireClient(["Discard this card judgment", "adjudicate the Novelty Point"], final=lambda c, r: {
         "status": "reviewed", "verdict": "partially_novel", "verdict_reason": "有限比较",
         "confidence": .5, "supplement_request": None}), case=case)
     assert result.summary_harness_state["adopted_card_ids"] == ["C-2"]
@@ -161,7 +161,7 @@ def test_recheck_budget_hides_oversized_target_and_never_truncates():
     assert result.incomplete_reason == "semantic_evidence"
     assert "定向复核" not in client.calls[0][0][-1].content
     assert "SOURCE_" not in str(client.calls)
-    result, _ = run(WireClient(["/ F3", "保留这张", "采用剩余"]), summary_max_calls=2)
+    result, _ = run(WireClient(["/ F3", "Keep the original card judgment", "Use the remaining card judgments"]), summary_max_calls=2)
     assert result.incomplete_reason == "budget_exhausted"
     assert result.summary_harness_state["stage"] == "select_judgments"
 
@@ -198,7 +198,7 @@ def test_unknown_empty_refs_and_old_cards_remain_unchanged():
 
 
 def test_failure_after_discard_preserves_choice_audit_and_next_invocation_starts_fresh():
-    result, _ = run(WireClient(["放弃这张"]), summary_max_calls=1)
+    result, _ = run(WireClient(["Discard this card judgment"]), summary_max_calls=1)
     assert result.incomplete_reason == "budget_exhausted"
     assert result.summary_harness_state["discarded_card_ids"] == ["C-1"]
     result, _ = run()
@@ -208,7 +208,7 @@ def test_failure_after_discard_preserves_choice_audit_and_next_invocation_starts
 def test_previous_menu_option_cannot_drop_a_card_in_a_new_invocation():
     saved = []
     def remember(menu, client):
-        saved.append(next(key for key, label in menu.items() if "放弃这张" in label))
+        saved.append(next(key for key, label in menu.items() if "Discard this card judgment" in label))
         return ModelResponse(content=json.dumps({"option_id": next(iter(menu))}))
     first, _ = run(WireClient([remember]))
     second, client = run(WireClient([lambda menu, c: ModelResponse(content=json.dumps({"option_id": saved[0]}))]))
@@ -221,11 +221,11 @@ def test_failed_recheck_can_discard_without_claiming_a_successful_verification(m
     def fail(self, target):
         raise ValueError("retained evidence unavailable")
     monkeypatch.setattr(SummaryVerification, "recheck", fail)
-    result, client = run(WireClient(["/ F3", "放弃这张", "证据不足"]))
+    result, client = run(WireClient(["/ F3", "Discard this card judgment", "insufficient"]))
     assert result.incomplete_reason == "semantic_evidence"
     assert result.summary_harness_state["rechecks"][0]["succeeded"] is False
     assert not result.feature_comparisons
-    assert "本次复核未完成" in str(client.calls)
+    assert "This recheck is incomplete" in str(client.calls)
 
 
 @pytest.mark.parametrize("updates", [{"work_id": "wrong"}, {"card_id": "wrong"},
@@ -251,7 +251,7 @@ def test_workflow_uses_harness_adoption_and_persists_discard_without_changing_ca
     monkeypatch.chdir(tmp_path)
     request, rows, _ = two_cards()
     before = deepcopy(rows)
-    client = WireClient(["放弃这张", "采用剩余"])
+    client = WireClient(["Discard this card judgment", "Use the remaining card judgments"])
     service = NoveltyEvidenceReviewer(client)
 
     class Reviewer:

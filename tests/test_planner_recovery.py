@@ -128,7 +128,7 @@ def test_compilation_feedback_preserves_every_issue_and_failed_draft():
     assert C.PLANNER_TOO_MANY_ALIAS.value in content
     assert C.PLANNER_GENERIC_TERM.value in content
     assert '"alias": ["DGNN", "dynamic GNN"]' in content
-    assert '最多保留 0 个' in content
+    assert 'Keep at most 0 aliases' in content
 
 
 def test_transport_retry_does_not_erase_repair_context(monkeypatch):

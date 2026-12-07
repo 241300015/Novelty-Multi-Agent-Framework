@@ -139,8 +139,8 @@ def test_live_orchestration_uses_new_menu_and_repairs_only_same_wire_schema(read
     assert bool(result.review_evidence)==read
     final = client.calls[-1][2]
     assert len(final["judgment_menu"]["groups"])==2
-    assert "目标论文" in final["judgment_menu"]["instruction"]
-    assert all("参考文献" in v["meaning"] or "归属" in v["meaning"] for v in final["judgment_menu"]["attribution_choices"].values())
+    assert "Query Paper" in final["judgment_menu"]["instruction"]
+    assert all("reference Work" in v["meaning"] or "attribute the method" in v["meaning"] for v in final["judgment_menu"]["attribution_choices"].values())
     assert "material_assessment" in json.loads(client.saved.content)
 
 

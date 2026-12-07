@@ -756,7 +756,7 @@ class ToolCallHarness:
                 )
                 if reused:
                     model_context = {**model_context, "reused_result": True,
-                        "instruction": "同一任务和检索计划已执行过该来源，复用原结果，未重新请求数据库。读取已有候选或更换来源；无证据则如实收尾。"}
+                        "instruction": "This source was already used for the same Research Task and SearchPlan. The previous result was reused without a new database request. Read existing candidates or choose a different source. If Evidence is unavailable, state that when finishing."}
             except BaseException as exc:
                 if runtime is not None and runtime_call is not None:
                     runtime.fail_tool_call(

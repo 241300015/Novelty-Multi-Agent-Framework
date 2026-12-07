@@ -190,7 +190,7 @@ def test_coordinator_supplement_renders_prompt_from_library():
     assert result.keywords_zh == brief.keywords_zh
     assert result.keywords_en == brief.keywords_en
     messages, _ = client.calls[0]
-    assert "最终有效 EvidenceCard 数量" in messages[1].content
+    assert "shortfalls in valid EvidenceCards" in messages[1].content
     assert "SearchPlan" in messages[1].content
 
 
@@ -226,10 +226,10 @@ def test_research_renders_prompt_and_validates_cards():
     assert cards[0].card_id == "CARD-1"
     messages, _ = client.calls[0]
     system, user = messages[0].content, messages[1].content
-    assert "文献证据分析 Agent" in system
+    assert "analyze Evidence from scholarly candidate papers" in system
     assert '"task_id": "TASK-NP-1-R1"' in user
-    assert "当前查新点" in user
-    assert "候选文献" in user
+    assert "<novelty_point>" in user
+    assert "<retrieved_papers>" in user
 
 
 def test_research_rejects_malformed_card():

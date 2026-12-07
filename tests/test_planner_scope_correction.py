@@ -48,7 +48,7 @@ def test_scope_violation_gets_one_constrained_correction_from_original(asynchron
     assert slots['field_0']['maximum'] == 3
     assert '"rejected_paths": [["concepts", 1, "terms", 0]]' in client.calls[2][0][1].content
     assert '"protocol": "field_updates"' in client.calls[2][0][1].content
-    assert '禁止返回完整 draft' in client.calls[2][0][0].content
+    assert 'MUST NOT return a full draft' in client.calls[2][0][0].content
     assert client.calls[1][1].response_format != client.calls[2][1].response_format
 
 

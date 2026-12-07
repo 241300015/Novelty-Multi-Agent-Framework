@@ -78,16 +78,16 @@ class DatabaseSearchTool:
         self.reference_store = reference_store
         available = ", ".join(sorted(normalized))
         self.description = (
-            "搜索已配置的结构化文献数据库并保存候选作品；"
-            f"source_id 只能使用以下值：{available}。"
-            "候选来源本身不是证据；结果包含 artifact_ids 时，下一次工具调用"
-            "必须优先使用 reader 读取其中一个 Artifact，不得继续搜索。"
-            "同一任务的检索计划固定；重复调用相同 source_id 仅复用完整成功结果（含零命中）。"
-            "失败或部分成功不缓存；临时错误按 provider 退避重试，其他错误优先换库。"
-            "成功后优先批量读取已有候选；新一轮任务可重新检索。"
-            "默认先返回候选摘要。如摘要不足以核验具体特征，可传入"
-            "full_text_source_record_ids（至多4个已返回的同库文献句柄）按需获取全文；"
-            "此模式不重新检索。获取后必须通过 reader 读取原文，才能作为证据。"
+            "Search configured scholarly databases and save candidate Works. "
+            f"Use ONLY these source_id values: {available}. "
+            "Candidate sources alone do not constitute Evidence. When artifact_ids are returned, the next tool call "
+            "MUST use reader on one returned Artifact. MUST NOT continue searching first. "
+            "The SearchPlan is fixed for the Research Task. Repeated source_id calls reuse ONLY fully successful results, including zero hits. "
+            "Failures and partial successes are uncached. Retry transient errors using provider backoff. For other errors, PREFER changing databases. "
+            "After success, PREFER batch reading the existing candidates. A new task round can search again. "
+            "The default returns candidate abstracts first. If abstracts cannot verify a specific Technical Feature, you MAY provide "
+            "full_text_source_record_ids with up to four returned handles from the same database to acquire full text on demand. "
+            "This mode does not issue a new search. You MUST read acquired originals with reader before relying on them as Evidence."
         )
 
     async def ainvoke(
@@ -165,22 +165,22 @@ class DatabaseSearchTool:
             execution_summary["no_execution"] or execution_summary["all_failed"]
         )
         if execution_summary["no_execution"]:
-            summary = "数据库检索执行失败：没有产生 search execution"
+            summary = "Database retrieval failed: no search execution was produced"
             error = "no_search_execution: database search produced no search executions"
         elif execution_summary["all_failed"]:
             total = execution_summary["total"] - execution_summary["not_run"]
             summary = (
-                f"数据库检索执行失败：{total}/{total} search executions failed"
+                f"Database retrieval failed: {total}/{total} search executions failed"
             )
             error = f"all {total} search executions failed"
         else:
-            summary = f"数据库检索召回 {len(items)} 个候选作品"
+            summary = f"Database search returned {len(items)} candidate Works"
             if acquisition:
-                summary = f"按需全文获取完成，返回 {len(items)} 篇文献的可用制品；全文不可用时保留摘要"
+                summary = f"On-demand acquisition returned {len(items)} Works with readable Artifacts. Abstracts were retained where full text was unavailable"
             error = None
             if execution_summary["degraded"]:
                 summary += (
-                    "；部分执行失败："
+                    ". Some executions failed: "
                     f"{execution_summary['failed']}/{execution_summary['total']}"
                 )
         return ResearcherToolObservation(

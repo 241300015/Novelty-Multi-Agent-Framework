@@ -69,10 +69,10 @@ class ResearchReadingPolicy:
                 key = address.artifact_id
                 if artifact and artifact.role == "full_text" and artifact.provenance.get("material_representation") == "raw":
                     key = (artifact.source_record_id, "full_text", address.artifact_id)
-                self.bodies[key] = "读取补检指定材料"
+                self.bodies[key] = "Read material specified for follow-up"
             self._next_body()
         elif action == "fetch_fulltext":
-            self.recovery_fetches = [_Action("获取补检指定文献全文", "database_search", {
+            self.recovery_fetches = [_Action("Acquire full text for the paper specified for follow-up", "database_search", {
                 "source_id": directive.source_id, "full_text_source_record_ids": [record]})
                 for record in directive.source_record_ids]
             self._next_candidate()
@@ -85,7 +85,7 @@ class ResearchReadingPolicy:
         if self.search_stopped or self.round_index >= len(self.rounds):
             return []
         levels = ", ".join(s.level for s in self.rounds[self.round_index].strategies)
-        return [_Action(f"执行第 {self.round_index + 1} 轮检索：{source}（{levels}）",
+        return [_Action(f"Run search round {self.round_index + 1}: {source}（{levels}）",
                         "database_search", {"source_id": source}) for source in self.sources]
 
     @property
@@ -124,7 +124,7 @@ class ResearchReadingPolicy:
     def _round_boundary(self):
         searches = self._searches()
         if searches:
-            self._set(searches + [_Action("停止检索，开始阅读已选全文", "_stop", {})])
+            self._set(searches + [_Action("Stop discovery and begin reading the selected papers' full texts", "_stop", {})])
         else:
             # Empty strategy sets never reach the registry or consume a model choice.
             self.search_stopped = True
@@ -137,7 +137,7 @@ class ResearchReadingPolicy:
         if self.search_stopped:
             self._next_body()
             return
-        unread = [self._read(aid, 0, f"读取摘要：{record.get('title', aid)}")
+        unread = [self._read(aid, 0, f"Read abstract: {record.get('title', aid)}")
                   for aid, record in self.candidates.items() if aid not in self.consumed]
         if unread:
             self._set(unread)
@@ -183,7 +183,7 @@ class ResearchReadingPolicy:
         if not self.actions:
             return ()
         return (ToolDefinition(name="choose_research_action", description=(
-            "选择当前允许的下一步；Harness 执行工具并填写可信索引。选项：" +
+            "Choose a currently authorized next step. The Harness executes the tool and supplies trusted references. Options: " +
             json.dumps(self.choices(), ensure_ascii=False)),
             parameters={"type": "object", "properties": {
                 "option_id": {"type": "string", "enum": list(self.actions)}},
@@ -246,14 +246,14 @@ class ResearchReadingPolicy:
                     continue
                 key = (record_id, "full_text", artifact["artifact_id"])
                 if (key, 0) not in self.attempted_reads:
-                    self.bodies[key] = "读取已获取的候选全文"
+                    self.bodies[key] = "Read the acquired candidate full text"
                     self.artifact_rounds.setdefault(key, budget_round)
             for artifact in artifacts:
                 aid = artifact.get("artifact_id")
                 if (aid and artifact.get("role") == "extracted_text"
                         and artifact.get("source_record_id") in wanted - raw_records
                         and (aid, 0) not in self.attempted_reads):
-                    self.bodies[aid] = "读取已选文献全文"
+                    self.bodies[aid] = "Read the selected paper's full text"
                     self.artifact_rounds.setdefault(aid, budget_round)
             if raw_records and self.bodies:
                 self._next_body()
@@ -293,21 +293,21 @@ class ResearchReadingPolicy:
         if row.get("has_more") and isinstance(end, int) and end > start:
             page = observation.payload.get("candidate_page")
             resume = page.get("continuation") if page else None
-            label = "继续读取摘要剩余部分" if aid in self.candidates else "继续读取全文下一段"
+            label = "Read the remainder of the abstract" if aid in self.candidates else "Read the next full-text passage"
             actions = [self._read(aid, end, label, resume)]
             if page and aid not in self.candidates:
-                actions.insert(0, _Action("结束本篇全文阅读，继续处理候选", "_finish_body", {"key": aid}))
+                actions.insert(0, _Action("Finish reading this paper and continue to the candidates", "_finish_body", {"key": aid}))
             self._set(actions)
             return
         if aid in self.candidates:
             self.consumed.add(aid)
             record = self.candidates[aid]
             self.active = record
-            label = "阅读此文献正文以核验细节" if isinstance(aid, tuple) else "选择正文，留待停止检索后阅读"
+            label = "Read this paper's body to verify details" if isinstance(aid, tuple) else "Select this body text for reading after discovery ends"
             acquisitions = [] if self.discovery_recovery else [_Action(label, "database_search", {
                 "source_id": record["source_id"],
                 "full_text_source_record_ids": [record["source_record_id"]]})]
-            self._set(acquisitions + [_Action("继续处理本轮候选", "_skip", {})])
+            self._set(acquisitions + [_Action("Continue with candidates in this round", "_skip", {})])
         else:
             self.bodies.pop(aid, None)
             if isinstance(aid, tuple):

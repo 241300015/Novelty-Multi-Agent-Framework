@@ -83,7 +83,7 @@ class DraftIssue:
         return FailureCode(f"planner.draft.{self.code}")
 
     def format(self) -> str:
-        return f"[{self.code}] {self.detail} —— 修复：{self.fix}"
+        return f"[{self.code}] {self.detail} — Repair: {self.fix}"
 
 
 def validate_draft_semantics(
@@ -99,9 +99,9 @@ def validate_draft_semantics(
     issues: list[DraftIssue] = []
 
     if not draft.concepts:
-        issues.append(DraftIssue("empty_concepts", "concepts 为空", "至少给出 1 个概念", (("concepts",),)))
+        issues.append(DraftIssue("empty_concepts", "concepts is empty", "Provide at least one concept", (("concepts",),)))
     if not draft.strategies:
-        issues.append(DraftIssue("empty_strategies", "strategies 为空", "至少给出 1 条策略", (("strategies",),)))
+        issues.append(DraftIssue("empty_strategies", "strategies is empty", "Provide at least one strategy", (("strategies",),)))
 
     concept_ids = {f"C{i + 1}" for i in range(len(draft.concepts))}
     roles = {c.role for c in draft.concepts}
@@ -110,8 +110,8 @@ def validate_draft_semantics(
         issues.append(
             DraftIssue(
                 "too_many_concepts",
-                f"共 {len(draft.concepts)} 个概念（上限 {limits.max_concepts}）",
-                f"合并或删除冗余概念，最多保留 {limits.max_concepts} 个",
+                f"Found {len(draft.concepts)} concepts (limit {limits.max_concepts})",
+                f"Merge or remove redundant concepts to keep at most {limits.max_concepts}",
                 (("concepts",),),
             )
         )
@@ -121,15 +121,15 @@ def validate_draft_semantics(
         terms = [t.strip() for t in concept.terms if t.strip()]
         if not terms:
             issues.append(
-                DraftIssue("blank_term", f"{cid} 的词项全为空", "给出非空且符合本次词数上限的名词短语", (("concepts", index, "terms"),))
+                DraftIssue("blank_term", f"All terms in {cid} are blank", "Provide nonempty noun phrases within the active word limit", (("concepts", index, "terms"),))
             )
             continue
         if len(terms) > limits.max_terms_per_concept:
             issues.append(
                 DraftIssue(
                     "too_many_terms",
-                    f"{cid} 有 {len(terms)} 个词项（上限 {limits.max_terms_per_concept}）",
-                    f"每个概念最多保留 {limits.max_terms_per_concept} 个词项",
+                    f"{cid} has {len(terms)} terms (limit {limits.max_terms_per_concept})",
+                    f"Keep at most {limits.max_terms_per_concept} terms per concept",
                     (("concepts", index, "terms"),),
                 )
             )
@@ -139,8 +139,8 @@ def validate_draft_semantics(
                 issues.append(
                     DraftIssue(
                         "sentence_like_term",
-                        f"{cid} 的词项「{term[:40]}」超过 {limits.max_term_words} 词，疑似完整句子",
-                        f"压缩为不超过 {limits.max_term_words} 词的名词短语",
+                        f"In {cid}, term {term[:40]!r} exceeds {limits.max_term_words} words and may be a sentence",
+                        f"Shorten it to a noun phrase of at most {limits.max_term_words} words",
                         (("concepts", index, "terms"),),
                     )
                 )
@@ -148,8 +148,8 @@ def validate_draft_semantics(
                 issues.append(
                     DraftIssue(
                         "generic_term",
-                        f"{cid} 的词项「{term[:40]}」全部是通用修饰词，没有具体对象",
-                        "换成领域拥有的具体对象名词短语（词汇所有权测试 + 具体对象测试）",
+                        f"In {cid}, term {term[:40]!r} uses only generic modifiers without a concrete object",
+                        "Use a domain-specific noun phrase that names a concrete object",
                         (("concepts", index, "terms"),),
                     )
                 )
@@ -157,8 +157,8 @@ def validate_draft_semantics(
             issues.append(
                 DraftIssue(
                     "too_many_alias",
-                    f"{cid} 有 {len(concept.alias)} 个别名（上限 {limits.max_alias_per_concept}）",
-                    f"别名最多保留 {limits.max_alias_per_concept} 个",
+                    f"{cid} has {len(concept.alias)} aliases (limit {limits.max_alias_per_concept})",
+                    f"Keep at most {limits.max_alias_per_concept} aliases",
                     (("concepts", index, "alias"),),
                 )
             )
@@ -166,8 +166,8 @@ def validate_draft_semantics(
             issues.append(
                 DraftIssue(
                     "too_many_exclude",
-                    f"{cid} 有 {len(concept.exclude)} 个排除词（上限 {limits.max_exclude_per_concept}）",
-                    f"exclude 只放确定噪声，最多 {limits.max_exclude_per_concept} 个",
+                    f"{cid} has {len(concept.exclude)} exclusions (limit {limits.max_exclude_per_concept})",
+                    f"Use ONLY known noise terms in exclude and keep at most {limits.max_exclude_per_concept}",
                     (("concepts", index, "exclude"),),
                 )
             )
@@ -206,8 +206,8 @@ def validate_draft_semantics(
         )
         if invalid_paths:
             issues.append(DraftIssue(
-                "missing_en_term", "en 任务含非英文检索词或中英混合词项",
-                "将标记字段内的检索词改为英文术语或缩写；GSAERU模型等混合词不合格",
+                "missing_en_term", "The en Research Task has non-English or mixed Chinese-English search terms",
+                "Use English terminology or abbreviations in the flagged fields. Mixed terms such as GSAERU模型 are invalid",
                 invalid_paths,
             ))
 
@@ -216,14 +216,14 @@ def validate_draft_semantics(
             issues.append(
                 DraftIssue(
                     "missing_escape",
-                    "literature_search 缺少 escape 角色概念",
-                    "添加 escape 概念：用『这篇论文的贡献已被实现时，那篇论文会使用的解法词汇』命名",
+                    "literature_search is missing a concept with role escape",
+                    "Add an escape concept using the solution vocabulary a paper implementing this contribution would use",
                     (("concepts",),),
                 )
             )
         if not roles & {"object", "method"}:
             issues.append(
-                DraftIssue("missing_object_method", "缺少 object/method 角色概念", "至少一个概念标记为 object 或 method",
+                DraftIssue("missing_object_method", "No concept has role object or method", "Assign role object or method to at least one concept",
                            tuple(("concepts", i, "role") for i in range(len(draft.concepts))))
             )
 
@@ -233,8 +233,8 @@ def validate_draft_semantics(
             issues.append(
                 DraftIssue(
                     "strategy_levels",
-                    f"literature_search 必须恰好三条策略且 level 为 strict/medium/broad，实际 {levels}",
-                    "输出三条策略：strict、medium、broad 各一条",
+                    f"literature_search requires exactly three strategies at strict, medium, and broad. Received {levels}",
+                    "Return three strategies: one each at strict, medium, and broad",
                     (("strategies",),),
                 )
             )
@@ -243,8 +243,8 @@ def validate_draft_semantics(
             issues.append(
                 DraftIssue(
                     "duplicate_level",
-                    f"补检任务的策略 level 重复：{levels}",
-                    "每条策略使用不同 level（strict/medium/broad 中选 1~3 条）",
+                    f"The follow-up Research Task repeats strategy levels: {levels}",
+                    "Use one to three distinct levels from strict, medium, and broad",
                     (("strategies",),),
                 )
             )
@@ -255,8 +255,8 @@ def validate_draft_semantics(
                 issues.append(
                     DraftIssue(
                         "undefined_concept",
-                        f"策略 {index + 1} 的 focus_concepts 引用了未定义概念 {ref}",
-                        f"只引用已定义编号 C1..C{len(draft.concepts)}，或留空交给模板",
+                        f"Strategy {index + 1} has undefined concept {ref} in focus_concepts",
+                        f"Refer ONLY to defined IDs C1..C{len(draft.concepts)} or leave it empty for template selection",
                         (("strategies", index, "focus_concepts"),),
                     )
                 )
@@ -494,7 +494,7 @@ def build_fallback_chain(
                     expression=strategy.expression,
                     use_alias=strategy.use_alias,
                     use_exclude=False,
-                    drop_reason="移除 exclude 排除词（最后兜底）",
+                    drop_reason="Remove exclude terms as the final fallback",
                 )
             )
         elif len(ids) > 1 and (not preserve_protected or
@@ -518,7 +518,7 @@ def build_fallback_chain(
                     expression=joiner.join(rest),
                     use_alias=strategy.use_alias,
                     use_exclude=strategy.use_exclude,
-                    drop_reason=f"丢弃概念 {dropped}（{by_id[dropped].name}，importance={by_id[dropped].importance}）",
+                    drop_reason=f"Drop concept {dropped} ({by_id[dropped].name}, importance={by_id[dropped].importance})",
                 )
             )
     return chain

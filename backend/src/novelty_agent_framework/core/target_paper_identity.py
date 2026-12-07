@@ -145,7 +145,7 @@ def filter_target_observation(
             payload["source_records"] = bundle["source_records"]
             payload["artifacts"] = bundle["artifacts"]
             observation = observation.model_copy(update={
-                "summary": f"数据库检索召回 {len(result['results'])} 个候选作品；排除原论文 {len(exclusions)} 条",
+                "summary": f"Database search returned {len(result['results'])} candidate Works, excluding {len(exclusions)} 条",
             })
     else:
         result = payload.get("reference_search_result", {})
@@ -164,7 +164,7 @@ def filter_target_observation(
         result["results"] = kept
         if exclusions:
             observation = observation.model_copy(update={
-                "summary": f"从原论文参考文献中召回 {len(kept)} 条；排除原论文 {len(exclusions)} 条",
+                "summary": f"Returned from the Query Paper's References: {len(kept)} entries, excluding {len(exclusions)} 条",
             })
     if not exclusions:
         return observation, set()

@@ -116,6 +116,6 @@ def test_real_planner_prompt_keeps_rules_and_examples_after_blank_lines():
     root = Path(__file__).resolve().parents[1] / "backend/src/novelty_agent_framework/prompts"
     rendered = PromptLibrary(root).render("search_planner/plan", point_json="{}",
         task_json="{}", retry_reason="无", draft_schema="{}")
-    for section in ("## 角色", "## 概念", "## 策略", "## 输出要求", "## 正例", "## 反例"):
+    for section in ("<role>", "## Concepts", "## Strategies", "<output>", "## Valid example", "## Invalid example"):
         assert section in rendered.system
-    assert "全部 terms、alias、exclude" in rendered.system
+    assert "all terms, alias, and exclude entries MUST use English" in rendered.system

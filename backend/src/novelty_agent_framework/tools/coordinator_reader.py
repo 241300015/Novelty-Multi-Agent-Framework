@@ -35,9 +35,9 @@ def _select(value, pointer):
 class CoordinatorReaderTool:
     name = "reader"
     description = (
-        "读取本次 material_index 中的完整材料，仅接受已授权 material_id。"
-        "content_pointer 可选择该记录内的字段，例如论文 /full_text；空字符串读取整条记录。"
-        "使用 char_start / max_chars 分段阅读；只读，不检索、不下载、不修改材料。"
+        "Read complete materials from the current material_index using ONLY authorized material_id values. "
+        "content_pointer can select a field such as the Query Paper's /full_text. Use an empty string to read the entire record. "
+        "Use char_start / max_chars to read a range. This read-only tool does not search, download, or modify materials."
     )
     args_schema = CoordinatorReadArguments
 
@@ -70,7 +70,7 @@ class CoordinatorReaderTool:
                 "json_pointer": ref.json_pointer + arguments.content_pointer, "sha256": ref.sha256,
                 "char_start": start, "char_end": end, "text": text[start:end], "has_more": end < len(text)}
         return ResearcherToolObservation(tool_name=self.name, arguments=arguments.model_dump(),
-            succeeded=True, summary=f"读取 {ref.material_id} 字符 [{start}, {end})",
+            succeeded=True, summary=f"读取 {ref.material_id} characters [{start}, {end})",
             payload={"read_result": read, "read_status": "content" if end > start else "material_eof"})
 
     def project_model_context(self, observation):

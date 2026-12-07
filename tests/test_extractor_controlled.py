@@ -208,7 +208,7 @@ def test_legality_correction_charges_responsible_role(tmp_path, phase, role):
             return 'broken json'
         if ctx['phase'] == phase:
             assert ctx['correction']['failed_output'] == 'broken json'
-            assert '只处理本次反馈' in ctx['correction']['procedure']
+            assert 'ONLY the errors or review issues in this feedback' in ctx['correction']['procedure']
         return baseline(ctx)
     agent, _, digest, _ = setup(tmp_path, handler)
     assert agent.extract(digest, previous_brief=None, attempt=1)

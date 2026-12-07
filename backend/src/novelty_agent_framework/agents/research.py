@@ -103,8 +103,9 @@ class NoveltyResearchAgent(LiteratureResearchAgent):
             system, user = rendered.system, rendered.user
         else:
             system = (
-                "你是单任务 Researcher。每次只输出一个严格 JSON 动作；"
-                "可调用已注册工具或提交 finish，不得编造引用。"
+                "<role>\nYou are the Researcher for one Research Task.\n</role>\n"
+                "<output>\nReturn ONLY one strict JSON action per turn. You MAY call a registered tool "
+                "or submit finish. MUST NOT fabricate citations.\n</output>"
             )
             user = json.dumps(payload, ensure_ascii=False)
         messages = [
@@ -138,7 +139,7 @@ class NoveltyResearchAgent(LiteratureResearchAgent):
                     messages.append(
                         ChatMessage(
                             role="user",
-                            content="上一响应不符合动作 schema，请只返回一个合法 JSON 动作。",
+                            content="The previous response did not match the action schema. Return ONLY one valid JSON action.",
                         )
                     )
         raise ValueError(f"Researcher 连续返回非法动作：{last_error}")
@@ -198,8 +199,9 @@ class NoveltyResearchAgent(LiteratureResearchAgent):
             },
             payload=payload,
             fallback_user_prompt=(
-                "请逐篇比较候选文献与当前 NoveltyPoint，输出 EvidenceCard 列表；"
-                "每张卡只能对应一篇候选文献，quote 必须来自提供的文本。"
+                "<task>\nCompare each candidate paper separately with the current Novelty Point. Return a "
+                "list of EvidenceCards, each for exactly one candidate paper. quote MUST come from "
+                "the supplied text.\n</task>"
             ),
         )
 
@@ -270,8 +272,8 @@ class NoveltyResearchAgent(LiteratureResearchAgent):
         else:
             system = self._system_prompt()
             user = (
-                f"{fallback_user_prompt}\n\n输入数据：\n"
-                f"{json.dumps(payload, ensure_ascii=False)}"
+                f"{fallback_user_prompt}\n\n<input_data>\n"
+                f"{json.dumps(payload, ensure_ascii=False)}\n</input_data>"
             )
 
         response = client.complete(
@@ -298,10 +300,10 @@ class NoveltyResearchAgent(LiteratureResearchAgent):
     @staticmethod
     def _system_prompt() -> str:
         return (
-            "你是论文查新系统的文献证据分析 Agent。候选文献已经由上游检索系统"
-            "提供。你负责逐篇阅读候选文献，与给定 NoveltyPoint 单独比较，提取技术"
-            "重合、技术差异及可追溯原文证据，并输出 EvidenceCard。你不能自行检索、"
-            "补充或编造候选文献，也不能给出最终新颖性结论。"
+            "<role>\nYou analyze Evidence from candidate papers supplied by upstream retrieval.\n</role>\n"
+            "<task>\nRead each candidate and compare it separately with the Novelty Point. Identify technical "
+            "overlap and differences, extract traceable original Evidence, and return EvidenceCards.\n</task>\n"
+            "<constraints>\nMUST NOT retrieve, add, or invent candidates or adjudicate novelty.\n</constraints>"
         )
 
 

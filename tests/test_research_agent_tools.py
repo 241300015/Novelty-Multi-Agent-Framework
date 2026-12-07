@@ -354,7 +354,7 @@ def test_decide_repairs_invalid_json_once_then_fails() -> None:
     )
     assert action.action == "finish"
     assert len(repaired.calls) == 2
-    assert "不符合动作 schema" in repaired.calls[1][-1].content
+    assert "did not match the action schema" in repaired.calls[1][-1].content
 
     invalid = AsyncSequenceModelClient("{}", "{}")
     with pytest.raises(ValueError, match="连续返回非法动作"):

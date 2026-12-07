@@ -20,7 +20,10 @@ from test_report_narrative_contract import _case
 
 
 def payload(messages):
-    return json.loads(messages[-1].content.split("输入数据：", 1)[1])
+    content = messages[-1].content
+    if "<input_data>" in content:
+        return json.loads(content.split("<input_data>", 1)[1].split("</input_data>", 1)[0])
+    return json.loads(content.split("输入数据：", 1)[1])
 
 
 def narrative(ids):
@@ -78,7 +81,7 @@ def test_budget_cutoff_keeps_enough_calls_for_provider_context_fallback_and_gate
         if user == "plan fixture":
             calls.append("plan")
             return Response(chat_response())
-        part = json.loads(user.split("输入数据：", 1)[1])
+        part = json.loads(user.split("<input_data>", 1)[1].split("</input_data>", 1)[0]) if "<input_data>" in user else json.loads(user.split("输入数据：", 1)[1])
         ids = [point["point_id"] for point in part["brief"]["novelty_points"]]
         calls.append(ids)
         if len(ids) > 1:

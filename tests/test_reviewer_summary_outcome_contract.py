@@ -74,7 +74,7 @@ def test_actual_summary_repair_uses_same_selected_outcome_schema_and_keeps_card_
     def response(client, repair):
         return {"status": "reviewed", "verdict": "partially_novel" if repair else None,
                 "verdict_reason": "有限比较", "confidence": .5, "supplement_request": None}
-    result, client = run(WireClient(["作出点级裁定"], final=response), case=case)
+    result, client = run(WireClient(["adjudicate the Novelty Point"], final=response), case=case)
     assert result.status.value == "reviewed"
     assert len(client.calls) == 3
     assert client.calls[-1][1].response_format == client.calls[-2][1].response_format

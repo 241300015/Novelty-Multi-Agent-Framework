@@ -48,7 +48,7 @@ class Client:
             choices = options.response_format['json_schema']['schema']['properties']['option_id']['enum']
             return ModelResponse(content=json.dumps({'option_id': choices[-1]}))
         from novelty_agent_framework.core.recovery_planning import TRIGGER_TASK_TYPES
-        marker = '当前独立触发码：'
+        marker = 'Current independent trigger code: '
         code = messages[1].content.split(marker, 1)[1].splitlines()[0].strip()
         response = self.response
         if self.auto_response:

@@ -14,6 +14,7 @@ from backend.env.model_client import model_budget_reservations_remaining, observ
 
 from ..schemas.domain import ResearchTask, SearchPlan
 from ..schemas.harness_status import HarnessStatusConfig
+from ..schemas.references import ArtifactNamespace
 from .harness_state import (
     AgentRole,
     BudgetState,
@@ -169,6 +170,8 @@ class StatusInvocation:
         version, facts = self.run.view(self.scope)
         _, task_facts = self.run.view(self.scope.task())
         counts = self.run.counts(self.scope)
+        card = _current_research_card.get()
+        current_work = card[1:] if card is not None and card[0] is self else None
 
         def recent(values):
             if not values:
@@ -180,6 +183,9 @@ class StatusInvocation:
             "state_version": version, "role": self.role,
             "scope": self.scope.model_dump(mode="json"), "phase": self._progress.phase,
         }
+        if current_work is not None:
+            namespace, work_id = current_work
+            snapshot["work_scope"] = {"namespace": namespace.value, "work_id": work_id}
         if "progress" in fields:
             handoffs = task_facts.get(HandoffReceipt, ())
             current = next((h for h in reversed(handoffs) if h.recipient == self.role), None)
@@ -191,7 +197,7 @@ class StatusInvocation:
                 "model_call_count": counts["model_call_count"],
                 "handoff": current.model_dump(mode="json") if current is not None else None,
             }
-        if "search" in fields:
+        if "search" in fields and current_work is None:
             queries = facts.get(QueryState, ())
             tools = facts.get(ToolState, ())
             failures = facts.get(FailureState, ())
@@ -217,15 +223,30 @@ class StatusInvocation:
                         for address, query in history[-_STATE_WINDOW:]
                     ]
         if "evidence" in fields:
+            candidates = facts.get(CandidateState, ())
+            reads = facts.get(ReadState, ())
+            cards = facts.get(EvidenceState, ())
+            references = facts.get(SubjectReferenceState, ())
+            required_artifacts = self._progress.required_reader_artifact_ids
+            if current_work is not None:
+                candidates = tuple(item for item in candidates if (item.namespace, item.work_id) == current_work)
+                reads = tuple(item for item in reads if (item.namespace, item.work_id) == current_work)
+                references = (
+                    tuple(item for item in references if item.work_id == work_id)
+                    if namespace == ArtifactNamespace.SUBJECT_REFERENCE else ()
+                )
+                # The active draft has no built card yet, and it cannot request more reading.
+                cards = ()
+                required_artifacts = ()
             snapshot["evidence"] = {
-                "candidates": recent(facts.get(CandidateState, ())),
-                "reads": recent(facts.get(ReadState, ())),
-                "cards": recent(facts.get(EvidenceState, ())),
-                "required_reader_artifact_ids": self._progress.required_reader_artifact_ids,
+                "candidates": recent(candidates),
+                "reads": recent(reads),
+                "cards": recent(cards),
+                "required_reader_artifact_ids": required_artifacts,
             }
-        if "evidence" in fields and facts.get(SubjectReferenceState):
-            snapshot["evidence"]["subject_references"] = recent(facts[SubjectReferenceState])
-        if "semantics" in fields:
+            if references:
+                snapshot["evidence"]["subject_references"] = recent(references)
+        if "semantics" in fields and current_work is None:
             snapshot["semantics"] = recent(facts.get(SemanticState, ()))
         return _safely_serializable(snapshot)
 
@@ -246,7 +267,13 @@ def inject_status(
     """The caller provides durable business messages, never a previous projection."""
     block = STATUS_PREFIX + json.dumps(snapshot, ensure_ascii=False, sort_keys=True)
     if protocol_role is not None:
-        block += f"\n\nHarness status usage v{PROTOCOL_VERSION}: {STATUS_PROTOCOL} {ROLE_PROTOCOL[protocol_role]}"
+        role_protocol = ROLE_PROTOCOL[protocol_role]
+        if protocol_role == "researcher" and "work_scope" in snapshot:
+            role_protocol = (
+                "Use evidence status to understand reading coverage for the current Work. "
+                "The task scope and handoff identify the parent research task."
+            )
+        block += f"\n\nHarness status usage v{PROTOCOL_VERSION}: {STATUS_PROTOCOL} {role_protocol}"
     if messages and messages[-1].role == "user":
         # Keep one logical User turn even for clients with strict turn alternation.
         last = messages[-1]
@@ -259,11 +286,28 @@ def inject_status(
 _current_invocation: ContextVar[StatusInvocation | None] = ContextVar(
     "harness_status_invocation", default=None,
 )
+_current_research_card: ContextVar[tuple[StatusInvocation, ArtifactNamespace, str] | None] = ContextVar(
+    "harness_research_card", default=None,
+)
 
 
 def active_status(role: AgentRole) -> StatusInvocation | None:
     invocation = _current_invocation.get()
     return invocation if invocation is not None and invocation.role == role else None
+
+
+@contextmanager
+def research_card_status(namespace: ArtifactNamespace, work_id: str) -> Iterator[None]:
+    """Project the current Work while keeping its owning Researcher invocation."""
+    status = active_status("researcher")
+    if status is None:
+        yield
+        return
+    token = _current_research_card.set((status, namespace, work_id))
+    try:
+        yield
+    finally:
+        _current_research_card.reset(token)
 
 
 @contextmanager

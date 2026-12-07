@@ -313,7 +313,7 @@ def test_task_point_mismatch_fails_before_model_call() -> None:
     [
         (
             lambda data: data["concepts"][0].update(terms=[""]),
-            "词项全为空",
+            "terms in C1 are blank",
         ),
         (
             lambda data: data["concepts"][0].update(terms=["efficient robust learning"]),

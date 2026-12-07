@@ -173,7 +173,7 @@ def test_zero_hit_strategy_falls_back_and_audits_variants(tmp_path) -> None:
     fallback = next(item for item in executed if item.parameters.get("strategy_id") == "S1-fb1")
     assert [rank for item in fallback.results for rank in [item.rank]] == [1]
     assert fallback.parameters.get("base_strategy") == "S1"
-    assert "丢弃概念" in fallback.parameters.get("fallback_reason", "")
+    assert "Drop concept" in fallback.parameters.get("fallback_reason", "")
     assert bundle.source_records  # 放宽变体命中的文献进入结果池
     # 唯一命中数 1 < candidate_limit 5，链继续走到 S3-fb1 耗尽
     assert len(searcher.calls) == 6

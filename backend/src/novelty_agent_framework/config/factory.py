@@ -509,6 +509,9 @@ def build_workflow(
             min_final_evidence_cards_per_point=int(
                 workflow_cfg.get("min_final_evidence_cards_per_point", 1)
             ),
+            semantic_supplement_sufficient_cards=int(
+                workflow_cfg.get("semantic_supplement_sufficient_cards", 4)
+            ),
             candidate_limit_per_task=int(
                 retrieval_cfg.get("candidate_limit_per_task", 8)
             ),
@@ -780,6 +783,7 @@ def _build_workflow_from_application_config(
             min_final_evidence_cards_per_point=(
                 workflow.min_final_evidence_cards_per_point
             ),
+            semantic_supplement_sufficient_cards=workflow.semantic_supplement_sufficient_cards,
             candidate_limit_per_task=database.candidate_limit_per_task,
             runtime_debug=RuntimeDebugConfig(
                 enabled=runtime_debug.enabled,

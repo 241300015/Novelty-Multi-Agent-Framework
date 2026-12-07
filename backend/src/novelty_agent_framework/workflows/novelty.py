@@ -1095,6 +1095,8 @@ class NoveltyWorkflow:
             round_number=state.get("rounds", 1), max_rounds=self.config.max_rounds,
             provider_order=self.config.recovery_provider_order,
             history=state.get("recovery_history", []),
+            valid_card_counts=counts,
+            semantic_supplement_sufficient_cards=self.config.semantic_supplement_sufficient_cards,
             current_task_keys={_task_key(t) for t in state.get("research_tasks", [])},
         )
         failures = list({event.event_id:event for event in [*state.get("failure_events", []), *failures]}.values())

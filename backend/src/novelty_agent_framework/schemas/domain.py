@@ -340,6 +340,7 @@ class SupplementRequest(StrictModel):
     reason: str = Field(min_length=1)
     missing_aspects: list[str] = Field(default_factory=list)
     suggested_focus: list[str] = Field(default_factory=list)
+    coverage_gap_kind: Literal["cross_language", "independent_technical_branch"] | None = None
 
 
 class ReviewReadCitation(StrictModel):

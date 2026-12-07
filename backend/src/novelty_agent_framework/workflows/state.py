@@ -89,6 +89,7 @@ class NoveltyWorkflowConfig:
     max_rounds: int = 2
     max_concurrency: int = 4
     min_final_evidence_cards_per_point: int = 1
+    semantic_supplement_sufficient_cards: int = 4
     candidate_limit_per_task: int = 8
     recovery_provider_order: tuple[str, ...] = ()
     metadata_verification_enabled: bool = True
@@ -102,6 +103,8 @@ class NoveltyWorkflowConfig:
             raise ValueError("max_concurrency 必须至少为 1")
         if self.min_final_evidence_cards_per_point < 1:
             raise ValueError("min_final_evidence_cards_per_point 必须至少为 1")
+        if self.semantic_supplement_sufficient_cards < 1:
+            raise ValueError("semantic_supplement_sufficient_cards 必须至少为 1")
         if self.candidate_limit_per_task < 1:
             raise ValueError("candidate_limit_per_task 必须至少为 1")
 

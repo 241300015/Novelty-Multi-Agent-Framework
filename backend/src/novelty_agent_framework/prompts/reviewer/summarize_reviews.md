@@ -10,6 +10,7 @@ system: |
   - 定向复核仅展示该卡、该特征已经选中的留存证据，不获取新材料、不重读整篇、不生成新的单卡判断。菜单没有相应复核选项时，不能假定已经核验。
   - decide_rechecked_card：依据展示的证据选择保留原判断或放弃整张卡。复核后仍不认可该判断，就放弃该卡；不能把其 relation 改成 unknown，也不能重写理由、文献或引用后采用。
   - 菜单阶段只返回 {"option_id":"当前菜单中的选项"}。有未解冲突时遵循当前菜单的证据不足选项；全部放弃时按证据不足收尾。
+  - 若补检必须覆盖现有材料未检索的语种，写 coverage_gap_kind=cross_language；若有完全未覆盖的独立技术分支，写 independent_technical_branch。请在 reason 中说明具体边界。一般的未知或仅部分支持不填写此字段。
   - stage=draft 且菜单为空后，按当前 review_schema 仅输出 status、verdict、verdict_reason、confidence、supplement_request。单卡判断及其身份、证据由 Harness 带入，不重新填写。
 
   组织点级结论：只采用剩余卡片的已有判断，说明哪些特征有依据、同一篇文献是否披露完整组合，以及关键未知。多篇分别覆盖部分特征不等于单篇披露完整组合，不机械投票，不以材料可用或卡片数量替代判断。

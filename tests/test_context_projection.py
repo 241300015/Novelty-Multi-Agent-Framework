@@ -90,7 +90,8 @@ def test_projection_replaces_one_state_without_touching_original_history():
     for (old_messages, _), (new_messages, _) in zip(off.calls, on.calls, strict=True):
         state(new_messages)
         assert [m for m in new_messages if not (isinstance(m.content, str) and m.content.startswith(RUNTIME_STATE_PREFIX))] == old_messages
-    assert TEXT in on.calls[-1][0][-1].content
+    assert TEXT in on.calls[-1][0][-2].content
+    assert on.calls[-1][0][-1].role == "user"
     assert state(on.calls[-1][0])["reader_artifacts"][0]["whole_artifact_read"] is True
 
 
@@ -271,7 +272,7 @@ def test_projected_long_input_still_passes_exact_serialized_context_admission(mo
     assert len(measured) == 2 and len(dispatched) == 1
     assert measured[0] == dispatched[0]
     assert len([m for m in measured[1]["messages"] if (m.get("content") or "").startswith(RUNTIME_STATE_PREFIX)]) == 1
-    assert TEXT in measured[1]["messages"][-1]["content"]
+    assert TEXT in measured[1]["messages"][-2]["content"]
     assert any(event.observation is not None for event in error.value.trace)
 
 
@@ -283,3 +284,19 @@ def test_attempt_uses_real_research_task_scope_location():
     actual_shape["research_task"]["attempt"] = 3
     asyncio.run(harness.run(system_prompt="system", initial_user_message="task", scope=actual_shape))
     assert state(client.calls[0][0])["scope"]["attempt"] == 3
+
+
+@pytest.mark.parametrize("projection", [False, True])
+def test_request_prefix_is_identical_after_excluding_current_runtime_tail(projection):
+    client = Client([call("reader", artifact_id="a", max_chars=10),
+        call("reader", artifact_id="b", max_chars=10), ModelResponse(content="done")])
+    result, _ = run(client, config=ToolCallHarnessConfig(
+        report_budget=True, reuse_reader_results=True, runtime_state_projection=projection))
+    contexts = [messages for messages, _ in client.calls]
+    for earlier, later in zip(contexts, contexts[1:]):
+        prefix = earlier[:-1]
+        assert earlier[-1].role == later[-1].role == "user"
+        serialized = lambda messages: json.dumps([m.__dict__ for m in messages], default=str).encode()
+        assert serialized(prefix) == serialized(later[:len(prefix)])
+    assert all([m.role for m in messages].count("system") == 1 for messages in contexts)
+    assert all(event.message != messages[-1] for event in result.trace for messages in contexts)

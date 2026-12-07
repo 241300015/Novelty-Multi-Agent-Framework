@@ -678,10 +678,11 @@ def _verify_reviewer_checkpoint(tmp_path, scope, result, store, raw, body_format
         async def acomplete(self, messages, *, options=None):
             if self.responses:
                 return await super().acomplete(messages, options=options)
-            if messages[-1].role != "tool":
+            last_tool = next((message for message in reversed(messages) if message.role == "tool"), None)
+            if last_tool is None:
                 return ModelResponse(content=None, tool_calls=(ModelToolCall(id="body", name="reader",
                     arguments={"artifact_id": body["artifact_id"], "char_start": 2, "max_chars": 400}),))
-            read = json.loads(messages[-1].content)["read_result"]
+            read = json.loads(last_tool.content)["read_result"]
             quote = "Method uses a graph." if body_format == "html" else "PDF document text."
             start = read["char_start"] + read["text"].index(quote)
             draft = json.loads(output(request).content)

@@ -3,6 +3,8 @@ import asyncio
 from copy import deepcopy
 import json
 
+from reviewer_wire_fixtures import policy_wire_context
+
 import pytest
 from backend.env import ModelResponse, ModelToolCall
 from novelty_agent_framework.agents.evidence_reviewer import NoveltyEvidenceReviewer, EvidenceReviewerConfig
@@ -27,8 +29,7 @@ class WireClient:
         repair = messages[0].content.startswith("Repair the format")
         if not repair:
             self.payload = json.loads(messages[1].content)
-            self.context = next(json.loads(m.content) for m in reversed(messages)
-                                if m.content.startswith('{"summary_state":'))
+            self.context = policy_wire_context(messages, "summary_state")
             menu = json.loads(messages[-1].content.split("\n")[1])
             if menu:
                 action = self.actions.pop(0) if self.actions else next(iter(menu.values()))

@@ -73,10 +73,16 @@ def card_judgment_fixture(value, context):
     return result
 
 
+def policy_wire_context(messages, key):
+    prefix = '{"' + key + '":'
+    return next((json.loads(section) for section in (messages[-1].content or "").split("\n\n")
+                 if section.startswith(prefix)), None)
+
+
 def summary_menu_response(messages, response=None):
     """Legacy semantic fixtures adopt all cards; dedicated wire tests choose explicitly."""
     from backend.env import ModelResponse
-    if not any((m.content or "").startswith('{"summary_state":') for m in messages):
+    if policy_wire_context(messages, "summary_state") is None:
         return None
     menu = json.loads(messages[-1].content.split("\n")[1])
     if menu:
@@ -92,7 +98,7 @@ def summary_menu_response(messages, response=None):
 
 def summary_response(client, response, messages):
     # Compatibility is confined to test fixtures. Production accepts narrative only.
-    if any((m.content or "").startswith('{"summary_state":') for m in messages):
+    if policy_wire_context(messages, "summary_state") is not None:
         client.summary_narrative_fixture = True
     if not getattr(client, "summary_narrative_fixture", False) or response.content is None:
         return response

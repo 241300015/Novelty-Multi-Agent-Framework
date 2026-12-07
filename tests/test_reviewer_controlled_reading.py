@@ -2,6 +2,8 @@
 import asyncio
 import hashlib
 import json
+
+from reviewer_wire_fixtures import policy_wire_context
 from dataclasses import replace
 
 import pytest
@@ -25,8 +27,7 @@ class ChoosingClient:
 
     async def acomplete(self, messages, *, options=None):
         await asyncio.sleep(0)  # Force interleaving for shared-instance concurrency tests.
-        context = next(json.loads(m.content) for m in reversed(messages)
-                       if m.content and m.content.startswith('{"state":'))
+        context = policy_wire_context(messages, "state")
         self.calls.append((messages, options, context))
         if self.inject:
             response = await self.inject(self, context)

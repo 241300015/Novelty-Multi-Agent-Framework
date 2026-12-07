@@ -81,15 +81,12 @@ PYTHONPATH=backend/src:.:tests PYTHON_DOTENV_DISABLED=1 \
   scripts/novelty_p3_cloud_wire.py --output <new-file>
 ```
 
-## DEV-4B 和 DEV-9B 真实冒烟
+## GPT-6 Luna 云端真实冒烟
 
-使用本机现有 GGUF，逐一启动临时的 WSL CPU llama.cpp 服务，绑定隔离回环地址，实际调用 Coordinator。每个服务单槽 8,192 context，关闭 thinking。使用英文原始摘要、中文查新点及明确的 `insufficient_evidence` Reviewer 输入。仓库部署 profile 仍为 65,536，本次冒烟没有测试实验室 GPU 或 65,536 的容量。实验室 SSH 无可用认证，设备侧真实服务未调用。
+在联合受测提交 `f449b6cab0b50151fd47bbca62da29f26fa717e3` 上，通过项目的 Coordinator 和 Chat Completions 客户端执行一次 OpenAI 托管的 `gpt-6-luna` 调用。使用同一个合成输入，包含英文标题和摘要、中文查新点以及明确的 `insufficient_evidence` Reviewer 输入。
 
-| 模型 | JSON Schema 与项目绑定检查 | 简体中文和输入保真 | Token（输入 / 输出） |
-| --- | --- | --- | ---: |
-| DEV-4B | 通过 | 通过 | 1,541 / 334 |
-| DEV-9B | 通过 | 通过 | 1,541 / 277 |
+服务返回的草稿通过 `ReportNarrativeDraft` 校验和报告绑定检查。请求保留标题及摘要原文，草稿使用简体中文，沿用 `NP-1` 且未填入虚构卡片 ID。结论把证据缺口限定在提供的材料，未从缺证推出检索零命中或现有技术不存在。本次覆盖 Coordinator 单节点。[云端真实调用回执](rendered-prompt-snapshots/luna-real-model-smoke.json)
 
-DEV-4B 仍生成了输入材料无法支持的文献覆盖表述，并在 12 项局限中重复了部分内容。真实烟测只验证结构化输出、项目绑定、请求原文和输出语种。最初两次请求在 230 token 上限截断，随后提高至 768 token 的调试轮还暴露出合成夹具漏传 Reviewer 输入。补齐该业务输入后，两款模型分别一次通过。累计 8 次本地派发，provider 回报 13,207 输入 token、2,413 输出 token，无云端计费。真实调用使用 `0c4d1efb988fa511dfb1f7afad853344c934fa55`，最终代码与其相比仅修改了 Extractor 提示词一行，Coordinator 的 `synthesize_draft`、模板和报告 Schema 在两版中逐字相同。[真实模型结果及早期失败记录](rendered-prompt-snapshots/real-model-smoke.json)
+API 回报 1,482 输入、111 输出，共 1,593 token。输入含 1,479 个缓存写入 token，缓存读取为 0。按 OpenAI 短上下文标准费率估算约 US$0.000241，按固定 1 USD = 7.20 CNY 约 ¥0.00173。[OpenAI GPT-6 Luna 定价](https://developers.openai.com/api/docs/models/gpt-6-luna)
 
-真实全链路查新质量与中英文、XML 或大写的性能效应均未作为本阶段验收。证据与权限仍依赖程序校验。
+这次云端调用替代初次归档中采用的本地模型冒烟结果。初次记录仍可按归档提交 `1efeef86256435b5f69f87d2b53fb56df517cba4` 追溯。

@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "chinese_narrative": true,
+    "draft_schema_and_report_binding": true,
+    "luna_hosted_model_and_wire": true,
+    "no_fabricated_card_binding": true,
+    "original_input_preserved_on_wire": true
+  },
+  "draft": {
+    "conclusions": [
+      {
+        "counter_card_ids": [],
+        "novelty_point_id": "NP-1",
+        "summary": "现有材料未提供可用于比较事件触发调度的文献或技术证据，因此无法判断该主张与相关工作的异同，也不能据此确定其新颖性。",
+        "supporting_card_ids": []
+      }
+    ],
+    "limitations": [
+      "当前没有有效证据卡片，无法开展文献比较；新颖性尚不能确定。"
+    ]
+  },
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "estimated_cost": {
+    "assumed_cny_per_usd": "7.20",
+    "billing_basis": "standard short-context published rates; cache read and write are input subsets",
+    "cny": "0.00173286000",
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "usd": "0.000240675",
+    "usd_per_million": {
+      "cache_write": "0.125",
+      "cached_input": "0.01",
+      "input": "0.10",
+      "output": "0.50"
+    }
+  },
+  "execution": "OpenAI hosted inference",
+  "fixture": {
+    "point_id": "NP-1",
+    "review_status": "insufficient_evidence",
+    "search_execution": "none",
+    "title": "Qwen Replay Fixture · 合成论文"
+  },
+  "requested_model": "gpt-6-luna",
+  "requests": [
+    {
+      "api_response_id": "chatcmpl-EsMsVWKi4r0o072X8qaptG9ShOwit",
+      "api_response_model": "gpt-6-luna",
+      "duration_ms": 2735,
+      "error_type": null,
+      "input_title_and_abstract_preserved": true,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "request_sha256": "d10d2ef9320ea5c4b8827d1c68cbeecca5ff2dd5cc013dfcab11591894473c89",
+      "service_tier": "default",
+      "usage": {
+        "completion_tokens": 111,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 1482,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 1479,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1593
+      },
+      "wire": {
+        "max_completion_tokens": 768,
+        "model": "gpt-6-luna",
+        "reasoning_effort": "none",
+        "response_format": {
+          "type": "json_object"
+        }
+      }
+    }
+  ],
+  "result": "passed",
+  "source_commit": "f449b6cab0b50151fd47bbca62da29f26fa717e3",
+  "started_at_utc": "2026-12-07T06:52:42.137068+00:00"
+}

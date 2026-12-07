@@ -27,8 +27,8 @@ def configure(service, mode):
 
 
 @pytest.mark.parametrize("name,fallback,version", [
-    ("review_support", SUPPORT_INSTRUCTION, "4"),
-    ("summarize_reviews", _SUMMARY_FALLBACK, "5"),
+    ("review_support", SUPPORT_INSTRUCTION, "5"),
+    ("summarize_reviews", _SUMMARY_FALLBACK, "6"),
 ])
 def test_versioned_prompt_and_no_library_fallback_have_identical_instructions(name, fallback, version):
     prompt = PromptLibrary(PROMPTS).render("reviewer/" + name)
@@ -64,7 +64,7 @@ def test_single_card_delivers_adapted_prompt_without_changing_stage_contract(mod
 def test_summary_delivers_adapted_prompt_and_discard_does_not_rewrite_card(mode):
     request, rows, _ = sample()
     original = deepcopy(rows)
-    client = WireClient(actions=["定向复核", "放弃这张单卡", "按证据不足"])
+    client = WireClient(actions=["Recheck selected Evidence", "Discard this card judgment", "insufficient"])
     service = NoveltyEvidenceReviewer(client)
     configure(service, mode)
     result = asyncio.run(service.summarize_reviews(request, rows))

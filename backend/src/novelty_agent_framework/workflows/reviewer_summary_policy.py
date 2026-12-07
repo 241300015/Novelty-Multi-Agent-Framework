@@ -20,7 +20,7 @@ from ..schemas.reviewer_handoff import ReviewerSummaryNarrative, SummaryRecheckT
 
 class SummaryRecheckTool:
     name = "reviewer_recheck"
-    description = "回看指定单卡已选依据；不检索、不重新评审单卡。"
+    description = "Show Evidence already selected for the specified EvidenceCard. MUST NOT search or issue a new card judgment."
     args_schema = SummaryRecheckTarget
 
     def __init__(self, verification, *, on_record=None):
@@ -37,7 +37,7 @@ class SummaryRecheckTool:
 
 
 class ReviewerSummaryPolicy:
-    pending_instruction = "点级阶段尚未结束。仅选择当前 option_id；不要填写或修改单卡判断。"
+    pending_instruction = "Point-level review is still in progress. Select ONLY a current option_id. MUST NOT supply or modify card judgments."
 
     def __init__(self, request, choices, verification):
         self.request, self.references, self.verification = request, choices, verification
@@ -77,14 +77,14 @@ class ReviewerSummaryPolicy:
         # The model selects the outcome before drafting. This binds the flat
         # strict schema without unsupported root unions or automatic verdicts.
         actions = [
-            ("insufficient", None, "采用剩余单卡判断，按证据不足收尾（insufficient_evidence；verdict 为 null）"),
-            ("finish", None, "采用剩余单卡判断，作出点级裁定（reviewed；须有裁定、理由和置信度）"),
+            ("insufficient", None, "Use the remaining card judgments and finish with insufficient_evidence and verdict=null"),
+            ("finish", None, "Use the remaining card judgments and adjudicate the Novelty Point (reviewed requires verdict, reason, and confidence)"),
         ]
         if not self.active or conflict:
-            actions = [("insufficient", None, "按证据不足收尾，保留现有判断及冲突局限")]
+            actions = [("insufficient", None, "Finish with insufficient Evidence. Preserve existing judgments and limitations from conflicts")]
         for cid in self.active:
             label = self.references.choice("c", cid)
-            actions.append(("discard", cid, f"放弃这张单卡判断：{label}"))
+            actions.append(("discard", cid, f"Discard this card judgment: {label}"))
             if len(self.observations) >= self.verification.max_requests:
                 continue
             for comparison in self.cards[cid]["review"]["feature_comparisons"]:
@@ -92,13 +92,13 @@ class ReviewerSummaryPolicy:
                     continue
                 target = SummaryRecheckTarget(card_id=cid, work_id=comparison["work_id"],
                     feature_id=comparison["feature_id"], evidence_ids=comparison["evidence_refs"],
-                    question="核对已选依据是否支持这张单卡的现有特征判断；仅选择保留或放弃整张卡，不改写判断。")
+                    question="Check whether the selected Evidence supports this card's existing Technical Feature judgment. Choose ONLY whether to keep or discard the whole card. MUST NOT rewrite its judgment.")
                 # Do not offer a partial quote as if it were the full evidence.
                 chars = sum(len(getattr(self.verification.sources[eid], "exact_quote",
                                        getattr(self.verification.sources[eid], "quote", "")))
                             for eid in target.evidence_ids)
                 if 0 < chars <= self.verification.max_chars - self.verification.chars:
-                    actions.append(("recheck", target, f"定向复核 {label} / {comparison['feature_id']} 的已选依据"))
+                    actions.append(("recheck", target, f"Recheck selected Evidence for {label} / {comparison['feature_id']}"))
         self._set(actions)
 
     def choices(self):
@@ -138,13 +138,13 @@ class ReviewerSummaryPolicy:
         self.observations.append(observation)
         self._stage("decide_rechecked_card")
         cid = self.pending.card_id
-        self._set([("keep", cid, "保留这张单卡的原判断，继续选择"),
-                   ("discard", cid, "放弃这张单卡判断，继续选择")])
+        self._set([("keep", cid, "Keep the original card judgment and continue selecting"),
+                   ("discard", cid, "Discard this card judgment and continue selecting")])
 
     def project_model_context(self, observation, context):
         if observation.succeeded:
             return self.references.project(observation.payload)
-        return {"succeeded": False, "error": "本次复核未完成，不能视为确认单卡判断。"}
+        return {"succeeded": False, "error": "This recheck is incomplete and cannot confirm the card judgment."}
 
     def snapshot(self):
         return deepcopy({"stage": self.stage, "transitions": self.transitions,
@@ -180,7 +180,7 @@ class ReviewerSummaryPolicy:
             "conflicts": self.references.project(self._conflicts()),
             "remaining_rechecks": self.verification.max_requests - len(self.observations),
             "remaining_recheck_chars": self.verification.max_chars - self.verification.chars,
-            "instruction": "只综合剩余卡片判断；被放弃卡片不能作为本次点级结论的依据。"}}
+            "instruction": "Synthesize ONLY the remaining EvidenceCard judgments. MUST NOT use discarded cards to support the Novelty Point conclusion."}}
         if self.can_finish:
             result["review_schema"] = self.draft_schema()
         return json.dumps(result, ensure_ascii=False)

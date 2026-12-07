@@ -45,11 +45,11 @@ def choice(option):
 
 
 def finish_choice(messages, options):
-    return choice(next(k for k, v in menu(messages, options).items() if v.startswith('结束')))
+    return choice(next(k for k, v in menu(messages, options).items() if v.startswith('Finish material review')))
 
 
 def read_choice(messages, options):
-    return choice(next(k for k, v in menu(messages, options).items() if ' M1：' in v))
+    return choice(next(k for k, v in menu(messages, options).items() if ' M1:' in v))
 
 
 def observations(messages):
@@ -127,7 +127,7 @@ def test_trigger_selects_executable_spec_not_a_prompt(kind, code):
     assert schema['properties']['trigger_code']['enum'] == [code]
     assert schema['$defs']['CoordinatorDecisionDraft']['properties']['action']['enum'] == [spec.action]
     assert schema['$defs']['ResearchTask']['properties']['task_type']['enum'] == [spec.task_type]
-    assert f'task_type 必须为 {spec.task_type}' in model.calls[0][0][1].content
+    assert f'research_tasks in this round to {spec.task_type}' in model.calls[0][0][1].content
     assert audit['harness']['tool_calls_used'] == 0
 
 
@@ -164,11 +164,11 @@ def test_stale_ids_and_display_labels_are_rejected(use_label):
 
 def test_pagination_uses_observed_end_then_removes_eof_option():
     def after_first(messages, options):
-        label = next(v for v in menu(messages, options).values() if ' M1：' in v)
-        assert '继续读取' in label and '4000' in label
+        label = next(v for v in menu(messages, options).values() if ' M1:' in v)
+        assert 'Continue reading' in label and '4000' in label
         return read_choice(messages, options)
     def after_eof(messages, options):
-        assert all(' M1：' not in v for v in menu(messages, options).values())
+        assert all(' M1:' not in v for v in menu(messages, options).values())
         return finish_choice(messages, options)
     result, audit, _ = execute(Script(read_choice, after_first, after_eof, final_from_read), full_text='x' * 5000)
     reads = [e['observation']['payload']['read_result'] for e in audit['harness']['trace'] if e.get('observation')]
@@ -183,7 +183,7 @@ def test_changed_material_is_refused_and_removed_from_menu():
     def stop(messages, options):
         assert any(C.READER_HASH_MISMATCH.value in m.content for m in messages if m.content)
         assert all('tampered content' not in m.content for m in messages if m.content)
-        assert all(' M1：' not in v for v in menu(messages, options).values())
+        assert all(' M1:' not in v for v in menu(messages, options).values())
         return finish_choice(messages, options)
     result, _, _ = execute(Script(change_file, stop, final()))
     assert result['research_tasks']
@@ -240,7 +240,7 @@ def test_runtime_clamps_read_arguments_to_remaining_character_budget():
     config = ToolCallHarnessConfig(max_turns=4, max_tool_calls=3, max_total_read_chars=8)
     def stop(messages, options):
         choices = menu(messages, options)
-        assert len(choices) == 1 and next(iter(choices.values())).startswith('结束')
+        assert len(choices) == 1 and next(iter(choices.values())).startswith('Finish material review')
         return finish_choice(messages, options)
     result, audit, _ = execute(Script(read_choice, stop, final_from_read), config=config, full_text='x' * 20)
     assert result['research_tasks']

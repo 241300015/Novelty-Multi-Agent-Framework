@@ -11,23 +11,23 @@ from ..schemas.domain import ReviewerSupportDraft, StrictModel, SupplementReques
 
 
 RELATIONS = {
-    "supported": "已读材料明确披露该技术特征的关键机制及必要条件；仅出现术语或方法名称不够。",
-    "partially_supported": "已读材料仅披露该特征的一部分机制；指出已确认部分和未确认的必要条件。",
-    "contradicted": "已读材料明确与该特征不符：同一对象、条件下有不相容的机制或约束；未提及、未详细描述或无法确认都不算不符。",
-    "unknown": "已读材料不足以判断该特征：未提及、未读到或无法确认机制；不表示整篇文献没有该特征。",
+    "supported": "Read material explicitly discloses the Technical Feature's key mechanism and necessary conditions. A term or method name alone is insufficient.",
+    "partially_supported": "Read material discloses only part of the mechanism. Identify what it confirms and which necessary conditions remain unconfirmed.",
+    "contradicted": "Read material establishes an incompatible mechanism or constraint for the same object and conditions. Omissions, scant detail, or uncertainty cannot establish incompatibility.",
+    "unknown": "Read material is insufficient to judge the Technical Feature. The mechanism is unmentioned, unread, or unconfirmed. Its presence in the full paper remains unknown.",
 }
 BASES = {
-    "direct_statement": "被引用原文直接陈述所选参考文献与技术特征的关系。",
-    "semantic_equivalence": "原文采用不同术语但机制等价；解释对应关系。",
-    "grounded_inference": "从所选原文明示的机制和条件作有限推断；说明对应与限制，不能从缺少描述推断不符。",
-    "insufficient": "原文不足以确定关系；只用于不足以判断的选项。",
+    "direct_statement": "The cited original text directly states the relationship between the selected reference Work and the Technical Feature.",
+    "semantic_equivalence": "The original text uses different terms for an equivalent mechanism. Explain the correspondence.",
+    "grounded_inference": "Make a limited inference from mechanisms and conditions explicit in the selected passage. State the correspondence and limitations. MUST NOT infer incompatibility from missing detail.",
+    "insufficient": "The source is insufficient to establish a relationship. Use ONLY with an unknown judgment.",
 }
 ATTRIBUTIONS = {
-    "author_method": "所选参考文献作者自身提出或采用的方法；不是目标论文作者。",
-    "related_work": "所选参考文献介绍的他人工作或背景方法。",
-    "baseline": "所选参考文献中的对比基线。",
-    "ablation": "所选参考文献中的消融设置。",
-    "unknown": "已读材料不足以确认方法归属。",
+    "author_method": "A method proposed or used by the authors of the selected reference Work itself.",
+    "related_work": "Others' work or background methods described in the selected reference Work.",
+    "baseline": "A comparison baseline in the selected reference Work.",
+    "ablation": "An ablation setting in the selected reference Work.",
+    "unknown": "Read material is insufficient to attribute the method.",
 }
 
 
@@ -36,11 +36,11 @@ class JudgmentSelection(StrictModel):
     basis_choice: str = Field(min_length=1)
     attribution_choice: str = Field(min_length=1)
     evidence_choices: list[str]
-    reason: str = Field(min_length=1, description="解释所选原文如何支持该参考文献与该技术特征的关系；不能用目标论文主张代替证据。")
+    reason: str = Field(min_length=1, description="Explain how the selected original text supports the relationship between the reference Work and the Technical Feature. MUST NOT use the Query Paper's claim as Evidence.")
 
 
 class CardJudgmentDraft(StrictModel):
-    material_assessment: str = Field(min_length=1, description="说明这张参考文献卡的已读材料能确认什么、还缺什么；不要复述目标论文贡献或裁定新颖性。")
+    material_assessment: str = Field(min_length=1, description="State what this EvidenceCard's read material confirms and what is missing. MUST NOT repeat the Query Paper's contribution or adjudicate novelty.")
     material_evidence_choices: list[str]
     feature_judgments: dict[str, JudgmentSelection]
     supplement_request: SupplementRequest | None
@@ -78,7 +78,7 @@ class ReviewerJudgments:
                     "judgments": {key: RELATIONS[item["relation"]] for key, item in refs.bindings["j"].items()
                         if (item["work_id"], item["feature_id"]) == (work, feature["feature_id"])
                         and (item["relation"] == "unknown" or self._evidence_choices(work))}})
-        return {"instruction": "目标论文的 claim 是待比较对象，不是参考文献事实。feature_judgments 是对象，按每组 slot 填写；每个槽位只能选本组判断，不能跨槽位复用判断。关系描述参考文献披露了什么，不是证明目标论文正确。",
+        return {"instruction": "The Query Paper's claim is the comparison target. Fill feature_judgments as an object keyed by each group's slot. Use ONLY judgments for that slot. MUST NOT reuse judgments across slots. Each relationship describes what the reference Work discloses and cannot establish that the Query Paper is correct.",
             "groups": groups,
             "basis_choices": {key: BASES[value] for key, value in refs.bindings["b"].items()},
             "attribution_choices": {key: {"reference_work_choice": refs.choice("w", item["work_id"]),

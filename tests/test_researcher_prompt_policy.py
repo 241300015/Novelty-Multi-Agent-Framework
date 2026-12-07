@@ -22,12 +22,12 @@ def render_prompt():
 def test_researcher_prompt_renders_attempt3_retrieval_policy() -> None:
     rendered = render_prompt()
 
-    assert rendered.version == "5"
+    assert rendered.version == "6"
     assert "Rely on database_search for scholarly discovery" in rendered.system
     assert "language alone is not a trigger" in rendered.system
     assert "Search results and snippets are discovery metadata, not evidence" in rendered.system
-    assert "Never issue consecutive web_search calls" in rendered.system
-    assert "Never guess an\nunlisted database source_id" in rendered.system
+    assert "NEVER issue consecutive web_search calls" in rendered.system
+    assert "NEVER guess an\nunlisted database source_id" in rendered.system
     assert "the next tool call MUST be reader" in rendered.system
     assert "Do not call database_search, web_search, or browser again" in " ".join(rendered.system.split())
     assert "When reference_search is available" in rendered.system
@@ -41,7 +41,7 @@ def test_researcher_prompt_renders_exact_quote_and_empty_finish_policy() -> None
     assert "Do not paraphrase, summarize, translate, normalize, rewrite" in system
     assert "exact supporting span in Reader text" in system
     assert "cards=[] and a concrete no_evidence_reason" in system
-    assert "Never force a card" in system
+    assert "NEVER force a card" in system
 
 
 def test_novelty_point_projection_hides_source_locations() -> None:

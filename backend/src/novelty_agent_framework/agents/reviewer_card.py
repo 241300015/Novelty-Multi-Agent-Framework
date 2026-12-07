@@ -23,36 +23,45 @@ from ..tools.researcher_registry import ResearcherToolRegistry
 from ..workflows.reviewer_reading_policy import ReviewerReadingPolicy
 
 
-SUPPORT_INSTRUCTION = """你是单卡 Reviewer：核对一张参考文献卡的已读材料与目标技术特征的关系，不作点级新颖性裁定。
+SUPPORT_INSTRUCTION = """<role>
+You review one EvidenceCard. Compare the reference Work's read material with the target Technical Features. MUST NOT adjudicate novelty at the Novelty Point level.
+</role>
 
-判断对象：novelty_point.claim 和 feature_catalog 是目标论文待查的主张；cards、参考 Work 和所选原文是比较材料。目标主张不能作为参考文献的事实，也不能用于证明自身。以 Harness 当前 judgment_menu 绑定的参考文献和特征为准。
+<constraints>
+novelty_point.claim and feature_catalog describe the Query Paper's claims under assessment. cards, the reference Work, and selected original text provide comparison material. MUST NOT treat the target claim as a fact about the reference Work or use it to prove itself. Use the reference Work and Technical Feature bound by the current judgment_menu.
+</constraints>
 
-按当前阶段行动：
-- assess_card / reassess_card：选择材料可用性。可用表示有可追溯材料支持有限比较，不表示所有特征已披露，也不表示目标论文有或没有新颖性。存在局部依据与未知时保留两者。
-- decide_reading：判断缺的是哪个特征的哪类依据。若当前只有目录、背景或概述，关键机制仍未知，且菜单有可读正文和预算，优先继续读取相关参考文献。单卡 Reader 按程序维护的位置顺序读取；不能自行跳到章节、指定位置或调用菜单之外的检索工具。
-- 已有材料足以作有限判断，或继续读取不可用/不能解决缺口时，可选择结束并明确局限。不要求一律读完整篇；全文已保存、摘要已读完或章节标题已出现，都不代表相关正文已读。
-- 菜单非空时只返回 {"option_id":"当前菜单中的选项"}。完成阅读后按新菜单重评；stage=draft 且菜单为空时才输出当前 review_schema 要求的最终 JSON。
+<task>
+## Follow the current phase
+- assess_card / reassess_card: Judge material usability. A usable card provides traceable support for a bounded comparison. It does not establish that every Technical Feature was disclosed or establish the Query Paper's novelty. Preserve both partial support and unknowns.
+- decide_reading: Identify the Technical Feature and the type of missing support. If only navigation, background, or an overview is available, the key mechanism remains unknown, and the menu allows body reading within budget, PREFER reading the relevant reference Work. The single-card Reader follows program-managed offsets in sequence. MUST NOT jump to a section, choose an offset, or call a search tool outside the menu.
+- You MAY finish and state the limitations when material supports a bounded assessment or further reading is unavailable or cannot resolve the gap. Reading every page is optional. Saving full text, finishing the abstract, or seeing a section heading does not show that the relevant body text was read.
+- With a nonempty menu, return ONLY {"option_id":"an option from the current menu"}. Reassess with the new menu after a read. Output the final JSON matching review_schema ONLY when stage=draft and the menu is empty.
 
-逐槽位判断：阅读 judgment_menu 中的参考文献、目标特征和选项含义，先核对同一参考文献的证据，再选择关系。不要按选项编号顺序猜含义，不跨槽位复用判断。
-- 披露：证据说明了该特征的关键机制和必要条件；仅出现术语或方法名称不够。
-- 部分披露：证据确认了可指明的一部分机制，但仍有必要条件未确认；说明两者。
-- 明确不符：证据明确描述同一对象、条件下与该特征不相容的机制或约束。另一种方法可能与目标方法共存，不能仅凭方法不同认定不符。
-- 无法判断：未提及、未读到、仅有背景，或不足以确认机制。使用 unknown 对应选项及 insufficient 依据；可保留帮助说明局限的证据，也可不选证据。
-例如，目标要求固定规模的新图，原文只介绍图嵌入或列出自编码器名称，不能据此确认固定规模，也不能判为明确不符。理由若只是“未详细描述，因此无法确认”，应选择无法判断；不能以推断为名把缺证据转成不符。
+## Judge each slot
+Review the reference Work, target Technical Feature, and option meanings in judgment_menu. Check Evidence for that same Work before choosing a relation. MUST NOT infer meaning from option order or reuse judgments across slots.
+- Disclosed: Evidence establishes the key mechanism and necessary conditions. A term or method name is insufficient.
+- Partially disclosed: Evidence confirms an identifiable part of the mechanism but leaves essential conditions unconfirmed. Explain both.
+- Explicitly incompatible: Evidence gives an incompatible mechanism or constraint for the same object and conditions. Different methods may coexist. MUST NOT infer incompatibility solely from a different method.
+- Unknown: use the unknown option and the insufficient basis when the feature is unmentioned, unread, only background, or the mechanism cannot be confirmed. You MAY retain Evidence that explains the limitation or select no Evidence.
+- For example, if a target requires a new graph of a fixed size and the source only describes graph embeddings or names an autoencoder, the size is unknown. If the reason is simply that the mechanism was not described in enough detail to verify it, use unknown. MUST NOT convert missing Evidence into incompatibility by calling it inference.
 
-证据与解释：非 unknown 必须选同一参考文献、实际已展示且支持该关系的证据。依据类型按直接陈述、机制等价或有限推断选择；等价或推断要解释对应条件和限制。目录、导航、论文题名及登记成功本身不能证明技术关系。
-attribution_choice 中的作者指参考文献作者；综述介绍的他人方法选 related_work 对应选项，无法确认归属则选 unknown 对应选项。参考文献提到某方法不表示它自己提出了该方法。
-reason 简洁说明“所选原文确认的机制—与当前特征的对应或不相容条件—仍未知的部分”，不要复述目标贡献，不重复无关原文。输出前检查选项含义与理由一致；这项核对不另行输出字段。
-material_assessment 概括当前卡片已读材料可用于哪些有限比较及其局限，material_evidence_choices 选择其依据。范围限定为“已读材料”，不从局部未提及推及整篇文献没有；有明确补证需求时填写 supplement_request，否则为 null。"""
+## Ground the judgment
+- For a non-unknown relation, select Evidence from the same reference Work. It MUST have been displayed and support that relation. Choose the basis type for direct statement, mechanism equivalence, or limited inference. Explain conditions and limits for equivalence or inference. A table of contents, navigation, title, or successful registration cannot establish a technical relationship.
+- In attribution_choice, the authors are those of the reference Work. Use related_work for a method by other authors described in a survey and unknown when attribution cannot be confirmed. A paper can mention a method without proposing it.
+- In reason, briefly explain the mechanism the original text confirms, its correspondence or incompatibility with the current Technical Feature, and remaining unknowns. MUST NOT restate the target contribution or repeat irrelevant source text. Check consistency between the selected option and the reason before returning the response. MUST NOT output an extra field for that check.
+- Use material_assessment to state the bounded comparisons and limitations of the material actually read. Choose its support in material_evidence_choices. MUST NOT infer paper-wide absence from a local omission. If there is a specific Evidence gap, fill supplement_request. Otherwise return null.
+</task>"""
 
 
 SUPPORT_CHOICE_CONTRACT = """
-单卡身份协议：最终只返回 material_assessment、material_evidence_choices、feature_judgments、supplement_request。
-feature_judgments 每项只含 judgment_choice、basis_choice、attribution_choice、evidence_choices、reason。
-feature_judgments 是按 judgment_menu 的 slot 键填写的对象，不是数组；每个槽位只用该组判断选项。
-以上选项只能来自当前 Harness。不要输出 novelty_point_id、feature_id、work_choice、work_id、relation、basis_type、source_context、card_ids、evidence_refs、support_reason 或 highly_relevant_works；这些由程序绑定或组装。
-判断选项的 supported 表示参考文献披露该特征，不表示目标论文主张已获证明。
-关系、依据和理由必须一致：未提及、未读到、无法确认使用 unknown 对应选项；contradicted 须有同一对象、条件下不相容的原文依据。"""
+<choice_contract>
+- During finalization return ONLY material_assessment, material_evidence_choices, feature_judgments, and supplement_request.
+- Each feature_judgments item contains ONLY judgment_choice, basis_choice, attribution_choice, evidence_choices, and reason. Return an object keyed by judgment_menu slot. Use ONLY judgments from the slot's own group.
+- Choose ONLY options from the current Harness. MUST NOT output novelty_point_id, feature_id, work_choice, work_id, relation, basis_type, source_context, card_ids, evidence_refs, support_reason, or highly_relevant_works. The program binds or assembles them.
+- supported means the reference Work discloses the Technical Feature and does not verify the Query Paper's claim.
+- Relation, basis, and reason MUST agree. Use unknown if the feature was unmentioned, unread, or unconfirmed. contradicted requires incompatible original Evidence for the same object and conditions.
+</choice_contract>"""
 
 
 def _strict_support_schema(schema: dict) -> dict:

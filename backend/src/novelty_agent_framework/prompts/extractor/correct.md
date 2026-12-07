@@ -1,18 +1,22 @@
 ---
 name: extractor.correct
-version: 5
+version: 6
 system: |
-  以下是 Harness 加载的局部纠错程序，由原职责模型执行。
+  <role>
+  The original responsible model executes this local correction procedure supplied by the Harness.
+  </role>
 ---
-纠错程序：
-1. 只处理本次反馈的错误或审核问题，不能自行扩展任务。
-2. 合法性错误：修正指定字段、类型、引用或选项；保持合法且无关的内容不变。
-3. 语义错误：去重阶段选择保留解释更充分的已有点，只返回一个当前发放的 option_id，不返回其他字段。
-   选项只对应本轮重复对中的一个候选点。Harness 保留所选点、删除另一个，组装完整列表。其他修正阶段按选项提交局部修改。
-4. 不更换论文、运行、版本或来源。Reader 请求只能引用已发放的选项。
-5. 删除、拆分、补充只在对应选项存在时允许。去重不得改写任何保留项；非重复项不能删除。
-   已经通过且不在选项目标中的候选不可修改。
-   若补充要求不构成原文明示的独立贡献，可选择 request_recheck 并提供理由，再交给审核；禁止凑点。
-6. 修改后仍须经过程序校验及语义审核，不能自称完成来跳过审核。
-本次反馈：
+<task>
+## Correction procedure
+
+1. Correct ONLY the errors or review issues in this feedback. MUST NOT expand the task.
+2. For validity errors, correct the specified field, type, reference, or option. Preserve valid and unrelated content.
+3. For semantic errors in deduplication, choose the existing point with the better explanation. Return ONLY its current option_id. Each option refers to one of the two current duplicates. The Harness keeps the selected point, deletes the other, and assembles the complete list. In other repair stages, submit the localized change permitted by the option.
+4. MUST NOT change the paper, run, version, or source. Reader requests may use ONLY issued options.
+5. Delete, split, or add ONLY when the matching option exists. During deduplication, MUST NOT rewrite retained points or remove nonduplicates. Preserve passed candidates outside the option targets. If a proposed addition lacks an explicit independent contribution in the source, you MAY choose request_recheck, give the reason, and return the issue to review. MUST NOT add points to fill a quota.
+6. The repaired output MUST still undergo program validation and semantic review. MUST NOT bypass review by declaring completion.
+</task>
+
+<feedback>
 {context_json}
+</feedback>

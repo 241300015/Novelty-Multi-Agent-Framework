@@ -1,0 +1,915 @@
+{
+  "cards_built": 2,
+  "checks": {
+    "cards_and_source_bound_quotes": true,
+    "one_real_cloud_status_per_request": true,
+    "original_task_and_plan_refs_resolve": true,
+    "single_work_evidence_and_no_tool_execution": true,
+    "task_scoped_exploration": true,
+    "two_distinct_card_works": true
+  },
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "failure_codes": [],
+  "live_dispatches": 9,
+  "model": "gpt-6-luna",
+  "offline_regression_passed": 116,
+  "profile": "config/profiles/openai-gpt6-luna.json",
+  "provider_usage": {
+    "assumed_cny_per_usd": "7.20",
+    "cache_write_tokens": 31501,
+    "cached_input_tokens": 0,
+    "completion_tokens": 570,
+    "estimated_cny": "0.03042234000",
+    "estimated_usd": "0.004225325",
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "prompt_tokens": 31528,
+    "total_tokens": 32098,
+    "usd_per_million_standard_tokens": {
+      "cache_write": "0.125",
+      "cached_input": "0.01",
+      "input": "0.10",
+      "output": "0.50"
+    }
+  },
+  "quote_count": 2,
+  "requests": [
+    {
+      "candidate_works": [],
+      "duration_ms": 1618,
+      "handoff": {
+        "handoff_count": 2,
+        "handoff_id": "6bcba1d1dd0147184d38446253537b856173b6b9a027ca86b62414ac800d3ae1",
+        "plan_ref": {
+          "kind": "plan",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "4d2cc0b6ae3fbcca0e256aafd2a8591a97588b42b57ef03c61eb2bb7c8a83f80"
+        },
+        "recipient": "researcher",
+        "remaining_budget": null,
+        "scope": {
+          "attempt": 1,
+          "invocation_id": null,
+          "point_id": "NP-1",
+          "run_id": "synthetic-luna-card-scope",
+          "task_id": "T-1"
+        },
+        "sender": "planner",
+        "state_version": 2,
+        "task_ref": {
+          "kind": "task",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "1bb65b8cf4b87db30d1db9cf7b2a01781a4026d5e9ab51b98a7f2c7e756b6910"
+        }
+      },
+      "phase": "exploration",
+      "read_works": [],
+      "request_sha256": "f650feec4f1da0006ebbe1c8b77bf64d7914142a8da923aa0c9e3fd254321138",
+      "response_id": "chatcmpl-EsNGTHS2xHJSlVMPyaCkTMMPCZo37",
+      "response_model": "gpt-6-luna",
+      "response_schema": "harness_decision",
+      "schema_version": 1,
+      "scope": {
+        "attempt": 1,
+        "invocation_id": "6145815b41e44a938644f99e0cadf8d2",
+        "point_id": "NP-1",
+        "run_id": "synthetic-luna-card-scope",
+        "task_id": "T-1"
+      },
+      "service_tier": "default",
+      "status_fields": [
+        "evidence",
+        "progress",
+        "search"
+      ],
+      "status_is_last_user": true,
+      "status_marker_count": 1,
+      "tool_execution_allowed": true,
+      "tools_sent": false,
+      "usage": {
+        "completion_tokens": 18,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 2132,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 2129,
+          "cached_tokens": 0
+        },
+        "total_tokens": 2150
+      },
+      "work_scope": null
+    },
+    {
+      "candidate_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "duration_ms": 1406,
+      "handoff": {
+        "handoff_count": 2,
+        "handoff_id": "6bcba1d1dd0147184d38446253537b856173b6b9a027ca86b62414ac800d3ae1",
+        "plan_ref": {
+          "kind": "plan",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "4d2cc0b6ae3fbcca0e256aafd2a8591a97588b42b57ef03c61eb2bb7c8a83f80"
+        },
+        "recipient": "researcher",
+        "remaining_budget": null,
+        "scope": {
+          "attempt": 1,
+          "invocation_id": null,
+          "point_id": "NP-1",
+          "run_id": "synthetic-luna-card-scope",
+          "task_id": "T-1"
+        },
+        "sender": "planner",
+        "state_version": 2,
+        "task_ref": {
+          "kind": "task",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "1bb65b8cf4b87db30d1db9cf7b2a01781a4026d5e9ab51b98a7f2c7e756b6910"
+        }
+      },
+      "phase": "exploration",
+      "read_works": [],
+      "request_sha256": "661023533ee351a62510e0d615f54446779c95c366a40aff2f4f298e8af6fc4b",
+      "response_id": "chatcmpl-EsNGUhef5xKrHH82S2Q2tl8fT8aIH",
+      "response_model": "gpt-6-luna",
+      "response_schema": "harness_decision",
+      "schema_version": 1,
+      "scope": {
+        "attempt": 1,
+        "invocation_id": "6145815b41e44a938644f99e0cadf8d2",
+        "point_id": "NP-1",
+        "run_id": "synthetic-luna-card-scope",
+        "task_id": "T-1"
+      },
+      "service_tier": "default",
+      "status_fields": [
+        "evidence",
+        "progress",
+        "search"
+      ],
+      "status_is_last_user": true,
+      "status_marker_count": 1,
+      "tool_execution_allowed": true,
+      "tools_sent": false,
+      "usage": {
+        "completion_tokens": 18,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3102,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 3099,
+          "cached_tokens": 0
+        },
+        "total_tokens": 3120
+      },
+      "work_scope": null
+    },
+    {
+      "candidate_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "duration_ms": 1719,
+      "handoff": {
+        "handoff_count": 2,
+        "handoff_id": "6bcba1d1dd0147184d38446253537b856173b6b9a027ca86b62414ac800d3ae1",
+        "plan_ref": {
+          "kind": "plan",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "4d2cc0b6ae3fbcca0e256aafd2a8591a97588b42b57ef03c61eb2bb7c8a83f80"
+        },
+        "recipient": "researcher",
+        "remaining_budget": null,
+        "scope": {
+          "attempt": 1,
+          "invocation_id": null,
+          "point_id": "NP-1",
+          "run_id": "synthetic-luna-card-scope",
+          "task_id": "T-1"
+        },
+        "sender": "planner",
+        "state_version": 2,
+        "task_ref": {
+          "kind": "task",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "1bb65b8cf4b87db30d1db9cf7b2a01781a4026d5e9ab51b98a7f2c7e756b6910"
+        }
+      },
+      "phase": "exploration",
+      "read_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        }
+      ],
+      "request_sha256": "f9895acd743bf490d97f4da87368c2e8874a17bccc2e5b3b8f381fe5f39aceb5",
+      "response_id": "chatcmpl-EsNGWkdGrv7tjsjw8ALuueMaGXs8A",
+      "response_model": "gpt-6-luna",
+      "response_schema": "harness_decision",
+      "schema_version": 1,
+      "scope": {
+        "attempt": 1,
+        "invocation_id": "6145815b41e44a938644f99e0cadf8d2",
+        "point_id": "NP-1",
+        "run_id": "synthetic-luna-card-scope",
+        "task_id": "T-1"
+      },
+      "service_tier": "default",
+      "status_fields": [
+        "evidence",
+        "progress",
+        "search"
+      ],
+      "status_is_last_user": true,
+      "status_marker_count": 1,
+      "tool_execution_allowed": true,
+      "tools_sent": false,
+      "usage": {
+        "completion_tokens": 18,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3481,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 3478,
+          "cached_tokens": 0
+        },
+        "total_tokens": 3499
+      },
+      "work_scope": null
+    },
+    {
+      "candidate_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "duration_ms": 1501,
+      "handoff": {
+        "handoff_count": 2,
+        "handoff_id": "6bcba1d1dd0147184d38446253537b856173b6b9a027ca86b62414ac800d3ae1",
+        "plan_ref": {
+          "kind": "plan",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "4d2cc0b6ae3fbcca0e256aafd2a8591a97588b42b57ef03c61eb2bb7c8a83f80"
+        },
+        "recipient": "researcher",
+        "remaining_budget": null,
+        "scope": {
+          "attempt": 1,
+          "invocation_id": null,
+          "point_id": "NP-1",
+          "run_id": "synthetic-luna-card-scope",
+          "task_id": "T-1"
+        },
+        "sender": "planner",
+        "state_version": 2,
+        "task_ref": {
+          "kind": "task",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "1bb65b8cf4b87db30d1db9cf7b2a01781a4026d5e9ab51b98a7f2c7e756b6910"
+        }
+      },
+      "phase": "exploration",
+      "read_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        }
+      ],
+      "request_sha256": "adeb8fd4925aae3c40a6d73265c4a2a098e5cddfcaf02cef244040f8bbba1fc3",
+      "response_id": "chatcmpl-EsNGYYTJmmbcykJZDMGP8PLkmO7nP",
+      "response_model": "gpt-6-luna",
+      "response_schema": "harness_decision",
+      "schema_version": 1,
+      "scope": {
+        "attempt": 1,
+        "invocation_id": "6145815b41e44a938644f99e0cadf8d2",
+        "point_id": "NP-1",
+        "run_id": "synthetic-luna-card-scope",
+        "task_id": "T-1"
+      },
+      "service_tier": "default",
+      "status_fields": [
+        "evidence",
+        "progress",
+        "search"
+      ],
+      "status_is_last_user": true,
+      "status_marker_count": 1,
+      "tool_execution_allowed": true,
+      "tools_sent": false,
+      "usage": {
+        "completion_tokens": 18,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 3854,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 3851,
+          "cached_tokens": 0
+        },
+        "total_tokens": 3872
+      },
+      "work_scope": null
+    },
+    {
+      "candidate_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "duration_ms": 1826,
+      "handoff": {
+        "handoff_count": 2,
+        "handoff_id": "6bcba1d1dd0147184d38446253537b856173b6b9a027ca86b62414ac800d3ae1",
+        "plan_ref": {
+          "kind": "plan",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "4d2cc0b6ae3fbcca0e256aafd2a8591a97588b42b57ef03c61eb2bb7c8a83f80"
+        },
+        "recipient": "researcher",
+        "remaining_budget": null,
+        "scope": {
+          "attempt": 1,
+          "invocation_id": null,
+          "point_id": "NP-1",
+          "run_id": "synthetic-luna-card-scope",
+          "task_id": "T-1"
+        },
+        "sender": "planner",
+        "state_version": 2,
+        "task_ref": {
+          "kind": "task",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "1bb65b8cf4b87db30d1db9cf7b2a01781a4026d5e9ab51b98a7f2c7e756b6910"
+        }
+      },
+      "phase": "exploration",
+      "read_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        }
+      ],
+      "request_sha256": "51b039ad785ec839842d9903b62a9b4bb194d886e4d44a187e55d83966caf134",
+      "response_id": "chatcmpl-EsNGZuqWEtJQ3ny43xrFl98QlUVZK",
+      "response_model": "gpt-6-luna",
+      "response_schema": "harness_decision",
+      "schema_version": 1,
+      "scope": {
+        "attempt": 1,
+        "invocation_id": "6145815b41e44a938644f99e0cadf8d2",
+        "point_id": "NP-1",
+        "run_id": "synthetic-luna-card-scope",
+        "task_id": "T-1"
+      },
+      "service_tier": "default",
+      "status_fields": [
+        "evidence",
+        "progress",
+        "search"
+      ],
+      "status_is_last_user": true,
+      "status_marker_count": 1,
+      "tool_execution_allowed": true,
+      "tools_sent": false,
+      "usage": {
+        "completion_tokens": 18,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 4236,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 4233,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4254
+      },
+      "work_scope": null
+    },
+    {
+      "candidate_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "duration_ms": 1801,
+      "handoff": {
+        "handoff_count": 2,
+        "handoff_id": "6bcba1d1dd0147184d38446253537b856173b6b9a027ca86b62414ac800d3ae1",
+        "plan_ref": {
+          "kind": "plan",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "4d2cc0b6ae3fbcca0e256aafd2a8591a97588b42b57ef03c61eb2bb7c8a83f80"
+        },
+        "recipient": "researcher",
+        "remaining_budget": null,
+        "scope": {
+          "attempt": 1,
+          "invocation_id": null,
+          "point_id": "NP-1",
+          "run_id": "synthetic-luna-card-scope",
+          "task_id": "T-1"
+        },
+        "sender": "planner",
+        "state_version": 2,
+        "task_ref": {
+          "kind": "task",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "1bb65b8cf4b87db30d1db9cf7b2a01781a4026d5e9ab51b98a7f2c7e756b6910"
+        }
+      },
+      "phase": "exploration",
+      "read_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "request_sha256": "8309823a31a901cee4d54318c1c16a85fb81478fddd55c8ea1b6b98b0b304675",
+      "response_id": "chatcmpl-EsNGbqM7Y0udYBydUCUDuhrQ89oPl",
+      "response_model": "gpt-6-luna",
+      "response_schema": "harness_decision",
+      "schema_version": 1,
+      "scope": {
+        "attempt": 1,
+        "invocation_id": "6145815b41e44a938644f99e0cadf8d2",
+        "point_id": "NP-1",
+        "run_id": "synthetic-luna-card-scope",
+        "task_id": "T-1"
+      },
+      "service_tier": "default",
+      "status_fields": [
+        "evidence",
+        "progress",
+        "search"
+      ],
+      "status_is_last_user": true,
+      "status_marker_count": 1,
+      "tool_execution_allowed": true,
+      "tools_sent": false,
+      "usage": {
+        "completion_tokens": 18,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 4646,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 4643,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4664
+      },
+      "work_scope": null
+    },
+    {
+      "candidate_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "duration_ms": 1644,
+      "handoff": {
+        "handoff_count": 2,
+        "handoff_id": "6bcba1d1dd0147184d38446253537b856173b6b9a027ca86b62414ac800d3ae1",
+        "plan_ref": {
+          "kind": "plan",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "4d2cc0b6ae3fbcca0e256aafd2a8591a97588b42b57ef03c61eb2bb7c8a83f80"
+        },
+        "recipient": "researcher",
+        "remaining_budget": null,
+        "scope": {
+          "attempt": 1,
+          "invocation_id": null,
+          "point_id": "NP-1",
+          "run_id": "synthetic-luna-card-scope",
+          "task_id": "T-1"
+        },
+        "sender": "planner",
+        "state_version": 2,
+        "task_ref": {
+          "kind": "task",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "1bb65b8cf4b87db30d1db9cf7b2a01781a4026d5e9ab51b98a7f2c7e756b6910"
+        }
+      },
+      "phase": "exploration",
+      "read_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "request_sha256": "af51891444ad53f101297e38855187e39c06166f1899d7953d2bc489d1540312",
+      "response_id": "chatcmpl-EsNGd5VEahnPVMktwunDRjkOMMmSq",
+      "response_model": "gpt-6-luna",
+      "response_schema": "harness_decision",
+      "schema_version": 1,
+      "scope": {
+        "attempt": 1,
+        "invocation_id": "6145815b41e44a938644f99e0cadf8d2",
+        "point_id": "NP-1",
+        "run_id": "synthetic-luna-card-scope",
+        "task_id": "T-1"
+      },
+      "service_tier": "default",
+      "status_fields": [
+        "evidence",
+        "progress",
+        "search"
+      ],
+      "status_is_last_user": true,
+      "status_marker_count": 1,
+      "tool_execution_allowed": true,
+      "tools_sent": false,
+      "usage": {
+        "completion_tokens": 18,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 5023,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 5020,
+          "cached_tokens": 0
+        },
+        "total_tokens": 5041
+      },
+      "work_scope": null
+    },
+    {
+      "candidate_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        }
+      ],
+      "duration_ms": 2855,
+      "handoff": {
+        "handoff_count": 2,
+        "handoff_id": "6bcba1d1dd0147184d38446253537b856173b6b9a027ca86b62414ac800d3ae1",
+        "plan_ref": {
+          "kind": "plan",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "4d2cc0b6ae3fbcca0e256aafd2a8591a97588b42b57ef03c61eb2bb7c8a83f80"
+        },
+        "recipient": "researcher",
+        "remaining_budget": null,
+        "scope": {
+          "attempt": 1,
+          "invocation_id": null,
+          "point_id": "NP-1",
+          "run_id": "synthetic-luna-card-scope",
+          "task_id": "T-1"
+        },
+        "sender": "planner",
+        "state_version": 2,
+        "task_ref": {
+          "kind": "task",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "1bb65b8cf4b87db30d1db9cf7b2a01781a4026d5e9ab51b98a7f2c7e756b6910"
+        }
+      },
+      "phase": "evidence",
+      "read_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_636fb871904bc06f742cfdea"
+        }
+      ],
+      "request_sha256": "8e6bf55ae931534d73633842fb8f44d3c848e3fd66f656606f59cc1f9fd0b1dd",
+      "response_id": "chatcmpl-EsNGfFB3LFq6aYejAZ2hAkztvmyNV",
+      "response_model": "gpt-6-luna",
+      "response_schema": "research_card_selection",
+      "schema_version": 1,
+      "scope": {
+        "attempt": 1,
+        "invocation_id": "6145815b41e44a938644f99e0cadf8d2",
+        "point_id": "NP-1",
+        "run_id": "synthetic-luna-card-scope",
+        "task_id": "T-1"
+      },
+      "service_tier": "default",
+      "status_fields": [
+        "evidence",
+        "progress"
+      ],
+      "status_is_last_user": true,
+      "status_marker_count": 1,
+      "tool_execution_allowed": false,
+      "tools_sent": false,
+      "usage": {
+        "completion_tokens": 224,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 2519,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 2516,
+          "cached_tokens": 0
+        },
+        "total_tokens": 2743
+      },
+      "work_scope": {
+        "namespace": "research_reference",
+        "work_id": "wrk_636fb871904bc06f742cfdea"
+      }
+    },
+    {
+      "candidate_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "duration_ms": 2748,
+      "handoff": {
+        "handoff_count": 2,
+        "handoff_id": "6bcba1d1dd0147184d38446253537b856173b6b9a027ca86b62414ac800d3ae1",
+        "plan_ref": {
+          "kind": "plan",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "4d2cc0b6ae3fbcca0e256aafd2a8591a97588b42b57ef03c61eb2bb7c8a83f80"
+        },
+        "recipient": "researcher",
+        "remaining_budget": null,
+        "scope": {
+          "attempt": 1,
+          "invocation_id": null,
+          "point_id": "NP-1",
+          "run_id": "synthetic-luna-card-scope",
+          "task_id": "T-1"
+        },
+        "sender": "planner",
+        "state_version": 2,
+        "task_ref": {
+          "kind": "task",
+          "scope": {
+            "attempt": 1,
+            "invocation_id": null,
+            "point_id": "NP-1",
+            "run_id": "synthetic-luna-card-scope",
+            "task_id": "T-1"
+          },
+          "sha256": "1bb65b8cf4b87db30d1db9cf7b2a01781a4026d5e9ab51b98a7f2c7e756b6910"
+        }
+      },
+      "phase": "evidence",
+      "read_works": [
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        },
+        {
+          "namespace": "research_reference",
+          "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+        }
+      ],
+      "request_sha256": "8312bca790e379e78f088551e1c300a6b973737e009c10dadac8c05cd61e7a78",
+      "response_id": "chatcmpl-EsNGhQvw1lwLXfUhv5K9Q47I5pVUV",
+      "response_model": "gpt-6-luna",
+      "response_schema": "research_card_selection",
+      "schema_version": 1,
+      "scope": {
+        "attempt": 1,
+        "invocation_id": "6145815b41e44a938644f99e0cadf8d2",
+        "point_id": "NP-1",
+        "run_id": "synthetic-luna-card-scope",
+        "task_id": "T-1"
+      },
+      "service_tier": "default",
+      "status_fields": [
+        "evidence",
+        "progress"
+      ],
+      "status_is_last_user": true,
+      "status_marker_count": 1,
+      "tool_execution_allowed": false,
+      "tools_sent": false,
+      "usage": {
+        "completion_tokens": 220,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 2535,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 2532,
+          "cached_tokens": 0
+        },
+        "total_tokens": 2755
+      },
+      "work_scope": {
+        "namespace": "research_reference",
+        "work_id": "wrk_3f5cacce0db0eaa4035099b6"
+      }
+    }
+  ],
+  "result": "passed",
+  "retrieval": "two synthetic arXiv works with an HTTP fixture",
+  "retrieval_query_count": 3,
+  "route_plan_source": "5b767f027899923571b02431639670a84c8e1b36",
+  "source_commit": "38fc213758fe9a0f8d532c5564dc10309e68485f",
+  "started_at_utc": "2026-12-07T07:17:28.475141+00:00",
+  "synthetic_full_text_fetches": 2,
+  "warnings": [],
+  "workflow_status": "completed"
+}

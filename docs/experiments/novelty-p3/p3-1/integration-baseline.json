@@ -1,0 +1,670 @@
+{
+  "effective_configuration": {
+    "legacy_projection_enabled": {
+      "config_excluding_new_status_sha256": "1dadcb1576cb08dc426983ca65bba9e484a8628832fb2bf1fe5862b8b4f42e1b",
+      "effective_config_sha256": "b77b5f1ed8978d7db138640de0b8c1e8f93a63959829781481e0e006489ea962",
+      "effective_status": {
+        "mode": "status_and_protocol",
+        "planner_fields": [
+          "progress",
+          "search"
+        ],
+        "researcher_fields": [
+          "progress",
+          "search",
+          "evidence"
+        ]
+      },
+      "legacy_projection": true,
+      "main_effective_config_sha256": "1dadcb1576cb08dc426983ca65bba9e484a8628832fb2bf1fe5862b8b4f42e1b",
+      "profile": "config/profiles/local-harness-closure.json",
+      "prompt_manifest_sha256": "8c873942b182d7c0fbb400bbb583acdff4f745a7915b1c90de15b15a3ade6347",
+      "role_models": {
+        "coordinator": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 32768,
+          "model": "qwen2.5-7b-instruct",
+          "provider": "openai_compatible",
+          "supported_params": []
+        },
+        "researcher": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 32768,
+          "model": "qwen2.5-7b-instruct",
+          "provider": "openai_compatible",
+          "supported_params": []
+        },
+        "search_planner": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 32768,
+          "model": "qwen2.5-7b-instruct",
+          "provider": "openai_compatible",
+          "supported_params": []
+        }
+      },
+      "selected_prompts": {
+        "coordinator": {
+          "supplement": {
+            "exists": true,
+            "name": "coordinator/supplement",
+            "sha256": "8965f1bb2edd158e9b04c6c16830ed0a061434e3fa745656ab97eaef0f87ab20",
+            "version": "8"
+          },
+          "synthesize": {
+            "exists": true,
+            "name": "coordinator/synthesize",
+            "sha256": "924caec3628614872ce6fa42c2f1a2a0a4e21581f15c9f99a690b98b1ca5517c",
+            "version": "7"
+          }
+        },
+        "point_extractor": {
+          "correct": {
+            "exists": true,
+            "name": "extractor/correct",
+            "sha256": "fe265178739f5fbc085ff065595229f08301a04a8f0dce5818ab52d136b49101",
+            "version": "5"
+          },
+          "generate": {
+            "exists": true,
+            "name": "extractor/generate",
+            "sha256": "09a66a5afa5333e3e3e205bf5a3baaa47aec1eb42e7182441d992136cc6502b1",
+            "version": "7"
+          },
+          "read": {
+            "exists": true,
+            "name": "extractor/reader_choices",
+            "sha256": "c6c780d85c84266a30ae7e1f0cd248800c7e2be63550f3e9a409c62d9a45fc37",
+            "version": "7"
+          },
+          "semantic_review": {
+            "exists": true,
+            "name": "extractor/semantic_review",
+            "sha256": "672685ab67c48e2a8b37ccc15bfe74a39ed31ae71150816df88c764df1a7bab3",
+            "version": "9"
+          }
+        },
+        "researcher": {
+          "research": {
+            "exists": true,
+            "name": "research/native_tool_loop",
+            "sha256": "e0995c3d34432b2a51f1d41fc79d3e8fd66eee9bb2779e687332da204d649277",
+            "version": "5"
+          }
+        },
+        "reviewer": {
+          "review": {
+            "exists": true,
+            "name": "reviewer/review_evidence",
+            "sha256": "e3760ae25e6c252a069262e3ed6bf176ab53b8e9d9efc3625242ac366f05bdbe",
+            "version": "5"
+          }
+        },
+        "search_planner": {
+          "plan": {
+            "exists": true,
+            "name": "search_planner/routes",
+            "sha256": "95c8890e2d3b68a9a616c18d6a3fab4a6e466082738a7f1ac5c9f456c1692adb",
+            "version": "3"
+          }
+        }
+      },
+      "status_off_config_sha256": "b81b873f1594f9622a117983cfd877a68c3ddbf1a09cb535aed22df519ca1bf1"
+    },
+    "local_dev_4b": {
+      "config_excluding_new_status_sha256": "5b9cd35fb380b33aa980c206cdfe37dd234693ad404446a01f36260aa2e713e2",
+      "effective_config_sha256": "0be59cc4cc145b0e335f2c27932ef0c337104bec81ded303fea80ac147d9a727",
+      "effective_status": {
+        "mode": "status_and_protocol",
+        "planner_fields": [
+          "progress",
+          "search"
+        ],
+        "researcher_fields": [
+          "progress",
+          "search",
+          "evidence"
+        ]
+      },
+      "legacy_projection": false,
+      "main_effective_config_sha256": "5b9cd35fb380b33aa980c206cdfe37dd234693ad404446a01f36260aa2e713e2",
+      "profile": "config/profiles/local-dev-4b.json",
+      "prompt_manifest_sha256": "8c873942b182d7c0fbb400bbb583acdff4f745a7915b1c90de15b15a3ade6347",
+      "role_models": {
+        "coordinator": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 65536,
+          "model": "DEV-4B",
+          "provider": "openai_compatible",
+          "supported_params": [
+            "json_schema"
+          ]
+        },
+        "researcher": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 65536,
+          "model": "DEV-4B",
+          "provider": "openai_compatible",
+          "supported_params": [
+            "json_schema"
+          ]
+        },
+        "search_planner": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 65536,
+          "model": "DEV-4B",
+          "provider": "openai_compatible",
+          "supported_params": [
+            "json_schema"
+          ]
+        }
+      },
+      "selected_prompts": {
+        "coordinator": {
+          "supplement": {
+            "exists": true,
+            "name": "coordinator/supplement",
+            "sha256": "8965f1bb2edd158e9b04c6c16830ed0a061434e3fa745656ab97eaef0f87ab20",
+            "version": "8"
+          },
+          "synthesize": {
+            "exists": true,
+            "name": "coordinator/synthesize",
+            "sha256": "924caec3628614872ce6fa42c2f1a2a0a4e21581f15c9f99a690b98b1ca5517c",
+            "version": "7"
+          }
+        },
+        "point_extractor": {
+          "correct": {
+            "exists": true,
+            "name": "extractor/correct",
+            "sha256": "fe265178739f5fbc085ff065595229f08301a04a8f0dce5818ab52d136b49101",
+            "version": "5"
+          },
+          "generate": {
+            "exists": true,
+            "name": "extractor/generate",
+            "sha256": "09a66a5afa5333e3e3e205bf5a3baaa47aec1eb42e7182441d992136cc6502b1",
+            "version": "7"
+          },
+          "read": {
+            "exists": true,
+            "name": "extractor/reader_choices",
+            "sha256": "c6c780d85c84266a30ae7e1f0cd248800c7e2be63550f3e9a409c62d9a45fc37",
+            "version": "7"
+          },
+          "semantic_review": {
+            "exists": true,
+            "name": "extractor/semantic_review",
+            "sha256": "672685ab67c48e2a8b37ccc15bfe74a39ed31ae71150816df88c764df1a7bab3",
+            "version": "9"
+          }
+        },
+        "researcher": {
+          "card_selection": {
+            "exists": true,
+            "name": "research/card_selection",
+            "sha256": "ecf1ce6b8c85e16e8855adcce51c9d06efcaffa796d41cf5224a834f7343b3ab",
+            "version": "2"
+          },
+          "research": {
+            "exists": true,
+            "name": "research/guided_exploration",
+            "sha256": "64c6c1efa11b31cff7901eceaa9cbcdf5b838ebcbd149453ac3e67befffda6f2",
+            "version": "2"
+          }
+        },
+        "reviewer": {
+          "review": {
+            "exists": true,
+            "name": "reviewer/review_evidence",
+            "sha256": "e3760ae25e6c252a069262e3ed6bf176ab53b8e9d9efc3625242ac366f05bdbe",
+            "version": "5"
+          }
+        },
+        "search_planner": {
+          "plan": {
+            "exists": true,
+            "name": "search_planner/routes",
+            "sha256": "95c8890e2d3b68a9a616c18d6a3fab4a6e466082738a7f1ac5c9f456c1692adb",
+            "version": "3"
+          }
+        }
+      },
+      "status_off_config_sha256": "e74bc088be9d9bab8a277a5e65f461c6855a1113329965c79fde5c2e8a671525"
+    },
+    "local_dev_9b": {
+      "config_excluding_new_status_sha256": "3e1fcf848e3474db4783749323032846e84248cbd6b53c4d13d29839fb4ed0c8",
+      "effective_config_sha256": "c2518a9eb6bd64e14b1fcec694d80d762ae402f0f4272df1e254f7a908bbb311",
+      "effective_status": {
+        "mode": "status_and_protocol",
+        "planner_fields": [
+          "progress",
+          "search"
+        ],
+        "researcher_fields": [
+          "progress",
+          "search",
+          "evidence"
+        ]
+      },
+      "legacy_projection": false,
+      "main_effective_config_sha256": "3e1fcf848e3474db4783749323032846e84248cbd6b53c4d13d29839fb4ed0c8",
+      "profile": "config/profiles/local-dev-9b.json",
+      "prompt_manifest_sha256": "8c873942b182d7c0fbb400bbb583acdff4f745a7915b1c90de15b15a3ade6347",
+      "role_models": {
+        "coordinator": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 65536,
+          "model": "DEV-9B",
+          "provider": "openai_compatible",
+          "supported_params": [
+            "json_schema"
+          ]
+        },
+        "researcher": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 65536,
+          "model": "DEV-9B",
+          "provider": "openai_compatible",
+          "supported_params": [
+            "json_schema"
+          ]
+        },
+        "search_planner": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 65536,
+          "model": "DEV-9B",
+          "provider": "openai_compatible",
+          "supported_params": [
+            "json_schema"
+          ]
+        }
+      },
+      "selected_prompts": {
+        "coordinator": {
+          "supplement": {
+            "exists": true,
+            "name": "coordinator/supplement",
+            "sha256": "8965f1bb2edd158e9b04c6c16830ed0a061434e3fa745656ab97eaef0f87ab20",
+            "version": "8"
+          },
+          "synthesize": {
+            "exists": true,
+            "name": "coordinator/synthesize",
+            "sha256": "924caec3628614872ce6fa42c2f1a2a0a4e21581f15c9f99a690b98b1ca5517c",
+            "version": "7"
+          }
+        },
+        "point_extractor": {
+          "correct": {
+            "exists": true,
+            "name": "extractor/correct",
+            "sha256": "fe265178739f5fbc085ff065595229f08301a04a8f0dce5818ab52d136b49101",
+            "version": "5"
+          },
+          "generate": {
+            "exists": true,
+            "name": "extractor/generate",
+            "sha256": "09a66a5afa5333e3e3e205bf5a3baaa47aec1eb42e7182441d992136cc6502b1",
+            "version": "7"
+          },
+          "read": {
+            "exists": true,
+            "name": "extractor/reader_choices",
+            "sha256": "c6c780d85c84266a30ae7e1f0cd248800c7e2be63550f3e9a409c62d9a45fc37",
+            "version": "7"
+          },
+          "semantic_review": {
+            "exists": true,
+            "name": "extractor/semantic_review",
+            "sha256": "672685ab67c48e2a8b37ccc15bfe74a39ed31ae71150816df88c764df1a7bab3",
+            "version": "9"
+          }
+        },
+        "researcher": {
+          "card_selection": {
+            "exists": true,
+            "name": "research/card_selection",
+            "sha256": "ecf1ce6b8c85e16e8855adcce51c9d06efcaffa796d41cf5224a834f7343b3ab",
+            "version": "2"
+          },
+          "research": {
+            "exists": true,
+            "name": "research/guided_exploration",
+            "sha256": "64c6c1efa11b31cff7901eceaa9cbcdf5b838ebcbd149453ac3e67befffda6f2",
+            "version": "2"
+          }
+        },
+        "reviewer": {
+          "review": {
+            "exists": true,
+            "name": "reviewer/review_evidence",
+            "sha256": "e3760ae25e6c252a069262e3ed6bf176ab53b8e9d9efc3625242ac366f05bdbe",
+            "version": "5"
+          }
+        },
+        "search_planner": {
+          "plan": {
+            "exists": true,
+            "name": "search_planner/routes",
+            "sha256": "95c8890e2d3b68a9a616c18d6a3fab4a6e466082738a7f1ac5c9f456c1692adb",
+            "version": "3"
+          }
+        }
+      },
+      "status_off_config_sha256": "fa99194a0cc5c11bea99eea5b7032ed94976bfeb31ea59ee1cbe4b1a673e3f17"
+    },
+    "standard": {
+      "config_excluding_new_status_sha256": "ea1b0ff40b602dab33cd522e288331ad429cb6a8e7506d49ad66f3710e337e01",
+      "effective_config_sha256": "469166c255262a967f67bba43b360e5542bc6cbdc00e36c57ebc756f0717691c",
+      "effective_status": {
+        "mode": "status_and_protocol",
+        "planner_fields": [
+          "progress",
+          "search"
+        ],
+        "researcher_fields": [
+          "progress",
+          "search",
+          "evidence"
+        ]
+      },
+      "legacy_projection": false,
+      "main_effective_config_sha256": "ea1b0ff40b602dab33cd522e288331ad429cb6a8e7506d49ad66f3710e337e01",
+      "profile": null,
+      "prompt_manifest_sha256": "8c873942b182d7c0fbb400bbb583acdff4f745a7915b1c90de15b15a3ade6347",
+      "role_models": {
+        "coordinator": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 32768,
+          "model": "qwen2.5-7b-instruct",
+          "provider": "openai_compatible",
+          "supported_params": []
+        },
+        "researcher": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 32768,
+          "model": "qwen2.5-7b-instruct",
+          "provider": "openai_compatible",
+          "supported_params": []
+        },
+        "search_planner": {
+          "alias": "local-qwen2.5-7b",
+          "context_window": 32768,
+          "model": "qwen2.5-7b-instruct",
+          "provider": "openai_compatible",
+          "supported_params": []
+        }
+      },
+      "selected_prompts": {
+        "coordinator": {
+          "supplement": {
+            "exists": true,
+            "name": "coordinator/supplement",
+            "sha256": "8965f1bb2edd158e9b04c6c16830ed0a061434e3fa745656ab97eaef0f87ab20",
+            "version": "8"
+          },
+          "synthesize": {
+            "exists": true,
+            "name": "coordinator/synthesize",
+            "sha256": "924caec3628614872ce6fa42c2f1a2a0a4e21581f15c9f99a690b98b1ca5517c",
+            "version": "7"
+          }
+        },
+        "point_extractor": {
+          "correct": {
+            "exists": true,
+            "name": "extractor/correct",
+            "sha256": "fe265178739f5fbc085ff065595229f08301a04a8f0dce5818ab52d136b49101",
+            "version": "5"
+          },
+          "generate": {
+            "exists": true,
+            "name": "extractor/generate",
+            "sha256": "09a66a5afa5333e3e3e205bf5a3baaa47aec1eb42e7182441d992136cc6502b1",
+            "version": "7"
+          },
+          "read": {
+            "exists": true,
+            "name": "extractor/reader_choices",
+            "sha256": "c6c780d85c84266a30ae7e1f0cd248800c7e2be63550f3e9a409c62d9a45fc37",
+            "version": "7"
+          },
+          "semantic_review": {
+            "exists": true,
+            "name": "extractor/semantic_review",
+            "sha256": "672685ab67c48e2a8b37ccc15bfe74a39ed31ae71150816df88c764df1a7bab3",
+            "version": "9"
+          }
+        },
+        "researcher": {
+          "card_selection": {
+            "exists": true,
+            "name": "research/card_selection",
+            "sha256": "ecf1ce6b8c85e16e8855adcce51c9d06efcaffa796d41cf5224a834f7343b3ab",
+            "version": "2"
+          },
+          "research": {
+            "exists": true,
+            "name": "research/guided_exploration",
+            "sha256": "64c6c1efa11b31cff7901eceaa9cbcdf5b838ebcbd149453ac3e67befffda6f2",
+            "version": "2"
+          }
+        },
+        "reviewer": {
+          "review": {
+            "exists": true,
+            "name": "reviewer/review_evidence",
+            "sha256": "e3760ae25e6c252a069262e3ed6bf176ab53b8e9d9efc3625242ac366f05bdbe",
+            "version": "5"
+          }
+        },
+        "search_planner": {
+          "plan": {
+            "exists": true,
+            "name": "search_planner/routes",
+            "sha256": "95c8890e2d3b68a9a616c18d6a3fab4a6e466082738a7f1ac5c9f456c1692adb",
+            "version": "3"
+          }
+        }
+      },
+      "status_off_config_sha256": "b758f1f84a44b24160f4fb8620a532153b6878ab77fd66be3ff6c419f981a326"
+    }
+  },
+  "expanded_prompt_snapshot": {
+    "cloud_probe_script_sha256": "2930ccffaaf0c23cfd7b62aa2af4d4384f13ed2527c066d69860c047fe57c182",
+    "cloud_profile_count": 6,
+    "cloud_wire_original_sha256": "6afdd13c37a08824e0338ba78463dfd02171d756f3e761833fdd32c33d7768ee",
+    "dev_profile_count": 8,
+    "file": "expanded-prompt-snapshot.json",
+    "http_payload_count": 46,
+    "kind": "synthetic fixed responses at actual serialized HTTP boundary",
+    "native_typed_legacy_replay_count": 32,
+    "role_protocol_version": "1",
+    "sha256": "a68f19b4d9d10277ffb42ef8873093b8cd3dd55acb41ae79fe8f0907c05951b4"
+  },
+  "fixed_replay": {
+    "arxiv_fixture_sha256": "7f4685ba278646279bab890d6efbc4ee02f7484400428c71ca0e2b32f21de1bc",
+    "cases": 8,
+    "main_and_historical_s0_sha256": "1c33c171366b0fb11dfc26f6c78a7a5ecfbfe8ca63da012d3ee33468c64781f5",
+    "normalization": [
+      "old dynamic System invocation_id",
+      "SearchExecution execution_id, started_at, completed_at"
+    ],
+    "old_state_message_counts": {
+      "legacy_S1_old_off": 0,
+      "legacy_S1_old_on": 3,
+      "legacy_S2_old_off": 0,
+      "legacy_S2_old_on": 0,
+      "typed_S1_old_off": 0,
+      "typed_S1_old_on": 3,
+      "typed_S2_old_off": 0,
+      "typed_S2_old_on": 0
+    },
+    "s1_normalized_wire_and_business_equal_to_main": true,
+    "state_versions": {
+      "legacy_S1_old_off": null,
+      "legacy_S1_old_on": null,
+      "legacy_S2_old_off": {
+        "planner": [
+          1
+        ],
+        "researcher": [
+          2,
+          5,
+          8
+        ]
+      },
+      "legacy_S2_old_on": {
+        "planner": [
+          1
+        ],
+        "researcher": [
+          2,
+          5,
+          8
+        ]
+      },
+      "typed_S1_old_off": null,
+      "typed_S1_old_on": null,
+      "typed_S2_old_off": {
+        "planner": [
+          1
+        ],
+        "researcher": [
+          2,
+          5,
+          8
+        ]
+      },
+      "typed_S2_old_on": {
+        "planner": [
+          1
+        ],
+        "researcher": [
+          2,
+          5,
+          8
+        ]
+      }
+    }
+  },
+  "inputs": {
+    "merge_base_and_historical_s0": "625100e9824de16f8d30e14767e8a62fe84196b4",
+    "phase1_delivery": "4e07c2e40faf160a64624c95608568cc635d1eda",
+    "phase2_status_bar": "4ef570ab9daec0489eedaabbca4eb02613da88fe",
+    "phase2_tested_code": "5da1841ed7f8e45fcc034ff4be933325de93f73b",
+    "preintegration_main": "ce42f39b4f53e8618d40aff981ae98c3fe332998"
+  },
+  "integration_baseline": {
+    "archive_lookup": "Commit that adds docs/experiments/novelty-p3/p3-1/integration-baseline.json",
+    "automatic_merge_tree": "98997bbe019e4e62969f7dce3b453b1e1c3d05d6",
+    "branch": "feat/p3-integration",
+    "tested_source_commit": "53619a87a6fde8a20c1549426dd058d60eedc643",
+    "tested_source_kind": "Git archive of the Track A merge commit",
+    "text_conflicts": 0,
+    "tree": "6f82199ef5dee56b7664b80af6d1ad4da926b526"
+  },
+  "preservation": {
+    "branch_delta_count": 54,
+    "main_preserved_count": 11,
+    "main_preserved_paths": [
+      "backend/src/novelty_agent_framework/agents/coordinator.py",
+      "config/profiles/local-dev-4b.json",
+      "config/profiles/local-dev-9b.json",
+      "deploy/llama-cpp/README.md",
+      "deploy/llama-cpp/probe.py",
+      "deploy/llama-cpp/service.sh",
+      "deploy/llama-cpp/start.sh",
+      "deploy/llama-cpp/status.sh",
+      "deploy/llama-cpp/stop.sh",
+      "docs/Novelty_本地LLM使用手册.md",
+      "tests/test_coordinator_json_robustness.py"
+    ],
+    "phase2_preserved_count": 53,
+    "prompt_template_changes": 0,
+    "track_a_only_paths": [
+      "tests/test_p3_integration_contract.py"
+    ]
+  },
+  "spec_version": "V1.1",
+  "status_contract": "status-contract.json",
+  "task_id": "NOVELTY-P3-1A",
+  "task_spec": {
+    "file": "NOVELTY-P3-1A-V1.1.md",
+    "sha256": "3526809937b6a064c83f1400520ed2f2fc43da303d900e3b24b28a3105f5385d"
+  },
+  "track_b_handoff": {
+    "business_prompt_template_changes": 0,
+    "gate": "Track A acceptance",
+    "source_branch": "feat/p3-integration"
+  },
+  "verification": {
+    "backend": {
+      "command": "unshare --user --map-root-user --net python -B -m pytest -o addopts= -q -rs -m 'not live'",
+      "elapsed_seconds": 276.92,
+      "environment": {
+        "machine": "x86_64",
+        "packages": {
+          "httpx": "0.29.0",
+          "pydantic": "2.14.4",
+          "pytest": "9.2.0"
+        },
+        "python": "3.12.3"
+      },
+      "failed": 0,
+      "live_deselected": 8,
+      "passed": 2454,
+      "skip_reasons": {
+        "historical_reviewer_backup_missing": 3,
+        "python_playwright_unavailable": 2
+      },
+      "skipped": 5
+    },
+    "frontend": {
+      "browser": "Chrome for Testing 151.0.7922.34",
+      "browser_cache_revision": "1234",
+      "build": "passed",
+      "commands": [
+        "pnpm install --offline --frozen-lockfile",
+        "pnpm test",
+        "pnpm test:e2e",
+        "pnpm build"
+      ],
+      "e2e_passed": 19,
+      "e2e_skip_reason": "registered real backend resources were not supplied",
+      "e2e_skipped": 2,
+      "failure_count": 0,
+      "fixture_sha256": {
+        "L1-captured-reassembly": "9dc5058ef8077332654ab54d18029ac9d135aa4d9a1e4452793a5f24ca4e8621",
+        "L1-offline-final": "53e9d80081e759ce001229184a0030b4ae0ebc78cd42b34835e4f29eb6cc69f4"
+      },
+      "lockfile_sha256": "33ffd27b488787ffd1ea125a0743166943d0f0a89f7d06a4d9b5c5a4616edfa1",
+      "logs_sha256": {
+        "frontend-build.log": "9a28b527530e49c9975623f769efc36a76596259a9d3b510a272dd99c5e7036c",
+        "frontend-playwright.log": "a07a800b548d4d49b010a4117cd0c66dcd7dc837b61664093099879b5189ab30",
+        "frontend-vitest.log": "560650e2c04dc5a4f1eecd7c5198906d94f5e998ad2f3489c146b5b4b775bc38"
+      },
+      "network_scope": "isolated loopback with proxy cleared",
+      "node": "24.21.0",
+      "playwright": "1.63.0",
+      "pnpm": "11.24.0",
+      "unit_passed": 10
+    },
+    "live": {
+      "external_model_dispatches": 0,
+      "real_provider_dispatches": 0,
+      "scope": "Mock and fixed response verification",
+      "status": "not_run"
+    },
+    "llama_cpp": {
+      "python_probe_syntax_checked": true,
+      "shell_syntax_checked": [
+        "deploy/llama-cpp/service.sh",
+        "deploy/llama-cpp/start.sh",
+        "deploy/llama-cpp/status.sh",
+        "deploy/llama-cpp/stop.sh"
+      ]
+    }
+  }
+}

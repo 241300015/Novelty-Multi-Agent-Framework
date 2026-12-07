@@ -139,8 +139,8 @@ class CoordinatorRecoveryHarness:
             per_tool_limits={"reader": DEFAULT_MATERIAL_READS}, max_total_read_chars=DEFAULT_MATERIAL_READ_CHARS,
             finalize_on_budget=True, reserve_final_turn=True, report_budget=True,
             allow_one_read_budget_correction=True,
-            finalization_instruction="Reader 预算已结束。只用已收到的摘要和读取记录，输出 CoordinatorRecoveryDraft JSON。"
-                                     "不得再调用工具，不得编造读取记录、解除 STOP 或改写触发事实。",
+            finalization_instruction="The Reader budget is exhausted. Return CoordinatorRecoveryDraft JSON using ONLY the summaries and reading records already received. "
+                                     "MUST NOT call more tools, fabricate reading records, override STOP, or rewrite trigger facts.",
         ), text_choices=True)
 
     async def run(self, *, request, brief, prompt_name, options=None):

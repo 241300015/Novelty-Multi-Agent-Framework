@@ -73,7 +73,7 @@ class Model:
     def complete(self,messages,*,options=None):
         self.calls+=1
         text=messages[-1].content
-        ctx=json.loads(text[text.index('{'):])
+        ctx, _=json.JSONDecoder().raw_decode(text[text.index('{'):])
         if ctx['phase']=='reading_scope':
             option=next(o for o in ctx['options'] if o.get('segment_id')==last)
             output={'option_ids':[option['option_id']],'reason':'Read the late method segment.'}
@@ -125,7 +125,7 @@ class TailClient:
     def complete(self, messages, *, options=None):
         text = messages[-1].content
         self.calls.append(text)
-        ctx = json.loads(text[text.index('{'):])
+        ctx, _ = json.JSONDecoder().raw_decode(text[text.index('{'):])
         if ctx['phase'] == 'reading_scope':
             assert ctx['digest']['paper_source']
             assert any(row['segment_id'] == self.segment for row in ctx['content_list'])
@@ -216,7 +216,7 @@ def test_unknown_citation_rejected_and_recorded(tmp_path):
     original = client.complete
     def complete(messages, *, options=None):
         text = messages[-1].content
-        ctx = json.loads(text[text.index('{'):])
+        ctx, _ = json.JSONDecoder().raw_decode(text[text.index('{'):])
         if ctx['phase'] == 'generate':
             return ModelResponse(content=json.dumps({'option_id':ctx['option_id'], 'points':[
                 {'claim':'unsupported','technical_features':['invented'], 'source_locations':['invented-range']}]}))

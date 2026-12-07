@@ -72,7 +72,7 @@ class ScriptedResearcher:
         schema = (options.response_format or {}).get("json_schema", {})
         if schema.get("name") == "research_card_selection":
             assert options.tools == () and options.tool_choice == "none"
-            payload = json.loads(messages[1].content)
+            payload, _ = json.JSONDecoder().raw_decode(messages[1].content)
             title = payload["candidate"]["title"]
             expected = next(text for _, work, text in PAPERS if title == work)
             texts = set(span["text"] for span in payload["quotation_options"].values())

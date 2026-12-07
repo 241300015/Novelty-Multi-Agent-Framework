@@ -211,6 +211,7 @@ class RuntimeArtifactManager:
         self._provider_budget_scopes: dict[str, dict[str, Any]] = {}
         self._planner_event_counter = 0
         self._retrieval_event_counter = 0
+        self._harness_event_counter = 0
         self._correction_event_counter = 0
         self._stage_records: list[dict[str, Any]] = []
         self._tool_records: list[dict[str, Any]] = []
@@ -484,6 +485,21 @@ class RuntimeArtifactManager:
             }
             path = self.run_dir / "planner_events" / f"{self._planner_event_counter:04d}.json"
             self._write_json(path, record)
+
+    def record_harness_event(self, kind: str, payload: Mapping[str, Any]) -> None:
+        """Write structured status and handoff events beside the source trace."""
+        if not self.config.enabled or self.run_dir is None:
+            return
+        with self._lock:
+            self._harness_event_counter += 1
+            path = self.run_dir / "harness_state" / f"{self._harness_event_counter:04d}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            self._write_json(path, {
+                "kind": kind, "run_id": self.run_id,
+                "parent_stage_id": _current_stage_id.get(),
+                "stage_name": _current_stage.get(), "recorded_at": _iso(_now()),
+                "payload": dict(payload),
+            })
 
     def record_retrieval_event(self, event: Mapping[str, Any]) -> None:
         """Persist provider-boundary objects and candidate-selection decisions."""

@@ -608,7 +608,8 @@ def test_card_from_abstract_triggers_numbered_acquisition_without_model_turn(tmp
             self.turns += 1
             if (options.response_format or {}).get("json_schema", {}).get("name") == "research_card_selection":
                 assert not requests  # The model explicitly moved on after the abstract.
-                spans = json.loads(messages[1].content)["quotation_options"]
+                payload, _ = json.JSONDecoder().raw_decode(messages[1].content)
+                spans = payload["quotation_options"]
                 option, = spans
                 assert spans[option]["text"] == "A search abstract."
                 return ModelResponse(content=json.dumps({

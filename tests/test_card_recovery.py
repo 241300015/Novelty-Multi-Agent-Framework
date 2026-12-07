@@ -98,7 +98,8 @@ def test_single_quote_correction_preserves_already_valid_card(tmp_path, repair_o
     assert len(result.evidence_cards) == (2 if repair_ok else 1)
     assert any(e.quote == "Alpha unique quote." for e in result.evidence)
     assert not model.calls[-1][1].tools and model.calls[-1][1].tool_choice == "none"
-    assert len(json.loads(model.calls[-1][0][-1].content)["rejected_cards"]) == 1
+    correction_input, _ = json.JSONDecoder().raw_decode(model.calls[-1][0][-1].content)
+    assert len(correction_input["rejected_cards"]) == 1
     assert all(e.quote in TEXT_A or e.quote in TEXT_B for e in result.evidence)
 
 

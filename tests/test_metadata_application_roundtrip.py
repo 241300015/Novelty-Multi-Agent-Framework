@@ -40,7 +40,7 @@ class FixtureModel:
                 self.point_id = context["points"][0]["point_id"]
             response = extractor_answer(context)
         elif name == "research_card_selection":
-            payload = json.loads(messages[1].content)
+            payload, _ = json.JSONDecoder().raw_decode(messages[1].content)
             assert payload["candidate"]["title"] == TITLE
             option, excerpt = next(iter(payload["quotation_options"].items()))
             self.selected_excerpt = excerpt["text"]

@@ -62,7 +62,7 @@ def test_report_projection_drops_ledgers_and_only_sends_small_cited_excerpts(mon
     assert [row.novelty_point_id for row in draft.conclusions] == [point.point_id for point in points]
     projected, = report_review_context(review)["review_evidence"]
     assert projected["artifact_id"] == "body"
-    assert projected["quote_excerpt"] == quote[:240]
+    assert projected["quote_excerpt"] == quote[:140]
     assert review.review_evidence[0].exact_quote == quote and len(review.review_evidence) == 15
 
 

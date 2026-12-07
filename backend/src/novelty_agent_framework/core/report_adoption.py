@@ -37,19 +37,20 @@ def report_point_context(point):
 def report_card_context(card):
     return {
         "card_id": card.card_id, "novelty_point_id": card.novelty_point_id,
-        "document_title": card.document_title[:240], "main_contribution": card.main_contribution[:320],
-        "overlaps": _short(card.overlaps, items=4), "differences": _short(card.differences, items=4),
+        "document_title": card.document_title[:240], "main_contribution": card.main_contribution[:240],
+        "overlaps": _short(card.overlaps, items=3, length=140),
+        "differences": _short(card.differences, items=3, length=140),
         "evidence_ids": card.evidence_ids,
-        "sources": [{"title": source.title[:240], "location": source.location,
-                     "quote_excerpt": (source.quote or "")[:200]} for source in card.sources[:3]],
+        "sources": [{"location": source.location, "quote_excerpt": (source.quote or "")[:140]}
+                    for source in card.sources[:2]],
     }
 
 
 def report_review_context(review):
     """Project cited comparisons and excerpts, leaving the audit ledger in the review."""
-    comparisons = [{**row.model_dump(mode="json"), "reason": row.reason[:260]}
+    comparisons = [{**row.model_dump(mode="json"), "reason": row.reason[:120]}
                    for row in review.feature_comparisons]
-    works = [{**row.model_dump(mode="json"), "relevance_reason": row.relevance_reason[:260]}
+    works = [{**row.model_dump(mode="json"), "relevance_reason": row.relevance_reason[:120]}
              for row in review.highly_relevant_works]
     cited = {eid for row in comparisons for eid in row["evidence_refs"]}
     cited.update(eid for work in works for eid in work["evidence_ids"])
@@ -63,7 +64,7 @@ def report_review_context(review):
             {**row.model_dump(mode="json", include={
                 "evidence_id", "origin_card_id", "work_id", "artifact_id", "namespace",
                 "char_start", "char_end", "role"}),
-             "quote_excerpt": row.exact_quote[:240]}
+             "quote_excerpt": row.exact_quote[:140]}
             for row in review.review_evidence if row.evidence_id in cited
             and card_available_for_report(row.origin_card_id, disposition)
         ],

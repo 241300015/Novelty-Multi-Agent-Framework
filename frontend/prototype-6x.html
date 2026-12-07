@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>睿文查新 · Apple Liquid Glass & Google Tonal 对比</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F4F7FC;
+    --surface-2: #EBF0F8;
+    --surface-3: #E0E7F2;
+    --ink: #1F1F1F;
+    --ink-sub: #444746;
+    --ink-muted: #747775;
+    --accent: #0B57D0;
+    --accent-soft: #E3ECFA;
+    --decor: #A8C7FA;
+    --ok: #146C2E; --ok-bg: #D5F3DF;
+    --warn: #9A5B00; --warn-bg: #FEF0C7;
+    --danger: #B3261E; --danger-bg: #FADCD9;
+    --info: #0B57D0; --info-bg: #DCE8FC;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Google Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", Consolas, monospace;
+  }
+
+  /* ---------- Google 默认 ---------- */
+  body[data-style="google"][data-palette="default"] {
+    --bg: #FFFFFF;
+    --surface: #F3F6FC;
+    --surface-2: #E8EEF8;
+    --surface-3: #DCE5F4;
+    --ink: #1F1F1F; --ink-sub: #444746; --ink-muted: #747775;
+    --accent: #0B57D0; --accent-soft: #DCE8FC; --decor: #A8C7FA;
+    --ok: #146C2E; --ok-bg: #D5F3DF; --danger: #B3261E; --danger-bg: #FADCD9; --info: #0B57D0; --info-bg: #DCE8FC;
+  }
+
+  /* ---------- Apple 默认（液态玻璃需要柔和冷灰+彩色折射底衬） ---------- */
+  body[data-style="apple"][data-palette="default"] {
+    --bg: #ECEEF4;
+    --surface: rgba(255, 255, 255, 0.56);
+    --surface-2: rgba(255, 255, 255, 0.42);
+    --surface-3: rgba(255, 255, 255, 0.78);
+    --ink: #1D1D1F; --ink-sub: #4A4A4F; --ink-muted: #86868B;
+    --accent: #0071E3; --accent-soft: rgba(0, 113, 227, 0.12); --decor: #7CB8FF;
+    --ok: #147A38; --ok-bg: rgba(52, 199, 89, 0.18); --danger: #C91A25; --danger-bg: rgba(255, 59, 48, 0.16); --info: #0071E3; --info-bg: rgba(0, 122, 255, 0.14);
+  }
+
+  /* ---------- Lilac Moon 月辉紫白（#F7F8FF / #F9F6FF / #C7A6FF / #000000 / #FF002B / #3794FF） ---------- */
+  body[data-palette="lilac"] {
+    --bg: #F7F8FF;
+    --surface: #EFE9FF;
+    --surface-2: #E6DCFF;
+    --surface-3: #DCCEFF;
+    --ink: #000000; --ink-sub: #322F3D; --ink-muted: #6E6880;
+    --accent: #000000;
+    --accent-soft: #F9F6FF;
+    --decor: #C7A6FF;
+    --ok: #000000; --ok-bg: #F9F6FF;
+    --danger: #FF002B; --danger-bg: rgba(255, 0, 43, 0.10);
+    --info: #3794FF; --info-bg: rgba(55, 148, 255, 0.12);
+  }
+  body[data-style="apple"][data-palette="lilac"] {
+    --bg: #F0ECFC;
+    --surface: rgba(249, 246, 255, 0.56);
+    --surface-2: rgba(247, 248, 255, 0.44);
+    --surface-3: rgba(255, 255, 255, 0.78);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  /* 顶部矩阵切换条 */
+  .matrix-bar {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(18, 18, 22, 0.92); backdrop-filter: blur(14px);
+    color: #fff; padding: 8px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .matrix-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .matrix-label { color: #9CA3AF; font-family: var(--mono); font-size: 11px; margin-right: 4px; }
+  .m-btn {
+    border: 0; background: rgba(255,255,255,0.1); color: #E5E7EB;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; font-size: 12px; transition: all 0.2s;
+  }
+  .m-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  .m-btn.active { background: #fff; color: #111; font-weight: 600; }
+  .m-btn.lilac.active { background: #C7A6FF; color: #000; }
+
+  /* 液态玻璃折射底衬（仅 Apple 模式明显呈现，让玻璃透出流动色彩） */
+  .refraction-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  body[data-style="apple"] .refraction-bg { opacity: 1; }
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(75px);
+  }
+  .blob-1 {
+    width: 540px; height: 540px; top: -120px; left: 12%;
+    background: radial-gradient(circle, rgba(0, 122, 255, 0.22), transparent 70%);
+  }
+  .blob-2 {
+    width: 500px; height: 500px; bottom: -100px; right: 10%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.26), transparent 70%);
+  }
+  body[data-style="apple"][data-palette="lilac"] .blob-1 {
+    background: radial-gradient(circle, rgba(199, 166, 255, 0.52), transparent 70%);
+  }
+  body[data-style="apple"][data-palette="lilac"] .blob-2 {
+    background: radial-gradient(circle, rgba(55, 148, 255, 0.28), rgba(255, 0, 43, 0.08) 60%, transparent 75%);
+  }
+
+  /* 通用无边框体积定义：Google 靠色调差+轻阴影，Apple 靠液态玻璃折射+高光+景深阴影 */
+  .elevated {
+    border: 0 !important;
+    background: var(--surface);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    transition: all 0.3s var(--spring);
+  }
+  body[data-style="apple"] .elevated {
+    background: linear-gradient(145deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.38) 100%);
+    backdrop-filter: blur(32px) saturate(2.1);
+    -webkit-backdrop-filter: blur(32px) saturate(2.1);
+    box-shadow:
+      0 18px 44px rgba(15, 23, 42, 0.10),
+      0 2px 8px rgba(15, 23, 42, 0.04),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+      inset 0 -1.5px 2px rgba(255, 255, 255, 0.35);
+  }
+  body[data-style="apple"][data-palette="lilac"] .elevated {
+    background: linear-gradient(145deg, rgba(249,246,255,0.78) 0%, rgba(247,248,255,0.42) 100%);
+    box-shadow:
+      0 18px 44px rgba(91, 60, 196, 0.12),
+      0 2px 8px rgba(0, 0, 0, 0.04),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -1.5px 2px rgba(199, 166, 255, 0.35);
+  }
+
+  /* 应用顶栏（无底边框，靠模糊与微影） */
+  .app-header {
+    position: sticky; top: 41px; z-index: 40;
+    padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+  body[data-style="apple"] .app-header {
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04), inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+  }
+  body[data-palette="lilac"] .app-header { background: rgba(247, 248, 255, 0.65); }
+
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand-name { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand-tag {
+    font-family: var(--mono); font-size: 10.5px; padding: 3px 10px; border-radius: 999px;
+    background: var(--surface-2); color: var(--info);
+  }
+  body[data-palette="lilac"] .brand-tag { background: var(--decor); color: #000; font-weight: 600; }
+
+  .nav-pills {
+    display: inline-flex; background: var(--surface-2); padding: 4px; border-radius: 999px; gap: 2px;
+  }
+  body[data-style="apple"] .nav-pills {
+    background: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(20px);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.7), 0 4px 14px rgba(0,0,0,0.05);
+  }
+  .nav-pill {
+    border: 0; background: transparent; color: var(--ink-sub); font-family: inherit; font-size: 13px; font-weight: 500;
+    padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: all 0.25s var(--spring);
+  }
+  .nav-pill.active {
+    background: #fff; color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 20px 28px 72px; }
+  .view { display: none; animation: fadeIn 0.35s var(--spring); }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ================= 1. 发起页 ================= */
+  .hero {
+    min-height: calc(100vh - 190px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 4.6vw, 52px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.14; margin: 0 0 14px;
+  }
+  body[data-style="apple"] .hero h1 { font-weight: 600; letter-spacing: -0.035em; }
+  .hero p { max-width: 540px; font-size: 15px; line-height: 1.65; color: var(--ink-sub); margin: 0 0 32px; }
+
+  .drop-capsule {
+    width: 100%; max-width: 660px;
+    border-radius: 999px; padding: 12px 14px 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.06);
+  }
+  body[data-style="apple"] .drop-capsule { border-radius: 26px; }
+  .drop-capsule:hover { transform: translateY(-2px) scale(1.005); }
+
+  .cta {
+    border: 0; background: var(--accent); color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 500;
+    padding: 11px 22px; border-radius: 999px; cursor: pointer; flex: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.14); transition: all 0.2s var(--spring);
+  }
+  body[data-palette="lilac"] .cta { background: #000000; color: #F7F8FF; }
+  .cta:hover { transform: scale(1.03); }
+
+  .chips { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .chip {
+    border: 0; background: var(--surface-2); color: var(--ink-sub);
+    font-family: inherit; font-size: 12.5px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    transition: all 0.2s var(--spring);
+  }
+  body[data-style="apple"] .chip {
+    background: rgba(255,255,255,0.52); backdrop-filter: blur(16px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.85);
+  }
+  .chip:hover { color: var(--ink); transform: translateY(-1px); background: var(--surface-3); }
+
+  /* ================= 2. 推演页 ================= */
+  .orch-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+  .orch-head h2 { margin: 4px 0 0; font-size: 24px; font-weight: 500; }
+
+  /* Google 极简版：无边框色调差 + 轻阴影 */
+  .g-rail { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; }
+  .g-node {
+    border: 0; text-align: left; background: var(--surface); border-radius: 16px; padding: 14px 13px; cursor: pointer;
+    transition: all 0.25s var(--spring);
+  }
+  .g-node:hover { background: var(--surface-2); transform: translateY(-2px); }
+  .g-node.active {
+    background: #FFFFFF;
+    box-shadow: 0 10px 26px rgba(11, 87, 208, 0.12), 0 2px 6px rgba(0,0,0,0.04);
+  }
+  body[data-palette="lilac"] .g-node.active {
+    background: #FFFFFF;
+    box-shadow: 0 10px 26px rgba(199, 166, 255, 0.45), 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .g-node small { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-muted); margin-bottom: 6px; }
+  .g-node strong { font-size: 13px; font-weight: 500; }
+
+  .g-lens {
+    border-radius: 22px; padding: 26px 28px;
+    display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 20px; align-items: center;
+    background: #FFFFFF;
+    box-shadow: 0 14px 38px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(0,0,0,0.03);
+  }
+  body[data-palette="lilac"] .g-lens { background: #F9F6FF; }
+
+  /* Apple 液态玻璃 + 卡牌游戏式扇形滚轮切牌 */
+  .sat-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .sat-pill {
+    border: 0; border-radius: 999px;
+    padding: 7px 14px 7px 9px; display: inline-flex; align-items: center; gap: 8px;
+    font-family: inherit; font-size: 12.5px; cursor: pointer;
+  }
+  .sat-id {
+    font-family: var(--mono); font-size: 11px; font-weight: 600; width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--accent-soft); color: var(--info);
+  }
+  body[data-palette="lilac"] .sat-id { background: var(--decor); color: #000; }
+
+  .wheel-stage {
+    position: relative;
+    height: 410px;
+    padding-top: 44px;
+    perspective: 1400px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: visible;
+    user-select: none;
+  }
+  .wheel-stage.grabbing { cursor: grabbing; }
+  .wheel-stage.grabbing .wheel-card {
+    transition: box-shadow 0.2s ease !important;
+    pointer-events: none !important;
+  }
+  .scrubber-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 8px;
+  }
+  .s-dot {
+    width: 8px; height: 8px;
+    border-radius: 999px;
+    border: 0;
+    padding: 0;
+    background: var(--surface-3);
+    cursor: pointer;
+    transition: all 0.35s var(--spring);
+  }
+  body[data-palette="lilac"] .s-dot { background: rgba(0,0,0,0.16); }
+  .s-dot.active {
+    width: 26px;
+    background: var(--accent);
+  }
+  body[data-palette="lilac"] .s-dot.active { background: #000; }
+
+  .wheel-card {
+    position: absolute;
+    width: min(400px, 82vw);
+    height: 286px;
+    border-radius: 26px;
+    padding: 24px 26px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer;
+    overflow: hidden;
+    transform-origin: center 180%;
+    will-change: transform, filter, opacity, box-shadow;
+    transition:
+      transform 0.85s cubic-bezier(0.36, 0, 0.2, 1),
+      filter 0.72s cubic-bezier(0.36, 0, 0.2, 1),
+      opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    /* 液态玻璃本体：完全无边框，靠高光折射与投影区分体积 */
+    background: linear-gradient(145deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.42) 100%);
+    backdrop-filter: blur(34px) saturate(2.1);
+    -webkit-backdrop-filter: blur(34px) saturate(2.1);
+    box-shadow:
+      0 22px 54px rgba(15, 23, 42, 0.12),
+      0 4px 12px rgba(15, 23, 42, 0.05),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -2px 4px rgba(255, 255, 255, 0.35);
+  }
+  body[data-palette="lilac"] .wheel-card {
+    background: linear-gradient(145deg, rgba(249,246,255,0.84) 0%, rgba(247,248,255,0.48) 100%);
+    box-shadow:
+      0 22px 54px rgba(91, 60, 196, 0.14),
+      0 4px 12px rgba(0, 0, 0, 0.05),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+      inset 0 -2px 4px rgba(199, 166, 255, 0.4);
+  }
+  .wheel-card.is-hovered {
+    box-shadow:
+      0 34px 70px rgba(0, 113, 227, 0.24),
+      0 12px 26px rgba(0, 0, 0, 0.10),
+      inset 0 2px 1.5px rgba(255, 255, 255, 1) !important;
+  }
+  body[data-palette="lilac"] .wheel-card.is-hovered {
+    box-shadow:
+      0 34px 70px rgba(199, 166, 255, 0.55),
+      0 12px 26px rgba(0, 0, 0, 0.10),
+      inset 0 2px 1.5px rgba(255, 255, 255, 1) !important;
+  }
+  .wheel-card.center {
+    cursor: default;
+    box-shadow:
+      0 30px 70px rgba(0, 113, 227, 0.18),
+      0 8px 20px rgba(0, 0, 0, 0.06),
+      inset 0 2px 1.5px rgba(255, 255, 255, 1),
+      inset 0 -2px 4px rgba(255, 255, 255, 0.45);
+  }
+  body[data-palette="lilac"] .wheel-card.center {
+    box-shadow:
+      0 30px 70px rgba(199, 166, 255, 0.42),
+      0 8px 20px rgba(0, 0, 0, 0.07),
+      inset 0 2px 1.5px rgba(255, 255, 255, 1),
+      inset 0 -2px 4px rgba(199, 166, 255, 0.55);
+  }
+
+  .wheel-stage.is-dragging .wheel-card {
+    transition: box-shadow 0.2s ease !important;
+  }
+  .wheel-card::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.55) 48%, rgba(255,255,255,0.08) 54%, transparent 62%);
+    transform: translateX(-65%) rotate(8deg);
+    transition: transform 0.75s var(--spring), opacity 0.4s;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wheel-card.center::before {
+    transform: translateX(65%) rotate(8deg);
+    opacity: 1;
+  }
+
+  .wheel-hint {
+    text-align: center; font-family: var(--mono); font-size: 11px; color: var(--ink-muted); margin-top: 2px;
+  }
+
+  /* ================= 3. 报告页（无边框体积分层） ================= */
+  .report-split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .claim-card {
+    width: 100%; text-align: left; border: 0; background: var(--surface);
+    border-radius: 20px; padding: 18px 20px; margin-bottom: 12px; cursor: pointer;
+    transition: all 0.25s var(--spring);
+  }
+  .claim-card:hover { transform: translateY(-2px); background: var(--surface-2); }
+  .claim-card.active {
+    background: #FFFFFF;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+  body[data-style="apple"] .claim-card {
+    background: rgba(255, 255, 255, 0.46); backdrop-filter: blur(22px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.75);
+  }
+  body[data-style="apple"] .claim-card.active {
+    background: linear-gradient(145deg, rgba(255,255,255,0.85), rgba(255,255,255,0.58));
+    box-shadow: 0 18px 42px rgba(0, 113, 227, 0.14), inset 0 1.5px 1px rgba(255,255,255,0.95);
+  }
+  body[data-palette="lilac"] .claim-card.active {
+    background: #FFFFFF;
+    box-shadow: 0 14px 36px rgba(199, 166, 255, 0.36), 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .badge { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .badge.novel { background: var(--ok-bg); color: var(--ok); }
+  .badge.partial { background: var(--info-bg); color: var(--info); }
+  .badge.not_novel { background: var(--danger-bg); color: var(--danger); }
+  .badge.incomplete { background: var(--warn-bg); color: var(--warn); }
+
+  .inspector {
+    position: sticky; top: 104px; border-radius: 24px; padding: 24px 26px;
+  }
+  .ev-item {
+    background: var(--bg); border-radius: 14px; padding: 14px 16px; margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  body[data-style="apple"] .ev-item {
+    background: rgba(255,255,255,0.58);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  @media (max-width: 860px) {
+    .g-rail { grid-template-columns: repeat(2, 1fr); }
+    .g-lens, .report-split { grid-template-columns: 1fr; }
+    .inspector { position: static; }
+  }
+</style>
+</head>
+<body data-style="apple" data-palette="default">
+
+<div class="refraction-bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+</div>
+
+<!-- 顶部 2×2 矩阵切换条 -->
+<div class="matrix-bar">
+  <div class="matrix-group">
+    <span class="matrix-label">设计风格:</span>
+    <button class="m-btn" data-set-style="google">Google 极简版</button>
+    <button class="m-btn active" data-set-style="apple">Apple 液态玻璃版</button>
+  </div>
+  <div class="matrix-group">
+    <span class="matrix-label">配色方案:</span>
+    <button class="m-btn active" data-set-palette="default">风格默认配色</button>
+    <button class="m-btn lilac" data-set-palette="lilac">Lilac Moon 月辉紫白</button>
+  </div>
+</div>
+
+<header class="app-header">
+  <div class="brand" onclick="setView(0)">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <rect x="4" y="5" width="12" height="15" rx="3" fill="var(--decor)" opacity="0.65"/>
+      <rect x="8" y="3.5" width="12" height="15" rx="3" stroke="var(--ink)" stroke-width="1.6" fill="var(--bg)"/>
+      <path d="M11 8.5H17M11 11.5H15.5" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">睿文查新</span>
+    <span class="brand-tag" id="style-tag">APPLE · DEFAULT</span>
+  </div>
+
+  <nav class="nav-pills">
+    <button class="nav-pill active" onclick="setView(0)">01 发起</button>
+    <button class="nav-pill" onclick="setView(1)">02 推演</button>
+    <button class="nav-pill" onclick="setView(2)">03 报告</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. 发起页 -->
+  <section class="view active" id="view-0">
+    <div class="hero">
+      <h1>把论文放进来，<br>剩下的交给多智能体核验。</h1>
+      <p>全站取消生硬方形边框，纯靠对比色号、投影与液态玻璃折射来建立空间体积感。</p>
+      <div class="drop-capsule elevated" onclick="setView(1)">
+        <div style="text-align:left">
+          <div style="font-size:14.5px;font-weight:500">MF2033k6lC.pdf · 点击或拖入论文</div>
+          <div style="font-size:12px;color:var(--ink-muted)">最大 30 MB · 提交前仅在本地保留</div>
+        </div>
+        <button class="cta">开始查新 →</button>
+      </div>
+      <div class="chips">
+        <button class="chip" onclick="setView(1)">进入推演舞台</button>
+        <button class="chip" onclick="setView(2)">查看结构化报告</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 推演页 -->
+  <section class="view" id="view-1">
+    <div class="orch-head">
+      <div>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--info)">STEP 02 · ORCHESTRATION</span>
+        <h2>MF2033k6lC.pdf</h2>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="chip" onclick="advanceStage()">推进下一阶段</button>
+        <button class="cta" onclick="setView(2)">查看报告 →</button>
+      </div>
+    </div>
+    <div id="orch-body"></div>
+  </section>
+
+  <!-- 3. 报告页 -->
+  <section class="view" id="view-2">
+    <div class="orch-head">
+      <div>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--info)">STEP 03 · STRUCTURED REPORT</span>
+        <h2>面向多模态科学文献的层次化证据对齐方法</h2>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="chip" onclick="alert('导出 Markdown')">↓ Markdown</button>
+        <button class="chip" onclick="alert('导出 PDF')">↓ PDF</button>
+      </div>
+    </div>
+    <div class="report-split">
+      <div id="claims-col"></div>
+      <aside class="inspector elevated" id="inspector-col"></aside>
+    </div>
+  </section>
+</main>
+
+<script>
+  let curStyle = 'apple', curPalette = 'default', curView = 0;
+  let activeStage = 4, inspectStage = 4, activeClaim = 'P1';
+  let wheelLock = false, dragStartX = null;
+
+  const stages = [
+    { name: '解析论文', desc: '提取 PDF 章节树、公式块与参考文献列表。', a: '14 节正文', b: '38 条引文', t: '00:08' },
+    { name: '提取查新点', desc: '将技术贡献拆解为彼此独立的可核验单元。', a: '4 个查新点', b: '高置信度', t: '00:19' },
+    { name: '规划检索', desc: '构造三条互补检索路线（概念/同义/跨领域）。', a: '12 组检索式', b: '3 条路线', t: '00:31' },
+    { name: '检索精读', desc: '召回候选论文并锁定关键对比段落。', a: '命中 26 篇', b: '精读 11 篇', t: '01:42' },
+    { name: '核验证据', desc: '交叉核对证据充分性；P2 触发第 2 轮补检。', a: '补检第 2 轮', b: '3/4 已闭环', t: '进行中' },
+    { name: '生成报告', desc: '汇总裁定理由、缺失基线与可导出交付件。', a: 'JSON + MD', b: '待写入', t: '等待中' },
+  ];
+
+  const claims = [
+    { id: 'P1', status: 'novel', badge: '新颖', title: '跨页图表与正文段落的双向细粒度注意力对齐机制',
+      summary: '无需显式 OCR 坐标监督，利用双流交叉注意力实现跨页图表与正文引用对齐。',
+      reason: '检索到的 5 篇文献均依赖版面框坐标或单向匹配，未见无监督双向注意力跨页对齐方案。',
+      src: [{ name: 'LayoutLLM (arXiv:2404.05225)', quote: '依赖预设边界框坐标序列作为位置编码输入。' }] },
+    { id: 'P2', status: 'partial', badge: '部分新颖', title: '基于局部版面密度自适应的动态分块检索策略',
+      summary: '根据页面元素密度动态调整切分粒度，减少公式与表格截断。',
+      reason: '动态分块已有报道，但与公式密度阈值耦合用于查新尚属首次。',
+      src: [{ name: 'Scientific PDF Retrieval (ACL 2024)', quote: '未引入数学公式密度指标作为动态合并判据。' }] },
+    { id: 'P3', status: 'not_novel', badge: '不新颖', title: 'BM25 与稠密向量的两阶段混合重排召回',
+      summary: '先初筛召回再交叉编码器精排。',
+      reason: '属于信息检索领域成熟通用基线流程，无实质结构差异。',
+      src: [{ name: 'BEIR / ColBERTv2 (SIGIR 2022)', quote: '标准两阶段混合检索基线。' }] },
+    { id: 'P4', status: 'incomplete', badge: '预算耗尽', title: '低资源学科文献的跨语种术语零样本迁移',
+      summary: '无平行语料下的中英文术语对齐检索。',
+      reason: '补充检索第 2 轮触发单点 Token 预算上限，暂不作新颖性裁定。',
+      src: [{ name: 'Cross-Lingual SciBERT', quote: '已命中候选文献，待提升预算后复核。' }] }
+  ];
+
+  function updateTag() {
+    document.body.dataset.style = curStyle;
+    document.body.dataset.palette = curPalette;
+    document.getElementById('style-tag').textContent = `${curStyle.toUpperCase()} · ${curPalette === 'default' ? 'DEFAULT' : 'LILAC MOON'}`;
+    renderOrch();
+  }
+
+  document.querySelectorAll('[data-set-style]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-set-style]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curStyle = btn.dataset.setStyle;
+      updateTag();
+    });
+  });
+  document.querySelectorAll('[data-set-palette]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-set-palette]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curPalette = btn.dataset.setPalette;
+      updateTag();
+    });
+  });
+
+  function setView(v) {
+    curView = v;
+    document.querySelectorAll('.view').forEach((el, i) => el.classList.toggle('active', i === v));
+    document.querySelectorAll('.nav-pill').forEach((el, i) => el.classList.toggle('active', i === v));
+  }
+
+  function advanceStage() {
+    if (activeStage >= 5) { setView(2); return; }
+    activeStage++; inspectStage = activeStage; renderOrch();
+  }
+
+  let hoveredStage = null;
+  let appleDeckMounted = false;
+
+  let globalWheelBound = false;
+  let dragFloatOffset = 0;
+  let isDragging = false;
+
+  function applyCardTransforms() {
+    const ws = document.getElementById('wheel-stage');
+    if (!ws) return;
+
+    Array.from(ws.children).forEach((card, i) => {
+      const off = i - (inspectStage + dragFloatOffset);
+      const abs = Math.abs(off);
+      const isCenter = Math.abs(off) < 0.35;
+
+      const tx = off * 255;
+      const ty = Math.pow(abs, 1.35) * 14;
+      const tz = -abs * 125;
+      const ry = Math.max(-30, Math.min(30, -off * 14));
+      const rz = off * 3.2;
+      const sc = Math.max(0.76, 1 - abs * 0.11);
+      const op = abs > 1 ? Math.max(0.12, 0.55 - (abs - 1) * 0.28) : 1 - abs * 0.18;
+      const blur = isCenter ? 0 : Math.min(2.2, abs * 1.15);
+      const z = 50 - Math.round(abs * 10);
+
+      card.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+      card.style.opacity = String(op);
+      card.style.filter = blur < 0.05 ? 'none' : `blur(${blur.toFixed(2)}px)`;
+      card.style.zIndex = String(z);
+      card.classList.toggle('center', isCenter);
+
+      const st = card.querySelector('.card-state');
+      if (st) st.textContent = i < activeStage ? '✓ 已完成' : i === activeStage ? '● 运行中' : '等待中';
+    });
+
+    const dots = document.getElementById('scrubber-dots');
+    if (dots) {
+      Array.from(dots.children).forEach((d, i) => d.classList.toggle('active', i === inspectStage));
+    }
+  }
+
+  function updateAppleWheel() {
+    const satRow = document.getElementById('sat-row');
+    if (satRow) {
+      satRow.innerHTML = activeStage >= 1 ? claims.map(c => `
+        <button class="sat-pill elevated" onclick="setView(2);activeClaim='${c.id}';renderReport()">
+          <span class="sat-id">${c.id}</span>
+          <span>${c.title.slice(0, 12)}…</span>
+          <span class="badge ${activeStage >= 5 ? c.status : 'partial'}">${activeStage >= 5 ? c.badge : '核验中'}</span>
+        </button>`).join('') : '<span style="font-size:12px;color:var(--ink-muted)">阶段 02 后查新点卫星将在此浮现…</span>';
+    }
+    applyCardTransforms();
+  }
+
+  function renderOrch() {
+    const box = document.getElementById('orch-body');
+    if (curStyle === 'google') {
+      appleDeckMounted = false;
+      const s = stages[inspectStage];
+      box.innerHTML = `
+        <div class="g-rail">
+          ${stages.map((st, i) => `
+            <button class="g-node ${i === inspectStage ? 'active' : ''}" onclick="inspectStage=${i};renderOrch()">
+              <small>0${i+1} ${i < activeStage ? '✓' : i === activeStage ? '●' : ''}</small>
+              <strong>${st.name}</strong>
+            </button>`).join('')}
+        </div>
+        <div class="g-lens">
+          <div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--info);margin-bottom:6px">STAGE 0${inspectStage+1}</div>
+            <h3 style="margin:0 0 8px;font-size:18px;font-weight:500">${s.name}</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-sub);line-height:1.65">${s.desc}</p>
+          </div>
+          <div style="background:var(--surface);border-radius:14px;padding:14px 16px;display:grid;gap:8px;font-size:13px">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-muted)">产出</span><strong>${s.a}</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-muted)">状态</span><strong>${s.b}</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-muted)">耗时</span><strong>${s.t}</strong></div>
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (appleDeckMounted && document.getElementById('wheel-stage')) {
+      updateAppleWheel();
+      return;
+    }
+    appleDeckMounted = true;
+    box.innerHTML = `
+      <div class="sat-row" id="sat-row"></div>
+      <div class="wheel-stage" id="wheel-stage">
+        ${stages.map((st, i) => `
+          <article class="wheel-card" data-idx="${i}">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--info)">
+                <span>STAGE 0${i+1}</span>
+                <span class="card-state"></span>
+              </div>
+              <h3 style="margin:12px 0 8px;font-size:18px;font-weight:600;letter-spacing:-0.02em">${st.name}</h3>
+              <p style="margin:0;font-size:12.5px;color:var(--ink-sub);line-height:1.55">${st.desc}</p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,0.45);padding:10px 12px;border-radius:14px;font-size:11.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.75)">
+              <div><span style="color:var(--ink-muted);display:block">产出</span><strong>${st.a}</strong></div>
+              <div><span style="color:var(--ink-muted);display:block">耗时</span><strong>${st.t}</strong></div>
+            </div>
+          </article>`).join('')}
+      </div>
+      <div class="scrubber-dots" id="scrubber-dots">
+        ${stages.map((_, i) => `<button class="s-dot" aria-label="阶段 ${i+1}"></button>`).join('')}
+      </div>
+      <div class="wheel-hint">点击任意侧牌居中 · 按住左右拖拽（支持轻甩惯性）· 页面内滚轮切牌</div>`;
+
+    const ws = document.getElementById('wheel-stage');
+    const dots = document.getElementById('scrubber-dots');
+    Array.from(dots.children).forEach((d, i) => {
+      d.addEventListener('click', () => {
+        inspectStage = i;
+        applyCardTransforms();
+      });
+    });
+
+    // 成熟方案：6px 阈值隔离 Drag 与 Click，拖拽才屏蔽子卡片事件，点击永远有效
+    let downX = null, lastX = 0, lastT = 0, velocity = 0;
+
+    ws.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      downX = e.clientX;
+      lastX = e.clientX;
+      lastT = performance.now();
+      velocity = 0;
+      isDragging = false;
+      dragFloatOffset = 0;
+    });
+
+    window.addEventListener('pointermove', e => {
+      if (downX === null) return;
+      const dx = e.clientX - downX;
+      if (!isDragging && Math.abs(dx) > 6) {
+        isDragging = true;
+        ws.classList.add('grabbing');
+      }
+      if (!isDragging) return;
+
+      const now = performance.now();
+      const dt = Math.max(8, now - lastT);
+      velocity = (e.clientX - lastX) / dt; // px/ms
+      lastX = e.clientX;
+      lastT = now;
+
+      const minOff = -inspectStage - 0.3;
+      const maxOff = (stages.length - 1 - inspectStage) + 0.3;
+      dragFloatOffset = Math.max(minOff, Math.min(maxOff, -dx / 255));
+      applyCardTransforms();
+    });
+
+    const endPointer = () => {
+      if (downX === null) return;
+      if (isDragging) {
+        ws.classList.remove('grabbing');
+        // 结合松手瞬时速度做轻量惯性甩牌
+        const momentum = Math.max(-1.2, Math.min(1.2, -velocity * 0.45));
+        inspectStage = Math.max(0, Math.min(stages.length - 1, Math.round(inspectStage + dragFloatOffset + momentum)));
+        dragFloatOffset = 0;
+        isDragging = false;
+        applyCardTransforms();
+      }
+      downX = null;
+    };
+    window.addEventListener('pointerup', endPointer);
+    window.addEventListener('pointercancel', endPointer);
+
+    Array.from(ws.children).forEach((card, i) => {
+      card.addEventListener('click', () => {
+        if (isDragging) return;
+        inspectStage = i;
+        applyCardTransforms();
+      });
+    });
+
+    if (!globalWheelBound) {
+      globalWheelBound = true;
+      window.addEventListener('wheel', e => {
+        if (curView !== 1 || curStyle !== 'apple' || isDragging) return;
+        e.preventDefault();
+        const d = e.deltaY || e.deltaX;
+        if (Math.abs(d) < 10 || wheelLock) return;
+        wheelLock = true;
+        inspectStage = Math.max(0, Math.min(stages.length - 1, inspectStage + (d > 0 ? 1 : -1)));
+        applyCardTransforms();
+        setTimeout(() => { wheelLock = false; }, 450);
+      }, { passive: false });
+    }
+
+    updateAppleWheel();
+  }
+
+  function renderReport() {
+    document.getElementById('claims-col').innerHTML = claims.map(c => `
+      <button class="claim-card ${c.id === activeClaim ? 'active' : ''}" onclick="activeClaim='${c.id}';renderReport()">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--ink-muted)">${c.id}</span>
+          <span class="badge ${c.status}">${c.badge}</span>
+        </div>
+        <div style="font-size:15px;font-weight:500;margin-bottom:4px">${c.title}</div>
+        <div style="font-size:13px;color:var(--ink-sub);line-height:1.55">${c.summary}</div>
+      </button>
+    `).join('');
+
+    const cur = claims.find(c => c.id === activeClaim);
+    document.getElementById('inspector-col').innerHTML = `
+      <div style="font-family:var(--mono);font-size:11px;color:var(--info);margin-bottom:6px">${cur.id} · EVIDENCE INSPECTOR</div>
+      <h3 style="margin:0 0 12px;font-size:18px;font-weight:500">${cur.title}</h3>
+      <div style="background:var(--bg);padding:14px 16px;border-radius:14px;font-size:13.5px;line-height:1.65;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.03)">
+        ${cur.reason}
+      </div>
+      <div style="font-size:12px;font-weight:600;color:var(--ink-muted);margin-bottom:6px">对比文献</div>
+      ${cur.src.map(s => `<div class="ev-item"><div style="font-size:13px;font-weight:500;margin-bottom:4px">${s.name}</div><div style="font-size:12.5px;color:var(--ink-sub)">${s.quote}</div></div>`).join('')}
+    `;
+  }
+
+  renderOrch();
+  renderReport();
+</script>
+</body>
+</html>

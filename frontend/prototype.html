@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>睿文查新 · Lilac Kinetic Prototype</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F8F7FC;
+    --surface-2: #F1EEF9;
+    --surface-3: #E6E0F5;
+    --ink: #14121D;
+    --ink-sub: #524E63;
+    --ink-muted: #88839B;
+    --outline: rgba(20, 18, 29, 0.08);
+
+    /* 紫色主色系统（保留原有紫色基因 + 高对比度层次） */
+    --purple: #5B3CC4;
+    --purple-vivid: #6D28D9;
+    --purple-glow: #8B5CF6;
+    --lilac: #C7A6FF;
+    --lilac-soft: #EDE7FE;
+    --lilac-wash: rgba(139, 92, 246, 0.12);
+
+    --ok: #0F766E;
+    --ok-bg: #CCFBF1;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --danger: #BE123C;
+    --danger-bg: #FFE4E6;
+
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --font: "Google Sans", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "Google Sans Mono", "JetBrains Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* 极轻动态流光背景（保持简约，只做氛围纵深） */
+  .aurora-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .aurora-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    transition: transform 0.8s var(--spring);
+  }
+  .orb-1 {
+    width: 620px; height: 620px;
+    top: -220px; left: 50%; transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(199, 166, 255, 0.45), rgba(109, 40, 217, 0.08) 60%, transparent 75%);
+    animation: floatOrb 12s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 440px; height: 440px;
+    bottom: -140px; right: -80px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.16), transparent 70%);
+    animation: floatOrb 15s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes floatOrb {
+    from { transform: translate(-50%, 0) scale(1); }
+    to { transform: translate(-48%, 24px) scale(1.06); }
+  }
+
+  /* 顶部：强引导三步导航 + 滑动胶囊指示器 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(20px) saturate(1.4);
+    border-bottom: 1px solid var(--outline);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .brand-name { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand-sub {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--purple);
+    background: var(--lilac-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* 带有滑动高光的引导胶囊 */
+  .stepper-track {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 999px;
+    min-width: 340px;
+  }
+  .stepper-glider {
+    position: absolute;
+    top: 4px; bottom: 4px; left: 4px;
+    width: calc((100% - 8px) / 3);
+    background: var(--bg);
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(91, 60, 196, 0.14);
+    transition: transform 0.45s var(--spring);
+    z-index: 0;
+  }
+  .step-tab {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    color: var(--ink-sub);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: color 0.25s;
+  }
+  .step-tab.active { color: var(--purple); font-weight: 600; }
+  .step-idx {
+    font-family: var(--mono);
+    font-size: 11px;
+    opacity: 0.7;
+  }
+
+  .top-right { display: flex; gap: 8px; align-items: center; }
+  .pill-btn {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--ink-sub);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s var(--spring);
+  }
+  .pill-btn:hover { background: var(--lilac-soft); color: var(--purple); }
+  .kbd {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    background: var(--bg);
+    padding: 1px 6px;
+    border-radius: 6px;
+    color: var(--ink-muted);
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 28px 72px;
+  }
+
+  .stage-view {
+    display: none;
+    animation: stageEnter 0.5s var(--spring);
+  }
+  .stage-view.active { display: block; }
+  @keyframes stageEnter {
+    from { opacity: 0; transform: translateY(16px) scale(0.99); filter: blur(4px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  /* ================= STAGE 1：强引导 + 轨道光环上传门户 ================= */
+  .portal-wrap {
+    min-height: calc(100vh - 150px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 24px 0;
+  }
+
+  /* 居中旋转轨道光环（华丽但不凌乱） */
+  .orbital-halo {
+    position: absolute;
+    width: 540px;
+    height: 540px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -54%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+  }
+  .orbital-ring {
+    transform-origin: center;
+    animation: spinSlow 36s linear infinite;
+  }
+  .orbital-ring-rev {
+    transform-origin: center;
+    animation: spinSlow 24s linear infinite reverse;
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .portal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .guide-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--lilac-soft);
+    color: var(--purple);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .dot-live {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--purple-vivid);
+    box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.5);
+    animation: pulsePurple 2s infinite;
+  }
+  @keyframes pulsePurple {
+    0% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.45); }
+    70% { box-shadow: 0 0 0 9px rgba(109, 40, 217, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); }
+  }
+
+  .portal-h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    margin: 0 0 14px;
+    background: linear-gradient(125deg, #14121D 30%, #5B3CC4 75%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .portal-sub {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink-sub);
+    margin: 0 0 32px;
+    max-width: 540px;
+  }
+
+  /* 玻璃拟态悬浮胶囊 */
+  .omni-capsule {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    border-radius: 28px;
+    padding: 12px 14px 12px 22px;
+    border: 1px solid rgba(91, 60, 196, 0.16);
+    box-shadow:
+      0 4px 12px rgba(20, 18, 29, 0.04),
+      0 20px 50px rgba(91, 60, 196, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.35s var(--spring);
+  }
+  .omni-capsule:hover, .omni-capsule.drag {
+    transform: translateY(-3px) scale(1.008);
+    border-color: var(--purple-glow);
+    box-shadow:
+      0 8px 20px rgba(20, 18, 29, 0.05),
+      0 26px 60px rgba(109, 40, 217, 0.18);
+  }
+
+  .cap-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    min-width: 0;
+  }
+  .cap-icon {
+    width: 44px; height: 44px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--lilac-soft), #DDD6FE);
+    color: var(--purple);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex: none;
+  }
+  .cap-title {
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cap-meta { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+
+  .cta-purple {
+    border: 0;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--purple-vivid) 100%);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex: none;
+    box-shadow: 0 6px 20px rgba(91, 60, 196, 0.28);
+    transition: all 0.28s var(--spring);
+  }
+  .cta-purple:hover {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 10px 28px rgba(109, 40, 217, 0.38);
+  }
+
+  /* 三步清晰指引条 */
+  .guide-steps {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+  .guide-card {
+    background: rgba(248, 247, 252, 0.8);
+    border: 1px solid var(--outline);
+    border-radius: 16px;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  .guide-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--purple);
+    margin-bottom: 4px;
+  }
+  .guide-label { font-size: 13px; font-weight: 500; }
+  .guide-hint { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+  .sample-bar {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* ================= STAGE 2：多智能体 3D 卡牌环绕切牌 ================= */
+  .orch-wrap {
+    max-width: 1040px;
+    margin: 10px auto 0;
+  }
+  .orch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 12px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .orch-title { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 4px 0 0; }
+
+  /* 3D 环绕切牌舞台 */
+  .deck-stage {
+    position: relative;
+    height: 390px;
+    perspective: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 6px 0 10px;
+    user-select: none;
+  }
+  /* 中心底部淡淡的紫色光晕底座 */
+  .deck-stage::before {
+    content: "";
+    position: absolute;
+    width: 460px;
+    height: 120px;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(109, 40, 217, 0.14), transparent 70%);
+    pointer-events: none;
+  }
+
+  .deck-card {
+    position: absolute;
+    width: min(440px, 84vw);
+    height: 310px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--outline);
+    border-radius: 24px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition:
+      transform 0.62s var(--spring),
+      opacity 0.45s ease,
+      box-shadow 0.45s var(--spring),
+      border-color 0.35s ease;
+    box-shadow: 0 12px 32px rgba(20, 18, 29, 0.06);
+  }
+  .deck-card.is-center {
+    cursor: default;
+    border-color: rgba(91, 60, 196, 0.35);
+    box-shadow:
+      0 18px 50px rgba(91, 60, 196, 0.16),
+      0 2px 10px rgba(20, 18, 29, 0.04);
+  }
+  .deck-card.is-center::after {
+    content: "";
+    position: absolute;
+    left: 24px; right: 24px; bottom: 0; height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--purple-vivid), var(--lilac), transparent);
+    animation: sweep 1.6s infinite linear;
+  }
+  @keyframes sweep {
+    from { opacity: 0.45; transform: scaleX(0.6); }
+    50% { opacity: 1; transform: scaleX(1); }
+    to { opacity: 0.45; transform: scaleX(0.6); }
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--purple);
+    background: var(--lilac-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .card-state {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .deck-card.is-center .card-state { color: var(--purple); font-weight: 600; }
+
+  .card-title {
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 14px 0 8px;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-sub);
+    margin: 0;
+  }
+
+  .card-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 14px;
+  }
+  .cm-item span {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+  .cm-item strong {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+
+  /* 底部小圆点轨道 + 切牌按钮 */
+  .deck-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .deck-arrow {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--outline);
+    background: var(--bg);
+    color: var(--ink-sub);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.2s var(--spring);
+  }
+  .deck-arrow:hover { border-color: var(--purple); color: var(--purple); transform: scale(1.06); }
+  .deck-dots { display: flex; gap: 6px; }
+  .deck-dot {
+    width: 8px; height: 8px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--surface-3);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s var(--spring);
+  }
+  .deck-dot.active { width: 24px; background: var(--purple); }
+
+  .approval-pop {
+    margin-top: 10px;
+    background: var(--danger-bg);
+    color: #881337;
+    border-radius: 18px;
+    padding: 16px 20px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: stageEnter 0.3s var(--spring);
+  }
+  .approval-pop.show { display: flex; }
+
+  .orch-footer {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ================= STAGE 3：丝滑证据工作空间 ================= */
+  .report-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--outline);
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .report-h1 { font-size: clamp(22px, 2.5vw, 28px); font-weight: 500; margin: 4px 0 0; letter-spacing: -0.02em; }
+  .filter-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .f-chip {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--ink-sub);
+    font-family: inherit;
+    font-size: 12.5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s var(--spring);
+  }
+  .f-chip.active { background: var(--purple); color: #fff; }
+
+  .split-reader {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .claim-list { display: grid; gap: 10px; }
+  .claim-item {
+    border: 0;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.28s var(--spring);
+  }
+  .claim-item:hover { background: var(--surface-2); transform: translateX(4px); }
+  .claim-item.active {
+    background: var(--bg);
+    box-shadow:
+      inset 0 0 0 1.5px var(--purple),
+      0 12px 32px rgba(91, 60, 196, 0.12);
+  }
+
+  .c-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .c-id { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); }
+  .v-badge { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .v-badge.novel { background: var(--ok-bg); color: var(--ok); }
+  .v-badge.partial { background: var(--lilac-soft); color: var(--purple); }
+  .v-badge.not_novel { background: var(--danger-bg); color: var(--danger); }
+  .v-badge.incomplete { background: var(--warn-bg); color: var(--warn); }
+
+  .c-title { font-size: 15.5px; font-weight: 500; line-height: 1.45; margin: 0 0 6px; }
+  .c-sum { font-size: 13px; line-height: 1.6; color: var(--ink-sub); margin: 0; }
+
+  .inspector-card {
+    position: sticky;
+    top: 82px;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 24px;
+    padding: 26px 28px;
+    animation: inspSwap 0.32s var(--spring);
+  }
+  @keyframes inspSwap {
+    from { opacity: 0.4; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .insp-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--purple); margin-bottom: 8px; }
+  .insp-title { font-size: 19px; font-weight: 500; line-height: 1.4; margin: 0 0 14px; }
+  .insp-reason {
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    border-left: 3px solid var(--lilac);
+  }
+  .insp-label { font-size: 12px; font-weight: 600; color: var(--ink-muted); margin: 0 0 10px; }
+  .ev-box {
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border: 1px solid var(--outline);
+    transition: all 0.2s var(--spring);
+  }
+  .ev-box:hover { border-color: var(--lilac); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(91, 60, 196, 0.08); }
+  .ev-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+  .ev-ref { font-family: var(--mono); font-size: 11px; color: var(--purple); flex: none; }
+  .ev-text { font-size: 12.5px; line-height: 1.6; color: var(--ink-sub); margin: 0; }
+
+  /* ⌘K 命令面板 */
+  .cmd-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(20, 18, 29, 0.24);
+    backdrop-filter: blur(8px);
+    display: none; align-items: flex-start; justify-content: center; padding-top: 14vh;
+  }
+  .cmd-backdrop.open { display: flex; }
+  .cmd-box {
+    width: min(520px, 92vw); background: var(--bg);
+    border-radius: 18px; box-shadow: 0 24px 64px rgba(20, 18, 29, 0.2); overflow: hidden;
+  }
+  .cmd-input {
+    width: 100%; border: 0; outline: 0; padding: 16px 20px; font-size: 14.5px; font-family: inherit;
+    border-bottom: 1px solid var(--outline);
+  }
+  .cmd-list { padding: 8px; display: grid; gap: 2px; }
+  .cmd-item {
+    border: 0; background: transparent; text-align: left; padding: 10px 14px; border-radius: 10px;
+    font-family: inherit; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between;
+  }
+  .cmd-item:hover { background: var(--lilac-soft); color: var(--purple); }
+
+  @media (max-width: 900px) {
+    .stepper-track { display: none; }
+    .guide-steps { grid-template-columns: 1fr; }
+    .topo-nodes { grid-template-columns: repeat(2, 1fr); }
+    .telemetry-panel, .split-reader { grid-template-columns: 1fr; }
+    .inspector-card { position: static; }
+  }
+
+  /* ================= 查新点卫星冒泡（围绕中央舞台悬浮） ================= */
+  .satellite-field {
+    position: relative;
+  }
+  .sat-orbit {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+    min-height: 44px;
+  }
+  .sat-bubble {
+    border: 1px solid rgba(91, 60, 196, 0.18);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border-radius: 999px;
+    padding: 7px 14px 7px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--ink);
+    box-shadow: 0 8px 22px rgba(91, 60, 196, 0.09);
+    transition: all 0.3s var(--spring);
+    animation: satPop 0.55s var(--spring) backwards, satBob 4.5s ease-in-out infinite;
+  }
+  .sat-bubble:nth-child(2) { animation-delay: 0.08s, -1.2s; }
+  .sat-bubble:nth-child(3) { animation-delay: 0.16s, -2.5s; }
+  .sat-bubble:nth-child(4) { animation-delay: 0.24s, -3.6s; }
+  .sat-bubble:hover {
+    transform: translateY(-4px) scale(1.04);
+    border-color: var(--purple);
+    box-shadow: 0 12px 28px rgba(109, 40, 217, 0.18);
+  }
+  @keyframes satPop {
+    0% { opacity: 0; transform: scale(0.5) translateY(16px); }
+    70% { opacity: 1; transform: scale(1.08) translateY(-3px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes satBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .sat-id {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--lilac-soft);
+    color: var(--purple);
+    flex: none;
+  }
+  .sat-title {
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+  }
+  .sat-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .sat-tag.scanning { background: var(--lilac-soft); color: var(--purple); }
+  .sat-tag.novel { background: var(--ok-bg); color: var(--ok); }
+  .sat-tag.partial { background: var(--lilac-soft); color: var(--purple); }
+  .sat-tag.not_novel { background: var(--danger-bg); color: var(--danger); }
+  .sat-tag.incomplete { background: var(--warn-bg); color: var(--warn); }
+
+</style>
+
+</head>
+<body>
+
+<div class="aurora-bg">
+  <div class="aurora-orb orb-1" id="orb1"></div>
+  <div class="aurora-orb orb-2" id="orb2"></div>
+</div>
+
+<header class="topbar">
+  <div class="brand" onclick="goStage(0)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="4" y="5" width="12" height="15" rx="3" fill="#EDE7FE"/>
+      <rect x="8" y="3.5" width="12" height="15" rx="3" stroke="#5B3CC4" stroke-width="1.6" fill="#FFFFFF"/>
+      <path d="M11 8.5H17M11 11.5H15.5" stroke="#14121D" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">睿文查新</span>
+    <span class="brand-sub">LILAC KINETIC</span>
+  </div>
+
+  <!-- 强引导三步滑动胶囊 -->
+  <nav class="stepper-track" aria-label="流程引导">
+    <div class="stepper-glider" id="glider"></div>
+    <button class="step-tab active" onclick="goStage(0)"><span class="step-idx">01</span> 发起查新</button>
+    <button class="step-tab" onclick="goStage(1)"><span class="step-idx">02</span> 智能体推演</button>
+    <button class="step-tab" onclick="goStage(2)"><span class="step-idx">03</span> 证据报告</button>
+  </nav>
+
+  <div class="top-right">
+    <button class="pill-btn" onclick="toggleCmd(true)"><span>快捷跳转</span><span class="kbd">⌘K</span></button>
+  </div>
+</header>
+
+<main>
+  <!-- STAGE 1：强引导 + 轨道光环门户 -->
+  <section class="stage-view active" id="stage-0">
+    <div class="portal-wrap">
+      <!-- 精致动态轨道 SVG -->
+      <svg class="orbital-halo" viewBox="0 0 540 540" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C7A6FF" stop-opacity="0.7"/>
+            <stop offset="50%" stop-color="#5B3CC4" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#C7A6FF" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <circle class="orbital-ring" cx="270" cy="270" r="240" fill="none" stroke="url(#ringGrad)" stroke-width="1.2" stroke-dasharray="180 60 40 60"/>
+        <circle class="orbital-ring-rev" cx="270" cy="270" r="196" fill="none" stroke="rgba(199,166,255,0.45)" stroke-width="1" stroke-dasharray="10 14"/>
+      </svg>
+
+      <div class="portal-content">
+        <div class="guide-pill"><span class="dot-live"></span>第一步 · 上传论文原文即可开始</div>
+        <h1 class="portal-h1">让创新核验，<br>如精密仪器般清晰可见。</h1>
+        <p class="portal-sub">
+          传入一篇学术论文 PDF，多智能体将自动完成查新点拆解、三路文献检索与跨源证据核验，最终交付可交互溯源的结构化结论。
+        </p>
+
+        <div class="omni-capsule" id="omni-capsule">
+          <input type="file" id="file-input" accept=".pdf,application/pdf" hidden>
+          <div class="cap-left">
+            <div class="cap-icon">↑</div>
+            <div style="min-width:0">
+              <div class="cap-title" id="cap-title">拖入论文 PDF，或点击选择本地文件</div>
+              <div class="cap-meta" id="cap-meta">仅支持单篇 PDF · 最大 30 MB · 提交前保留在本地</div>
+            </div>
+          </div>
+          <button class="cta-purple" id="start-btn">开始查新 →</button>
+        </div>
+
+        <div class="sample-bar">
+          <button class="pill-btn" onclick="pickAndGo('MF2033k6lC.pdf', '2.4 MB')">试运行：MF2033k6lC.pdf</button>
+          <button class="pill-btn" onclick="pickAndGo('Attention-UNet.pdf', '4.1 MB')">试运行：Attention-UNet.pdf</button>
+          <button class="pill-btn" onclick="goStage(2)">直接查看完整报告示例 →</button>
+        </div>
+
+        <div class="guide-steps">
+          <div class="guide-card">
+            <div class="guide-num">01 / EXTRACT</div>
+            <div class="guide-label">自动拆解创新点</div>
+            <div class="guide-hint">定位核心技术声称与边界</div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-num">02 / RETRIEVE</div>
+            <div class="guide-label">三路并行查重</div>
+            <div class="guide-hint">概念 / 关键词 / 跨领域检索</div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-num">03 / VERIFY</div>
+            <div class="guide-label">证据链交互裁定</div>
+            <div class="guide-hint">支持导出 Markdown 与 PDF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2：多智能体 3D 卡牌环绕切牌 -->
+  <section class="stage-view" id="stage-1">
+    <div class="orch-wrap">
+      <div class="orch-header">
+        <div>
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--purple)">STEP 02 · MULTI-AGENT ORCHESTRATION</span>
+          <h2 class="orch-title" id="orch-doc">MF2033k6lC.pdf</h2>
+        </div>
+        <div class="guide-pill" style="margin:0" id="orch-pill"><span class="dot-live"></span><span>第 5 / 6 阶段 · 核验文献证据</span></div>
+      </div>
+
+      <div class="sat-orbit" id="sat-orbit" aria-label="已提取查新点卫星冒泡"></div>
+
+      <div class="deck-stage" id="deck-stage"></div>
+
+      <div class="deck-nav">
+        <button class="deck-arrow" onclick="shiftCard(-1)" aria-label="上一阶段">←</button>
+        <div class="deck-dots" id="deck-dots"></div>
+        <button class="deck-arrow" onclick="shiftCard(1)" aria-label="下一阶段">→</button>
+      </div>
+
+      <div class="approval-pop" id="approval-pop">
+        <div>
+          <strong>等待模型切换确认</strong>
+          <span style="font-size:13px;margin-left:8px">主模型配额即将耗尽，是否允许切换至 DeepSeek-V3 继续剩余核验？</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="cta-purple" onclick="toggleApproval(false)">允许切换</button>
+          <button class="pill-btn" onclick="toggleApproval(false)">拒绝并中断</button>
+        </div>
+      </div>
+
+      <div class="orch-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="pill-btn" onclick="nextNode()">推进并切牌 →</button>
+          <button class="pill-btn" onclick="toggleApproval(true)">模拟“模型切换确认”</button>
+        </div>
+        <button class="cta-purple" onclick="goStage(2)">查看结构化证据报告 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 3：结构化证据工作空间 -->
+  <section class="stage-view" id="stage-2">
+    <div class="report-bar">
+      <div>
+        <span style="font-family:var(--mono);font-size:11.5px;color:var(--purple)">STEP 03 · STRUCTURED NOVELTY REPORT</span>
+        <h1 class="report-h1">面向多模态科学文献的层次化证据对齐方法</h1>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="filter-group" id="filter-group">
+          <button class="f-chip active" data-filter="all">全部 (4)</button>
+          <button class="f-chip" data-filter="novel">新颖 (1)</button>
+          <button class="f-chip" data-filter="partial">部分新颖 (1)</button>
+          <button class="f-chip" data-filter="not_novel">不新颖 / 未完成 (2)</button>
+        </div>
+        <button class="pill-btn" onclick="alert('导出 Markdown')">↓ MD</button>
+        <button class="pill-btn" onclick="alert('导出 PDF')">↓ PDF</button>
+      </div>
+    </div>
+
+    <div class="split-reader">
+      <div class="claim-list" id="claim-list"></div>
+      <aside class="inspector-card" id="inspector-card"></aside>
+    </div>
+  </section>
+</main>
+
+
+<!-- ⌘K 命令面板 -->
+<div class="cmd-backdrop" id="cmd-backdrop" onclick="if(event.target===this)toggleCmd(false)">
+  <div class="cmd-box">
+    <input class="cmd-input" id="cmd-input" placeholder="输入阶段或查新点编号（如 P1 / 推演 / 报告）…" oninput="renderCmd(this.value)">
+    <div class="cmd-list" id="cmd-list"></div>
+  </div>
+</div>
+
+<script>
+  // 随鼠标轻柔偏移的紫色极光
+  const orb1 = document.getElementById('orb1');
+  window.addEventListener('pointermove', e => {
+    const dx = (e.clientX / window.innerWidth - 0.5) * 30;
+    const dy = (e.clientY / window.innerHeight - 0.5) * 20;
+    orb1.style.transform = `translate(calc(-50% + ${dx}px), ${dy}px)`;
+  }, { passive: true });
+
+  let currentStageView = 0;
+  function goStage(idx) {
+    currentStageView = idx;
+    document.querySelectorAll('.stage-view').forEach((v, i) => v.classList.toggle('active', i === idx));
+    document.querySelectorAll('.step-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    document.getElementById('glider').style.transform = `translateX(${idx * 100}%)`;
+  }
+
+  // Stage 1 上传与引导
+  const capsule = document.getElementById('omni-capsule');
+  const fileInput = document.getElementById('file-input');
+  function setSample(name, size) {
+    document.getElementById('cap-title').textContent = name;
+    document.getElementById('cap-meta').textContent = `PDF · ${size} · 已就绪`;
+    document.getElementById('orch-doc').textContent = name;
+  }
+  function pickAndGo(name, size) { setSample(name, size); goStage(1); }
+
+  capsule.addEventListener('click', e => { if (e.target.id !== 'start-btn') fileInput.click(); });
+  capsule.addEventListener('dragover', e => { e.preventDefault(); capsule.classList.add('drag'); });
+  capsule.addEventListener('dragleave', () => capsule.classList.remove('drag'));
+  capsule.addEventListener('drop', e => {
+    e.preventDefault(); capsule.classList.remove('drag');
+    const f = e.dataTransfer.files[0];
+    if (f) setSample(f.name, (f.size / 1048576).toFixed(2) + ' MB');
+  });
+  fileInput.addEventListener('change', () => {
+    const f = fileInput.files[0];
+    if (f) setSample(f.name, (f.size / 1048576).toFixed(2) + ' MB');
+  });
+  document.getElementById('start-btn').addEventListener('click', () => goStage(1));
+
+  // Stage 2：3D 环绕切牌逻辑
+  const topoStages = [
+    { name: '解析论文', desc: '提取 PDF 章节树、公式块、图表标题与参考文献列表，建立文档结构索引。', a: '14 节正文', b: '38 条引文', t: '00:08' },
+    { name: '提取查新点', desc: '将作者声称的技术贡献拆解为彼此独立、可证伪的核验单元。', a: '4 个查新点', b: '置信度高', t: '00:19' },
+    { name: '规划检索', desc: '为每个查新点构造三条互补检索路线（核心概念 / 同义扩展 / 跨领域）。', a: '12 组检索式', b: '3 条路线', t: '00:31' },
+    { name: '检索与精读', desc: '在 arXiv 与外部文献库召回候选论文，并锁定关键对比段落与方法差异。', a: '命中 26 篇', b: '精读 11 篇', t: '01:42' },
+    { name: '核验证据', desc: '交叉核对证据充分性；P2 触发第 2 轮补充检索以确认边界条件。', a: '补检第 2 轮', b: '3/4 已闭环', t: '进行中' },
+    { name: '生成报告', desc: '汇总结构化裁定、缺失基线与引用问题，生成可交互审阅与导出交付件。', a: 'JSON + MD', b: '待最终写入', t: '等待中' },
+  ];
+  let activeNode = 4, inspectNode = 4;
+
+  function renderTopology() {
+    const stageEl = document.getElementById('deck-stage');
+    if (!stageEl.children.length) {
+      stageEl.innerHTML = topoStages.map((s, i) => `
+        <article class="deck-card" data-idx="${i}" onclick="inspectNode=${i};renderTopology()">
+          <div>
+            <div class="card-top">
+              <span class="card-num">STAGE 0${i + 1}</span>
+              <span class="card-state" id="cstate-${i}"></span>
+            </div>
+            <h3 class="card-title">${s.name}</h3>
+            <p class="card-desc">${s.desc}</p>
+          </div>
+          <div class="card-metrics">
+            <div class="cm-item"><span>阶段产出</span><strong>${s.a}</strong></div>
+            <div class="cm-item"><span>状态细节</span><strong>${s.b}</strong></div>
+            <div class="cm-item"><span>耗时</span><strong>${s.t}</strong></div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    Array.from(stageEl.children).forEach((card, i) => {
+      const offset = i - inspectNode;
+      const abs = Math.abs(offset);
+      const tx = offset * 215;
+      const tz = -abs * 135;
+      const ry = Math.max(-36, Math.min(36, -offset * 16));
+      const scale = Math.max(0.74, 1 - abs * 0.11);
+      const opacity = abs > 2 ? 0.18 : 1 - abs * 0.26;
+
+      card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+      card.style.opacity = String(opacity);
+      card.style.zIndex = String(20 - abs);
+      card.classList.toggle('is-center', offset === 0);
+
+      const st = document.getElementById(`cstate-${i}`);
+      st.textContent = i < activeNode ? '✓ 已完成' : i === activeNode ? '● 运行中' : '等待中';
+    });
+
+    document.getElementById('deck-dots').innerHTML = topoStages.map((_, i) => `
+      <button class="deck-dot ${i === inspectNode ? 'active' : ''}" onclick="inspectNode=${i};renderTopology()" aria-label="第 ${i + 1} 阶段"></button>
+    `).join('');
+
+    renderSatellites();
+    document.getElementById('orch-pill').innerHTML =
+      `<span class="dot-live"></span><span>第 ${activeNode + 1} / 6 阶段 · ${topoStages[activeNode].name}</span>`;
+  }
+
+  function renderSatellites() {
+    const orbit = document.getElementById('sat-orbit');
+    if (activeNode < 1) {
+      orbit.innerHTML = '<span style="font-size:12px;color:var(--ink-muted);padding-top:10px">等待阶段 02 提取出查新点卫星…</span>';
+      return;
+    }
+    orbit.innerHTML = claims.map((c, idx) => {
+      // 每个查新点卫星独立推进状态
+      let tagCls = 'scanning', tagText = '规划检索…';
+      if (activeNode === 2) { tagText = '3路检索中…'; }
+      else if (activeNode === 3) { tagText = idx < 2 ? '精读文献中' : '召回候选中'; }
+      else if (activeNode === 4) {
+        if (idx === 0 || idx === 2) { tagCls = c.status; tagText = c.badge; }
+        else { tagText = idx === 1 ? '补检第2轮' : '核验中…'; }
+      } else if (activeNode >= 5) {
+        tagCls = c.status; tagText = c.badge;
+      }
+      return `
+        <button class="sat-bubble" title="点击直达 ${c.id} 详情" onclick="goStage(2);selectedId='${c.id}';renderReport()">
+          <span class="sat-id">${c.id}</span>
+          <span class="sat-title">${c.title}</span>
+          <span class="sat-tag ${tagCls}">${tagText}</span>
+        </button>`;
+    }).join('');
+  }
+
+  function shiftCard(delta) {
+    inspectNode = (inspectNode + delta + topoStages.length) % topoStages.length;
+    renderTopology();
+  }
+  function nextNode() {
+    if (activeNode >= topoStages.length - 1) { goStage(2); return; }
+    activeNode++; inspectNode = activeNode; renderTopology(); renderSatellites();
+  }
+  function toggleApproval(show) {
+    document.getElementById('approval-pop').classList.toggle('show', show);
+  }
+
+  // Stage 3 结构化报告
+  const claims = [
+    {
+      id: 'P1', status: 'novel', badge: '新颖',
+      title: '跨页图表与正文段落的双向细粒度注意力对齐机制',
+      summary: '无需显式 OCR 坐标监督，利用视觉-语义双流交叉注意力建立跨页图表与正文引用的双向对齐。',
+      reason: '检索到的 5 篇相关文献均依赖版面边界框坐标或单向 Caption 匹配，未见在跨页长文档中以无监督双向注意力实现图表-段落对齐的同类方法。',
+      sources: [
+        { name: 'LayoutLLM: Layout Instruction Tuning', ref: 'arXiv:2404.05225', quote: '依赖预设的边界框坐标序列作为位置编码输入，无法直接处理跨页断行后的无框对齐。' },
+        { name: 'ChartAssistant: Universal Chart Model', ref: 'arXiv:2401.02384', quote: '聚焦单张图表内部的数值解析，不涉及与正文章节段落的双向定位绑定。' }
+      ],
+      gaps: '建议补充 DocOwl-1.5 在跨页数据集上的消融对比。'
+    },
+    {
+      id: 'P2', status: 'partial', badge: '部分新颖',
+      title: '基于局部版面密度自适应的动态分块检索策略',
+      summary: '根据页面元素密度动态调整切分粒度，减少高密度公式与表格区域的上下文截断。',
+      reason: '“按版面结构动态切分”在已有 RAG 文献中已有类似思想；但将其与“公式密度阈值”耦合用于学术查新检索尚未见完整报道。',
+      sources: [
+        { name: 'Chunking Strategies for Scientific PDF Retrieval', ref: 'ACL Findings 2024', quote: '提出基于段落与表格边界的自适应分块，但未引入数学公式密度指标作为动态合并判据。' }
+      ],
+      gaps: '缺少与 MinerU-Chunker (2024) 的直接对比基线。'
+    },
+    {
+      id: 'P3', status: 'not_novel', badge: '不新颖',
+      title: '使用 BM25 与稠密向量的两阶段混合重排召回',
+      summary: '先通过 BM25 与双编码器初筛召回，再送入交叉编码器精排。',
+      reason: '两阶段混合检索与重排范式为信息检索领域成熟通用方案，已有大量公开文献完整覆盖，不构成独立创新点。',
+      sources: [
+        { name: 'BEIR / ColBERTv2 Hybrid Benchmarks', ref: 'SIGIR 2022', quote: 'BM25 + Dense 初筛接 Cross-Encoder Rerank 为标准基线流程，无实质结构差异。' }
+      ],
+      gaps: '无明显缺失基线。'
+    },
+    {
+      id: 'P4', status: 'incomplete', badge: '未完成 · 预算耗尽',
+      title: '低资源学科文献的跨语种术语零样本迁移',
+      summary: '尝试在无双语平行语料条件下完成中英文学科专有名词的对齐检索。',
+      reason: '在补充检索第 2 轮触发单点 Token 预算上限（budget_exhausted），未能完成全部对比文献核验，暂不作新颖性裁定。',
+      sources: [
+        { name: 'Cross-Lingual SciBERT（待复核）', ref: 'budget_exhausted', quote: '已命中 2 篇候选文献但尚未完成精读核验，建议提升单点预算后单独复核。' }
+      ],
+      gaps: '需对 Cross-Lingual SciBERT 补充精读。'
+    }
+  ];
+  let filter = 'all', selectedId = 'P1';
+
+  function filtered() {
+    if (filter === 'all') return claims;
+    if (filter === 'not_novel') return claims.filter(c => c.status === 'not_novel' || c.status === 'incomplete');
+    return claims.filter(c => c.status === filter);
+  }
+
+  function renderReport() {
+    const list = filtered();
+    if (!list.some(c => c.id === selectedId) && list.length) selectedId = list[0].id;
+    document.getElementById('claim-list').innerHTML = list.map(c => `
+      <button class="claim-item ${c.id === selectedId ? 'active' : ''}" onclick="selectedId='${c.id}';renderReport()">
+        <div class="c-head">
+          <span class="c-id">${c.id}</span>
+          <span class="v-badge ${c.status}">${c.badge}</span>
+        </div>
+        <h3 class="c-title">${c.title}</h3>
+        <p class="c-sum">${c.summary}</p>
+      </button>
+    `).join('');
+
+    const cur = claims.find(c => c.id === selectedId);
+    if (!cur) return;
+    const card = document.getElementById('inspector-card');
+    card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+    card.innerHTML = `
+      <div class="insp-eyebrow">${cur.id} · EVIDENCE INSPECTOR</div>
+      <h2 class="insp-title">${cur.title}</h2>
+      <div class="insp-reason">${cur.reason}</div>
+      <div class="insp-label">对比文献与原文摘录</div>
+      ${cur.sources.map(s => `
+        <div class="ev-box">
+          <div class="ev-top"><span>${s.name}</span><span class="ev-ref">${s.ref}</span></div>
+          <p class="ev-text">${s.quote}</p>
+        </div>
+      `).join('')}
+      <div class="insp-label" style="margin-top:14px">缺失基线 / 补充建议</div>
+      <p style="font-size:13px;color:var(--ink-sub);margin:0">${cur.gaps}</p>
+    `;
+  }
+
+  document.querySelectorAll('.f-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.f-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filter = btn.dataset.filter;
+      renderReport();
+    });
+  });
+
+  // ⌘K 命令面板
+  const cmds = [
+    { label: '01 · 回到发起查新', kbd: '1', fn: () => goStage(0) },
+    { label: '02 · 查看智能体推演拓扑', kbd: '2', fn: () => goStage(1) },
+    { label: '03 · 查看结构化证据报告', kbd: '3', fn: () => goStage(2) },
+    ...claims.map(c => ({ label: `定位 ${c.id} · ${c.title}`, kbd: c.badge, fn: () => { goStage(2); selectedId = c.id; renderReport(); } }))
+  ];
+  function toggleCmd(open) {
+    const bd = document.getElementById('cmd-backdrop');
+    bd.classList.toggle('open', open);
+    if (open) {
+      const inp = document.getElementById('cmd-input');
+      inp.value = ''; renderCmd(''); setTimeout(() => inp.focus(), 20);
+    }
+  }
+  function renderCmd(q) {
+    const list = cmds.filter(c => c.label.toLowerCase().includes(q.trim().toLowerCase()));
+    document.getElementById('cmd-list').innerHTML = list.map(c => `
+      <button class="cmd-item"><span>${c.label}</span><span class="kbd">${c.kbd}</span></button>
+    `).join('');
+    document.querySelectorAll('.cmd-item').forEach((el, i) => {
+      el.addEventListener('click', () => { list[i].fn(); toggleCmd(false); });
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault(); toggleCmd(!document.getElementById('cmd-backdrop').classList.contains('open'));
+    } else if (e.key === 'Escape') {
+      toggleCmd(false);
+    } else if (currentStageView === 2 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const list = filtered();
+      const idx = list.findIndex(c => c.id === selectedId);
+      if (idx < 0) return;
+      e.preventDefault();
+      selectedId = list[(idx + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length].id;
+      renderReport();
+    }
+  });
+
+  renderTopology();
+  renderReport();
+</script>
+</body>
+</html>

@@ -103,3 +103,11 @@ API 回报 1,482 输入、111 输出，共 1,593 token。输入含 1,479 个缓�
 配置及状态栏 Mock 回归 66 项通过。77 个文件的 Git 执行位从 `100755` 还原为 `100644`，逐文件核对了内容哈希及导出后权限。[云端回执和用量](rendered-prompt-snapshots/luna-planner-researcher-live.json)
 
 两条路径合计 14,991 token，按短上下文标准费率和固定 1 USD = 7.20 CNY 估算约 ¥0.01513。[OpenAI GPT-6 Luna 定价](https://developers.openai.com/api/docs/models/gpt-6-luna)
+
+## Researcher 单篇成卡状态栏复验
+
+联合受测提交为 `38fc213758fe9a0f8d532c5564dc10309e68485f`。进入逐篇成卡后，`work_scope` 标识当前文献的命名空间与 Work ID，证据区只投影该 Work 的候选和读取状态。原 `scope` 与 `progress.handoff` 仍指向同一运行、查新点、任务、尝试及 Planner 交接的任务和检索计划引用。当前 Work 的路线归属继续由成卡输入中的 `route_context` 提供。探索阶段使用原任务级状态投影。
+
+116 项离线定向回归通过。其中三篇候选夹具覆盖不同 Work 的状态隔离、同篇重试和交接引用解析。以之前 Luna Planner 产出的计划执行两篇合成文献的云端 Researcher 冒烟，共 9 次 OpenAI Luna 请求。两条成卡请求分别只显示各自的 Work 并解析回同一原任务及计划，均返回了引文可绑定原文的证据卡。检索和材料使用固定夹具。[实际请求回执](rendered-prompt-snapshots/luna-researcher-work-scope-live.json)
+
+共 32,098 token，按短上下文费率及 1 USD = 7.20 CNY 估算约 ¥0.03042。[OpenAI GPT-6 Luna 定价](https://developers.openai.com/api/docs/models/gpt-6-luna)

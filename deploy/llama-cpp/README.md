@@ -4,20 +4,26 @@
 
 ## 服务器端
 
-先用 `nvidia-smi` 确认目标 GPU 可用。若端口还由手动启动的实例占用，回到它原来的启动终端按 Ctrl+C。脚本会在所需端口已占用时退出，并仅能停止自己管理的会话。
+在服务器的部署目录执行以下命令。启动前用 `./status.sh` 查看各卡的显存和进程，以及现有实例的模型、GPU、端口、上下文和 API 状态。
 
 ```bash
-./start.sh DEV-9B
 ./status.sh
-tmux capture-pane -pt novelty-llm | tail -50
-./stop.sh
+./start.sh DEV-4B --gpu 1 --port 8000
+./start.sh DEV-9B --gpu 3 --port 8001
+./status.sh
+./status.sh --port 8001
+./stop.sh --port 8001
 ```
 
-默认模型为 `DEV-9B`。切换到 `DEV-4B` 时，先执行 `./stop.sh`，再执行 `./start.sh DEV-4B`。示例使用 GPU 1、端口 8000、单请求并发。DEV-4B 和 DEV-9B 默认都使用 65,536 token，服务的 `/v1/models` 接口也会报告 65,536。可在启动时通过 `CUDA_VISIBLE_DEVICES`、`NOVELTY_LLM_PORT` 和 `NOVELTY_LLM_CONTEXT` 设置 GPU、端口和上下文。变更上下文后要同步客户端 profile。默认关闭思考模式，与基线接口测试一致。日志保存在部署目录的 `logs/llama-server.log`。
+每个实例使用一张 GPU 和独立的端口，可以同时提供服务。示例中的 GPU 编号应按实际可用显卡选择，也可以传 `nvidia-smi -L` 显示的 GPU UUID。服务绑定服务器的回环地址。
+
+直接执行 `./start.sh` 默认选择 DEV-9B、GPU 1 和端口 8000。两种模型的默认上下文均为 65,536 tokens。也可用 `CUDA_VISIBLE_DEVICES`、`NOVELTY_LLM_PORT` 和 `NOVELTY_LLM_CONTEXT` 设置参数。命令行的 GPU 和端口选项优先于环境变量。切换同一端口的配置前，先按端口停止原实例。
+
+端口 8000 使用 `novelty-llm` 会话和 `logs/llama-server.log`。其他新实例的会话名和日志名带端口后缀，例如 `novelty-llm-8001` 和 `logs/llama-server-8001.log`。
 
 ## 本机 WSL
 
-通过自己的 SSH 配置保管登录信息。以下示例使用新机别名 `lab-novelty-2080ti`。隧道窗口保持运行。
+通过自己的 SSH 配置保管登录信息。以下示例使用新机别名 `lab-novelty-2080ti`。隧道窗口保持运行。要同时访问第二个实例，在 SSH 命令中增加 `-L 127.0.0.1:8001:127.0.0.1:8001`，并用 `--base-url http://127.0.0.1:8001/v1` 指定探针地址。
 
 ```bash
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8000:127.0.0.1:8000 lab-novelty-2080ti

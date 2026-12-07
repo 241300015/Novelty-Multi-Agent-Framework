@@ -510,7 +510,7 @@ def build_workflow(
                 workflow_cfg.get("min_final_evidence_cards_per_point", 1)
             ),
             semantic_supplement_sufficient_cards=int(
-                workflow_cfg.get("semantic_supplement_sufficient_cards", 4)
+                workflow_cfg.get("semantic_supplement_sufficient_cards", 3)
             ),
             candidate_limit_per_task=int(
                 retrieval_cfg.get("candidate_limit_per_task", 8)

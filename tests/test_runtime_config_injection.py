@@ -133,3 +133,11 @@ def test_request_allowances_reach_typed_and_legacy_workflow_construction():
         workflow = build_workflow(source)
         assert workflow.config.runtime_debug.max_physical_provider_requests == 48
         assert workflow.config.runtime_debug.provider_request_limits_by_stage == limits
+
+
+def test_default_english_only_task_can_reach_semantic_supplement_cutoff():
+    config = load_application_config(environ={}, profile_path="config/profiles/openai-gpt6-luna.json")
+    workflow = build_workflow(config)
+    assert workflow.services.coordinator.research_languages == ("en",)
+    assert (workflow.config.semantic_supplement_sufficient_cards
+            == workflow.services.task_researcher.config.max_cards_per_task == 3)

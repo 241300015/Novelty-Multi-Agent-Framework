@@ -14,7 +14,7 @@ from ..schemas.failures import (FailureCode as C, FailureScope, RecoveryAction a
 
 def plan_recovery(*, paper_id, run_id, points, results, reviews, insufficient,
                   round_number, max_rounds, provider_order=(), history=(), current_task_keys=None,
-                  valid_card_counts=None, semantic_supplement_sufficient_cards=4):
+                  valid_card_counts=None, semantic_supplement_sufficient_cards=3):
     """Return RESEARCH_GAP / REPLAN_QUERY, or STOP when continuation is blocked.
 
     provider_order and history remain accepted for caller compatibility only.

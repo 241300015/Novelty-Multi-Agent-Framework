@@ -89,7 +89,7 @@ class NoveltyWorkflowConfig:
     max_rounds: int = 2
     max_concurrency: int = 4
     min_final_evidence_cards_per_point: int = 1
-    semantic_supplement_sufficient_cards: int = 4
+    semantic_supplement_sufficient_cards: int = 3
     candidate_limit_per_task: int = 8
     recovery_provider_order: tuple[str, ...] = ()
     metadata_verification_enabled: bool = True

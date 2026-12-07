@@ -36,13 +36,13 @@ class CoordinatorWorkSpec:
 COORDINATOR_WORK_SPECS = MappingProxyType({
     "evidence.missing": CoordinatorWorkSpec("count_gap", "research_gap", "research_gap",
         ("evidence_card", "novelty_point", "task_result", "review", "recovery_decision", "paper"),
-        "结束材料核对，按有效卡差额及已有覆盖生成完整补检规划"),
+        "Finish material review and plan the follow-up using the valid EvidenceCard shortfall and current coverage"),
     "review.missing_features": CoordinatorWorkSpec("semantic_gap", "research_gap", "feature_supplement",
         ("review", "novelty_point", "evidence_card", "paper", "task_result", "recovery_decision"),
-        "结束材料核对，针对 Reviewer 的缺失特征及比较证据生成完整补检规划"),
+        "Finish material review and plan the follow-up for the Reviewer's missing Technical Features and comparison Evidence"),
     "coverage.no_match": CoordinatorWorkSpec("zero_candidates", "replan_query", "replan_query",
         ("task_result", "novelty_point", "recovery_decision", "paper", "evidence_card", "review"),
-        "结束材料核对，结合已执行查询调整概念范围与研究方向，生成完整补检规划"),
+        "Finish material review and plan the follow-up by adjusting concepts and research direction using the executed queries"),
 })
 
 
@@ -62,8 +62,8 @@ class CoordinatorPlanningPolicy:
     """Material review -> draft; no arbitrary tool calls, paths or pagination."""
 
     pending_instruction = (
-        '补检材料核对阶段尚未结束。只返回当前菜单中的 {"option_id":"..."}；'
-        '选择结束材料核对后才能提交决策草稿，不能自行调用工具或填写参数。'
+        'Material review is still in progress. Return ONLY {"option_id":"..."} from the current menu. '
+        'Draft the decision ONLY after choosing to finish material review. MUST NOT call tools directly or supply parameters.'
     )
 
     def __init__(self, registry, scope, *, max_reads=DEFAULT_MATERIAL_READS, max_read_chars=DEFAULT_MATERIAL_READ_CHARS):
@@ -98,8 +98,8 @@ class CoordinatorPlanningPolicy:
         if self.reads_used < self.max_reads and remaining > 0:
             for material_id, start in self.offsets.items():
                 ref = self.targets[material_id]
-                label = (f"{'继续读取' if start else '读取'} {material_id}：{ref.kind}，"
-                         f"{ref.point_id or '论文全局'}，字符起点 {start}")
+                label = (f"{'Continue reading' if start else 'Read'} {material_id}: {ref.kind}, "
+                         f"{ref.point_id or 'whole Query Paper'}, character offset {start}")
                 self.actions[f"v{self.version}_{len(self.actions)}"] = (label, {
                     "material_id": material_id,
                     "content_pointer": "/full_text" if ref.kind == "paper" else "",

@@ -34,10 +34,10 @@ class ReaderTool:
     """Expose bounded Artifact reads to a Researcher agent."""
 
     name = "reader"
-    description = ('按 Artifact ID 读取可验证文本。发现多个候选后优先一次批量读取必要片段：'
-                   'reads=[{"artifact_id":"...","max_chars":2000}, ...]，最多4段；'
-                   '每段保留独立 read_id、来源和字符范围。也支持单个 artifact_id。')
-    description += ' 候选文献按 candidate 的 source_record_id 和 part（abstract 或 full_text）读取。'
+    description = ('Read verifiable text by Artifact ID. With multiple candidates, PREFER batching the necessary passages: '
+                   'reads=[{"artifact_id":"...","max_chars":2000}, ...] with at most four passages. '
+                   'Each retains a separate read_id, source, and character range. A single artifact_id is also supported.')
+    description += ' For a candidate paper, read by supplying candidate with source_record_id and part (abstract or full_text).'
     args_schema = RecordReaderCall
 
     def __init__(
@@ -106,7 +106,7 @@ class ReaderTool:
             arguments=arguments.model_dump(mode="json", exclude_none=True),
             succeeded=True,
             summary=(
-                f"读取 artifact {result.artifact_id} 字符 "
+                f"Read Artifact {result.artifact_id} 字符 "
                 f"[{result.char_start}, {result.char_end})"
             ),
             payload={"read_result": result.model_dump(mode="json"),
@@ -135,7 +135,7 @@ class ReaderTool:
         return ResearcherToolObservation(
             tool_name=self.name, arguments=arguments.model_dump(mode="json"),
             succeeded=bool(results),
-            summary=f"批量读取：成功 {len(results)} 段，失败 {len(errors)} 段",
+            summary=f"Batch read: succeeded for {len(results)} passages, failed for {len(errors)} passages",
             payload={"read_results": results, "read_errors": errors,
                      "read_statuses": statuses,
                      **({"execution_issues": issues} if issues else {}),
@@ -224,7 +224,7 @@ class ReviewerReaderTool(ReaderTool):
     """Read verified materials belonging to the Card's bound Work."""
 
     args_schema = ReaderCallArguments
-    description = "仅回读当前 Card 所绑定 Work 的已验证材料，支持 artifact_id 或 reads 批量读取。"
+    description = "Reread ONLY verified material belonging to the current EvidenceCard's Work. Supports artifact_id or a reads batch."
 
     def material_catalog(self, scope: NoveltyPointReviewRequest) -> list[dict[str, object]]:
         """Resolve both the displayed catalog and the permission set from one source."""
@@ -407,8 +407,8 @@ class ReviewerReaderTool(ReaderTool):
             arguments=arguments.model_dump(mode="json", exclude_none=True),
             succeeded=True,
             summary=(
-                f"读取 artifact {result.artifact_id} 字符 [{result.char_start}, {result.char_end})；"
-                + ("当前制品 EOF，可查材料目录中的其他已授权制品" if read_status == "artifact_eof" else "有内容")
+                f"Read Artifact {result.artifact_id} characters [{result.char_start}, {result.char_end})；"
+                + ("Reached the end of this Artifact. You MAY check other authorized Artifacts in the material catalog" if read_status == "artifact_eof" else "有内容")
             ),
             payload={"read_result": result.model_dump(mode="json"), "read_status": read_status,
                      "material_catalog": catalog if read_status == "artifact_eof" else []},

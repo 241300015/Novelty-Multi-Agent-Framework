@@ -255,11 +255,11 @@ def test_review_card_and_summary_receive_evidence_boundary_templates():
     card_system = client.calls[0][0][0].content
     summary_system = client.calls[1][0][0].content
     for system in (card_system, summary_system):
-        assert "摘要、局部片段或截短引文未提及" in system
+        assert "truncated quotation" in system
         assert "status=insufficient_evidence" in system
-    assert "本轮只核验一张 Card" in card_system
+    assert "Review one paper associated with one EvidenceCard" in card_system
     assert "card_choices_v3" in summary_system
-    assert "原文与阅读账本留在数据面" in summary_system
+    assert "original text and reading ledger stay in the data layer" in summary_system
     assert "option_id" in client.calls[1][0][-1].content
     assert "review_schema" in client.calls[2][0][-2].content
     assert client.calls[1][1].tool_choice == "none"

@@ -36,9 +36,9 @@ class ChoosingClient:
         if stage != "draft":
             menu = json.loads(messages[-1].content.split("\n")[1])
             if stage in {"assess_card", "reassess_card"}:
-                choice = next(key for key, label in menu.items() if label == "部分可用")
+                choice = next(key for key, label in menu.items() if label == "Partially usable")
             else:
-                choice = next((key for key, label in menu.items() if label.startswith("读取")), next(iter(menu))) \
+                choice = next((key for key, label in menu.items() if label.startswith("Read ")), next(iter(menu))) \
                     if self.read else next(iter(menu))
             return ModelResponse(content=json.dumps({"option_id": choice}))
         source = json.loads(messages[1].content)
@@ -124,8 +124,8 @@ def test_menu_distinguishes_complete_abstract_from_body_and_prefers_body():
     policy = ReviewerReadingPolicy(registry, request, catalog=[abstract, body], max_read_chars=200, max_tool_calls=2)
     policy.resolve(policy.selection({"option_id": next(iter(policy.choices()))}, "assess"))
     labels = list(policy.choices().values())
-    assert "body-1" in labels[1] and "类型=extracted_text" in labels[1]
-    assert "类型=abstract" in labels[2] and "范围=full" in labels[2]
+    assert "body-1" in labels[1] and "type=extracted_text" in labels[1]
+    assert "type=abstract" in labels[2] and "extent=full" in labels[2]
     assert not policy.ledger.audits
 
 
@@ -332,7 +332,7 @@ def test_ledger_rejects_wrong_scope_range_hash_or_content(change):
 def test_support_prompt_loads_and_legacy_config_remains_available():
     from pathlib import Path
     prompts = PromptLibrary(Path("backend/src/novelty_agent_framework/prompts"))
-    assert "不作点级" in prompts.render("reviewer/review_support").system
+    assert "MUST NOT adjudicate novelty at the Novelty Point level" in prompts.render("reviewer/review_support").system
     service = reviewer(ChoosingClient())
     assert service.config.controlled_reading
     assert not replace(service.config, controlled_reading=False).controlled_reading

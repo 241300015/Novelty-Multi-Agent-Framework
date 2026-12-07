@@ -16,7 +16,7 @@ from ..schemas.domain import CardSupportStatus
 
 
 class ReviewerReadingPolicy:
-    pending_instruction = "先完成当前材料支撑性评估和阅读决策；读后必须重新评估，菜单为空才提交说明。"
+    pending_instruction = "Assess material support and decide what to read. MUST reassess after reading. Submit the assessment ONLY when the menu is empty."
 
     def __init__(self, registry, request, *, catalog, max_read_chars, max_tool_calls):
         self.registry = registry
@@ -53,11 +53,11 @@ class ReviewerReadingPolicy:
         self.actions = {f"rv_{self.prefix}_{self.version}_{i}": action for i, action in enumerate(actions)}
 
     def _support_menu(self):
-        labels = ["可用", "部分可用", "待核验", "不可用"]
+        labels = ["Usable", "Partially usable", "Needs verification", "Unusable"]
         self._set([("support", status.value, label) for status, label in zip(CardSupportStatus, labels)])
 
     def _read_menu(self):
-        actions = [("stop", None, "结束阅读并重新评估" if self.read_history else "不读取，保留当前材料局限")]
+        actions = [("stop", None, "Stop reading and reassess" if self.read_history else "Skip reading and retain the current material limitations")]
         if "reader" in self.registry.names and self.remaining_tools > 0 and self.remaining_chars > 0:
             # Offer saved body text first; an abstract remains an explicit option.
             # Role and extent are separate: a complete abstract is not a full paper.
@@ -67,9 +67,9 @@ class ReviewerReadingPolicy:
                 if sum(e["artifact_id"] == entry["artifact_id"] for e in self.catalog) != 1:
                     continue
                 if address not in self.finished:
-                    actions.append(("read", address, f"读取 {entry['artifact_id']} ({entry['namespace']}, "
-                                    f"类型={entry['role']}, 范围={entry['content_extent']}, "
-                                    f"可读={entry['readable']})"))
+                    actions.append(("read", address, f"Read {entry['artifact_id']} ({entry['namespace']}, "
+                                    f"type={entry['role']}, extent={entry['content_extent']}, "
+                                    f"readable={entry['readable']})"))
         self._set(actions)
 
     def choices(self):

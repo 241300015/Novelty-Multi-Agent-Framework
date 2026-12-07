@@ -107,11 +107,11 @@ class ScriptedResearcher:
         else:
             assert len(options.tools) == 1, "unexpected mixed-work final model call"
             assert options.tools[0].name == "choose_research_action"
-            menu = json.loads(options.tools[0].description.split("选项：", 1)[1])
+            menu = json.loads(options.tools[0].description.split("Options: ", 1)[1])
         assert menu, "unexpected mixed-work final model call"
         # Discover, read all offered abstracts, and let the existing automatic
         # card-full-text stage fetch originals only for works with built cards.
-        preferred = next((k for k, label in menu.items() if "继续处理本轮候选" in label), None)
+        preferred = next((k for k, label in menu.items() if "Continue with candidates in this round" in label), None)
         option_id = preferred or next(iter(menu))
         if self.text_choices:
             return draft({"option_id": option_id})
@@ -204,7 +204,7 @@ def test_formal_entry_hands_off_to_one_card_selector_per_read_work(workflow_fixt
     assert client.card_calls == [title for _, title, _ in PAPERS]
     exploration_messages, _ = client.exploration_calls[0]
     guided_plan_text = exploration_messages[1].content.split(
-        "Fixed SearchPlan (context only; execution is Harness-owned):\n", 1,
+        "Context only. The Harness owns execution.\n", 1,
     )[1]
     guided_plan, _ = json.JSONDecoder().raw_decode(guided_plan_text)
     expected_routes = [

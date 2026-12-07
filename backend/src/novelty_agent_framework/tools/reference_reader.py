@@ -10,7 +10,7 @@ from ..schemas import ArtifactNamespace, ReferenceReadRequest, ReferenceReadResu
 
 class ReferenceArtifactReaderTool:
     name = "reference_artifact_reader"
-    description = "读取已保存参考文献 Artifact 的受限文本片段。"
+    description = "Read a bounded text passage from a saved References Artifact."
 
     def __init__(
         self,

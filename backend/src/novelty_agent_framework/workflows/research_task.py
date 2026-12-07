@@ -377,10 +377,10 @@ class TaskResearcherWorkflow:
         try:
             response = await self.model_client.acomplete([
                 ChatMessage(role="system", content=with_chinese_explanations(
-                    "Correct only the rejected evidence drafts. No tools are available. "
-                    "Copy quotes verbatim from reader_results[].text, preserving LaTeX and punctuation. Group each card by source work. "
-                    "Do not invent provenance IDs. Return ResearchFinishDraft JSON, or "
-                    "cards=[] and a no_evidence_reason if the drafts cannot be grounded."
+                    "<repair>\nCorrect ONLY the rejected EvidenceCard drafts. No tools are available. "
+                    "Copy quotations verbatim from reader_results[].text and preserve LaTeX and punctuation. "
+                    "Group each card by Work. MUST NOT invent provenance IDs. Return ResearchFinishDraft JSON, "
+                    "or cards=[] and a no_evidence_reason if the drafts cannot be grounded.\n</repair>"
                 )),
                 ChatMessage(role="user", content=json.dumps(payload, ensure_ascii=False)),
             ], options=replace(self.config.model_options, tools=(), tool_choice="none"))
@@ -448,8 +448,8 @@ class TaskResearcherWorkflow:
             rendered = self.prompts.render(self.config.prompt_name, **variables)
             return rendered.system + self._research_skills(), rendered.user + "\n\n" + self._capability_note(tool_names) + recovery_note
         return (
-            "Use only registered tools. Finish with strict ResearchFinishDraft JSON. "
-            "Never invent provenance handles." + self._research_skills(),
+            "<constraints>\nUse ONLY registered tools. Finish with strict ResearchFinishDraft JSON. "
+            "NEVER invent provenance handles.\n</constraints>" + self._research_skills(),
             "\n".join(f"{key}: {value}" for key, value in variables.items()) + "\n" + self._capability_note(tool_names) + recovery_note,
         )
 

@@ -222,11 +222,14 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
         else:
             system = self._system_prompt()
             user = (
-                "只输出 ReportNarrativeDraft JSON：每点一段简短 summary、已授权卡片 ID 分组和"
-                "有限的表达性 limitations。不要输出 paper_id、Reviewer 裁定、证据对象或原文。"
-                "严格覆盖输入的全部查新点；检索覆盖未知时不要推断零命中。\n"
-                f"Draft schema: {variables['draft_schema']}\n"
-                f"输入数据：{json.dumps(payload, ensure_ascii=False)}"
+                "<task>\n"
+                "Return ONLY ReportNarrativeDraft JSON: a short summary per Novelty Point, grouped "
+                "authorized EvidenceCard IDs, and limited wording-level limitations. MUST NOT output "
+                "paper_id, Reviewer verdicts, Evidence objects, or source text. Cover every supplied "
+                "Novelty Point. MUST NOT infer zero hits when search coverage is unknown.\n"
+                "</task>\n"
+                f"<output_schema>\n{variables['draft_schema']}\n</output_schema>\n"
+                f"<input_data>\n{json.dumps(payload, ensure_ascii=False)}\n</input_data>"
             )
         options = replace(
             self.model_options or ModelCallOptions(temperature=self.temperature),
@@ -267,11 +270,12 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
                     ChatMessage(
                         role="user",
                         content=(
-                            "上次 ReportNarrativeDraft 无效，请只按同一 Draft schema 重新输出完整 JSON。"
-                            f"错误：{type(exc).__name__}: {str(exc)[:500]}。"
-                            f"允许的 point ID：{json.dumps(permitted_points, ensure_ascii=False)}；"
-                            f"允许的 card ID：{json.dumps(permitted_cards, ensure_ascii=False)}。"
-                            f"Draft schema：{variables['draft_schema']}"
+                            "<repair>\nThe previous ReportNarrativeDraft was invalid. Return ONLY complete "
+                            "JSON using the same draft schema.\n</repair>\n"
+                            f"<error>\n{type(exc).__name__}: {str(exc)[:500]}\n</error>\n"
+                            f"<allowed_points>{json.dumps(permitted_points, ensure_ascii=False)}</allowed_points>\n"
+                            f"<allowed_cards>{json.dumps(permitted_cards, ensure_ascii=False)}</allowed_cards>\n"
+                            f"<output_schema>\n{variables['draft_schema']}\n</output_schema>"
                         ),
                     ),
                 ]
@@ -316,11 +320,13 @@ class NoveltyCoordinatorAgent(NoveltyCoordinator):
         """
 
         return (
-            "你是论文查新 Multi-Agent 系统的 Coordinator。"
-            "你负责全局规划、任务拆分、补充检索规划和最终证据汇总。"
-            "Reviewer 是新颖性裁定唯一权威来源，你不得改写其裁定字段。"
-            "你不能编造文献、DOI、URL 或证据位置；证据不足时必须显式说明。"
-            "你的输出必须严格符合调用方要求的 JSON schema。"
+            "<role>\nYou are the Coordinator for a literature-based novelty assessment. "
+            "You plan the overall assessment, divide work into Research Tasks, plan follow-up searches, "
+            "and synthesize final Evidence.\n</role>\n"
+            "<constraints>\nThe Reviewer is the ONLY authority for novelty adjudication. MUST NOT "
+            "rewrite its verdict fields or invent papers, DOI values, URLs, or Evidence locations. "
+            "MUST explicitly report insufficient Evidence. Follow the supplied JSON Schema exactly.\n"
+            "</constraints>"
         )
 
 
@@ -387,8 +393,8 @@ def _initial_tasks_for_point(
     """为单个查新点按启用语言创建首轮任务。"""
 
     descriptions = {
-        "en": "针对该查新点执行英文文献检索。",
-        "zh": "针对该查新点执行中文文献检索。",
+        "en": "Search English-language literature for this Novelty Point.",
+        "zh": "Search Chinese-language literature for this Novelty Point.",
     }
     return tuple(
         ResearchTask(

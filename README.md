@@ -132,7 +132,7 @@ python -m novelty_agent_framework.main
 
 ```bash
 # 全量离线回归
-pytest -m "not live"
+PYTHONPATH=backend/src pytest -m "not live"
 
 # 只读检查配置（不调用模型与数据库）
 PYTHONPATH=backend/src:. python scripts/inspect_config.py \

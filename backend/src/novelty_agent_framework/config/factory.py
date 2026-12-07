@@ -534,12 +534,12 @@ def build_workflow(
                     raw.get("runtime_debug", {}).get("max_inline_bytes", 256_000)
                 ),
                 max_physical_provider_requests=int(
-                    raw.get("runtime_debug", {}).get("max_physical_provider_requests", 48)
+                    raw.get("runtime_debug", {}).get("max_physical_provider_requests", 120)
                 ),
                 provider_request_limits_by_stage=dict(
                     raw.get("runtime_debug", {}).get("provider_request_limits_by_stage", {})
                 ),
-                max_model_calls=int(raw.get("runtime_debug", {}).get("max_model_calls", 80)),
+                max_model_calls=int(raw.get("runtime_debug", {}).get("max_model_calls", 600)),
                 llm_pricing_path=Path(
                     raw.get("runtime_debug", {}).get("llm_pricing_path")
                     or RuntimeDebugConfig().llm_pricing_path

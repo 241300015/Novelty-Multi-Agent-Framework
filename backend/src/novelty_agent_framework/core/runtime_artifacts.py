@@ -123,9 +123,9 @@ class RuntimeDebugConfig:
     archive_root: Path = Path("docs/experiments/runtime")
     max_inline_bytes: int = 256_000
     # Default allowance per stage invocation / parallel task, not per run.
-    max_physical_provider_requests: int = 48
+    max_physical_provider_requests: int = 120
     provider_request_limits_by_stage: dict[str, int] = dataclasses.field(default_factory=dict)
-    max_model_calls: int = 80
+    max_model_calls: int = 600
     llm_pricing_path: Path = DEFAULT_PRICING_PATH
 
     def __post_init__(self) -> None:

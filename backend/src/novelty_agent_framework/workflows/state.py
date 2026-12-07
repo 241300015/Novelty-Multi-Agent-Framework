@@ -32,6 +32,7 @@ from ..ports import (
 )
 from ..core.runtime_artifacts import RuntimeDebugConfig
 from ..schemas.research import TargetPaperIdentity
+from ..schemas.harness_status import HarnessStatusConfig
 from ..schemas.failures import FailureEvent, RecoveryDecision
 
 
@@ -95,6 +96,7 @@ class NoveltyWorkflowConfig:
     metadata_verification_enabled: bool = True
     runtime_debug: RuntimeDebugConfig = field(default_factory=RuntimeDebugConfig)
     metadata_sources: Mapping[str, Mapping[str, Any]] | None = None
+    harness_status: HarnessStatusConfig = field(default_factory=HarnessStatusConfig)
 
     def __post_init__(self) -> None:
         if self.max_rounds < 1:

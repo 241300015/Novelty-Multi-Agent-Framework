@@ -21,7 +21,7 @@ class StructuredRetrievalResearcherTool:
     """
 
     name = "structured_source_retrieval"
-    description = "在一个已配置结构化来源中检索并保存候选文献。"
+    description = "Search one configured structured source and save candidate papers."
     args_schema = StructuredRetrievalToolArguments
 
     def __init__(self, tools_by_source: dict[str, StructuredSourceRetrievalTool]) -> None:
@@ -54,7 +54,7 @@ class StructuredRetrievalResearcherTool:
             arguments=arguments.model_dump(mode="json"),
             succeeded=True,
             summary=(
-                f"发现 {len(bundle.works)} 个作品，保存 {len(bundle.artifacts)} 个制品"
+                f"发现 {len(bundle.works)} Works, saved {len(bundle.artifacts)} Artifacts"
             ),
             payload={"bundle": bundle.model_dump(mode="json")},
             elapsed_ms=int((time.monotonic() - started) * 1000),

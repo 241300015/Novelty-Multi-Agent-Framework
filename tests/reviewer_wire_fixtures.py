@@ -47,13 +47,13 @@ def translate(value, original, projected):
 def card_judgment_fixture(value, context):
     """Adapt old semantic fixtures; production never accepts these old fields."""
     menu = context["judgment_menu"]
-    relation_labels = {"supported": "已读材料明确披露", "partially_supported": "已读材料仅披露",
-                       "contradicted": "已读材料明确与", "unknown": "已读材料不足以判断"}
-    basis_labels = {"direct_statement": "被引用原文直接", "semantic_equivalence": "原文采用不同",
-                    "grounded_inference": "从所选原文", "insufficient": "原文不足以"}
-    attribution_labels = {"author_method": "所选参考文献作者自身", "related_work": "所选参考文献介绍",
-                          "baseline": "所选参考文献中的对比", "ablation": "所选参考文献中的消融",
-                          "unknown": "已读材料不足以"}
+    relation_labels = {"supported": "Read material explicitly discloses", "partially_supported": "Read material discloses only part",
+                       "contradicted": "Read material establishes an incompatible", "unknown": "Read material is insufficient to judge"}
+    basis_labels = {"direct_statement": "The cited original text directly states", "semantic_equivalence": "The original text uses different terms",
+                    "grounded_inference": "Make a limited inference", "insufficient": "The source is insufficient"}
+    attribution_labels = {"author_method": "A method proposed or used by the authors", "related_work": "Others' work or background methods",
+                          "baseline": "A comparison baseline", "ablation": "An ablation setting",
+                          "unknown": "Read material is insufficient to attribute"}
     def choice(items, prefix):
         return next((key for key, label in items.items() if label.startswith(prefix)), "invalid_option")
     result = {"material_assessment": value.get("support_reason", "当前材料仅支持有限事实，保留未知。"),
@@ -90,7 +90,7 @@ def summary_menu_response(messages, response=None):
             status = json.loads(getattr(response, "content", response) or "{}").get("status")
         except (ValueError, TypeError):
             status = None
-        label = "作出点级裁定" if status == "reviewed" else "证据不足"
+        label = "adjudicate the Novelty Point" if status == "reviewed" else "insufficient"
         key = next((key for key, value in menu.items() if label in value), next(iter(menu)))
         return ModelResponse(content=json.dumps({"option_id": key}))
     return None

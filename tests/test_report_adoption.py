@@ -92,7 +92,7 @@ def test_harness_discard_to_report_gates_and_both_renderers(tmp_path, discard_al
 
     case = two_cards()  # Historical multi-card input remains readable; not a new creation policy.
     before = deepcopy(case)
-    actions = ["放弃这张", "放弃这张", "证据不足"] if discard_all else ["放弃这张", "采用剩余"]
+    actions = ["Discard this card judgment", "Discard this card judgment", "insufficient"] if discard_all else ["Discard this card judgment", "Use the remaining card judgments"]
     review, _ = run(WireClient(actions), case=case)
     request = case[0]
     kept = [] if discard_all else ["C-2"]
@@ -142,9 +142,10 @@ def test_coordinator_context_and_repair_choices_exclude_discarded_sources():
                            novelty_points=[request.novelty_point]),
         evidence=request.cards, novelty_reviews=[review], rejected_evidence=[],
         insufficient_final_evidence_points=[])
-    payload = json.loads(client.calls[0][0][1].content.split("输入数据：", 1)[1])
+    payload_text = client.calls[0][0][1].content.split("<input_data>\n", 1)[1]
+    payload = json.loads(payload_text.removesuffix("\n</input_data>"))
     assert payload["evidence"] == []
-    assert "允许的 card ID：[]" in client.calls[1][0][-1].content
+    assert "<allowed_cards>[]</allowed_cards>" in client.calls[1][0][-1].content
     assert report.conclusions[0].supporting_card_ids == []
 
 

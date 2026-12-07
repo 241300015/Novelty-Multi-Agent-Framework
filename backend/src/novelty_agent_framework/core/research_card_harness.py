@@ -22,6 +22,7 @@ from ..schemas.research_tools import ResearchCardSelectionDraft
 from ..schemas.failures import FailureCode as C, CodedFailure, FailureScope, make_failure
 from ..tools.evidence_card_builder import BoundQuote
 from .failure_classification import model_failure_code, output_failure_code
+from .harness_status import research_card_status
 from .runtime_artifacts import current_runtime_artifacts
 
 
@@ -227,7 +228,8 @@ class ResearchCardHarness:
                 continue
             selected += 1
             try:
-                built, steps = await self._work(request, group, stop_reason=stop_reason)
+                with research_card_status(namespace, work_id):
+                    built, steps = await self._work(request, group, stop_reason=stop_reason)
                 result.steps += steps
                 result.built.evidence.extend(built.evidence)
                 result.built.evidence_cards.extend(built.evidence_cards)
@@ -320,8 +322,8 @@ class ResearchCardHarness:
                         raise
                     messages.extend([ChatMessage(role='assistant', content=response.content or '[invalid tool call]'),
                         ChatMessage(role='user', content=json.dumps({'correction':str(exc),
-                            'instruction':'只纠正当前单篇结果的结构或选项。沿用同一 quotation_options，禁止填写 quote、来源和定位。'
-                                          '这是一次临时协议纠正机会；仍失败则保留失败并结束当前文献生成。'}, ensure_ascii=False))])
+                            'instruction':'Correct ONLY the structure or choices for this Work. Use the same quotation_options. MUST NOT supply quote, provenance, or offsets. '
+                                          'This is one temporary correction opportunity. If it still fails, the Harness records the failure and ends drafting for this Work.'}, ensure_ascii=False))])
             if draft.card is None:
                 audit.update(status='no_evidence', reason=draft.no_evidence_reason, selected_options=[])
                 built = EvidenceCardBuilderResult(warnings=[f"No Card for {group['title']}: {draft.no_evidence_reason}"])

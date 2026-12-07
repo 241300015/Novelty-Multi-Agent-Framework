@@ -28,7 +28,7 @@ def test_english_research_requests_chinese_narrative_with_templates_and_fallback
     assert report.conclusions[0].summary == draft.conclusions[0].summary
     assert agent.research_languages == ("en",)
     if use_templates:
-        assert "综述中不出现工具调用、补检次数、预算、错误码" in messages[0].content
+        assert "MUST NOT mention tool calls, follow-up counts, budgets, error codes" in messages[0].content
 
 
 def test_research_workflow_requests_chinese_explanations_for_english_task():
@@ -44,5 +44,5 @@ def test_research_workflow_requests_chinese_explanations_for_english_task():
     system = model.messages[0][0].content
     assert request.research_task.language == "en"
     assert CHINESE_EXPLANATIONS in system
-    assert "原文引句和 exact_quote 保持原文" in system
-    assert "JSON 字段名、枚举值、ID、工具名、选项标签" in system
+    assert "original quotations, and exact_quote" in system
+    assert "JSON field names, enum values, IDs, tool names, option labels" in system

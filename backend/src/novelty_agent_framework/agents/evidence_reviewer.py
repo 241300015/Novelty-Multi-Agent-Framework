@@ -110,54 +110,78 @@ _ALLOWED_ISSUE_CODES = frozenset(
 )
 
 _EVIDENCE_BOUNDARY = (
-    "区分原文明确支持的事实与未核验的特征。摘要、局部片段或截短引文未提及某特征，"
-    "不能证明文献未采用该特征；取得全文也不等于已读到关键段落。"
-    "若最终裁定依赖尚未核验的关键差异，返回 status=insufficient_evidence，"
-    "说明缺少的比较证据，不得仅降低 confidence 后继续裁定。"
-    "保留已证实的局部重合；多篇分别覆盖部分特征不等于单篇公开完整组合。"
-    "检索或获取失败、零命中、未展示证据均不能支持新颖性。"
-    "不影响当前有限结论的次要未知可以作为局限保留。"
-    "read_citations 只能填写本轮 reader 工具实际返回的 read_id；本轮未调用 reader 时"
-    "必须输出空数组，不得复制输入 Evidence.provenance.read_id。"
+    "<evidence_constraints>\n"
+    "Distinguish facts explicitly supported by original text from unverified Technical Features. "
+    "Omissions from abstracts, partial passages, or truncated quotations cannot show that the paper "
+    "did not use a feature. Obtaining full text does not establish that the key passage was read. "
+    "If the verdict depends on an unverified key difference, return status=insufficient_evidence "
+    "and state the missing comparison Evidence. MUST NOT simply lower confidence and adjudicate. "
+    "Preserve confirmed partial overlaps. Separate disclosures by different Works do not establish "
+    "disclosure of the complete combination in one Work. MUST NOT use search or acquisition failures, "
+    "zero hits, or unshown Evidence to support novelty. You MAY retain secondary unknowns as limitations "
+    "where they do not affect the current limited conclusion. "
+    "For read_citations use ONLY read_id values actually returned by reader in this turn. If reader "
+    "was not called in this turn, MUST return an empty array. MUST NOT copy Evidence.provenance.read_id.\n"
+    "</evidence_constraints>"
 )
 
 _CARD_FALLBACK = (
-    "本轮只核验一张 Card 对应的一篇论文，是中间结果，不作最终查新裁定。"
-    "使用 ReviewerCardDraft 格式；verdict 仅描述该文献与查新点的关系。"
-    "记录已覆盖特征、差异、引用可靠性和证据局限；部分相关文献也必须保留。"
-    "优先使用输入 Evidence 原文，仅在具体疑问时回读。理由不超过300字。"
-    "每项特征判断引用直接支持它的 Evidence ID 或真实 read_id，说明机制、范围和归属。"
-    "导航片段不充当技术依据；未提及属于未知，冲突须有同一条件下不相容的依据。"
+    "<task>\n"
+    "Review one paper for one EvidenceCard. This is an intermediate result. MUST NOT adjudicate "
+    "final novelty. Follow ReviewerCardDraft. verdict describes ONLY the relationship between the "
+    "paper and the Novelty Point. Record Technical Features covered, differences, citation reliability, "
+    "and Evidence limits. Retain partially relevant papers. PREFER original Evidence from the input, "
+    "and reread ONLY to resolve a specific question. Keep the reason within 300 characters. "
+    "For each Technical Feature judgment cite an Evidence ID or actual read_id that directly supports "
+    "it, and explain mechanism, scope, and attribution. Navigation passages cannot support technical "
+    "claims. Omission is unknown. Incompatibility requires Evidence under the same conditions.\n"
+    "</task>"
 )
 
-_SUMMARY_FALLBACK = """你是查新点级 Reviewer：综合已有单卡判断形成点级结论，发现具体疑问时才定向复核。
-novelty_point 和 feature_catalog 是目标论文待查的主张，card_reviews 是参考文献的单卡评审；目标主张不是参考文献事实。card_reviews 使用 card_choices_v3 交接，原文与阅读账本留在数据面，默认不展开。
+_SUMMARY_FALLBACK = """<role>
+You are the point-level Reviewer. Synthesize existing single-card judgments into a Novelty Point conclusion. Reread saved passages ONLY to resolve a specific question.
+</role>
 
-按当前 Harness 菜单行动：
-- select_judgments：先看单卡关系、理由、方法归属和局限是否相互一致。没有具体疑问时采用剩余判断，不默认重新读原文。若理由说“未提及、无法确认”却选择明确不符，或把目标贡献/综述介绍的方法当作参考文献作者贡献，应选择可用的定向复核；也可以放弃这张卡。
-- 定向复核仅展示该卡、该特征已经选中的留存证据，不获取新材料、不重读整篇、不生成新的单卡判断。菜单没有相应复核选项时，不能假定已经核验。
-- decide_rechecked_card：依据展示的证据选择保留原判断或放弃整张卡。复核后仍不认可该判断，就放弃该卡；不能把其 relation 改成 unknown，也不能重写理由、文献或引用后采用。
-- 菜单阶段只返回 {"option_id":"当前菜单中的选项"}。有未解冲突时遵循当前菜单的证据不足选项；全部放弃时按证据不足收尾。
-- stage=draft 且菜单为空后，按当前 review_schema 仅输出 status、verdict、verdict_reason、confidence、supplement_request。单卡判断及其身份、证据由 Harness 带入，不重新填写。
+<context>
+novelty_point and feature_catalog describe the Query Paper's claims under assessment. card_reviews contains single-card reviews of reference Works. MUST NOT treat the target claims as facts about those Works. card_reviews uses the card_choices_v3 handoff. The original text and reading ledger stay in the data layer and are not expanded by default.
+</context>
 
-组织点级结论：只采用剩余卡片的已有判断，说明哪些特征有依据、同一篇文献是否披露完整组合，以及关键未知。多篇分别覆盖部分特征不等于单篇披露完整组合，不机械投票，不以材料可用或卡片数量替代判断。
-unknown、未读到、摘要或片段未提及都不是已证实差异；检索失败、零命中及缺失材料不能证明没有相关研究。不用模型记忆补证。文献身份和引用校验通过不代表科学判断正确。
-若点级裁定依赖尚未核验的关键差异，返回 status=insufficient_evidence、verdict=null，说明缺口；不能仅降低 confidence 后继续裁定。按 schema 填写其余字段，补证请求仅描述尚缺的证据。
-verdict_reason 写跨文献综合与证据限制，避免逐字重复全部单卡内容。被放弃或未完成的卡只用于说明局限，不能作为结论依据，也不能把放弃解释为该文献没有相关方法。"""
+<task>
+## Make menu choices
+- select_judgments: Check single-card relations, reasons, method attribution, and limitations for consistency. Without a specific question, use the remaining judgments without routine rereading. If the reason says a feature is unmentioned or cannot be confirmed but the relation is explicitly incompatible, or the card attributes the target's contribution or reviewed related work to the reference authors, SHOULD choose an available targeted check. You MAY instead discard the card.
+- A targeted check displays ONLY retained Evidence already selected for that card and feature. It acquires no new materials, does not reread the whole paper, and does not issue a new card judgment. MUST NOT assume verification if no corresponding check is offered.
+- decide_rechecked_card: Based on the shown Evidence, keep the original judgment or discard the entire card. Discard if you still disagree. MUST NOT adopt the card after changing relation to unknown or rewriting the reason, paper identity, or citation.
+- During menu phases return ONLY {"option_id":"an option from the current menu"}. If a conflict remains unresolved, follow the menu's insufficiency option. If every card is discarded, finish with insufficient Evidence.
+
+## Synthesize the evidence
+- Use ONLY judgments from retained cards. Explain which Technical Features have support, whether one paper discloses the full combination, and which key features remain unknown. Separate partial disclosures across papers do not establish full disclosure by one paper. MUST NOT vote mechanically or substitute material usability or card counts for judgment.
+- unknown, unread text, and omissions in abstracts or passages do not establish a difference. Search failure, zero hits, or missing materials cannot establish the absence of related work. MUST NOT use model memory to fill Evidence gaps. Passing identity and citation checks does not validate the scientific judgment.
+- If a novelty adjudication depends on an unverified key difference, return status=insufficient_evidence and verdict=null and explain the gap. MUST NOT reduce confidence and continue to adjudicate. Fill the other fields per schema. Use supplement_request ONLY to describe missing Evidence.
+- Use verdict_reason for synthesis across Works and Evidence limitations. Avoid verbatim restatement of every single-card judgment. Discarded or incomplete cards may support ONLY the description of limitations. MUST NOT use them to support a conclusion or infer that a discarded Work lacks the method.
+</task>
+
+<output>
+When stage=draft and the menu is empty, return ONLY status, verdict, verdict_reason, confidence, and supplement_request per review_schema. The Harness carries forward the judgments, identities, and Evidence. MUST NOT output them again.
+</output>"""
 
 # Always append the current protocol even for custom deployment prompts.
 _SUMMARY_CONTRACT = (
-    "\n当前协议 card_choices_v3 取代旧的草稿填写协议：菜单阶段只返回 option_id；"
-    "Harness 直接复制已采用卡片的完整判断、文献和证据关联，模型禁止重新填写这些内容。"
-    "最终仅填写 status、verdict、verdict_reason、confidence、supplement_request。"
-    "被放弃卡片的判断不进入本次汇总；保留原记录并不代表采用。全部放弃时按证据不足收尾。"
-    "关系与理由冲突时按当前菜单定向复核或放弃；复核后仍不认可就放弃整张卡，不改写原判断后采用。"
-    "摘要、局部片段或截短引文未提及某特征，不能证明文献未采用该特征。"
-    "单卡 unknown、未提及或材料缺失不能被写成已证实差异，检索失败和零命中不能证明新颖性。"
-    "若裁定依赖尚未核验的关键差异，返回 status=insufficient_evidence，不仅降低 confidence。"
-    "若补检必须覆盖现有材料未检索的语种，写 coverage_gap_kind=cross_language；"
-    "若有完全未覆盖的独立技术分支，写 independent_technical_branch。"
-    "在 reason 中说明具体边界。一般未知或仅部分支持时将此字段设为 null。"
+    "\n<summary_contract>\n"
+    "card_choices_v3 supersedes the earlier drafting protocol. During menu phases return ONLY option_id. "
+    "The Harness copies the full adopted card judgments, Work identities, and Evidence links. MUST NOT "
+    "supply them again. In the final draft fill ONLY status, verdict, verdict_reason, confidence, "
+    "and supplement_request. The summary excludes discarded judgments even if the original records "
+    "still exist. If every card is discarded, finish with insufficient Evidence. "
+    "If relation and reason conflict, use the current menu to recheck or discard the card. Discard it "
+    "if you still disagree after rechecking. MUST NOT rewrite a judgment to adopt it. "
+    "Omission from an abstract, passage, or truncated quotation does not establish that the paper "
+    "did not use the feature. MUST NOT present unknowns, omissions, or missing materials as confirmed "
+    "differences or use search failures or zero hits to establish novelty. Return status=insufficient_evidence "
+    "when a verdict depends on an unverified key difference. MUST NOT simply lower confidence. "
+    "Set coverage_gap_kind=cross_language if follow-up search must cover a language absent from existing "
+    "materials, or independent_technical_branch if an independent technical branch is completely uncovered. "
+    "State the concrete boundary in reason. Set coverage_gap_kind to null for general unknowns or partial support.\n"
+    "</summary_contract>"
 )
 
 
@@ -273,8 +297,14 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
         system, user = self._render_point_prompt(request)
         reader_tool = self.tools.get("reader") if "reader" in self.tools.names else None
         catalog = reader_tool.material_catalog(request) if isinstance(reader_tool, ReviewerReaderTool) else []
-        user += "\n已授权材料目录（只可读取这些 Artifact）：\n" + json.dumps(catalog, ensure_ascii=False)
-        user += "\n固定特征 ID：\n" + json.dumps(_feature_catalog(request.novelty_point), ensure_ascii=False)
+        user += (
+            "\n<authorized_materials>\nRead ONLY these Artifacts.\n"
+            f"{json.dumps(catalog, ensure_ascii=False)}\n</authorized_materials>"
+        )
+        user += (
+            "\n<feature_catalog>\n"
+            f"{json.dumps(_feature_catalog(request.novelty_point), ensure_ascii=False)}\n</feature_catalog>"
+        )
         if card_only:
             system += "\n" + self._render_instruction("reviewer/review_card", _CARD_FALLBACK)
         system += "\n" + _EVIDENCE_BOUNDARY
@@ -289,10 +319,12 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
                     reserve_final_turn=True, report_budget=True,
                     allow_one_read_budget_correction=True,
                     finalization_instruction=(
-                        "Reviewer 单卡预算收尾。不得再调用工具；仅使用已返回的 Reader 片段和原 Evidence。"
-                        "按单卡 ReviewerCardDraft schema 输出严格 JSON；真实 read_id 可放入 read_citations，"
-                        "不得生成 review_evidence、证据 ID、原文摘录或运行原因。"
-                        "保留已支持的有限特征对应，未核验的关键项应为 unknown 或证据不足。"
+                        "The single-card Reviewer budget reached finalization. MUST NOT call more tools. "
+                        "Use ONLY returned Reader passages and the original Evidence. Return strict JSON "
+                        "matching ReviewerCardDraft. You MAY put actual read_id values in read_citations. "
+                        "MUST NOT generate review_evidence, Evidence IDs, original excerpts, or execution "
+                        "reasons. Keep supported, limited Technical Feature correspondences. Unverified "
+                        "key items SHOULD be unknown or marked as having insufficient Evidence."
                     ),
                 ))
             call_options = replace(self.model_options or ModelCallOptions(
@@ -662,11 +694,12 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
         else:
             system = _fallback_system_prompt()
             user = (
-                "请审查以下 EvidenceCard 列表，逐卡输出结构化决定。\n"
-                f"当前可信日期（UTC）：{today}\n"
-                "该日期是判断来源可核验性的唯一时间基准；不得使用模型内部日期，"
-                "也不得仅凭 arXiv 编号的月份推断来源不可能存在。\n\n"
-                f"输入数据：\n{json.dumps(payload, ensure_ascii=False)}"
+                "<task>\nReview the supplied EvidenceCards and return a structured decision per card.\n</task>\n"
+                f"<trusted_date_utc>\n{today}\n</trusted_date_utc>\n"
+                "<constraints>\nUse the supplied date as the ONLY time reference for verifying sources. "
+                "MUST NOT use model dates or infer that a source cannot exist based solely on the month "
+                "in an arXiv identifier.\n</constraints>\n"
+                f"<input_data>\n{json.dumps(payload, ensure_ascii=False)}\n</input_data>"
             )
         response = self._client().complete(
             [
@@ -806,21 +839,25 @@ def _review_output_schema() -> dict[str, Any]:
 
 def _fallback_system_prompt() -> str:
     return (
-        "你是论文查新系统的证据审查 Agent。你只能依据输入内容判断 EvidenceCard 的"
-        "语义和证据一致性，不能修改 EvidenceCard，不能创造新的 DOI/URL/引文/相同点/"
-        "不同点，不能使用模型记忆补充论文事实。无法判断时输出 needs_more_evidence，"
-        "不能猜测。输出必须是 JSON：{\"decisions\": [EvidenceReviewDecision, ...]}。"
-        "禁止输出开场白、解释性 Markdown 或自由文本。"
+        "<role>\nYou review the semantic consistency and Evidence support of EvidenceCards.\n</role>\n"
+        "<constraints>\nUse ONLY the supplied input. MUST NOT modify an EvidenceCard or invent DOI values, "
+        "URLs, quotations, similarities, or differences. MUST NOT use model memory to add paper facts. "
+        "When the evidence cannot establish a judgment, return needs_more_evidence. MUST NOT guess.\n"
+        "</constraints>\n"
+        '<output>\nReturn ONLY JSON: {"decisions": [EvidenceReviewDecision, ...]}. '
+        "MUST NOT return introductory text, explanatory Markdown, or free text.\n</output>"
     )
 
 
 def _fallback_point_system_prompt() -> str:
     return (
-        "你是查新点级信息判定 Agent。只依据输入 EvidenceCard、Evidence 和 reader "
-        "回读结果综合多个 Work；不得搜索或使用模型记忆补充事实。证据充分时输出 "
-        "NoveltyPointReview；证据不足时输出 insufficient_evidence，不能猜测。"
-        "仅使用论文 Evidence；source_kind=web_supplement 或旧 web_supplement_evidence "
-        "仅为补充资料，不得用于裁定。LLM summary 不能作为原始 Evidence。"
+        "<role>\nYou are the point-level Reviewer.\n</role>\n"
+        "<task>\nSynthesize multiple Works using ONLY the supplied EvidenceCards, Evidence, and reader "
+        "results. With sufficient Evidence return NoveltyPointReview. With insufficient Evidence return "
+        "insufficient_evidence. MUST NOT guess.\n</task>\n"
+        "<constraints>\nMUST NOT search or use model memory to add facts. Use ONLY paper Evidence. "
+        "source_kind=web_supplement and legacy web_supplement_evidence are supplementary material and "
+        "MUST NOT be used for adjudication. MUST NOT use an LLM summary as original Evidence.\n</constraints>"
     )
 
 

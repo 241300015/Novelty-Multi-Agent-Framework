@@ -113,7 +113,7 @@ def test_luna_text_menus_keep_the_same_wire_schema_and_prefix(monkeypatch):
         wire = json.loads(request.data)
         requests.append(wire)
         menu = json.loads(wire["messages"][-1]["content"].splitlines()[1])
-        preferred = next((key for key, label in menu.items() if "纳入证据卡" in label or "停止检索" in label), None)
+        preferred = next((key for key, label in menu.items() if "Keep as EvidenceCard" in label or "Stop discovery" in label), None)
         # Search the first offered route before stopping at the next boundary.
         key = (preferred if len(requests) > 1 else None) or next(iter(menu))
         raw = chat_response()

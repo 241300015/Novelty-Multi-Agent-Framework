@@ -12,7 +12,7 @@ from novelty_agent_framework.core.planner_repair import PlannerRepairHarness
 from novelty_agent_framework.schemas.failures import CodedFailure, FailureCode as C
 from test_planner_recovery import Client, http_error, run
 from test_planner_repair_harness import importance_error
-from test_search_planner import make_point, make_task, repair_reply, valid_draft
+from test_search_planner import assert_retry_preserves_request, make_point, make_task, repair_reply, valid_draft
 
 
 def rejected_draft():
@@ -48,7 +48,7 @@ def test_scope_violation_gets_one_constrained_correction_from_original(asynchron
     assert slots['field_0']['maximum'] == 3
     assert '"rejected_paths": [["concepts", 1, "terms", 0]]' in client.calls[2][0][1].content
     assert '"protocol": "field_updates"' in client.calls[2][0][1].content
-    assert '禁止返回完整 draft' in client.calls[2][0][0].content
+    assert 'MUST NOT return a full draft' in client.calls[2][0][0].content
     assert client.calls[1][1].response_format != client.calls[2][1].response_format
 
 
@@ -91,7 +91,7 @@ def test_transport_retry_preserves_the_restricted_request(monkeypatch):
                     http_error(503), updates_reply({'field_0': 2}))
     assert run(client, True, max_attempts=4).concepts[0].importance == 2
     assert len(client.calls) == 4
-    assert client.calls[2] == client.calls[3]
+    assert_retry_preserves_request(client.calls[2], client.calls[3])
 
 
 def test_default_total_budget_does_not_expand_for_protocol_transport_failure():

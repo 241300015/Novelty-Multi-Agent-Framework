@@ -66,7 +66,7 @@ def test_researcher_actually_loads_both_skills(tmp_path):
     result = asyncio.run(workflow(tmp_path, model, Reader([read()])).ainvoke(scope()))
     assert result.evidence_cards
     system = model.calls[0][0][0].content
-    assert 'Database → source artifact → text → Reader → Evidence' in system
+    assert 'Database → source Artifact → text → Reader → Evidence' in system
     assert 'no papers' in system and 'search advice' in system
     assert 'source_kind = web_supplement' in system
 

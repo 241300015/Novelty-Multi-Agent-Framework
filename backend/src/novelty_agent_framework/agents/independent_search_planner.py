@@ -8,6 +8,7 @@ from pathlib import Path
 from backend.env import ChatMessage, PromptLibrary
 
 from ..core.failure_classification import model_failure_code, output_failure_code
+from ..core.harness_status import active_status
 from ..core.runtime_artifacts import current_runtime_artifacts
 from ..schemas import NoveltyPoint, ResearchTask, SearchPlan
 from ..schemas.search_routes import FB4RouteDraftSet, RouteDraftSet
@@ -61,6 +62,9 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
             plan = self.draft_schema.model_validate(data).bind(task)
         except Exception as exc:
             code = (model_failure_code(exc) if phase == "model_call" else output_failure_code(exc))
+            status = active_status("planner")
+            if status is not None:
+                status.failure(code.value)
             event = {"attempt": 1, "node": phase, "code": code.value, "action": "stop",
                      "terminal_reason": "single_call", "issues": [{"detail": str(exc)}]}
             error = SearchPlannerExhaustedError(

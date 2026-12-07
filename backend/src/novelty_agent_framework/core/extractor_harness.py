@@ -245,7 +245,7 @@ class ExtractorHarness:
                     context_json=json.dumps({"failure": failure, "role": role}, ensure_ascii=False))
                 context = {**context, "correction": {"procedure": procedure.user,
                     "failed_output": response.content, "error": str(exc),
-                    "instruction": "只修正本次契约错误；选项和目标不变，不能执行新动作。"}}
+                    "instruction": "Correct ONLY the current contract error. Keep the options and targets. MUST NOT perform a new action."}}
                 correction_record = {"kind": "legality", "role": role,
                     "failure": failure, "procedure_version": procedure.version, "status": "attempted"}
                 self.trace["corrections"].append(correction_record)
@@ -338,7 +338,7 @@ class ExtractorHarness:
             return
         continue_id = f"{self.identity}:continue_review:v{self.version}"
         options = [*menu.values(), {"option_id": continue_id, "kind": "continue_review",
-                                   "description": "不补读，依据已有材料继续审核；说明贡献覆盖依据"}]
+                                   "description": "Proceed to review using the available material without an additional read. Explain the basis for contribution coverage."}]
 
         def validate(data):
             if (not isinstance(data, dict) or set(data) != {"option_ids", "reason"}
@@ -352,7 +352,7 @@ class ExtractorHarness:
         choice = self._request("read", {**self._material_context(),
             "phase": "post_generation_reading", "suggested_point_count": SUGGESTED_POINT_COUNT,
             "initial_count": len(self.points),
-            "question": "首次提取不足建议的三个独立贡献点，是否需要补读以核查遗漏？",
+            "question": "The first extraction fell short of the suggested three independent contributions. Is more reading needed to check for omissions?",
             "options": options,
             "read_budget": {"segments": self.read_segment_limit - self.read_attempts,
                             "chars": self.read_char_limit - self.read_attempt_chars},
@@ -610,7 +610,7 @@ class ExtractorHarness:
                 self._selected_segments(data["option_ids"], menu)
                 return data
 
-            choice = self._request("read", {"phase": "reading_scope", "question": "是否需要阅读全文，或补读哪些 PaperInput 分段？",
+            choice = self._request("read", {"phase": "reading_scope", "question": "Do you need to read the full Query Paper or specific additional PaperInput segments?",
                 "paper_title": self.paper.title, "metadata": self.metadata, "options": list(menu.values()),
                 "read_budget": {"segments": self.read_segment_limit, "chars": self.read_char_limit}}, reading_selection)
             self.trace["reading"]["scope_decision"] = choice

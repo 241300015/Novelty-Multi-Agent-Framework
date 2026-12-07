@@ -34,6 +34,9 @@ from backend.env import (
 from ..schemas import ResearcherToolObservation
 from ..schemas.failures import FailureCode as C, CodedFailure
 from .failure_classification import model_failure_code
+from .harness_state import BudgetState, ProgressState, ToolState
+from .harness_status import active_status
+from .research_harness_status import observation_facts
 from .runtime_artifacts import current_runtime_artifacts
 
 HarnessEventKind = Literal[
@@ -170,6 +173,7 @@ class ToolCallHarness:
         scope: Any, options: ModelCallOptions | None = None,
     ) -> ToolCallHarnessResult:
         log: list[ToolCallHarnessEvent] = []
+        status = active_status("researcher")
         try:
             return await self._run(
                 system_prompt=system_prompt, initial_user_message=initial_user_message,
@@ -189,6 +193,9 @@ class ToolCallHarness:
             detail = f"Harness failed: {type(exc).__name__}: {exc}"
             _append_error(log, detail, C.UNKNOWN)
             raise ToolCallHarnessError(detail, trace=tuple(log)) from exc
+        finally:
+            if status is not None:
+                status.evidence_phase()
 
     @staticmethod
     def _handoff(trace, *, stop_reason=None):
@@ -228,7 +235,7 @@ class ToolCallHarness:
         )))
         try:
             context = _build_context(system_prompt, tuple(log))
-            if self.config.runtime_state_projection and error.runtime_state is not None:
+            if self.config.runtime_state_projection and error.runtime_state is not None and active_status("researcher") is None:
                 context.append(ChatMessage(role="user", content=_runtime_state_text(error.runtime_state)))
             response = await self.model_client.acomplete(
                 context,
@@ -290,7 +297,8 @@ class ToolCallHarness:
         required_reader_artifact_ids: set[str] = set()
         database_results = {}  # Per invocation: never crosses task/plan/run scopes.
         reader_state = _ReaderState()
-        invocation_id = uuid.uuid4().hex
+        status = active_status("researcher")
+        invocation_id = status.scope.invocation_id if status is not None else uuid.uuid4().hex
 
         def scope_budgets():
             return {str(index): {name: max(0, limit - scoped_tool_counts.get(index, {}).get(name, 0))
@@ -308,7 +316,42 @@ class ToolCallHarness:
                 state["budget"]["remaining_per_tool_by_round"] = scope_budgets()
             return state
 
+        def sync_status(*, remaining_turns, phase="exploration"):
+            if status is None:
+                return
+            status.progress(ProgressState(
+                phase=phase,
+                budget=BudgetState(
+                    scope=status.scope, exploration_turns=max(0, remaining_turns),
+                    tool_calls=max(0, config.max_tool_calls - tool_calls_used),
+                    read_chars=(None if config.max_total_read_chars is None else
+                                max(0, config.max_total_read_chars - total_read_chars)),
+                    per_tool=tuple(
+                        (name, max(0, limit - per_tool_counts.get(name, 0)))
+                        for name, limit in sorted(config.per_tool_limits.items())
+                    ),
+                    per_tool_by_round=tuple(
+                        (key, tuple(sorted(caps.items()))) for key, caps in scope_budgets().items()
+                    ) if scoped_budgets else (),
+                    tool_execution_allowed=phase == "exploration",
+                ),
+                required_reader_artifact_ids=tuple(sorted(required_reader_artifact_ids)),
+            ))
+
+        def record_tool(name, *, succeeded, reused, observation=None, round_index=1):
+            if status is None:
+                return
+            receipt_id = f"tool:{invocation_id}:{len(log)}"
+            facts = [ToolState(receipt_id=receipt_id, tool=name, succeeded=succeeded, reused=reused)]
+            if observation is not None and not reused:
+                facts.extend(observation_facts(
+                    observation, run_id=status.scope.run_id,
+                    paper_id=getattr(scope, "subject_paper_id", None), round_index=round_index,
+                ))
+            status.observe(facts, origin="tool_receipt", event_id=receipt_id)
+
         def budget_error(detail, code):
+            sync_status(remaining_turns=0, phase="finalization")
             _record_budget_stop(
                 scope=scope,
                 code=code,
@@ -321,7 +364,7 @@ class ToolCallHarness:
             )
             return ToolCallBudgetExhausted(detail, trace=tuple(log), runtime_state=(
                 projected_state(remaining_turns=0, phase="finalization", stop_reason=detail)
-                if self.config.runtime_state_projection else None))
+                if self.config.runtime_state_projection and status is None else None))
 
         exploration_turns = config.max_turns - int(self.config.reserve_final_turn)
         if exploration_turns < 1:
@@ -335,7 +378,7 @@ class ToolCallHarness:
                 raise budget_error("tool-call exploration limit reached", C.BUDGET_TOOLS)
             context = _build_context(system_prompt, tuple(log))
             runtime_context = []
-            if self.config.runtime_state_projection:
+            if self.config.runtime_state_projection and status is None:
                 runtime_context.append(_runtime_state_text(
                     projected_state(remaining_turns=exploration_turns - turn + 1)))
             if not self.config.runtime_state_projection and self.config.reuse_reader_results and reader_state.reads:
@@ -403,6 +446,7 @@ class ToolCallHarness:
                 if self.config.text_choices:
                     call_options = replace(call_options, stable_prefix_messages=len(context))
                 context.append(ChatMessage(role="user", content="\n\n".join(runtime_context)))
+            sync_status(remaining_turns=exploration_turns - turn + 1)
             try:
                 response = await self.model_client.acomplete(
                     context, options=call_options
@@ -565,6 +609,7 @@ class ToolCallHarness:
                 log.append(ToolCallHarnessEvent(kind="tool_result", tool_call=tool_call,
                     detail="reader_state_reused", message=self._tool_message(role="tool",
                         tool_call_id=tool_call.id, content=_serialize_tool_result(replay))))
+                record_tool(tool_call.name, succeeded=True, reused=True)
                 continue
 
             if tool_calls_used >= config.max_tool_calls:
@@ -733,7 +778,7 @@ class ToolCallHarness:
                 )
                 if reused:
                     model_context = {**model_context, "reused_result": True,
-                        "instruction": "同一任务和检索计划已执行过该来源，复用原结果，未重新请求数据库。读取已有候选或更换来源；无证据则如实收尾。"}
+                        "instruction": "This source was already used for the same Research Task and SearchPlan. The previous result was reused without a new database request. Read existing candidates or choose a different source. If Evidence is unavailable, state that when finishing."}
             except BaseException as exc:
                 if runtime is not None and runtime_call is not None:
                     runtime.fail_tool_call(
@@ -771,6 +816,8 @@ class ToolCallHarness:
                     content=_serialize_tool_result(projected)) if projected is not None else None),
                 tool_call=tool_call, observation=observation,
             ))
+            record_tool(tool_call.name, succeeded=observation.succeeded, reused=reused,
+                        observation=observation, round_index=budget_scope)
             if policy is not None:
                 policy.observe(tool_call, observation)
                 record_policy_audit()
@@ -812,6 +859,7 @@ class ToolCallHarness:
                     start, end = read.get("char_start"), read.get("char_end")
                     if isinstance(start, int) and isinstance(end, int):
                         total_read_chars += max(0, end - start)
+            sync_status(remaining_turns=exploration_turns - turn)
             if config.max_total_read_chars is not None and total_read_chars > config.max_total_read_chars:
                 # Preserve the actual observation before finalization, even if
                 # a tool violates its requested character bound.
@@ -975,6 +1023,9 @@ def decision_options(options: ModelCallOptions, choices: dict) -> ModelCallOptio
 
 def _append_error(log: list[ToolCallHarnessEvent], detail: str, code: C | None = None) -> None:
     log.append(ToolCallHarnessEvent(kind="error", detail=detail, failure_code=code))
+    status = active_status("researcher")
+    if status is not None:
+        status.failure(code.value if code is not None else C.UNKNOWN.value)
 
 
 def _record_budget_stop(*, scope, code, detail, occurrence_id, budget) -> None:

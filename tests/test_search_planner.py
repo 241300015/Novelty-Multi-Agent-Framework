@@ -16,6 +16,7 @@ import pytest
 from backend.env import (ModelClientError, ModelProfile, ModelResponse,
                          OpenAICompatibleChatClient, PromptLibrary)
 from novelty_agent_framework.core import RuntimeArtifactManager, RuntimeDebugConfig
+from novelty_agent_framework.core.harness_status import STATUS_PREFIX
 from novelty_agent_framework.agents import (
     SearchPlannerAgent,
     SearchPlannerExhaustedError,
@@ -36,6 +37,25 @@ def repair_reply(draft):
         option = schema["properties"]["option_id"]["enum"][0]
         return json.dumps({"option_id": option, "draft": draft})
     return reply
+
+
+def assert_retry_preserves_request(before, after):
+    before_messages, before_options = before
+    after_messages, after_options = after
+    assert before_options == after_options
+    assert before_messages[:-1] == after_messages[:-1]
+    assert before_messages[-1].role == after_messages[-1].role == "user"
+    separator = "\n\n" + STATUS_PREFIX
+    before_prompt, before_marker, before_status = before_messages[-1].content.rpartition(separator)
+    after_prompt, after_marker, after_status = after_messages[-1].content.rpartition(separator)
+    assert before_marker == after_marker == separator
+    assert before_prompt == after_prompt
+    decoder = json.JSONDecoder()
+    before_snapshot, before_end = decoder.raw_decode(before_status)
+    after_snapshot, after_end = decoder.raw_decode(after_status)
+    assert before_status[before_end:] == after_status[after_end:]
+    assert before_snapshot["scope"] == after_snapshot["scope"]
+    assert after_snapshot["search"]["retry_count"] == before_snapshot["search"]["retry_count"] + 1
 
 
 class StubModelClient:
@@ -293,7 +313,7 @@ def test_task_point_mismatch_fails_before_model_call() -> None:
     [
         (
             lambda data: data["concepts"][0].update(terms=[""]),
-            "词项全为空",
+            "terms in C1 are blank",
         ),
         (
             lambda data: data["concepts"][0].update(terms=["efficient robust learning"]),
@@ -348,7 +368,7 @@ def test_retries_after_model_network_error_then_succeeds() -> None:
 
     assert plan.task_id == task.task_id
     assert len(client.calls) == 2
-    assert client.calls[0][0] == client.calls[1][0]
+    assert_retry_preserves_request(client.calls[0], client.calls[1])
 
 def test_invalid_schema_fails_after_one_retry() -> None:
     client = StubModelClient("{}", repair_reply({}))
@@ -435,7 +455,7 @@ def test_async_planner_retries_with_feedback_and_keeps_task_binding():
         plan = await agent.aplan(make_point(), task)
         assert (plan.novelty_point_id, plan.task_id) == (task.novelty_point_id, task.task_id)
         assert len(client.calls) == 3
-        assert client.calls[0][0] == client.calls[1][0]
+        assert_retry_preserves_request(client.calls[0], client.calls[1])
         assert "合法 JSON" in client.calls[2][0][1].content
     asyncio.run(run())
 

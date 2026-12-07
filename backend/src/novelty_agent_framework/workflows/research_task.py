@@ -16,6 +16,10 @@ from pydantic import ValidationError
 
 from ..core.format_repair import repair_json
 from ..core import ToolCallHarness, ToolCallHarnessConfig, ToolCallHarnessError
+from ..core.harness_state import EvidenceState
+from ..core.harness_status import StatusModelClient, status_invocation
+from ..core.research_harness_status import supplement_leads
+from ..schemas.harness_status import HarnessStatusConfig
 from ..core.research_card_harness import ResearchCardHarness, project_search_route
 from ..schemas import (
     ReferenceReadResult,
@@ -86,6 +90,7 @@ class TaskResearcherConfig:
     reuse_reader_results: bool = False
     enable_evidence_checkpoint: bool = False
     runtime_state_projection: bool = False
+    harness_status: HarnessStatusConfig = field(default_factory=HarnessStatusConfig)
     guided_reading: bool = False
     text_choices: bool = False
     full_text_limit_per_task: int = 2
@@ -116,13 +121,14 @@ class TaskResearcherWorkflow:
         prompts: PromptLibrary | None = None,
         config: TaskResearcherConfig | None = None,
     ) -> None:
-        self.model_client = model_client
+        self.config = config or TaskResearcherConfig()
+        self.model_client = (StatusModelClient(model_client, "researcher")
+                             if self.config.harness_status.enabled else model_client)
         self.tools = tool_registry
         self.evidence_builder = evidence_builder
         self.prompts = prompts
-        self.config = config or TaskResearcherConfig()
         self.harness = ToolCallHarness(
-            model_client,
+            self.model_client,
             tool_registry,
             action_policy_factory=(lambda registry, scope: ResearchReadingPolicy(
                 registry, scope, max_chars=min(self.config.max_chars_per_read, 16000),
@@ -146,6 +152,23 @@ class TaskResearcherWorkflow:
 
     async def ainvoke(self, request: TaskResearchRequest) -> TaskResearchResult:
         request = TaskResearchRequest.model_validate(request)
+        with status_invocation(self.config.harness_status, role="researcher",
+                               task=request.research_task, run_id=request.run_id) as status:
+            if status is not None:
+                status.observe(supplement_leads(request.research_task), origin="coordinator_supplement")
+            result = await self._invoke(request)
+            if status is not None:
+                evidence = {item.evidence_id: item for item in result.evidence}
+                status.observe(tuple(
+                    EvidenceState(
+                        card_id=card.card_id, stage="built", source="TaskResearchResult.evidence_cards",
+                        work_ids=tuple(sorted({evidence[key].work_id for key in card.evidence_ids})),
+                    )
+                    for card in result.evidence_cards
+                ), origin="research_completed")
+            return result
+
+    async def _invoke(self, request: TaskResearchRequest) -> TaskResearchResult:
         checkpoint = (EvidenceCheckpointSession(self.evidence_builder, request)
                       if self.config.enable_evidence_checkpoint else None)
         registry = EvidenceCheckpointRegistry(self.tools, checkpoint) if checkpoint else self.tools
@@ -363,10 +386,10 @@ class TaskResearcherWorkflow:
         try:
             response = await self.model_client.acomplete([
                 ChatMessage(role="system", content=with_chinese_explanations(
-                    "Correct only the rejected evidence drafts. No tools are available. "
-                    "Copy quotes verbatim from reader_results[].text, preserving LaTeX and punctuation. Group each card by source work. "
-                    "Do not invent provenance IDs. Return ResearchFinishDraft JSON, or "
-                    "cards=[] and a no_evidence_reason if the drafts cannot be grounded."
+                    "<repair>\nCorrect ONLY the rejected EvidenceCard drafts. No tools are available. "
+                    "Copy quotations verbatim from reader_results[].text and preserve LaTeX and punctuation. "
+                    "Group each card by Work. MUST NOT invent provenance IDs. Return ResearchFinishDraft JSON, "
+                    "or cards=[] and a no_evidence_reason if the drafts cannot be grounded.\n</repair>"
                 )),
                 ChatMessage(role="user", content=json.dumps(payload, ensure_ascii=False)),
             ], options=replace(self.config.model_options, tools=(), tool_choice="none"))
@@ -434,8 +457,8 @@ class TaskResearcherWorkflow:
             rendered = self.prompts.render(self.config.prompt_name, **variables)
             return rendered.system + self._research_skills(), rendered.user + "\n\n" + self._capability_note(tool_names) + recovery_note
         return (
-            "Use only registered tools. Finish with strict ResearchFinishDraft JSON. "
-            "Never invent provenance handles." + self._research_skills(),
+            "<constraints>\nUse ONLY registered tools. Finish with strict ResearchFinishDraft JSON. "
+            "NEVER invent provenance handles.\n</constraints>" + self._research_skills(),
             "\n".join(f"{key}: {value}" for key, value in variables.items()) + "\n" + self._capability_note(tool_names) + recovery_note,
         )
 

@@ -26,7 +26,7 @@ from .browser_backend import BrowserBackend
 
 class BrowserTool:
     name = "browser"
-    description = "按 SourceRecord 句柄获取网页正文并保存为可读取 Artifact。"
+    description = "Fetch the body of a webpage by SourceRecord handle and save it as a readable Artifact."
     args_schema = BrowserArguments
 
     def __init__(
@@ -145,7 +145,7 @@ class BrowserTool:
             tool_name=self.name,
             arguments=arguments.model_dump(mode="json"),
             succeeded=True,
-            summary=f"获取网页并保存 {len(result.artifacts)} 个 Artifact",
+            summary=f"Fetched webpages and saved {len(result.artifacts)} Artifacts",
             payload={
                 "browser_result": result.model_dump(mode="json"),
                 "browser_fetch": fetched.model_dump(mode="json"),

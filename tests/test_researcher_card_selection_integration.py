@@ -11,6 +11,8 @@ from backend.env import ModelCallBudgetExceeded, ModelResponse, ModelToolCall
 from novelty_agent_framework.config import factory
 from novelty_agent_framework.config.loader import load_application_config
 from novelty_agent_framework.core import RuntimeArtifactManager, RuntimeDebugConfig
+from novelty_agent_framework.core.harness_state import HarnessRunState, StateRef, StateScope, current_harness_run
+from novelty_agent_framework.core.harness_status import STATUS_PREFIX, record_handoff
 from novelty_agent_framework.ports import SearchHit
 from novelty_agent_framework.schemas import (
     NoveltyPoint,
@@ -66,18 +68,20 @@ class ScriptedResearcher:
         self.fail_at = fail_at
         self.exploration_calls = []
         self.card_calls = []
+        self.card_messages = []
         self.card_request_contexts = {}
 
     async def acomplete(self, messages, *, options):
         schema = (options.response_format or {}).get("json_schema", {})
         if schema.get("name") == "research_card_selection":
             assert options.tools == () and options.tool_choice == "none"
-            payload = json.loads(messages[1].content)
+            payload, _ = json.JSONDecoder().raw_decode(messages[1].content)
             title = payload["candidate"]["title"]
             expected = next(text for _, work, text in PAPERS if title == work)
             texts = set(span["text"] for span in payload["quotation_options"].values())
             assert texts == {expected}
             self.card_calls.append(title)
+            self.card_messages.append(messages)
             self.card_request_contexts[title] = payload["route_context"]
             if self.outcome:
                 response = self.outcome(title)
@@ -107,11 +111,11 @@ class ScriptedResearcher:
         else:
             assert len(options.tools) == 1, "unexpected mixed-work final model call"
             assert options.tools[0].name == "choose_research_action"
-            menu = json.loads(options.tools[0].description.split("选项：", 1)[1])
+            menu = json.loads(options.tools[0].description.split("Options: ", 1)[1])
         assert menu, "unexpected mixed-work final model call"
         # Discover, read all offered abstracts, and let the existing automatic
         # card-full-text stage fetch originals only for works with built cards.
-        preferred = next((k for k, label in menu.items() if "纳入证据卡候选" in label), None)
+        preferred = next((k for k, label in menu.items() if "Keep as EvidenceCard candidate" in label), None)
         option_id = preferred or next(iter(menu))
         if self.text_choices:
             return draft({"option_id": option_id})
@@ -204,7 +208,7 @@ def test_formal_entry_hands_off_to_one_card_selector_per_read_work(workflow_fixt
     assert client.card_calls == [title for _, title, _ in PAPERS]
     exploration_messages, _ = client.exploration_calls[0]
     guided_plan_text = exploration_messages[1].content.split(
-        "Fixed SearchPlan (context only; execution is Harness-owned):\n", 1,
+        "Context only. The Harness owns execution.\n", 1,
     )[1]
     guided_plan, _ = json.JSONDecoder().raw_decode(guided_plan_text)
     expected_routes = [
@@ -279,6 +283,59 @@ def test_card_routes_are_bound_to_each_works_actual_result_refs(workflow_fixture
         PAPERS[2][1]: ("task_reference", ["direct_precedent", "similar_mechanism", "similar_effect"]),
     }
     assert len(search.queries) == 3
+
+
+def test_card_status_limits_evidence_to_current_work_and_keeps_task_handoff(workflow_fixture):
+    make, _, _ = workflow_fixture
+    rejected_first_draft = False
+
+    def reject_once(title):
+        nonlocal rejected_first_draft
+        if title == PAPERS[0][1] and not rejected_first_draft:
+            rejected_first_draft = True
+            return draft({"unexpected": "invalid card draft"})
+
+    client = ScriptedResearcher(outcome=reject_once)
+    researcher = make(client).services.task_researcher
+    req = request()
+    run = HarnessRunState(req.run_id)
+    token = current_harness_run.set(run)
+    try:
+        record_handoff(req.research_task, "planner")
+        record_handoff(req.research_task, "researcher", req.search_plan)
+        result = asyncio.run(researcher.ainvoke(req))
+    finally:
+        current_harness_run.reset(token)
+
+    def status(messages):
+        tail = messages[-1]
+        assert tail.role == "user"
+        assert sum(message.content.count(STATUS_PREFIX) for message in messages if message.content) == 1
+        status_text = tail.content.rsplit(STATUS_PREFIX, 1)[1]
+        return json.JSONDecoder().raw_decode(status_text)[0]
+
+    assert result.status.value == "completed"
+    assert len(result.read_results) == len(result.evidence_cards) == 3
+    explored = status(client.exploration_calls[-1][0])
+    assert len(explored["evidence"]["candidates"]) == 3
+    assert "search" in explored and "work_scope" not in explored
+    assert client.card_calls == [PAPERS[0][1], PAPERS[0][1], PAPERS[1][1], PAPERS[2][1]]
+    by_title = dict(zip((paper[1] for paper in PAPERS), result.read_results, strict=True))
+    for title, messages in zip(client.card_calls, client.card_messages, strict=True):
+        snapshot = status(messages)
+        read = by_title[title]
+        assert snapshot["phase"] == "evidence"
+        assert snapshot["scope"] == explored["scope"]
+        assert snapshot["work_scope"] == {"namespace": read.namespace.value, "work_id": read.work_id}
+        assert "search" not in snapshot
+        assert [item["work_id"] for item in snapshot["evidence"]["candidates"]] == [read.work_id]
+        assert [item["read_id"] for item in snapshot["evidence"]["reads"]] == [read.read_id]
+        assert snapshot["evidence"]["cards"] is None
+        handoff = snapshot["progress"]["handoff"]
+        assert handoff == explored["progress"]["handoff"]
+        scope = StateScope.model_validate(snapshot["scope"])
+        assert run.resolve(StateRef.model_validate(handoff["task_ref"]), scope=scope) == req.research_task
+        assert run.resolve(StateRef.model_validate(handoff["plan_ref"]), scope=scope) == req.search_plan
 
 
 def test_legacy_prompt_preserves_expression_only_projection(workflow_fixture):
@@ -362,7 +419,7 @@ def test_skip_and_quota_audit_preserve_reader_text_and_avoid_model_calls(workflo
         async def acomplete(self, messages, *, options):
             if messages[-1].content.startswith("Current Harness choices") and PAPERS[0][2] in messages[-1].content:
                 menu = json.loads(messages[-1].content.splitlines()[1])
-                skip = next((key for key, label in menu.items() if "跳过此文献" in label), None)
+                skip = next((key for key, label in menu.items() if "Skip this paper" in label), None)
                 if skip:
                     self.exploration_calls.append((messages, options))
                     return draft({"option_id": skip})

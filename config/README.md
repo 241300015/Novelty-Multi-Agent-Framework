@@ -8,7 +8,9 @@
 
 默认 PDF 使用本地 MinerU，关闭硅基流动 OCR 兜底（`ocr_fallback_enabled=false`），因为现有本地 Qwen 没有声明视觉能力；需要云端 OCR 时显式选择云端 profile 或启用该开关。模型切换只替换文本调用，不会把图片发送给不支持视觉的模型。历史专用厂商探针、live 测试与冻结实验仍显式指定其被测模型，不属于默认工作流。
 
-私人 DeepSeek 官方凭据使用 `profiles/private-cloud-workflow.json` 和 `DEEPSEEK_API_KEY`，端点为 `https://api.deepseek.com`。该部署的工具调用、auto/none 和 JSON 输出已用合成消息验证，记录见 `docs/experiments/20261010_web_retirement/official-capabilities.json`。两个显式云端 profile 均启用硅基流动 PDF OCR；PaperInput 入口不调用 PDF 解析与 OCR。
+私人 DeepSeek 官方凭据使用 `profiles/private-cloud-workflow.json` 和 `DEEPSEEK_API_KEY`，端点为 `https://api.deepseek.com`。该部署的工具调用、auto/none 和 JSON 输出已用合成消息验证，记录见 `docs/experiments/20261010_web_retirement/official-capabilities.json`。上述两个 DeepSeek profile 均启用硅基流动 PDF OCR；PaperInput 入口不调用 PDF 解析与 OCR。
+
+显式选择 [OpenAI Luna profile](profiles/openai-gpt6-luna.json) 可让五个查新角色使用 OpenAI 托管的 `gpt-6-luna`。凭据读取 `OPENAI_API_KEY`，Chat Completions 使用 `reasoning_effort=none`。以 `NOVELTY_EXPERIMENT_PROFILE=config/profiles/openai-gpt6-luna.json` 选择该配置。只验证云端查新角色时，可通过 PaperInput 入口直接提供已解析输入。
 
 正式入口通过 `load_application_config` 解析、`preflight_config` 校验和 `prepare_startup` 保存启动快照。配置优先级为schema默认→配置分片→profile→支持的环境覆盖→显式override/CLI；对象合并，数组整体替换。实际值与字段来源、选用Prompt、源码内容、依赖声明及输入一起保存。
 

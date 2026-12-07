@@ -11,7 +11,9 @@ from backend.env.model_client import ModelCallBudgetExceeded, ModelContextAdmiss
 from novelty_agent_framework.agents import SearchPlannerAgent, SearchPlannerExhaustedError
 from novelty_agent_framework.agents.search_plan_compiler import SearchPlanCompilationError, SemanticLimits
 from novelty_agent_framework.schemas.failures import FailureCode as C
-from test_search_planner import make_point, make_task, valid_draft, PROMPTS_ROOT, repair_reply
+from test_search_planner import (
+    PROMPTS_ROOT, assert_retry_preserves_request, make_point, make_task, repair_reply, valid_draft,
+)
 from test_workflow import build_workflow, make_paper, RecordingTaskResearcher
 
 
@@ -84,7 +86,7 @@ def test_transient_retry_preserves_request(asynchronous, error, monkeypatch):
     monkeypatch.setattr('novelty_agent_framework.agents.search_planner.asyncio.sleep', sleep)
     client = Client(error, good())
     assert run(client, asynchronous).task_id == 'T-1'
-    assert client.calls[0] == client.calls[1]
+    assert_retry_preserves_request(client.calls[0], client.calls[1])
     assert delays == [0.5]
 
 
@@ -126,7 +128,7 @@ def test_compilation_feedback_preserves_every_issue_and_failed_draft():
     assert C.PLANNER_TOO_MANY_ALIAS.value in content
     assert C.PLANNER_GENERIC_TERM.value in content
     assert '"alias": ["DGNN", "dynamic GNN"]' in content
-    assert '最多保留 0 个' in content
+    assert 'Keep at most 0 aliases' in content
 
 
 def test_transport_retry_does_not_erase_repair_context(monkeypatch):
@@ -135,7 +137,7 @@ def test_transport_retry_does_not_erase_repair_context(monkeypatch):
     monkeypatch.setattr('novelty_agent_framework.agents.search_planner.asyncio.sleep', sleep)
     client = Client('broken draft', http_error(503), repair_reply(valid_draft(make_task())))
     run(client, True)
-    assert client.calls[1] == client.calls[2]
+    assert_retry_preserves_request(client.calls[1], client.calls[2])
     assert 'broken draft' in client.calls[2][0][1].content
 
 

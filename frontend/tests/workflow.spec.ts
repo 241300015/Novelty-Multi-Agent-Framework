@@ -276,6 +276,10 @@ test('从历史任务详情可一键返回工作台，且首页保持统一入�
   await page.goto('/?page=workspace');
   await page.getByRole('button', { name: /^已完成论文\.pdf/ }).click();
   await expect(page.getByRole('heading', { name: '查新完成', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '返回工作台', exact: true }).click();
+  await expect(page.getByRole('button', { name: '选择论文 PDF' })).toBeVisible();
+
+  await page.getByRole('button', { name: /^已完成论文\.pdf/ }).click();
   await page.getByRole('button', { name: '查看查新报告' }).click();
   await expect(page.getByRole('heading', { name: 'r.md' })).toBeVisible();
 

@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Clock3, Radio } from 'lucide-react';
+import { Check, ChevronLeft, Clock3, Radio } from 'lucide-react';
 import { useState } from 'react';
 import { api, normalizeError } from '../../api/client';
 import { stageIndex, stageLabels, type RunSnapshot } from '../../api/contracts';
@@ -49,9 +49,11 @@ export function ProgressView({ snapshot, reconnecting, onBackToWorkspace }: Prop
           </p>
         )}
         {onBackToWorkspace && (
-          <button type="button" className="workspace-back-link" onClick={onBackToWorkspace}>
-            <ArrowLeft size={15} aria-hidden="true"/>返回查新工作台
-          </button>
+          <div className="progress-back-wrap">
+            <button type="button" className="reader-action" onClick={onBackToWorkspace}>
+              <ChevronLeft size={18} aria-hidden="true"/>返回工作台
+            </button>
+          </div>
         )}
       </div>
       <div className="run-sequence">

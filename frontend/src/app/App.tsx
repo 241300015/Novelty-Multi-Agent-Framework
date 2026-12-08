@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { BookOpen, Check, RotateCcw } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, ChevronLeft, RotateCcw } from 'lucide-react';
 import { api, normalizeError, runFailureMessage } from '../api/client';
 import { UploadView } from '../features/upload/UploadView';
 import { loadRecentRuns, removeRecentRun, saveRecentRun, type RecentRunItem } from '../features/upload/recentRuns';
@@ -128,13 +128,20 @@ export default function App() {
         onRemoveRecent={taskId => setRecentRuns(removeRecentRun(taskId))}/>;
     }
     if (status === 'failed') {
+      const canRetryQuery = Boolean(error && error.status !== 404);
       return <section className="panel failure">
+        {canRetryQuery && <div className="task-panel-nav">
+          <button type="button" className="reader-action" onClick={restart}><ChevronLeft size={18} aria-hidden="true"/>返回工作台</button>
+        </div>}
         <p className="eyebrow">本次查新未能完成</p>
         <h1>{error?.status === 404 ? '任务已失效' : '暂时遇到问题'}</h1>
         <p role="alert">{error?.message ?? runFailureMessage(run?.error ?? null)}</p>
         <p className="task-id">任务编号 {id}</p>
-        <button className="primary" onClick={restart}><RotateCcw size={18}/>重新开始</button>
-        {error && error.status !== 404 && <button className="text-button" onClick={retry}>重新查询任务</button>}
+        <div className="task-panel-actions">
+          {canRetryQuery
+            ? <button type="button" className="primary" onClick={retry}><RotateCcw size={18} aria-hidden="true"/>重新查询任务</button>
+            : <button type="button" className="primary" onClick={restart}><ArrowLeft size={18} aria-hidden="true"/>返回查新工作台</button>}
+        </div>
       </section>;
     }
     if (readingReport && run) {
@@ -142,12 +149,16 @@ export default function App() {
     }
     if (status === 'succeeded') {
       return <section className="panel completion">
+        <div className="task-panel-nav">
+          <button type="button" className="reader-action" onClick={restart}><ChevronLeft size={18} aria-hidden="true"/>返回工作台</button>
+        </div>
         <div className="success-mark"><Check size={36}/></div>
         <p className="eyebrow">本次查新流程已结束</p>
         <h1>{unfinished ? '部分核验未完成' : '查新完成'}</h1>
         {unfinished && <p>报告包含未完成的核验，请查看各查新点的原因与证据范围。</p>}
-        <button className="primary" onClick={() => setParams({ run: id, view: 'report' })}><BookOpen size={18}/>查看查新报告</button>
-        <button className="text-button" onClick={restart}>开始新的查新</button>
+        <div className="task-panel-actions">
+          <button type="button" className="primary" onClick={() => setParams({ run: id, view: 'report' })}><BookOpen size={18} aria-hidden="true"/>查看查新报告</button>
+        </div>
       </section>;
     }
     return <ProgressView key={id} snapshot={run} reconnecting={reconnecting} onBackToWorkspace={openUpload}/>;

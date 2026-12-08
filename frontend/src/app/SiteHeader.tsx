@@ -7,9 +7,10 @@ export type Section = 'home' | 'workspace' | 'example' | 'guide';
 interface Props {
   section: Section;
   workspaceLink: string;
+  workspaceCurrent?: boolean;
 }
 
-export function SiteHeader({ section, workspaceLink }: Props) {
+export function SiteHeader({ section, workspaceLink, workspaceCurrent = section === 'workspace' }: Props) {
   const [expanded, setExpanded] = useState(false);
   const location = useLocation();
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -26,9 +27,8 @@ export function SiteHeader({ section, workspaceLink }: Props) {
   }, [expanded]);
 
   const links = [
-    { key: 'home', label: '研究首页', to: '/' },
-    { key: 'workspace', label: '查新工作台', to: workspaceLink },
-    { key: 'example', label: '示例报告', to: '?page=example' },
+    { key: 'workspace', label: '查新工作台', to: workspaceLink, current: workspaceCurrent },
+    { key: 'example', label: '示例报告', to: '?page=example', current: section === 'example' },
   ];
 
   return <header className="site-header" ref={header} onKeyDown={e => {
@@ -40,7 +40,7 @@ export function SiteHeader({ section, workspaceLink }: Props) {
     <div className="masthead">
       <Link to="/" className="wordmark" aria-label="返回首页"><span className="brand-seal" aria-hidden="true"/><span lang="en">XNovelty</span></Link>
       <nav aria-label="主导航" id="primary-navigation" className={expanded ? 'top-nav is-open' : 'top-nav'}>
-        {links.map(link => <Link key={link.key} to={link.to} aria-current={section === link.key ? 'page' : undefined} onClick={() => setExpanded(false)}>{link.label}</Link>)}
+        {links.map(link => <Link key={link.key} to={link.to} aria-current={link.current ? 'page' : undefined} onClick={() => setExpanded(false)}>{link.label}</Link>)}
       </nav>
       <div className="header-tools">
         <Link className="guide-link" aria-current={section === 'guide' ? 'page' : undefined} to="?page=guide"><BookMarked size={16} strokeWidth={1.5} aria-hidden="true"/><span>使用指南</span></Link>

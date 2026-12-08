@@ -150,14 +150,17 @@ export default function App() {
         <button className="text-button" onClick={restart}>开始新的查新</button>
       </section>;
     }
-    return <ProgressView key={id} snapshot={run} reconnecting={reconnecting}/>;
+    return <ProgressView key={id} snapshot={run} reconnecting={reconnecting} onBackToWorkspace={openUpload}/>;
   }
+
+  const inTaskView = section === 'workspace' && Boolean(id || resourceId);
+  const headerWorkspaceLink = inTaskView ? '?page=workspace' : lastWorkspace;
 
   return <div className="app-shell" onDragOver={e => e.preventDefault()} onDrop={e => e.preventDefault()}>
     <a className="skip-link" href="#content">跳至主要内容</a>
-    {section !== 'home' && <SiteHeader section={section} workspaceLink={lastWorkspace}/>}
+    {section !== 'home' && <SiteHeader section={section} workspaceLink={headerWorkspaceLink} workspaceCurrent={section === 'workspace' && !inTaskView}/>}
     <main ref={main} id="content" tabIndex={-1} className={section === 'workspace' ? 'workspace' : section === 'home' ? 'home-main' : 'reference-main'}>
-      {section === 'home' && <Landing onStart={openUpload} workspaceLink={lastWorkspace}/>}
+      {section === 'home' && <Landing onStart={openUpload}/>}
       {(section === 'example' || section === 'guide') && (
         <Suspense fallback={<p role="status">正在加载页面…</p>}>
           <ReferenceView mode={section} onStart={openUpload}/>

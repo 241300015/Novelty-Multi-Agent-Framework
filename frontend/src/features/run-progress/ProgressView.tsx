@@ -1,4 +1,4 @@
-import { Check, Clock3, Radio } from 'lucide-react';
+import { ArrowLeft, Check, Clock3, Radio } from 'lucide-react';
 import { useState } from 'react';
 import { api, normalizeError } from '../../api/client';
 import { stageIndex, stageLabels, type RunSnapshot } from '../../api/contracts';
@@ -6,9 +6,10 @@ import { stageIndex, stageLabels, type RunSnapshot } from '../../api/contracts';
 interface Props {
   snapshot: RunSnapshot | null;
   reconnecting: boolean;
+  onBackToWorkspace?: () => void;
 }
 
-export function ProgressView({ snapshot, reconnecting }: Props) {
+export function ProgressView({ snapshot, reconnecting, onBackToWorkspace }: Props) {
   const current = snapshot?.progress ? stageIndex(snapshot.progress.stage) : -1;
   const hasStage = current >= 0 && snapshot?.status === 'running';
   const round = snapshot?.progress?.round ?? 0;
@@ -46,6 +47,11 @@ export function ProgressView({ snapshot, reconnecting }: Props) {
             <span>自动纠错</span> 已记录 {corrections.event_count} 次
             {corrections.unresolved_correction_ids.length > 0 ? `（待处理 ${corrections.unresolved_correction_ids.length} 项）` : '（已全部收敛）'}
           </p>
+        )}
+        {onBackToWorkspace && (
+          <button type="button" className="workspace-back-link" onClick={onBackToWorkspace}>
+            <ArrowLeft size={15} aria-hidden="true"/>返回查新工作台
+          </button>
         )}
       </div>
       <div className="run-sequence">

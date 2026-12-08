@@ -254,8 +254,36 @@ test('工作台检测降级健康态，并自动清理 404 的最近任务记录
 
   await page.goto('/?page=workspace');
   await expect(page.getByText(/后端查新工作流当前未就绪/)).toBeVisible();
+  await expect(page.getByRole('link', { name: '研究首页' })).toHaveCount(0);
   await page.getByRole('button', { name: /^旧论文\.pdf/ }).click();
   await expect(page.getByRole('heading', { name: '任务已失效' })).toBeVisible();
-  await page.getByRole('button', { name: '重新开始' }).click();
+  await page.getByRole('link', { name: '查新工作台' }).click();
+  await expect(page.getByRole('button', { name: '选择论文 PDF' })).toBeVisible();
   await expect(page.getByText('旧论文.pdf')).toHaveCount(0);
+});
+
+test('从历史任务详情可一键返回工作台，且首页保持统一入口形态', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem('novelty.recent_runs.v1', JSON.stringify([
+      { task_id: 'test-run', filename: '已完成论文.pdf', created_at: '2026-12-09T00:00:00Z' },
+    ]));
+  });
+  await page.route('**/api/novelty/runs/test-run?view=reader', route =>
+    route.fulfill({ json: { ...snapshot('succeeded'), report } }));
+  await page.route('**/api/novelty/runs/test-run/report?*', route =>
+    route.fulfill({ body: '# 报告内容', headers: { 'content-type': 'text/markdown; charset=utf-8', 'content-disposition': 'inline; filename="r.md"' } }));
+
+  await page.goto('/?page=workspace');
+  await page.getByRole('button', { name: /^已完成论文\.pdf/ }).click();
+  await expect(page.getByRole('heading', { name: '查新完成', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '查看查新报告' }).click();
+  await expect(page.getByRole('heading', { name: 'r.md' })).toBeVisible();
+
+  await page.getByRole('link', { name: '查新工作台' }).click();
+  await expect(page.getByRole('button', { name: '选择论文 PDF' })).toBeVisible();
+
+  await page.getByRole('button', { name: /^已完成论文\.pdf/ }).click();
+  await page.getByRole('link', { name: '返回首页', exact: true }).click();
+  await expect(page.getByRole('button', { name: '开始查新', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: '返回任务' })).toHaveCount(0);
 });

@@ -2,10 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { limits, validateFiles } from '../features/upload/validation';
-import { ApiError, downloadFilename, normalizeError, safeApiUrl } from '../api/client';
-import { snapshotSchema, stageIndex } from '../api/contracts';
+import { ApiError, downloadFilename, normalizeError, runFailureMessage, safeApiUrl } from '../api/client';
+import { conciseReportSchema, snapshotSchema, stageIndex } from '../api/contracts';
 import { retryDelay } from '../features/run-progress/useRun';
+import { ProgressView } from '../features/run-progress/ProgressView';
 import { UploadView } from '../features/upload/UploadView';
+import { loadRecentRuns, removeRecentRun, saveRecentRun } from '../features/upload/recentRuns';
+import { ConciseArticle } from '../features/report/ConciseArticle';
 import { Markdown } from '../features/report/Markdown';
 import { ReportView } from '../features/report/ReportView';
 const pdf = () => new File(['%PDF-1.4'], '论文.pdf', { type: 'application/pdf' });
@@ -68,4 +71,46 @@ it('结构化报告回放区分运行超时与模型判断证据不足', () => {
   expect(screen.getByText(/NP-1 · 核验超时或预算耗尽，尚未完成/)).toBeVisible();
   expect(screen.getByText(/NP-2 · 现有证据不足，无法裁定/)).toBeVisible();
   expect(screen.getByText(/NP-3 · 部分新颖/)).toBeVisible();
+});
+
+it('后端错误码白名单映射且不泄露原始异常串', () => {
+  expect(runFailureMessage({ code: 'model_budget_exhausted', message: 'raw', retryable: false })).toContain('预算已用尽');
+  expect(runFailureMessage({ code: 'paper_parse_failed', message: 'raw', retryable: false })).toContain('论文解析失败');
+  expect(runFailureMessage('API_KEY=secret')).not.toContain('secret');
+});
+
+it('简版报告支持按查新结论筛选查新点', async () => {
+  const report = conciseReportSchema.parse({
+    schema_version: 1, title: '筛选测试', title_en: null, compiled_on: '2026-12-09',
+    purpose: '目的', technical_summary: '要点', scope: '范围',
+    search: { sources: ['arXiv'], terms: ['a'], planned_queries: [], metadata_sources: [], metadata_note: '' },
+    references: [],
+    points: [
+      { number: 1, claim: '主张一：新颖方法', review_status: 'reviewed', incomplete_reason: null, verdict: 'novel', verdict_label: '具备新颖性', summary: '新颖', verdict_reason: null, evidence_note: null, comparisons: [] },
+      { number: 2, claim: '主张二：部分新颖', review_status: 'reviewed', incomplete_reason: null, verdict: 'partially_novel', verdict_label: '部分新颖', summary: '部分', verdict_reason: null, evidence_note: null, comparisons: [] },
+    ],
+    comparison_scope: '范围', limitations: [], generation_note: '注',
+  });
+  render(<ConciseArticle report={report}/>);
+  expect(screen.getByText('主张一：新颖方法')).toBeVisible();
+  expect(screen.getByText('主张二：部分新颖')).toBeVisible();
+  await userEvent.click(screen.getByRole('button', { name: '新颖 (1)' }));
+  expect(screen.getByText('主张一：新颖方法')).toBeVisible();
+  expect(screen.queryByText('主张二：部分新颖')).not.toBeInTheDocument();
+});
+
+it('最近任务记录支持保存、去重与 404 移除，进度页展示纠错计数', () => {
+  window.localStorage.clear();
+  saveRecentRun({ task_id: 't1', filename: 'a.pdf', created_at: '2026-12-09T00:00:00Z' });
+  saveRecentRun({ task_id: 't2', filename: 'b.pdf', created_at: '2026-12-09T00:01:00Z' });
+  expect(loadRecentRuns().map(r => r.task_id)).toEqual(['t2', 't1']);
+  removeRecentRun('t2');
+  expect(loadRecentRuns().map(r => r.task_id)).toEqual(['t1']);
+
+  const snap = snapshotSchema.parse({
+    task_id: 't1', status: 'running', created_at: 'x', updated_at: 'x', error: null,
+    progress: { stage: 'research', round: 1, corrections: { counts: { resolved: 2 }, unresolved_correction_ids: [], event_count: 2 } },
+  });
+  render(<ProgressView snapshot={snap} reconnecting={false}/>);
+  expect(screen.getByText(/已记录 2 次/)).toBeVisible();
 });

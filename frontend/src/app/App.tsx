@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { BookOpen, Check, RotateCcw } from 'lucide-react';
-import { api, normalizeError } from '../api/client';
+import { api, normalizeError, runFailureMessage } from '../api/client';
 import { UploadView } from '../features/upload/UploadView';
+import { loadRecentRuns, removeRecentRun, saveRecentRun, type RecentRunItem } from '../features/upload/recentRuns';
 import { useRun } from '../features/run-progress/useRun';
 import { ProgressView } from '../features/run-progress/ProgressView';
 import { ReportView } from '../features/report/ReportView';
-import { ResourceReportView } from '../features/report/ResourceReportView';
 import { Landing } from '../features/home/Landing';
-import ReferenceView from '../features/reference/ReferenceView';
 import { SiteFooter, SiteHeader, type Section } from './SiteHeader';
+
+const ReferenceView = lazy(() => import('../features/reference/ReferenceView'));
+const ResourceReportView = lazy(() => import('../features/report/ResourceReportView').then(m => ({ default: m.ResourceReportView })));
 
 const pageTitles: Record<Section, string> = {
   home: '多智能体论文查新系统', workspace: '查新工作台', example: '示例报告', guide: '使用指南',
@@ -28,6 +30,8 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submissionUncertain, setSubmissionUncertain] = useState(false);
+  const [serviceDegraded, setServiceDegraded] = useState(false);
+  const [recentRuns, setRecentRuns] = useState<RecentRunItem[]>(loadRecentRuns);
   const controller = useRef<AbortController | null>(null);
   const main = useRef<HTMLElement>(null);
   const { snapshot, error, reconnecting, retry } = useRun(resourceId ? null : id);
@@ -47,6 +51,25 @@ export default function App() {
   }, [section, id, resourceId, readingReport, status]);
 
   useEffect(() => () => controller.current?.abort(), []);
+
+  useEffect(() => {
+    if (error?.status === 404 && id) {
+      setRecentRuns(removeRecentRun(id));
+    }
+  }, [error?.status, id]);
+
+  useEffect(() => {
+    if (section !== 'workspace' || id || resourceId) return;
+    const healthController = new AbortController();
+    api.getHealth(healthController.signal)
+      .then(health => {
+        if (!healthController.signal.aborted) setServiceDegraded(health.status === 'degraded');
+      })
+      .catch(() => {
+        // Ignore unavailable health responses in offline or mocked environments.
+      });
+    return () => healthController.abort();
+  }, [section, id, resourceId]);
 
   function openUpload() {
     setParams({ page: 'workspace' });
@@ -71,6 +94,7 @@ export default function App() {
         byte => byte.toString(16).padStart(2, '0')).join('');
       const next = await api.createRun(paper, request.signal, submissionId);
       if (request.signal.aborted) return;
+      setRecentRuns(saveRecentRun({ task_id: next.task_id, filename: paper.name, created_at: next.created_at }));
       const target = new URLSearchParams({ run: next.task_id });
       setPaper(null);
       setLastWorkspace('?' + target.toString());
@@ -90,19 +114,24 @@ export default function App() {
 
   function renderWorkspace() {
     if (resourceId) {
-      return <ResourceReportView key={resourceId} id={resourceId} onClose={() => setParams({})}/>;
+      return <Suspense fallback={<p role="status">正在加载恢复报告…</p>}>
+        <ResourceReportView key={resourceId} id={resourceId} onClose={() => setParams({})}/>
+      </Suspense>;
     }
     if (!id) {
       return <UploadView paper={paper} references={[]} onFiles={file => {
         setPaper(file);
         if (!submissionUncertain) setSubmitError(null);
-      }} onSubmit={() => void submit()} busy={busy} submitBlocked={submissionUncertain} error={submitError}/>;
+      }} onSubmit={() => void submit()} busy={busy} submitBlocked={submissionUncertain} error={submitError}
+        serviceDegraded={serviceDegraded} recentRuns={recentRuns}
+        onOpenRecent={taskId => setParams({ run: taskId })}
+        onRemoveRecent={taskId => setRecentRuns(removeRecentRun(taskId))}/>;
     }
     if (status === 'failed') {
       return <section className="panel failure">
         <p className="eyebrow">本次查新未能完成</p>
         <h1>{error?.status === 404 ? '任务已失效' : '暂时遇到问题'}</h1>
-        <p role="alert">{error?.message ?? '查新运行失败。请检查文件后重新开始，或联系服务管理员。'}</p>
+        <p role="alert">{error?.message ?? runFailureMessage(run?.error ?? null)}</p>
         <p className="task-id">任务编号 {id}</p>
         <button className="primary" onClick={restart}><RotateCcw size={18}/>重新开始</button>
         {error && error.status !== 404 && <button className="text-button" onClick={retry}>重新查询任务</button>}
@@ -129,7 +158,11 @@ export default function App() {
     {section !== 'home' && <SiteHeader section={section} workspaceLink={lastWorkspace}/>}
     <main ref={main} id="content" tabIndex={-1} className={section === 'workspace' ? 'workspace' : section === 'home' ? 'home-main' : 'reference-main'}>
       {section === 'home' && <Landing onStart={openUpload} workspaceLink={lastWorkspace}/>}
-      {(section === 'example' || section === 'guide') && <ReferenceView mode={section} onStart={openUpload}/>}
+      {(section === 'example' || section === 'guide') && (
+        <Suspense fallback={<p role="status">正在加载页面…</p>}>
+          <ReferenceView mode={section} onStart={openUpload}/>
+        </Suspense>
+      )}
       {section === 'workspace' && renderWorkspace()}
     </main>
     {section !== 'home' && <SiteFooter/>}

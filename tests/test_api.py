@@ -107,6 +107,13 @@ def test_real_pdf_processing_enters_current_task_api(tmp_path: Path) -> None:
         rendered_reports = list((tmp_path / task_id).glob("*/report/*-concise.md"))
         assert len(rendered_reports) == 1
         assert preview.content == download.content == rendered_reports[0].read_bytes()
+        full_reports = [p for p in (tmp_path / task_id).glob("*/report/*.md") if not p.name.endswith("-concise.md")]
+        assert len(full_reports) == 1
+        assert snapshot["report"]["full_preview_url"] and snapshot["report"]["full_download_url"]
+        full_preview = client.get(snapshot["report"]["full_preview_url"])
+        full_download = client.get(snapshot["report"]["full_download_url"])
+        assert full_preview.status_code == full_download.status_code == 200
+        assert full_preview.content == full_download.content == full_reports[0].read_bytes()
         reader = client.get(f"/api/novelty/runs/{task_id}?view=reader").json()
         assert reader["result"] is None and snapshot["result"] is not None
         concise = client.get(reader["report"]["concise_url"])
@@ -239,3 +246,67 @@ def test_file_upload_rejects_empty_oversize_mime_and_multiple_papers(tmp_path: P
             assert response.status_code in {413, 422}
             assert response.json()['detail']['code'] == code
         assert not list(tmp_path.glob('*/input/paper.pdf'))
+
+
+def test_dual_report_variant_endpoints_and_reader_view(tmp_path: Path) -> None:
+    store = InMemoryRunStore()
+    snapshot = store.create()
+    task_id = snapshot.task_id
+    run_dir = tmp_path / task_id
+    report_dir = run_dir / "paper" / "report"
+    report_dir.mkdir(parents=True)
+    concise_md = report_dir / "paper-concise.md"
+    concise_json = report_dir / "paper-concise.json"
+    full_md = report_dir / "paper-report.md"
+    concise_md.write_text("# 简版报告\n\n摘要内容", encoding="utf-8", newline="\n")
+    concise_json.write_text(json.dumps({
+        "schema_version": 1, "title": "测试论文", "title_en": None, "compiled_on": "2026-12-09",
+        "purpose": "目的", "technical_summary": "要点", "scope": "范围",
+        "search": {"sources": ["arXiv"], "terms": ["graph"], "planned_queries": [], "metadata_sources": [], "metadata_note": ""},
+        "references": [], "points": [], "comparison_scope": "范围", "limitations": [], "generation_note": "说明",
+    }), encoding="utf-8")
+    full_md.write_text("# 完整查新报告\n\n包含全部检索过程与证据卡。", encoding="utf-8", newline="\n")
+
+    from novelty_agent_framework.services.jobs import RunReport
+
+    base = f"/api/novelty/runs/{task_id}/report"
+    store.mark_succeeded(
+        task_id,
+        {"report": {"paper_id": "paper", "conclusions": []}},
+        report=RunReport(
+            available_formats=["md"],
+            preview_url=f"{base}?disposition=inline",
+            concise_url=f"{base}/concise",
+            full_preview_url=f"{base}?variant=full&disposition=inline",
+            full_download_url=f"{base}?variant=full&disposition=attachment",
+            has_incomplete_reviews=False,
+            downloads={"md": f"{base}?disposition=attachment"},
+            corrections_url=f"/api/novelty/runs/{task_id}/corrections",
+        ),
+        report_path=concise_md,
+        full_report_path=full_md,
+    )
+    settings = NoveltyWebSettings(workflow_mode="demo", runs_root=tmp_path)
+    service = NoveltyWorkflowService(
+        workflow_factory=lambda root: NoveltyWorkflow.default(output_root=root),
+        runs_root=tmp_path,
+        store=store,
+    )
+    with TestClient(create_app(settings, service=service)) as client:
+        full_snap = client.get(f"/api/novelty/runs/{task_id}").json()
+        reader_snap = client.get(f"/api/novelty/runs/{task_id}?view=reader").json()
+        assert full_snap["result"] is not None
+        assert reader_snap["result"] is None
+        assert reader_snap["report"]["concise_url"] == f"{base}/concise"
+        assert reader_snap["report"]["full_preview_url"] == f"{base}?variant=full&disposition=inline"
+        assert reader_snap["report"]["full_download_url"] == f"{base}?variant=full&disposition=attachment"
+
+        assert client.get(reader_snap["report"]["concise_url"]).json()["title"] == "测试论文"
+        assert client.get(reader_snap["report"]["preview_url"]).text == "# 简版报告\n\n摘要内容"
+        full_resp = client.get(reader_snap["report"]["full_preview_url"])
+        assert full_resp.status_code == 200
+        assert full_resp.text == "# 完整查新报告\n\n包含全部检索过程与证据卡。"
+        full_dl = client.get(reader_snap["report"]["full_download_url"])
+        assert full_dl.status_code == 200
+        assert "attachment" in full_dl.headers["content-disposition"]
+        assert full_dl.text == "# 完整查新报告\n\n包含全部检索过程与证据卡。"

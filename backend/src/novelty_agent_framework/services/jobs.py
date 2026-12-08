@@ -58,6 +58,8 @@ class RunReport(BaseModel):
     available_formats: list[Literal["md", "pdf"]]
     preview_url: str
     concise_url: str | None = None
+    full_preview_url: str | None = None
+    full_download_url: str | None = None
     has_incomplete_reviews: bool = False
     downloads: dict[Literal["md", "pdf"], str]
     corrections_url: str | None = None
@@ -85,6 +87,7 @@ class InMemoryRunStore:
     def __init__(self) -> None:
         self._runs: dict[str, RunSnapshot] = {}
         self._report_paths: dict[str, Path] = {}
+        self._full_report_paths: dict[str, Path] = {}
         self._lock = RLock()
 
     def create(self) -> RunSnapshot:
@@ -137,10 +140,13 @@ class InMemoryRunStore:
         *,
         report: RunReport | None = None,
         report_path: Path | None = None,
+        full_report_path: Path | None = None,
     ) -> RunSnapshot:
         with self._lock:
             if report_path is not None:
                 self._report_paths[task_id] = report_path
+            if full_report_path is not None:
+                self._full_report_paths[task_id] = full_report_path
             return self._update_locked(
                 task_id,
                 status=RunStatus.SUCCEEDED,
@@ -165,8 +171,10 @@ class InMemoryRunStore:
                 snapshot = snapshot.model_copy(update={"result": None})
             return snapshot.model_copy(deep=True) if snapshot else None
 
-    def get_report_path(self, task_id: str) -> Path | None:
+    def get_report_path(self, task_id: str, *, variant: Literal["default", "concise", "full"] = "default") -> Path | None:
         with self._lock:
+            if variant == "full":
+                return self._full_report_paths.get(task_id) or self._report_paths.get(task_id)
             return self._report_paths.get(task_id)
 
     def set_model_approval(self, task_id: str, request: dict[str, str] | None) -> RunSnapshot:

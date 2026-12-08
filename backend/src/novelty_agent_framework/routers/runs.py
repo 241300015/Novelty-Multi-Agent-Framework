@@ -148,9 +148,10 @@ def get_concise_report(
 async def get_report(
     task_id: str,
     disposition: Literal["inline", "attachment"] = Query(default="inline"),
+    variant: Literal["default", "concise", "full"] = Query(default="default"),
     service: NoveltyWorkflowService = Depends(get_novelty_workflow_service),
 ) -> FileResponse:
-    resource = service.get_report(task_id)
+    resource = service.get_report(task_id, variant=variant)
     if resource is None:
         raise HTTPException(status_code=404, detail="查新报告不存在")
     path, filename = resource

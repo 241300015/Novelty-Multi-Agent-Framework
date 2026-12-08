@@ -32,16 +32,37 @@ export const reportResourceSchema = z.object({
 export type ReportResource = z.infer<typeof reportResourceSchema>;
 export const stages = ['parse_paper', 'extract_points', 'plan_research', 'research', 'validate_evidence', 'render_report'] as const;
 export const stageLabels = ['解析论文', '提取查新点', '规划检索任务', '检索并阅读文献', '核验文献证据', '生成查新报告'];
+export const healthSchema = z.object({
+  status: z.enum(['ready', 'degraded']),
+  application: z.string(),
+  workflow: z.string(),
+});
+export type HealthStatus = z.infer<typeof healthSchema>;
+
+const correctionProgress = z.object({
+  counts: z.record(z.string(), z.number()).default({}),
+  unresolved_correction_ids: z.array(z.string()).default([]),
+  event_count: z.number().int().nonnegative().default(0),
+});
+
 const conclusion = z.object({ novelty_point_id: z.string(), review_status: z.string(), incomplete_reason: z.string().nullable().optional(), verdict: z.string().nullable().optional(), verdict_reason: z.string().nullable().optional(), summary: z.string() });
 export const snapshotSchema = z.object({
   task_id: z.string().min(1), status: z.enum(['queued', 'running', 'succeeded', 'failed']),
   created_at: z.string(), updated_at: z.string(),
   model_approval: z.object({ request_id: z.string(), source: z.string(), target: z.string(), target_label: z.string(), reason: z.string(), message: z.string() }).nullish(),
   error: z.union([z.string(), z.object({ code: z.string(), message: z.string(), retryable: z.boolean() })]).nullable(),
-  progress: z.object({ stage: z.enum(stages), round: z.number().nullable().optional() }).nullish(),
+  progress: z.object({ stage: z.enum(stages), round: z.number().nullable().optional(), corrections: correctionProgress.nullish() }).nullish(),
   result: z.object({ report: z.object({ paper_id: z.string(), conclusions: z.array(conclusion), limitations: z.array(z.string()).default([]), missing_references: z.array(z.string()).default([]), missing_baselines: z.array(z.string()).default([]), citation_issues: z.array(z.string()).default([]) }) }).nullish(),
-  report: z.object({ available_formats: z.array(z.enum(['md', 'pdf'])), preview_url: z.string(), concise_url: z.string().nullish(),
-    has_incomplete_reviews: z.boolean().optional(), downloads: z.object({ md: z.string().optional(), pdf: z.string().optional() }) }).nullish(),
+  report: z.object({
+    available_formats: z.array(z.enum(['md', 'pdf'])),
+    preview_url: z.string(),
+    concise_url: z.string().nullish(),
+    full_preview_url: z.string().nullish(),
+    full_download_url: z.string().nullish(),
+    has_incomplete_reviews: z.boolean().optional(),
+    corrections_url: z.string().nullish(),
+    downloads: z.object({ md: z.string().optional(), pdf: z.string().optional() }),
+  }).nullish(),
 });
 export type RunSnapshot = z.infer<typeof snapshotSchema>;
 export type Stage = typeof stages[number];

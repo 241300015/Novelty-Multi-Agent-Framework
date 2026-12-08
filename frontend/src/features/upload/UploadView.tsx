@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { Eye, FileText, FileUp, ScanLine, X } from 'lucide-react';
+import { Clock3, Eye, FileText, FileUp, ScanLine, X } from 'lucide-react';
 import { FilePreview } from '../report/FilePreview';
+import type { RecentRunItem } from './recentRuns';
 import { accepts, limits, size, validateFiles } from './validation';
 
 interface Props {
@@ -11,9 +12,25 @@ interface Props {
   busy: boolean;
   submitBlocked?: boolean;
   error: string | null;
+  serviceDegraded?: boolean;
+  recentRuns?: RecentRunItem[];
+  onOpenRecent?: (taskId: string) => void;
+  onRemoveRecent?: (taskId: string) => void;
 }
 
-export function UploadView({ paper, references, onFiles, onSubmit, busy, submitBlocked = false, error }: Props) {
+export function UploadView({
+  paper,
+  references,
+  onFiles,
+  onSubmit,
+  busy,
+  submitBlocked = false,
+  error,
+  serviceDegraded = false,
+  recentRuns = [],
+  onOpenRecent,
+  onRemoveRecent,
+}: Props) {
   const [validation, setValidation] = useState<string | null>(null);
   const [preview, setPreview] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -82,6 +99,7 @@ export function UploadView({ paper, references, onFiles, onSubmit, busy, submitB
         )}
         {validation && <p className="field-error" id="paper-error" role="alert">{validation}</p>}
         {serviceDisabled && <p className="notice">当前服务尚未开放文件查新。可选择并预览文件，暂不能提交。</p>}
+        {serviceDegraded && <p className="notice" role="status">后端查新工作流当前未就绪（degraded），请确认模型凭据或服务配置后再提交。</p>}
         {error && <p className="field-error" role="alert">{error}</p>}
         <div className="upload-footer">
           <p>点击“开始查新”后上传文件。</p>
@@ -89,6 +107,31 @@ export function UploadView({ paper, references, onFiles, onSubmit, busy, submitB
             <ScanLine size={17} aria-hidden="true"/>{busy ? '正在提交…' : submitBlocked ? '提交状态待确认' : '开始查新'}
           </button>
         </div>
+        {recentRuns.length > 0 && onOpenRecent && (
+          <div className="recent-runs" aria-label="最近提交的任务">
+            <h3><Clock3 size={15} aria-hidden="true"/>最近提交记录</h3>
+            <ul>
+              {recentRuns.map(item => (
+                <li key={item.task_id}>
+                  <button type="button" className="recent-run-open" onClick={() => onOpenRecent(item.task_id)}>
+                    <span className="recent-run-name" title={item.filename}>{item.filename}</span>
+                    <span className="recent-run-id">{item.task_id.slice(0, 8)}</span>
+                  </button>
+                  {onRemoveRecent && (
+                    <button
+                      type="button"
+                      className="recent-run-remove"
+                      aria-label={`移除历史记录 ${item.filename}`}
+                      onClick={() => onRemoveRecent(item.task_id)}
+                    >
+                      <X size={14} aria-hidden="true"/>
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

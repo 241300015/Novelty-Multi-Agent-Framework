@@ -190,3 +190,72 @@ test('阅读示例保留本地论文，提交期间打开指南后可续看任�
   await expect(page.getByRole('heading', { name: '正在查新', exact: true })).toBeVisible();
   expect(creates).toBe(1);
 });
+
+test('支持简版与完整报告双视图切换及各自下载，并无障碍合规', async ({ page }) => {
+  const conciseUrl = '/api/novelty/runs/test-run/report/concise';
+  const fullPreviewUrl = '/api/novelty/runs/test-run/report?variant=full&disposition=inline';
+  const fullDownloadUrl = '/api/novelty/runs/test-run/report?variant=full&disposition=attachment';
+  const projection = {
+    schema_version: 1, title: '双视图切换测试论文', title_en: null, compiled_on: '2026-12-09',
+    purpose: '测试双视图。', technical_summary: '摘要。', scope: '公开文献。',
+    points: [
+      { number: 1, claim: '主张一：动态门控', review_status: 'reviewed', incomplete_reason: null, verdict: 'novel', verdict_label: '具备新颖性', summary: '新颖。', verdict_reason: null, evidence_note: null, comparisons: [] },
+      { number: 2, claim: '主张二：稀疏正则', review_status: 'reviewed', incomplete_reason: null, verdict: 'partially_novel', verdict_label: '部分新颖', summary: '部分新颖。', verdict_reason: null, evidence_note: null, comparisons: [] },
+    ],
+    references: [],
+    search: { sources: ['arXiv'], terms: ['gate'], planned_queries: [], metadata_sources: [], metadata_note: '' },
+    comparison_scope: '范围。', limitations: [], generation_note: '自动生成。',
+  };
+  let fullPreviewHits = 0;
+  await page.route('**/api/novelty/runs/test-run?view=reader', route =>
+    route.fulfill({ json: { ...snapshot('succeeded'), report: { ...report, concise_url: conciseUrl, full_preview_url: fullPreviewUrl, full_download_url: fullDownloadUrl } } }));
+  await page.route('**' + conciseUrl, route => route.fulfill({ json: projection }));
+  await page.route('**/api/novelty/runs/test-run/report?variant=full&disposition=inline', route => {
+    fullPreviewHits++;
+    return route.fulfill({
+      body: '# 完整查新报告\n\n完整证据链与详细对照段落。',
+      headers: { 'content-type': 'text/markdown; charset=utf-8', 'content-disposition': 'inline; filename="full-report.md"' },
+    });
+  });
+  await page.route('**/api/novelty/runs/test-run/report?variant=full&disposition=attachment', route =>
+    route.fulfill({
+      body: '# 完整查新报告\n\n完整证据链与详细对照段落。',
+      headers: { 'content-type': 'text/markdown; charset=utf-8', 'content-disposition': 'attachment; filename="full-report.md"' },
+    }));
+
+  await page.goto('/?run=test-run&view=report');
+  await expect(page.getByRole('heading', { name: '双视图切换测试论文' })).toBeVisible();
+  expect(fullPreviewHits).toBe(0);
+
+  await page.getByRole('button', { name: '新颖 (1)', exact: true }).click();
+  await expect(page.getByText('主张一：动态门控')).toBeVisible();
+  await expect(page.getByText('主张二：稀疏正则')).toHaveCount(0);
+
+  await page.getByRole('button', { name: '完整报告' }).click();
+  await expect(page.getByText('完整证据链与详细对照段落。')).toBeVisible();
+  expect(fullPreviewHits).toBe(1);
+
+  const dl = page.waitForEvent('download');
+  await page.getByRole('button', { name: '下载', exact: true }).click();
+  expect((await dl).suggestedFilename()).toBe('full-report.md');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('工作台检测降级健康态，并自动清理 404 的最近任务记录', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem('novelty.recent_runs.v1', JSON.stringify([
+      { task_id: 'expired-run-1', filename: '旧论文.pdf', created_at: '2026-12-08T00:00:00Z' },
+    ]));
+  });
+  await page.route('**/api/novelty/health', route =>
+    route.fulfill({ json: { status: 'degraded', application: 'XNovelty', workflow: 'unavailable' } }));
+  await page.route('**/api/novelty/runs/expired-run-1?view=reader', route =>
+    route.fulfill({ status: 404, json: { detail: '查新任务不存在' } }));
+
+  await page.goto('/?page=workspace');
+  await expect(page.getByText(/后端查新工作流当前未就绪/)).toBeVisible();
+  await page.getByRole('button', { name: /^旧论文\.pdf/ }).click();
+  await expect(page.getByRole('heading', { name: '任务已失效' })).toBeVisible();
+  await page.getByRole('button', { name: '重新开始' }).click();
+  await expect(page.getByText('旧论文.pdf')).toHaveCount(0);
+});

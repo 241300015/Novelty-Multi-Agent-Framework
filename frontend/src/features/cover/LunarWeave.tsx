@@ -42,8 +42,31 @@ export default function LunarWeave() {
         }}
       >
         <div className="lunar-impression">
-          <img className="lunar-print" src={artPath + 'lunar-plate.webp'} alt="" width="1440" height="854" draggable="false" fetchPriority="high" />
-          <img ref={silk} className="lunar-print lunar-silk" src={artPath + 'woven-silk.webp'} alt="" width="1440" height="854" draggable="false" />
+          <img
+            className="lunar-print"
+            src={artPath + 'lunar-plate.webp'}
+            srcSet={`${artPath}lunar-plate-960.webp 960w, ${artPath}lunar-plate.webp 1440w`}
+            sizes="(max-width: 900px) 960px, 1440px"
+            alt=""
+            width="1440"
+            height="854"
+            draggable="false"
+            decoding="async"
+            fetchPriority="high"
+          />
+          <img
+            ref={silk}
+            className="lunar-print lunar-silk"
+            src={artPath + 'woven-silk.webp'}
+            srcSet={`${artPath}woven-silk-960.webp 960w, ${artPath}woven-silk.webp 1440w`}
+            sizes="(max-width: 900px) 960px, 1440px"
+            alt=""
+            width="1440"
+            height="854"
+            draggable="false"
+            decoding="async"
+            fetchPriority="high"
+          />
           <canvas ref={canvas} className="lunar-threads" aria-hidden="true" />
         </div>
       </div>

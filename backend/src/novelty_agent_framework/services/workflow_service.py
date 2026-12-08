@@ -269,7 +269,8 @@ class NoveltyWorkflowService:
                 lambda: asyncio.run(workflow.arun(paper, progress_callback=progress))
             )
             concise = workflow.last_rendered_report_paths.get("concise")
-            rendered = concise or workflow.last_rendered_report_path
+            full_rendered = workflow.last_rendered_report_paths.get("default") or workflow.last_rendered_report_path
+            rendered = concise or full_rendered
             report_path = Path(rendered).resolve() if rendered else None
             if (
                 report_path is None
@@ -277,12 +278,22 @@ class NoveltyWorkflowService:
                 or not report_path.is_relative_to(run_dir.resolve())
             ):
                 raise RuntimeError("workflow completed without a task-scoped report")
+            full_report_path = Path(full_rendered).resolve() if full_rendered else None
+            if (
+                full_report_path is None
+                or not full_report_path.is_file()
+                or not full_report_path.is_relative_to(run_dir.resolve())
+            ):
+                full_report_path = None
             base_url = f"/api/novelty/runs/{task_id}/report"
             json_path = self._concise_path(task_id, report_path) if concise else None
+            has_distinct_full = full_report_path is not None and full_report_path != report_path
             report = RunReport(
                 available_formats=["md"],
                 preview_url=f"{base_url}?disposition=inline",
                 concise_url=f"{base_url}/concise" if json_path else None,
+                full_preview_url=f"{base_url}?variant=full&disposition=inline" if has_distinct_full else None,
+                full_download_url=f"{base_url}?variant=full&disposition=attachment" if has_distinct_full else None,
                 has_incomplete_reviews=any(c.incomplete_reason not in {None, "semantic_evidence"}
                                            for c in result.report.conclusions),
                 downloads={"md": f"{base_url}?disposition=attachment"},
@@ -293,6 +304,7 @@ class NoveltyWorkflowService:
                 result.model_dump(mode="json"),
                 report=report,
                 report_path=report_path,
+                full_report_path=full_report_path,
             )
         except Exception as exc:  # noqa: BLE001 - public errors must be normalized
             logger.exception("novelty workflow failed for task %s", task_id)
@@ -343,12 +355,16 @@ class NoveltyWorkflowService:
             return None
         return payload if isinstance(payload, dict) else None
 
-    def get_report(self, task_id: str) -> tuple[Path, str] | None:
+    def get_report(
+        self, task_id: str, *, variant: str = "default"
+    ) -> tuple[Path, str] | None:
         snapshot = self.store.get(task_id, reader_view=True)
-        path = self.store.get_report_path(task_id)
+        normalized = variant if variant in {"default", "concise", "full"} else "default"
+        path = self.store.get_report_path(task_id, variant=normalized)  # type: ignore[arg-type]
         if snapshot is None or snapshot.report is None or path is None or not path.is_file():
             return None
-        return path, f"{task_id}-查新报告.md"
+        suffix = "完整查新报告.md" if normalized == "full" else "查新报告.md"
+        return path, f"{task_id}-{suffix}"
 
     def _concise_path(self, task_id: str, markdown: Path) -> Path | None:
         path = markdown.with_suffix(".json").resolve()

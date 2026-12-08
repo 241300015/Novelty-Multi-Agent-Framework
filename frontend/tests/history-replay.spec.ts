@@ -1,13 +1,14 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 
 const source = resolve(process.cwd(), '../docs/experiments/20260917_005448/runs/full/0002/MG19333vrw-debug-full-20260907/report/MG19333vrw-debug-full-20260907-report.md');
-const reportBytes = readFileSync(source);
-const expectedHash = createHash('sha256').update(reportBytes).digest('hex');
 
 test('历史正式 Markdown 只读回放，无业务创建请求', async ({ page }) => {
+  test.skip(!existsSync(source), 'historical experiment archive is unavailable');
+  const reportBytes = readFileSync(source);
+  const expectedHash = createHash('sha256').update(reportBytes).digest('hex');
   let creates = 0;
   await page.route('**/api/novelty/runs/files', route => { creates++; return route.abort(); });
   await page.route('**/api/novelty/runs/historical-replay?view=reader', route => route.fulfill({ json: {

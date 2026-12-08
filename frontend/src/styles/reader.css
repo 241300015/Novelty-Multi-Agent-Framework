@@ -44,6 +44,37 @@
   font: .8125rem/1.5 var(--mono);
 }
 
+.reader-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.report-variant-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  background: var(--inset);
+  padding: 2px;
+  gap: 2px;
+}
+
+.variant-tab {
+  min-height: 2.35rem;
+  padding: .3rem .75rem;
+  border: 0;
+  border-radius: .2rem;
+  background: transparent;
+  color: var(--muted);
+  font: 500 .85rem/1.4 var(--sans);
+}
+
+.variant-tab:hover { color: var(--ink); }
+.variant-tab.active { background: var(--ink); color: var(--paper); }
+
 .reader-action,
 .pdf-controls button,
 .resource-report > .panel > button {
@@ -201,7 +232,7 @@
   .reader-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
   .reader-action { justify-self: start; }
   .reader-identity { grid-area: 2 / 1 / 3 / -1; padding-left: .75rem; }
-  .reader-download { grid-area: 1 / 2; }
+  .reader-actions { grid-area: 1 / 2; justify-self: end; }
   .reader .markdown :is(td, th) { padding: .5rem .65rem; }
   .pdf-controls { justify-content: center; }
   .pdf-controls > div { gap: .15rem; }

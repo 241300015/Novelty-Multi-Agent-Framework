@@ -1,7 +1,19 @@
+import { useState } from 'react';
 import type { ConciseReport } from '../../api/contracts';
 import './concise.css';
 
-type Comparison = ConciseReport['points'][number]['comparisons'][number];
+type Point = ConciseReport['points'][number];
+type Comparison = Point['comparisons'][number];
+type FilterKey = 'all' | 'novel' | 'partial' | 'not_novel' | 'incomplete';
+
+function classifyPoint(point: Point): Exclude<FilterKey, 'all'> {
+  if (point.incomplete_reason && point.incomplete_reason !== 'semantic_evidence') return 'incomplete';
+  if (point.review_status === 'insufficient_evidence') return 'incomplete';
+  if (point.verdict === 'novel') return 'novel';
+  if (point.verdict === 'partially_novel') return 'partial';
+  if (point.verdict === 'not_novel') return 'not_novel';
+  return 'incomplete';
+}
 
 function ComparisonNotes({ work }: { work: Comparison }) {
   return <>
@@ -30,7 +42,18 @@ function SourceLink({ href }: { href: string }) {
 
 export function ConciseArticle({ report }: { report: ConciseReport }) {
   const { search, references, points } = report;
+  const [filter, setFilter] = useState<FilterKey>('all');
   const titles = new Map(references.map(ref => [ref.number, ref.title]));
+  const counts: Record<FilterKey, number> = { all: points.length, novel: 0, partial: 0, not_novel: 0, incomplete: 0 };
+  for (const point of points) counts[classifyPoint(point)] += 1;
+  const visiblePoints = filter === 'all' ? points : points.filter(point => classifyPoint(point) === filter);
+  const filterOptions: [FilterKey, string][] = [
+    ['all', `全部 (${counts.all})`],
+    ['novel', `新颖 (${counts.novel})`],
+    ['partial', `部分新颖 (${counts.partial})`],
+    ['not_novel', `不新颖 (${counts.not_novel})`],
+    ['incomplete', `未完成 / 证据不足 (${counts.incomplete})`],
+  ];
   return <article className="concise-article" aria-labelledby="concise-title">
     <header className="concise-heading">
       <p className="concise-date">编制于 <time dateTime={report.compiled_on}>{report.compiled_on}</time></p>
@@ -41,8 +64,22 @@ export function ConciseArticle({ report }: { report: ConciseReport }) {
 
     <section aria-labelledby="findings-title">
       <h3 id="findings-title">查新点与结论</h3>
+      {points.length > 1 && <div className="concise-filters" role="group" aria-label="按查新结论筛选">
+        {filterOptions.filter(([key]) => key === 'all' || counts[key] > 0).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            className={filter === key ? 'filter-pill active' : 'filter-pill'}
+            aria-pressed={filter === key}
+            onClick={() => setFilter(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>}
       {points.length === 0 && <p>未生成查新点。</p>}
-      {points.map(point => <section className="concise-finding" key={point.number}>
+      {points.length > 0 && visiblePoints.length === 0 && <p>当前筛选条件下暂无查新点。</p>}
+      {visiblePoints.map(point => <section className="concise-finding" key={point.number}>
         <div className="finding-index"><span>查新点 {point.number}</span><span className="finding-verdict">{point.verdict_label}</span></div>
         <h4>{point.claim}</h4>
         {point.summary && <p>{point.summary}</p>}

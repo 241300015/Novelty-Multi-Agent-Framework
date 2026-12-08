@@ -33,8 +33,11 @@ frontend/src/api/client.ts
 | `GET /api/novelty/health` | 检查工作流就绪状态；初始化失败返回 `degraded` |
 | `POST /api/novelty/runs` | 提交 `PaperInput` JSON，返回 `202` 与 `RunSnapshot` |
 | `POST /api/novelty/runs/files` | 上传单个 multipart `paper` PDF（默认上限 30 MiB），返回 `202` 与 `RunSnapshot` |
-| `GET /api/novelty/runs/{task_id}` | 查询任务状态（`queued` / `running` / `succeeded` / `failed`）、阶段进度与报告地址 |
-| `GET /api/novelty/runs/{task_id}/report` | 获取 Markdown 报告；支持 `disposition=inline` 或 `attachment` |
+| `GET /api/novelty/runs/{task_id}` | 查询任务状态（`queued` / `running` / `succeeded` / `failed`）、阶段进度、纠错计数与报告地址；支持 `?view=reader` 精简返回 |
+| `POST /api/novelty/runs/{task_id}/model-switch` | 提交付费模型切换审批决定（`request_id`、`allowed`） |
+| `GET /api/novelty/runs/{task_id}/corrections` | 查询任务运行期/终态自动纠错索引 |
+| `GET /api/novelty/runs/{task_id}/report` | 获取 Markdown 报告；支持 `disposition=inline\|attachment` 与 `variant=default\|concise\|full` |
+| `GET /api/novelty/runs/{task_id}/report/concise` | 获取结构化简版报告 JSON（`ConciseReport` schema v1） |
 | `GET /api/novelty/report-artifacts/{resource_id}` | 查询独立恢复报告资源 |
 
 注意事项：

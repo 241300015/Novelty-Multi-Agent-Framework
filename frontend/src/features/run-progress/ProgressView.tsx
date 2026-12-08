@@ -12,6 +12,7 @@ export function ProgressView({ snapshot, reconnecting }: Props) {
   const current = snapshot?.progress ? stageIndex(snapshot.progress.stage) : -1;
   const hasStage = current >= 0 && snapshot?.status === 'running';
   const round = snapshot?.progress?.round ?? 0;
+  const corrections = snapshot?.progress?.corrections;
   const [sending, setSending] = useState(false);
   const [answered, setAnswered] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +41,12 @@ export function ProgressView({ snapshot, reconnecting }: Props) {
           <Radio size={18} aria-hidden="true"/>{reconnecting ? '连接中断，正在重连' : '离开页面后，任务仍会继续运行'}
         </p>
         {snapshot && <p className="task-id"><span>任务编号</span> {snapshot.task_id}</p>}
+        {corrections && corrections.event_count > 0 && (
+          <p className="correction-status" role="status">
+            <span>自动纠错</span> 已记录 {corrections.event_count} 次
+            {corrections.unresolved_correction_ids.length > 0 ? `（待处理 ${corrections.unresolved_correction_ids.length} 项）` : '（已全部收敛）'}
+          </p>
+        )}
       </div>
       <div className="run-sequence">
         {approval && (

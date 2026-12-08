@@ -3,6 +3,7 @@
 export function attachWeave(surface: HTMLElement, silk: HTMLImageElement, canvas: HTMLCanvasElement, paused: boolean, togglePause: () => void) {
   const events = new AbortController();
   const options = { signal: events.signal };
+  const context = canvas.getContext('2d');
   let frame = 0;
   let visible = true;
   let pointer: number | null = null;
@@ -14,38 +15,68 @@ export function attachWeave(surface: HTMLElement, silk: HTMLImageElement, canvas
   let speedX = 0, speedY = 0;
   let previous = 0;
   let ripple = 0, waveAge = 0;
+  let cachedWidth = 0;
+  let cachedHeight = 0;
+
+  function measureCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    cachedWidth = rect.width;
+    cachedHeight = rect.height;
+  }
 
   function paint() {
-    if (!silk.complete || !silk.naturalWidth) return;
-    const rect = canvas.getBoundingClientRect();
-    const scale = Math.min(window.devicePixelRatio || 1, 2);
-    const width = Math.round(rect.width * scale);
-    const height = Math.round(rect.height * scale);
+    if (!context || !silk.complete || !silk.naturalWidth) return;
+    if (!cachedWidth || !cachedHeight) measureCanvas();
+    const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+    const width = Math.round(cachedWidth * scale);
+    const height = Math.round(cachedHeight * scale);
     if (!width || !height) return;
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
     }
-    const g = canvas.getContext('2d');
-    if (!g) return;
-    g.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, width, height);
     // Adjacent strips share their deformed boundary to keep the fine threads continuous.
-    const strip = Math.max(2, Math.round(width / 180));
-    const bend = (position: number) => Math.exp(-15 * (position - anchorX) ** 2);
-    const edge = (position: number) => Math.round((position + x * bend(position)) * width);
+    const targetStrips = width >= 1400 ? 112 : width >= 900 ? 96 : 72;
+    const strip = Math.max(3, Math.round(width / targetStrips));
+    const invWidth = 1 / width;
+    const srcScale = silk.naturalWidth * invWidth;
+    const srcHeight = silk.naturalHeight;
+    const hasWave = ripple > .0002;
+    const waveFront = waveAge * .65;
+    const edgeAt = (pos: number) => {
+      const d = pos - anchorX;
+      return Math.round((pos + x * Math.exp(-15 * d * d)) * width);
+    };
+    let destinationX = edgeAt(0);
     for (let left = 0; left < width; left += strip) {
       const right = Math.min(left + strip, width);
-      const position = (left + right) / (2 * width);
-      const front = Math.abs(position - anchorX) - waveAge * .65;
-      const wave = ripple * Math.cos(front * 40) * Math.exp(-110 * front ** 2);
-      const top = Math.round((y * bend(position) + wave) * height);
-      const destinationX = edge(left / width);
-      const destinationWidth = edge(right / width) - destinationX;
+      const rightPos = right * invWidth;
+      const nextX = edgeAt(rightPos);
+      const destinationWidth = nextX - destinationX;
       if (destinationWidth > 0) {
-        g.drawImage(silk, left / width * silk.naturalWidth, 0,
-          (right - left) / width * silk.naturalWidth, silk.naturalHeight,
-          destinationX, top, destinationWidth, height);
+        const position = (left + right) * .5 * invWidth;
+        const d = position - anchorX;
+        const bend = Math.exp(-15 * d * d);
+        let wave = 0;
+        if (hasWave) {
+          const front = Math.abs(d) - waveFront;
+          wave = ripple * Math.cos(front * 40) * Math.exp(-110 * front * front);
+        }
+        const top = Math.round((y * bend + wave) * height);
+        context.drawImage(
+          silk,
+          left * srcScale,
+          0,
+          (right - left) * srcScale,
+          srcHeight,
+          destinationX,
+          top,
+          destinationWidth,
+          height,
+        );
       }
+      destinationX = nextX;
     }
     surface.dataset.tension = 'true';
   }
@@ -136,6 +167,9 @@ export function attachWeave(surface: HTMLElement, silk: HTMLImageElement, canvas
       delete surface.dataset.dragging;
     }
   }
+  const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measureCanvas);
+  resizeObserver?.observe(canvas);
+  measureCanvas();
   const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     updateVisibility();
@@ -145,6 +179,7 @@ export function attachWeave(surface: HTMLElement, silk: HTMLImageElement, canvas
   updateVisibility();
   return () => {
     events.abort();
+    resizeObserver?.disconnect();
     observer?.disconnect();
     cancelAnimationFrame(frame);
     delete surface.dataset.tension;

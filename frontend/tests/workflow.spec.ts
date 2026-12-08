@@ -291,3 +291,39 @@ test('从历史任务详情可一键返回工作台，且首页保持统一入�
   await expect(page.getByRole('button', { name: '开始查新', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: '返回任务' })).toHaveCount(0);
 });
+
+test('独立恢复报告资源可只读预览、展示来源说明并无障碍合规', async ({ page }) => {
+  const resourceId = 'rec-demo-001';
+  await page.route(`**/api/novelty/report-artifacts/${resourceId}`, route => route.fulfill({
+    json: {
+      report_resource_id: resourceId,
+      source_run_id: 'run-orig-001',
+      source_runtime_id: 'rt-001',
+      source_run_status: 'failed',
+      live_recovery_id: 'live-rec-001',
+      assembly_id: 'asm-001',
+      report_kind: 'recovery_markdown',
+      paper_id: 'paper-rec-01',
+      upstream_recomputed: false,
+      artifact_integrity: 'passed',
+      semantic_status: 'inherited',
+      source_issues: [{ point_id: 'NP-1', review_status: 'insufficient_evidence', incomplete_reason: 'technical_error' }],
+      files: {
+        'report.md': { sha256: 'abc123', bytes: 64, mime: 'text/markdown' },
+        'provenance.json': { sha256: 'def456', bytes: 32, mime: 'application/json' },
+      },
+    },
+  }));
+  await page.route(`**/api/novelty/report-artifacts/${resourceId}/content`, route => route.fulfill({
+    body: '# 恢复查新报告\n\n基于既有证据重组。',
+    headers: { 'content-type': 'text/markdown; charset=utf-8', 'content-disposition': `inline; filename="recovery-report-${resourceId}.md"` },
+  }));
+
+  await page.goto(`/?report_resource_id=${resourceId}`);
+  await expect(page.getByRole('heading', { name: '历史运行的恢复报告' })).toBeVisible();
+  await expect(page.getByText('资源完整性：passed', { exact: false })).toBeVisible();
+  await expect(page.getByText('NP-1：insufficient_evidence，未完成原因 technical_error')).toBeVisible();
+  await expect(page.getByRole('link', { name: '下载来源说明' })).toHaveAttribute('href', `/api/novelty/report-artifacts/${resourceId}/provenance`);
+  await expect(page.getByText('基于既有证据重组。')).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});

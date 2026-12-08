@@ -91,6 +91,15 @@ def test_two_layers_include_multiple_papers_even_with_summary(tmp_path):
     assert "未读到或未提及不能作为已证实差异" in detail
     assert "未提供已完成的单篇评审" in second
     assert "work-unlinked" in detail and "关联缺失或不唯一" in detail
+    projection = json.loads((workspace / "report" / "renderer-paper-concise.json").read_text())
+    assert projection["title"] == "Renderer Test | Paper"
+    assert [(ref["number"], ref["title"]) for ref in projection["references"]] == [
+        (1, "Paper 11"), (2, "Paper 12"), (3, "Paper 21"), (4, "Paper 22")]
+    p1, p2 = projection["points"]
+    assert [entry["reference_number"] for entry in p1["comparisons"]] == [1, 2]
+    assert p1["comparisons"][0]["features"][0]["feature"] == "增量更新"
+    assert p2["incomplete_reason"] == "semantic_evidence"
+    assert any(c["reference_number"] is None and c["identity_note"] for c in p2["comparisons"])
     assert "文献[5]" not in concise
     assert "整体查新总结" not in complete
     assert before == {path.name: path.read_bytes() for path in workspace.glob("*.json")}

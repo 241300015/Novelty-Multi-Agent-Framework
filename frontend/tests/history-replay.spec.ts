@@ -10,7 +10,7 @@ const expectedHash = createHash('sha256').update(reportBytes).digest('hex');
 test('历史正式 Markdown 只读回放，无业务创建请求', async ({ page }) => {
   let creates = 0;
   await page.route('**/api/novelty/runs/files', route => { creates++; return route.abort(); });
-  await page.route('**/api/novelty/runs/historical-replay', route => route.fulfill({ json: {
+  await page.route('**/api/novelty/runs/historical-replay?view=reader', route => route.fulfill({ json: {
     task_id: 'historical-replay', status: 'succeeded', created_at: '2026-09-17',
     updated_at: '2026-09-17', result: null, error: null,
     report: { available_formats: ['md'],

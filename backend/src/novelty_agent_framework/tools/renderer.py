@@ -11,15 +11,17 @@ from pathlib import Path
 from typing import Any, Mapping
 from urllib.parse import urlparse
 
+from ..core.report_projection import report_view
 from ..core.report_wording import (
     INCOMPLETE_REVIEW_LABELS, LEGACY_REVIEW_SUMMARIES, NO_EFFECTIVE_EVIDENCE,
     incomplete_review_label, incomplete_review_summary,
 )
 from ..core.search_plan_expression import SearchPlanExpressionError, parse_search_plan_expression
-from ..persistence import DEFAULT_OUTPUTS_DIR, paper_workspace
+from ..persistence import DEFAULT_OUTPUTS_DIR, _atomic_write_json, paper_workspace
 from ..report_inputs import ARTIFACT_FILES, ReportInputVersionError, load_verified_report_inputs
+from ..schemas.concise import ConciseReport, Reference, SearchScope
 from .renderer_sections import build_stage_context
-from .renderer_conclusions import concise_conclusions
+from .renderer_conclusions import concise_conclusions, format_concise_conclusions
 
 TEMPLATES_DIR = Path(__file__).resolve().parents[1] / "templates"
 DEFAULT_MARKDOWN_TEMPLATE = TEMPLATES_DIR / "markdown" / "default.md"
@@ -71,11 +73,19 @@ class MarkdownRenderer(ReportRenderer):
         destination = Path(save_path)
         if destination.suffix.lower() != self.output_suffix:
             destination = destination.with_suffix(self.output_suffix)
-        context = _build_markdown_context(paper_name, data)
-        context.update(build_stage_context(data, workspace, destination))
+        concise = None
+        if template.resolve() == CONCISE_MARKDOWN_TEMPLATE.resolve():
+            view = report_view(data)
+            concise = _build_concise_report(paper_name, view, _accepted_report_cards(view))
+            context = _concise_markdown_context(concise)
+        else:
+            context = _build_markdown_context(paper_name, data)
+            context.update(build_stage_context(data, workspace, destination))
         rendered = _render_template(template.read_text(encoding="utf-8"), context)
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(rendered.rstrip() + "\n", encoding="utf-8", newline="\n")
+        if concise is not None:
+            _atomic_write_json(destination.with_suffix(".json"), concise.model_dump(mode="json"))
         return destination
 
 
@@ -195,11 +205,16 @@ def _load_workspace_data(workspace: Path, *, expected_run_id: str | None = None)
         raise ReportRenderError(f"读取报告输入产物失败：{exc}") from exc
 
 
+def _accepted_report_cards(data: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    sources = data["report"].get("sources")
+    cards = sources["cards"] if sources is not None else data["evidence"].get("accepted_evidence_cards", [])
+    return [card for card in cards if not _is_web_card(card, data.get("references", {}))]
+
+
 def _build_markdown_context(
     paper_name: str,
     data: Mapping[str, Any],
 ) -> dict[str, str]:
-    from ..core.report_projection import report_view
     data = report_view(data)
     paper = data["paper"]
     points = data["points"].get("novelty_points", [])
@@ -207,9 +222,7 @@ def _build_markdown_context(
     evidence = data["evidence"]
     report = data["report"]
     references = data.get("references", {})
-    source_cards = report["sources"]["cards"] if report.get("sources") is not None else evidence.get("accepted_evidence_cards", [])
-    accepted = [card for card in source_cards
-                if not _is_web_card(card, references)]
+    accepted = _accepted_report_cards(data)
     rejected = evidence.get("rejected_evidence", [])
 
     point_by_id = {point.get("point_id", ""): point for point in points}
@@ -241,7 +254,7 @@ def _build_markdown_context(
         "technical_summary": technical_summary,
         "novelty_points": _format_points(points),
         "search_scope": "检索范围围绕各查新点的中英文表述及技术特征展开。",
-        "search_sources": "\n".join(f"- {source}" for source in sources)
+        "search_sources": "\n".join(f"- {_cell(source)}" for source in sources)
         or "- 未记录实际检索来源",
         "metadata_sources": "、".join(_validator_source_names(evidence))
         or "未记录实际使用的元数据核验来源。",
@@ -271,7 +284,7 @@ def _build_markdown_context(
         + _format_retrieved_references(
             data.get("references", {}), evidence.get("raw_evidence_cards", accepted)
         ),
-        **_build_concise_context(data, accepted),
+        **_build_concise_context(data, accepted, paper_name=paper_name),
     }
 
 
@@ -483,12 +496,10 @@ def _report_limitations(values: Iterable[str]) -> list[str]:
     return result
 
 
-def _build_concise_context(data: Mapping[str, Any], cards: list[Mapping[str, Any]]) -> dict[str, str]:
+def _build_concise_report(paper_name: str, data: Mapping[str, Any], cards: list[Mapping[str, Any]]) -> ConciseReport:
     """按参考报告组织阅读内容；展示编号不改变落盘身份或裁定。"""
     points = data["points"].get("novelty_points", [])
     report = data["report"]
-    if report.get("sources") is not None:
-        cards = [c for c in report["sources"]["cards"] if not _is_web_card(c, data.get("references", {}))]
     conclusions = report.get("conclusions", [])
     point_labels = {point.get("point_id"): f"查新点 {i}" for i, point in enumerate(points, 1)}
     reasons = INCOMPLETE_REVIEW_LABELS
@@ -529,21 +540,17 @@ def _build_concise_context(data: Mapping[str, Any], cards: list[Mapping[str, Any
     for number, group in enumerate(groups.values(), 1):
         for card in group:
             card_numbers[card.get("card_id")] = number
-        links = _format_retrieved_references({}, group)
-        links = _unique(re.findall(r"\[[^\]\n]*\]\((https?://[^\s)]+)\)", links))
-        source_text = "；".join(links)
-        contributions = _unique(card.get("main_contribution") for card in group)
-        literature.append(f"[{number}] **{_cell(group[0].get('document_title', '未命名文献'))}**。{source_text}\n\n"
-                          + "\n\n".join(readable(value) for value in contributions))
+        literature.append(Reference(
+            number=number, title=group[0].get("document_title") or "未命名文献",
+            links=[url for _, url in _retrieved_references({}, group)],
+            contributions=[readable(value) for value in _unique(card.get("main_contribution") for card in group)],
+        ))
 
-    overview, detailed_conclusions = concise_conclusions(
+    findings = concise_conclusions(
         data, cards, card_numbers, card_works, readable=readable,
         label=_conclusion_label, summary=_conclusion_summary)
 
     plans = data["plans"].get("novelty_point_plans", [])
-    sources = _search_source_names(data)
-    queries = _planned_search_expressions(plans)
-    query_text = "\n".join(f"{i}. {_cell(query)}" for i, query in enumerate(queries, 1))
 
     limitations = []
     # Execution diagnostics belong to the full report. Exclude known upstream
@@ -578,26 +585,56 @@ def _build_concise_context(data: Mapping[str, Any], cards: list[Mapping[str, Any
         contributions = paper.get("claimed_contributions", [])
         claims = {point.get("claim") for point in points}
         summary = "\n\n".join(value for value in contributions if value not in claims)
+    return ConciseReport(
+        title=paper.get("title") or paper_name, title_en=paper.get("metadata", {}).get("title_en") or None,
+        compiled_on=datetime.now(UTC).date().isoformat(),
+        purpose="围绕项目所列查新点，检索公开文献并进行分析对比，评价其新颖性。",
+        technical_summary=summary or "项目的主要技术内容见下列查新点。",
+        scope="围绕所列查新点开展公开文献对比。结论限于本报告所列来源与实际取得的材料。",
+        search=SearchScope(sources=_search_source_names(data),
+            terms=_unique([*paper.get("keywords_zh", []), *paper.get("keywords_en", [])]),
+            planned_queries=_planned_search_expressions(plans), metadata_sources=_validator_source_names(data["evidence"]),
+            metadata_note="以上按实际查询记录列示，用于核验已有文献的标题、作者、DOI 等题录信息，与文献检索范围分别记录。列出来源不代表核验成功；未命中或查询失败也保留来源记录。"),
+        points=findings, references=literature, limitations=_unique(limitations),
+        comparison_scope="本次查新的结论由上述逐点结果构成，适用范围限于已取得且已评审的材料；未读到、未提及及证据不足均不证明不存在相关研究。",
+        generation_note="本报告由大语言模型生成，请注意。",
+    )
+
+
+def _build_concise_context(data: Mapping[str, Any], cards: list[Mapping[str, Any]], *, paper_name: str = "") -> dict[str, str]:
+    if data["report"].get("sources") is not None:
+        cards = _accepted_report_cards(data)
+    return _concise_markdown_context(_build_concise_report(paper_name or data["report"].get("paper_id", ""), data, cards))
+
+
+def _concise_markdown_context(report: ConciseReport) -> dict[str, str]:
+    search = report.search
+    overview, details = format_concise_conclusions(report.points)
+    literature = [
+        f"[{ref.number}] **{_cell(ref.title)}**。{'；'.join(ref.links)}\n\n" + "\n\n".join(ref.contributions)
+        for ref in report.references
+    ]
     return {
-        "concise_date": datetime.now(UTC).date().isoformat(),
-        "concise_technical_summary": summary or "项目的主要技术内容见下列查新点。",
-        "concise_points": "\n\n".join(f"{i}. {point.get('claim', '未提供')}"
-                                         for i, point in enumerate(points, 1)) or "未生成查新点。",
-        "concise_sources": "、".join(sources) or "未记录实际检索来源。",
-        "concise_queries": query_text.strip() or "未记录计划检索式。",
-        "concise_literature": (f"现摘录可用于对比的相关文献 {len(groups)} 篇。\n\n"
-                               + "\n\n".join(literature)) if literature else
-                              "未取得可用于对比的有效文献证据，不能据此认定相关文献不存在。",
+        "paper_name": _cell(report.title), "paper_name_en": _cell(report.title_en or "—"),
+        "concise_date": report.compiled_on, "concise_purpose": report.purpose, "concise_scope": report.scope,
+        "concise_technical_summary": report.technical_summary,
+        "concise_points": "\n\n".join(f"{p.number}. {p.claim}" for p in report.points) or "未生成查新点。",
+        "concise_sources": "、".join(map(_cell, search.sources)) or "未记录实际检索来源。",
+        "search_terms": "\n".join(f"- {term}" for term in search.terms) or "- 未提供关键词",
+        "metadata_sources": "、".join(map(_cell, search.metadata_sources)) or "未记录实际使用的元数据核验来源。",
+        "concise_metadata_note": search.metadata_note,
+        "concise_queries": "\n".join(f"{i}. {_cell(q)}" for i, q in enumerate(search.planned_queries, 1)) or "未记录计划检索式。",
+        "concise_literature": (f"现摘录可用于对比的相关文献 {len(literature)} 篇。\n\n" + "\n\n".join(literature))
+            if literature else "未取得可用于对比的有效文献证据，不能据此认定相关文献不存在。",
         "concise_overview": (
-            f"本次围绕《{_cell(paper.get('title') or report.get('paper_id', '未命名项目'))}》的 "
-            f"{len(points)} 个查新点开展文献比较。已记录检索来源：{'、'.join(sources) or '未记录'}；"
-            f"本报告列出 {len(groups)} 篇可用于对比的文献，该数量不代表检索命中总量或完整覆盖。\n\n"
-            + overview + "\n\n综上，本次查新的结论由上述逐点结果构成，适用范围限于已取得且已评审的材料；"
-            "未读到、未提及及证据不足均不证明不存在相关研究。"
-            + ("\n\n证据与范围限制：" + "；".join(_unique(limitations)) if limitations else "")
+            f"本次围绕《{_cell(report.title)}》的 {len(report.points)} 个查新点开展文献比较。"
+            f"已记录检索来源：{'、'.join(map(_cell, search.sources)) or '未记录'}；"
+            f"本报告列出 {len(literature)} 篇可用于对比的文献，该数量不代表检索命中总量或完整覆盖。\n\n"
+            + overview + "\n\n综上，" + report.comparison_scope
+            + ("\n\n证据与范围限制：" + "；".join(report.limitations) if report.limitations else "")
         ),
-        "concise_conclusions": detailed_conclusions,
-        "concise_notes": _format_list(_unique(limitations)) if limitations else "",
+        "concise_conclusions": details, "concise_generation_note": report.generation_note,
+        "concise_notes": _format_list(report.limitations) if report.limitations else "",
     }
 
 
@@ -661,9 +698,9 @@ def _web_advice(manifest: Mapping[str, Any], cards: list[Mapping[str, Any]],
             "网页内容仅作后续检索建议，不作为相关文献、原始证据或查新结论依据。")
 
 
-def _format_retrieved_references(
+def _retrieved_references(
     manifest: Mapping[str, Any], cards: list[Mapping[str, Any]]
-) -> str:
+) -> list[tuple[str, str]]:
     """List discovered sources, including candidates without accepted evidence."""
     candidates = [
         (record.get("title"), record.get("full_text_url") or record.get("landing_url"))
@@ -693,9 +730,16 @@ def _format_retrieved_references(
             continue
         seen.add(url)
         # Keep titles and URLs on one line and preserve valid Markdown links.
-        title = re.sub(r"([\\`*_\[\]])", r"\\\1", " ".join(str(title).split()))
         url = url.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
         url = url.replace("[", "%5B").replace("]", "%5D").replace("\n", "%0A").replace("\r", "%0D")
+        rows.append((title, url))
+    return rows
+
+
+def _format_retrieved_references(manifest: Mapping[str, Any], cards: list[Mapping[str, Any]]) -> str:
+    rows = []
+    for title, url in _retrieved_references(manifest, cards):
+        title = re.sub(r"([\\`*_\[\]])", r"\\\1", " ".join(str(title).split()))
         rows.append(f"- {title}：[{url}]({url})")
     return "\n".join(rows) or "未记录带可用链接的检索文献。"
 
@@ -713,7 +757,7 @@ def _search_source_names(data: Mapping[str, Any]) -> list[str]:
     labels = {"arxiv": "arXiv", "arxiv.org": "arXiv", "www.arxiv.org": "arXiv",
               "export.arxiv.org": "arXiv", "crossref": "Crossref", "datacite": "DataCite",
               "doi_org": "DOI.org"}
-    return _unique(_cell(labels.get(str(name).lower(), name)) for name in names if name)
+    return _unique(str(labels.get(str(name).lower(), name)) for name in names if name)
 
 
 def _validator_source_names(evidence: Mapping[str, Any]) -> list[str]:
@@ -729,7 +773,7 @@ def _validator_source_names(evidence: Mapping[str, Any]) -> list[str]:
         for item in index.get("providers", []):
             if isinstance(item, Mapping) and item.get("source_id"):
                 name = str(item["source_id"])
-                names.append(_cell(labels.get(name, name)))
+                names.append(labels.get(name, name))
     return _unique(names)
 
 

@@ -2,20 +2,20 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 const snapshot = (status: string) => ({task_id:'test-run', status, created_at:'2026-09-16', updated_at:'2026-09-16', result:null, error:null});
 const report = { available_formats:['md'], preview_url:'/api/novelty/runs/test-run/report?disposition=inline', downloads:{md:'/api/novelty/runs/test-run/report?disposition=attachment'} };
-test.beforeEach(async ({page}) => { await page.route('https://box.nju.edu.cn/**', route => route.abort()); });
+
 test('上传页仅显示论文上传框，并可返回首页', async ({page}) => {
-  await page.goto('/'); await page.getByRole('button',{name:'开始',exact:true}).click();
+  await page.goto('/'); await page.getByRole('button',{name:'开始查新',exact:true}).click();
   await expect(page.getByRole('button',{name:'选择论文 PDF'})).toBeVisible();
   await expect(page.getByText('上传参考文献')).toHaveCount(0);
-  await page.getByRole('button',{name:'返回首页',exact:true}).click();
-  await expect(page.getByRole('button',{name:'开始',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'返回首页',exact:true}).click();
+  await expect(page.getByRole('button',{name:'开始查新',exact:true})).toBeVisible();
 });
 test('上传 → 真实契约轮询 → 完成 → Markdown 预览与下载，并刷新恢复', async ({page}) => {
   let posts = 0; let polls = 0;
   await page.route('**/api/novelty/runs/files', async route => { posts++; expect(route.request().postDataBuffer()?.toString()).toContain('论文.pdf'); await route.fulfill({status:202,json:snapshot('queued')}); });
-  await page.route('**/api/novelty/runs/test-run', route => { polls++; return route.fulfill({json: polls < 2 ? snapshot('running') : {...snapshot('succeeded'), report}}); });
+  await page.route('**/api/novelty/runs/test-run?view=reader', route => { polls++; return route.fulfill({json: polls < 2 ? snapshot('running') : {...snapshot('succeeded'), report}}); });
   await page.route('**/api/novelty/runs/test-run/report?*', route => route.fulfill({body:'# 查新报告\n\n证据不足，无法裁定。\n\n| 查新点 | 状态 |\n|---|---|\n| A | 待核验 |', headers:{'content-type':'text/markdown; charset=utf-8','content-disposition':"inline; filename*=UTF-8''%E6%9F%A5%E6%96%B0.md"}}));
-  await page.goto('/'); await page.getByRole('button',{name:'开始',exact:true}).click();
+  await page.goto('/'); await page.getByRole('button',{name:'开始查新',exact:true}).click();
   await page.getByLabel('论文文件', {exact:true}).setInputFiles({name:'论文.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4 test')});
   await page.getByRole('button',{name:'开始查新'}).click();
   await expect(page).toHaveURL(/run=test-run/); await expect(page.getByRole('heading',{name:'查新完成',exact:true})).toBeVisible(); expect(posts).toBe(1);
@@ -25,39 +25,105 @@ test('上传 → 真实契约轮询 → 完成 → Markdown 预览与下载，�
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
 });
 for (const status of [404,422,500]) test(`任务查询 HTTP ${status}`,async ({page}) => {
-  await page.route('**/api/novelty/runs/test-run',route => route.fulfill({status,json:{detail:'secret key /private/path'}}));
+  await page.route('**/api/novelty/runs/test-run?view=reader',route => route.fulfill({status,json:{detail:'secret key /private/path'}}));
   await page.goto('/?run=test-run');
   await expect(page.getByText(status===404 ? '任务已失效' : status===422 ? '暂时遇到问题' : '连接中断，正在重连',{exact:true})).toBeVisible();
   await expect(page.getByText('secret key',{exact:false})).toHaveCount(0);
 });
 test('断网重连不会把任务变成失败',async ({page}) => {
-  let offline=true; await page.route('**/api/novelty/runs/test-run',route => offline ? route.abort() : route.fulfill({json:snapshot('running')}));
+  let offline=true; await page.route('**/api/novelty/runs/test-run?view=reader',route => offline ? route.abort() : route.fulfill({json:snapshot('running')}));
   await page.goto('/?run=test-run'); await expect(page.getByText('连接中断，正在重连')).toBeVisible(); offline=false; await expect(page.getByRole('heading',{name:'正在查新',exact:true})).toBeVisible({timeout:10000});
 });
 test('报告加载失败可重试且保留任务',async ({page}) => {
-  await page.route('**/api/novelty/runs/test-run',route => route.fulfill({json:{...snapshot('succeeded'),report}}));
+  await page.route('**/api/novelty/runs/test-run?view=reader',route => route.fulfill({json:{...snapshot('succeeded'),report}}));
   await page.route('**/api/novelty/runs/test-run/report?*',route => route.fulfill({status:500}));
   await page.goto('/?run=test-run&view=report'); await expect(page.getByRole('button',{name:'重新加载报告'})).toBeVisible();
   await page.getByRole('button',{name:'返回',exact:true}).click(); await expect(page.getByRole('heading',{name:'查新完成',exact:true})).toBeVisible();
 });
-for (const width of [390,768,1440]) test(`布局、背景失败、无障碍 ${width}`, async ({page}) => {
+for (const width of [390,768,1440]) test(`布局、月面版画与无障碍 ${width}`, async ({page}) => {
   await page.setViewportSize({width,height:900}); await page.emulateMedia({reducedMotion:'reduce'}); await page.goto('/');
-  await expect(page.getByRole('heading',{name:'睿文查新'})).toBeVisible(); await page.screenshot({path:`test-results/landing-${width}.png`});
+  await expect(page.getByRole('heading',{level:1,name:'XNovelty'})).toBeVisible(); await page.screenshot({path:`test-results/landing-${width}.png`});
+  await expect(page.getByRole('navigation')).toHaveCount(0);
+  const art = page.getByRole('group', { name: '互动封面' });
+  expect(await art.evaluate(el => el.clientWidth === innerWidth && el.clientHeight === innerHeight)).toBe(true);
+  await art.focus(); await page.keyboard.press('Space');
+  await expect(art).toHaveAttribute('data-paused', 'false');
+  await page.keyboard.down('ArrowUp'); await expect(art).toHaveAttribute('data-tension', 'true'); await page.keyboard.up('ArrowUp');
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
-  await page.getByRole('button',{name:'开始',exact:true}).click(); await page.getByRole('button',{name:'开始查新'}).click(); await expect(page.getByRole('button',{name:'选择论文 PDF'})).toBeFocused();
+  await page.getByRole('button',{name:'开始查新',exact:true}).click(); await page.getByRole('button',{name:'开始查新'}).click(); await expect(page.getByRole('button',{name:'选择论文 PDF'})).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]); await page.screenshot({path:`test-results/upload-${width}.png`,fullPage:true});
 });
+
+test('手机封面可以拨弦、轻点暂停，再进入工作台', async ({browser}) => {
+  const page = await browser.newPage({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, reducedMotion: 'no-preference'});
+  await page.goto('/');
+  const cover = page.getByRole('group', { name: '互动封面' });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[{x:190,y:380}] });
+  await cdp.send('Input.dispatchTouchEvent', { type:'touchMove', touchPoints:[{x:220,y:435}] });
+  await expect(cover).toHaveAttribute('data-tension','true');
+  await cdp.send('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
+  await expect(cover).toHaveAttribute('data-paused','false');
+  await page.touchscreen.tap(180, 380);
+  await expect(cover).toHaveAttribute('data-paused','true');
+  await page.getByRole('button',{name:'开始查新'}).tap();
+  await expect(page.getByRole('button',{name:'选择论文 PDF'})).toBeVisible();
+  await page.close();
+});
+
+test('简版直接请求 JSON，按文献号展开比较，仅在下载时读取 Markdown', async ({page}) => {
+  const conciseUrl = '/api/novelty/runs/test-run/report/concise';
+  const projection = {
+    schema_version: 1, title:'动态图检索 | 跨域实验', title_en:null, compiled_on:'2026-12-01',
+    purpose:'检索公开文献并逐项比较。', technical_summary:'模型按时间更新表示。', scope:'限定于已取得材料。',
+    points:[{number:1, claim:'在动态图上增量更新', review_status:'reviewed', incomplete_reason:null, verdict:'partially_novel', verdict_label:'部分新颖',
+      summary:'静态更新已被覆盖。', verdict_reason:'既有文献只比较了静态输入。', evidence_note:null,
+      comparisons:[{reference_number:1, unlinked_work_id:null, adoption_note:null, identity_note:null, contributions:['分析图结构。'],
+        material_reviews:[], material_note:null, relevance:[], features:[{feature:'时间窗口', reported_relation:'unknown', evidence_refs_verified:false, assessment:'摘要未报告窗口宽度。'}], scope_note:'仅取得摘要。'}]}],
+    references:[{number:1, title:'既有图学习研究', links:['https://example.org/paper','javascript:alert(1)'], contributions:['分析图结构。']}],
+    search:{sources:['arXiv'], terms:['动态图'], planned_queries:['"graph" AND "time"'], metadata_sources:['Crossref'], metadata_note:'用于核验题录。'},
+    comparison_scope:'结论限于已评审的材料。', limitations:['缺少非英语文献。'], generation_note:'本报告由大语言模型生成。',
+  };
+  await page.route('**/api/novelty/runs/test-run?view=reader', route =>
+    route.fulfill({json:{...snapshot('succeeded'),report:{...report,concise_url:conciseUrl}}}));
+  let validResponse = false, downloads = 0, previews = 0;
+  await page.route('**' + conciseUrl, route =>
+    route.fulfill({json:validResponse ? projection : {schema_version:0}}));
+  await page.route('**/report?disposition=inline', route => { previews++; return route.abort(); });
+  await page.route('**/report?disposition=attachment', route => {
+    downloads++; return route.fulfill({body:'# 图学习',headers:{'content-type':'text/markdown','content-disposition':'attachment; filename="concise.md"'}});
+  });
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/?run=test-run&view=report');
+  await expect(page.getByRole('alert')).toContainText('简版报告的数据格式不兼容');
+  validResponse = true;
+  await page.getByRole('button',{name:'重新加载报告'}).click();
+  await expect(page.getByRole('heading',{name:projection.title})).toBeVisible();
+  await page.getByText('逐篇比较（1）').click();
+  await expect(page.getByText('摘要未报告窗口宽度。')).toBeVisible();
+  await page.getByRole('link',{name:'[1] 既有图学习研究'}).click();
+  await expect(page).toHaveURL(/#report-ref-1$/);
+  await page.getByText('项目要点与检索策略').click();
+  await expect(page.getByText('"graph" AND "time"')).toBeVisible();
+  await expect(page.locator('a[href^="javascript:"]')).toHaveCount(0);
+  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+  expect(previews).toBe(0); expect(downloads).toBe(0);
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button',{name:'下载',exact:true}).click();
+  expect((await downloaded).suggestedFilename()).toBe('concise.md');
+  expect(downloads).toBe(1);
+});
 test('提交 422 后保留文件，允许修改重试', async ({page}) => {
   await page.route('**/api/novelty/runs/files', route => route.fulfill({status:422,json:{detail:'/private/secret'}}));
-  await page.goto('/'); await page.getByRole('button',{name:'开始',exact:true}).click();
+  await page.goto('/'); await page.getByRole('button',{name:'开始查新',exact:true}).click();
   await page.getByLabel('论文文件',{exact:true}).setInputFiles({name:'论文.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF')});
   await page.getByRole('button',{name:'开始查新'}).click(); await expect(page.getByText('文件或请求未通过校验，请检查后重新提交。')).toBeVisible(); await expect(page.getByRole('button',{name:'删除 论文.pdf'})).toBeEnabled();
 });
 test('提交响应丢失时阻止同一页面再次创建任务', async ({page}) => {
   let posts = 0;
   await page.route('**/api/novelty/runs/files', route => { posts++; return route.abort(); });
-  await page.goto('/'); await page.getByRole('button',{name:'开始',exact:true}).click();
+  await page.goto('/'); await page.getByRole('button',{name:'开始查新',exact:true}).click();
   await page.getByLabel('论文文件',{exact:true}).setInputFiles({name:'论文.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4')});
   await page.getByRole('button',{name:'开始查新'}).click();
   await expect(page.getByRole('button',{name:'提交状态待确认'})).toBeDisabled();
@@ -65,19 +131,19 @@ test('提交响应丢失时阻止同一页面再次创建任务', async ({page})
 });
 test('服务端阶段驱动进度，失败异常不暴露原文', async ({page}) => {
   let failed = false;
-  await page.route('**/api/novelty/runs/test-run', route => route.fulfill({json:failed ? {...snapshot('failed'),error:'API_KEY=secret'} : {...snapshot('running'),progress:{stage:'validate_evidence',round:2}}}));
+  await page.route('**/api/novelty/runs/test-run?view=reader', route => route.fulfill({json:failed ? {...snapshot('failed'),error:'API_KEY=secret'} : {...snapshot('running'),progress:{stage:'validate_evidence',round:2}}}));
   await page.goto('/?run=test-run'); await expect(page.getByText('第 5 / 6 阶段 · 正在补充检索 · 第 2 轮')).toBeVisible();
   failed=true; await expect(page.getByRole('heading',{name:'暂时遇到问题'})).toBeVisible(); await expect(page.getByText('API_KEY=secret')).toHaveCount(0);
 });
 test('补查回环展示后台实际研究阶段与轮次', async ({page}) => {
-  await page.route('**/api/novelty/runs/test-run', route => route.fulfill({json:{
+  await page.route('**/api/novelty/runs/test-run?view=reader', route => route.fulfill({json:{
     ...snapshot('running'), progress:{stage:'research',round:2},
   }}));
   await page.goto('/?run=test-run');
   await expect(page.getByText('第 4 / 6 阶段 · 正在补充检索 · 第 2 轮')).toBeVisible();
 });
 test('原有结构化结果可预览，不显示不存在的下载',async ({page}) => {
-  await page.route('**/api/novelty/runs/test-run',route=>route.fulfill({json:{...snapshot('succeeded'),result:{report:{paper_id:'P-001',conclusions:[{novelty_point_id:'NP-1',review_status:'insufficient_evidence',summary:'证据不足，无法裁定。'}],limitations:['检索范围有限']}}}}));
+  await page.route('**/api/novelty/runs/test-run?view=reader',route=>route.fulfill({json:{...snapshot('succeeded'),result:{report:{paper_id:'P-001',conclusions:[{novelty_point_id:'NP-1',review_status:'insufficient_evidence',summary:'证据不足，无法裁定。'}],limitations:['检索范围有限']}}}}));
   await page.goto('/?run=test-run&view=report'); await expect(page.getByText('检索范围有限')).toBeVisible(); await expect(page.getByRole('button',{name:'下载',exact:true})).toHaveCount(0);
 });
 function smallPdf() {
@@ -87,9 +153,40 @@ function smallPdf() {
 }
 test('PDF 本地预览、翻页、缩放、返回保留文件，无运行异常',async ({page}) => {
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto('/');await page.getByRole('button',{name:'开始',exact:true}).click();
+  await page.goto('/');await page.getByRole('button',{name:'开始查新',exact:true}).click();
   await page.getByLabel('论文文件',{exact:true}).setInputFiles({name:'论文.pdf',mimeType:'application/pdf',buffer:smallPdf()});
   await page.getByRole('button',{name:'预览 论文.pdf'}).click();await expect(page.locator('canvas')).toBeVisible();await expect(page.getByText('1 / 2',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'下一页'}).click();await expect(page.getByText('2 / 2',{exact:true})).toBeVisible();await page.getByRole('button',{name:'放大',exact:true}).click();await expect(page.getByText('125%',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'返回',exact:true}).click();await expect(page.getByRole('button',{name:'预览 论文.pdf'})).toBeVisible();expect(errors).toEqual([]);
+});
+
+test('阅读示例保留本地论文，提交期间打开指南后可续看任务', async ({ page }) => {
+  let creates = 0;
+  let allowResponse!: () => void;
+  const waitingForGuide = new Promise<void>(resolve => { allowResponse = resolve; });
+  await page.route('**/api/novelty/runs/files', async route => {
+    creates++;
+    await waitingForGuide;
+    await route.fulfill({ status: 202, json: snapshot('queued') });
+  });
+  await page.route('**/api/novelty/runs/test-run?view=reader', route => route.fulfill({ json: snapshot('running') }));
+  await page.goto('/?page=workspace');
+  await page.getByLabel('论文文件', { exact: true }).setInputFiles({
+    name: '论文.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4'),
+  });
+  await page.getByRole('link', { name: '示例报告', exact: true }).click();
+  await expect(page.getByText(/这份教学样例使用虚构的论文主张/)).toBeVisible();
+  expect(creates).toBe(0);
+  const workspace = page.getByRole('link', { name: '查新工作台' });
+  await workspace.click();
+  await expect(page.getByRole('button', { name: '预览 论文.pdf' })).toBeVisible();
+  await page.getByRole('button', { name: '开始查新' }).click();
+  await expect(page.getByRole('button', { name: '正在提交…' })).toBeDisabled();
+  await page.getByRole('link', { name: '使用指南' }).click();
+  allowResponse();
+  await expect(workspace).toHaveAttribute('href', /run=test-run$/);
+  await expect(page.getByRole('heading', { name: '如何开展论文查新' })).toBeVisible();
+  await workspace.click();
+  await expect(page.getByRole('heading', { name: '正在查新', exact: true })).toBeVisible();
+  expect(creates).toBe(1);
 });

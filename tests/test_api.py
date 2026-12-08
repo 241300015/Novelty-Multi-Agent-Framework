@@ -104,7 +104,19 @@ def test_real_pdf_processing_enters_current_task_api(tmp_path: Path) -> None:
         preview = client.get(snapshot["report"]["preview_url"])
         download = client.get(snapshot["report"]["downloads"]["md"])
         assert preview.status_code == download.status_code == 200
-        assert preview.content == download.content
+        rendered_reports = list((tmp_path / task_id).glob("*/report/*-concise.md"))
+        assert len(rendered_reports) == 1
+        assert preview.content == download.content == rendered_reports[0].read_bytes()
+        reader = client.get(f"/api/novelty/runs/{task_id}?view=reader").json()
+        assert reader["result"] is None and snapshot["result"] is not None
+        concise = client.get(reader["report"]["concise_url"])
+        assert concise.status_code == 200
+        assert concise.headers["content-type"] == "application/json"
+        assert concise.content == rendered_reports[0].with_suffix(".json").read_bytes()
+        report = concise.json()
+        assert report["schema_version"] == 1 and report["title"] in preview.text
+        assert report["points"] and all(p["claim"] in preview.text for p in report["points"])
+        assert client.get("/api/novelty/runs/unknown/report/concise").status_code == 404
         paper = json.loads((tmp_path / task_id / "paper-input.json").read_text())
         assert "graph learning" in paper["full_text"]
 

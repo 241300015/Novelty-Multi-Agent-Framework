@@ -18,7 +18,7 @@ for (const item of cases) test(`报告节点 ${item.kind} 产物只读展示和�
   const runId = `recovery-${item.kind}`;
   let creates = 0;
   await page.route('**/api/novelty/runs/files', route => { creates++; return route.abort(); });
-  await page.route(`**/api/novelty/runs/${runId}`, route => route.fulfill({ json: {
+  await page.route(`**/api/novelty/runs/${runId}?view=reader`, route => route.fulfill({ json: {
     task_id: runId, status: 'succeeded', created_at: '2026-09-18',
     updated_at: '2026-09-18', result: null, error: null,
     report: { available_formats: ['md'],

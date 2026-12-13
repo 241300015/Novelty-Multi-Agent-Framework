@@ -188,6 +188,17 @@ class LocalMaterialReader:
         request = MaterialReadRequest.model_validate(request)
         try:
             item, text, mapping = self.store.parsed(request.parsed_ref)
+            return self._read_verified(request, item, text, mapping)
+        except (OSError, ValueError, RuntimeError) as exc:
+            return MaterialReadResult(schema_version=1, request_id=request.request_id, status="failed", read=None,
+                                      issues=[self._failure(request, "read", type(exc).__name__)])
+
+    @staticmethod
+    def _read_verified(request: MaterialReadRequest, item: ParsedMaterialArtifact,
+                       text: str, mapping: SourceMap) -> MaterialReadResult:
+        try:
+            if request.parsed_ref != item.ref:
+                raise ValueError("read request and verified snapshot differ")
             if request.char_start > len(text):
                 raise ValueError("read start exceeds parsed text length")
             start = request.char_start
@@ -213,7 +224,7 @@ class LocalMaterialReader:
                                       status="content" if part.text else "eof", read=part, issues=[])
         except (OSError, ValueError, RuntimeError) as exc:
             return MaterialReadResult(schema_version=1, request_id=request.request_id, status="failed", read=None,
-                                      issues=[self._failure(request, "read", type(exc).__name__)])
+                                      issues=[LocalMaterialReader._failure(request, "read", type(exc).__name__)])
 
     @staticmethod
     def _open_result(request, status, document=None, issues=None):

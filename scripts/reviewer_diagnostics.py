@@ -21,6 +21,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "backend" / "src"))
 
 from pydantic import ValidationError
 
+from novelty_agent_framework.diagnostics.reader_records import reader_records
 from novelty_agent_framework.schemas import NoveltyPointReview
 
 
@@ -216,35 +217,13 @@ def inspect_workspace(workspace: Path, *, run_id: str | None = None) -> dict[str
         else "*/stages/*_review_evidence/meta.json"
     )
     runtime_stage_files = sorted(runtime_root.glob(stage_pattern))
-    runtime_checks = []
+    checks = []
     for path in runtime_stage_files:
         payload = _load_json(path, errors)
-        details = payload.get("debug_details", {}).get(
-            "reviewer_information_adjudication"
-        )
-        if isinstance(details, dict):
-            runtime_checks.append(
-                {
-                    "path": str(path.relative_to(workspace)),
-                    "cards_preserved": details.get("cards_preserved"),
-                    "missing_review_point_ids": details.get(
-                        "missing_review_point_ids", []
-                    ),
-                    "unresolved_evidence_ids": details.get(
-                        "unresolved_evidence_ids", []
-                    ),
-                }
-            )
+        checks.append((path, payload.get("debug_details", {}).get("reviewer_information_adjudication")))
 
     reader_calls = []
-    reader_pattern = (
-        f"{run_id}/tools/*_reader.json"
-        if run_id is not None
-        else "*/tools/*_reader.json"
-    )
-    reader_call_files = sorted(runtime_root.glob(reader_pattern))
-    for path in reader_call_files:
-        payload = _load_json(path, errors)
+    for path, payload in reader_records(runtime_root, run_id, errors, review_checks=checks):
         if payload.get("stage_name") != "review_evidence":
             continue
         resolved = payload.get("resolved_arguments") or {}
@@ -260,6 +239,22 @@ def inspect_workspace(workspace: Path, *, run_id: str | None = None) -> dict[str
                 "error_message": error.get("message"),
             }
         )
+
+    runtime_checks = []
+    for path, details in checks:
+        if isinstance(details, dict):
+            runtime_checks.append(
+                {
+                    "path": str(path.relative_to(workspace)),
+                    "cards_preserved": details.get("cards_preserved"),
+                    "missing_review_point_ids": details.get(
+                        "missing_review_point_ids", []
+                    ),
+                    "unresolved_evidence_ids": details.get(
+                        "unresolved_evidence_ids", []
+                    ),
+                }
+            )
 
     unique_errors = list(dict.fromkeys(errors))
     return {

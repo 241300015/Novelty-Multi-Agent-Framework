@@ -48,7 +48,7 @@ from ..tools.researcher_registry import ResearcherToolRegistry
 from ..tools.reader import ReviewerReaderTool
 from ..schemas.domain import ReviewEvidence, ReviewerReadAudit, parse_card_review, ReviewerSupportReview
 from ..schemas.failures import FailureCode, FailureScope, FailureEvent, make_failure
-from ..core.runtime_artifacts import current_runtime_artifacts
+from ..core.runtime_artifacts import SYNTHESIS_RESERVE_STOP, current_runtime_artifacts
 from ..core.reviewer_summary import card_handoff, SummaryVerification
 from ..core.reviewer_choices import SummaryChoices, ReviewerSelectionError
 from ..schemas.reviewer_handoff import CardSummaryHandoff
@@ -139,7 +139,7 @@ _CARD_FALLBACK = (
 )
 
 _SUMMARY_FALLBACK = """<role>
-You are the point-level Reviewer. Synthesize existing single-card judgments into a Novelty Point conclusion. Reread saved passages ONLY to resolve a specific question.
+You are the point-level Reviewer. Single-card opinions are advisory. You alone decide the Novelty Point outcome after explaining the evidence. Reread saved passages ONLY to resolve a specific question.
 </role>
 
 <context>
@@ -149,8 +149,8 @@ novelty_point and feature_catalog describe the Query Paper's claims under assess
 <task>
 ## Make menu choices
 - select_judgments: Check single-card relations, reasons, method attribution, and limitations for consistency. Without a specific question, use the remaining judgments without routine rereading. If the reason says a feature is unmentioned or cannot be confirmed but the relation is explicitly incompatible, or the card attributes the target's contribution or reviewed related work to the reference authors, SHOULD choose an available targeted check. You MAY instead discard the card.
-- A targeted check displays ONLY retained Evidence already selected for that card and feature. It acquires no new materials, does not reread the whole paper, and does not issue a new card judgment. MUST NOT assume verification if no corresponding check is offered.
-- decide_rechecked_card: Based on the shown Evidence, keep the original judgment or discard the entire card. Discard if you still disagree. MUST NOT adopt the card after changing relation to unknown or rewriting the reason, paper identity, or citation.
+- A targeted check displays ONLY retained Evidence already selected for the current card and Work. Feature checks show only citations for that feature. Work-level checks show an overall relevance citation not linked to a feature. Use them to check attribution, applicability or limitations. Do not infer feature support from Work-level relevance alone. Checks use no new materials, never reread the whole paper and cannot change card judgments. MUST NOT assume verification if no corresponding check is offered.
+- decide_rechecked_card: Based on the shown Evidence, keep the original judgment, withhold only the disputed comparison when offered, or discard the entire card. Never rely on withheld comparisons. MUST NOT adopt the card after changing relation to unknown or rewriting the reason, paper identity, or citation.
 - During menu phases return ONLY {"option_id":"an option from the current menu"}. If a conflict remains unresolved, follow the menu's insufficiency option. If every card is discarded, finish with insufficient Evidence.
 
 ## Synthesize the evidence
@@ -161,7 +161,7 @@ novelty_point and feature_catalog describe the Query Paper's claims under assess
 </task>
 
 <output>
-When stage=draft and the menu is empty, return ONLY status, verdict, verdict_reason, confidence, and supplement_request per review_schema. The Harness carries forward the judgments, identities, and Evidence. MUST NOT output them again.
+When stage=draft and the menu is empty, write verdict_reason FIRST. Explain support, conflicts and material gaps before deciding status, verdict and confidence. For insufficient_evidence set verdict and confidence to null. Finish with supplement_request per review_schema. The Harness carries forward the judgments, identities, and Evidence. MUST NOT output them again.
 </output>"""
 
 # Always append the current protocol even for custom deployment prompts.
@@ -169,11 +169,11 @@ _SUMMARY_CONTRACT = (
     "\n<summary_contract>\n"
     "card_choices_v3 supersedes the earlier drafting protocol. During menu phases return ONLY option_id. "
     "The Harness copies the full adopted card judgments, Work identities, and Evidence links. MUST NOT "
-    "supply them again. In the final draft fill ONLY status, verdict, verdict_reason, confidence, "
+    "supply them again. In the final draft write verdict_reason FIRST, then status, verdict, confidence, "
     "and supplement_request. The summary excludes discarded judgments even if the original records "
     "still exist. If every card is discarded, finish with insufficient Evidence. "
-    "If relation and reason conflict, use the current menu to recheck or discard the card. Discard it "
-    "if you still disagree after rechecking. MUST NOT rewrite a judgment to adopt it. "
+    "If relation and reason conflict, use the current menu to recheck or discard the card. If still in doubt, "
+    "withhold the disputed comparison when offered or discard the card. MUST NOT rewrite a judgment to adopt it. "
     "Omission from an abstract, passage, or truncated quotation does not establish that the paper "
     "did not use the feature. MUST NOT present unknowns, omissions, or missing materials as confirmed "
     "differences or use search failures or zero hits to establish novelty. Return status=insufficient_evidence "
@@ -203,6 +203,7 @@ class EvidenceReviewerConfig:
     card_timeout_seconds: float = 240.0
     summary_timeout_seconds: float = 180.0
     summary_input_date: str | None = None
+    summary_budget_mode: str = "shared"
     summary_max_calls: int = 6
     summary_max_rechecks: int = 2
     summary_max_recheck_chars: int = 32_000
@@ -216,6 +217,8 @@ class EvidenceReviewerConfig:
             raise ValueError("reviewer harness budgets must be positive")
         if min(self.card_timeout_seconds, self.summary_timeout_seconds) <= 0:
             raise ValueError("reviewer timeouts must be positive")
+        if self.summary_budget_mode not in {"shared", "independent"}:
+            raise ValueError("unsupported summary_budget_mode")
         if min(self.summary_max_calls, self.summary_max_rechecks, self.summary_max_recheck_chars) < 1:
             raise ValueError("summary verification budgets must be positive")
         if not self.prompt_name.strip():
@@ -461,8 +464,8 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
                   and row.get("review", {}).get("incomplete_reason") not in
                   {"technical_error", "budget_exhausted"}]
         if not usable:
-            causes = [row.get("review", {}).get("incomplete_reason") for row in card_reviews]
-            cause = "budget_exhausted" if causes and all(x == "budget_exhausted" for x in causes) else "technical_error"
+            causes = [_card_incomplete_reason(row) for row in card_reviews]
+            cause = "budget_exhausted" if "budget_exhausted" in causes else "technical_error"
             _record_review_event("summary_skipped", request, {
                 "reason": "all_card_reviews_incomplete", "card_causes": causes})
             return _insufficient_review(request.novelty_point.point_id,
@@ -475,7 +478,13 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
             choices = SummaryChoices(projected)
             verification = SummaryVerification(request, rows,
                 max_chars=self.config.summary_max_recheck_chars, max_requests=self.config.summary_max_rechecks)
-            policy = ReviewerSummaryPolicy(request, choices, verification)
+            runtime = current_runtime_artifacts()
+            maximum = self.config.summary_max_calls
+            if runtime is not None:
+                maximum = runtime.remaining_summary_calls(maximum)
+            if maximum < 2:
+                raise ToolCallBudgetExhausted("Reviewer needs a selection and a final draft")
+            policy = ReviewerSummaryPolicy(request, choices, verification, max_calls=maximum)
             user = json.dumps({
                 "today": _input_date or self.config.summary_input_date or datetime.now(timezone.utc).date().isoformat(),
                 "novelty_point": request.novelty_point.model_dump(mode="json"),
@@ -496,7 +505,7 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
                 "actual_model_input": user, "evidence_lineage": lineage,
                 "remaining_seconds": remaining, "transport_timeout_seconds": transport_timeout})
             client = _BudgetedClient(self._client(), _summary_remaining(deadline),
-                                     max_calls=self.config.summary_max_calls)
+                                     max_calls=maximum)
             registry = ResearcherToolRegistry([SummaryRecheckTool(verification, on_record=lambda record:
                 _record_review_event("summary_targeted_verification", request, record))])
             harness = ToolCallHarness(client, registry, config=ToolCallHarnessConfig(
@@ -523,7 +532,7 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
                 draft = policy.assemble(json.loads(_extract_json(raw_output)))
             review = NoveltyPointReview.model_validate(draft.model_dump(mode="json"))
             review = review.model_copy(update={"incomplete_reason":
-                _summary_incomplete_reason(rows) if review.status is ReviewStatus.INSUFFICIENT_EVIDENCE else None})
+                _summary_incomplete_reason(card_reviews) if review.status is ReviewStatus.INSUFFICIENT_EVIDENCE else None})
             phase = "reference"
             incremental = [ReviewEvidence.model_validate(item) for row in rows
                            for item in row.get("review_evidence", [])]
@@ -1180,11 +1189,16 @@ def _verify_summary_payload(rows: list[dict[str, Any]], user: str, *, choices=No
     return [dict(handle) for row in actual for handle in row["selected_evidence"]]
 
 
+def _card_incomplete_reason(row):
+    if row.get("reason_code") == SYNTHESIS_RESERVE_STOP:
+        return "budget_exhausted"
+    if row.get("status") == "failed":
+        return "technical_error"
+    return (row.get("review") or {}).get("incomplete_reason")
+
+
 def _summary_incomplete_reason(rows: list[dict[str, Any]]) -> str:
-    reasons = [row.get("review", {}).get("incomplete_reason")
-               for row in rows if row.get("status") == "completed"]
-    if any(row.get("status") == "failed" for row in rows):
-        reasons.append("technical_error")
+    reasons = [_card_incomplete_reason(row) for row in rows]
     for cause in ("budget_exhausted", "technical_error", "material_unavailable"):
         if cause in reasons:
             return cause

@@ -18,6 +18,7 @@ class _Action:
     label: str
     name: str
     arguments: dict
+    automatic: bool = False
 
 
 class ResearchReadingPolicy:
@@ -143,7 +144,7 @@ class ResearchReadingPolicy:
         if self.search_stopped:
             self._next_body()
             return
-        unread = [self._read(aid, 0, f"Read abstract: {record.get('title', aid)}")
+        unread = [self._read(aid, 0, f"Read abstract: {record.get('title', aid)}", automatic=True)
                   for aid, record in self.candidates.items() if aid not in self.consumed]
         if unread:
             self._set(unread)
@@ -151,7 +152,7 @@ class ResearchReadingPolicy:
             self._round_boundary()
 
     def _next_body(self):
-        self._set([self._read(aid, 0, label) for aid, label in list(self.bodies.items())[:1]])
+        self._set([self._read(aid, 0, label, automatic=True) for aid, label in list(self.bodies.items())[:1]])
 
     @staticmethod
     def _read_key(call):
@@ -161,7 +162,7 @@ class ResearchReadingPolicy:
             return (*key, candidate["raw_id"]) if candidate.get("raw_id") else key
         return call.arguments.get("artifact_id")
 
-    def _read(self, artifact_id, start, label, continuation=None):
+    def _read(self, artifact_id, start, label, continuation=None, *, automatic=False):
         if isinstance(artifact_id, tuple):
             record_id, part = artifact_id[:2]
             candidate = {"source_record_id": record_id, "part": part}
@@ -169,9 +170,9 @@ class ResearchReadingPolicy:
                 candidate["raw_id"] = artifact_id[2]
             if continuation:
                 candidate["continuation"] = continuation
-            return _Action(label, "reader", {"candidate": candidate, "max_chars": self.max_chars})
+            return _Action(label, "reader", {"candidate": candidate, "max_chars": self.max_chars}, automatic=automatic)
         return _Action(label, "reader", {"artifact_id": artifact_id,
-                       "char_start": start, "max_chars": self.max_chars})
+                       "char_start": start, "max_chars": self.max_chars}, automatic=automatic)
 
     def _set(self, actions):
         self.version += 1
@@ -181,6 +182,16 @@ class ResearchReadingPolicy:
     def choices(self):
         self.issued_options.update(self.actions)
         return {key: action.label for key, action in self.actions.items()}
+
+    def automatic_reader_option(self) -> str | None:
+        """Only forced first reads. Continuations must expose the previous page to the model."""
+        # Reader history contains only receipts. Never hide an unconsumed page.
+        if self.active_read is not None or getattr(self.scope, "recovery", None) is not None:
+            return None
+        if len(self.actions) != 1:
+            return None
+        key, action = next(iter(self.actions.items()))
+        return key if action.name == "reader" and action.automatic else None
 
     def selection(self, arguments, call_id):
         return ModelToolCall(id=call_id, name="choose_research_action", arguments=arguments)

@@ -206,3 +206,58 @@ def test_runtime_reader_checks_are_isolated_by_run_id(tmp_path) -> None:
     assert run_2["ok"] is False
     assert len(run_2["reader_calls"]) == 1
     assert run_2["reader_calls"][0]["namespace_match"] is False
+
+
+def test_candidate_abstract_verifies_field_not_manifest_and_checks_owner(tmp_path):
+    _put(ReferenceStore(tmp_path), work_id="work", text="abstract")
+    workspace = tmp_path / PAPER_ID
+    path = workspace / "references/list.json"
+    manifest = json.loads(path.read_text())
+    manifest["source_records"][0]["abstract"] = "abstract"
+    artifact = manifest["artifacts"][0]
+    artifact.update(relative_path="list.json", source_field="abstract", role="abstract")
+    _write(path, manifest)
+    log = workspace / "runtime/run-1/tools/0001_reader.json"
+    call = {"execution_status": "SUCCESS",
+            "resolved_arguments": {"candidate": {"source_record_id": "src_work", "part": "abstract"}},
+            "normalized_result": {"read_result": {"namespace": "research_reference", "artifact_id": "artifact_same"}}}
+    _write(log, call)
+    assert not inspect_workspace(workspace)["errors"]
+    call["resolved_arguments"]["candidate"]["source_record_id"] = "wrong"
+    _write(log, call)
+    assert any("candidate source mismatch" in err for err in inspect_workspace(workspace)["errors"])
+    manifest["source_records"][0]["abstract"] = "tampered"
+    _write(path, manifest)
+    assert any("sha256 mismatch" in err for err in inspect_workspace(workspace)["errors"])
+
+
+def test_supplement_task_material_is_not_a_reference_and_must_match_handle(tmp_path):
+    _put(ReferenceStore(tmp_path), work_id="work", text="source")
+    workspace = tmp_path / PAPER_ID
+    log = workspace / "runtime/run-1/tools/0001_reader.json"
+    call = {"execution_status": "SUCCESS", "stage_name": "plan_supplement",
+            "resolved_arguments": {"material_id": "M1"},
+            "normalized_result": {"read_result": {"material_id": "M1", "kind": "task_result"}}}
+    _write(log, call)
+    report = inspect_workspace(workspace)
+    assert not report["errors"] and not report["reader_calls"]
+    call["resolved_arguments"]["material_id"] = "M2"
+    _write(log, call)
+    assert any("material mismatch" in err for err in inspect_workspace(workspace)["errors"])
+
+
+def test_compact_reader_checks_are_scoped_and_validate_namespace(tmp_path):
+    from novelty_agent_framework.runtime_trace import RunTrace
+
+    workspace = _workspace(tmp_path)
+    (workspace / "runtime/run-2").mkdir()
+    trace = RunTrace(workspace / "runtime/run-2/traces", "run-2")
+    payload = {"tool_name": "reader", "tool_call_id": "t1", "execution_status": "SUCCESS",
+               "resolved_arguments": {"namespace": "subject_reference", "artifact_id": "artifact_same"},
+               "normalized_result": {"read_result": {"namespace": "research_reference",
+                                                     "artifact_id": "artifact_same"}}}
+    trace.append("stage_0001", "tool.end", payload)
+    assert not inspect_workspace(workspace, run_id="run-1")["errors"]
+    report = inspect_workspace(workspace, run_id="run-2")
+    assert [row["tool_call_id"] for row in report["reader_calls"]] == ["t1"]
+    assert any("Reader namespace mismatch" in item for item in report["errors"])

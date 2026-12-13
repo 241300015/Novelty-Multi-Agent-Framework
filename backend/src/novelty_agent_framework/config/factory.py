@@ -29,6 +29,7 @@ from ..agents.independent_search_planner import FB4SearchPlannerAgent, Independe
 from ..agents.search_plan_compiler import SemanticLimits
 from ..core.runtime_artifacts import RuntimeDebugConfig
 from ..schemas.harness_status import HarnessStatusConfig
+from ..tools.reference_reader import ReviewerArtifactReader
 from ..tools import (
     BaiduSearchBackend,
     BrowserTool,
@@ -384,6 +385,7 @@ def build_workflow(
                 fail_closed=bool(reviewer_cfg.get("fail_closed", True)),
                 card_timeout_seconds=float(reviewer_cfg.get("card_timeout_seconds", 240)),
                 summary_timeout_seconds=float(reviewer_cfg.get("summary_timeout_seconds", 180)),
+                summary_budget_mode=reviewer_cfg.get("summary_budget_mode", "shared"),
                 summary_max_calls=int(reviewer_cfg.get("summary_max_calls", 6)),
                 summary_max_rechecks=int(reviewer_cfg.get("summary_max_rechecks", 2)),
                 summary_max_recheck_chars=int(reviewer_cfg.get("summary_max_recheck_chars", 32_000)),
@@ -397,17 +399,7 @@ def build_workflow(
             model_options=reviewer_model_options,
             tool_registry=ResearcherToolRegistry(
                 [
-                    ReviewerReaderTool(
-                        ReferenceArtifactReaderTool(
-                            store,
-                            max_chars_per_read=int(
-                                reader_cfg.get("max_chars_per_read", 16_000)
-                            ),
-                        ),
-                        default_chars_per_read=int(
-                            reader_cfg.get("default_chars_per_read", 8_000)
-                        ),
-                    )
+                    _reviewer_reader(store, int(reviewer_cfg.get("read_window_chars", 8_000)))
                 ]
             ),
         )
@@ -532,6 +524,7 @@ def build_workflow(
             ),
             runtime_debug=RuntimeDebugConfig(
                 enabled=bool(raw.get("runtime_debug", {}).get("enabled", True)),
+                trace_mode=raw.get("runtime_debug", {}).get("trace_mode", True),
                 output_root=resolved_output_root,
                 archive_root=Path(
                     raw.get("runtime_debug", {}).get(
@@ -687,6 +680,7 @@ def _build_workflow_from_application_config(
                 fail_closed=config.reviewer.fail_closed,
                 card_timeout_seconds=config.reviewer.card_timeout_seconds,
                 summary_timeout_seconds=config.reviewer.summary_timeout_seconds,
+                summary_budget_mode=config.reviewer.summary_budget_mode,
                 summary_max_calls=config.reviewer.summary_max_calls,
                 summary_max_rechecks=config.reviewer.summary_max_rechecks,
                 summary_max_recheck_chars=config.reviewer.summary_max_recheck_chars,
@@ -698,12 +692,7 @@ def _build_workflow_from_application_config(
             model_options=_typed_model_options(config.reviewer.model),
             tool_registry=ResearcherToolRegistry(
                 [
-                    ReviewerReaderTool(
-                        ReferenceArtifactReaderTool(
-                            store, max_chars_per_read=reader.max_chars_per_read
-                        ),
-                        default_chars_per_read=reader.default_chars_per_read,
-                    )
+                    _reviewer_reader(store, config.reviewer.read_window_chars)
                 ]
             ),
         )
@@ -804,6 +793,7 @@ def _build_workflow_from_application_config(
             candidate_limit_per_task=database.candidate_limit_per_task,
             runtime_debug=RuntimeDebugConfig(
                 enabled=runtime_debug.enabled,
+                trace_mode=runtime_debug.trace_mode,
                 output_root=resolved_output_root,
                 archive_root=Path(runtime_debug.archive_root),
                 max_inline_bytes=runtime_debug.max_inline_bytes,
@@ -990,4 +980,11 @@ def _typed_model_options(
         tool_choice=config.tool_choice,
         response_format=response_format,
         extra_body=extra_body,
+    )
+
+
+def _reviewer_reader(store: ReferenceStore, window: int) -> ReviewerReaderTool:
+    return ReviewerReaderTool(
+        ReviewerArtifactReader(store, max_chars_per_read=window),
+        default_chars_per_read=window,
     )

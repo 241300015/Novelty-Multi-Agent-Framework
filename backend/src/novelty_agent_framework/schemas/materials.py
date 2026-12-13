@@ -425,6 +425,13 @@ class MaterialReadRequest(VersionedMaterialModel):
     max_chars: Annotated[int, Field(strict=True, ge=1, le=16000)]
 
 
+REVIEWER_WINDOW_LIMIT = 32_000
+
+
+class ExtendedMaterialReadRequest(MaterialReadRequest):
+    max_chars: Annotated[int, Field(strict=True, ge=1, le=REVIEWER_WINDOW_LIMIT)]
+
+
 class MaterialReadSlice(MaterialModel):
     read_id: Annotated[str, StringConstraints(pattern=r"^read_[0-9a-f]{24}$")]
     parsed_ref: MaterialRef

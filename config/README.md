@@ -114,3 +114,9 @@ Reviewer 默认 `controlled_reading=true`，单卡使用 `support_prompt=reviewe
 ```json
 {"point_extractor": {"harness": {"strategy": "staged"}}}
 ```
+
+## 正式工作流的运行记录
+
+开启运行记录时，默认使用 `project.runtime_debug.trace_mode=true`。每个阶段按 JSONL 增量记录。保留正式报告、来源、纠错、诊断和清单，省去旧版逐调用文件、阶段输入输出快照和第二份工作区归档。不同实验请使用独立输出目录。
+
+可用 `python scripts/audit_compact_trace.py <编号运行目录>` 核对记录。需要旧版逐调用文件的脚本可显式设置 `project.runtime_debug.trace_mode=false`。这与关闭运行记录是两个不同开关。

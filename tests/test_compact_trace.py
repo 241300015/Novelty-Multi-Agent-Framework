@@ -101,3 +101,15 @@ class TraceTest(unittest.TestCase):
         event = list(read_trace(m.run_dir / "traces/workflow.jsonl"))[-1]
         self.assertEqual(event["data"]["code"], "model.budget.calls_exhausted")
         self.assertEqual(event["data"]["client_call_id"], "2")
+
+
+def test_workflow_defaults_to_compact_and_honors_explicit_legacy(tmp_path, monkeypatch):
+    from novelty_agent_framework.config import build_workflow, load_application_config
+    from novelty_agent_framework.config.loader import legacy_shape
+
+    monkeypatch.setenv("LOCAL_VLLM_API_KEY", "fixture-only")
+    for overrides, expected in [({}, True), ({"project": {"runtime_debug": {"trace_mode": False}}}, False)]:
+        config = load_application_config(environ={}, overrides=overrides)
+        for source in (config, legacy_shape(config)):
+            workflow = build_workflow(source, output_root=tmp_path)
+            assert workflow.config.runtime_debug.trace_mode is expected

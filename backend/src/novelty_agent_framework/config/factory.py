@@ -524,6 +524,7 @@ def build_workflow(
             ),
             runtime_debug=RuntimeDebugConfig(
                 enabled=bool(raw.get("runtime_debug", {}).get("enabled", True)),
+                trace_mode=raw.get("runtime_debug", {}).get("trace_mode", True),
                 output_root=resolved_output_root,
                 archive_root=Path(
                     raw.get("runtime_debug", {}).get(

@@ -41,12 +41,14 @@ Reference for configuration precedence, model adapters (local Qwen / DeepSeek / 
 
 ## 4. Runtime Debug Artifacts & Browser Runtime
 
-- **Runtime Debug** (`core/runtime_artifacts.py`): enabled by default (`project.runtime_debug.enabled=true`). Writes `outputs/<paper_id>/runtime/<run_id>/` with `manifest.json`, stage `meta.json`, `llm_calls/` (tokens, latency, RMB cost), `provider_budget/*.json`, `summary.json`, and `summary.md`.
-- **Compact trace pilot** — set `project.runtime_debug.trace_mode=true` with recording enabled.
-  The default remains false. The pilot skips stage I/O snapshots and the second workspace
-  archive. Use a distinct output root for repeated experiments requiring immutable paper
-  workspaces. Formal results, corrections, provider records and manifest/summary stay in place.
-  Legacy scripts reading `llm_calls/`, `tools/` or stage snapshots need the default mode.
+- **Runtime Debug** recording is enabled by default for formal workflows.
+- **Compact Trace** is the default with recording enabled. Each run under
+  `outputs/<paper_id>/runtime/<run_id>/` retains its manifest, summary, corrections,
+  provider records and incremental trace streams. Stage input/output snapshots and
+  the second workspace archive are skipped. Use separate output roots for immutable runs.
+  Set `project.runtime_debug.trace_mode=false` for legacy consumers of `llm_calls/`,
+  `tools/` or stage snapshots. Use `scripts/audit_compact_trace.py <run-directory>`
+  to verify the compact streams and their request fingerprints.
   Each stage invocation has `traces/stage_NNNN.jsonl` and unstaged events use
   `traces/workflow.jsonl`. Use the global sequence to merge streams, and parent stage ID
   plus point/task scope to navigate nesting. Agents sharing a stage share its stream.

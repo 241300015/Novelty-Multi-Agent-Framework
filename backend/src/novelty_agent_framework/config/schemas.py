@@ -296,7 +296,7 @@ class WorkflowConfig(ConfigModel):
 
 
 class RuntimeDebugSettingsConfig(ConfigModel):
-    trace_mode: bool = False
+    trace_mode: bool = True
     enabled: bool = True
     output_root: str = "outputs"
     archive_root: str = "docs/experiments/runtime"

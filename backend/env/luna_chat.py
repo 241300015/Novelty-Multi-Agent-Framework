@@ -86,11 +86,16 @@ def prepare_luna_payload(payload: dict, *, stable_prefix_messages: int = 0) -> d
         payload.pop("tool_choice", None)
         if stable_prefix_messages:
             _mark_stable_prefix(payload, stable_prefix_messages)
+    return prepare_strict_format(payload, stable_menu=True)
+
+
+def prepare_strict_format(payload: dict, *, stable_menu: bool) -> dict:
+    """Normalize Chat Completions strict schemas without changing domain types."""
     fmt = payload.get("response_format")
     if fmt and fmt.get("type") == "json_schema" and fmt.get("json_schema", {}).get("strict") is True:
         contract = deepcopy(fmt["json_schema"])
         schema = _strict_schema(contract["schema"])
-        if (contract.get("name") == "harness_decision"
+        if (stable_menu and contract.get("name") == "harness_decision"
                 and set(schema.get("properties", {})) == {"option_id"}):
             selection = schema["properties"]["option_id"]
             if selection.get("type") == "string":

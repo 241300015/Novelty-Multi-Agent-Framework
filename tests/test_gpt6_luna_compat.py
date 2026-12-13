@@ -149,3 +149,17 @@ def test_prompt_cache_breakpoints_are_bounded_and_stable_across_long_history():
     assert wire["messages"][-1]["content"] == "history 19"
     other = client("http://localhost:8000/v1")._build_payload(messages, options)
     assert "prompt_cache_options" not in other and other["messages"][1]["content"] == "history 0"
+
+
+def test_astra_low_preserves_menu_and_uses_no_explicit_breakpoints():
+    fmt = {"type": "json_schema", "json_schema": {
+        "strict": True, "name": "harness_decision", "schema": {
+            "type": "object", "properties": {"option_id": {"type": "string", "enum": ["a"]}}}}}
+    payload = client(model="gpt-6.3-astra")._build_payload(
+        [ChatMessage("user", "select")], ModelCallOptions(response_format=fmt, tool_choice="none"))
+    assert payload["reasoning_effort"] == "low"
+    assert payload["max_completion_tokens"] == 2048
+    assert not {"max_tokens", "temperature", "tool_choice", "prompt_cache_options"} & payload.keys()
+    assert payload["response_format"]["json_schema"]["schema"]["properties"]["option_id"]["enum"] == ["a"]
+    other = client("http://localhost:8000/v1", "gpt-6.3-astra")._build_payload([], ModelCallOptions())
+    assert other["max_tokens"] == 2048

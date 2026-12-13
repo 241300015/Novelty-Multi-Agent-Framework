@@ -13,9 +13,10 @@ import uuid
 from backend.env import ModelToolCall
 
 from ..core.reviewer_choices import ReviewerSelectionError
+from ..core.reviewer_summary import work_only_evidence
 from ..schemas import ResearcherToolObservation, ReviewStatus
 from ..schemas.domain import ReviewerSummaryDraft
-from ..schemas.reviewer_handoff import ReviewerSummaryNarrative, SummaryRecheckTarget
+from ..schemas.reviewer_handoff import CardJudgmentHandoff, ReviewerSummaryNarrative, SummaryRecheckTarget
 
 
 class SummaryRecheckTool:
@@ -87,6 +88,18 @@ class ReviewerSummaryPolicy:
             actions.append(("discard", cid, f"Discard this card judgment: {label}"))
             if len(self.observations) >= self.verification.max_requests:
                 continue
+            review = CardJudgmentHandoff.model_validate(self.cards[cid]["review"])
+            for wid, eid in work_only_evidence(review):
+                quote = self.verification.sources[eid]
+                chars = len(getattr(quote, "exact_quote", getattr(quote, "quote", "")))
+                if 0 < chars <= self.verification.max_chars - self.verification.chars:
+                    target = SummaryRecheckTarget(card_id=cid, work_id=wid, scope="work",
+                        evidence_ids=[eid], question="Check the Work-level judgment and limitations. "
+                        "Only keep or discard the original card judgment.")
+                    work = self.references.choice("w", wid)
+                    evidence = self.references.choice("e", eid)
+                    actions.append(("recheck", target,
+                        f"Work-level check for {label} / {work} / {evidence}"))
             for comparison in self.cards[cid]["review"]["feature_comparisons"]:
                 if not comparison["evidence_refs"]:
                     continue

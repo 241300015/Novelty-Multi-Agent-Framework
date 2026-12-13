@@ -306,3 +306,26 @@ def test_inspector_still_rejects_unknown_evidence_with_registered_evidence(tmp_p
 
     assert report["ok"] is False
     assert "review references missing Evidence: E-missing" in report["errors"]
+
+
+def test_reviewer_reads_compact_calls_and_stage_checks_without_duplicate_summary(tmp_path):
+    from novelty_agent_framework.runtime_trace import RunTrace
+
+    workspace = _workspace(tmp_path)
+    run = workspace / "runtime/run-2"
+    run.mkdir()
+    trace = RunTrace(run / "traces", "run-2")
+    row = {"stage_name": "review_evidence", "tool_name": "reader",
+           "resolved_arguments": {"artifact_id": "A-2"}, "execution_status": "SUCCESS"}
+    trace.append("stage_0001", "tool.end", row)
+    check = {"cards_preserved": True, "missing_review_point_ids": [], "unresolved_evidence_ids": []}
+    _write(run / "summary.json", {"reviewer_information_adjudication_checks": [check]})
+    for source in ("summary.json", "stage_0001.jsonl"):
+        result = inspect_workspace(workspace, run_id="run-2")
+        assert result["counts"]["reviewer_reader_calls"] == 1
+        assert result["reader_calls"][0]["artifact_id"] == "A-2"
+        assert result["counts"]["runtime_review_stages"] == 1
+        assert result["runtime_checks"][0]["path"].endswith(source)
+        if source == "summary.json":
+            trace.append("stage_0001", "stage.end",
+                         {"stage_name": "review_evidence", "reviewer_check": check})

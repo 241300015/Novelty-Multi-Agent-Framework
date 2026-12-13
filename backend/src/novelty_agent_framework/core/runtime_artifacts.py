@@ -1465,10 +1465,15 @@ class RuntimeArtifactManager:
 
     def _emit_stage(self, record):
         kind = "stage.start" if record["status"] == "RUNNING" else "stage.end"
-        self._emit(record["stage_id"], kind, {
-            k: v for k, v in _public_record(record).items()
-            if k not in {"debug_details", "error"}
-        })
+        payload = {k: v for k, v in _public_record(record).items()
+                   if k not in {"debug_details", "error"}}
+        check = (record.get("debug_details") or {}).get("reviewer_information_adjudication")
+        if kind == "stage.end" and check:
+            # Diagnostics run before summary.json is written. Keep only closure checks.
+            payload["reviewer_check"] = {k: check[k] for k in (
+                "cards_preserved", "missing_review_point_ids", "unresolved_evidence_ids"
+            ) if k in check}
+        self._emit(record["stage_id"], kind, payload)
 
     def _persist_error(self, error: Mapping[str, Any], *, stage_id=None) -> None:
         self._error_counter += 1

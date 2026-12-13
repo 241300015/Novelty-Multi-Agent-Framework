@@ -1,4 +1,4 @@
-"""Offline smoke tests for the optional trace recorder."""
+"""Offline smoke tests for the Compact Trace recorder."""
 import json
 import tempfile
 import unittest
@@ -31,6 +31,22 @@ class TraceTest(unittest.TestCase):
             manager.record_model_call(ModelCallEvent(**params, duration_ms=10,
                 response=ModelResponse(content="answer", usage={"prompt_tokens": 10,
                                       "completion_tokens": 2, "total_tokens": 12})))
+
+    def test_review_closure_available_before_run_summary(self):
+        m = self.manager()
+        stage = m.start_stage("review_evidence", {
+            "novelty_points": [{"point_id": "NP-1"}],
+            "validator_accepted_cards": [], "raw_evidence": [],
+        })
+        m.finish_stage(stage, {"evidence_cards": [], "novelty_reviews": []})
+        events = list(read_trace(next((m.run_dir / "traces").glob("*.jsonl"))))
+        end = next(e["data"] for e in events if e["type"] == "stage.end")
+        self.assertNotIn("debug_details", end)
+        self.assertEqual(end["reviewer_check"], {
+            "cards_preserved": True, "missing_review_point_ids": ["NP-1"],
+            "unresolved_evidence_ids": [],
+        })
+        m.finish_run("SUCCESS")
 
     def test_context_replacement_and_nested_scope(self):
         m = self.manager()

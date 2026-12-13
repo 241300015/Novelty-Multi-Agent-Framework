@@ -23,7 +23,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "backend" / "src"))
 
 from pydantic import ValidationError
 
-from novelty_agent_framework.runtime_trace import read_trace
+from novelty_agent_framework.diagnostics.reader_records import reader_records
 from novelty_agent_framework.schemas import ArtifactNamespace, ReferenceManifest
 
 
@@ -87,23 +87,6 @@ def _read_result(payload: dict[str, Any]) -> dict[str, Any]:
     normalized = payload.get("normalized_result") or {}
     result = normalized.get("read_result")
     return result if isinstance(result, dict) else {}
-
-
-def _reader_records(runtime_root, run_id, errors):
-    for run in sorted(runtime_root.glob("*")):
-        if run_id is not None and run.name != run_id:
-            continue
-        for path in sorted((run / "tools").glob("*_reader.json")):
-            payload = _load_json(path, errors)
-            if isinstance(payload, dict):
-                yield path, payload
-        for path in sorted((run / "traces").glob("*.jsonl")):
-            try:
-                for event in read_trace(path, restore_requests=False):
-                    if event["type"] == "tool.end" and event["data"]["tool_name"] == "reader":
-                        yield path, event["data"]
-            except (OSError, UnicodeError, ValueError, KeyError, TypeError) as exc:
-                errors.append(f"Invalid tool trace {path.name}: {type(exc).__name__}")
 
 
 def inspect_workspace(
@@ -201,7 +184,7 @@ def inspect_workspace(
 
     runtime_root = workspace / "runtime"
     reader_calls: list[dict[str, Any]] = []
-    for path, payload in _reader_records(runtime_root, run_id, errors):
+    for path, payload in reader_records(runtime_root, run_id, errors):
         resolved = payload.get("resolved_arguments") or {}
         result = _read_result(payload)
         # Coordinator task material is addressed by a scoped handle, not a reference.

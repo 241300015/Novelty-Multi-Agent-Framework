@@ -103,3 +103,7 @@ outputs/<paper_id>/
     ├── <paper_id>-report.md         # Full audit report (templates/markdown/default.md)
     └── <paper_id>-concise.md        # Presentation report (templates/markdown/concise.md)
 ```
+
+### Point-level decision update (Reviewer prompt v7)
+
+The normal finish action opens a draft without selecting a verdict. The wire schema puts verdict_reason first. Unresolved conflicts and empty adoption still require insufficient evidence. After a successful targeted check, the point reviewer can withhold the checked card/Work/feature comparison while keeping other comparisons from that card. Preserve the original card and record this choice in the summary state. See [pilot and contract checks](../reviewer-reason-first-20261214.md).

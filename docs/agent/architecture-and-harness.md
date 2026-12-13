@@ -61,6 +61,7 @@ Key boundary rules:
 ### 2.5 Reviewer (`agents/evidence_reviewer.py`, `agents/reviewer_card.py`, `workflows/reviewer_reading_policy.py`, `workflows/reviewer_summary_policy.py`)
 - Default `controlled_reading=true`, per-card prompt `prompts/reviewer/review_support.md`.
 - Per-card flow: initial material check → reading decision → Reader execution → re-evaluation → card-level support output (no point-level verdict/confidence at card stage).
+- After a read, one menu offers further authorized reads and four explicit stop-and-rate options. The selected rating is recorded in the reassessment history before drafting. When no reads remain, reassessment is still mandatory. If no read is possible at the initial decision, the Harness records `reading_decision=unavailable` and proceeds to the draft without claiming a voluntary skip.
 - Point-level synthesis uses `card_choices_v3` (`prompts/reviewer/summarize_reviews.md`): model selects which card judgments to adopt/discard, optionally performs targeted re-reads, and writes point-level conclusions.
 - Raw outputs persist to `reviewer/card-reviews.json` and `reviewer/point-reviews.json`.
 

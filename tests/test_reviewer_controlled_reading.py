@@ -422,3 +422,71 @@ def test_three_unknown_features_remain_without_single_card_verdict():
     assert all(item.relation == "unknown" and not item.evidence_refs for item in result.feature_comparisons)
     assert not {"verdict", "confidence"}.intersection(result.model_dump())
     # This deliberately says nothing about future point-level unknown adjudication.
+
+
+@pytest.mark.parametrize("label,expected", [
+    ("Usable", "usable"), ("Partially usable", "partially_usable"),
+    ("Needs verification", "needs_verification"), ("Unusable", "unusable"),
+])
+def test_voluntary_stop_rates_material_without_an_extra_model_turn(label, expected):
+    async def stop_after_page(client, context):
+        if len(client.calls) != 3:
+            return None
+        messages = client.calls[-1][0]
+        menu = json.loads(messages[-1].content.splitlines()[1])
+        assert len([v for v in menu.values() if v.startswith("Stop reading")]) == 4
+        assert any(v.startswith("Read ") for v in menu.values())
+        assert "x" * 100 in messages[-2].content
+        key = next(k for k, v in menu.items() if v == "Stop reading and reassess as " + label)
+        return ModelResponse(content=json.dumps({"option_id": key}))
+
+    client, reader = ChoosingClient(inject=stop_after_page), PagingReader()
+    request = _request()
+    request.novelty_point.technical_features = ["graph aggregation"]
+    result = asyncio.run(reviewer(client, reader, max_steps=4).review_card(request))
+    assert result.status.value == "reviewed", result
+    assert len(reader.requests) == len(result.review_evidence) == 1
+    assert reader.requests[0].char_start == 0
+    assert len(client.calls) == result.harness_state["model_calls_used"] == 4
+    assert [c[2]["state"]["stage"] for c in client.calls] == [
+        "assess_card", "decide_reading", "decide_reading", "draft"]
+    assert result.harness_state["support_history"] == [
+        {"stage": "assess_card", "status": "partially_usable"},
+        {"stage": "reassess_card", "status": expected}]
+    assert result.support_status.value == expected
+    assert result.harness_state["transitions"][-3:] == ["reassess_card", "draft", "complete"]
+    assert result.feature_comparisons and "verdict" not in result.model_dump()
+
+
+def test_no_authorized_reader_skips_only_the_forced_transition():
+    client = ChoosingClient()
+    service = NoveltyEvidenceReviewer(client, config=EvidenceReviewerConfig(max_steps=2),
+                                      tool_registry=ResearcherToolRegistry([]))
+    result = asyncio.run(service.review_card(_request()))
+    assert [c[2]["state"]["stage"] for c in client.calls] == ["assess_card", "draft"]
+    assert result.status.value == "reviewed"
+    assert result.harness_state["reading_decision"] == "unavailable"
+    assert result.harness_state["support_history"] == [
+        {"stage": "assess_card", "status": "partially_usable"}]
+    assert not result.review_evidence and not result.reader_observations
+
+
+@pytest.mark.parametrize("pages", [10, 4, 6, 8, 7])
+def test_fixed_read_path_keeps_all_pages_with_one_less_call(pages):
+    # Voluntary stop lengths observed in Luna. Keep the reading decisions fixed.
+    async def stop_at_target(client, context):
+        state = context["state"]
+        if state["stage"] != "decide_reading" or len(state["read_history"]) != pages:
+            return None
+        menu = json.loads(client.calls[-1][0][-1].content.splitlines()[1])
+        assert any(label.startswith("Read ") for label in menu.values())
+        option = next(k for k, label in menu.items() if label == "Stop reading and reassess as Partially usable")
+        return ModelResponse(content=json.dumps({"option_id": option}))
+
+    client, reader = ChoosingClient(inject=stop_at_target), PagingReader()
+    result = asyncio.run(reviewer(client, reader, max_steps=pages + 3, max_tool_calls=12, max_total_read_chars=96000).review_card(_request()))
+    assert result.status.value == "reviewed", result
+    assert len(client.calls) == pages + 3
+    assert [r.char_start for r in reader.requests] == list(range(0, pages * 8000, 8000))
+    assert len(result.review_evidence) == len(result.reader_observations) == pages
+    assert len(result.harness_state["support_history"]) == 2

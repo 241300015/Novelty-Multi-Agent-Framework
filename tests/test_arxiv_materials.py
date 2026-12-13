@@ -394,3 +394,28 @@ def test_agent_projection_does_not_expose_raw_files_as_legacy_reader_handles(tmp
         raw.ref.artifact_id for raw in retrieval.material_store.load(request().scope).raw
     ]
     assert not list(tmp_path.rglob("*.txt"))
+
+
+def test_reviewer_extended_window_reuses_verified_material_without_relaxing_reader(tmp_path):
+    from novelty_agent_framework.schemas.research_tools import ReviewerReadRequest
+    from novelty_agent_framework.tools.reference_reader import ReviewerArtifactReader
+
+    body = HTML.replace(b"Second paragraph.", b"x" * 34000)
+    retrieval, req = acquisition_tool(tmp_path, lambda _: httpx.Response(
+        200, content=body, headers={"content-type": "text/html; charset=utf-8"}))
+    discovered = asyncio.run(retrieval.ainvoke(req))
+    asyncio.run(retrieval.acquire_full_texts(req, [discovered.source_records[0].source_record_id]))
+    store = retrieval.reference_store
+    raw = retrieval.material_store.load(request().scope).raw[0]
+    doc = LocalMaterialReader(retrieval.material_store).open_sync(open_request(raw, max_output_chars=40000)).document
+    original, parsed = retrieval.material_store.legacy_artifacts(doc)
+    store.merge_manifest("paper-1", artifacts=[original, parsed])
+    common = dict(subject_paper_id="paper-1", artifact_id=parsed.artifact_id)
+    research = ReferenceArtifactReaderTool(store)
+    prefix = research.invoke(ReferenceReadRequest(**common, max_chars=8000))
+    extended = ReviewerReadRequest(**common, max_chars=32000)
+    result = ReviewerArtifactReader(store, max_chars_per_read=32000).invoke(extended)
+    assert len(result.text) == 32000 and result.text.startswith(prefix.text)
+    assert result.sha256 == prefix.sha256 and result.read_id != prefix.read_id
+    with pytest.raises(ValueError, match="reader limit"):
+        research.invoke(extended)

@@ -341,3 +341,17 @@ def test_recheck_must_match_the_actual_judgment(scope, feature, eid):
             feature_id=feature, evidence_ids=[eid], question="check")
         verification.recheck(target)
     assert verification.records == [] and verification.chars == 0
+
+
+def test_work_recheck_then_withhold_feature_preserves_card_and_other_features():
+    case = work_only_case()
+    before = deepcopy(case)
+    client = WireClient(["Work-level", "Keep the original", "/ F3",
+                         "Withhold this feature", "Use the remaining"])
+    result, _ = run(client, case=case)
+    state = result.summary_harness_state
+    assert state["stage"] == "complete"
+    assert [r["target"]["scope"] for r in state["rechecks"]] == ["work", "feature"]
+    assert [row.feature_id for row in result.feature_comparisons] == ["F1", "F2"]
+    assert [row[-1] for row in state["withheld_features"]] == ["F3"]
+    assert case == before

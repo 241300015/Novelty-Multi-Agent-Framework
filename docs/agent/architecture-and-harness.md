@@ -9,7 +9,7 @@ Entrypoint: `backend/src/novelty_agent_framework/workflows/novelty.py`.
 
 ```text
 START
-→ extract_points                  # PointExtractor Harness (persistent paper reading + generate/review/correct)
+→ extract_points                  # PointExtractor Harness (verified full paper by default, staged reading on fallback)
 → plan                            # Coordinator.plan → NoveltyBrief + ResearchTasks + task legality gate
 → plan_research_task              # Async per-task SearchPlanner (FB4 default); batch barrier on failure
 → dispatch_research_tasks         # Dynamic LangGraph Send fan-out keyed by (novelty_point_id, task_id)
@@ -67,7 +67,9 @@ Key boundary rules:
 - After a read, one menu offers further authorized reads and four explicit stop-and-rate options. The selected rating is recorded in the reassessment history before drafting. When no reads remain, reassessment is still mandatory. If no read is possible at the initial decision, the Harness records `reading_decision=unavailable` and proceeds to the draft without claiming a voluntary skip.
 - Point-level synthesis uses `card_choices_v3` (`prompts/reviewer/summarize_reviews.md`): model selects which card judgments to adopt/discard, optionally performs targeted re-reads, and writes point-level conclusions.
 - Raw outputs persist to `reviewer/card-reviews.json` and `reviewer/point-reviews.json`.
-- **Point-level decision (prompt v7).** The normal finish action opens a draft without selecting a verdict. The wire schema puts verdict_reason first. Unresolved conflicts and empty adoption still require insufficient evidence. After a successful targeted check, the point reviewer can withhold the checked card/Work/feature comparison while keeping other comparisons from that card. Preserve the original card and record this choice in the summary state.
+- **Point-level decision (prompt v8).** The normal finish action opens a draft without selecting a verdict. The wire schema puts verdict_reason first. Unresolved conflicts and empty adoption still require insufficient evidence. After a successful feature-level check, the point reviewer can withhold the checked card/Work/feature comparison while keeping other comparisons from that card. Preserve the original card and record this choice in the summary state.
+- Work-only citations use a separate recheck action. It permits keeping or discarding the card, never withholding a feature. Both scopes share request and character limits. Withheld comparisons stay outside subsequent feature menus and cannot become Work-only citations through withholding.
+- Readers sharing a ReferenceStore can reuse immutable decoded text after integrity verification. Each read still verifies current files, bindings and source maps, constructs a fresh range and charges the requesting role’s own budget.
 - **Deferred optimization.** Task-specific semantic compression and cross-agent note reuse remain isolated experiments. The production workflow and benchmark baseline need no extra extraction call. Preserve independent access to authorized sources. See [decision, measurements and restart criteria](../reviewer-reason-first-20261214.md#暂缓上下文语义压缩与跨-agent-复用).
 
 ### 2.6 Coordinator Supplement & Report Assembly (`agents/coordinator.py`, `core/coordinator_harness.py`, `core/report_*.py`)

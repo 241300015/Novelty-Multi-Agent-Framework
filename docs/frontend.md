@@ -22,6 +22,31 @@ frontend/src/api/client.ts
 - 前端轮询真实 `progress.stage` 与 `progress.round`（补检轮次）；最终报告预览与下载读取同一份落盘 Markdown。
 - 独立恢复报告由 `services/report_resources.py` 通过 `/api/novelty/report-artifacts` 提供。
 
+### 1.1 任务状态与报告展示的解耦建议
+
+> 设计建议，关联 [Issue #46 的讨论](https://github.com/241300015/Novelty-Multi-Agent-Framework/issues/46#issuecomment-7672766751)。具体拆分方式待架构调查后确定。本建议保留现有视觉方案和验收范围，无需并行维护两套界面。
+
+**同一个任务换一种展示方式，核验结论应当保持一致。** 例如，一个任务可以执行成功（`status=succeeded`），同时仍有部分查新点因技术原因未完成核验。完成页、最近任务入口和报告阅读器应当对这个状态给出一致的解释。
+
+#### 当前实现与复用风险
+
+`frontend/src/api/` 已集中处理请求和响应校验，`features/run-progress/useRun.ts` 负责轮询与重连。提交保护和完成状态判断仍在 `app/App.tsx` 中，报告选择、加载与下载则在 `features/report/ReportView.tsx` 中。复用 API 客户端时，页面依赖的数据也可能随查询方式变化。
+
+以有简版报告的任务为例，`GET /api/novelty/runs/{task_id}?view=reader` 会将 `result` 置为 `null`。若页面只读取 `result.report.conclusions`，就可能把“部分核验未完成”显示为“查新完成”，也无法按结论筛选。当前 `hyl` 的完成页已优先读取 `report.has_incomplete_reviews`。后续可将这条判断规则提取出来，供其他页面共用。
+
+#### 建议的职责划分
+
+| 层次 | 职责 | 示例 |
+| --- | --- | --- |
+| API 客户端与数据契约 | 明确区分默认查询和轻量阅读查询，校验响应并保留字段缺失的含义 | 阅读页可用 `view=reader`，需要逐点筛选的页面通过默认查询取得完整结论 |
+| 共享业务逻辑 | 管理提交、轮询、重连、历史记录和报告选择，向页面提供状态与操作 | 提交响应丢失后保留待确认状态，避免切换页面后重复创建任务 |
+| 页面与视觉组件 | 展示业务状态，处理排版、动画、焦点和用户交互 | 页面发出切换报告版本的请求，由共享逻辑选择对应的预览与下载资源 |
+
+建议优先统一以下两条规则，后续可用同一任务核对不同页面的行为。
+
+1. **核验完整性。** 优先使用 `report.has_incomplete_reviews`，保留明确的 `false`。旧任务缺少该字段时，再检查结论的 `incomplete_reason`。单纯的 `semantic_evidence` 表示语义证据不足，不计为技术性未完成。两类信息都缺失时应补查或提示状态未知。
+2. **报告版本。** 简版可用结构化 JSON 预览、用对应的 Markdown 下载。选择完整版后，预览和下载都应使用完整版资源。若该版本不可用，应明确提示，避免把默认简版标为完整版。
+
 ---
 
 ## 2. API 接口清单

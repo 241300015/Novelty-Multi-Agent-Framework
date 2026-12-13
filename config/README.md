@@ -90,6 +90,8 @@ arXiv 默认使用现有网页检索通道（`search_transport: "web"`），Pape
 | summary_max_rechecks / summary_max_recheck_chars | 2 / 32000 | 每次汇总最多复核两次，合计 32000 字符，不能截掉证据片段以塞进预算。 |
 | card_timeout_seconds / summary_timeout_seconds | 240 / 180 | 单卡与点级汇总的独立超时 |
 
+点级汇总至少需要两次调用（结束选择和草稿）。剩余不足两次时直接记录预算不足。丢弃单卡需要至少剩余三次，发起回查需要至少剩余四次（含回查后的处置）。程序按可用调用数过滤动作，格式修复仍受总额约束。报告预留导致的停卡单独保留原因。
+
 独立汇总不消耗 `project.runtime_debug.max_model_calls`，仍记入总调用量、Token、费用及 Web 付费账本。例：4 个点最多增加 24 次点级调用。报告预留和单卡调用限制保持原样。查看 `summary.json` 的 `synthesis_budget.independent_summary_calls`，或按 Trace 的 `independent_summary_point` 检查调用归属。
 
 `profiles/reviewer-study.json` 专用于冻结输入的阶段实验，88 次是该实验的剩余预算。A 至 G 的差异在 `profiles/reviewer-{a,b,c,d,e,f,g}.json`。详见 [分组复验](../docs/reviewer-budget-20261213.md)。

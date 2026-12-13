@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import asyncio
 
-from ..persistence import ReferenceStore, reference_store_for_artifact_namespace
+from ..persistence import (
+    ReferenceStore, artifact_namespace_for_reference_namespace, reference_store_for_artifact_namespace,
+)
 from ..schemas.research_tools import REVIEWER_WINDOW_LIMIT
 from ..schemas import ArtifactNamespace, ReferenceReadRequest, ReferenceReadResult
 
@@ -49,9 +51,9 @@ class ReferenceArtifactReaderTool:
             raise ValueError(
                 f"max_chars exceeds reader limit {self.max_chars_per_read}"
             )
-        store = reference_store_for_artifact_namespace(
-            request.namespace, output_root=self.reference_store.output_root
-        )
+        store = self.reference_store
+        if request.namespace != artifact_namespace_for_reference_namespace(store.namespace):
+            store = reference_store_for_artifact_namespace(request.namespace, output_root=store.output_root)
         return store.read_document_slice(
             request.subject_paper_id,
             artifact_id=request.artifact_id,

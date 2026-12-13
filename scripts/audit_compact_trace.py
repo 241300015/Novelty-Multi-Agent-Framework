@@ -70,7 +70,8 @@ def audit(root: Path) -> dict:
     for call, req in sorted(requests.items()):
         r = responses.get(call, {})
         tokens = r.get("tokens", {})
-        cost = r.get("billing", {}).get("amount_rmb")
+        billing = r.get("billing") or {}
+        cost = billing.get("amount") if billing.get("currency") == "RMB" else billing.get("amount_rmb")
         calls[call] = req | dict(verified=req["sha256"] == fingerprints[call]
                                  if call in fingerprints else None, status=r.get("status"),
                                  ms=r.get("duration_ms"), tokens=tokens, rmb=cost)

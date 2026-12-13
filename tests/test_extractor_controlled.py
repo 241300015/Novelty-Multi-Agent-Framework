@@ -727,3 +727,19 @@ def test_source_handles_are_stable_and_only_resolve_issued_values(tmp_path):
         agent.last_trace['reading']['reads'][0]['source_location']]
     assert agent.last_trace['versions'][0]['points'][0]['source_locations'] == result[0].source_locations
     assert agent.last_trace['calls'][-1]['source_handles']['S2'] == result[0].source_locations[1]
+
+
+def test_malformed_review_keeps_internal_citations_out_of_feedback(tmp_path):
+    def handler(ctx):
+        result = baseline(ctx)
+        if ctx["phase"] == "semantic_review" and "correction" not in ctx:
+            del result["missing_contributions"]
+            result["source_locations"] = [ctx["reads"][-1]["source_location"]]
+        return result
+
+    agent, client, digest, _ = setup(tmp_path, handler)
+    agent.extract(digest, previous_brief=None, attempt=1)
+    correction, = [c["correction"] for c in client.calls if "correction" in c]
+    assert "missing_contributions" in correction["error"]
+    assert "full_text[" not in str(correction)
+    assert digest.paper_source.sha256 not in str(correction)

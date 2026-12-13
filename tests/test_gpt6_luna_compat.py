@@ -126,7 +126,10 @@ def test_luna_text_menus_keep_the_same_wire_schema_and_prefix(monkeypatch):
         config=ToolCallHarnessConfig(text_choices=True, defer_final_output=True))
     result = asyncio.run(harness.run(system_prompt="stable system", initial_user_message="stable task",
                                      scope=task_scope()))
-    assert len(requests) == 6 and result.tool_calls_used == 3
+    assert len(requests) == result.turns_used == 5 and result.tool_calls_used == 3
+    auto, = [event for event in result.trace if event.kind == "automatic_selection"]
+    assert auto.message is None
+    assert not any(auto.tool_call.arguments["option_id"] in str(req["messages"]) for req in requests)
     for request in requests:
         assert request["prompt_cache_options"] == {"mode": "explicit", "ttl": "30m"}
         assert request["messages"][1]["content"] == [

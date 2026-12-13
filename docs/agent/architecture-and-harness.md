@@ -45,6 +45,8 @@ Key boundary rules:
 
 ### 2.3 TaskResearcherWorkflow & Work-Scoped Status (`workflows/research_task.py`, `core/research_card_harness.py`, `core/research_harness_status.py`)
 - Default config: `guided_reading=true`, `text_choices=true`, prompt `prompts/research/choice_only.md`.
+- Guided Researcher text menus with deferred card building may auto-select a single policy-authorized initial Reader action (last abstract or selected body). Recovery, pending Reader text, continuations, acquisition, stop/skip and all judgment choices stay model-driven. Automatic selections consume exploration turns and use the normal resolver, validation and tool budgets. Model turn counters exclude them.
+- Trace links `harness/automatic_selection` to the Reader via `agent_tool_call_id`. There is no synthetic assistant message, parent model call or agent argument. A selection records intent only. Check the tool outcome separately.
 - Incompatible with `enable_evidence_checkpoint=true` (rejected at config load).
 - Planner route context is propagated into guided reading and card building.
 - **Work-scoped Researcher status**: `core/research_harness_status.py` scopes card-stage status facts to the **current Work** being turned into an `EvidenceCard`, preventing cross-Work leakage in the status projection.

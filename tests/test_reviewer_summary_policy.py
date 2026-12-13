@@ -230,7 +230,7 @@ def test_failed_recheck_can_discard_without_claiming_a_successful_verification(m
 
 
 @pytest.mark.parametrize("updates", [{"work_id": "wrong"}, {"card_id": "wrong"},
-    {"feature_id": "F99"}, {"evidence_ids": ["rev_ev_6"]}, {"evidence_ids": ["invented"]}])
+    {"feature_id": "F99"}, {"evidence_ids": ["rev_ev_0"]}, {"evidence_ids": ["rev_ev_6"]}, {"evidence_ids": ["invented"]}])
 def test_internal_verification_still_checks_scopes_and_rejects_unselected_reading_records(updates):
     from novelty_agent_framework.agents.evidence_reviewer import _compact_summary_rows
     from novelty_agent_framework.core.reviewer_summary import SummaryVerification
@@ -282,6 +282,7 @@ def test_workflow_uses_harness_adoption_and_persists_discard_without_changing_ca
     assert [r["review"] for r in cards["card_reviews"]] == [r["review"] for r in before]
     assert rows == before and len(client.calls) == 3
 
+
 def test_point_can_withhold_one_rechecked_comparison_without_changing_card():
     case = sample()
     before = deepcopy(case[1])
@@ -292,3 +293,51 @@ def test_point_can_withhold_one_rechecked_comparison_without_changing_card():
     assert client.context["summary_state"]["withheld_features"][0]["feature"] == "F3"
     assert result.summary_harness_state["adopted_card_ids"] == ["C-1"]
     assert before == case[1]
+
+
+def work_only_case():
+    case = sample()
+    case[1][0]["review"]["highly_relevant_works"][0]["evidence_ids"].append("rev_ev_6")
+    return case
+
+
+def test_work_only_evidence_can_be_rechecked_without_changing_the_feature_judgments():
+    case = work_only_case()
+    before = deepcopy(case)
+    result, client = run(WireClient(["Work-level", "Keep the original", "insufficient"]), case=case)
+    assert result.incomplete_reason == "semantic_evidence"
+    check, = result.summary_harness_state["rechecks"]
+    assert check["succeeded"]
+    assert check["target"]["scope"] == "work"
+    assert check["target"]["feature_id"] is None
+    assert check["target"]["evidence_ids"] == ["rev_ev_6"]
+    assert "SOURCE_6_" not in str(client.calls[0])
+    assert "SOURCE_6_" in str(client.calls[1])
+    assert "Withhold this feature" not in client.calls[1][0][-1].content
+    assert "rev_ev_6" not in str(client.calls)
+    assert case == before
+    assert result.model_dump(mode="json")["feature_comparisons"] == case[1][0]["review"]["feature_comparisons"]
+
+
+def test_work_checks_respect_budget_and_do_not_duplicate_feature_menu():
+    for case, budget in [(sample(), 32000), (work_only_case(), 7999)]:
+        _, client = run(WireClient(["insufficient"]), case=case, summary_max_recheck_chars=budget)
+        assert "Work-level" not in client.calls[0][0][-1].content
+
+
+@pytest.mark.parametrize("scope,feature,eid", [
+    ("feature", "F1", "rev_ev_3"), ("feature", "F1", "rev_ev_6"),
+    ("work", None, "rev_ev_0"), ("work", None, "rev_ev_7"),
+    ("work", "F1", "rev_ev_6"), ("feature", None, "rev_ev_6")])
+def test_recheck_must_match_the_actual_judgment(scope, feature, eid):
+    from novelty_agent_framework.agents.evidence_reviewer import _compact_summary_rows
+    from novelty_agent_framework.core.reviewer_summary import SummaryVerification
+    from novelty_agent_framework.schemas.reviewer_handoff import SummaryRecheckTarget
+    request, rows, _ = work_only_case()
+    verification = SummaryVerification(request, _compact_summary_rows(request, rows)[0],
+                                       max_chars=32000, max_requests=2)
+    with pytest.raises(ValueError):
+        target = SummaryRecheckTarget(card_id="C-1", work_id="work-1", scope=scope,
+            feature_id=feature, evidence_ids=[eid], question="check")
+        verification.recheck(target)
+    assert verification.records == [] and verification.chars == 0

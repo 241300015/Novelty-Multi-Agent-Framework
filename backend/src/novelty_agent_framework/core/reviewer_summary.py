@@ -13,6 +13,14 @@ from ..schemas.domain import parse_card_review, ReviewerSupportReview
 from ..schemas.reviewer_handoff import CardSummaryHandoff, CardJudgmentHandoff, SelectedEvidenceHandle
 
 
+def work_only_evidence(review):
+    """Group selected Work citations without an existing feature route."""
+    linked = {(c.work_id, eid) for c in review.feature_comparisons for eid in c.evidence_refs}
+    return list(dict.fromkeys(
+        (work.work_id, eid) for work in review.highly_relevant_works for eid in work.evidence_ids
+        if (work.work_id, eid) not in linked))
+
+
 def card_handoff(row, review, evidence):
     if review.incomplete_reason in {"technical_error", "budget_exhausted", "material_unavailable"}:
         return CardSummaryHandoff(**{key: row[key] for key in
@@ -62,12 +70,24 @@ class SummaryVerification:
 
     def recheck(self, target):
         row = self.by_card.get(target.card_id)
-        if row is None or row["status"] != "completed" or target.feature_id not in self.features:
+        if row is None or row["status"] != "completed":
             raise ValueError("summary recheck target is outside completed card/feature scope")
         handoff = CardSummaryHandoff.model_validate(row["handoff"])
-        allowed = {e.evidence_id for e in handoff.selected_evidence if e.work_id == target.work_id}
+        if handoff.review is None or handoff.card_id != target.card_id:
+            raise ValueError("recheck needs a completed judgment for this card")
+        allowed = {e.evidence_id for e in handoff.selected_evidence
+                   if e.card_id == target.card_id and e.work_id == target.work_id}
+        if target.scope == "feature":
+            if target.feature_id not in self.features:
+                raise ValueError("unknown summary feature")
+            allowed &= {eid for c in handoff.review.feature_comparisons
+                        if c.work_id == target.work_id and c.feature_id == target.feature_id
+                        for eid in c.evidence_refs}
+        else:
+            allowed &= {eid for wid, eid in work_only_evidence(handoff.review)
+                        if wid == target.work_id}
         if not set(target.evidence_ids) <= allowed:
-            raise ValueError("summary recheck evidence was not selected by this card and Work")
+            raise ValueError("summary recheck evidence was not selected for this judgment")
         if len(set(target.evidence_ids)) != len(target.evidence_ids):
             raise ValueError("duplicate summary recheck evidence")
         if len(self.records) >= self.max_requests:

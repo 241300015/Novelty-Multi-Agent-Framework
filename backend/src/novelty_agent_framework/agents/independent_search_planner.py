@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from ..core.failure_classification import model_failure_code, output_failure_cod
 from ..core.harness_status import active_status
 from ..core.runtime_artifacts import current_runtime_artifacts
 from ..schemas import NoveltyPoint, ResearchTask, SearchPlan
+from ..schemas.domain import INDEPENDENT_ROUTE_LEVELS
 from ..schemas.search_routes import FB4RouteDraftSet, RouteDraftSet
 from .search_planner import SearchPlannerAgent, SearchPlannerExhaustedError
 
@@ -20,6 +22,19 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
     strategy_mode = "independent_routes"
     draft_schema = RouteDraftSet
     concept_group_instruction = "Use one or two concept groups per route."
+
+    def _ordered_route_schema(self):
+        """Constrain the three wire slots to the same levels used by bind()."""
+        schema = self.draft_schema.model_json_schema()
+        routes = schema["properties"]["routes"]
+        item = routes.pop("items")
+        template = schema["$defs"][item["$ref"].split("/")[-1]]
+        routes["prefixItems"] = []
+        for level in INDEPENDENT_ROUTE_LEVELS:
+            slot = deepcopy(template)
+            slot["properties"]["level"] = {"type": "string", "const": level}
+            routes["prefixItems"].append(slot)
+        return schema
 
     async def _plan(
         self, point: NoveltyPoint, task: ResearchTask, *, use_async_client: bool,
@@ -61,7 +76,7 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
                 options = replace(options, response_format={
                     "type": "json_schema",
                     "json_schema": {"name": self.draft_schema.__name__, "strict": True,
-                                    "schema": self.draft_schema.model_json_schema()},
+                                    "schema": self._ordered_route_schema()},
                 })
             response = (await client.acomplete(messages, options=options) if use_async_client
                         else client.complete(messages, options=options))

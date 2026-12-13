@@ -196,4 +196,10 @@ def test_fb4_advertised_schema_uses_the_same_nested_contract_in_one_call():
     planner.model_client = client
     planner.plan(POINT, TASK)
     (_, options), = client.calls
-    assert options.response_format["json_schema"]["schema"] == FB4RouteDraftSet.model_json_schema()
+    schema = options.response_format["json_schema"]["schema"]
+    routes = schema["properties"]["routes"]
+    assert routes["minItems"] == routes["maxItems"] == 3
+    assert [slot["properties"]["level"]["const"] for slot in routes["prefixItems"]] == [
+        "direct_precedent", "similar_mechanism", "similar_effect"]
+    expected = FB4RouteDraftSet.model_json_schema()["$defs"]["FB4RouteDraft"]["properties"]
+    assert all(slot["properties"]["concepts"] == expected["concepts"] for slot in routes["prefixItems"])

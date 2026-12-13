@@ -24,10 +24,11 @@ from pathlib import Path
 from typing import Any, Callable, Protocol
 
 from .model_switch import MODEL_ORDER, ModelSwitchSession, model_switch_session
+from .astra_chat import is_astra_chat, prepare_astra_payload
 from .luna_chat import is_luna_chat, needs_result_wrapper, prepare_luna_payload, unwrap_luna_content
 
 from .context_admission import (ContextAdmissionConfig, ContextTokenMeasurement, ContextRecordingError, ContextMeasurementUnavailable,
-    TokenCounter, count_vllm_tokens, diagnostic_endpoint, evaluate_context_admission)
+    TokenCounter, count_vllm_tokens, diagnostic_endpoint, evaluate_context_admission, payload_fingerprint)
 
 
 def _load_dev_env() -> None:
@@ -516,7 +517,8 @@ class OpenAICompatibleChatClient:
             ))
 
         try:
-            milestone("TRANSPORT_INVOKED", timeout_seconds=timeout)
+            milestone("TRANSPORT_INVOKED", timeout_seconds=timeout,
+                      payload_sha256=payload_fingerprint(payload))
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 headers = getattr(response, "headers", None)
                 milestone("RESPONSE_HEADERS", http_status=getattr(response, "status", None),
@@ -561,7 +563,8 @@ class OpenAICompatibleChatClient:
         content = message.get("content")
         if content is not None and not isinstance(content, str):
             raise ModelClientError("模型返回的 message.content 必须是字符串或 null", failure_reason='model.response.content_type_invalid')
-        if (is_luna_chat(self.profile.base_url, self.profile.model)
+        if ((is_luna_chat(self.profile.base_url, self.profile.model)
+             or is_astra_chat(self.profile.base_url, self.profile.model))
                 and needs_result_wrapper(call_options.response_format or self.profile.defaults.get("response_format"))):
             content = unwrap_luna_content(content)
         tool_calls = _parse_tool_calls(message.get("tool_calls"))
@@ -572,6 +575,30 @@ class OpenAICompatibleChatClient:
             raw=raw,
             usage=provider_usage if isinstance(provider_usage, Mapping) else {},
         )
+
+    def full_paper_fit(self, messages, options, *, counter):
+        """Plan routing only. Normal per-request context admission still runs on dispatch."""
+        from .context_admission import llama_cpp_prompt_size
+
+        payload = self._build_payload(messages, options)
+        window = self.profile.context_window
+        reserve = payload.get("max_completion_tokens") or payload.get("max_tokens") or 4096
+        if counter == "llama_cpp":
+            try:
+                count, server_window = llama_cpp_prompt_size(
+                    payload["messages"], base_url=self.profile.base_url, api_key=self.profile.api_key,
+                    timeout=self.profile.context_admission.timeout_seconds)
+            except ContextMeasurementUnavailable as exc:
+                return {"fits": False, "source": "llama_cpp", "reason": exc.reason}
+            window = min(window, server_window)
+            return {"fits": count + reserve <= window, "source": "llama_cpp",
+                    "prompt_tokens": count, "reserved": reserve, "window": window}
+        if self.profile.context_admission.mode == "enforce":
+            return {"fits": True, "source": "dispatch_admission"}
+        # Conservative routing guard, not an exact tokenizer or a billing measurement.
+        size = len(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+        return {"fits": size + reserve <= window, "source": "profile_byte_guard",
+                "request_bytes": size, "reserved": reserve, "window": window}
 
     def _build_payload(
         self,
@@ -631,6 +658,8 @@ class OpenAICompatibleChatClient:
                     payload["thinking"] = {"type": "enabled" if value else "disabled"}
                 else:
                     payload[key] = value
+        if is_astra_chat(profile.base_url, profile.model):
+            return prepare_astra_payload(payload)
         if is_luna_chat(profile.base_url, profile.model):
             return prepare_luna_payload(payload, stable_prefix_messages=options.stable_prefix_messages)
         return payload

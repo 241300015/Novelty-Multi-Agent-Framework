@@ -38,7 +38,7 @@ class ReviewerReadingPolicy:
         self.offsets = {}
         self.finished = set()
         self.pending = None
-        self._support_menu()
+        self._set(self._support_actions())
 
     @property
     def can_finish(self):
@@ -52,12 +52,15 @@ class ReviewerReadingPolicy:
         self.version += 1
         self.actions = {f"rv_{self.prefix}_{self.version}_{i}": action for i, action in enumerate(actions)}
 
-    def _support_menu(self):
+    @staticmethod
+    def _support_actions(*, stopping=False):
         labels = ["Usable", "Partially usable", "Needs verification", "Unusable"]
-        self._set([("support", status.value, label) for status, label in zip(CardSupportStatus, labels)])
+        prefix = "Stop reading and reassess as " if stopping else ""
+        return [("support", status.value, prefix + label)
+                for status, label in zip(CardSupportStatus, labels, strict=True)]
 
     def _read_menu(self):
-        actions = [("stop", None, "Stop reading and reassess" if self.read_history else "Skip reading and retain the current material limitations")]
+        reads = []
         if "reader" in self.registry.names and self.remaining_tools > 0 and self.remaining_chars > 0:
             # Offer saved body text first; an abstract remains an explicit option.
             # Role and extent are separate: a complete abstract is not a full paper.
@@ -67,10 +70,24 @@ class ReviewerReadingPolicy:
                 if sum(e["artifact_id"] == entry["artifact_id"] for e in self.catalog) != 1:
                     continue
                 if address not in self.finished:
-                    actions.append(("read", address, f"Read {entry['artifact_id']} ({entry['namespace']}, "
+                    reads.append(("read", address, f"Read {entry['artifact_id']} ({entry['namespace']}, "
                                     f"type={entry['role']}, extent={entry['content_extent']}, "
                                     f"readable={entry['readable']})"))
-        self._set(actions)
+        if self.read_history:
+            if reads:
+                # There is no new observation between stopping and reassessing.
+                # Keep all four ratings selectable, independently of the initial one.
+                self._set(self._support_actions(stopping=True) + reads)
+            else:
+                self._stage("reassess_card")
+                self._set(self._support_actions())
+        elif reads:
+            self._set([("skip", None, "Skip reading and retain the current material limitations")] + reads)
+        else:
+            # No legal Reader action. Do not attribute a voluntary skip to the model.
+            self.reading_decision = "unavailable"
+            self._stage("draft")
+            self._set([])
 
     def choices(self):
         return {key: value[2] for key, value in self.actions.items()}
@@ -85,6 +102,8 @@ class ReviewerReadingPolicy:
             raise ValueError("select a current invocation's option_id")
         kind, value, _ = self.actions[call.arguments["option_id"]]
         if kind == "support":
+            if self.stage == "decide_reading":
+                self._stage("reassess_card")
             self.support_history.append({"stage": self.stage, "status": value})
             if self.stage == "assess_card":
                 self._stage("decide_reading")
@@ -93,14 +112,10 @@ class ReviewerReadingPolicy:
                 self._stage("draft")
                 self._set([])
             return None
-        if kind == "stop":
-            if self.read_history:
-                self._stage("reassess_card")
-                self._support_menu()
-            else:
-                self.reading_decision = "skip"
-                self._stage("draft")
-                self._set([])
+        if kind == "skip":
+            self.reading_decision = "skip"
+            self._stage("draft")
+            self._set([])
             return None
         entry = next(e for e in self.catalog if (e["namespace"], e["artifact_id"]) == value)
         start = self.offsets.get(value, 0)
@@ -137,11 +152,7 @@ class ReviewerReadingPolicy:
             self.finished.add(self.pending)
         if self.remaining_tools > 0 and self.remaining_chars > 0:
             self._stage("decide_reading")
-            self._read_menu()
-            if len(self.actions) > 1:
-                return
-        self._stage("reassess_card")
-        self._support_menu()
+        self._read_menu()
 
     def project_model_context(self, observation, context):
         item = self.last_evidence

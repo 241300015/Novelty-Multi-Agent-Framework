@@ -81,7 +81,7 @@ def setup(tmp_path, handler, *, paper=None, **limits):
         full_text='Background. ' * 900 + ' LATE-METHOD: event triggered scheduling.')
     workspace, ref = persist_workflow_input(paper, output_root=tmp_path, with_reading_reference=True)
     client = Client(handler)
-    agent = NoveltyPointExtractorAgent(client, harness_config=ExtractorHarnessConfig(enabled=True, **limits))
+    agent = NoveltyPointExtractorAgent(client, harness_config=ExtractorHarnessConfig(enabled=True, strategy="staged", **limits))
     digest = build_paper_digest(paper).model_copy(update={'paper_source': ref})
     return agent, client, digest, workspace
 
@@ -134,7 +134,7 @@ def test_complete_digest_reaches_model_and_trace_including_correction(tmp_path):
     assert '后段独立调度机制' in before['full_text_excerpt']
     assert len(before['full_text_excerpt']) > 2000
     for context, record in zip(client.calls, agent.last_trace['calls'], strict=True):
-        assert context['digest'] == before
+        assert context['digest'] == digest.model_dump(mode='json', exclude={'paper_source'})
         assert record['input']['digest'] == before
     assert digest.model_dump(mode='json') == before
     assert agent.last_trace['budgets']['reader_attempts'] == 1
@@ -294,7 +294,7 @@ def test_review_budget_exhaustion_returns_only_approved_subset(tmp_path):
 def test_workflow_persists_controlled_trace_without_runtime(tmp_path):
     from novelty_agent_framework.workflows import NoveltyWorkflow
     workflow = NoveltyWorkflow.default(output_root=tmp_path)
-    workflow.point_extractor = NoveltyPointExtractorAgent(Client(baseline), harness_config={'enabled': True})
+    workflow.point_extractor = NoveltyPointExtractorAgent(Client(baseline), harness_config={'enabled': True, 'strategy': 'staged'})
     paper = PaperInput(paper_id='flow', title='Flow', full_text='A method')
     result = asyncio.run(workflow._extract_points({'paper': paper}))
     trace = json.loads((tmp_path / 'flow/point_extraction_trace.json').read_text())
@@ -314,7 +314,7 @@ def test_default_harness_reaches_factory_and_prompt_snapshot(tmp_path):
     workflow = build_workflow(config, output_root=tmp_path)
     assert workflow.point_extractor.harness_config.enabled
     prompts = freeze_config(config)['selected_prompts']['point_extractor']
-    assert set(prompts) == {'generate', 'semantic_review', 'read', 'correct'}
+    assert set(prompts) == {'generate', 'semantic_review', 'read', 'correct', 'full_paper'}
     assert all(p['exists'] for p in prompts.values())
 
 
@@ -698,3 +698,48 @@ def test_recheck_request_never_self_approves_missing_contribution(tmp_path):
     assert agent.extract(digest, previous_brief=None, attempt=1)
     assert agent.last_trace['execution_status'] == 'partial'
     assert agent.last_trace['semantic_review_passed'] is False
+
+
+def test_source_handles_are_stable_and_only_resolve_issued_values(tmp_path):
+    first = True
+
+    def handler(ctx):
+        nonlocal first
+        assert 'paper:' not in json.dumps(ctx)
+        assert ctx['metadata'][0]['source_location'] == 'S1'
+        response = baseline(ctx)
+        if ctx['phase'] == 'generate':
+            assert ctx['reads'][0]['source_location'] == 'S2'
+            if first:
+                first = False
+                response['points'][0]['source_locations'] = ['S3']
+            else:
+                response['points'][0]['source_locations'] = ['S1', 'S2']
+        if ctx['phase'] == 'semantic_review':
+            assert ctx['points'][0]['source_locations'] == ['S1', 'S2']
+        return response
+
+    agent, client, digest, _ = setup(tmp_path, handler)
+    result = agent.extract(digest, previous_brief=None, attempt=1)
+    assert agent.last_trace['events'][0]['code'] == 'model.output_reference'
+    assert result[0].source_locations == [
+        f'paper:{digest.paper_source.run_id}:{digest.paper_source.sha256}:abstract',
+        agent.last_trace['reading']['reads'][0]['source_location']]
+    assert agent.last_trace['versions'][0]['points'][0]['source_locations'] == result[0].source_locations
+    assert agent.last_trace['calls'][-1]['source_handles']['S2'] == result[0].source_locations[1]
+
+
+def test_malformed_review_keeps_internal_citations_out_of_feedback(tmp_path):
+    def handler(ctx):
+        result = baseline(ctx)
+        if ctx["phase"] == "semantic_review" and "correction" not in ctx:
+            del result["missing_contributions"]
+            result["source_locations"] = [ctx["reads"][-1]["source_location"]]
+        return result
+
+    agent, client, digest, _ = setup(tmp_path, handler)
+    agent.extract(digest, previous_brief=None, attempt=1)
+    correction, = [c["correction"] for c in client.calls if "correction" in c]
+    assert "missing_contributions" in correction["error"]
+    assert "full_text[" not in str(correction)
+    assert digest.paper_source.sha256 not in str(correction)

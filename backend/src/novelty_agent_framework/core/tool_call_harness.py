@@ -47,6 +47,7 @@ HarnessEventKind = Literal[
     "error",
     "finish",
     "policy_decision",
+    "automatic_selection",
 ]
 
 
@@ -268,6 +269,7 @@ class ToolCallHarness:
             )
         )
         policy = self.action_policy_factory(self.registry, scope) if self.action_policy_factory else None
+        automatic_reader = getattr(policy, "automatic_reader_option", None)
         audit_policy = getattr(policy, "take_audit", None)
         project_history = getattr(policy, "project_history", None)
 
@@ -447,104 +449,122 @@ class ToolCallHarness:
                     call_options = replace(call_options, stable_prefix_messages=len(context))
                 context.append(ChatMessage(role="user", content="\n\n".join(runtime_context)))
             sync_status(remaining_turns=exploration_turns - turn + 1)
-            try:
-                response = await self.model_client.acomplete(
-                    context, options=call_options
-                )
-            except Exception as exc:
-                _append_error(log, f"model call failed: {type(exc).__name__}: {exc}", model_failure_code(exc))
-                raise ToolCallHarnessError(
-                    "model call failed", trace=tuple(log)
-                ) from exc
-
-            if self.config.text_choices:
-                if response.tool_calls:
-                    # Even a server/model ignoring tool_choice=none cannot execute a tool.
-                    log.append(ToolCallHarnessEvent(kind="assistant_response", message=ChatMessage(
-                        role="assistant", content=response.content or "[unexpected function call omitted]")))
-                    _append_error(log, "action policy rejected selection: native tool calls are disabled", C.HARNESS_NATIVE_CALL)
-                    instruction = (
-                        'Return {"option_id":"..."} using the current menu.'
-                        if self.config.defer_final_output else
-                        'Return {"option_id":"..."} or final draft JSON.'
-                    )
-                    log.append(ToolCallHarnessEvent(kind="tool_result", message=ChatMessage(role="user",
-                        content='Harness rejected the function call. ' + instruction)))
-                    continue
+            # A forced read spends a Harness turn, but creates no model message or usage.
+            automatic = None
+            if (config.text_choices and config.defer_final_output and automatic_reader is not None
+                    and len(choices) == 1 and not policy.can_finish):
+                key = next(iter(choices))
+                if automatic_reader() == key:
+                    automatic = key
+            if automatic is not None:
+                selected_call = policy.selection({"option_id": automatic}, f"auto_{invocation_id}_{turn}")
+                log.append(ToolCallHarnessEvent(kind="automatic_selection", tool_call=selected_call,
+                                                detail="sole_reader_option"))
+                runtime = current_runtime_artifacts()
+                if runtime is not None:
+                    runtime.record_harness_event("automatic_selection", {
+                        "reason": "sole_reader_option", "turn": turn, "invocation_id": invocation_id,
+                        "agent_tool_call_id": selected_call.id, "option_id": automatic,
+                    })
+            else:
                 try:
-                    decision = json.loads(response.content or "")
-                except (ValueError, TypeError):
-                    decision = None
-                if isinstance(decision, dict) and "option_id" in decision:
-                    response = replace(response, tool_calls=(policy.selection(decision, f"choice_{turn}"),))
+                    response = await self.model_client.acomplete(
+                        context, options=call_options
+                    )
+                except Exception as exc:
+                    _append_error(log, f"model call failed: {type(exc).__name__}: {exc}", model_failure_code(exc))
+                    raise ToolCallHarnessError(
+                        "model call failed", trace=tuple(log)
+                    ) from exc
 
-            if not response.tool_calls and policy is not None and not getattr(policy, "can_finish", True):
-                log.append(ToolCallHarnessEvent(kind="assistant_response", message=ChatMessage(
-                    role="assistant", content=response.content)))
-                _append_error(log, "action policy rejected early finish: pending research stages",
-                    C.HARNESS_DECISION_SCHEMA if self.config.text_choices and decision is None else C.HARNESS_EARLY_FINISH)
-                log.append(ToolCallHarnessEvent(kind="tool_result", message=ChatMessage(role="user",
-                    content=getattr(policy, "pending_instruction",
-                        "Research stages remain. Select a current option to continue."
-                        if self.config.defer_final_output else
-                        "Research stages remain. Select a current option; stop discovery at the round boundary, then read selected full texts before submitting the draft."))))
-                continue
-            if not response.tool_calls:
+                if self.config.text_choices:
+                    if response.tool_calls:
+                        # Even a server/model ignoring tool_choice=none cannot execute a tool.
+                        log.append(ToolCallHarnessEvent(kind="assistant_response", message=ChatMessage(
+                            role="assistant", content=response.content or "[unexpected function call omitted]")))
+                        _append_error(log, "action policy rejected selection: native tool calls are disabled", C.HARNESS_NATIVE_CALL)
+                        instruction = (
+                            'Return {"option_id":"..."} using the current menu.'
+                            if self.config.defer_final_output else
+                            'Return {"option_id":"..."} or final draft JSON.'
+                        )
+                        log.append(ToolCallHarnessEvent(kind="tool_result", message=ChatMessage(role="user",
+                            content='Harness rejected the function call. ' + instruction)))
+                        continue
+                    try:
+                        decision = json.loads(response.content or "")
+                    except (ValueError, TypeError):
+                        decision = None
+                    if isinstance(decision, dict) and "option_id" in decision:
+                        response = replace(response, tool_calls=(policy.selection(decision, f"choice_{turn}"),))
+
+                if not response.tool_calls and policy is not None and not getattr(policy, "can_finish", True):
+                    log.append(ToolCallHarnessEvent(kind="assistant_response", message=ChatMessage(
+                        role="assistant", content=response.content)))
+                    _append_error(log, "action policy rejected early finish: pending research stages",
+                        C.HARNESS_DECISION_SCHEMA if self.config.text_choices and decision is None else C.HARNESS_EARLY_FINISH)
+                    log.append(ToolCallHarnessEvent(kind="tool_result", message=ChatMessage(role="user",
+                        content=getattr(policy, "pending_instruction",
+                            "Research stages remain. Select a current option to continue."
+                            if self.config.defer_final_output else
+                            "Research stages remain. Select a current option; stop discovery at the round boundary, then read selected full texts before submitting the draft."))))
+                    continue
+                if not response.tool_calls:
+                    assistant_message = ChatMessage(
+                        role="assistant",
+                        content=response.content,
+                    )
+                    log.append(
+                        ToolCallHarnessEvent(
+                            kind="assistant_response", message=assistant_message
+                        )
+                    )
+                    log.append(
+                        ToolCallHarnessEvent(kind="finish", detail="model finished")
+                    )
+                    return ToolCallHarnessResult(
+                        final_content=response.content,
+                        trace=tuple(log),
+                        tool_calls_used=tool_calls_used,
+                        turns_used=turn,
+                    )
+
+                original_tool_calls = tuple(response.tool_calls)
+                dropped_tool_calls = original_tool_calls[1:]
+                if dropped_tool_calls:
+                    _append_error(
+                        log,
+                        json.dumps(
+                            {
+                                "policy": "SERIAL_FIRST_CALL",
+                                "selected_tool_call_id": original_tool_calls[0].id,
+                                "dropped_tool_call_ids": [
+                                    call.id for call in dropped_tool_calls
+                                ],
+                            },
+                            sort_keys=True,
+                        ),
+                        C.HARNESS_MULTIPLE_CALLS,
+                    )
+                    response = ModelResponse(
+                        content=response.content,
+                        tool_calls=original_tool_calls[:1],
+                        raw=response.raw,
+                        usage=response.usage,
+                    )
+
                 assistant_message = ChatMessage(
                     role="assistant",
                     content=response.content,
+                    tool_calls=() if self.config.text_choices else tuple(response.tool_calls),
                 )
                 log.append(
                     ToolCallHarnessEvent(
                         kind="assistant_response", message=assistant_message
                     )
                 )
-                log.append(
-                    ToolCallHarnessEvent(kind="finish", detail="model finished")
-                )
-                return ToolCallHarnessResult(
-                    final_content=response.content,
-                    trace=tuple(log),
-                    tool_calls_used=tool_calls_used,
-                    turns_used=turn,
-                )
 
-            original_tool_calls = tuple(response.tool_calls)
-            dropped_tool_calls = original_tool_calls[1:]
-            if dropped_tool_calls:
-                _append_error(
-                    log,
-                    json.dumps(
-                        {
-                            "policy": "SERIAL_FIRST_CALL",
-                            "selected_tool_call_id": original_tool_calls[0].id,
-                            "dropped_tool_call_ids": [
-                                call.id for call in dropped_tool_calls
-                            ],
-                        },
-                        sort_keys=True,
-                    ),
-                    C.HARNESS_MULTIPLE_CALLS,
-                )
-                response = ModelResponse(
-                    content=response.content,
-                    tool_calls=original_tool_calls[:1],
-                    raw=response.raw,
-                    usage=response.usage,
-                )
-
-            assistant_message = ChatMessage(
-                role="assistant",
-                content=response.content,
-                tool_calls=() if self.config.text_choices else tuple(response.tool_calls),
-            )
-            log.append(
-                ToolCallHarnessEvent(
-                    kind="assistant_response", message=assistant_message
-                )
-            )
-
-            selected_call = response.tool_calls[0]
+                selected_call = response.tool_calls[0]
             tool_call = selected_call
             if policy is not None:
                 try:
@@ -581,7 +601,7 @@ class ToolCallHarness:
             runtime_call = (
                 runtime.start_tool_call(
                     tool_call.name,
-                    agent_arguments=dict(selected_call.arguments),
+                    agent_arguments=None if automatic is not None else dict(selected_call.arguments),
                     resolved_arguments=resolved_arguments,
                     agent_tool_call_id=tool_call.id,
                 )

@@ -8,8 +8,8 @@
 
 ```bash
 ./status.sh
-./start.sh DEV-4B --gpu 1 --port 8000
-./start.sh DEV-9B --gpu 3 --port 8001
+./start.sh DEV-4B --gpu 3 --port 8000
+./start.sh DEV-9B --gpu 4 --port 8001
 ./status.sh
 ./status.sh --port 8001
 ./stop.sh --port 8001
@@ -23,20 +23,20 @@
 
 ## 本机 WSL
 
-通过自己的 SSH 配置保管登录信息。以下示例使用新机别名 `lab-novelty-2080ti`。隧道窗口保持运行。要同时访问第二个实例，在 SSH 命令中增加 `-L 127.0.0.1:8001:127.0.0.1:8001`，并用 `--base-url http://127.0.0.1:8001/v1` 指定探针地址。
+通过自己的 SSH 配置保管登录信息。以下示例使用新机别名 `lab-novelty-2080ti`。隧道窗口保持运行。以下同时转发两个实例。
 
 ```bash
-ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8000:127.0.0.1:8000 lab-novelty-2080ti
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8000:127.0.0.1:8000 -L 127.0.0.1:8001:127.0.0.1:8001 lab-novelty-2080ti
 ```
 
 在本机的 Novelty 仓库执行以下检查。它使用合成输入验证模型 ID、上下文、文本、图片、JSON 和工具调用回传。
 
 ```bash
-python3 deploy/llama-cpp/probe.py DEV-9B
+python3 deploy/llama-cpp/probe.py DEV-9B --base-url http://127.0.0.1:8001/v1
 no_proxy="${no_proxy:-${NO_PROXY:-}}"
 export no_proxy="${no_proxy:+$no_proxy,}127.0.0.1,localhost"
 export LOCAL_VLLM_API_KEY=local
 export NOVELTY_EXPERIMENT_PROFILE=config/profiles/local-dev-9b.json
 ```
 
-使用 4B 时，将上述模型 ID 和 profile 换成 `DEV-4B` 与 `config/profiles/local-dev-4b.json`。两个 profile 沿用应用的本地路由键，实际请求各自的 DEV 模型。Reviewer 最多预留 2,048 个输出 token。接入后可继续使用项目原来的 CLI 或 Web 入口。
+双实例配置下，4B 使用 8000，9B 使用 8001。若单独在 8000 启动 9B，请同步覆盖本地模型 base_url 和探针端口。使用 4B 时，将探针端口改为 8000，模型 ID 和 profile 换成 `DEV-4B` 与 `config/profiles/local-dev-4b.json`。两个 profile 沿用应用的本地路由键，实际请求各自的 DEV 模型。Reviewer 最多预留 2,048 个输出 token。接入后可继续使用项目原来的 CLI 或 Web 入口。

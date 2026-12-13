@@ -42,6 +42,19 @@ Reference for configuration precedence, model adapters (local Qwen / DeepSeek / 
 ## 4. Runtime Debug Artifacts & Browser Runtime
 
 - **Runtime Debug** (`core/runtime_artifacts.py`): enabled by default (`project.runtime_debug.enabled=true`). Writes `outputs/<paper_id>/runtime/<run_id>/` with `manifest.json`, stage `meta.json`, `llm_calls/` (tokens, latency, RMB cost), `provider_budget/*.json`, `summary.json`, and `summary.md`.
+- **Compact trace pilot** — set `project.runtime_debug.trace_mode=true` with recording enabled.
+  The default remains false. The pilot skips stage I/O snapshots and the second workspace
+  archive. Use a distinct output root for repeated experiments requiring immutable paper
+  workspaces. Formal results, corrections, provider records and manifest/summary stay in place.
+  Legacy scripts reading `llm_calls/`, `tools/` or stage snapshots need the default mode.
+  Each stage invocation has `traces/stage_NNNN.jsonl` and unstaged events use
+  `traces/workflow.jsonl`. Use the global sequence to merge streams, and parent stage ID
+  plus point/task scope to navigate nesting. Agents sharing a stage share its stream.
+  The request stores ordered references to stage-local definitions after secret redaction.
+  A missing final newline denotes an incomplete write. A start without a completion indicates
+  an unresolved operation, not a confirmed cause. Inspect one recorded call with
+  `PYTHONPATH=backend/src:. python scripts/read_runtime_trace.py <stage.jsonl> --call llm_0001`.
+
 - **Browser Runtime** (`tools/browser_runtime.py`, `diagnostics/browser_preflight.py`):
   - `PlaywrightBrowserBackend` requires `playwright` + Chromium (`python -m playwright install chromium`).
   - Supports offline/fixture vs. live network modes; run zero-model preflight before live browser runs.
@@ -70,3 +83,8 @@ python scripts/reader_failure_diagnostics.py outputs/<paper_id>
 # 5. Local llama.cpp synthetic probe (text, image, JSON, tool calling, 64K ctx)
 python3 deploy/llama-cpp/probe.py DEV-9B --base-url http://127.0.0.1:8000/v1
 ```
+
+### Reviewer budget isolation
+
+- Both workflow factories resolve `reviewer.read_window_chars` independently of Researcher. The checked-in agent fragment uses 8,000 characters and the Luna profile uses 16,000. The Reviewer-only reader supports up to 32,000.
+- `reviewer.summary_budget_mode=independent` gives each point its own `summary_max_calls` allowance for the two-stage summary, including repairs. Shared mode restores the ordinary model-call cap. Independent calls still count toward monetary reservations and total usage. With runtime recording enabled the same point shares its allowance across rounds within a run. Report reserve and card guards still apply. See [configuration](../../config/README.md).

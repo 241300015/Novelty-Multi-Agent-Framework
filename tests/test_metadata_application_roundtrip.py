@@ -12,7 +12,6 @@ from backend.env import ModelResponse
 from novelty_agent_framework.config import factory, load_application_config
 from novelty_agent_framework.schemas import PaperInput
 from novelty_agent_framework.tools.database_search.providers import arxiv_web
-from test_extractor_controlled import baseline as extractor_answer
 from test_independent_search_routes import route_payload
 
 
@@ -36,9 +35,12 @@ class FixtureModel:
         last_text = messages[-1].content
         if name.startswith("extractor_"):
             context, _ = json.JSONDecoder().raw_decode(last_text[last_text.index("{"):])
-            if context["phase"] == "semantic_review":
-                self.point_id = context["points"][0]["point_id"]
-            response = extractor_answer(context)
+            assert context["phase"] == "full_paper"
+            self.point_id = "NP-1"
+            response = {"points": [{
+                "claim": "提出分子表示融合机制", "technical_features": ["融合多个分支的表示"],
+                "source_locations": [context["sources"][-1]["source_location"]],
+            }]}
         elif name == "research_card_selection":
             payload, _ = json.JSONDecoder().raw_decode(messages[1].content)
             assert payload["candidate"]["title"] == TITLE

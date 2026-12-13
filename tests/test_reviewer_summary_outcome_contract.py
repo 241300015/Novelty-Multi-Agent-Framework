@@ -1,4 +1,4 @@
-"""The status selected by the model must fix the final wire contract."""
+"""The model explains the evidence before selecting the outcome."""
 from copy import deepcopy
 
 import pytest
@@ -17,22 +17,25 @@ def policy():
         SummaryVerification(request, compact, max_chars=32000, max_requests=2))
 
 
-def test_reviewed_end_choice_has_nonnullable_verdict_reason_and_confidence():
+def test_finish_defers_both_outcomes_until_after_evidence_reason():
     p = policy()
+    assert not any(action[0] == "insufficient" for action in p.actions.values())
     key = next(k for k, a in p.actions.items() if a[0] == "finish")
     p.resolve(p.selection({"option_id": key}, "end"))
     schema = p.draft_schema()
     assert_strict_objects(schema)
-    assert schema["properties"]["status"] == {"type": "string", "enum": ["reviewed"]}
-    for field in ["verdict", "verdict_reason", "confidence"]:
-        assert "anyOf" not in schema["properties"][field]
+    assert list(schema["properties"])[:4] == ["verdict_reason", "status", "verdict", "confidence"]
     assert schema["properties"]["verdict_reason"]["minLength"] == 1
-    assert "anyOf" not in schema  # Strict OpenAI root remains an object.
+    assert "anyOf" not in schema
+    assert p.assemble({"verdict_reason": "证据不足", "status": "insufficient_evidence",
+                       "verdict": None, "confidence": None, "supplement_request": None}).verdict is None
 
 
-def test_insufficient_is_an_explicit_available_end_choice_and_cannot_be_upgraded():
+def test_no_remaining_cards_cannot_be_upgraded():
     p = policy()
     before = deepcopy(p.cards)
+    discard = next(k for k, a in p.actions.items() if a[0] == "discard")
+    p.resolve(p.selection({"option_id": discard}, "discard"))
     key = next(k for k, a in p.actions.items() if a[0] == "insufficient")
     p.resolve(p.selection({"option_id": key}, "end"))
     assert p.draft_schema()["properties"]["verdict"] == {"type": "null"}
@@ -44,7 +47,7 @@ def test_insufficient_is_an_explicit_available_end_choice_and_cannot_be_upgraded
     assert p.cards == before
 
 
-def test_reviewed_cannot_be_silently_downgraded_or_accept_captured_null_verdict():
+def test_null_verdict_with_numeric_confidence_is_invalid():
     p = policy()
     key = next(k for k, a in p.actions.items() if a[0] == "finish")
     p.resolve(p.selection({"option_id": key}, "end"))
@@ -79,5 +82,6 @@ def test_actual_summary_repair_uses_same_selected_outcome_schema_and_keeps_card_
     assert len(client.calls) == 3
     assert client.calls[-1][1].response_format == client.calls[-2][1].response_format
     schema = client.calls[-1][1].response_format["json_schema"]["schema"]
-    assert schema["properties"]["verdict"] == {"$ref": "#/$defs/NoveltyVerdict"}
+    assert list(schema["properties"])[0] == "verdict_reason"
+    assert {"type": "null"} in schema["properties"]["verdict"]["anyOf"]
     assert result.model_dump(mode="json")["feature_comparisons"] == original["feature_comparisons"]

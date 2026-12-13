@@ -304,7 +304,7 @@ def test_raw_acquisition_does_not_require_parseable_text(tmp_path):
     assert retrieval.material_store.load(request().scope).parsed == []
 
 
-def test_legacy_reader_bridge_remains_available_only_when_explicitly_invoked(tmp_path):
+def test_legacy_reader_bridge_remains_available_only_when_explicitly_invoked(tmp_path, monkeypatch):
     retrieval, req = acquisition_tool(tmp_path)
     discovered = asyncio.run(retrieval.ainvoke(req))
     result = asyncio.run(retrieval.acquire_full_texts(req, [discovered.source_records[0].source_record_id]))
@@ -317,12 +317,27 @@ def test_legacy_reader_bridge_remains_available_only_when_explicitly_invoked(tmp
     parsed = LocalMaterialReader(retrieval.material_store).open_sync(open_request(raw)).document
     raw_artifact, parsed_artifact = retrieval.material_store.legacy_artifacts(parsed)
     store.merge_manifest("paper-1", artifacts=[raw_artifact, parsed_artifact])
+    parsed_calls = []
+    original = type(retrieval.material_store).parsed
+
+    def counted(self, ref):
+        parsed_calls.append(ref)
+        return original(self, ref)
+
+    monkeypatch.setattr(type(retrieval.material_store), "parsed", counted)
     read = ReferenceArtifactReaderTool(store).invoke(ReferenceReadRequest(
         subject_paper_id="paper-1", artifact_id=parsed_artifact.artifact_id, max_chars=1000))
     assert "Method uses a graph." in read.text
     checkpoint_read = store.read_document_slice("paper-1", artifact_id=read.artifact_id,
                                                 char_start=read.char_start, max_chars=read.char_end-read.char_start)
     assert checkpoint_read == read
+    assert parsed_calls == [parsed.ref, parsed.ref]
+    source_map = tmp_path / "paper-1" / "references" / parsed.source_map.relative_path
+    original_map = source_map.read_bytes()
+    source_map.write_bytes(b"tampered")
+    with pytest.raises(ValueError):
+        store.read_document_slice("paper-1", artifact_id=read.artifact_id, char_start=0, max_chars=100)
+    source_map.write_bytes(original_map)
     asyncio.run(retrieval.acquire_full_texts(req, [discovered.source_records[0].source_record_id]))
     assert len(retrieval.material_store.load(request().scope).parsed) == 1  # existing derived data is retained
     (tmp_path / "paper-1" / "references" / raw.relative_path).write_bytes(b"tamper")
@@ -379,3 +394,28 @@ def test_agent_projection_does_not_expose_raw_files_as_legacy_reader_handles(tmp
         raw.ref.artifact_id for raw in retrieval.material_store.load(request().scope).raw
     ]
     assert not list(tmp_path.rglob("*.txt"))
+
+
+def test_reviewer_extended_window_reuses_verified_material_without_relaxing_reader(tmp_path):
+    from novelty_agent_framework.schemas.research_tools import ReviewerReadRequest
+    from novelty_agent_framework.tools.reference_reader import ReviewerArtifactReader
+
+    body = HTML.replace(b"Second paragraph.", b"x" * 34000)
+    retrieval, req = acquisition_tool(tmp_path, lambda _: httpx.Response(
+        200, content=body, headers={"content-type": "text/html; charset=utf-8"}))
+    discovered = asyncio.run(retrieval.ainvoke(req))
+    asyncio.run(retrieval.acquire_full_texts(req, [discovered.source_records[0].source_record_id]))
+    store = retrieval.reference_store
+    raw = retrieval.material_store.load(request().scope).raw[0]
+    doc = LocalMaterialReader(retrieval.material_store).open_sync(open_request(raw, max_output_chars=40000)).document
+    original, parsed = retrieval.material_store.legacy_artifacts(doc)
+    store.merge_manifest("paper-1", artifacts=[original, parsed])
+    common = dict(subject_paper_id="paper-1", artifact_id=parsed.artifact_id)
+    research = ReferenceArtifactReaderTool(store)
+    prefix = research.invoke(ReferenceReadRequest(**common, max_chars=8000))
+    extended = ReviewerReadRequest(**common, max_chars=32000)
+    result = ReviewerArtifactReader(store, max_chars_per_read=32000).invoke(extended)
+    assert len(result.text) == 32000 and result.text.startswith(prefix.text)
+    assert result.sha256 == prefix.sha256 and result.read_id != prefix.read_id
+    with pytest.raises(ValueError, match="reader limit"):
+        research.invoke(extended)

@@ -74,9 +74,43 @@ arXiv 默认使用现有网页检索通道（`search_transport: "web"`），Pape
 “篇数”与“工具调用次数”是不同预算。历史字段 `tools.database_search.candidate_limit_per_task` 实际一直限制每次检索返回的候选篇数：设为 8 时三轮最多可返回 24 篇候选，重复文献不会因此变成不同文献。一次 `database_search` 调用可以返回多篇候选，而后续获取全文也会使用该工具的调用次数；若要每轮检索一次并分别获取 8 篇全文，`database_search` 每轮调用额度至少应为 9。Provider 内部各检索式及回退共用本次检索额度，不额外创建 Harness 轮次。
 
 调用轨迹的 `research_round:N` 标记和预算状态的 `remaining_per_tool_by_round` 记录每轮计数，便于核对实际消耗。
-# Reviewer 单卡受控阅读
+
+## Reviewer
+
+### Reviewer 独立阅读与汇总预算
+
+默认分片在 `backend/src/novelty_agent_framework/config/agents/reviewer.example.json`，可通过 profile 的 `reviewer` 对象覆盖。两条 workflow 装配路径均独立读取 Reviewer 参数。Researcher 继续使用 `researcher.tools.reader`。
+
+| 参数 | 项目默认 | 含义 |
+| --- | --- | --- |
+| read_window_chars | 8000 | 受控阅读每页字符数，最大 32000，实际还受材料剩余长度和单卡剩余额度约束。Luna profile 暂用 16000。 |
+| max_total_read_chars / max_tool_calls / max_steps | 96000 / 12 / 14 | 每卡累计阅读字符、工具次数、模型轮次限额 |
+| summary_budget_mode | independent | 点级汇总调用独立计数。shared 恢复与单卡、报告共用 max_model_calls 的行为。未带此字段的历史配置分片按 shared 解析。 |
+| summary_max_calls | 6 | 单次汇总模型调用上限。开启运行记录并独立计数时，同一 run 内同一查新点的多轮汇总还共享该上限，含修复调用。 |
+| summary_max_rechecks / summary_max_recheck_chars | 2 / 32000 | 每次汇总最多复核两次，合计 32000 字符，不能截掉证据片段以塞进预算。 |
+| card_timeout_seconds / summary_timeout_seconds | 240 / 180 | 单卡与点级汇总的独立超时 |
+
+点级汇总至少需要两次调用（结束选择和草稿）。剩余不足两次时直接记录预算不足。丢弃单卡需要至少剩余三次，发起回查需要至少剩余四次（含回查后的处置）。程序按可用调用数过滤动作，格式修复仍受总额约束。报告预留导致的停卡单独保留原因。
+
+独立汇总不消耗 `project.runtime_debug.max_model_calls`，仍记入总调用量、Token、费用及 Web 付费账本。例：4 个点最多增加 24 次点级调用。报告预留和单卡调用限制保持原样。查看 `summary.json` 的 `synthesis_budget.independent_summary_calls`，或按 Trace 的 `independent_summary_point` 检查调用归属。
+
+`profiles/reviewer-study.json` 专用于冻结输入的阶段实验，88 次是该实验的剩余预算。A 至 G 的差异在 `profiles/reviewer-{a,b,c,d,e,f,g}.json`。详见 [分组复验](../docs/reviewer-budget-20261213.md)。
+
+### Reviewer 单卡受控阅读
 
 Reviewer 默认 `controlled_reading=true`，单卡使用 `support_prompt=reviewer/review_support`，
 输出材料支撑性，不输出点级 verdict/confidence。原 `prompt` 和 `controlled_reading=false` 的旧路径保留。
 原有步骤、工具、字符和时间预算继续生效；新路径的格式修复也计入 `max_steps`。
 流程、兼容范围与交接契约见 [架构与 Harness 契约](../docs/agent/architecture-and-harness.md)。
+
+## 查新点全文提取
+
+默认配置 `point_extractor.harness.strategy=auto` 优先从本次运行的 PaperInput 快照读取全部正文。正常情况一次生成，只有格式、字段或引用错误才允许在生成预算内纠正一次。输出经程序校验后交给 Coordinator，未做模型自审，覆盖情况仍待核验。全文指 PaperInput.full_text，不重新解析 PDF，也不把参考文献缓存、图片原件或磁盘路径追加到提示。
+
+实验室双实例分别使用 `profiles/local-dev-4b.json`（8000）和 `profiles/local-dev-9b.json`（8001）。两者启用 `full_paper_counter=llama_cpp`，通过服务的 /props、/apply-template 和 /tokenize 核对上下文并预留输出。计数不可用、上下文不足或超出明确阅读上限时走分段流程。其他配置默认采用 `profile`，在未启用强制上下文准入时按请求字节数保守判断，可能提前选择分段。
+
+要单独对照原流程，可在现有配置中覆盖以下字段，无需关闭 Harness。
+
+```json
+{"point_extractor": {"harness": {"strategy": "staged"}}}
+```

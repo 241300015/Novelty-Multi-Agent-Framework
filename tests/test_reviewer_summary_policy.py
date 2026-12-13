@@ -14,7 +14,7 @@ from test_reviewer_strict_schema import assert_strict_objects
 
 
 def narrative():
-    return {"status": "insufficient_evidence", "verdict": None, "verdict_reason": None,
+    return {"status": "insufficient_evidence", "verdict": None, "verdict_reason": "现有证据仍不足以判断",
             "confidence": None, "supplement_request": {"reason": "检索覆盖仍有限",
             "missing_aspects": [], "suggested_focus": []}}
 
@@ -162,9 +162,10 @@ def test_recheck_budget_hides_oversized_target_and_never_truncates():
     assert result.incomplete_reason == "semantic_evidence"
     assert "定向复核" not in client.calls[0][0][-1].content
     assert "SOURCE_" not in str(client.calls)
-    result, _ = run(WireClient(["/ F3", "Keep the original card judgment", "Use the remaining card judgments"]), summary_max_calls=2)
-    assert result.incomplete_reason == "budget_exhausted"
-    assert result.summary_harness_state["stage"] == "select_judgments"
+    result, client = run(summary_max_calls=2)
+    assert result.summary_harness_state["stage"] == "complete"
+    assert len(client.calls) == 2 and client.final_calls == 1
+    assert len(json.loads(client.calls[0][0][-1].content.split("\n")[1])) == 1
 
 
 @pytest.mark.parametrize("bad", ["early_final", "stale", "native", "extra_arguments"])
@@ -180,7 +181,7 @@ def test_menu_rejects_early_finish_stale_and_model_authored_tool_arguments(bad):
     result, client = run(WireClient([invalid]))
     assert result.incomplete_reason == "semantic_evidence"
     assert len(client.calls) == 3
-    assert [d["action"] for d in result.summary_harness_state["decisions"]] == ["insufficient"]
+    assert [d["action"] for d in result.summary_harness_state["decisions"]] == ["finish"]
 
 
 def test_unknown_empty_refs_and_old_cards_remain_unchanged():
@@ -198,10 +199,10 @@ def test_unknown_empty_refs_and_old_cards_remain_unchanged():
     assert old.summary_harness_state == {}
 
 
-def test_failure_after_discard_preserves_choice_audit_and_next_invocation_starts_fresh():
-    result, _ = run(WireClient(["Discard this card judgment"]), summary_max_calls=1)
+def test_one_call_cannot_complete_summary_and_next_invocation_starts_fresh():
+    result, client = run(summary_max_calls=1)
     assert result.incomplete_reason == "budget_exhausted"
-    assert result.summary_harness_state["discarded_card_ids"] == ["C-1"]
+    assert not client.calls
     result, _ = run()
     assert result.summary_harness_state["adopted_card_ids"] == ["C-1"]
 
@@ -230,7 +231,7 @@ def test_failed_recheck_can_discard_without_claiming_a_successful_verification(m
 
 
 @pytest.mark.parametrize("updates", [{"work_id": "wrong"}, {"card_id": "wrong"},
-    {"feature_id": "F99"}, {"evidence_ids": ["rev_ev_6"]}, {"evidence_ids": ["invented"]}])
+    {"feature_id": "F99"}, {"evidence_ids": ["rev_ev_0"]}, {"evidence_ids": ["rev_ev_6"]}, {"evidence_ids": ["invented"]}])
 def test_internal_verification_still_checks_scopes_and_rejects_unselected_reading_records(updates):
     from novelty_agent_framework.agents.evidence_reviewer import _compact_summary_rows
     from novelty_agent_framework.core.reviewer_summary import SummaryVerification
@@ -281,3 +282,96 @@ def test_workflow_uses_harness_adoption_and_persists_discard_without_changing_ca
     cards = json.loads((tmp_path / "outputs/paper-1/reviewer/card-reviews.json").read_text())
     assert [r["review"] for r in cards["card_reviews"]] == [r["review"] for r in before]
     assert rows == before and len(client.calls) == 3
+
+
+def test_point_can_withhold_one_rechecked_comparison_without_changing_card():
+    case = sample()
+    before = deepcopy(case[1])
+    result, client = run(WireClient(["/ F3", "Withhold this feature", "Use the remaining"]), case=case)
+    assert result.summary_harness_state["stage"] == "complete"
+    assert [f.feature_id for f in result.feature_comparisons] == ["F1", "F2"]
+    assert result.summary_harness_state["withheld_features"][0][-1] == "F3"
+    assert client.context["summary_state"]["withheld_features"][0]["feature"] == "F3"
+    assert result.summary_harness_state["adopted_card_ids"] == ["C-1"]
+    assert before == case[1]
+
+
+def work_only_case():
+    case = sample()
+    case[1][0]["review"]["highly_relevant_works"][0]["evidence_ids"].append("rev_ev_6")
+    return case
+
+
+def test_work_only_evidence_can_be_rechecked_without_changing_the_feature_judgments():
+    case = work_only_case()
+    before = deepcopy(case)
+    result, client = run(WireClient(["Work-level", "Keep the original", "insufficient"]), case=case)
+    assert result.incomplete_reason == "semantic_evidence"
+    check, = result.summary_harness_state["rechecks"]
+    assert check["succeeded"]
+    assert check["target"]["scope"] == "work"
+    assert check["target"]["feature_id"] is None
+    assert check["target"]["evidence_ids"] == ["rev_ev_6"]
+    assert "SOURCE_6_" not in str(client.calls[0])
+    assert "SOURCE_6_" in str(client.calls[1])
+    assert "Withhold this feature" not in client.calls[1][0][-1].content
+    assert "rev_ev_6" not in str(client.calls)
+    assert case == before
+    assert result.model_dump(mode="json")["feature_comparisons"] == case[1][0]["review"]["feature_comparisons"]
+
+
+def test_work_checks_respect_budget_and_do_not_duplicate_feature_menu():
+    for case, budget in [(sample(), 32000), (work_only_case(), 7999)]:
+        _, client = run(WireClient(["insufficient"]), case=case, summary_max_recheck_chars=budget)
+        assert "Work-level" not in client.calls[0][0][-1].content
+
+
+@pytest.mark.parametrize("scope,feature,eid", [
+    ("feature", "F1", "rev_ev_3"), ("feature", "F1", "rev_ev_6"),
+    ("work", None, "rev_ev_0"), ("work", None, "rev_ev_7"),
+    ("work", "F1", "rev_ev_6"), ("feature", None, "rev_ev_6")])
+def test_recheck_must_match_the_actual_judgment(scope, feature, eid):
+    from novelty_agent_framework.agents.evidence_reviewer import _compact_summary_rows
+    from novelty_agent_framework.core.reviewer_summary import SummaryVerification
+    from novelty_agent_framework.schemas.reviewer_handoff import SummaryRecheckTarget
+    request, rows, _ = work_only_case()
+    verification = SummaryVerification(request, _compact_summary_rows(request, rows)[0],
+                                       max_chars=32000, max_requests=2)
+    with pytest.raises(ValueError):
+        target = SummaryRecheckTarget(card_id="C-1", work_id="work-1", scope=scope,
+            feature_id=feature, evidence_ids=[eid], question="check")
+        verification.recheck(target)
+    assert verification.records == [] and verification.chars == 0
+
+
+def test_work_recheck_then_withhold_feature_preserves_card_and_other_features():
+    case = work_only_case()
+    before = deepcopy(case)
+    client = WireClient(["Work-level", "Keep the original", "/ F3",
+                         "Withhold this feature", "Use the remaining"])
+    result, _ = run(client, case=case)
+    state = result.summary_harness_state
+    assert state["stage"] == "complete"
+    assert [r["target"]["scope"] for r in state["rechecks"]] == ["work", "feature"]
+    assert [row.feature_id for row in result.feature_comparisons] == ["F1", "F2"]
+    assert [row[-1] for row in state["withheld_features"]] == ["F3"]
+    assert case == before
+
+
+@pytest.mark.parametrize("all_stopped", [False, True])
+def test_reserve_stopped_cards_preserve_budget_cause(all_stopped):
+    case = two_cards()
+    for row in case[1][:2 if all_stopped else 1]:
+        row.pop("review")
+        row.update(status="failed", reason_code="synthesis_call_reserve_reached")
+    result, client = run(case=case)
+    assert result.incomplete_reason == "budget_exhausted"
+    assert len(client.calls) == (0 if all_stopped else 2)
+
+
+def test_discard_then_recheck_leaves_room_for_finish_and_draft():
+    client = WireClient(["Discard this card judgment", "/ F3", "Keep the original", "Use the remaining"])
+    result, _ = run(client, case=two_cards())
+    assert result.summary_harness_state["stage"] == "complete"
+    menu = json.loads(client.calls[3][0][-1].content.split("\n")[1])
+    assert not any("Recheck" in label for label in menu.values())

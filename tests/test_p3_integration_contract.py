@@ -63,7 +63,10 @@ def capture_dev_wire(profile, output_root, monkeypatch):
 def test_dev_profile_preserves_status_tool_pairing_and_report_schema(profile, model, tmp_path, monkeypatch):
     planner, first, finish, report = capture_dev_wire(profile, tmp_path, monkeypatch)
     assert {request["model"] for request in (planner, first, finish, report)} == {model}
-    assert planner["response_format"]["type"] == "json_object"
+    assert planner["response_format"]["type"] == "json_schema"
+    draft = planner["response_format"]["json_schema"]
+    assert draft["strict"] and draft["name"] == "FB4RouteDraftSet"
+    assert len(draft["schema"]["properties"]["routes"]["prefixItems"]) == 3
     status_keys = {"progress", "search", "evidence", "semantics"}
     assert set(_snapshot(planner)) & status_keys == {"progress", "search"}
     assert set(_snapshot(first)) & status_keys == {"progress", "search", "evidence"}

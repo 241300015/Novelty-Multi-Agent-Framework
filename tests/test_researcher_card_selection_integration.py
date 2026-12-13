@@ -201,7 +201,16 @@ def test_formal_entry_hands_off_to_one_card_selector_per_read_work(workflow_fixt
     result = asyncio.run(workflow.services.task_researcher.ainvoke(req))
 
     assert result.status.value == "completed"
-    assert len(client.exploration_calls) == 1 + 2 * len(PAPERS)
+    # The text policy reads the last abstract automatically. Native tools retain
+    # the original assistant/tool exchange. Every Work still needs a keep/skip decision.
+    expected_reads = len(PAPERS) - int(text_choices)
+    assert len(client.exploration_calls) == 1 + expected_reads + len(PAPERS)
+    if text_choices:
+        menus = [json.loads(messages[-1].content.splitlines()[1])
+                 for messages, _ in client.exploration_calls]
+        assert all(len(menu) > 1 for menu in menus)
+        assert sum(any("Skip this paper" in label for label in menu.values())
+                   for menu in menus) == len(PAPERS)
     assert len(result.search_executions) == len(search.queries) == 3
     assert {row.parameters["strategy_id"] for row in result.search_executions} == {"S1", "S2", "S3"}
     assert len({row.work_id for row in result.read_results}) == len(PAPERS)

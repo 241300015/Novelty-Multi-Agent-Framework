@@ -109,6 +109,7 @@ def test_live_persisted_reader_extracts_late_contribution(tmp_path) -> None:
         )
         agent = NoveltyPointExtractorAgent(
             model_client=OpenAICompatibleChatClient(profile),
+            harness_config={"strategy": "staged"},
             prompts=PromptLibrary(PROMPTS_ROOT),
             model_options=ModelCallOptions(
                 temperature=0.0,

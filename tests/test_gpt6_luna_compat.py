@@ -126,7 +126,10 @@ def test_luna_text_menus_keep_the_same_wire_schema_and_prefix(monkeypatch):
         config=ToolCallHarnessConfig(text_choices=True, defer_final_output=True))
     result = asyncio.run(harness.run(system_prompt="stable system", initial_user_message="stable task",
                                      scope=task_scope()))
-    assert len(requests) == 6 and result.tool_calls_used == 3
+    assert len(requests) == result.turns_used == 5 and result.tool_calls_used == 3
+    auto, = [event for event in result.trace if event.kind == "automatic_selection"]
+    assert auto.message is None
+    assert not any(auto.tool_call.arguments["option_id"] in str(req["messages"]) for req in requests)
     for request in requests:
         assert request["prompt_cache_options"] == {"mode": "explicit", "ttl": "30m"}
         assert request["messages"][1]["content"] == [
@@ -149,3 +152,17 @@ def test_prompt_cache_breakpoints_are_bounded_and_stable_across_long_history():
     assert wire["messages"][-1]["content"] == "history 19"
     other = client("http://localhost:8000/v1")._build_payload(messages, options)
     assert "prompt_cache_options" not in other and other["messages"][1]["content"] == "history 0"
+
+
+def test_astra_low_preserves_menu_and_uses_no_explicit_breakpoints():
+    fmt = {"type": "json_schema", "json_schema": {
+        "strict": True, "name": "harness_decision", "schema": {
+            "type": "object", "properties": {"option_id": {"type": "string", "enum": ["a"]}}}}}
+    payload = client(model="gpt-6.3-astra")._build_payload(
+        [ChatMessage("user", "select")], ModelCallOptions(response_format=fmt, tool_choice="none"))
+    assert payload["reasoning_effort"] == "low"
+    assert payload["max_completion_tokens"] == 2048
+    assert not {"max_tokens", "temperature", "tool_choice", "prompt_cache_options"} & payload.keys()
+    assert payload["response_format"]["json_schema"]["schema"]["properties"]["option_id"]["enum"] == ["a"]
+    other = client("http://localhost:8000/v1", "gpt-6.3-astra")._build_payload([], ModelCallOptions())
+    assert other["max_tokens"] == 2048

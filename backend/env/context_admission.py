@@ -279,3 +279,22 @@ def count_vllm_tokens(
             "tokenize_payload_sha256": payload_fingerprint(projected),
             "template_fields": sorted(projected), "schema_verified": True,
             "vllm_tools_mode": config.vllm_tools_mode, "server_version": server_version})
+
+
+def llama_cpp_prompt_size(messages, *, base_url: str, api_key: str | None, timeout: float):
+    """Measure the plain, tool-free prompt using the configured llama.cpp server template."""
+    root = base_url.rstrip("/").removesuffix("/v1")
+
+    def query(path, body=None):
+        return _json_request(root + path, data=body, api_key=api_key, timeout=timeout,
+                             kind=path.lstrip("/"), observe=None)
+
+    props = query("/props")
+    window = props.get("default_generation_settings", {}).get("n_ctx")
+    rendered = query("/apply-template", {"messages": messages}).get("prompt")
+    if not _integer(window, minimum=1) or not isinstance(rendered, str) or not rendered:
+        raise ContextMeasurementUnavailable("invalid_llama_cpp_template")
+    tokens = query("/tokenize", {"content": rendered, "parse_special": True, "add_special": False}).get("tokens")
+    if not isinstance(tokens, list) or not tokens:
+        raise ContextMeasurementUnavailable("invalid_llama_cpp_tokens")
+    return len(tokens), window

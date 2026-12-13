@@ -137,10 +137,10 @@ def test_persist_novelty_points_writes_file(tmp_path):
     assert [point["point_id"] for point in data["novelty_points"]] == ["NP-1", "NP-2"]
 
 
-def test_direct_constructor_uses_harness_without_opt_in(tmp_path):
+def test_staged_constructor_uses_choice_harness(tmp_path):
     _, client, digest, _ = setup(tmp_path, baseline)
     options = ModelCallOptions(temperature=0, max_tokens=4096)
-    agent = NoveltyPointExtractorAgent(client, model_options=options)
+    agent = NoveltyPointExtractorAgent(client, model_options=options, harness_config={"strategy": "staged"})
     result = agent.extract(digest, previous_brief=None, attempt=1)
     assert len(result) == 1
     assert agent.last_trace['harness'] == 'extractor_choices_v6'

@@ -130,7 +130,12 @@ class PaperReader:
         paper, index = self.load()
         for item in index["segments"]:
             if item["segment_id"] == segment_id:
-                ref = self.reference
-                return {**item, "text": paper.full_text[item["start"]:item["end"]],
-                        "source_location": f"paper:{ref.run_id}:{ref.sha256}:full_text[{item['start']}:{item['end']}]"}
+                return self._segment(paper, item)
         raise PaperReadingError(FailureCode.TOOL_ARGUMENT_SCHEMA, f"unknown segment: {segment_id}")
+
+    def _segment(self, paper: PaperInput, item: dict) -> dict:
+        """Project from one already verified snapshot, without following the latest pointer."""
+        ref = self.reference
+        start, end = item["start"], item["end"]
+        return {**item, "text": paper.full_text[start:end],
+                "source_location": f"paper:{ref.run_id}:{ref.sha256}:full_text[{start}:{end}]"}

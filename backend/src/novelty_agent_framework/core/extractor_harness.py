@@ -33,12 +33,17 @@ class ExtractorHarnessConfig:
     # None resolves to twice the verified paper's segment count / character count.
     max_read_segments: int | None = None
     max_read_chars: int | None = None
+    strategy: Literal["auto", "staged"] = "auto"
+    full_paper_prompt: str = "extractor/full_paper"
+    full_paper_counter: Literal["profile", "llama_cpp"] = "profile"
     generate_prompt: str = "extractor/generate"
     review_prompt: str = "extractor/semantic_review"
     reader_prompt: str = "extractor/reader_choices"
     correction_prompt: str = "extractor/correct"
 
     def __post_init__(self):
+        if self.strategy not in ("auto", "staged") or self.full_paper_counter not in ("profile", "llama_cpp"):
+            raise ValueError("invalid extractor strategy or counter")
         if self.enabled is not True:
             raise ValueError("Extractor Harness is the only supported path; enabled=false is no longer supported")
         if any(type(v) is not int or v < 1 for v in (
@@ -200,6 +205,8 @@ class ExtractorHarness:
             return obj({"option_id": ids(o["option_id"] for o in context["options"])})
         point = DraftPoint.model_json_schema()
         point["properties"]["source_locations"]["items"] = ids(self._sources() if source_ids is None else source_ids)
+        if context["phase"] == "full_paper":
+            return obj({"points": {"type": "array", "minItems": 1, "maxItems": 8, "items": point}})
         if context["phase"] == "generate":
             return obj({"option_id": ids([context["option_id"]]),
                         "points": {"type": "array", "maxItems": 8, "items": point}})
@@ -218,6 +225,9 @@ class ExtractorHarness:
         """Retry invalid output once, under the owning role's independent quota."""
         prompt_name = {"generate": self.config.generate_prompt,
                        "review": self.config.review_prompt, "read": self.config.reader_prompt}[role]
+        full = context["phase"] == "full_paper"
+        if full:
+            prompt_name = self.config.full_paper_prompt
         seen = set()
         correction_record = None
         for attempt in range(2):
@@ -225,31 +235,59 @@ class ExtractorHarness:
                 if correction_record is not None:
                     correction_record.update(status="stopped", stop_reason="role_budget_exhausted")
                 raise ExtractorHarnessError(C.BUDGET_TURNS, f"{role} budget exhausted")
-            self.used[role] += 1
-            payload = {**context, "digest": self.digest, "content_list": self.index["segments"],
-                       "budget": {"used": dict(self.used), "limits": self.limits}}
             handles = self._source_handles()
-            wire = _map_sources(payload, {full: short for short, full in handles.items()})
-            wire["digest"].pop("paper_source", None)
+            if full:
+                # Keep the complete material prefix stable on a contract retry.
+                payload = context
+                wire = _map_sources({k: v for k, v in payload.items() if k != "correction"},
+                                    {v: k for k, v in handles.items()})
+            else:
+                payload = {**context, "digest": self.digest, "content_list": self.index["segments"],
+                           "budget": {"used": {**self.used, role: self.used[role] + 1}, "limits": self.limits}}
+                wire = _map_sources(payload, {v: k for k, v in handles.items()})
+                wire["digest"].pop("paper_source", None)
             prompt = self.prompts.render(prompt_name, context_json=json.dumps(wire, ensure_ascii=False))
             system = with_chinese_explanations(prompt.system)
+            messages = [ChatMessage(role="system", content=system), ChatMessage(role="user", content=prompt.user)]
+            if full and "correction" in context:
+                messages.extend([
+                    ChatMessage(role="assistant", content=context["correction"]["failed_output"] or "{}"),
+                    ChatMessage(role="user", content=json.dumps(
+                        {"correction": {"error": context["correction"]["error"]}}, ensure_ascii=False)),
+                ])
+            options = replace(
+                self.model_options, tools=(), tool_choice="none",
+                stable_prefix_messages=2 if full else self.model_options.stable_prefix_messages,
+                response_format={"type": "json_schema", "json_schema": {
+                    "name": f"extractor_{role}", "strict": True,
+                    "schema": self._response_schema(role, context, source_ids=handles)}},
+            )
+            if full and hasattr(self.client, "full_paper_fit"):
+                try:
+                    fit = self.client.full_paper_fit(messages, options)
+                except Exception as exc:
+                    raise ExtractorHarnessError(model_failure_code(exc), str(exc)) from exc
+                self.trace.setdefault("context_checks", []).append(fit)
+                if not fit["fits"]:
+                    if correction_record is not None:
+                        correction_record.update(status="stopped", stop_reason="correction_context_limit")
+                    if fit.get("reason"):
+                        raise ExtractorHarnessError(C.MODEL_CONTEXT_UNAVAILABLE, fit["reason"])
+                    raise ExtractorHarnessError(C.MODEL_CONTEXT_LIMIT, "full paper exceeds input allowance")
+            self.used[role] += 1
             record = {"role": role, "prompt_name": prompt_name, "prompt_version": prompt.version,
                       "candidate_version": self.version, "system_sha256": _digest(system),
                       "input": payload, "source_handles": handles, "output": None}
             self.trace["calls"].append(record)
             try:
-                response = self.client.complete(
-                    [ChatMessage(role="system", content=system), ChatMessage(role="user", content=prompt.user)],
-                    options=replace(self.model_options, response_format={"type": "json_schema", "json_schema": {
-                        "name": f"extractor_{role}", "strict": True,
-                        "schema": self._response_schema(role, context, source_ids=handles)}}, tools=(), tool_choice="none"),
-                )
+                response = self.client.complete(messages, options=options)
             except Exception as exc:
                 code = model_failure_code(exc)
                 record.update(validation_status="transport_failed", validation_error=str(exc))
                 if correction_record is not None:
                     correction_record.update(status="stopped", stop_reason="model_call_failed")
-                self._event(code, role, str(exc), action="stop")
+                if not (full and not attempt and code == C.MODEL_CONTEXT_LIMIT and self.used[role] < self.limits[role]):
+                    self._event(code, role, str(exc), action="stop")
                 raise ExtractorHarnessError(code, str(exc)) from exc
             record["output"] = response.content
             record["usage"] = dict(response.usage)
@@ -277,6 +315,12 @@ class ExtractorHarness:
                 if isinstance(exc, ValidationError):
                     feedback = json.dumps(exc.errors(include_input=False, include_url=False,
                                                      include_context=False), ensure_ascii=False)
+                if full:
+                    context = {**context, "correction": {"failed_output": response.content, "error": feedback}}
+                    correction_record = {"kind": "legality", "role": role, "failure": failure,
+                                         "procedure_version": prompt.version, "status": "attempted"}
+                    self.trace["corrections"].append(correction_record)
+                    continue
                 procedure = self.prompts.render(self.config.correction_prompt,
                     context_json=json.dumps({"failure": {**failure, "message": feedback}, "role": role}, ensure_ascii=False))
                 context = {**context, "correction": {"procedure": procedure.user,
@@ -297,7 +341,9 @@ class ExtractorHarness:
             if row["end"] - row["start"] <= available_chars:
                 oid = f"{self.identity}:read:{row['segment_id']}"
                 options[oid] = {"option_id": oid, "kind": "read_segment", **row}
-        if remaining and len(remaining) <= available_segments and sum(r["end"] - r["start"] for r in remaining) <= available_chars:
+        if (remaining and self.trace.get("route_reason") not in ("context_limit", "counter_unavailable")
+                and len(remaining) <= available_segments
+                and sum(r["end"] - r["start"] for r in remaining) <= available_chars):
             oid = f"{self.identity}:read_all"
             options[oid] = {"option_id": oid, "kind": "read_all", "segment_ids": [r["segment_id"] for r in remaining]}
         return options
@@ -608,6 +654,53 @@ class ExtractorHarness:
         if changed:
             self._save_version()
 
+    def _full_paper(self):
+        """One contract-checked generation. Never label this as a semantic review."""
+        segments = self.index["segments"]
+        self.reads = {r["segment_id"]: self.reader._segment(self.paper, r) for r in segments}
+        sources = [{"source_location": r["source_location"], "text": r["text"]}
+                   for r in [*self.metadata, *self.reads.values()]]
+        context = {"phase": "full_paper", "paper_title": self.paper.title, "sources": sources}
+
+        def validate(data):
+            if not isinstance(data, dict) or set(data) != {"points"}:
+                raise ValueError("return exactly one points array")
+            drafts = self._drafts(data["points"])
+            for point in drafts:
+                if not point.claim.strip() or any(not f.strip() for f in point.technical_features):
+                    raise ValueError("claim and technical features must be nonblank")
+            return drafts
+
+        self.trace.update(harness="extractor_full_paper_v1", route_reason="full_paper")
+        try:
+            drafts = self._request("generate", context, validate)
+        except ExtractorHarnessError as exc:
+            unavailable = exc.code == C.MODEL_CONTEXT_UNAVAILABLE and not self.used["generate"]
+            if ((exc.code != C.MODEL_CONTEXT_LIMIT and not unavailable) or self.trace["corrections"]
+                    or self.used["generate"] >= self.limits["generate"]):
+                raise
+            # No draft was generated. Discard projected handles before issuing any Reader choice.
+            self.reads = {}
+            self.trace.update(harness="extractor_choices_v6",
+                              route_reason="counter_unavailable" if unavailable else "context_limit")
+            self._event(exc.code, "generate", "full input not admitted", action="use_staged_reader")
+            return None
+        finally:
+            if self.reads:
+                self.read_attempts = len(segments)
+                self.read_attempt_chars = len(self.paper.full_text)
+                self.trace["reading"].update(
+                    scope_decision={"reason": "all verified segments supplied", "kind": "full_paper"},
+                    generation_allowed=True, unread_segments=[],
+                    reads=[{**r, "origin": "full_paper"} for r in self.reads.values()])
+        self.points = {p.point_id: p for p in (self._new_point(d) for d in drafts)}
+        self._save_version()
+        self.trace.update(execution_status="completed", exit_reason="contract_validated",
+                          scope_status="pending_coverage", semantic_review_passed=False,
+                          approved_points=[], unresolved_points=[], final_count=len(self.points),
+                          final_points=self.trace["versions"][-1]["points"])
+        return list(self.points.values())
+
     def run(self, digest: PaperDigest):
         self.trace["paper_id"] = digest.paper_id
         self.trace["reading"] = {"reference": digest.paper_source.model_dump(mode="json") if digest.paper_source else None,
@@ -636,6 +729,13 @@ class ExtractorHarness:
             self.metadata = [{"source_location": prefix + name, "text": getattr(self.paper, name)}
                 for name in ("abstract", "english_abstract", "claimed_contributions") if getattr(self.paper, name)]
             self.trace["reading"]["unread_segments"] = [r["segment_id"] for r in self.index["segments"]]
+            if self.config.strategy == "auto" and (len(self.index["segments"]) <= self.read_segment_limit
+                    and len(self.paper.full_text) <= self.read_char_limit):
+                direct = self._full_paper()
+                if direct is not None:
+                    return direct
+            else:
+                self.trace["route_reason"] = "read_budget" if self.config.strategy == "auto" else "configured_staged"
             menu = self._read_options()
             if not menu:
                 raise ExtractorHarnessError(C.BUDGET_TURNS, "no readable segment within configured budget")

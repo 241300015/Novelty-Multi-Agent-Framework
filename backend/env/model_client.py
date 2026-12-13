@@ -576,6 +576,30 @@ class OpenAICompatibleChatClient:
             usage=provider_usage if isinstance(provider_usage, Mapping) else {},
         )
 
+    def full_paper_fit(self, messages, options, *, counter):
+        """Plan routing only. Normal per-request context admission still runs on dispatch."""
+        from .context_admission import llama_cpp_prompt_size
+
+        payload = self._build_payload(messages, options)
+        window = self.profile.context_window
+        reserve = payload.get("max_completion_tokens") or payload.get("max_tokens") or 4096
+        if counter == "llama_cpp":
+            try:
+                count, server_window = llama_cpp_prompt_size(
+                    payload["messages"], base_url=self.profile.base_url, api_key=self.profile.api_key,
+                    timeout=self.profile.context_admission.timeout_seconds)
+            except ContextMeasurementUnavailable as exc:
+                return {"fits": False, "source": "llama_cpp", "reason": exc.reason}
+            window = min(window, server_window)
+            return {"fits": count + reserve <= window, "source": "llama_cpp",
+                    "prompt_tokens": count, "reserved": reserve, "window": window}
+        if self.profile.context_admission.mode == "enforce":
+            return {"fits": True, "source": "dispatch_admission"}
+        # Conservative routing guard, not an exact tokenizer or a billing measurement.
+        size = len(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+        return {"fits": size + reserve <= window, "source": "profile_byte_guard",
+                "request_bytes": size, "reserved": reserve, "window": window}
+
     def _build_payload(
         self,
         messages: Sequence[ChatMessage],

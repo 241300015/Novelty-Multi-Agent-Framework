@@ -81,7 +81,7 @@ def setup(tmp_path, handler, *, paper=None, **limits):
         full_text='Background. ' * 900 + ' LATE-METHOD: event triggered scheduling.')
     workspace, ref = persist_workflow_input(paper, output_root=tmp_path, with_reading_reference=True)
     client = Client(handler)
-    agent = NoveltyPointExtractorAgent(client, harness_config=ExtractorHarnessConfig(enabled=True, **limits))
+    agent = NoveltyPointExtractorAgent(client, harness_config=ExtractorHarnessConfig(enabled=True, strategy="staged", **limits))
     digest = build_paper_digest(paper).model_copy(update={'paper_source': ref})
     return agent, client, digest, workspace
 
@@ -294,7 +294,7 @@ def test_review_budget_exhaustion_returns_only_approved_subset(tmp_path):
 def test_workflow_persists_controlled_trace_without_runtime(tmp_path):
     from novelty_agent_framework.workflows import NoveltyWorkflow
     workflow = NoveltyWorkflow.default(output_root=tmp_path)
-    workflow.point_extractor = NoveltyPointExtractorAgent(Client(baseline), harness_config={'enabled': True})
+    workflow.point_extractor = NoveltyPointExtractorAgent(Client(baseline), harness_config={'enabled': True, 'strategy': 'staged'})
     paper = PaperInput(paper_id='flow', title='Flow', full_text='A method')
     result = asyncio.run(workflow._extract_points({'paper': paper}))
     trace = json.loads((tmp_path / 'flow/point_extraction_trace.json').read_text())
@@ -314,7 +314,7 @@ def test_default_harness_reaches_factory_and_prompt_snapshot(tmp_path):
     workflow = build_workflow(config, output_root=tmp_path)
     assert workflow.point_extractor.harness_config.enabled
     prompts = freeze_config(config)['selected_prompts']['point_extractor']
-    assert set(prompts) == {'generate', 'semantic_review', 'read', 'correct'}
+    assert set(prompts) == {'generate', 'semantic_review', 'read', 'correct', 'full_paper'}
     assert all(p['exists'] for p in prompts.values())
 
 

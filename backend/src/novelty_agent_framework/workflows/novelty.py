@@ -60,6 +60,7 @@ from ..agents import (
     DefaultEvidenceValidator,
     DemoCoordinator,
     DemoPointExtractor,
+    NoveltyPointExtractorAgent,
     DemoSearchPlanner,
     DemoTaskResearcher,
     build_paper_digest,
@@ -392,7 +393,9 @@ class NoveltyWorkflow:
 
         extraction_started = False
         try:
-            persisted_paper, _ = PaperReader(reference).load()
+            # The production Harness verifies the frozen snapshot itself before any model call.
+            persisted_paper = (state["paper"] if isinstance(self.point_extractor, NoveltyPointExtractorAgent)
+                               else PaperReader(reference).load()[0])
             digest = build_paper_digest(persisted_paper).model_copy(update={"paper_source": reference})
             try:
                 extraction_started = True
@@ -435,7 +438,7 @@ class NoveltyWorkflow:
         if trace and trace.get("scope_status") == "pending_coverage":
             issues.append(WorkflowIssue(
                 node="extract_points", code="point_coverage_unresolved",
-                message="候选通过模型审核不代表已独立验证整篇论文的贡献覆盖，提取范围仍待核查。",
+                message="生成查新点不代表已独立验证整篇论文的贡献覆盖，提取范围仍待核查。",
                 severity=IssueSeverity.WARNING,
             ))
         if missing_english:

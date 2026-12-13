@@ -344,10 +344,10 @@ class ReferenceStore:
             raise ValueError("raw materials must be opened by MaterialReader before evidence reading")
         if artifact.provenance.get("material_representation") == "parsed":
             from .material_store import MaterialStore
-            from .schemas.materials import MaterialReadRequest, MaterialRef
+            from .schemas.materials import ExtendedMaterialReadRequest, MaterialRef
             from .tools.material_reader import LocalMaterialReader
             ref = MaterialRef.model_validate(artifact.provenance["material_ref"])
-            result = LocalMaterialReader(MaterialStore(self)).read_sync(MaterialReadRequest(
+            result = LocalMaterialReader(MaterialStore(self)).read_sync(ExtendedMaterialReadRequest(
                 schema_version=1, request_id="legacy-read", run_id="legacy-reader",
                 parsed_ref=ref, char_start=char_start, max_chars=max_chars,
             ))

@@ -80,3 +80,20 @@ Reviewer 默认 `controlled_reading=true`，单卡使用 `support_prompt=reviewe
 输出材料支撑性，不输出点级 verdict/confidence。原 `prompt` 和 `controlled_reading=false` 的旧路径保留。
 原有步骤、工具、字符和时间预算继续生效；新路径的格式修复也计入 `max_steps`。
 流程、兼容范围与交接契约见 [架构与 Harness 契约](../docs/agent/architecture-and-harness.md)。
+
+## Reviewer 独立阅读与汇总预算
+
+默认分片在 `backend/src/novelty_agent_framework/config/agents/reviewer.example.json`，可通过 profile 的 `reviewer` 对象覆盖。两条 workflow 装配路径均独立读取 Reviewer 参数。Researcher 继续使用 `researcher.tools.reader`。
+
+| 参数 | 项目默认 | 含义 |
+| --- | --- | --- |
+| read_window_chars | 8000 | 受控阅读每页字符数，最大 32000，实际还受材料剩余长度和单卡剩余额度约束。Luna profile 暂用 16000。 |
+| max_total_read_chars / max_tool_calls / max_steps | 96000 / 12 / 14 | 每卡累计阅读字符、工具次数、模型轮次限额 |
+| summary_budget_mode | independent | 点级汇总调用独立计数。shared 恢复与单卡、报告共用 max_model_calls 的行为。未带此字段的历史配置分片按 shared 解析。 |
+| summary_max_calls | 6 | 单次汇总模型调用上限。开启运行记录并独立计数时，同一 run 内同一查新点的多轮汇总还共享该上限，含修复调用。 |
+| summary_max_rechecks / summary_max_recheck_chars | 2 / 32000 | 每次汇总最多复核两次，合计 32000 字符，不能截掉证据片段以塞进预算。 |
+| card_timeout_seconds / summary_timeout_seconds | 240 / 180 | 单卡与点级汇总的独立超时 |
+
+独立汇总不消耗 `project.runtime_debug.max_model_calls`，仍记入总调用量、Token、费用及 Web 付费账本。例：4 个点最多增加 24 次点级调用。报告预留和单卡调用限制保持原样。查看 `summary.json` 的 `synthesis_budget.independent_summary_calls`，或按 Trace 的 `independent_summary_point` 检查调用归属。
+
+`profiles/reviewer-study.json` 专用于冻结输入的阶段实验，88 次是该实验的剩余预算。A 至 G 的差异在 `profiles/reviewer-{a,b,c,d,e,f,g}.json`。详见 [分组复验](../docs/reviewer-budget-20261213.md)。

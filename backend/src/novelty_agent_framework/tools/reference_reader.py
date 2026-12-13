@@ -5,10 +5,12 @@ from __future__ import annotations
 import asyncio
 
 from ..persistence import ReferenceStore, reference_store_for_artifact_namespace
+from ..schemas.research_tools import REVIEWER_WINDOW_LIMIT
 from ..schemas import ArtifactNamespace, ReferenceReadRequest, ReferenceReadResult
 
 
 class ReferenceArtifactReaderTool:
+    window_limit = 16_000
     name = "reference_artifact_reader"
     description = "Read a bounded text passage from a saved References Artifact."
 
@@ -18,8 +20,8 @@ class ReferenceArtifactReaderTool:
         *,
         max_chars_per_read: int = 16_000,
     ) -> None:
-        if not 1 <= max_chars_per_read <= 16_000:
-            raise ValueError("max_chars_per_read must be in 1..16000")
+        if not 1 <= max_chars_per_read <= self.window_limit:
+            raise ValueError(f"max_chars_per_read must be in 1..{self.window_limit}")
         self.reference_store = reference_store or ReferenceStore()
         self.max_chars_per_read = max_chars_per_read
 
@@ -65,3 +67,7 @@ class ReferenceArtifactReaderTool:
         raise RuntimeError(
             "检测到正在运行的事件循环，请改用 await reader.ainvoke(...)"
         )
+
+
+class ReviewerArtifactReader(ReferenceArtifactReaderTool):
+    window_limit = REVIEWER_WINDOW_LIMIT

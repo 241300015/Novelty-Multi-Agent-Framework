@@ -85,6 +85,19 @@ _SENSITIVE_URL_VALUE = re.compile(
 )
 _URL_USERINFO = re.compile(r"(?i)(https?://)[^/@\s]+:[^/@\s]+@")
 
+_summary_scope = contextvars.ContextVar("reviewer_summary_scope", default=None)
+
+
+@contextmanager
+def reviewer_summary_budget(point_id: str, limit: int | None):
+    """Charge only this point's synthesis, including repairs, to its own pool."""
+    token = _summary_scope.set((point_id, limit) if limit is not None else None)
+    try:
+        yield
+    finally:
+        _summary_scope.reset(token)
+
+
 _current_run: contextvars.ContextVar[RuntimeArtifactManager | None] = (
     contextvars.ContextVar("novelty_runtime_artifact_manager", default=None)
 )
@@ -201,6 +214,7 @@ class RuntimeArtifactManager:
         self._lock = threading.RLock()
         self._stage_counter = 0
         self._tool_counter = 0
+        self._summary_calls: dict[str, int] = {}
         self._llm_call_counter = 0
         self._reserved_synthesis_calls = 0
         self._synthesis_reserve_denials: dict[str, int] = {}
@@ -556,7 +570,7 @@ class RuntimeArtifactManager:
 
     def remaining_report_calls(self) -> int:
         with self._lock:
-            return max(0, self.config.max_model_calls - self._llm_call_counter)
+            return max(0, self.config.max_model_calls - self._llm_call_counter + sum(self._summary_calls.values()))
 
     def synthesis_reserve_reached(self) -> bool:
         with self._lock:
@@ -573,7 +587,13 @@ class RuntimeArtifactManager:
         if call_id and call_id in self._llm_call_paths:
             return
         stage = _current_stage.get() or "unknown"
-        if stage != "synthesize_report" and self.synthesis_reserve_reached():
+        scope = _summary_scope.get()
+        if scope is not None:
+            point_id, limit = scope
+            if self._summary_calls.get(point_id, 0) < limit:
+                return
+            reason = "reviewer_summary_call_budget_exhausted"
+        elif stage != "synthesize_report" and self.synthesis_reserve_reached():
             self._synthesis_reserve_denials[stage] = self._synthesis_reserve_denials.get(stage, 0) + 1
             reason = "synthesis_call_reserve_reached"
         elif not self.remaining_report_calls():
@@ -664,6 +684,8 @@ class RuntimeArtifactManager:
             path = self._llm_call_paths.get(call_key)
             if path is None:
                 self._llm_call_counter += 1
+                if scope := _summary_scope.get():
+                    self._summary_calls[scope[0]] = self._summary_calls.get(scope[0], 0) + 1
                 path = self.run_dir / "llm_calls" / (
                     f"{self._llm_call_counter:04d}_{_safe_segment(event.alias)}.json"
                 )
@@ -671,6 +693,8 @@ class RuntimeArtifactManager:
             call_id = f"llm_{int(path.name.split('_', 1)[0]):04d}"
             record = {
                 "llm_call_id": call_id,
+                "independent_summary_point": (existing or {}).get("independent_summary_point")
+                    if existing else (_summary_scope.get() or (None,))[0],
                 "client_call_id": call_key,
                 "run_id": self.run_id,
                 "stage_name": _current_stage.get(),
@@ -749,7 +773,7 @@ class RuntimeArtifactManager:
                 if existing is None:
                     self._emit(record["parent_stage_id"], "model.request", {
                         k: record[k] for k in (
-                            "llm_call_id", "client_call_id", "stage_name", "scope",
+                            "llm_call_id", "client_call_id", "stage_name", "scope", "independent_summary_point",
                             "model", "alias", "provider", "started_at", "message_count",
                             "request_payload", "request_options",
                         )
@@ -1329,6 +1353,7 @@ class RuntimeArtifactManager:
             "llm_usage": _summarize_llm_usage(self._llm_call_records),
             "synthesis_budget": {
                 "max_model_calls": self.config.max_model_calls,
+                "independent_summary_calls": dict(self._summary_calls),
                 "reserved_synthesis_calls": self._reserved_synthesis_calls,
                 "remaining_model_calls": self.remaining_report_calls(),
                 "denied_starts_by_stage": dict(self._synthesis_reserve_denials),

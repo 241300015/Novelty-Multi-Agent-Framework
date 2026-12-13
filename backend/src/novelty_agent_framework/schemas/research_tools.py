@@ -7,6 +7,7 @@ from typing import Annotated, TypeAlias
 
 from pydantic import ConfigDict, Field, StringConstraints, field_validator, model_validator
 
+from .materials import REVIEWER_WINDOW_LIMIT
 from .failures import FailureCode, FailureEvent
 from .domain import EvidenceCard, StrictModel
 from .references import (
@@ -134,6 +135,10 @@ class ReferenceReadRequest(StrictModel):
     artifact_id: NonEmptyStr
     char_start: int = Field(default=0, ge=0)
     max_chars: int = Field(default=8_000, ge=1, le=16_000)
+
+
+class ReviewerReadRequest(ReferenceReadRequest):
+    max_chars: int = Field(default=8_000, ge=1, le=REVIEWER_WINDOW_LIMIT)
 
 
 class ReferenceReadResult(StrictModel):

@@ -83,3 +83,8 @@ python scripts/reader_failure_diagnostics.py outputs/<paper_id>
 # 5. Local llama.cpp synthetic probe (text, image, JSON, tool calling, 64K ctx)
 python3 deploy/llama-cpp/probe.py DEV-9B --base-url http://127.0.0.1:8000/v1
 ```
+
+### Reviewer budget isolation
+
+- Both workflow factories resolve `reviewer.read_window_chars` independently of Researcher. The checked-in agent fragment uses 8,000 characters and the Luna profile uses 16,000. The Reviewer-only reader supports up to 32,000.
+- `reviewer.summary_budget_mode=independent` gives each point its own `summary_max_calls` allowance for the two-stage summary, including repairs. Shared mode restores the ordinary model-call cap. Independent calls still count toward monetary reservations and total usage. With runtime recording enabled the same point shares its allowance across rounds within a run. Report reserve and card guards still apply. See [configuration](../../config/README.md).

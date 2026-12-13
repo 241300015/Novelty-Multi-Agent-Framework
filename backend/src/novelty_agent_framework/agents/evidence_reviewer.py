@@ -203,6 +203,7 @@ class EvidenceReviewerConfig:
     card_timeout_seconds: float = 240.0
     summary_timeout_seconds: float = 180.0
     summary_input_date: str | None = None
+    summary_budget_mode: str = "shared"
     summary_max_calls: int = 6
     summary_max_rechecks: int = 2
     summary_max_recheck_chars: int = 32_000
@@ -216,6 +217,8 @@ class EvidenceReviewerConfig:
             raise ValueError("reviewer harness budgets must be positive")
         if min(self.card_timeout_seconds, self.summary_timeout_seconds) <= 0:
             raise ValueError("reviewer timeouts must be positive")
+        if self.summary_budget_mode not in {"shared", "independent"}:
+            raise ValueError("unsupported summary_budget_mode")
         if min(self.summary_max_calls, self.summary_max_rechecks, self.summary_max_recheck_chars) < 1:
             raise ValueError("summary verification budgets must be positive")
         if not self.prompt_name.strip():

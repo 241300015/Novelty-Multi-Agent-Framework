@@ -35,6 +35,7 @@ from novelty_agent_framework.core.runtime_artifacts import (
     RuntimeDebugConfig,
     RuntimeArtifactManager,
     current_runtime_artifacts,
+    reviewer_summary_budget,
     provider_request_budget_task,
 )
 from novelty_agent_framework.persistence import (
@@ -908,8 +909,12 @@ class NoveltyWorkflow:
                                 summary_row.update(reused=True, reason_code="unchanged_gate_a_point_review",
                                     source_round=prior_point.get("source_round", prior_point.get("round")))
                                 return previous
+                        cfg = getattr(self.services.reviewer, "config", None)
+                        limit = (cfg.summary_max_calls
+                                 if getattr(cfg, "summary_budget_mode", "shared") == "independent"
+                                 else None)
                         async with semaphore:
-                            if _synthesis_reserve_reached():
+                            if limit is None and _synthesis_reserve_reached():
                                 summary_row["reason_code"] = SYNTHESIS_RESERVE_STOP
                                 # A completed summary's recorded adoption scope is
                                 # still valid when every adopted card can be reused.
@@ -927,15 +932,16 @@ class NoveltyWorkflow:
                                                                   incomplete_reason="budget_exhausted")
                             if all(row["status"] == "failed" for row in rows):
                                 return _insufficient_point_review(point.point_id, "全部单卡评审执行失败。")
-                            save_summary = getattr(self.services.reviewer, "summarize_with_checkpoint", None)
-                            if callable(save_summary):
-                                attempt = await _resolve(save_summary(request, rows, output_root=self.output_root,
-                                    run_id=state.get("run_id", "untracked")))
-                                review = attempt.review
-                                summary_attempts.append({"point_id":point.point_id,
-                                    **attempt.model_dump(mode="json")})
-                            else:
-                                review = await _resolve(self.services.reviewer.summarize_reviews(request, rows))
+                            with reviewer_summary_budget(point.point_id, limit):
+                                save_summary = getattr(self.services.reviewer, "summarize_with_checkpoint", None)
+                                if callable(save_summary):
+                                    attempt = await _resolve(save_summary(request, rows, output_root=self.output_root,
+                                        run_id=state.get("run_id", "untracked")))
+                                    review = attempt.review
+                                    summary_attempts.append({"point_id":point.point_id,
+                                        **attempt.model_dump(mode="json")})
+                                else:
+                                    review = await _resolve(self.services.reviewer.summarize_reviews(request, rows))
                     else:
                         async with semaphore:
                             if _synthesis_reserve_reached():

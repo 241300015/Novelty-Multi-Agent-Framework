@@ -63,4 +63,3 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("traces", type=Path)
     print(json.dumps(profile(parser.parse_args().traces), ensure_ascii=False, indent=2))
-

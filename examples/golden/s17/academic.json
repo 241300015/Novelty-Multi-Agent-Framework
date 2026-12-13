@@ -1,0 +1,128 @@
+{
+  "version": "S17-academic-0.4",
+  "by_point": {
+    "NP-1": [
+      "1809.04281",
+      "2107.02192",
+      "2107.05768"
+    ],
+    "NP-2": [
+      "2110.05020",
+      "2209.00182",
+      "2111.04093"
+    ]
+  },
+  "cited": {
+    "2107.02192": [
+      69,
+      "[78]ZHUC,PINGW,XIAOC,etal.Long-ShortTransformer:EfficientTransformersforLanguageandVision"
+    ],
+    "2110.05020": [
+      69,
+      "[83]ZOUY,ZOUP,ZHAOY,etal.MELONS:generatingmelodywithlong-termstructureusingtransformersandstructuregraph"
+    ]
+  },
+  "guards": [
+    [
+      "NP-1",
+      36,
+      "它自己及之前的token",
+      "不得读取当前小节的未来位置"
+    ],
+    [
+      "NP-2",
+      37,
+      "音高、时长和开始位置均相同",
+      "音符三元组集合按交并比比较"
+    ],
+    [
+      "NP-2",
+      38,
+      "默认在旋律轨上计算相似度分布",
+      "默认设置可改，偏移单位为小节"
+    ],
+    [
+      "NP-2",
+      53,
+      "直接使用最近的8个小节",
+      "最近八小节是消融组"
+    ]
+  ],
+  "cards": [
+    {
+      "card": "E1",
+      "version": "2107.02192v3",
+      "quote_checks": [
+        "dynamic projection",
+        "fine-grained local correlations"
+      ],
+      "limit": "比较远近双通道，不能据此认定逐小节分流"
+    },
+    {
+      "card": "E2",
+      "version": "2205.08579v2",
+      "quote_checks": [
+        "multi-scale",
+        "section-level contexts"
+      ],
+      "limit": "比较音乐层次，不能把段落等同于小节"
+    },
+    {
+      "card": "E3",
+      "version": "2110.05020v3",
+      "quote_checks": [
+        "eight types of bar-level relations",
+        "structure conditional melody generation"
+      ],
+      "limit": "比较小节图，不能推出按间隔预选可见位置"
+    },
+    {
+      "card": "E4",
+      "version": "2209.00182v1",
+      "quote_checks": [
+        "two popular music datasets",
+        "cross-entropy"
+      ],
+      "limit": "比较语料重复统计，区分曲目位置与小节间隔"
+    },
+    {
+      "card": "E5",
+      "version": "2111.04093v2",
+      "quote_checks": [
+        "theme-based conditioning",
+        "multiple times"
+      ],
+      "limit": "仅观察效果，不能推出注意力策略"
+    }
+  ],
+  "challenges": [
+    {
+      "version": "2207.06983v1",
+      "page": 5,
+      "point": "NP-2",
+      "observed": "训练后按拍差观测注意力权重",
+      "not_established": "用训练语料的小节间隔预选可见范围"
+    },
+    {
+      "version": "2008.12710v3",
+      "page": 8,
+      "point": "NP-2",
+      "observed": "按滞后量平均片段自相似度",
+      "not_established": "用跨曲目小节统计控制生成时细节读取"
+    },
+    {
+      "version": "1911.04070v1",
+      "page": 4,
+      "point": "NP-1",
+      "observed": "按二分树聚合远处跨度信息",
+      "not_established": "按音乐结构保留非连续小节的逐 token 信息"
+    },
+    {
+      "version": "2107.05768v2",
+      "page": 4,
+      "point": "NP-1",
+      "observed": "直接注意力与其余分区的分解计算",
+      "not_established": "按小节汇总并按结构选择细粒度位置"
+    }
+  ]
+}

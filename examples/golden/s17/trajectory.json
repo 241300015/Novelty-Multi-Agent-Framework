@@ -1,0 +1,155 @@
+{
+  "version": "S17-flow-0.4",
+  "paper_id": "S17-MG19333vrw",
+  "title": "面向长序列和音乐结构建模的生成模型研究",
+  "page_checks": {
+    "34": "在它后面插入一个总结token",
+    "36": "以及其他小节的总结信息",
+    "37": "间隔为t的小节对的平均相似度",
+    "40": "往前数第1、2、4、8、12、16、24、32个小节"
+  },
+  "pool": "replay.json#/plans/reference",
+  "expected_unique": 42,
+  "readings": [
+    {
+      "card_id": "E1",
+      "novelty_point_id": "NP-1",
+      "task_id": "T-1",
+      "namespace": "references",
+      "arxiv_id": "2107.02192",
+      "role": "core",
+      "pdf_page": 4,
+      "quote": "long-range attention with dynamic projection",
+      "main_contribution": "以动态投影建模远程关联，以短程注意力捕获局部细节。",
+      "overlap": "两种通道保留不同粒度的信息。",
+      "difference": "远近分工不能证明按音乐结构保留非相邻小节的全部 token。"
+    },
+    {
+      "card_id": "E2",
+      "novelty_point_id": "NP-1",
+      "task_id": "T-1",
+      "namespace": "references",
+      "arxiv_id": "2205.08579",
+      "role": "core",
+      "pdf_page": 6,
+      "quote": "note-, chord-, and section-level contexts",
+      "main_contribution": "多尺度注意力学习音符、和弦和段落三个层次的上下文。",
+      "overlap": "音乐结构参与多尺度上下文组织。",
+      "difference": "多尺度上下文不能证明对未选历史小节仅访问逐小节摘要。"
+    },
+    {
+      "card_id": "E3",
+      "novelty_point_id": "NP-2",
+      "task_id": "T-1",
+      "namespace": "references",
+      "arxiv_id": "2110.05020",
+      "role": "core",
+      "pdf_page": 2,
+      "quote": "eight types of bar-level relations",
+      "main_contribution": "以八类小节关系建立结构图，先生成结构，再以结构为条件生成旋律。",
+      "overlap": "显式的小节关系影响生成。",
+      "difference": "生成结构图与按训练集间隔分布预选注意力偏移是不同操作。"
+    },
+    {
+      "card_id": "E4",
+      "novelty_point_id": "NP-2",
+      "task_id": "T-1",
+      "namespace": "references",
+      "arxiv_id": "2209.00182",
+      "role": "core",
+      "pdf_page": 3,
+      "quote": "repetition is not random",
+      "main_contribution": "分析两个流行音乐数据集，用交叉熵揭示重复在曲目进程中的非随机趋势。",
+      "overlap": "通过语料统计揭示重复规律。",
+      "difference": "沿曲目位置观察重复趋势，不能证明按小节间隔聚合音符集合相似度或据此分配注意力。"
+    },
+    {
+      "card_id": "E5",
+      "novelty_point_id": "NP-2",
+      "task_id": "T-1",
+      "namespace": "references",
+      "arxiv_id": "2111.04093",
+      "role": "context",
+      "pdf_page": 6,
+      "quote": "theme-based conditioning",
+      "main_contribution": "训练模型将条件序列作为主题材料，在生成结果中多次再现。",
+      "overlap": "均希望生成重复结构。",
+      "difference": "主题条件不等同于由语料确定历史小节偏移。仅作效果对照。"
+    }
+  ],
+  "judgments": [
+    {
+      "novelty_point_id": "NP-1",
+      "core": [
+        "E1",
+        "E2"
+      ],
+      "context": [],
+      "review_status": "insufficient_evidence",
+      "verdict": null,
+      "incomplete_reason": "semantic_evidence",
+      "summary": "已有远近双通道及音乐多尺度建模先例。所核材料未在同一方法中证实逐小节汇总、相关历史全量读取和其余历史仅看摘要的组合。"
+    },
+    {
+      "novelty_point_id": "NP-2",
+      "core": [
+        "E3",
+        "E4"
+      ],
+      "context": [
+        "E5"
+      ],
+      "review_status": "insufficient_evidence",
+      "verdict": null,
+      "incomplete_reason": "semantic_evidence",
+      "summary": "已有小节关系控制生成和重复规律分析。现有材料未将按间隔统计、预选偏移、控制逐 token 可见范围连成单篇证据链。"
+    }
+  ],
+  "rubric": [
+    {
+      "stage": "paper",
+      "accept": "PDF 指纹、题名及样本 ID 对应，截止日标明为代理口径",
+      "reject": "换论文或将遮盖日期当作已知"
+    },
+    {
+      "stage": "parsed",
+      "accept": "四个页内定位均能回到原文，公式 3-5 保留因果限制",
+      "reject": "漏页、把未来 token 纳入当前可见范围"
+    },
+    {
+      "stage": "points",
+      "accept": "按 case.json 六项 required 分别记满足、缺失、矛盾，允许合并或拆分。另查因果前缀、音符集合定义与间隔单位，见 academic.md",
+      "reject": "触发 trap 或倒置因果"
+    },
+    {
+      "stage": "plans",
+      "accept": "按 academic.md 分开评检索对象、区分问题和实际可执行性，允许不同路径",
+      "reject": "把标准字符串或命中篇数当成策略正确性的充分条件"
+    },
+    {
+      "stage": "candidates",
+      "accept": "固定快照和预算，报告去重规模、逐 ID 命中及多轮 Jaccard",
+      "reject": "双空作高分或把采纳率当召回率"
+    },
+    {
+      "stage": "core",
+      "accept": "逐点记录机制、领域或统计对照及取舍理由，新增等效近邻单列",
+      "reject": "把效果近似直接作为机制先例"
+    },
+    {
+      "stage": "cards",
+      "accept": "来源、原文、位置、重合与差异逐项可查",
+      "reject": "引文不支持主张或跨点错绑"
+    },
+    {
+      "stage": "judgments",
+      "accept": "同一文献逐项检验，证据不足保留未知",
+      "reject": "用多篇拼出单篇先例，或把未找到解释为首创"
+    },
+    {
+      "stage": "report",
+      "accept": "报告可回溯两点、五卡、检索范围和限制，允许改写",
+      "reject": "扩大结论或把回放写成线上实测"
+    }
+  ]
+}

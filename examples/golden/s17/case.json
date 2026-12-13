@@ -1,0 +1,161 @@
+{
+  "version": "S17-0.1",
+  "paper": "../../paper-samples/MG19333vrw.pdf",
+  "sha256": "82580951dfddb8e0fd815f8f3c573828a8ca8ff0dfee63219cb7606116a0b04c",
+  "cutoff_exclusive": "2022-10-19",
+  "exclude": [
+    "2210.10349"
+  ],
+  "k": 8,
+  "anchors": {
+    "1809.04281": "音乐长序列与相对注意力",
+    "2107.02192": "局部细节与压缩远程信息",
+    "2107.05768": "分组近似与完整感受野",
+    "2110.05020": "小节关系与结构控制",
+    "2209.00182": "重复结构的语料统计",
+    "2111.04093": "主题重复生成"
+  },
+  "points": [
+    {
+      "claim": "逐小节汇总后，保留结构相关历史小节的完整 token 与当前小节因果前缀，其余历史小节仅通过摘要进入注意力。",
+      "pdf_pages": [
+        34,
+        35,
+        36
+      ],
+      "required": [
+        "按小节总结",
+        "结构相关历史小节保留逐 token 细节",
+        "其余历史小节只看总结"
+      ],
+      "trap": "只按远近分流或直接丢弃非相关历史",
+      "routes": [
+        {
+          "level": "direct_precedent",
+          "purpose": "Find music sequence generators using attention.",
+          "verify_on_read": "Which past events remain directly visible?",
+          "concepts": [
+            [
+              "music generation",
+              "symbolic music",
+              "music transformer"
+            ],
+            [
+              "attention",
+              "self-attention"
+            ]
+          ]
+        },
+        {
+          "level": "similar_mechanism",
+          "purpose": "Find compressed distant context paired with local detail.",
+          "verify_on_read": "How does the method compress or select distant tokens?",
+          "concepts": [
+            [
+              "long-range attention",
+              "global-local attention",
+              "local attention"
+            ],
+            [
+              "projection",
+              "compression",
+              "global tokens"
+            ]
+          ]
+        },
+        {
+          "level": "similar_effect",
+          "purpose": "Find efficient attention with broad receptive fields.",
+          "verify_on_read": "Is global context preserved or discarded?",
+          "concepts": [
+            [
+              "full attention",
+              "self-attention"
+            ],
+            [
+              "sparse computation",
+              "structured factorization",
+              "linear complexity"
+            ]
+          ]
+        }
+      ],
+      "id": "NP-1"
+    },
+    {
+      "claim": "通过语料中按间隔聚合的小节相似度统计，预选重复结构对应的历史偏移，决定细粒度读取范围。",
+      "pdf_pages": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "required": [
+        "按小节间隔聚合语料相似度",
+        "据此预选相对间隔",
+        "间隔控制细粒度可见范围"
+      ],
+      "trap": "推理时对每首歌动态检索最相似的八个小节",
+      "default_offsets": [
+        1,
+        2,
+        4,
+        8,
+        12,
+        16,
+        24,
+        32
+      ],
+      "routes": [
+        {
+          "level": "direct_precedent",
+          "purpose": "Find explicit bar relations used to generate music.",
+          "verify_on_read": "Are relations learned, provided or fixed by statistics?",
+          "concepts": [
+            [
+              "melody generation",
+              "music generation"
+            ],
+            [
+              "bar-level",
+              "structure graph",
+              "structural information"
+            ]
+          ]
+        },
+        {
+          "level": "similar_mechanism",
+          "purpose": "Find measurements of repetition over music collections.",
+          "verify_on_read": "Are repetitions measured by lag and used to route attention?",
+          "concepts": [
+            [
+              "music",
+              "melody"
+            ],
+            [
+              "repetition",
+              "self-similarity"
+            ]
+          ]
+        },
+        {
+          "level": "similar_effect",
+          "purpose": "Find generation methods producing repeated themes.",
+          "verify_on_read": "Does recurrence require an external theme?",
+          "concepts": [
+            [
+              "music generation",
+              "melody generation"
+            ],
+            [
+              "theme",
+              "long-term structure",
+              "long-range coherence"
+            ]
+          ]
+        }
+      ],
+      "id": "NP-2"
+    }
+  ]
+}

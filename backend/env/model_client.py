@@ -343,6 +343,13 @@ class OpenAICompatibleChatClient:
         self._token_counter = token_counter
         self._context_measurement_mismatch: dict[str, Any] | None = None
 
+    @property
+    def supports_structured_response(self) -> bool:
+        """Nested response_format support does not enable top-level extra_body keys."""
+        profile = self.profile
+        return ("json_schema" in profile.supported_params
+                or is_luna_chat(profile.base_url, profile.model))
+
     def complete(
         self,
         messages: Sequence[ChatMessage],

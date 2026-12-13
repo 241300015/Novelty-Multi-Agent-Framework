@@ -166,3 +166,19 @@ def test_astra_low_preserves_menu_and_uses_no_explicit_breakpoints():
     assert payload["response_format"]["json_schema"]["schema"]["properties"]["option_id"]["enum"] == ["a"]
     other = client("http://localhost:8000/v1", "gpt-6.3-astra")._build_payload([], ModelCallOptions())
     assert other["max_tokens"] == 2048
+
+
+def test_luna_profile_enables_planner_schema_without_top_level_report_schema():
+    from pathlib import Path
+    from novelty_agent_framework.config import load_application_config
+
+    config = load_application_config(profile_path=Path("config/profiles/openai-gpt6-luna.json"), environ={})
+    profile = config.models[config.search_planner.model.alias]
+    chat = OpenAICompatibleChatClient(ModelProfile(
+        alias="luna", model=profile.model, base_url=str(profile.base_url),
+        supported_params=frozenset(profile.supported_params)))
+    assert chat.supports_structured_response
+    report = chat._build_payload([], ModelCallOptions(
+        response_format={"type": "json_object"}, extra_body={"json_schema": {"type": "object"}}))
+    assert "json_schema" not in report
+    assert report["response_format"] == {"type": "json_object"}

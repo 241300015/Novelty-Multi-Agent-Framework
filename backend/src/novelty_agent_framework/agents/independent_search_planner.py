@@ -64,8 +64,7 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
         try:
             client = self._client()
             options = self._call_options("")
-            profile = getattr(client, "profile", None)
-            structured = ("json_schema" in getattr(profile, "supported_params", ())
+            structured = (getattr(client, "supports_structured_response", False) is True
                           and (options.response_format or {}).get("type") in {None, "json_object"})
             schema = self._ordered_route_schema() if structured else self.draft_schema.model_json_schema()
             rendered = prompts.render(

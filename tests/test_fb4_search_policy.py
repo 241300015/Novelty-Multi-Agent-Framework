@@ -187,14 +187,12 @@ def test_fb4_keeps_k8_with_cross_route_deduplication(tmp_path):
 
 
 def test_fb4_advertised_schema_uses_the_same_nested_contract_in_one_call():
-    from types import SimpleNamespace
-
     config = load_application_config(environ={})
     planner = build_search_planner(legacy_shape(config), None, None)
     rows = fb4_payload()["routes"]
     slots = {row.pop("level"): row for row in rows}
     client = PlannerClient(json.dumps(slots))
-    client.profile = SimpleNamespace(supported_params={"json_schema"})
+    client.supports_structured_response = True
     planner.model_client = client
     plan = planner.plan(POINT, TASK)
     (_, options), = client.calls

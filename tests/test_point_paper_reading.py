@@ -80,7 +80,7 @@ class Model:
         elif ctx['phase']=='generate':
             assert 'LATE-OMEGA' in ctx['reads'][0]['text']
             output={'option_id':ctx['option_id'],'points':[{'claim':'LATE-OMEGA scheduling',
-                'technical_features':['scheduling'],'source_locations':[location]}]}
+                'technical_features':['scheduling'],'source_locations':[ctx['reads'][0]['source_location']]}]}
         elif ctx['phase']=='post_generation_reading':
             option=next(o for o in ctx['options'] if o['kind']=='continue_review')
             output={'option_ids':[option['option_id']],'reason':'The only explicit method is already read; proceed to coverage review.'}
@@ -127,14 +127,18 @@ class TailClient:
         self.calls.append(text)
         ctx, _ = json.JSONDecoder().raw_decode(text[text.index('{'):])
         if ctx['phase'] == 'reading_scope':
-            assert ctx['digest']['paper_source']
+            assert 'paper_source' not in ctx['digest']
             assert any(row['segment_id'] == self.segment for row in ctx['content_list'])
             option = next(o for o in ctx['options'] if o.get('segment_id') == self.segment)
             data = {'option_ids':[option['option_id']], 'reason':'Read the late contribution.'}
         elif ctx['phase'] == 'generate':
-            assert 'LATE-OMEGA' in ctx['reads'][0]['text'] and self.location in text
+            assert 'LATE-OMEGA' in ctx['reads'][0]['text'] and self.location not in text
+            handle = ctx['reads'][0]['source_location']
+            assert handle.startswith('S')
+            items = options.response_format['json_schema']['schema']['properties']['points']['items']
+            assert handle in items['properties']['source_locations']['items']['enum']
             data = {'option_id':ctx['option_id'], 'points':[{'claim':'LATE-OMEGA mechanism',
-                'technical_features':['event scheduling'], 'source_locations':[self.location]}]}
+                'technical_features':['event scheduling'], 'source_locations':[handle]}]}
         elif ctx['phase'] == 'post_generation_reading':
             option = next(o for o in ctx['options'] if o['kind'] == 'continue_review')
             data = {'option_ids':[option['option_id']], 'reason':'Review the read contribution.'}
@@ -318,7 +322,9 @@ def test_scope_gate_delivers_selected_reads_before_generation(tmp_path, scope, u
             return read(ctx, all=scope == 'full')
         if ctx['phase'] == 'generate':
             expected = reader.load()[1]['segments'] if scope == 'full' else [reader.load()[1]['segments'][-1]]
-            assert ctx['reads'] == [reader.read(r['segment_id']) for r in expected]
+            assert ctx['reads'] == [
+                {**reader.read(r['segment_id']), 'source_location': f'S{i}'}
+                for i, r in enumerate(expected, start=1 + len(ctx['metadata']))]
         return baseline(ctx)
     agent = NoveltyPointExtractorAgent(Client(handler), prompts=(
         PromptLibrary(Path('backend/src/novelty_agent_framework/prompts')) if use_prompts else None))

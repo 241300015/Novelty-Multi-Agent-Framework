@@ -134,7 +134,7 @@ def test_complete_digest_reaches_model_and_trace_including_correction(tmp_path):
     assert '后段独立调度机制' in before['full_text_excerpt']
     assert len(before['full_text_excerpt']) > 2000
     for context, record in zip(client.calls, agent.last_trace['calls'], strict=True):
-        assert context['digest'] == before
+        assert context['digest'] == digest.model_dump(mode='json', exclude={'paper_source'})
         assert record['input']['digest'] == before
     assert digest.model_dump(mode='json') == before
     assert agent.last_trace['budgets']['reader_attempts'] == 1
@@ -698,3 +698,32 @@ def test_recheck_request_never_self_approves_missing_contribution(tmp_path):
     assert agent.extract(digest, previous_brief=None, attempt=1)
     assert agent.last_trace['execution_status'] == 'partial'
     assert agent.last_trace['semantic_review_passed'] is False
+
+
+def test_source_handles_are_stable_and_only_resolve_issued_values(tmp_path):
+    first = True
+
+    def handler(ctx):
+        nonlocal first
+        assert 'paper:' not in json.dumps(ctx)
+        assert ctx['metadata'][0]['source_location'] == 'S1'
+        response = baseline(ctx)
+        if ctx['phase'] == 'generate':
+            assert ctx['reads'][0]['source_location'] == 'S2'
+            if first:
+                first = False
+                response['points'][0]['source_locations'] = ['S3']
+            else:
+                response['points'][0]['source_locations'] = ['S1', 'S2']
+        if ctx['phase'] == 'semantic_review':
+            assert ctx['points'][0]['source_locations'] == ['S1', 'S2']
+        return response
+
+    agent, client, digest, _ = setup(tmp_path, handler)
+    result = agent.extract(digest, previous_brief=None, attempt=1)
+    assert agent.last_trace['events'][0]['code'] == 'model.output_reference'
+    assert result[0].source_locations == [
+        f'paper:{digest.paper_source.run_id}:{digest.paper_source.sha256}:abstract',
+        agent.last_trace['reading']['reads'][0]['source_location']]
+    assert agent.last_trace['versions'][0]['points'][0]['source_locations'] == result[0].source_locations
+    assert agent.last_trace['calls'][-1]['source_handles']['S2'] == result[0].source_locations[1]

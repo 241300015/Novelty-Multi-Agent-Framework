@@ -107,6 +107,29 @@ def _digest(value: Any) -> str:
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
+def _map_sources(value, mapping):
+    """Translate citation fields only. Never rewrite evidence text or free-form prose."""
+    if isinstance(value, list):
+        return [_map_sources(item, mapping) for item in value]
+    if not isinstance(value, dict):
+        return value
+
+    def lookup(key):
+        if not isinstance(key, str) or key not in mapping:
+            raise ExtractorHarnessError(C.MODEL_OUTPUT_REFERENCE, "use only current source handles")
+        return mapping[key]
+
+    result = {}
+    for key, item in value.items():
+        if key == "source_location" and isinstance(item, str):
+            result[key] = lookup(item)
+        elif key == "source_locations" and isinstance(item, list):
+            result[key] = [lookup(location) for location in item]
+        else:
+            result[key] = _map_sources(item, mapping)
+    return result
+
+
 class ExtractorHarness:
     def __init__(self, client, *, config=None, prompts=None, model_options=None):
         self.client = client
@@ -132,7 +155,7 @@ class ExtractorHarness:
         self.trace["events"].append(row)
         return row
 
-    def _response_schema(self, role, context):
+    def _response_schema(self, role, context, *, source_ids=None):
         """Guide local decoding as well as validating after generation."""
         def obj(properties):
             return {"type": "object", "additionalProperties": False,
@@ -160,7 +183,7 @@ class ExtractorHarness:
             else:
                 schema["properties"]["read_requests"]["maxItems"] = 0
             for name in ("SemanticIssue", "MissingContribution", "CandidateComparison"):
-                schema["$defs"][name]["properties"]["source_locations"]["items"] = ids(self._sources())
+                schema["$defs"][name]["properties"]["source_locations"]["items"] = ids(self._sources() if source_ids is None else source_ids)
             # Make reading and adjudication mutually exclusive on the wire too.
             schema["anyOf"] = [
                 {"properties": {"read_requests": {"maxItems": 0},
@@ -176,7 +199,7 @@ class ExtractorHarness:
         if context["phase"] == "deduplicate":
             return obj({"option_id": ids(o["option_id"] for o in context["options"])})
         point = DraftPoint.model_json_schema()
-        point["properties"]["source_locations"]["items"] = ids(self._sources())
+        point["properties"]["source_locations"]["items"] = ids(self._sources() if source_ids is None else source_ids)
         if context["phase"] == "generate":
             return obj({"option_id": ids([context["option_id"]]),
                         "points": {"type": "array", "maxItems": 8, "items": point}})
@@ -185,6 +208,11 @@ class ExtractorHarness:
             "points": {"type": "array", "maxItems": 3, "items": point}})
         repair["properties"]["reason"] = {"type": "string", "minLength": 1}
         return obj({"repairs": {"type": "array", "minItems": 1, "items": repair}})
+
+    def _source_handles(self):
+        # Metadata is fixed; reads are appended in verified order, never renumbered.
+        return {f"S{i}": row["source_location"] for i, row in
+                enumerate([*self.metadata, *self.reads.values()], start=1)}
 
     def _request(self, role: str, context: dict, validate: Callable):
         """Retry invalid output once, under the owning role's independent quota."""
@@ -200,18 +228,21 @@ class ExtractorHarness:
             self.used[role] += 1
             payload = {**context, "digest": self.digest, "content_list": self.index["segments"],
                        "budget": {"used": dict(self.used), "limits": self.limits}}
-            prompt = self.prompts.render(prompt_name, context_json=json.dumps(payload, ensure_ascii=False))
+            handles = self._source_handles()
+            wire = _map_sources(payload, {full: short for short, full in handles.items()})
+            wire["digest"].pop("paper_source", None)
+            prompt = self.prompts.render(prompt_name, context_json=json.dumps(wire, ensure_ascii=False))
             system = with_chinese_explanations(prompt.system)
             record = {"role": role, "prompt_name": prompt_name, "prompt_version": prompt.version,
                       "candidate_version": self.version, "system_sha256": _digest(system),
-                      "input": payload, "output": None}
+                      "input": payload, "source_handles": handles, "output": None}
             self.trace["calls"].append(record)
             try:
                 response = self.client.complete(
                     [ChatMessage(role="system", content=system), ChatMessage(role="user", content=prompt.user)],
                     options=replace(self.model_options, response_format={"type": "json_schema", "json_schema": {
                         "name": f"extractor_{role}", "strict": True,
-                        "schema": self._response_schema(role, context)}}, tools=(), tool_choice="none"),
+                        "schema": self._response_schema(role, context, source_ids=handles)}}, tools=(), tool_choice="none"),
                 )
             except Exception as exc:
                 code = model_failure_code(exc)
@@ -225,7 +256,7 @@ class ExtractorHarness:
             try:
                 if response.tool_calls:
                     raise ExtractorHarnessError(C.HARNESS_NATIVE_CALL, "native tool calls are not authorized")
-                result = validate(json.loads(response.content))
+                result = validate(_map_sources(json.loads(response.content), handles))
                 record["validation_status"] = "passed"
                 if correction_record is not None:
                     correction_record["status"] = "verified"
@@ -511,7 +542,9 @@ class ExtractorHarness:
             return
         menu = self._repair_options(review)
         correction = self.prompts.render(self.config.correction_prompt,
-            context_json=json.dumps({"review": review.model_dump(mode="json"), "options": list(menu.values())}, ensure_ascii=False))
+            context_json=json.dumps(_map_sources(
+                {"review": review.model_dump(mode="json"), "options": list(menu.values())},
+                {full: short for short, full in self._source_handles().items()}), ensure_ascii=False))
         context = {**self._material_context(), "phase": "repair", "options": list(menu.values()),
                    "correction_procedure": correction.user, "point_schema": DraftPoint.model_json_schema()}
 
@@ -591,8 +624,7 @@ class ExtractorHarness:
                 self.read_char_limit = 2 * len(self.paper.full_text)
             if self.read_segment_limit is None:
                 self.read_segment_limit = 2 * len(self.index["segments"])
-            # Digest construction owns its content and size. Forward the full
-            # validated input to every role, including corrective calls.
+            # Retain the complete verified digest for audit; keep the snapshot path off the wire.
             self.digest = digest.model_dump(mode="json")
             self.identity = "x" + _digest(digest.paper_source.model_dump(mode="json"))[:8]
             prefix = f"paper:{digest.paper_source.run_id}:{digest.paper_source.sha256}:"

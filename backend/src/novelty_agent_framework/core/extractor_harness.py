@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Literal
 
-from pydantic import Field
+from pydantic import Field, ValidationError
 
 from backend.env import ChatMessage, ModelCallOptions, PromptLibrary
 from ..response_language import with_chinese_explanations
@@ -272,10 +272,15 @@ class ExtractorHarness:
                         correction_record.update(status="stopped", stop_reason="invalid_output_persisted")
                     raise ExtractorHarnessError(code, "invalid output persisted after one correction") from exc
                 seen.add(signature)
+                # Input excerpts in validation errors may contain already resolved citations.
+                feedback = str(exc)
+                if isinstance(exc, ValidationError):
+                    feedback = json.dumps(exc.errors(include_input=False, include_url=False,
+                                                     include_context=False), ensure_ascii=False)
                 procedure = self.prompts.render(self.config.correction_prompt,
-                    context_json=json.dumps({"failure": failure, "role": role}, ensure_ascii=False))
+                    context_json=json.dumps({"failure": {**failure, "message": feedback}, "role": role}, ensure_ascii=False))
                 context = {**context, "correction": {"procedure": procedure.user,
-                    "failed_output": response.content, "error": str(exc),
+                    "failed_output": response.content, "error": feedback,
                     "instruction": "Correct ONLY the current contract error. Keep the options and targets. MUST NOT perform a new action."}}
                 correction_record = {"kind": "legality", "role": role,
                     "failure": failure, "procedure_version": procedure.version, "status": "attempted"}

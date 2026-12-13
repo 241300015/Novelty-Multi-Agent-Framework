@@ -85,6 +85,7 @@ _SENSITIVE_URL_VALUE = re.compile(
 )
 _URL_USERINFO = re.compile(r"(?i)(https?://)[^/@\s]+:[^/@\s]+@")
 
+SYNTHESIS_RESERVE_STOP = "synthesis_call_reserve_reached"
 _summary_scope = contextvars.ContextVar("reviewer_summary_scope", default=None)
 
 
@@ -572,6 +573,14 @@ class RuntimeArtifactManager:
         with self._lock:
             return max(0, self.config.max_model_calls - self._llm_call_counter + sum(self._summary_calls.values()))
 
+    def remaining_summary_calls(self, maximum: int) -> int:
+        scope = _summary_scope.get()
+        if not self.config.enabled or scope is None:
+            return maximum
+        point_id, limit = scope
+        with self._lock:
+            return min(maximum, max(0, limit - self._summary_calls.get(point_id, 0)))
+
     def synthesis_reserve_reached(self) -> bool:
         with self._lock:
             return (self.config.enabled and self._reserved_synthesis_calls > 0
@@ -595,7 +604,7 @@ class RuntimeArtifactManager:
             reason = "reviewer_summary_call_budget_exhausted"
         elif stage != "synthesize_report" and self.synthesis_reserve_reached():
             self._synthesis_reserve_denials[stage] = self._synthesis_reserve_denials.get(stage, 0) + 1
-            reason = "synthesis_call_reserve_reached"
+            reason = SYNTHESIS_RESERVE_STOP
         elif not self.remaining_report_calls():
             reason = "model_call_budget_exhausted"
         else:

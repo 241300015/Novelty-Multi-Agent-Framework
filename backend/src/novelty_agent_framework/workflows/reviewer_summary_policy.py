@@ -40,7 +40,8 @@ class SummaryRecheckTool:
 class ReviewerSummaryPolicy:
     pending_instruction = "Point-level review is still in progress. Select ONLY a current option_id. MUST NOT supply or modify card judgments."
 
-    def __init__(self, request, choices, verification):
+    def __init__(self, request, choices, verification, *, max_calls=6):
+        self.max_calls = max_calls
         self.request, self.references, self.verification = request, choices, verification
         self.cards = {h["card_id"]: deepcopy(h) for h in choices.handoffs
                       if h["status"] == "completed" and h.get("review")}
@@ -84,10 +85,14 @@ class ReviewerSummaryPolicy:
                     "Then decide whether to adjudicate the Novelty Point or report insufficient evidence.")]
         if not self.active or conflict:
             actions = [("insufficient", None, "Finish with insufficient Evidence. Preserve existing judgments and limitations from conflicts")]
+        # Finish and draft need two calls. A recheck also needs its own disposition.
+        remaining = self.max_calls - len(self.decisions)
         for cid in self.active:
+            if remaining < 3:
+                break
             label = self.references.choice("c", cid)
             actions.append(("discard", cid, f"Discard this card judgment: {label}"))
-            if len(self.observations) >= self.verification.max_requests:
+            if remaining < 4 or len(self.observations) >= self.verification.max_requests:
                 continue
             review = CardJudgmentHandoff.model_validate(self.cards[cid]["review"])
             for wid, eid in work_only_evidence(review):

@@ -36,6 +36,7 @@ from novelty_agent_framework.core.runtime_artifacts import (
     RuntimeArtifactManager,
     current_runtime_artifacts,
     reviewer_summary_budget,
+    SYNTHESIS_RESERVE_STOP,
     provider_request_budget_task,
 )
 from novelty_agent_framework.persistence import (
@@ -97,7 +98,6 @@ from ..core.recovery_planning import (SUPPLEMENT_ACTIONS, recovery_attempts, dec
     validate_planning_result, validate_supplement_tasks, INITIAL_PLANNING, task_validation_error)
 from ..schemas.failures import RecoveryAction, RecoveryDecision, FailureCode, FailureScope, make_failure
 
-SYNTHESIS_RESERVE_STOP = "synthesis_call_reserve_reached"
 SYNTHESIS_RESERVE_REASON = "调研或评审的模型调用额度已用完，剩余额度用于生成报告。报告依据已完成核验的材料。"
 
 T = TypeVar("T")
@@ -933,7 +933,13 @@ class NoveltyWorkflow:
                                     return previous
                                 return _insufficient_point_review(point.point_id, SYNTHESIS_RESERVE_REASON,
                                                                   incomplete_reason="budget_exhausted")
+                            stopped = any(row.get("reason_code") == SYNTHESIS_RESERVE_STOP for row in rows)
+                            if stopped:
+                                summary_row["reason_code"] = SYNTHESIS_RESERVE_STOP
                             if all(row["status"] == "failed" for row in rows):
+                                if stopped:
+                                    return _insufficient_point_review(point.point_id, SYNTHESIS_RESERVE_REASON,
+                                                                      incomplete_reason="budget_exhausted")
                                 return _insufficient_point_review(point.point_id, "全部单卡评审执行失败。")
                             with reviewer_summary_budget(point.point_id, limit):
                                 save_summary = getattr(self.services.reviewer, "summarize_with_checkpoint", None)

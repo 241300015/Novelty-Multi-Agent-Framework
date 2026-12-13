@@ -162,9 +162,10 @@ def test_recheck_budget_hides_oversized_target_and_never_truncates():
     assert result.incomplete_reason == "semantic_evidence"
     assert "定向复核" not in client.calls[0][0][-1].content
     assert "SOURCE_" not in str(client.calls)
-    result, _ = run(WireClient(["/ F3", "Keep the original card judgment", "Use the remaining card judgments"]), summary_max_calls=2)
-    assert result.incomplete_reason == "budget_exhausted"
-    assert result.summary_harness_state["stage"] == "select_judgments"
+    result, client = run(summary_max_calls=2)
+    assert result.summary_harness_state["stage"] == "complete"
+    assert len(client.calls) == 2 and client.final_calls == 1
+    assert len(json.loads(client.calls[0][0][-1].content.split("\n")[1])) == 1
 
 
 @pytest.mark.parametrize("bad", ["early_final", "stale", "native", "extra_arguments"])
@@ -198,10 +199,10 @@ def test_unknown_empty_refs_and_old_cards_remain_unchanged():
     assert old.summary_harness_state == {}
 
 
-def test_failure_after_discard_preserves_choice_audit_and_next_invocation_starts_fresh():
-    result, _ = run(WireClient(["Discard this card judgment"]), summary_max_calls=1)
+def test_one_call_cannot_complete_summary_and_next_invocation_starts_fresh():
+    result, client = run(summary_max_calls=1)
     assert result.incomplete_reason == "budget_exhausted"
-    assert result.summary_harness_state["discarded_card_ids"] == ["C-1"]
+    assert not client.calls
     result, _ = run()
     assert result.summary_harness_state["adopted_card_ids"] == ["C-1"]
 
@@ -355,3 +356,22 @@ def test_work_recheck_then_withhold_feature_preserves_card_and_other_features():
     assert [row.feature_id for row in result.feature_comparisons] == ["F1", "F2"]
     assert [row[-1] for row in state["withheld_features"]] == ["F3"]
     assert case == before
+
+
+@pytest.mark.parametrize("all_stopped", [False, True])
+def test_reserve_stopped_cards_preserve_budget_cause(all_stopped):
+    case = two_cards()
+    for row in case[1][:2 if all_stopped else 1]:
+        row.pop("review")
+        row.update(status="failed", reason_code="synthesis_call_reserve_reached")
+    result, client = run(case=case)
+    assert result.incomplete_reason == "budget_exhausted"
+    assert len(client.calls) == (0 if all_stopped else 2)
+
+
+def test_discard_then_recheck_leaves_room_for_finish_and_draft():
+    client = WireClient(["Discard this card judgment", "/ F3", "Keep the original", "Use the remaining"])
+    result, _ = run(client, case=two_cards())
+    assert result.summary_harness_state["stage"] == "complete"
+    menu = json.loads(client.calls[3][0][-1].content.split("\n")[1])
+    assert not any("Recheck" in label for label in menu.values())

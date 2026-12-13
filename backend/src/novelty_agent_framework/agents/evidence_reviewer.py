@@ -48,7 +48,7 @@ from ..tools.researcher_registry import ResearcherToolRegistry
 from ..tools.reader import ReviewerReaderTool
 from ..schemas.domain import ReviewEvidence, ReviewerReadAudit, parse_card_review, ReviewerSupportReview
 from ..schemas.failures import FailureCode, FailureScope, FailureEvent, make_failure
-from ..core.runtime_artifacts import current_runtime_artifacts
+from ..core.runtime_artifacts import SYNTHESIS_RESERVE_STOP, current_runtime_artifacts
 from ..core.reviewer_summary import card_handoff, SummaryVerification
 from ..core.reviewer_choices import SummaryChoices, ReviewerSelectionError
 from ..schemas.reviewer_handoff import CardSummaryHandoff
@@ -464,8 +464,8 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
                   and row.get("review", {}).get("incomplete_reason") not in
                   {"technical_error", "budget_exhausted"}]
         if not usable:
-            causes = [row.get("review", {}).get("incomplete_reason") for row in card_reviews]
-            cause = "budget_exhausted" if causes and all(x == "budget_exhausted" for x in causes) else "technical_error"
+            causes = [_card_incomplete_reason(row) for row in card_reviews]
+            cause = "budget_exhausted" if "budget_exhausted" in causes else "technical_error"
             _record_review_event("summary_skipped", request, {
                 "reason": "all_card_reviews_incomplete", "card_causes": causes})
             return _insufficient_review(request.novelty_point.point_id,
@@ -478,7 +478,13 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
             choices = SummaryChoices(projected)
             verification = SummaryVerification(request, rows,
                 max_chars=self.config.summary_max_recheck_chars, max_requests=self.config.summary_max_rechecks)
-            policy = ReviewerSummaryPolicy(request, choices, verification)
+            runtime = current_runtime_artifacts()
+            maximum = self.config.summary_max_calls
+            if runtime is not None:
+                maximum = runtime.remaining_summary_calls(maximum)
+            if maximum < 2:
+                raise ToolCallBudgetExhausted("Reviewer needs a selection and a final draft")
+            policy = ReviewerSummaryPolicy(request, choices, verification, max_calls=maximum)
             user = json.dumps({
                 "today": _input_date or self.config.summary_input_date or datetime.now(timezone.utc).date().isoformat(),
                 "novelty_point": request.novelty_point.model_dump(mode="json"),
@@ -499,7 +505,7 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
                 "actual_model_input": user, "evidence_lineage": lineage,
                 "remaining_seconds": remaining, "transport_timeout_seconds": transport_timeout})
             client = _BudgetedClient(self._client(), _summary_remaining(deadline),
-                                     max_calls=self.config.summary_max_calls)
+                                     max_calls=maximum)
             registry = ResearcherToolRegistry([SummaryRecheckTool(verification, on_record=lambda record:
                 _record_review_event("summary_targeted_verification", request, record))])
             harness = ToolCallHarness(client, registry, config=ToolCallHarnessConfig(
@@ -526,7 +532,7 @@ class NoveltyEvidenceReviewer(EvidenceReviewer):
                 draft = policy.assemble(json.loads(_extract_json(raw_output)))
             review = NoveltyPointReview.model_validate(draft.model_dump(mode="json"))
             review = review.model_copy(update={"incomplete_reason":
-                _summary_incomplete_reason(rows) if review.status is ReviewStatus.INSUFFICIENT_EVIDENCE else None})
+                _summary_incomplete_reason(card_reviews) if review.status is ReviewStatus.INSUFFICIENT_EVIDENCE else None})
             phase = "reference"
             incremental = [ReviewEvidence.model_validate(item) for row in rows
                            for item in row.get("review_evidence", [])]
@@ -1183,11 +1189,16 @@ def _verify_summary_payload(rows: list[dict[str, Any]], user: str, *, choices=No
     return [dict(handle) for row in actual for handle in row["selected_evidence"]]
 
 
+def _card_incomplete_reason(row):
+    if row.get("reason_code") == SYNTHESIS_RESERVE_STOP:
+        return "budget_exhausted"
+    if row.get("status") == "failed":
+        return "technical_error"
+    return (row.get("review") or {}).get("incomplete_reason")
+
+
 def _summary_incomplete_reason(rows: list[dict[str, Any]]) -> str:
-    reasons = [row.get("review", {}).get("incomplete_reason")
-               for row in rows if row.get("status") == "completed"]
-    if any(row.get("status") == "failed" for row in rows):
-        reasons.append("technical_error")
+    reasons = [_card_incomplete_reason(row) for row in rows]
     for cause in ("budget_exhausted", "technical_error", "material_unavailable"):
         if cause in reasons:
             return cause

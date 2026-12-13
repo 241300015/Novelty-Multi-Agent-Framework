@@ -51,8 +51,8 @@ class SummaryRecheckTarget(StrictModel):
 
 class ReviewerSummaryNarrative(StrictModel):
     """Model-owned prose only; Harness supplies all card judgments and identities."""
+    verdict_reason: str = Field(min_length=1)
     status: ReviewStatus
     verdict: NoveltyVerdict | None = None
-    verdict_reason: str | None = None
     confidence: float | None = Field(default=None, ge=0, le=1)
     supplement_request: SupplementRequest | None = None

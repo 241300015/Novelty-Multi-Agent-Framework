@@ -28,7 +28,7 @@ def configure(service, mode):
 
 @pytest.mark.parametrize("name,fallback,version", [
     ("review_support", SUPPORT_INSTRUCTION, "6"),
-    ("summarize_reviews", _SUMMARY_FALLBACK, "6"),
+    ("summarize_reviews", _SUMMARY_FALLBACK, "7"),
 ])
 def test_versioned_prompt_and_no_library_fallback_have_identical_instructions(name, fallback, version):
     prompt = PromptLibrary(PROMPTS).render("reviewer/" + name)

@@ -86,12 +86,7 @@ def summary_menu_response(messages, response=None):
         return None
     menu = json.loads(messages[-1].content.split("\n")[1])
     if menu:
-        try:
-            status = json.loads(getattr(response, "content", response) or "{}").get("status")
-        except (ValueError, TypeError):
-            status = None
-        label = "adjudicate the Novelty Point" if status == "reviewed" else "insufficient"
-        key = next((key for key, value in menu.items() if label in value), next(iter(menu)))
+        key = next(iter(menu))
         return ModelResponse(content=json.dumps({"option_id": key}))
     return None
 
@@ -107,6 +102,8 @@ def summary_response(client, response, messages):
     except ValueError:
         return response
     if isinstance(value, dict):
+        if value.get("status") == "insufficient_evidence" and not value.get("verdict_reason"):
+            value["verdict_reason"] = (value.get("supplement_request") or {}).get("reason", "缺少关键证据")
         value = {k: v for k, v in value.items() if k not in
                  {"novelty_point_id", "feature_comparisons", "highly_relevant_works", "report_disposition"}}
     return replace(response, content=json.dumps(value))

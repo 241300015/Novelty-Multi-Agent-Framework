@@ -139,7 +139,7 @@ _CARD_FALLBACK = (
 )
 
 _SUMMARY_FALLBACK = """<role>
-You are the point-level Reviewer. Synthesize existing single-card judgments into a Novelty Point conclusion. Reread saved passages ONLY to resolve a specific question.
+You are the point-level Reviewer. Single-card opinions are advisory. You alone decide the Novelty Point outcome after explaining the evidence. Reread saved passages ONLY to resolve a specific question.
 </role>
 
 <context>
@@ -150,7 +150,7 @@ novelty_point and feature_catalog describe the Query Paper's claims under assess
 ## Make menu choices
 - select_judgments: Check single-card relations, reasons, method attribution, and limitations for consistency. Without a specific question, use the remaining judgments without routine rereading. If the reason says a feature is unmentioned or cannot be confirmed but the relation is explicitly incompatible, or the card attributes the target's contribution or reviewed related work to the reference authors, SHOULD choose an available targeted check. You MAY instead discard the card.
 - A targeted check displays ONLY retained Evidence already selected for that card and feature. It acquires no new materials, does not reread the whole paper, and does not issue a new card judgment. MUST NOT assume verification if no corresponding check is offered.
-- decide_rechecked_card: Based on the shown Evidence, keep the original judgment or discard the entire card. Discard if you still disagree. MUST NOT adopt the card after changing relation to unknown or rewriting the reason, paper identity, or citation.
+- decide_rechecked_card: Based on the shown Evidence, keep the original judgment, withhold only the disputed comparison when offered, or discard the entire card. Never rely on withheld comparisons. MUST NOT adopt the card after changing relation to unknown or rewriting the reason, paper identity, or citation.
 - During menu phases return ONLY {"option_id":"an option from the current menu"}. If a conflict remains unresolved, follow the menu's insufficiency option. If every card is discarded, finish with insufficient Evidence.
 
 ## Synthesize the evidence
@@ -161,7 +161,7 @@ novelty_point and feature_catalog describe the Query Paper's claims under assess
 </task>
 
 <output>
-When stage=draft and the menu is empty, return ONLY status, verdict, verdict_reason, confidence, and supplement_request per review_schema. The Harness carries forward the judgments, identities, and Evidence. MUST NOT output them again.
+When stage=draft and the menu is empty, write verdict_reason FIRST. Explain support, conflicts and material gaps before deciding status, verdict and confidence. For insufficient_evidence set verdict and confidence to null. Finish with supplement_request per review_schema. The Harness carries forward the judgments, identities, and Evidence. MUST NOT output them again.
 </output>"""
 
 # Always append the current protocol even for custom deployment prompts.
@@ -169,11 +169,11 @@ _SUMMARY_CONTRACT = (
     "\n<summary_contract>\n"
     "card_choices_v3 supersedes the earlier drafting protocol. During menu phases return ONLY option_id. "
     "The Harness copies the full adopted card judgments, Work identities, and Evidence links. MUST NOT "
-    "supply them again. In the final draft fill ONLY status, verdict, verdict_reason, confidence, "
+    "supply them again. In the final draft write verdict_reason FIRST, then status, verdict, confidence, "
     "and supplement_request. The summary excludes discarded judgments even if the original records "
     "still exist. If every card is discarded, finish with insufficient Evidence. "
-    "If relation and reason conflict, use the current menu to recheck or discard the card. Discard it "
-    "if you still disagree after rechecking. MUST NOT rewrite a judgment to adopt it. "
+    "If relation and reason conflict, use the current menu to recheck or discard the card. If still in doubt, "
+    "withhold the disputed comparison when offered or discard the card. MUST NOT rewrite a judgment to adopt it. "
     "Omission from an abstract, passage, or truncated quotation does not establish that the paper "
     "did not use the feature. MUST NOT present unknowns, omissions, or missing materials as confirmed "
     "differences or use search failures or zero hits to establish novelty. Return status=insufficient_evidence "

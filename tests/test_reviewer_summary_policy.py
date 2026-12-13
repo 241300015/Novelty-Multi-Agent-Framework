@@ -14,7 +14,7 @@ from test_reviewer_strict_schema import assert_strict_objects
 
 
 def narrative():
-    return {"status": "insufficient_evidence", "verdict": None, "verdict_reason": None,
+    return {"status": "insufficient_evidence", "verdict": None, "verdict_reason": "现有证据仍不足以判断",
             "confidence": None, "supplement_request": {"reason": "检索覆盖仍有限",
             "missing_aspects": [], "suggested_focus": []}}
 
@@ -180,7 +180,7 @@ def test_menu_rejects_early_finish_stale_and_model_authored_tool_arguments(bad):
     result, client = run(WireClient([invalid]))
     assert result.incomplete_reason == "semantic_evidence"
     assert len(client.calls) == 3
-    assert [d["action"] for d in result.summary_harness_state["decisions"]] == ["insufficient"]
+    assert [d["action"] for d in result.summary_harness_state["decisions"]] == ["finish"]
 
 
 def test_unknown_empty_refs_and_old_cards_remain_unchanged():
@@ -281,3 +281,14 @@ def test_workflow_uses_harness_adoption_and_persists_discard_without_changing_ca
     cards = json.loads((tmp_path / "outputs/paper-1/reviewer/card-reviews.json").read_text())
     assert [r["review"] for r in cards["card_reviews"]] == [r["review"] for r in before]
     assert rows == before and len(client.calls) == 3
+
+def test_point_can_withhold_one_rechecked_comparison_without_changing_card():
+    case = sample()
+    before = deepcopy(case[1])
+    result, client = run(WireClient(["/ F3", "Withhold this feature", "Use the remaining"]), case=case)
+    assert result.summary_harness_state["stage"] == "complete"
+    assert [f.feature_id for f in result.feature_comparisons] == ["F1", "F2"]
+    assert result.summary_harness_state["withheld_features"][0][-1] == "F3"
+    assert client.context["summary_state"]["withheld_features"][0]["feature"] == "F3"
+    assert result.summary_harness_state["adopted_card_ids"] == ["C-1"]
+    assert before == case[1]

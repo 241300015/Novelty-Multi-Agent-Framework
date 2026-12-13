@@ -64,6 +64,8 @@ Key boundary rules:
 - After a read, one menu offers further authorized reads and four explicit stop-and-rate options. The selected rating is recorded in the reassessment history before drafting. When no reads remain, reassessment is still mandatory. If no read is possible at the initial decision, the Harness records `reading_decision=unavailable` and proceeds to the draft without claiming a voluntary skip.
 - Point-level synthesis uses `card_choices_v3` (`prompts/reviewer/summarize_reviews.md`): model selects which card judgments to adopt/discard, optionally performs targeted re-reads, and writes point-level conclusions.
 - Raw outputs persist to `reviewer/card-reviews.json` and `reviewer/point-reviews.json`.
+- **Point-level decision (prompt v7).** The normal finish action opens a draft without selecting a verdict. The wire schema puts verdict_reason first. Unresolved conflicts and empty adoption still require insufficient evidence. After a successful targeted check, the point reviewer can withhold the checked card/Work/feature comparison while keeping other comparisons from that card. Preserve the original card and record this choice in the summary state.
+- **Deferred optimization.** Task-specific semantic compression and cross-agent note reuse remain isolated experiments. The production workflow and benchmark baseline need no extra extraction call. Preserve independent access to authorized sources. See [decision, measurements and restart criteria](../reviewer-reason-first-20261214.md#暂缓上下文语义压缩与跨-agent-复用).
 
 ### 2.6 Coordinator Supplement & Report Assembly (`agents/coordinator.py`, `core/coordinator_harness.py`, `core/report_*.py`)
 - Supplement planning receives structured `SupplementPlanningInput` (`core/supplement_input.py`) with trigger facts (insufficient cards, failure/recovery reasons) and emits `RecoveryDecision` / follow-up `ResearchTask`s.
@@ -103,7 +105,3 @@ outputs/<paper_id>/
     ├── <paper_id>-report.md         # Full audit report (templates/markdown/default.md)
     └── <paper_id>-concise.md        # Presentation report (templates/markdown/concise.md)
 ```
-
-### Point-level decision update (Reviewer prompt v7)
-
-The normal finish action opens a draft without selecting a verdict. The wire schema puts verdict_reason first. Unresolved conflicts and empty adoption still require insufficient evidence. After a successful targeted check, the point reviewer can withhold the checked card/Work/feature comparison while keeping other comparisons from that card. Preserve the original card and record this choice in the summary state. See [pilot and contract checks](../reviewer-reason-first-20261214.md).

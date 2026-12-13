@@ -184,3 +184,16 @@ def test_fb4_keeps_k8_with_cross_route_deduplication(tmp_path):
     assert all(row.parameters["candidate_output_limit"] == 8 for row in bundle.search_executions)
     partial = [row for row in bundle.search_executions if row.status.value == "partial"]
     assert partial and all(row.parameters["candidate_selection_only"] for row in partial)
+
+
+def test_fb4_advertised_schema_uses_the_same_nested_contract_in_one_call():
+    from types import SimpleNamespace
+
+    config = load_application_config(environ={})
+    planner = build_search_planner(legacy_shape(config), None, None)
+    client = PlannerClient(json.dumps(fb4_payload()))
+    client.profile = SimpleNamespace(supported_params={"json_schema"})
+    planner.model_client = client
+    planner.plan(POINT, TASK)
+    (_, options), = client.calls
+    assert options.response_format["json_schema"]["schema"] == FB4RouteDraftSet.model_json_schema()

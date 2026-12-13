@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 from backend.env import ChatMessage, PromptLibrary
@@ -54,6 +55,14 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
         try:
             client = self._client()
             options = self._call_options("")
+            profile = getattr(client, "profile", None)
+            if ("json_schema" in getattr(profile, "supported_params", ())
+                    and (options.response_format or {}).get("type") in {None, "json_object"}):
+                options = replace(options, response_format={
+                    "type": "json_schema",
+                    "json_schema": {"name": self.draft_schema.__name__, "strict": True,
+                                    "schema": self.draft_schema.model_json_schema()},
+                })
             response = (await client.acomplete(messages, options=options) if use_async_client
                         else client.complete(messages, options=options))
             phase = "draft_validation"

@@ -84,6 +84,20 @@ class RouteDraftSet(StrictModel):
 class FB4RouteDraft(RouteDraft):
     concepts: tuple[ConceptGroup, ...] = Field(min_length=1, max_length=3)
 
+    @model_validator(mode="after")
+    def check_unique_terms(self) -> FB4RouteDraft:
+        # OR alternatives can overlap across AND operands. Removing a shared
+        # term changes the query. Keep each group distinct and non-redundant.
+        groups: list[set[str]] = []
+        for group in self.concepts:
+            keys = {_term_key(term) for term in group}
+            if len(keys) != len(group):
+                raise ValueError("Duplicate alternative within a concept group")
+            if any(keys <= other or other <= keys for other in groups):
+                raise ValueError("Duplicate or redundant concept group")
+            groups.append(keys)
+        return self
+
 
 class FB4RouteDraftSet(RouteDraftSet):
     retrieval_policy = "fb4"

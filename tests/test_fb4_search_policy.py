@@ -205,3 +205,27 @@ def test_fb4_advertised_schema_uses_the_same_nested_contract_in_one_call():
         planner._bind_slots({**slots, "unexpected": {}})
     with pytest.raises(ValueError):
         planner._bind_slots({**slots, "direct_precedent": {"level": "similar_effect"}})
+
+
+def test_fb4_preserves_shared_alternative_in_distinct_and_operands():
+    payload = fb4_payload()
+    groups = [["land cover", "deep learning"], ["remote sensing"],
+              ["classification", "deep learning"]]
+    payload["routes"][0]["concepts"] = groups
+    client = PlannerClient(json.dumps(payload))
+    plan = FB4SearchPlannerAgent(client, prompt_name="search_planner/routes").plan(POINT, TASK)
+    assert len(client.calls) == 1
+    assert [list(c.terms) for c in plan.concepts[:3]] == groups
+    assert plan.strategies[0].expression == "C1 AND C2 AND C3"
+
+
+@pytest.mark.parametrize("groups", [
+    [["land cover", "Land  Cover"]],
+    [["land cover", "CNN"], ["cnn", "Land Cover"]],
+    [["land cover"], ["land cover", "CNN"]],
+])
+def test_fb4_still_rejects_duplicate_alternatives_and_redundant_groups(groups):
+    payload = fb4_payload()
+    payload["routes"][0]["concepts"] = groups
+    with pytest.raises(ValueError, match="Duplicate"):
+        FB4RouteDraftSet.model_validate(payload)

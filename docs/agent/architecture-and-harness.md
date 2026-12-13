@@ -9,7 +9,7 @@ Entrypoint: `backend/src/novelty_agent_framework/workflows/novelty.py`.
 
 ```text
 START
-→ extract_points                  # PointExtractor Harness (persistent paper reading + generate/review/correct)
+→ extract_points                  # PointExtractor Harness (verified full paper by default, staged reading on fallback)
 → plan                            # Coordinator.plan → NoveltyBrief + ResearchTasks + task legality gate
 → plan_research_task              # Async per-task SearchPlanner (FB4 default); batch barrier on failure
 → dispatch_research_tasks         # Dynamic LangGraph Send fan-out keyed by (novelty_point_id, task_id)
@@ -33,8 +33,11 @@ Key boundary rules:
 
 ### 2.1 PointExtractor (`core/extractor_harness.py`, `agents/point_extractor.py`)
 - `point_extractor.harness.enabled` is strictly `true` (legacy non-harness extraction and `conservative_dedup` are removed).
-- Prompts: `prompts/extractor/{reader_choices,generate,semantic_review,correct}.md`.
-- Reads paper digest + `content-list.json` segments via Harness-issued choices; runs semantic review and bounded repair (`correct.md`) with explicit repair object contract.
+- The default `point_extractor.harness.strategy=auto` projects every verified PaperInput body segment and available abstract/contribution fields into `prompts/extractor/full_paper.md`. The model receives only the title and short source handles with text. The Harness restores frozen source locations before constructing NoveltyPoints. No model-generated IDs are accepted.
+- Full-paper extraction normally calls the model once. A contract failure permits one correction within the generation budget, retaining the system and paper messages as an immutable prefix. A successful draft has `exit_reason=contract_validated`, `semantic_review_passed=false` and pending coverage. It is never recorded as a semantic approval.
+- When the read limits or context prevent full input, the Harness falls back to staged reading. An unavailable local counter also selects staged reading. Context failures do not grant extra generation calls. Transport errors and invalid corrections stop the extraction. Set `strategy=staged` to select the original reader, generation, semantic review and bounded repair prompts directly.
+- The local DEV profiles set `full_paper_counter=llama_cpp` to check the rendered prompt and reserved output against the smaller of profile and slot windows. Other profiles use dispatch admission when enforced, otherwise a conservative request byte guard. This guard is not a token measurement. Custom clients without a fit check own admission.
+- The run-specific reading snapshot is separate from the subject-reference bootstrap cache. Keep the frozen run ID, source hash and offsets in the trace and persisted claims, never in the full-paper model prefix.
 
 ### 2.2 SearchPlanner — FB4 Independent Routes (`agents/independent_search_planner.py`, `agents/search_plan_compiler.py`)
 - Default `search_planner.strategy_mode = "fb4"` (prompt: `prompts/search_planner/routes.md`).
@@ -45,6 +48,8 @@ Key boundary rules:
 
 ### 2.3 TaskResearcherWorkflow & Work-Scoped Status (`workflows/research_task.py`, `core/research_card_harness.py`, `core/research_harness_status.py`)
 - Default config: `guided_reading=true`, `text_choices=true`, prompt `prompts/research/choice_only.md`.
+- Guided Researcher text menus with deferred card building may auto-select a single policy-authorized initial Reader action (last abstract or selected body). Recovery, pending Reader text, continuations, acquisition, stop/skip and all judgment choices stay model-driven. Automatic selections consume exploration turns and use the normal resolver, validation and tool budgets. Model turn counters exclude them.
+- Trace links `harness/automatic_selection` to the Reader via `agent_tool_call_id`. There is no synthetic assistant message, parent model call or agent argument. A selection records intent only. Check the tool outcome separately.
 - Incompatible with `enable_evidence_checkpoint=true` (rejected at config load).
 - Planner route context is propagated into guided reading and card building.
 - **Work-scoped Researcher status**: `core/research_harness_status.py` scopes card-stage status facts to the **current Work** being turned into an `EvidenceCard`, preventing cross-Work leakage in the status projection.
@@ -59,8 +64,13 @@ Key boundary rules:
 ### 2.5 Reviewer (`agents/evidence_reviewer.py`, `agents/reviewer_card.py`, `workflows/reviewer_reading_policy.py`, `workflows/reviewer_summary_policy.py`)
 - Default `controlled_reading=true`, per-card prompt `prompts/reviewer/review_support.md`.
 - Per-card flow: initial material check → reading decision → Reader execution → re-evaluation → card-level support output (no point-level verdict/confidence at card stage).
+- After a read, one menu offers further authorized reads and four explicit stop-and-rate options. The selected rating is recorded in the reassessment history before drafting. When no reads remain, reassessment is still mandatory. If no read is possible at the initial decision, the Harness records `reading_decision=unavailable` and proceeds to the draft without claiming a voluntary skip.
 - Point-level synthesis uses `card_choices_v3` (`prompts/reviewer/summarize_reviews.md`): model selects which card judgments to adopt/discard, optionally performs targeted re-reads, and writes point-level conclusions.
 - Raw outputs persist to `reviewer/card-reviews.json` and `reviewer/point-reviews.json`.
+- **Point-level decision (prompt v8).** The normal finish action opens a draft without selecting a verdict. The wire schema puts verdict_reason first. Unresolved conflicts and empty adoption still require insufficient evidence. After a successful feature-level check, the point reviewer can withhold the checked card/Work/feature comparison while keeping other comparisons from that card. Preserve the original card and record this choice in the summary state.
+- Work-only citations use a separate recheck action. It permits keeping or discarding the card, never withholding a feature. Both scopes share request and character limits. Withheld comparisons stay outside subsequent feature menus and cannot become Work-only citations through withholding.
+- Readers sharing a ReferenceStore can reuse immutable decoded text after integrity verification. Each read still verifies current files, bindings and source maps, constructs a fresh range and charges the requesting role’s own budget.
+- **Deferred optimization.** Task-specific semantic compression and cross-agent note reuse remain isolated experiments. The production workflow and benchmark baseline need no extra extraction call. Preserve independent access to authorized sources. See [decision, measurements and restart criteria](../reviewer-reason-first-20261214.md#暂缓上下文语义压缩与跨-agent-复用).
 
 ### 2.6 Coordinator Supplement & Report Assembly (`agents/coordinator.py`, `core/coordinator_harness.py`, `core/report_*.py`)
 - Supplement planning receives structured `SupplementPlanningInput` (`core/supplement_input.py`) with trigger facts (insufficient cards, failure/recovery reasons) and emits `RecoveryDecision` / follow-up `ResearchTask`s.

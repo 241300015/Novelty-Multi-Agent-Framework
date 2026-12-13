@@ -105,7 +105,7 @@ class MaterialStore:
         if binding is None:
             raise ValueError("parsed binding is not registered on the raw source")
         body = self._bytes(ref, item.relative_path, ref.sha256, item.byte_size)
-        text = body.decode("utf-8")
+        text = self.references._verified_text(ref.subject_paper_id, ref.artifact_id, ref.sha256, body)
         index = item.source_map
         mapping = SourceMap.model_validate_json(self._bytes(ref, index.relative_path, index.sha256, index.byte_size))
         self._validate_parsed(item, text, mapping, raw)

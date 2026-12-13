@@ -35,6 +35,7 @@ from backend.env import (
 
 from backend.env.model_client import model_call_start_guard
 
+from ..runtime_trace import RunTrace
 from ..diagnostics import (
     DEFAULT_RUNTIME_DIAGNOSTICS,
     RuntimeDiagnostic,
@@ -43,6 +44,7 @@ from ..diagnostics import (
 from ..diagnostics.llm_usage import DEFAULT_PRICING_PATH, LlmPricingCatalog
 from ..schemas.failures import (
     CORRECTION_TRANSITIONS,
+    FailureCode,
     CorrectionRecord,
     CorrectionStatus,
 )
@@ -82,6 +84,20 @@ _SENSITIVE_URL_VALUE = re.compile(
     r"(?i)([?&][^=&#\s]*(?:signature|credential|token|secret|key|password|auth)[^=&#\s]*=)[^&#\s]+"
 )
 _URL_USERINFO = re.compile(r"(?i)(https?://)[^/@\s]+:[^/@\s]+@")
+
+SYNTHESIS_RESERVE_STOP = "synthesis_call_reserve_reached"
+_summary_scope = contextvars.ContextVar("reviewer_summary_scope", default=None)
+
+
+@contextmanager
+def reviewer_summary_budget(point_id: str, limit: int | None):
+    """Charge only this point's synthesis, including repairs, to its own pool."""
+    token = _summary_scope.set((point_id, limit) if limit is not None else None)
+    try:
+        yield
+    finally:
+        _summary_scope.reset(token)
+
 
 _current_run: contextvars.ContextVar[RuntimeArtifactManager | None] = (
     contextvars.ContextVar("novelty_runtime_artifact_manager", default=None)
@@ -127,6 +143,7 @@ class RuntimeDebugConfig:
     provider_request_limits_by_stage: dict[str, int] = dataclasses.field(default_factory=dict)
     max_model_calls: int = 600
     llm_pricing_path: Path = DEFAULT_PRICING_PATH
+    trace_mode: bool = False
 
     def __post_init__(self) -> None:
         if self.max_inline_bytes < 1:
@@ -198,6 +215,7 @@ class RuntimeArtifactManager:
         self._lock = threading.RLock()
         self._stage_counter = 0
         self._tool_counter = 0
+        self._summary_calls: dict[str, int] = {}
         self._llm_call_counter = 0
         self._reserved_synthesis_calls = 0
         self._synthesis_reserve_denials: dict[str, int] = {}
@@ -228,6 +246,7 @@ class RuntimeArtifactManager:
         self._model_observer_token: contextvars.Token[Any] | None = None
         self._model_guard_token: contextvars.Token[Any] | None = None
         self._pricing_catalog: LlmPricingCatalog | None = None
+        self._trace: RunTrace | None = None
         self.run_dir: Path | None = None
         if self.config.enabled:
             safe_paper_id = _safe_segment(paper_id)
@@ -237,9 +256,15 @@ class RuntimeArtifactManager:
                 / "runtime"
                 / _safe_segment(self.run_id)
             )
-            for child in ("stages", "tools", "llm_calls", "errors", "provider_requests",
-                          "planner_events", "retrieval_events", "provider_budget",
-                          "blobs", "config", "corrections"):
+            children = ("blobs", "config", "corrections", "provider_budget",
+                        "provider_requests", "planner_events", "retrieval_events")
+            if self.config.trace_mode:
+                self.run_dir.mkdir(parents=True, exist_ok=False)
+                self._trace = RunTrace(self.run_dir / "traces", self.run_id)
+                self._emit(None, "run.start", {"paper_id": paper_id})
+            else:
+                children += ("stages", "tools", "llm_calls", "errors")
+            for child in children:
                 (self.run_dir / child).mkdir(parents=True, exist_ok=False)
             (self.run_dir / "corrections" / "events").mkdir()
             if self.config.llm_pricing_path.is_file():
@@ -349,6 +374,11 @@ class RuntimeArtifactManager:
             )
             payload = record.model_dump(mode="json")
             self._write_json(event_path, payload)
+            if self._trace:
+                self._trace.append(_current_stage_id.get(), "correction", {
+                    "status": record.status.value, "correction_id": record.correction_id,
+                    "path": event_path.relative_to(self.run_dir).as_posix(),
+                })
             self._correction_events.append({
                 "sequence_id": f"correction_event_{self._correction_event_counter:04d}",
                 "correction_id": record.correction_id,
@@ -491,6 +521,9 @@ class RuntimeArtifactManager:
         if not self.config.enabled or self.run_dir is None:
             return
         with self._lock:
+            if self._trace:
+                self._emit(_current_stage_id.get(), "harness", {"kind": kind, "payload": payload})
+                return
             self._harness_event_counter += 1
             path = self.run_dir / "harness_state" / f"{self._harness_event_counter:04d}.json"
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -538,7 +571,15 @@ class RuntimeArtifactManager:
 
     def remaining_report_calls(self) -> int:
         with self._lock:
-            return max(0, self.config.max_model_calls - self._llm_call_counter)
+            return max(0, self.config.max_model_calls - self._llm_call_counter + sum(self._summary_calls.values()))
+
+    def remaining_summary_calls(self, maximum: int) -> int:
+        scope = _summary_scope.get()
+        if not self.config.enabled or scope is None:
+            return maximum
+        point_id, limit = scope
+        with self._lock:
+            return min(maximum, max(0, limit - self._summary_calls.get(point_id, 0)))
 
     def synthesis_reserve_reached(self) -> bool:
         with self._lock:
@@ -555,11 +596,27 @@ class RuntimeArtifactManager:
         if call_id and call_id in self._llm_call_paths:
             return
         stage = _current_stage.get() or "unknown"
-        if stage != "synthesize_report" and self.synthesis_reserve_reached():
+        scope = _summary_scope.get()
+        if scope is not None:
+            point_id, limit = scope
+            if self._summary_calls.get(point_id, 0) < limit:
+                return
+            reason = "reviewer_summary_call_budget_exhausted"
+        elif stage != "synthesize_report" and self.synthesis_reserve_reached():
             self._synthesis_reserve_denials[stage] = self._synthesis_reserve_denials.get(stage, 0) + 1
-            raise ModelCallBudgetExceeded("synthesis_call_reserve_reached")
-        if not self.remaining_report_calls():
-            raise ModelCallBudgetExceeded("model_call_budget_exhausted")
+            reason = SYNTHESIS_RESERVE_STOP
+        elif not self.remaining_report_calls():
+            reason = "model_call_budget_exhausted"
+        else:
+            return
+        exc = ModelCallBudgetExceeded(reason)
+        if self._trace:
+            self._persist_error({
+                **self._error_payload(exc, stage=stage),
+                "code": FailureCode.MODEL_CALL_BUDGET.value,
+                "client_call_id": call_id,
+            })
+        raise exc
 
     @contextmanager
     def _guard_model_start(self, event):
@@ -605,7 +662,13 @@ class RuntimeArtifactManager:
                     existing["context_admission"] = dict(event.details)
                 elif event.phase == "CONTEXT_MEASUREMENT_VERIFIED":
                     existing["context_measurement_verification"] = dict(event.details)
-                self._write_model_record(call_key, existing)
+                if self._trace:
+                    self._emit(existing["parent_stage_id"], "model.progress", {
+                        "llm_call_id": existing["llm_call_id"],
+                        "provider_usage": usage, "milestone": existing["timeline"][-1],
+                    })
+                else:
+                    self._write_model_record(call_key, existing)
                 return
             if existing is not None and existing["status"] == "CANCELLED" and event.phase != "CANCELLED":
                 existing["late_completion"] = {
@@ -618,6 +681,10 @@ class RuntimeArtifactManager:
                 existing.update(provider_usage=usage, **accounting)
                 if event.response is not None and isinstance(event.response.raw, Mapping):
                     existing["request_id"] = event.response.raw.get("id") or existing.get("request_id")
+                if self._trace and event.response is not None:
+                    existing["late_completion"]["response"] = {
+                        "content": event.response.content, "tool_calls": event.response.tool_calls,
+                    }
                 existing["transport_inflight_unknown"] = False
                 self._write_model_record(call_key, existing)
                 return
@@ -626,6 +693,8 @@ class RuntimeArtifactManager:
             path = self._llm_call_paths.get(call_key)
             if path is None:
                 self._llm_call_counter += 1
+                if scope := _summary_scope.get():
+                    self._summary_calls[scope[0]] = self._summary_calls.get(scope[0], 0) + 1
                 path = self.run_dir / "llm_calls" / (
                     f"{self._llm_call_counter:04d}_{_safe_segment(event.alias)}.json"
                 )
@@ -633,6 +702,8 @@ class RuntimeArtifactManager:
             call_id = f"llm_{int(path.name.split('_', 1)[0]):04d}"
             record = {
                 "llm_call_id": call_id,
+                "independent_summary_point": (existing or {}).get("independent_summary_point")
+                    if existing else (_summary_scope.get() or (None,))[0],
                 "client_call_id": call_key,
                 "run_id": self.run_id,
                 "stage_name": _current_stage.get(),
@@ -707,6 +778,20 @@ class RuntimeArtifactManager:
                 self._llm_call_records.append(record)
             else:
                 self._llm_call_records[prior] = record
+            if self._trace:
+                if existing is None:
+                    self._emit(record["parent_stage_id"], "model.request", {
+                        k: record[k] for k in (
+                            "llm_call_id", "client_call_id", "stage_name", "scope", "independent_summary_point",
+                            "model", "alias", "provider", "started_at", "message_count",
+                            "request_payload", "request_options",
+                        )
+                    })
+                else:
+                    for key in ("parent_stage_id", "scope", "stage_name"):
+                        record[key] = existing[key]
+                if event.phase == "START":
+                    return
             self._write_model_record(call_key, record)
 
     def _model_accounting(self, model: str, usage: Mapping[str, Any],
@@ -723,7 +808,16 @@ class RuntimeArtifactManager:
 
     def _write_model_record(self, call_key: str, record: Mapping[str, Any]) -> None:
         path = self._llm_call_paths[call_key]
-        self._write_json(path, record)
+        if self._trace:
+            kind = "model.late" if "late_completion" in record else "model.response"
+            self._emit(record["parent_stage_id"], kind, {
+                k: v for k, v in record.items() if k not in {
+                    "request_payload", "request_options", "timeline", "context_admission",
+                    "context_measurement_verification",
+                }
+            })
+        else:
+            self._write_json(path, record)
         if self._archived_run_dir is not None:
             self._write_json(self._archived_run_dir / "llm_calls" / path.name, record)
         if self._finished_summary is not None:
@@ -754,7 +848,8 @@ class RuntimeArtifactManager:
             directory = self.run_dir / "stages" / (
                 f"{self._stage_counter:04d}_{_safe_segment(stage_name)}"
             )
-            directory.mkdir(parents=False, exist_ok=False)
+            if not self._trace:
+                directory.mkdir(parents=False, exist_ok=False)
             debug_details = _stage_debug_details(
                 stage_name,
                 stage_input=stage_input,
@@ -779,8 +874,11 @@ class RuntimeArtifactManager:
                 record["debug_details"] = debug_details
                 record["_stage_input"] = stage_input
             self._stage_records.append(record)
-            self._write_json(directory / "input.json", stage_input)
-            self._write_json(directory / "meta.json", _public_record(record))
+            if self._trace:
+                self._emit_stage(record)
+            else:
+                self._write_json(directory / "input.json", stage_input)
+                self._write_json(directory / "meta.json", _public_record(record))
             return StageHandle(
                 stage_id, stage_name, directory, started, time.monotonic(), token,
                 stage_id_token, scope_token,
@@ -817,8 +915,11 @@ class RuntimeArtifactManager:
             )
             if debug_details is not None:
                 record["debug_details"] = debug_details
-            self._write_json(handle.directory / "output.json", stage_output)
-            self._write_json(handle.directory / "meta.json", _public_record(record))
+            if self._trace:
+                self._emit_stage(record)
+            else:
+                self._write_json(handle.directory / "output.json", stage_output)
+                self._write_json(handle.directory / "meta.json", _public_record(record))
 
     def fail_stage(self, handle: StageHandle, exc: BaseException) -> None:
         if handle.stage_id_token is not None:
@@ -841,8 +942,11 @@ class RuntimeArtifactManager:
                 duration_ms=_elapsed_ms(handle.monotonic_started),
                 error=error,
             )
-            self._write_json(handle.directory / "meta.json", _public_record(record))
-            self._persist_error(error)
+            if self._trace:
+                self._emit_stage(record)
+            else:
+                self._write_json(handle.directory / "meta.json", _public_record(record))
+            self._persist_error(error, stage_id=handle.stage_id)
 
     def start_tool_call(
         self,
@@ -890,7 +994,11 @@ class RuntimeArtifactManager:
                 "path": path,
             }
             self._tool_records.append(record)
-            self._write_json(path, _public_record(record))
+            if self._trace:
+                self._emit(stage_id=record["parent_stage_id"], kind="tool.start",
+                           payload=_public_record(record))
+            else:
+                self._write_json(path, _public_record(record))
             return ToolCallHandle(
                 tool_call_id,
                 tool_name,
@@ -961,9 +1069,17 @@ class RuntimeArtifactManager:
                 normalized_result=normalized_result,
                 error=error_payload,
             )
-            self._write_json(handle.path, _public_record(record))
+            if self._trace:
+                result = _public_record(record)
+                raw = result.pop("raw_result")
+                if (result["tool_name"] == "reader" and not result["normalized_result"]
+                        and isinstance(raw, Mapping) and raw.get("payload") is not None):
+                    result["normalized_result"] = raw["payload"]
+                self._emit(record["parent_stage_id"], "tool.end", result)
+            else:
+                self._write_json(handle.path, _public_record(record))
             if error_payload is not None:
-                self._persist_error(error_payload)
+                self._persist_error(error_payload, stage_id=record["parent_stage_id"])
 
     def fail_tool_call(
         self,
@@ -998,7 +1114,8 @@ class RuntimeArtifactManager:
             if error is not None:
                 self._persist_error(self._error_payload(error, stage=_current_stage.get()))
             finished = _now()
-            self._write_not_run_stages()
+            if not self._trace:
+                self._write_not_run_stages()
             self._run_diagnostics(status)
             summary = _prepare_value(
                 self._build_summary(status, finished),
@@ -1009,6 +1126,10 @@ class RuntimeArtifactManager:
             self._write_json(summary_json, summary)
             _atomic_write_text(summary_md, _render_summary(summary))
             self._write_manifest(status, end_time=finished)
+            if self._trace:
+                self._finished_summary = summary
+                self._trace.append(None, "run.end", {"status": status})
+                return summary_json, None
             archive = (
                 Path(self.config.archive_root)
                 / f"{_safe_segment(self.paper_id)}_{finished.date().isoformat()}"
@@ -1112,6 +1233,7 @@ class RuntimeArtifactManager:
             "python_version": platform.python_version(),
             "os": platform.platform(),
             "runtime_debug_enabled": self.config.enabled,
+            **({"trace_version": 1, "trace_root": "traces"} if self._trace else {}),
             "paper_reading_indexes": self._paper_reading_indexes,
             "correction_index": {
                 "schema_version": 1,
@@ -1142,6 +1264,10 @@ class RuntimeArtifactManager:
     def _build_summary(self, status: str, finished: datetime) -> dict[str, Any]:
         executed_names = {item["stage_name"] for item in self._stage_records}
         stages = [_public_record(item) for item in self._stage_records]
+        if self._trace:
+            for stage in stages:
+                stage.pop("debug_details", None)
+                stage["trace"] = f"traces/{stage['stage_id']}.jsonl"
         stages.extend(
             {
                 "stage_id": None,
@@ -1236,6 +1362,7 @@ class RuntimeArtifactManager:
             "llm_usage": _summarize_llm_usage(self._llm_call_records),
             "synthesis_budget": {
                 "max_model_calls": self.config.max_model_calls,
+                "independent_summary_calls": dict(self._summary_calls),
                 "reserved_synthesis_calls": self._reserved_synthesis_calls,
                 "remaining_model_calls": self.remaining_report_calls(),
                 "denied_starts_by_stage": dict(self._synthesis_reserve_denials),
@@ -1331,11 +1458,26 @@ class RuntimeArtifactManager:
             "timestamp": _iso(_now()),
         }
 
-    def _persist_error(self, error: Mapping[str, Any]) -> None:
+    def _emit(self, stage_id, kind, payload):
+        if self._trace:
+            # Model request text stays in the stream, including long messages.
+            self._trace.append(stage_id, kind, _prepare_value(payload, max_inline_bytes=2**63-1))
+
+    def _emit_stage(self, record):
+        kind = "stage.start" if record["status"] == "RUNNING" else "stage.end"
+        self._emit(record["stage_id"], kind, {
+            k: v for k, v in _public_record(record).items()
+            if k not in {"debug_details", "error"}
+        })
+
+    def _persist_error(self, error: Mapping[str, Any], *, stage_id=None) -> None:
         self._error_counter += 1
         payload = dict(error)
         payload["error_id"] = f"error_{self._error_counter:04d}"
         self._error_records.append(payload)
+        if self._trace:
+            self._emit(stage_id or _current_stage_id.get(), "error", payload)
+            return
         path = self.run_dir / "errors" / f"{self._error_counter:04d}.json"
         self._write_json(path, payload)
 

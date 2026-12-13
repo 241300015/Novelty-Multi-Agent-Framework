@@ -184,3 +184,26 @@ def test_fb4_keeps_k8_with_cross_route_deduplication(tmp_path):
     assert all(row.parameters["candidate_output_limit"] == 8 for row in bundle.search_executions)
     partial = [row for row in bundle.search_executions if row.status.value == "partial"]
     assert partial and all(row.parameters["candidate_selection_only"] for row in partial)
+
+
+def test_fb4_advertised_schema_uses_the_same_nested_contract_in_one_call():
+    from types import SimpleNamespace
+
+    config = load_application_config(environ={})
+    planner = build_search_planner(legacy_shape(config), None, None)
+    rows = fb4_payload()["routes"]
+    slots = {row.pop("level"): row for row in rows}
+    client = PlannerClient(json.dumps(slots))
+    client.profile = SimpleNamespace(supported_params={"json_schema"})
+    planner.model_client = client
+    plan = planner.plan(POINT, TASK)
+    (_, options), = client.calls
+    schema = options.response_format["json_schema"]["schema"]
+    assert schema["required"] == [route.level for route in plan.strategies]
+    assert set(schema["properties"]) == set(slots)
+    expected = FB4RouteDraftSet.model_json_schema()["$defs"]["FB4RouteDraft"]["properties"]
+    assert all(slot["properties"]["concepts"] == expected["concepts"] for slot in schema["properties"].values())
+    with pytest.raises(ValueError):
+        planner._bind_slots({**slots, "unexpected": {}})
+    with pytest.raises(ValueError):
+        planner._bind_slots({**slots, "direct_precedent": {"level": "similar_effect"}})

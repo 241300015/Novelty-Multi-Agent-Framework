@@ -97,6 +97,12 @@ class NoveltyPointExtractorAgent(NoveltyPointExtractor):
         self.last_trace = harness.trace
         return harness.run(digest)
 
+    def full_paper_fit(self, messages, options):
+        check = getattr(self._client(), "full_paper_fit", None)
+        if check is None:
+            return {"fits": True, "source": "client_managed"}
+        return check(messages, options, counter=self.harness_config.full_paper_counter)
+
     def complete(self, messages, *, options=None):
         return self._client().complete(messages, options=options)
 

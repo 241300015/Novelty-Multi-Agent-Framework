@@ -42,7 +42,7 @@ def _load_json(path: Path, errors: list[str]) -> Any | None:
         return None
 
 
-def _artifact_integrity(workspace: Path, directory: str, artifact) -> dict[str, Any]:
+def _artifact_integrity(workspace: Path, directory: str, artifact, records) -> dict[str, Any]:
     root = (workspace / directory).resolve()
     path = (root / artifact.relative_path).resolve()
     result = {
@@ -60,7 +60,15 @@ def _artifact_integrity(workspace: Path, directory: str, artifact) -> dict[str, 
         result.update(integrity="failed", error="content file is missing")
         return result
     try:
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if artifact.source_field == "abstract":
+            record = records.get(artifact.source_record_id)
+            if record is None or record.work_id != artifact.work_id or record.abstract is None:
+                result.update(integrity="failed", error="missing or mismatched abstract owner")
+                return result
+            content = record.abstract.encode("utf-8")
+        else:
+            content = path.read_bytes()
+        digest = hashlib.sha256(content).hexdigest()
     except OSError as exc:
         result.update(integrity="failed", error=f"cannot read file: {exc}")
         return result
@@ -130,8 +138,9 @@ def inspect_workspace(
             artifacts_by_namespace[artifact_namespace] = {}
             continue
 
+        records = {item.source_record_id: item for item in manifest.source_records}
         artifacts = {
-            item.artifact_id: _artifact_integrity(workspace, directory, item)
+            item.artifact_id: _artifact_integrity(workspace, directory, item, records)
             for item in manifest.artifacts
         }
         failures = [item for item in artifacts.values() if item["integrity"] != "ok"]
@@ -187,10 +196,20 @@ def inspect_workspace(
         result = _read_result(payload)
         request_namespace = resolved.get("namespace")
         result_namespace = result.get("namespace")
+        requested_id = resolved.get("artifact_id")
+        candidate = resolved.get("candidate")
+        if isinstance(candidate, dict):
+            # Candidate handles are scoped to retrieved records, never subject references.
+            request_namespace = request_namespace or ArtifactNamespace.RESEARCH_REFERENCE.value
+            requested_id = result.get("artifact_id")
+        elif request_namespace is None and requested_id:
+            owners = [ns for ns, entries in artifacts_by_namespace.items() if requested_id in entries]
+            if len(owners) == 1:
+                request_namespace = owners[0].value
         call = {
             "path": str(path.relative_to(workspace)),
             "execution_status": payload.get("execution_status"),
-            "artifact_id": resolved.get("artifact_id"),
+            "artifact_id": requested_id,
             "request_namespace": request_namespace,
             "result_namespace": result_namespace,
             "namespace_match": request_namespace == result_namespace,
@@ -204,8 +223,17 @@ def inspect_workspace(
             except ValueError:
                 errors.append(f"Reader has invalid namespace: {call['path']}")
             else:
-                if resolved.get("artifact_id") not in artifacts_by_namespace[resolved_namespace]:
+                entry = artifacts_by_namespace[resolved_namespace].get(requested_id)
+                if requested_id != result.get("artifact_id"):
+                    errors.append(f"Reader artifact mismatch: {call['path']}")
+                if entry is None:
                     errors.append(f"Reader address missing from manifest: {call['path']}")
+                elif isinstance(candidate, dict) and (
+                    resolved_namespace != ArtifactNamespace.RESEARCH_REFERENCE
+                    or not candidate.get("source_record_id")
+                    or candidate.get("source_record_id") != entry["source_record_id"]
+                ):
+                    errors.append(f"Reader candidate source mismatch: {call['path']}")
 
     evidence_bindings: list[dict[str, Any]] = []
     for path in sorted((workspace / "research-runs").glob("**/attempt-*.json")):

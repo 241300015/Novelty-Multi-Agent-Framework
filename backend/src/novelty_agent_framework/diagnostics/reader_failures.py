@@ -12,6 +12,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from ..runtime_trace import read_trace
 from .contracts import RuntimeDiagnosticContext
 
 RESEARCH = "research_reference"
@@ -200,15 +201,7 @@ def inspect_reader_failures(context: RuntimeDiagnosticContext) -> dict[str, Any]
     reader_items = 0
     incomplete = 0
     tools_dir = context.run_dir / "tools"
-    for path in sorted(tools_dir.glob("*.json")):
-        try:
-            record = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-            errors.append(f"{path.name}: {type(exc).__name__}: {_safe_message(exc)}")
-            continue
-        if not isinstance(record, dict):
-            errors.append(f"{path.name}: tool record is not an object")
-            continue
+    for record in _tool_records(tools_dir, errors):
         if record.get("tool_name") != "reader":
             continue
         reader_calls += 1
@@ -308,3 +301,29 @@ class ReaderFailureDiagnostic:
 
 
 __all__ = ["ReaderFailureDiagnostic", "inspect_reader_failures"]
+
+
+def _tool_records(tools_dir: Path, errors: list[str]):
+    """Pair trace starts with completions, retaining unfinished calls."""
+    for trace in sorted((tools_dir.parent / "traces").glob("*.jsonl")):
+        pending = {}
+        try:
+            for event in read_trace(trace, restore_requests=False):
+                if event["type"] == "tool.start":
+                    pending[event["data"]["tool_call_id"]] = event["data"]
+                elif event["type"] == "tool.end":
+                    pending.pop(event["data"]["tool_call_id"], None)
+                    yield event["data"]
+        except (OSError, UnicodeError, json.JSONDecodeError, KeyError, TypeError) as exc:
+            errors.append(f"{trace.name}: {type(exc).__name__}: {_safe_message(exc)}")
+        yield from pending.values()
+    for path in sorted(tools_dir.glob("*.json")):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            errors.append(f"{path.name}: {type(exc).__name__}: {_safe_message(exc)}")
+            continue
+        if not isinstance(record, dict):
+            errors.append(f"{path.name}: tool record is not an object")
+            continue
+        yield record

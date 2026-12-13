@@ -28,7 +28,7 @@ def capture_dev_wire(profile, output_root, monkeypatch):
     workflow = build_workflow(config, output_root=output_root)
     requests = []
     replies = iter([
-        _payload(content=json.dumps(route_payload())),
+        _payload(content=json.dumps({r.pop("level"): r for r in route_payload()["routes"]})),
         _payload(call=("reader", {"artifact_id": "artifact", "max_chars": 1})),
         _payload(content="done"),
         _payload(content=_report_json()),
@@ -63,7 +63,10 @@ def capture_dev_wire(profile, output_root, monkeypatch):
 def test_dev_profile_preserves_status_tool_pairing_and_report_schema(profile, model, tmp_path, monkeypatch):
     planner, first, finish, report = capture_dev_wire(profile, tmp_path, monkeypatch)
     assert {request["model"] for request in (planner, first, finish, report)} == {model}
-    assert planner["response_format"]["type"] == "json_object"
+    assert planner["response_format"]["type"] == "json_schema"
+    draft = planner["response_format"]["json_schema"]
+    assert draft["strict"] and draft["name"] == "FB4RouteDraftSet"
+    assert draft["schema"]["required"] == ["direct_precedent", "similar_mechanism", "similar_effect"]
     status_keys = {"progress", "search", "evidence", "semantics"}
     assert set(_snapshot(planner)) & status_keys == {"progress", "search"}
     assert set(_snapshot(first)) & status_keys == {"progress", "search", "evidence"}

@@ -19,7 +19,7 @@ from ..schemas import (
 )
 from .reference_reader import ReferenceArtifactReaderTool
 from ..persistence import reference_store_for_artifact_namespace
-from ..schemas.research_tools import ReaderCallArguments
+from ..schemas.research_tools import ReaderCallArguments, ReviewerReadRequest
 from ..core.failure_classification import material_failure_code
 from ..schemas.failures import FailureCode, FailureScope, make_failure
 
@@ -389,7 +389,7 @@ class ReviewerReaderTool(ReaderTool):
                 raise PermissionError("opened text differs from authorized Reviewer selection")
             await asyncio.to_thread(service.register_full_text, scope.subject_paper_id, opened.handle)
         result = await self.reader.ainvoke(
-            ReferenceReadRequest(
+            ReviewerReadRequest(
                 subject_paper_id=scope.subject_paper_id,
                 namespace=namespace,
                 artifact_id=arguments.artifact_id,

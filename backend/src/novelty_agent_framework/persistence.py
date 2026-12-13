@@ -20,6 +20,7 @@ import re
 import shutil
 import tempfile
 import threading
+from collections import OrderedDict
 from collections.abc import Iterable
 from datetime import datetime, timezone
 from pathlib import Path
@@ -225,6 +226,15 @@ def persist_reference_manifest(
     return path
 
 
+_TEXT_CACHE_LOCK = threading.Lock()
+_MAX_TEXT_BYTES = 256 * 1024
+_MAX_TEXT_ENTRIES = 16
+
+
+def _decode_text(body: bytes) -> str:
+    return body.decode("utf-8")
+
+
 class ReferenceStore:
     """参考文献 Manifest 与制品文件的单一工作区存储入口。"""
 
@@ -235,6 +245,24 @@ class ReferenceStore:
     ) -> None:
         self.output_root = Path(output_root)
         self.namespace = ReferenceNamespace(namespace)
+        self._texts: OrderedDict[tuple, str] = OrderedDict()
+
+    def _verified_text(self, paper_id: str, artifact_id: str, sha256: str, body: bytes) -> str:
+        """Decode only after file verification. Never cache authority, provenance or reader decisions."""
+        if len(body) > _MAX_TEXT_BYTES:
+            return _decode_text(body)
+        key = (self.namespace, paper_id, artifact_id, sha256)
+        with _TEXT_CACHE_LOCK:
+            if key in self._texts:
+                self._texts.move_to_end(key)
+                return self._texts[key]
+        text = _decode_text(body)
+        with _TEXT_CACHE_LOCK:
+            self._texts[key] = text
+            self._texts.move_to_end(key)
+            if len(self._texts) > _MAX_TEXT_ENTRIES:
+                self._texts.popitem(last=False)
+        return text
 
     def _workspace(self, paper_id: str) -> Path:
         if self.namespace == ReferenceNamespace.SUBJECT_REFERENCE:
@@ -339,18 +367,17 @@ class ReferenceStore:
     ) -> ReferenceReadResult:
         """仅按 Manifest 中的文本 Artifact ID 读取受限字符片段。"""
 
-        artifact, _path, raw = self.verify_artifact_file(paper_id, artifact_id)
+        artifact, _path, raw, snapshot = self._verified_artifact(paper_id, artifact_id)
         if artifact.provenance.get("material_representation") == "raw":
             raise ValueError("raw materials must be opened by MaterialReader before evidence reading")
-        if artifact.provenance.get("material_representation") == "parsed":
-            from .material_store import MaterialStore
-            from .schemas.materials import MaterialReadRequest, MaterialRef
+        if snapshot is not None:
+            from .schemas.materials import ExtendedMaterialReadRequest
             from .tools.material_reader import LocalMaterialReader
-            ref = MaterialRef.model_validate(artifact.provenance["material_ref"])
-            result = LocalMaterialReader(MaterialStore(self)).read_sync(MaterialReadRequest(
+            request = ExtendedMaterialReadRequest(
                 schema_version=1, request_id="legacy-read", run_id="legacy-reader",
-                parsed_ref=ref, char_start=char_start, max_chars=max_chars,
-            ))
+                parsed_ref=snapshot[0].ref, char_start=char_start, max_chars=max_chars,
+            )
+            result = LocalMaterialReader._read_verified(request, *snapshot)
             if result.read is None:
                 raise ValueError("material read failed verification")
             part = result.read
@@ -370,7 +397,7 @@ class ReferenceStore:
                 f"artifact {artifact_id} media_type {artifact.media_type!r} is not readable text"
             )
         try:
-            text = raw.decode("utf-8")
+            text = self._verified_text(paper_id, artifact_id, artifact.sha256, raw)
         except UnicodeDecodeError as exc:
             raise ValueError(f"artifact {artifact_id} is not valid UTF-8 text") from exc
         if char_start > len(text):
@@ -417,6 +444,11 @@ class ReferenceStore:
     ) -> tuple[Artifact, Path, bytes]:
         """Resolve one manifest Artifact and verify path, existence and SHA-256."""
 
+        artifact, path, raw, _ = self._verified_artifact(paper_id, artifact_id)
+        return artifact, path, raw
+
+    def _verified_artifact(self, paper_id: str, artifact_id: str):
+        snapshot = None
         artifact = self.find_artifact(paper_id, artifact_id)
         if artifact is None:
             # 带上查的是哪个命名空间：模型常把研究语料与论文自带参考语料的
@@ -449,11 +481,12 @@ class ReferenceStore:
             if (ref.subject_paper_id != paper_id or ref.artifact_id != artifact.artifact_id
                     or ref.sha256 != artifact.sha256):
                 raise ValueError("legacy artifact and material reference disagree")
-            parsed, text, _ = MaterialStore(self).parsed(ref)
+            snapshot = MaterialStore(self).parsed(ref)
+            parsed, text, _ = snapshot
             if (parsed.relative_path != artifact.relative_path or parsed.work_id != artifact.work_id
                     or parsed.source_record_id != artifact.source_record_id or text.encode("utf-8") != raw):
                 raise ValueError("legacy artifact and parsed material disagree")
-        return artifact, path, raw
+        return artifact, path, raw, snapshot
 
 
 class SubjectReferenceStore(ReferenceStore):

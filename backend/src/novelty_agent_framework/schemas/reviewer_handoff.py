@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from .domain import (
     StrictModel, FeatureComparison, RelevantWork, SupplementRequest,
@@ -44,15 +44,22 @@ class CardSummaryHandoff(StrictModel):
 class SummaryRecheckTarget(StrictModel):
     card_id: str = Field(min_length=1)
     work_id: str = Field(min_length=1)
-    feature_id: str = Field(min_length=1)
+    scope: Literal["feature", "work"] = "feature"
+    feature_id: str | None = Field(default=None, min_length=1)
     evidence_ids: list[str] = Field(min_length=1)
     question: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_scope(self):
+        if (self.scope == "feature") != (self.feature_id is not None):
+            raise ValueError("only a feature recheck must identify a feature")
+        return self
 
 
 class ReviewerSummaryNarrative(StrictModel):
     """Model-owned prose only; Harness supplies all card judgments and identities."""
+    verdict_reason: str = Field(min_length=1)
     status: ReviewStatus
     verdict: NoveltyVerdict | None = None
-    verdict_reason: str | None = None
     confidence: float | None = Field(default=None, ge=0, le=1)
     supplement_request: SupplementRequest | None = None

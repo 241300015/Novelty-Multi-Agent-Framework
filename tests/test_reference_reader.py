@@ -141,3 +141,59 @@ def test_reader_enforces_limit_and_sync_loop_error(tmp_path):
             ))
 
     asyncio.run(call_sync())
+
+
+def test_verified_text_reused_across_readers_but_not_scopes(tmp_path, monkeypatch):
+    from novelty_agent_framework import persistence
+
+    store, artifact = prepare(tmp_path, content="中文段落0123456789")
+    calls = []
+    def decode(body):
+        calls.append(len(body))
+        return body.decode("utf-8")
+
+    monkeypatch.setattr(persistence, "_decode_text", decode)
+    request = ReferenceReadRequest(subject_paper_id="paper-1", artifact_id=artifact.artifact_id,
+                                   char_start=0, max_chars=4)
+    first = ReferenceArtifactReaderTool(store).invoke(request)
+    second = ReferenceArtifactReaderTool(store).invoke(request.model_copy(update={"char_start": 2}))
+    assert first.text == "中文段落" and second.text == "段落01"
+    assert first.read_id != second.read_id
+    assert len(calls) == 1
+    assert ReferenceArtifactReaderTool(ReferenceStore(tmp_path)).invoke(request) == first
+    assert len(calls) == 2
+    path = tmp_path / "paper-1" / "references" / artifact.relative_path
+    path.write_text("中文段落1123456789")
+    with pytest.raises(ValueError, match="sha256"):
+        ReferenceArtifactReaderTool(store).invoke(request)
+    path.unlink()
+    with pytest.raises(FileNotFoundError):
+        ReferenceArtifactReaderTool(store).invoke(request)
+
+
+def test_verified_text_cache_bounds_and_identity(tmp_path):
+    store = ReferenceStore(tmp_path)
+    for i in range(17):
+        body = str(i).encode()
+        store._verified_text("paper", "same-id", hashlib.sha256(body).hexdigest(), body)
+    assert len(store._texts) == 16
+    assert "0" not in store._texts.values()
+    body = b"x" * (256 * 1024 + 1)
+    assert store._verified_text("paper", "large", hashlib.sha256(body).hexdigest(), body) == body.decode()
+    assert max(map(len, store._texts.values())) == 2
+
+
+def test_parallel_warm_reads_preserve_ranges_and_do_not_cache_results(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    source = "图文🌱data" * 24
+    store, artifact = prepare(tmp_path, content=source)
+    def read(offset):
+        return store.read_document_slice("paper-1", artifact_id=artifact.artifact_id,
+                                         char_start=offset, max_chars=8)
+
+    expected = [read(i) for i in range(24)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        actual = list(pool.map(read, range(24)))
+    assert actual == expected
+    assert all(a is not b and a.text == source[i:i + 8] for i, (a, b) in enumerate(zip(actual, expected)))

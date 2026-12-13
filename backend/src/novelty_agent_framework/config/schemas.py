@@ -7,6 +7,7 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator
 
 
+from ..schemas.research_tools import REVIEWER_WINDOW_LIMIT
 from ..schemas.harness_status import HarnessStatusConfig
 
 
@@ -219,6 +220,8 @@ class ReviewerConfig(ConfigModel):
     max_total_read_chars: int = Field(default=96_000, gt=0)
     card_timeout_seconds: float = Field(default=240, gt=0)
     summary_timeout_seconds: float = Field(default=180, gt=0)
+    read_window_chars: int = Field(default=8_000, gt=0, le=REVIEWER_WINDOW_LIMIT)
+    summary_budget_mode: Literal["shared", "independent"] = "shared"
     summary_max_calls: int = Field(default=6, gt=0)
     summary_max_rechecks: int = Field(default=2, gt=0)
     summary_max_recheck_chars: int = Field(default=32_000, gt=0)
@@ -247,6 +250,9 @@ class ExtractorControlConfig(ConfigModel):
     reading_calls: int = Field(default=3, ge=1)
     max_read_segments: int | None = Field(default=None, ge=1)
     max_read_chars: int | None = Field(default=None, ge=1)
+    strategy: Literal["auto", "staged"] = "auto"
+    full_paper_prompt: str = "extractor/full_paper"
+    full_paper_counter: Literal["profile", "llama_cpp"] = "profile"
     generate_prompt: str = "extractor/generate"
     review_prompt: str = "extractor/semantic_review"
     reader_prompt: str = "extractor/reader_choices"
@@ -290,6 +296,7 @@ class WorkflowConfig(ConfigModel):
 
 
 class RuntimeDebugSettingsConfig(ConfigModel):
+    trace_mode: bool = False
     enabled: bool = True
     output_root: str = "outputs"
     archive_root: str = "docs/experiments/runtime"

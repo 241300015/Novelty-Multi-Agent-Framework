@@ -80,7 +80,7 @@ class Model:
         elif ctx['phase']=='generate':
             assert 'LATE-OMEGA' in ctx['reads'][0]['text']
             output={'option_id':ctx['option_id'],'points':[{'claim':'LATE-OMEGA scheduling',
-                'technical_features':['scheduling'],'source_locations':[location]}]}
+                'technical_features':['scheduling'],'source_locations':[ctx['reads'][0]['source_location']]}]}
         elif ctx['phase']=='post_generation_reading':
             option=next(o for o in ctx['options'] if o['kind']=='continue_review')
             output={'option_ids':[option['option_id']],'reason':'The only explicit method is already read; proceed to coverage review.'}
@@ -89,7 +89,7 @@ class Model:
                 for p in ctx['points']],'missing_contributions':[]}
 
         return ModelResponse(content=json.dumps(output))
-agent=NoveltyPointExtractorAgent(Model())
+agent=NoveltyPointExtractorAgent(Model(), harness_config={"strategy":"staged"})
 digest=build_paper_digest(p).model_copy(update={'paper_source':r.reference})
 assert 'LATE-OMEGA' not in digest.full_text_excerpt
 points=agent.extract(digest,previous_brief=None,attempt=1)
@@ -127,14 +127,18 @@ class TailClient:
         self.calls.append(text)
         ctx, _ = json.JSONDecoder().raw_decode(text[text.index('{'):])
         if ctx['phase'] == 'reading_scope':
-            assert ctx['digest']['paper_source']
+            assert 'paper_source' not in ctx['digest']
             assert any(row['segment_id'] == self.segment for row in ctx['content_list'])
             option = next(o for o in ctx['options'] if o.get('segment_id') == self.segment)
             data = {'option_ids':[option['option_id']], 'reason':'Read the late contribution.'}
         elif ctx['phase'] == 'generate':
-            assert 'LATE-OMEGA' in ctx['reads'][0]['text'] and self.location in text
+            assert 'LATE-OMEGA' in ctx['reads'][0]['text'] and self.location not in text
+            handle = ctx['reads'][0]['source_location']
+            assert handle.startswith('S')
+            items = options.response_format['json_schema']['schema']['properties']['points']['items']
+            assert handle in items['properties']['source_locations']['items']['enum']
             data = {'option_id':ctx['option_id'], 'points':[{'claim':'LATE-OMEGA mechanism',
-                'technical_features':['event scheduling'], 'source_locations':[self.location]}]}
+                'technical_features':['event scheduling'], 'source_locations':[handle]}]}
         elif ctx['phase'] == 'post_generation_reading':
             option = next(o for o in ctx['options'] if o['kind'] == 'continue_review')
             data = {'option_ids':[option['option_id']], 'reason':'Review the read contribution.'}
@@ -148,7 +152,7 @@ class TailClient:
 def test_extractor_reads_tail_and_saves_verified_locations(tmp_path, use_prompts):
     _, ref, digest = prepare(tmp_path)
     assert 'LATE-OMEGA' not in digest.full_text_excerpt
-    agent = NoveltyPointExtractorAgent(TailClient(ref), prompts=(
+    agent = NoveltyPointExtractorAgent(TailClient(ref), harness_config={"strategy":"staged"}, prompts=(
         PromptLibrary(Path('backend/src/novelty_agent_framework/prompts')) if use_prompts else None))
     points = agent.extract(digest, previous_brief=None, attempt=1)
     reading = agent.last_trace['reading']
@@ -205,7 +209,7 @@ def test_invalid_selection_gets_one_local_repair(tmp_path):
             return ModelResponse(content='{"option_ids":["invented"],"reason":"invalid"}')
         return original(messages, options=options)
     client.complete = complete
-    agent = NoveltyPointExtractorAgent(client)
+    agent = NoveltyPointExtractorAgent(client, harness_config={"strategy":"staged"})
     agent.extract(digest, previous_brief=None, attempt=1)
     assert agent.last_trace['events'][0]['code'] == 'tool.arguments.schema_invalid'
 
@@ -222,7 +226,7 @@ def test_unknown_citation_rejected_and_recorded(tmp_path):
                 {'claim':'unsupported','technical_features':['invented'], 'source_locations':['invented-range']}]}))
         return original(messages, options=options)
     client.complete = complete
-    agent = NoveltyPointExtractorAgent(client)
+    agent = NoveltyPointExtractorAgent(client, harness_config={"strategy":"staged"})
     with pytest.raises(ExtractorHarnessError, match='model.output_reference'):
         agent.extract(digest, previous_brief=None, attempt=1)
     assert agent.last_trace['execution_status'] == 'failed'
@@ -252,7 +256,7 @@ def test_workflow_persists_success_trace_without_runtime_debug(tmp_path):
             if not hasattr(self, 'client'):
                 self.client = TailClient(ref)
             return self.client.complete(messages, options=options)
-    workflow.point_extractor = NoveltyPointExtractorAgent(PersistedClient())
+    workflow.point_extractor = NoveltyPointExtractorAgent(PersistedClient(), harness_config={"strategy":"staged"})
     result = asyncio.run(workflow._extract_points({'paper':paper()}))
     workspace = tmp_path / paper().paper_id
     trace = json.loads((workspace / 'point_extraction_trace.json').read_text())
@@ -272,7 +276,7 @@ def test_workflow_persists_failure_trace_without_runtime_debug(tmp_path):
     class BrokenClient:
         def complete(self, messages, *, options=None):
             return ModelResponse(content='not json')
-    workflow.point_extractor = NoveltyPointExtractorAgent(BrokenClient())
+    workflow.point_extractor = NoveltyPointExtractorAgent(BrokenClient(), harness_config={"strategy":"staged"})
     with pytest.raises(WorkflowExecutionError):
         asyncio.run(workflow._extract_points({'paper':paper()}))
     trace = json.loads((tmp_path / paper().paper_id / 'point_extraction_trace.json').read_text())
@@ -318,9 +322,11 @@ def test_scope_gate_delivers_selected_reads_before_generation(tmp_path, scope, u
             return read(ctx, all=scope == 'full')
         if ctx['phase'] == 'generate':
             expected = reader.load()[1]['segments'] if scope == 'full' else [reader.load()[1]['segments'][-1]]
-            assert ctx['reads'] == [reader.read(r['segment_id']) for r in expected]
+            assert ctx['reads'] == [
+                {**reader.read(r['segment_id']), 'source_location': f'S{i}'}
+                for i, r in enumerate(expected, start=1 + len(ctx['metadata']))]
         return baseline(ctx)
-    agent = NoveltyPointExtractorAgent(Client(handler), prompts=(
+    agent = NoveltyPointExtractorAgent(Client(handler), harness_config={"strategy":"staged"}, prompts=(
         PromptLibrary(Path('backend/src/novelty_agent_framework/prompts')) if use_prompts else None))
     assert agent.extract(digest, previous_brief=None, attempt=1)
     assert bool(agent.last_trace['reading']['unread_segments']) == (scope != 'full')
@@ -338,7 +344,7 @@ def test_invalid_scope_cannot_bypass_gate(tmp_path, decision):
     from test_extractor_controlled import Client
     _, _, digest = prepare(tmp_path)
     client = Client(lambda ctx: decision)
-    agent = NoveltyPointExtractorAgent(client)
+    agent = NoveltyPointExtractorAgent(client, harness_config={"strategy":"staged"})
     with pytest.raises(ExtractorHarnessError):
         agent.extract(digest, previous_brief=None, attempt=1)
     assert len(client.calls) == 2

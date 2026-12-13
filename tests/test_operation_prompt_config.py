@@ -38,7 +38,7 @@ def test_profile_names_reach_all_extractor_and_coordinator_model_requests(tmp_pa
     monkeypatch.setattr('novelty_agent_framework.config.factory.build_prompt_library', lambda *args: PromptLibrary(tmp_path))
     monkeypatch.setattr('novelty_agent_framework.config.experiment.PROMPTS_ROOT', tmp_path)
     config = load_application_config(environ={}, overrides={
-        'point_extractor': {'harness': {'reader_prompt':'read', 'generate_prompt':'generate',
+        'point_extractor': {'harness': {'strategy':'staged', 'reader_prompt':'read', 'generate_prompt':'generate',
             'review_prompt':'semantic_review', 'correction_prompt':'correct'}},
         'coordinator': {'prompt_names': {k:k for k in ('supplement','synthesize')}},
     })

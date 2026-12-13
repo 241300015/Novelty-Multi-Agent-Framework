@@ -35,6 +35,8 @@ from novelty_agent_framework.core.runtime_artifacts import (
     RuntimeDebugConfig,
     RuntimeArtifactManager,
     current_runtime_artifacts,
+    reviewer_summary_budget,
+    SYNTHESIS_RESERVE_STOP,
     provider_request_budget_task,
 )
 from novelty_agent_framework.persistence import (
@@ -59,6 +61,7 @@ from ..agents import (
     DefaultEvidenceValidator,
     DemoCoordinator,
     DemoPointExtractor,
+    NoveltyPointExtractorAgent,
     DemoSearchPlanner,
     DemoTaskResearcher,
     build_paper_digest,
@@ -95,7 +98,6 @@ from ..core.recovery_planning import (SUPPLEMENT_ACTIONS, recovery_attempts, dec
     validate_planning_result, validate_supplement_tasks, INITIAL_PLANNING, task_validation_error)
 from ..schemas.failures import RecoveryAction, RecoveryDecision, FailureCode, FailureScope, make_failure
 
-SYNTHESIS_RESERVE_STOP = "synthesis_call_reserve_reached"
 SYNTHESIS_RESERVE_REASON = "调研或评审的模型调用额度已用完，剩余额度用于生成报告。报告依据已完成核验的材料。"
 
 T = TypeVar("T")
@@ -391,7 +393,9 @@ class NoveltyWorkflow:
 
         extraction_started = False
         try:
-            persisted_paper, _ = PaperReader(reference).load()
+            # The production Harness verifies the frozen snapshot itself before any model call.
+            persisted_paper = (state["paper"] if isinstance(self.point_extractor, NoveltyPointExtractorAgent)
+                               else PaperReader(reference).load()[0])
             digest = build_paper_digest(persisted_paper).model_copy(update={"paper_source": reference})
             try:
                 extraction_started = True
@@ -434,7 +438,7 @@ class NoveltyWorkflow:
         if trace and trace.get("scope_status") == "pending_coverage":
             issues.append(WorkflowIssue(
                 node="extract_points", code="point_coverage_unresolved",
-                message="候选通过模型审核不代表已独立验证整篇论文的贡献覆盖，提取范围仍待核查。",
+                message="生成查新点不代表已独立验证整篇论文的贡献覆盖，提取范围仍待核查。",
                 severity=IssueSeverity.WARNING,
             ))
         if missing_english:
@@ -908,8 +912,12 @@ class NoveltyWorkflow:
                                 summary_row.update(reused=True, reason_code="unchanged_gate_a_point_review",
                                     source_round=prior_point.get("source_round", prior_point.get("round")))
                                 return previous
+                        cfg = getattr(self.services.reviewer, "config", None)
+                        limit = (cfg.summary_max_calls
+                                 if getattr(cfg, "summary_budget_mode", "shared") == "independent"
+                                 else None)
                         async with semaphore:
-                            if _synthesis_reserve_reached():
+                            if limit is None and _synthesis_reserve_reached():
                                 summary_row["reason_code"] = SYNTHESIS_RESERVE_STOP
                                 # A completed summary's recorded adoption scope is
                                 # still valid when every adopted card can be reused.
@@ -925,17 +933,24 @@ class NoveltyWorkflow:
                                     return previous
                                 return _insufficient_point_review(point.point_id, SYNTHESIS_RESERVE_REASON,
                                                                   incomplete_reason="budget_exhausted")
+                            stopped = any(row.get("reason_code") == SYNTHESIS_RESERVE_STOP for row in rows)
+                            if stopped:
+                                summary_row["reason_code"] = SYNTHESIS_RESERVE_STOP
                             if all(row["status"] == "failed" for row in rows):
+                                if stopped:
+                                    return _insufficient_point_review(point.point_id, SYNTHESIS_RESERVE_REASON,
+                                                                      incomplete_reason="budget_exhausted")
                                 return _insufficient_point_review(point.point_id, "全部单卡评审执行失败。")
-                            save_summary = getattr(self.services.reviewer, "summarize_with_checkpoint", None)
-                            if callable(save_summary):
-                                attempt = await _resolve(save_summary(request, rows, output_root=self.output_root,
-                                    run_id=state.get("run_id", "untracked")))
-                                review = attempt.review
-                                summary_attempts.append({"point_id":point.point_id,
-                                    **attempt.model_dump(mode="json")})
-                            else:
-                                review = await _resolve(self.services.reviewer.summarize_reviews(request, rows))
+                            with reviewer_summary_budget(point.point_id, limit):
+                                save_summary = getattr(self.services.reviewer, "summarize_with_checkpoint", None)
+                                if callable(save_summary):
+                                    attempt = await _resolve(save_summary(request, rows, output_root=self.output_root,
+                                        run_id=state.get("run_id", "untracked")))
+                                    review = attempt.review
+                                    summary_attempts.append({"point_id":point.point_id,
+                                        **attempt.model_dump(mode="json")})
+                                else:
+                                    review = await _resolve(self.services.reviewer.summarize_reviews(request, rows))
                     else:
                         async with semaphore:
                             if _synthesis_reserve_reached():

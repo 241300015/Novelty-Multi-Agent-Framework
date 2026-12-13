@@ -77,6 +77,8 @@ def configured_prompt_names(config: ApplicationConfig) -> dict[str, dict[str, st
             config.researcher.prompt, guided_reading=guided_reading)},
         "search_planner": {"plan": config.search_planner.active_prompt},
     }
+    if config.point_extractor.harness.strategy == "auto":
+        result["point_extractor"]["full_paper"] = config.point_extractor.harness.full_paper_prompt
     if guided_reading:
         result["researcher"]["card_selection"] = CARD_SELECTION_PROMPT
     if config.reviewer is not None and config.reviewer.enabled:

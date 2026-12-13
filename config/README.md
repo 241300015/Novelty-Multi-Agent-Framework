@@ -80,3 +80,15 @@ Reviewer 默认 `controlled_reading=true`，单卡使用 `support_prompt=reviewe
 输出材料支撑性，不输出点级 verdict/confidence。原 `prompt` 和 `controlled_reading=false` 的旧路径保留。
 原有步骤、工具、字符和时间预算继续生效；新路径的格式修复也计入 `max_steps`。
 流程、兼容范围与交接契约见 [架构与 Harness 契约](../docs/agent/architecture-and-harness.md)。
+
+## 查新点全文提取
+
+默认配置 `point_extractor.harness.strategy=auto` 优先从本次运行的 PaperInput 快照读取全部正文。正常情况一次生成，只有格式、字段或引用错误才允许在生成预算内纠正一次。输出经程序校验后交给 Coordinator，未做模型自审，覆盖情况仍待核验。全文指 PaperInput.full_text，不重新解析 PDF，也不把参考文献缓存、图片原件或磁盘路径追加到提示。
+
+实验室双实例分别使用 `profiles/local-dev-4b.json`（8000）和 `profiles/local-dev-9b.json`（8001）。两者启用 `full_paper_counter=llama_cpp`，通过服务的 /props、/apply-template 和 /tokenize 核对上下文并预留输出。计数不可用、上下文不足或超出明确阅读上限时走分段流程。其他配置默认采用 `profile`，在未启用强制上下文准入时按请求字节数保守判断，可能提前选择分段。
+
+要单独对照原流程，可在现有配置中覆盖以下字段，无需关闭 Harness。
+
+```json
+{"point_extractor": {"harness": {"strategy": "staged"}}}
+```

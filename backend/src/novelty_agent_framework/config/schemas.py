@@ -247,6 +247,9 @@ class ExtractorControlConfig(ConfigModel):
     reading_calls: int = Field(default=3, ge=1)
     max_read_segments: int | None = Field(default=None, ge=1)
     max_read_chars: int | None = Field(default=None, ge=1)
+    strategy: Literal["auto", "staged"] = "auto"
+    full_paper_prompt: str = "extractor/full_paper"
+    full_paper_counter: Literal["profile", "llama_cpp"] = "profile"
     generate_prompt: str = "extractor/generate"
     review_prompt: str = "extractor/semantic_review"
     reader_prompt: str = "extractor/reader_choices"

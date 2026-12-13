@@ -33,8 +33,11 @@ Key boundary rules:
 
 ### 2.1 PointExtractor (`core/extractor_harness.py`, `agents/point_extractor.py`)
 - `point_extractor.harness.enabled` is strictly `true` (legacy non-harness extraction and `conservative_dedup` are removed).
-- Prompts: `prompts/extractor/{reader_choices,generate,semantic_review,correct}.md`.
-- Reads paper digest + `content-list.json` segments via Harness-issued choices; runs semantic review and bounded repair (`correct.md`) with explicit repair object contract.
+- The default `point_extractor.harness.strategy=auto` projects every verified PaperInput body segment and available abstract/contribution fields into `prompts/extractor/full_paper.md`. The model receives only the title and short source handles with text. The Harness restores frozen source locations before constructing NoveltyPoints. No model-generated IDs are accepted.
+- Full-paper extraction normally calls the model once. A contract failure permits one correction within the generation budget, retaining the system and paper messages as an immutable prefix. A successful draft has `exit_reason=contract_validated`, `semantic_review_passed=false` and pending coverage. It is never recorded as a semantic approval.
+- When the read limits or context prevent full input, the Harness falls back to staged reading. An unavailable local counter also selects staged reading. Context failures do not grant extra generation calls. Transport errors and invalid corrections stop the extraction. Set `strategy=staged` to select the original reader, generation, semantic review and bounded repair prompts directly.
+- The local DEV profiles set `full_paper_counter=llama_cpp` to check the rendered prompt and reserved output against the smaller of profile and slot windows. Other profiles use dispatch admission when enforced, otherwise a conservative request byte guard. This guard is not a token measurement. Custom clients without a fit check own admission.
+- The run-specific reading snapshot is separate from the subject-reference bootstrap cache. Keep the frozen run ID, source hash and offsets in the trace and persisted claims, never in the full-paper model prefix.
 
 ### 2.2 SearchPlanner — FB4 Independent Routes (`agents/independent_search_planner.py`, `agents/search_plan_compiler.py`)
 - Default `search_planner.strategy_mode = "fb4"` (prompt: `prompts/search_planner/routes.md`).

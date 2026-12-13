@@ -304,7 +304,7 @@ def test_raw_acquisition_does_not_require_parseable_text(tmp_path):
     assert retrieval.material_store.load(request().scope).parsed == []
 
 
-def test_legacy_reader_bridge_remains_available_only_when_explicitly_invoked(tmp_path):
+def test_legacy_reader_bridge_remains_available_only_when_explicitly_invoked(tmp_path, monkeypatch):
     retrieval, req = acquisition_tool(tmp_path)
     discovered = asyncio.run(retrieval.ainvoke(req))
     result = asyncio.run(retrieval.acquire_full_texts(req, [discovered.source_records[0].source_record_id]))
@@ -317,12 +317,27 @@ def test_legacy_reader_bridge_remains_available_only_when_explicitly_invoked(tmp
     parsed = LocalMaterialReader(retrieval.material_store).open_sync(open_request(raw)).document
     raw_artifact, parsed_artifact = retrieval.material_store.legacy_artifacts(parsed)
     store.merge_manifest("paper-1", artifacts=[raw_artifact, parsed_artifact])
+    parsed_calls = []
+    original = type(retrieval.material_store).parsed
+
+    def counted(self, ref):
+        parsed_calls.append(ref)
+        return original(self, ref)
+
+    monkeypatch.setattr(type(retrieval.material_store), "parsed", counted)
     read = ReferenceArtifactReaderTool(store).invoke(ReferenceReadRequest(
         subject_paper_id="paper-1", artifact_id=parsed_artifact.artifact_id, max_chars=1000))
     assert "Method uses a graph." in read.text
     checkpoint_read = store.read_document_slice("paper-1", artifact_id=read.artifact_id,
                                                 char_start=read.char_start, max_chars=read.char_end-read.char_start)
     assert checkpoint_read == read
+    assert parsed_calls == [parsed.ref, parsed.ref]
+    source_map = tmp_path / "paper-1" / "references" / parsed.source_map.relative_path
+    original_map = source_map.read_bytes()
+    source_map.write_bytes(b"tampered")
+    with pytest.raises(ValueError):
+        store.read_document_slice("paper-1", artifact_id=read.artifact_id, char_start=0, max_chars=100)
+    source_map.write_bytes(original_map)
     asyncio.run(retrieval.acquire_full_texts(req, [discovered.source_records[0].source_record_id]))
     assert len(retrieval.material_store.load(request().scope).parsed) == 1  # existing derived data is retained
     (tmp_path / "paper-1" / "references" / raw.relative_path).write_bytes(b"tamper")

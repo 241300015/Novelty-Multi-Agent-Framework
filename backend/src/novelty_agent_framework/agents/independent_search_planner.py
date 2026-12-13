@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
 
@@ -26,15 +25,21 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
     def _ordered_route_schema(self):
         """Constrain the three wire slots to the same levels used by bind()."""
         schema = self.draft_schema.model_json_schema()
-        routes = schema["properties"]["routes"]
-        item = routes.pop("items")
-        template = schema["$defs"][item["$ref"].split("/")[-1]]
-        routes["prefixItems"] = []
-        for level in INDEPENDENT_ROUTE_LEVELS:
-            slot = deepcopy(template)
-            slot["properties"]["level"] = {"type": "string", "const": level}
-            routes["prefixItems"].append(slot)
-        return schema
+        route_ref = schema["properties"]["routes"]["items"]["$ref"]
+        route = schema["$defs"][route_ref.split("/")[-1]]
+        del route["properties"]["level"]
+        route["required"].remove("level")
+        return {"type": "object", "additionalProperties": False,
+                "properties": {level: route for level in INDEPENDENT_ROUTE_LEVELS},
+                "required": list(INDEPENDENT_ROUTE_LEVELS)}
+
+    @staticmethod
+    def _bind_slots(data):
+        if not isinstance(data, dict) or set(data) != set(INDEPENDENT_ROUTE_LEVELS):
+            raise ValueError("Provide exactly one route per semantic level")
+        if any(not isinstance(row, dict) or "level" in row for row in data.values()):
+            raise ValueError("Route identity must be supplied only by the slot")
+        return {"routes": [{"level": level, **data[level]} for level in INDEPENDENT_ROUTE_LEVELS]}
 
     async def _plan(
         self, point: NoveltyPoint, task: ResearchTask, *, use_async_client: bool,
@@ -54,35 +59,39 @@ class IndependentSearchPlannerAgent(SearchPlannerAgent):
 
         payload = _route_input(point, task)
         prompts = self._prompts or PromptLibrary(Path(__file__).parents[1] / "prompts")
-        rendered = prompts.render(
-            self.prompt_name,
-            payload=json.dumps(payload, ensure_ascii=False),
-            schema=json.dumps(self.draft_schema.model_json_schema(), ensure_ascii=False),
-        )
-        slot = "{concept_group_instruction}"
-        system = rendered.system.replace(slot, self.concept_group_instruction)
-        if self.strategy_mode == "fb4" and slot not in rendered.system:
-            system = f"{system}\n{self.concept_group_instruction}"
-        messages = [ChatMessage(role="system", content=system),
-                    ChatMessage(role="user", content=rendered.user)]
         record("prepared_input", payload)
         phase = "model_call"
         try:
             client = self._client()
             options = self._call_options("")
             profile = getattr(client, "profile", None)
-            if ("json_schema" in getattr(profile, "supported_params", ())
-                    and (options.response_format or {}).get("type") in {None, "json_object"}):
+            structured = ("json_schema" in getattr(profile, "supported_params", ())
+                          and (options.response_format or {}).get("type") in {None, "json_object"})
+            schema = self._ordered_route_schema() if structured else self.draft_schema.model_json_schema()
+            rendered = prompts.render(
+                self.prompt_name,
+                payload=json.dumps(payload, ensure_ascii=False),
+                schema=json.dumps(schema, ensure_ascii=False),
+            )
+            slot = "{concept_group_instruction}"
+            system = rendered.system.replace(slot, self.concept_group_instruction)
+            if self.strategy_mode == "fb4" and slot not in rendered.system:
+                system = f"{system}\n{self.concept_group_instruction}"
+            messages = [ChatMessage(role="system", content=system),
+                        ChatMessage(role="user", content=rendered.user)]
+            if structured:
                 options = replace(options, response_format={
                     "type": "json_schema",
                     "json_schema": {"name": self.draft_schema.__name__, "strict": True,
-                                    "schema": self._ordered_route_schema()},
+                                    "schema": schema},
                 })
             response = (await client.acomplete(messages, options=options) if use_async_client
                         else client.complete(messages, options=options))
             phase = "draft_validation"
             data = self._parse_model_response(response)
             record("parsed_model_json", data)
+            if structured:
+                data = self._bind_slots(data)
             plan = self.draft_schema.model_validate(data).bind(task)
         except Exception as exc:
             code = (model_failure_code(exc) if phase == "model_call" else output_failure_code(exc))

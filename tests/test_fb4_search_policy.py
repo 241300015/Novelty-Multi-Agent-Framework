@@ -191,15 +191,19 @@ def test_fb4_advertised_schema_uses_the_same_nested_contract_in_one_call():
 
     config = load_application_config(environ={})
     planner = build_search_planner(legacy_shape(config), None, None)
-    client = PlannerClient(json.dumps(fb4_payload()))
+    rows = fb4_payload()["routes"]
+    slots = {row.pop("level"): row for row in rows}
+    client = PlannerClient(json.dumps(slots))
     client.profile = SimpleNamespace(supported_params={"json_schema"})
     planner.model_client = client
-    planner.plan(POINT, TASK)
+    plan = planner.plan(POINT, TASK)
     (_, options), = client.calls
     schema = options.response_format["json_schema"]["schema"]
-    routes = schema["properties"]["routes"]
-    assert routes["minItems"] == routes["maxItems"] == 3
-    assert [slot["properties"]["level"]["const"] for slot in routes["prefixItems"]] == [
-        "direct_precedent", "similar_mechanism", "similar_effect"]
+    assert schema["required"] == [route.level for route in plan.strategies]
+    assert set(schema["properties"]) == set(slots)
     expected = FB4RouteDraftSet.model_json_schema()["$defs"]["FB4RouteDraft"]["properties"]
-    assert all(slot["properties"]["concepts"] == expected["concepts"] for slot in routes["prefixItems"])
+    assert all(slot["properties"]["concepts"] == expected["concepts"] for slot in schema["properties"].values())
+    with pytest.raises(ValueError):
+        planner._bind_slots({**slots, "unexpected": {}})
+    with pytest.raises(ValueError):
+        planner._bind_slots({**slots, "direct_precedent": {"level": "similar_effect"}})

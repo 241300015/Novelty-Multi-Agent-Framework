@@ -349,6 +349,8 @@ def test_late_transport_completion_is_recorded_without_reviving_cancelled_run(mo
     assert call["transport_inflight_unknown"] is False
     assert call["late_completion"]["response_id"] == "request-1"
     phases = [item["phase"] for item in call["timeline"]]
+    from backend.env.context_admission import payload_fingerprint
+    assert call["timeline"][0]["payload_sha256"] == payload_fingerprint(call["request_payload"])
     assert phases == ["TRANSPORT_INVOKED", "RESPONSE_HEADERS",
                       "RESPONSE_BODY_COMPLETE", "RESPONSE_PARSED"]
     archived = next((tmp_path / "archive").glob("**/llm_calls/*.json"))

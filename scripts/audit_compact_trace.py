@@ -54,7 +54,7 @@ def audit(root: Path) -> dict:
                 responses[call] = data
             elif kind == "model.progress":
                 milestone = data["milestone"]
-                if milestone["phase"] == "CONTEXT_ADMISSION" and milestone.get("payload_sha256"):
+                if milestone["phase"] in ("CONTEXT_ADMISSION", "TRANSPORT_INVOKED") and milestone.get("payload_sha256"):
                     fingerprints[call] = milestone["payload_sha256"]
             elif kind == "stage.end":
                 stages[path.name] = [data["stage_name"], data["status"], data["duration_ms"]]
@@ -74,7 +74,7 @@ def audit(root: Path) -> dict:
         calls[call] = req | dict(verified=req["sha256"] == fingerprints[call]
                                  if call in fingerprints else None, status=r.get("status"),
                                  ms=r.get("duration_ms"), tokens=tokens, rmb=cost)
-        totals.update({k: v for k, v in tokens.items() if isinstance(v, int)})
+        totals.update({k: v for k, v in tokens.items() if type(v) is int})
         if cost is not None:
             totals["rmb"] += cost
     trace = sum(p.stat().st_size for p in files if p.parent.name == "traces")

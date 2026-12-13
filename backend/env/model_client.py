@@ -28,7 +28,7 @@ from .astra_chat import is_astra_chat, prepare_astra_payload
 from .luna_chat import is_luna_chat, needs_result_wrapper, prepare_luna_payload, unwrap_luna_content
 
 from .context_admission import (ContextAdmissionConfig, ContextTokenMeasurement, ContextRecordingError, ContextMeasurementUnavailable,
-    TokenCounter, count_vllm_tokens, diagnostic_endpoint, evaluate_context_admission)
+    TokenCounter, count_vllm_tokens, diagnostic_endpoint, evaluate_context_admission, payload_fingerprint)
 
 
 def _load_dev_env() -> None:
@@ -517,7 +517,8 @@ class OpenAICompatibleChatClient:
             ))
 
         try:
-            milestone("TRANSPORT_INVOKED", timeout_seconds=timeout)
+            milestone("TRANSPORT_INVOKED", timeout_seconds=timeout,
+                      payload_sha256=payload_fingerprint(payload))
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 headers = getattr(response, "headers", None)
                 milestone("RESPONSE_HEADERS", http_status=getattr(response, "status", None),

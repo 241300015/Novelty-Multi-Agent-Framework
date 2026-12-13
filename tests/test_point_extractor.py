@@ -144,7 +144,7 @@ def test_direct_constructor_uses_harness_without_opt_in(tmp_path):
     result = agent.extract(digest, previous_brief=None, attempt=1)
     assert len(result) == 1
     assert agent.last_trace['harness'] == 'extractor_choices_v6'
-    assert client.calls[0]['digest'] == digest.model_dump(mode='json')
+    assert client.calls[0]['digest'] == digest.model_dump(mode='json', exclude={'paper_source'})
     assert client.calls[0]['content_list']
     assert agent.model_options is options
 

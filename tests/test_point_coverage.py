@@ -8,7 +8,8 @@ def test_digest_and_directory_do_not_count_as_body_reading(tmp_path):
     agent, client, digest, _ = setup(tmp_path, baseline, max_read_chars=4000)
     agent.extract(digest, previous_brief=None, attempt=1)
     initial = client.calls[0]
-    assert initial['digest'] == digest.model_dump(mode='json')
+    assert initial['digest'] == digest.model_dump(mode='json', exclude={'paper_source'})
+    assert agent.last_trace['calls'][0]['input']['digest'] == digest.model_dump(mode='json')
     assert len(initial['content_list']) == 3
     assert agent.last_trace['reading']['unread_segments']
     assert agent.last_trace['coverage_complete'] is False

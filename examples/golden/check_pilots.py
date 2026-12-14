@@ -52,5 +52,5 @@ def check(folder):
 
 
 if __name__ == "__main__":
-    for name in ("s13", "s15"):
+    for name in ("s06", "s13", "s15", "s16"):
         check(ROOT/name)

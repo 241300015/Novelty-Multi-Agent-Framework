@@ -1,0 +1,68 @@
+[
+  {
+    "point": "NP-1",
+    "feature": "F1",
+    "page": 4,
+    "basis": "表 1 首步通道数由 k 变为 tk，考查扩张块。",
+    "examples": {
+      "met": "先以 1×1 点卷积升维扩宽通道。",
+      "omitted": "先用点卷积处理输入。",
+      "contradicted": "第一层 1×1 卷积先把通道数减半。"
+    }
+  },
+  {
+    "point": "NP-1",
+    "feature": "F2",
+    "page": 4,
+    "basis": "表 1 中空间过滤发生在收窄之前。",
+    "examples": {
+      "met": "宽层做 3×3 深度卷积后以 1×1 点卷积降维。",
+      "omitted": "块中采用了深度可分离卷积。",
+      "contradicted": "先以 1×1 投影收窄，再做 3×3 逐通道卷积。"
+    }
+  },
+  {
+    "point": "NP-1",
+    "feature": "F3",
+    "page": 8,
+    "basis": "第 6.4 节和图 6b 比较捷径端点的位置。",
+    "examples": {
+      "met": "跳连从窄输入跨到窄输出。",
+      "omitted": "该块有跳跃连接。",
+      "contradicted": "捷径连接两个扩展后的宽层。"
+    }
+  },
+  {
+    "point": "NP-2",
+    "feature": "F1",
+    "page": 4,
+    "basis": "表 1 前两步各有激活。",
+    "examples": {
+      "met": "升维后和逐通道卷积后各接一次 ReLU6。",
+      "omitted": "中间采用 ReLU6。",
+      "contradicted": "仅扩展后使用 ReLU6，逐通道层后取消激活。"
+    }
+  },
+  {
+    "point": "NP-2",
+    "feature": "F2",
+    "page": 4,
+    "basis": "表 1 最后一行标为线性投影。",
+    "examples": {
+      "met": "投影到低维的点卷积输出不接激活函数。",
+      "omitted": "末层输出较窄。",
+      "contradicted": "窄投影后继续使用 ReLU6。"
+    }
+  },
+  {
+    "point": "NP-2",
+    "feature": "F3",
+    "page": 6,
+    "basis": "图 6a 的对比方向见第 8 页第 6.4 节。",
+    "examples": {
+      "met": "图中去掉瓶颈处的 ReLU6 后表现更好。",
+      "omitted": "作者对比了瓶颈层有无激活的情况。",
+      "contradicted": "图中给瓶颈添加 ReLU6 后效果更好。"
+    }
+  }
+]

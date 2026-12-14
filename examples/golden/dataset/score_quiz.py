@@ -1,12 +1,13 @@
 """Score three-way calibration decisions, not unrestricted model outputs."""
 import json
-import sys
+import argparse
 from collections import Counter
-from build import HERE, LABELS, load, require, sha
+from build import HERE, LABELS, SAMPLES, VERSION, load, require, sha
 
 
-def score(rows):
-    root = HERE/"v0.1.0"
+def score(rows, version=VERSION):
+    require(version in SAMPLES, "unknown version")
+    root = HERE/("v"+version)
     key = "keys/quiz.jsonl"
     raw = (root/key).read_bytes()
     require(sha(raw) == load(root/"manifest.json")["files"][key]["sha256"], "key changed")
@@ -25,5 +26,9 @@ def score(rows):
 
 
 if __name__ == "__main__":
-    with open(sys.argv[1], encoding="utf-8-sig") as source:
-        print(json.dumps(score(json.loads(line) for line in source if line.strip()), indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("predictions")
+    parser.add_argument("--version", choices=SAMPLES, default=VERSION)
+    args = parser.parse_args()
+    with open(args.predictions, encoding="utf-8-sig") as source:
+        print(json.dumps(score((json.loads(line) for line in source if line.strip()), args.version), indent=2))

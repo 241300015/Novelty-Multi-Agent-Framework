@@ -1,4 +1,4 @@
-"""One offline scan for the S13 and S15 development pilots. No workflow dependencies."""
+"""Offline pilot replay. Pass a corpus path followed by optional sample names."""
 import hashlib
 import json
 import re
@@ -22,8 +22,8 @@ def select(rows, limit=8):
     return list(dict.fromkeys(x for batch in zip_longest(*rows) for x in batch if x))[:limit]
 
 
-def scan_full(path):
-    plans = {k: read(ROOT/k/"plan.json") for k in ("s13", "s15")}
+def scan_full(path, names=("s13", "s15")):
+    plans = {k: read(ROOT/k/"plan.json") for k in names}
     rules = {(k, i): [[norm(t) for t in group] for group in route["concepts"]]
              for k, p in plans.items() for i, route in enumerate(p["routes"])}
     heads = {t.split()[0].encode() for q in rules.values() for t in q[0]}
@@ -58,8 +58,8 @@ def scan_full(path):
     return plans, corpus, records, ordered
 
 
-def scan(path):
-    plans, corpus, records, ordered = scan_full(path)
+def scan(path, names=("s13", "s15")):
+    plans, corpus, records, ordered = scan_full(path, names)
     for k, p in plans.items():
         rows = []
         for i, route in enumerate(p["routes"]):
@@ -82,4 +82,5 @@ def scan(path):
 
 if __name__ == "__main__":
     scan(Path(sys.argv[1]) if len(sys.argv)>1 else
-         Path.home()/"download/novelty/arxiv/metadata/kaggle-arxiv-v315.jsonl")
+         Path.home()/"download/novelty/arxiv/metadata/kaggle-arxiv-v315.jsonl",
+         sys.argv[2:] or ("s13", "s15"))

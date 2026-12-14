@@ -1,0 +1,67 @@
+{
+  "sample": "S13",
+  "paper": "../../paper-samples/2024.emnlp-main.456.pdf",
+  "sha256": "524f351c7dc3a1da7463c6a21f0c655586e87481478659cc0274fda40816e1f3",
+  "pages": 22,
+  "title": "Evaluating Character Understanding of Large Language Models via Character Profiling from Fictional Works",
+  "points": [
+    {
+      "id": "NP-1",
+      "claim": "以虚构作品角色为单位生成四维画像，并构建经人工核验的 CROSS 参考画像。",
+      "required": [
+        "角色画像是评价产物，包含属性、关系、事件、个性四维",
+        "使用 SuperSummary 的专家材料构成参考来源",
+        "用 GPT-4 重组，并由两名标注者核对原材料"
+      ],
+      "locations": [
+        [
+          2,
+          "attributes, relationships, events, and personality"
+        ],
+        [
+          5,
+          "SuperSummary"
+        ],
+        [
+          14,
+          "two annotators"
+        ]
+      ],
+      "trap": "把人工核对写成完全人工撰写，或把沿用的分层合并算法说成本研究首创。",
+      "examples": [
+        "用属性、关系、事件和个性四方面概括小说角色。",
+        "对角色作多维度分析。",
+        "画像只包含属性和个性两维。"
+      ]
+    },
+    {
+      "id": "NP-2",
+      "claim": "内在评价对照参考画像检查事实一致性，外在评价用画像支持的角色决策动机识别。",
+      "required": [
+        "以生成画像和参考画像的事实一致性作为内在评价",
+        "外在评价给出角色画像、角色决策和动机问题，从候选中选动机",
+        "观察动机识别表现来检验画像对下游理解的帮助"
+      ],
+      "locations": [
+        [
+          4,
+          "comparing the model-summarized profile with the reference profile"
+        ],
+        [
+          5,
+          "Motivation Recognition task for downstream evaluation"
+        ],
+        [
+          6,
+          "Motivation Recognition ablation study"
+        ]
+      ],
+      "trap": "把评价动机识别的正确率写成画像本身的事实一致性得分。",
+      "examples": [
+        "用参考画像核对生成画像中的事实。",
+        "评价摘要好坏。",
+        "内在分数只计算动机选择题的准确率。"
+      ]
+    }
+  ]
+}

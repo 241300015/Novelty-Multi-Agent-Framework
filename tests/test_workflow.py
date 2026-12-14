@@ -22,7 +22,7 @@ from novelty_agent_framework.agents import (
 from novelty_agent_framework.core.errors import WorkflowExecutionError
 from novelty_agent_framework.core import RuntimeDebugConfig
 from novelty_agent_framework.ports import ValidationResult
-from novelty_agent_framework.persistence import ReferenceStore, persist_workflow_input
+from novelty_agent_framework.persistence import ReferenceStore
 from novelty_agent_framework.schemas import (
     Artifact,
     ArtifactRole,
@@ -233,11 +233,10 @@ def build_workflow(researcher=None, validator=None, planner=None, **config):
 
 def test_graph_replaces_fixed_retrieval_nodes():
     nodes = NoveltyWorkflow.default().graph.get_graph().nodes
-    assert "dispatch_research_tasks" in nodes
-    assert "run_research_task" in nodes
+    assert "plan_and_research" in nodes
     assert "validate_evidence" in nodes
     assert "dispatch_planning_tasks" in nodes
-    assert "plan_research_task" in nodes
+    assert "dispatch_research_tasks" not in nodes
     assert "plan_search" not in nodes
     assert "retrieve_candidates" not in nodes
     assert "parallel_research" not in nodes
@@ -347,49 +346,11 @@ def test_each_task_is_isolated_and_fan_out_runs_concurrently():
     )
 
 
-def _six_task_planning_state():
-    paper = make_paper(claims=3)
-    points = DemoPointExtractor().extract(
-        build_paper_digest(paper), previous_brief=None, attempt=1
-    )
-    brief = DemoCoordinator().plan(paper, points=points, attempt=1)
-    plans = [
-        DemoSearchPlanner().plan(
-            next(point for point in points if point.point_id == task.novelty_point_id),
-            task,
-        )
-        for task in brief.research_tasks
-    ]
-    return {
-        "paper": paper,
-        "run_id": "run-plan-completeness",
-        "novelty_points": points,
-        "research_tasks": brief.research_tasks,
-        "all_research_tasks": brief.research_tasks,
-        "search_plans": plans,
-        "rounds": 1,
-    }
-
-
-def test_six_tasks_five_plans_fails_closed_before_research_dispatch():
-    workflow, _ = build_workflow()
-    state = _six_task_planning_state()
-    state["search_plans"] = state["search_plans"][:-1]
-
-    with pytest.raises(WorkflowExecutionError, match="completeness check failed"):
-        asyncio.run(workflow._dispatch_research_tasks(state))
-
-
 def test_six_tasks_six_plans_dispatches_all_tasks():
-    workflow, _ = build_workflow()
-    state = _six_task_planning_state()
-    persist_workflow_input(
-        state["paper"], output_root=workflow.output_root, run_id=state["run_id"]
-    )
-
-    sends = asyncio.run(workflow._dispatch_research_tasks(state))
-
-    assert len(sends) == 6
+    workflow, researcher = build_workflow(max_rounds=1, max_concurrency=2)
+    workflow.run(make_paper(claims=3))
+    assert len(researcher.calls) == 6
+    assert researcher.max_active <= 2
 
 
 def test_planner_failure_marks_runtime_failed(tmp_path):
@@ -626,42 +587,28 @@ def test_trace_switch_keeps_offline_workflow_business_result(tmp_path):
         check_refs(json.loads(path.read_text()))
 
 
-def test_planning_fan_out_respects_concurrency_and_fan_in_barrier():
+def test_slow_planner_waits_for_sibling_research_without_blocking_it():
+    started = asyncio.Event()
+    researched = asyncio.Event()
+
     class AsyncPlanner(DemoSearchPlanner):
-        def __init__(self):
-            self.active = 0
-            self.peak = 0
-            self.calls = []
-            self.completed = []
-            self.first_pair = asyncio.Event()
-
         async def aplan(self, point, task):
-            self.active += 1
-            self.peak = max(self.peak, self.active)
-            self.calls.append((point.point_id, task.task_id))
-            if self.active == 2:
-                self.first_pair.set()
-            try:
-                await self.first_pair.wait()
-                await asyncio.sleep(0.01)
-                plan = super().plan(point, task)
-                self.completed.append((point.point_id, task.task_id))
-                return plan
-            finally:
-                self.active -= 1
+            if task.task_id == "T-1":
+                started.set()
+                await researched.wait()
+            else:
+                await started.wait()
+            return super().plan(point, task)
 
-        def plan(self, point, task):
-            raise AssertionError("Workflow must prefer async planning")
-
-    planner = AsyncPlanner()
-    workflow, researcher = build_workflow(planner=planner, max_concurrency=2, max_rounds=1)
+    workflow, researcher = build_workflow(planner=AsyncPlanner(), max_concurrency=2, max_rounds=1)
     original = researcher.ainvoke
+
     async def research(request):
-        assert len(planner.completed) == len(planner.calls)
-        assert planner.active == 0
-        return await original(request)
+        result = await original(request)
+        if request.research_task.task_id == "T-2":
+            researched.set()
+        return result
+
     researcher.ainvoke = research
-    asyncio.run(asyncio.wait_for(workflow.arun(make_paper(claims=3)), timeout=10))
-    assert planner.peak == 2
-    assert len(planner.completed) == len(researcher.calls)
-    assert len(planner.completed) >= 3
+    asyncio.run(asyncio.wait_for(workflow.arun(make_paper()), timeout=10))
+    assert [call.research_task.task_id for call in researcher.calls] == ["T-2", "T-1"]

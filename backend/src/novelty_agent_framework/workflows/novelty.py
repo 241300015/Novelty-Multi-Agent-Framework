@@ -48,7 +48,6 @@ from novelty_agent_framework.persistence import (
     persist_reviewer_artifact,
     persist_integrity_audit,
     persist_report,
-    persist_retrieval_plans,
     persist_task_research_result,
     persist_task_retrieval_audit,
     persist_workflow_input,
@@ -132,7 +131,6 @@ _STAGE_NAMES = (
     "plan",
     "dispatch_planning_tasks",
     "plan_research_task",
-    "dispatch_research_tasks",
     "run_research_task",
     "validate_evidence",
     "review_evidence",
@@ -257,18 +255,9 @@ class NoveltyWorkflow:
             "dispatch_planning_tasks",
             self._record_stage("dispatch_planning_tasks", self._dispatch_node),
         )
-        builder.add_node(
-            "plan_research_task",
-            self._record_stage("plan_research_task", self._plan_research_task),
-        )
-        builder.add_node(
-            "dispatch_research_tasks",
-            self._record_stage("dispatch_research_tasks", self._dispatch_node),
-        )
-        builder.add_node(
-            "run_research_task",
-            self._record_stage("run_research_task", self._run_research_task),
-        )
+        # A single Send owns both stages. Separate graph nodes would introduce
+        # a LangGraph superstep barrier between planning and retrieval.
+        builder.add_node("plan_and_research", self._plan_and_research)
         builder.add_node(
             "validate_evidence",
             self._record_stage("validate_evidence", self._validate_evidence),
@@ -319,15 +308,9 @@ class NoveltyWorkflow:
         builder.add_conditional_edges(
             "dispatch_planning_tasks",
             self._dispatch_planning_tasks,
-            ["plan_research_task", "dispatch_research_tasks"],
+            ["plan_and_research", "validate_evidence"],
         )
-        builder.add_edge("plan_research_task", "dispatch_research_tasks")
-        builder.add_conditional_edges(
-            "dispatch_research_tasks",
-            self._dispatch_research_tasks,
-            ["run_research_task", "validate_evidence"],
-        )
-        builder.add_edge("run_research_task", "validate_evidence")
+        builder.add_edge("plan_and_research", "validate_evidence")
         builder.add_edge("validate_evidence", "review_evidence")
         builder.add_edge("review_evidence", "validate_synthesis_input")
         builder.add_edge(
@@ -491,6 +474,11 @@ class NoveltyWorkflow:
             runtime.reserve_synthesis_calls(len(points))
         return {
             "brief": brief,
+            "issues": [
+                WorkflowIssue(node="plan", code=FailureCode.COORDINATOR_TASK_COVERAGE.value,
+                              message=f"{p.point_id} 首轮未分配检索任务。")
+                for p in points if not any(t.novelty_point_id == p.point_id for t in brief.research_tasks)
+            ],
             "research_tasks": list(brief.research_tasks),
             "all_research_tasks": list(brief.research_tasks),
             "rounds": 1,
@@ -504,7 +492,7 @@ class NoveltyWorkflow:
     async def _dispatch_planning_tasks(self, state: NoveltyState):
         tasks = state.get("research_tasks", [])
         if not tasks:
-            return "dispatch_research_tasks"
+            return "validate_evidence"
         points = {item.point_id: item for item in state.get("novelty_points", [])}
         # Defensive boundary for direct dispatch callers; never silently drop a task.
         if len(points) != len(state.get("novelty_points", [])):
@@ -513,20 +501,39 @@ class NoveltyWorkflow:
             if task.novelty_point_id not in points:
                 raise task_validation_error(FailureCode.COORDINATOR_POINT_SCOPE,
                     f"任务引用了未知查新点：{task.novelty_point_id}")
-        sends = [
+        if len({_task_key(t) for t in tasks}) != len(tasks):
+            raise task_validation_error(FailureCode.COORDINATOR_TASK_DUPLICATE, "重复的检索任务")
+        target = identity_from_paper(state["paper"])
+        return [
             Send(
-                "plan_research_task",
+                "plan_and_research",
                 {
                     "current_point": points[task.novelty_point_id],
                     "current_task": task,
                     "subject_paper_id": state["paper"].paper_id,
                     "run_id": state.get("run_id"),
+                    "target_identity": target,
+                    "current_recovery": state.get("recovery_directives", {}).get(
+                        _recovery_key(task.novelty_point_id, task.task_id)),
                     "recovery_search_plans": state.get("recovery_search_plans", {}),
                 },
             )
             for task in tasks
         ]
-        return sends or "dispatch_research_tasks"
+
+    async def _plan_and_research(self, state: NoveltyState) -> dict[str, Any]:
+        planned = await self._record_stage("plan_research_task", self._plan_research_task)(state)
+        plans = planned.get("search_plans", [])
+        if not plans and planned.get("task_research_results"):
+            return planned
+        task = state["current_task"]
+        if len(plans) != 1 or (plans[0].novelty_point_id, plans[0].task_id) != _task_key(task):
+            raise WorkflowExecutionError(
+                f"SearchPlan 与任务绑定不一致：{task.novelty_point_id} / {task.task_id}"
+            )
+        result = await self._record_stage("run_research_task", self._run_research_task)(
+            {**state, "current_search_plan": plans[0]})
+        return {**planned, **result}
 
     async def _plan_research_task(self, state: NoveltyState) -> dict[str, Any]:
         point = state["current_point"]
@@ -574,66 +581,7 @@ class NoveltyWorkflow:
                 raise
             result = self._budget_stopped_task(state, task, node="plan_research_task")
             return {"budget_stopped_planning_tasks": [task], "task_research_results": [result]}
-        if plan.task_id != task.task_id or plan.novelty_point_id != point.point_id:
-            raise WorkflowExecutionError(
-                f"SearchPlan 与任务绑定不一致：{point.point_id} / {task.task_id}"
-            )
         return {"search_plans": [plan]}
-
-    async def _dispatch_research_tasks(self, state: NoveltyState):
-        tasks = state.get("research_tasks", [])
-        if not tasks:
-            return "validate_evidence"
-        stopped = {_task_key(task) for task in state.get("budget_stopped_planning_tasks", [])}
-        failed = [_task_key(task) for task in state.get("failed_planning_tasks", [])]
-        if failed:
-            expected = {_task_key(task) for task in state.get("all_research_tasks", tasks)}
-            if len(set(failed)) != len(failed) or not set(failed) <= expected - stopped:
-                raise WorkflowExecutionError("检索规划失败记录重复、越界或与预算停止记录冲突")
-            if not state.get("search_plans"):
-                raise WorkflowExecutionError("检索规划失败，当前运行没有可执行的检索计划")
-            stopped.update(failed)
-        _require_complete_search_plans(
-            [task for task in state.get("all_research_tasks", tasks) if _task_key(task) not in stopped],
-            state.get("search_plans", []),
-        )
-        points = {item.point_id: item for item in state.get("novelty_points", [])}
-        plans = {
-            (item.novelty_point_id, item.task_id): item
-            for item in state.get("search_plans", [])
-        }
-        persist_retrieval_plans(
-            state["paper"],
-            state.get("all_research_tasks", []),
-            search_plans=state.get("search_plans", []),
-            rounds=state.get("rounds", 0),
-            point_order=[item.point_id for item in state.get("novelty_points", [])],
-            output_root=self.output_root,
-            run_id=state.get("run_id"),
-        )
-        sends = []
-        for task in tasks:
-            if _task_key(task) in stopped:
-                continue
-            point = points.get(task.novelty_point_id)
-            plan = plans.get((task.novelty_point_id, task.task_id))
-            if point is None or plan is None:
-                continue
-            sends.append(
-                Send(
-                    "run_research_task",
-                    {
-                        "subject_paper_id": state["paper"].paper_id,
-                        "run_id": state["run_id"],
-                        "current_point": point,
-                        "current_task": task,
-                        "current_search_plan": plan,
-                        "target_identity": identity_from_paper(state["paper"]),
-                        "current_recovery": state.get("recovery_directives", {}).get(_recovery_key(point.point_id, task.task_id)),
-                    },
-                )
-            )
-        return sends or "validate_evidence"
 
     def _budget_stopped_task(self, state, task, *, node):
         event = make_failure(FailureCode.MODEL_CALL_BUDGET, scope=FailureScope(
@@ -706,6 +654,10 @@ class NoveltyWorkflow:
         }
 
     async def _validate_evidence(self, state: NoveltyState) -> dict[str, Any]:
+        # The only batch join is here. Persist the combined audit once after
+        # all independent task chains have completed.
+        if state.get("failed_planning_tasks") and not state.get("search_plans"):
+            raise WorkflowExecutionError("检索规划失败，当前运行没有可执行的检索计划")
         persist_task_retrieval_audit(
             state["paper"],
             state.get("all_research_tasks", []),
@@ -1421,7 +1373,7 @@ class NoveltyWorkflow:
         limitations = list(report.limitations)
         limitations.extend(
             issue.message for issue in state.get("issues", [])
-            if issue.node == "plan_research_task"
+            if issue.node in {"plan", "plan_research_task"}
         )
         if partial_reviews:
             limitations.append("部分单卡核验已保存，但查新点汇总未完成；局部核验不能替代最终裁定。")
@@ -1691,27 +1643,3 @@ def _model_budget_failure(error):
             return True
         error = error.__cause__
     return False
-
-
-def _require_complete_search_plans(
-    tasks: list[ResearchTask], plans: list[SearchPlan]
-) -> None:
-    """Fail closed when planning fan-in does not exactly cover current tasks."""
-
-    expected = {_task_key(task) for task in tasks}
-    actual = {(plan.novelty_point_id, plan.task_id) for plan in plans}
-    missing = sorted(expected - actual)
-    unexpected = sorted(actual - expected)
-    duplicate_count = len(plans) - len(actual)
-    if missing or unexpected or duplicate_count:
-        detail = {
-            "expected_task_count": len(tasks),
-            "search_plan_count": len(plans),
-            "missing_task_keys": [list(key) for key in missing],
-            "unexpected_plan_keys": [list(key) for key in unexpected],
-            "duplicate_plan_count": duplicate_count,
-        }
-        raise WorkflowExecutionError(
-            "SearchPlan completeness check failed: "
-            + json.dumps(detail, ensure_ascii=False, sort_keys=True)
-        )

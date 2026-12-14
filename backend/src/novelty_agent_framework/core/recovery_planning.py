@@ -112,7 +112,7 @@ def validate_supplement_tasks(tasks, *, brief, decisions, languages, attempt, tr
                         if trigger_code else f"T-R{attempt}-{counts[task.novelty_point_id]}"), "attempt": attempt,
         }))
     missing = allowed - {t.novelty_point_id for t in normalized}
-    if missing:
+    if missing and (not initial or not normalized):
         target = "原始查新点" if initial else "补检决策"
         raise task_validation_error(C.COORDINATOR_TASK_COVERAGE,
             f"Coordinator 未为全部{target}生成任务：{sorted(missing)}")

@@ -36,7 +36,6 @@ def inputs(kind):
     ('language', C.COORDINATOR_TASK_LANGUAGE),
     ('type', C.COORDINATOR_TASK_TYPE),
     ('description', C.COORDINATOR_TASK_DESCRIPTION),
-    ('coverage', C.COORDINATOR_TASK_COVERAGE),
     ('empty', C.COORDINATOR_TASK_COVERAGE),
 ])
 def test_same_invalid_tasks_produce_same_codes_in_both_rounds(kind, case, code):
@@ -46,8 +45,6 @@ def test_same_invalid_tasks_produce_same_codes_in_both_rounds(kind, case, code):
             'novelty_points': [*kwargs['brief'].novelty_points, kwargs['brief'].novelty_points[0]]})
     elif case == 'duplicate_task':
         tasks.append(tasks[0])
-    elif case == 'coverage':
-        tasks.pop()
     elif case == 'empty':
         tasks = []
     else:
@@ -137,3 +134,22 @@ def test_direct_dispatch_rejects_unknown_point_instead_of_silently_skipping():
         asyncio.run(workflow._dispatch_planning_tasks({'paper': make_paper(),
             'novelty_points': kwargs['brief'].novelty_points, 'research_tasks': tasks}))
     assert error.value.code == C.COORDINATOR_POINT_SCOPE
+
+
+def test_partial_initial_coverage_runs_available_work_but_supplement_binding_stays_strict(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    class Partial(DemoCoordinator):
+        def plan(self, *args, **kwargs):
+            brief = super().plan(*args, **kwargs)
+            return brief.model_copy(update={"research_tasks": brief.research_tasks[:1]})
+
+    workflow, researcher = build_workflow(max_rounds=1)
+    workflow.services = replace(workflow.services, coordinator=Partial())
+    result = workflow.run(make_paper(claims=2))
+    assert len(researcher.calls) == 1
+    assert any("NP-2 首轮未分配" in msg for msg in result.report.limitations)
+    tasks, kwargs = inputs("supplement")
+    with pytest.raises(CodedFailure) as error:
+        validate_supplement_tasks(tasks[:1], **kwargs)
+    assert error.value.code == C.COORDINATOR_TASK_COVERAGE

@@ -1,5 +1,4 @@
 """Workflow-level handling of malformed single-call FB4 drafts."""
-import asyncio
 import json
 
 import pytest
@@ -57,21 +56,28 @@ def test_transport_failure_is_not_a_draft_failure(tmp_path, monkeypatch):
 
 
 def test_same_task_id_in_another_point_is_still_dispatched(tmp_path, monkeypatch):
-    from test_independent_search_routes import TASK, POINT
-    from novelty_agent_framework.agents import DemoSearchPlanner
-    from novelty_agent_framework.persistence import persist_workflow_input
+    from dataclasses import replace
+    from novelty_agent_framework.agents import DemoCoordinator
+
+    class SameId(DemoCoordinator):
+        def plan(self, *args, **kwargs):
+            brief = super().plan(*args, **kwargs)
+            return brief.model_copy(update={"research_tasks": [
+                t.model_copy(update={"task_id": "T-1"}) for t in brief.research_tasks[::2]
+            ]})
 
     monkeypatch.chdir(tmp_path)
-    workflow, _ = build_workflow()
-    other = TASK.model_copy(update={"novelty_point_id": "NP-2"})
-    point = POINT.model_copy(update={"point_id": "NP-2"})
-    state = {"paper": make_paper(), "run_id": "test", "rounds": 1,
-             "novelty_points": [POINT, point], "research_tasks": [TASK, other],
-             "all_research_tasks": [TASK, other], "failed_planning_tasks": [TASK],
-             "search_plans": [DemoSearchPlanner().plan(point, other)]}
-    persist_workflow_input(state["paper"], output_root=workflow.output_root, run_id=state["run_id"])
-    sends = asyncio.run(workflow._dispatch_research_tasks(state))
-    assert [send.arg["current_task"] for send in sends] == [other]
-    state["search_plans"].append(DemoSearchPlanner().plan(POINT, TASK))
-    with pytest.raises(WorkflowExecutionError, match="completeness"):
-        asyncio.run(workflow._dispatch_research_tasks(state))
+    workflow, researcher = build_workflow(planner=Planner("broken"), max_rounds=1)
+    workflow.services = replace(workflow.services, coordinator=SameId())
+    workflow.run(make_paper(claims=2))
+    assert [(c.novelty_point.point_id, c.research_task.task_id)
+            for c in researcher.calls] == [("NP-2", "T-1")]
+
+
+def test_one_bad_draft_out_of_six_runs_five_searches(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    workflow, researcher = build_workflow(planner=Planner("broken"), max_rounds=1)
+    workflow.run(make_paper(claims=3))
+    assert len(researcher.calls) == 5
+    assert all((c.novelty_point.point_id, c.research_task.task_id) != ("NP-1", "T-1")
+               for c in researcher.calls)

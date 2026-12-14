@@ -10,15 +10,14 @@ Entrypoint: `backend/src/novelty_agent_framework/workflows/novelty.py`.
 ```text
 START
 → extract_points                  # PointExtractor Harness (verified full paper by default, staged reading on fallback)
-→ plan                            # Coordinator.plan → NoveltyBrief + ResearchTasks + task legality gate
-→ plan_research_task              # Async per-task SearchPlanner (FB4 default); batch barrier on failure
-→ dispatch_research_tasks         # Dynamic LangGraph Send fan-out keyed by (novelty_point_id, task_id)
-→ run_research_task               # TaskResearcherWorkflow sub-graph (guided reading + Work-scoped cards)
+→ plan                            # Coordinator.plan → NoveltyBrief + scoped ResearchTasks
+→ dispatch_planning_tasks         # Send one branch per (novelty_point_id, task_id)
+→ plan_and_research               # Within each branch, plan_research_task → run_research_task
 → validate_evidence               # DefaultEvidenceValidator (local SHA-256/quote + optional external metadata)
 → review_evidence                 # EvidenceReviewer (per-card controlled reading → per-point card_choices_v3)
 → validate_synthesis_input        # Gate A: validate_review_integrity (candidate/discarded pools)
 → check_final_evidence_sufficiency
-  ├─ plan_supplement              # Coordinator.plan_supplement → re-enters plan_research_task
+  ├─ plan_supplement              # Coordinator.plan_supplement → re-enters dispatch_planning_tasks
   └─ synthesize_report            # Coordinator.synthesize_draft + deterministic assemble_report → Gate B
 → render_report                   # Version-gated Renderer → default & concise Markdown
 → END
@@ -44,7 +43,8 @@ Key boundary rules:
 - Single LLM call per task produces 3 independent routes: `direct_precedent`, `similar_mechanism`, `similar_effect` (1–3 concept groups per route; AND across groups, OR within groups).
 - Execution: 3-group routes query the first 2 groups first and append the 3rd group only if hits succeed; max 6 queries per source per search, max 8 hits/query, round-robin dedup capped at 8 candidates.
 - `strategy_mode = "independent_routes"` runs Strategy A (1–2 groups, single pass); `"legacy_tiers"` preserves 3-tier (`strict`/`medium`/`broad`) compatibility.
-- Draft validation failures enter `PlannerRepairHarness` (`core/planner_repair.py`): bounded repair with field-scope enforcement and at most one out-of-scope protocol correction; batch failure aborts dispatch (`0` Researcher tasks launched).
+- FB4 uses one bounded `plan_and_research` branch per task. Record planning and research separately. Start retrieval as soon as that task has a valid bound plan. Join once before evidence validation. A malformed FB4 JSON or schema draft fails its task and is disclosed in the report. If every initial plan fails, stop. Do not substitute a zero-hit result. Legacy planner repair remains separate.
+- A nonempty initial task set may cover a subset of points. Disclose omissions. Reject unknown or duplicate identities and preserve explicit supplement decision bindings.
 
 ### 2.3 TaskResearcherWorkflow & Work-Scoped Status (`workflows/research_task.py`, `core/research_card_harness.py`, `core/research_harness_status.py`)
 - Default config: `guided_reading=true`, `text_choices=true`, prompt `prompts/research/choice_only.md`.

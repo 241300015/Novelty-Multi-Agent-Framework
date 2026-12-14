@@ -11,13 +11,11 @@ PaperInput / PDF (MinerU，失败回退文本层 + OCR)
   ↓
 PointExtractor                     持久化全文阅读 + 生成 / 语义审核 / 纠错 Harness
   ↓
-Coordinator.plan                   拆分为带任务合法性门控的 ResearchTask
+Coordinator.plan                   按查新点创建任务，缺少部分首轮任务时披露缺口
   ↓
-SearchPlanner (FB4 默认)           单次模型调用生成 direct_precedent / similar_mechanism / similar_effect 三条独立路线
-  ↓
-dispatch_research_tasks            按 (novelty_point_id, task_id) 动态并发 fan-out
-  ↓
-TaskResearcherWorkflow             受控阅读（choice_only）+ Work-scoped 状态投影 + EvidenceCardBuilder 逐字引文绑定
+plan_and_research                  按 (novelty_point_id, task_id) 有界并发，各任务独立运行
+  ├─ SearchPlanner (FB4 默认)      一次生成 direct_precedent / similar_mechanism / similar_effect 三条路线
+  └─ TaskResearcherWorkflow        本任务计划可用即检索、阅读及制卡，无需等待其他 Planner
   ↓
 EvidenceValidator                  本地 SHA-256 / 字符范围 / 引文核验 + 可选外部元数据真实性核对
   ↓

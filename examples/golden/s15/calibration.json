@@ -1,0 +1,68 @@
+[
+  {
+    "point": "NP-1",
+    "feature": "F1",
+    "page": 1,
+    "basis": "关注具体场景与耕地识别对象。",
+    "examples": {
+      "met": "在四川盆地三台县丘陵区识别耕地。",
+      "omitted": "做遥感地物分割。",
+      "contradicted": "研究仅针对城市道路提取。"
+    }
+  },
+  {
+    "point": "NP-1",
+    "feature": "F2",
+    "page": 4,
+    "basis": "区分已有网络、传统分类器和现成产品。",
+    "examples": {
+      "met": "将现有 UNet++ 等分割网络同随机森林和 SinoLC-1 产品比较。",
+      "omitted": "试验对比了几种方法。",
+      "contradicted": "本研究首创 UNet++ 的密集跳跃路径，且没有比较随机森林。"
+    }
+  },
+  {
+    "point": "NP-1",
+    "feature": "F3",
+    "page": 7,
+    "basis": "结论只在该实验的比较范围内成立。",
+    "examples": {
+      "met": "在这组县域样本与参评方案中，UNet++ 的识别效果最佳。",
+      "omitted": "给出了不同模型的结果。",
+      "contradicted": "在同一组实验中随机森林的识别效果优于 UNet++。"
+    }
+  },
+  {
+    "point": "NP-2",
+    "feature": "F1",
+    "page": 3,
+    "basis": "区分原始四波段与加入地形后的六波段。",
+    "examples": {
+      "met": "基准仅用高分六号的四个光谱波段。",
+      "omitted": "输入遥感影像。",
+      "contradicted": "基准输入已经包括地形六通道。"
+    }
+  },
+  {
+    "point": "NP-2",
+    "feature": "F2",
+    "page": 3,
+    "basis": "DEM 和由其导出的坡度都作为输入。",
+    "examples": {
+      "met": "把 DEM 重采样后求坡度，将二者与四个光谱波段合成六通道。",
+      "omitted": "对卫星影像进行了地形处理。",
+      "contradicted": "DEM 仅用于正射校正，模型输入没有任何地形波段。"
+    }
+  },
+  {
+    "point": "NP-2",
+    "feature": "F3",
+    "page": 9,
+    "basis": "检查同一模型的输入对照及两项变化方向。",
+    "examples": {
+      "met": "同一 UNet++ 增加地形信息后，IoU 和总体精度均上升。",
+      "omitted": "统计了 IoU 与总体精度。",
+      "contradicted": "保持 UNet++ 不变时，加入地形使 IoU 与总体精度均下降。"
+    }
+  }
+]

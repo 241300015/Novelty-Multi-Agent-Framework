@@ -18,11 +18,11 @@ def norm(s):
     return " " + " ".join(re.findall("[a-z0-9]+", s.lower())) + " "
 
 
-def select(rows):
-    return list(dict.fromkeys(x for batch in zip_longest(*rows) for x in batch if x))[:8]
+def select(rows, limit=8):
+    return list(dict.fromkeys(x for batch in zip_longest(*rows) for x in batch if x))[:limit]
 
 
-def scan(path):
+def scan_full(path):
     plans = {k: read(ROOT/k/"plan.json") for k in ("s13", "s15")}
     rules = {(k, i): [[norm(t) for t in group] for group in route["concepts"]]
              for k, p in plans.items() for i, route in enumerate(p["routes"])}
@@ -52,12 +52,19 @@ def scan(path):
     corpus = dict(rows=n, sha256=sha.hexdigest())
     if corpus != read(ROOT/"s17/replay.json")["corpus"]:
         raise ValueError("unexpected corpus")
+    ordered = {}
+    for key, ids in hits.items():
+        ordered[key] = sorted(sorted(ids), key=lambda u: records[u]["v1"], reverse=True)
+    return plans, corpus, records, ordered
+
+
+def scan(path):
+    plans, corpus, records, ordered = scan_full(path)
     for k, p in plans.items():
         rows = []
         for i, route in enumerate(p["routes"]):
             key = (k, i)
-            full = sorted(hits[key])
-            full.sort(key=lambda u: records[u]["v1"], reverse=True)
+            full = ordered[key]
             b = [uid for uid in full if uid != p["target"]]
             rows.append(dict(point=route["point"], level=route["level"], total=len(b), top=b[:8],
                              control_ranks={u: b.index(u)+1 if u in b else None for u in p["controls"]},

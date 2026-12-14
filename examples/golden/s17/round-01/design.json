@@ -1,0 +1,16 @@
+{
+  "case_version": "S17-0.1",
+  "target": "2210.10349",
+  "cutoff_exclusive": "2022-10-19",
+  "per_query": 8,
+  "per_task": 8,
+  "change": "Replace only the second (similar_mechanism) route in each point. Keep other routes and budgets unchanged.",
+  "NP-1": {
+    "concepts": [["long-range attention", "global attention", "distant context"], ["short-term attention", "local attention", "local context"]],
+    "verify": "Do distant selected units retain token detail? What is visible for every other unit?"
+  },
+  "NP-2": {
+    "concepts": [["music", "musical", "melody"], ["self-similarity", "autocorrelation", "repetition patterns"]],
+    "verify": "Is similarity aggregated by lag before generation and used to select attention positions?"
+  }
+}

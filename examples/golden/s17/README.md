@@ -1,6 +1,8 @@
 # S17 · Museformer 全流程 Golden Example v0.4
 
-[同研究召回与独立先例评测设计](../../../docs/golden-retrieval-benchmark.md) · 含名称遮蔽、两组时间范围、分轮评分和 PPL / SE 释义。自身召回尚未运行。
+[首次固定检索式 A/B 对照结果](round-01/REVIEW.md) · 已完成单次离线匹配和预算损失定位，尚未进行模型五轮配对测试。原样例保留。
+
+[同研究召回与独立先例评测设计](../../../docs/golden-retrieval-benchmark.md) · 含名称遮蔽、两组时间范围、分轮评分和 PPL / SE 释义。
 
 **学术复核入口**　[分项判据、原文核对与反例](academic.md) · [机器可读依据](academic.json) · [按预算复算](academic.py)
 

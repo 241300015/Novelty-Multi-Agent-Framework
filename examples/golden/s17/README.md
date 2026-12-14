@@ -1,5 +1,7 @@
 # S17 · Museformer 全流程 Golden Example v0.4
 
+[第二轮评分校准](calibration.md) · [六项事实的 18 条判例](calibration.json)。仅供判卷，原检索计划与分母未变。
+
 [首次固定检索式 A/B 对照结果](round-01/REVIEW.md) · 已完成单次离线匹配和预算损失定位，尚未进行模型五轮配对测试。原样例保留。
 
 [同研究召回与独立先例评测设计](../../../docs/golden-retrieval-benchmark.md) · 含名称遮蔽、两组时间范围、分轮评分和 PPL / SE 释义。

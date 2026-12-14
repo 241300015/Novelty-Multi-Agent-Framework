@@ -43,6 +43,8 @@ Renderer                           基于 report-inputs.json 版本门控，零�
 
 ## 文档导航
 
+> [运行问题与架构讨论归档（2026-12-14）](docs/archive/runtime/2026-12-14-novelty-audit.md) 记录实跑故障、代码定位和暂停讨论的方案，仅供回溯。参考书 [李博杰《深入理解 AI Agent》中文版 v1.3](docs/reference/AI-Agents-in-Depth-zh-CN.pdf) 的[章节索引及来源](docs/reference/README.md)供后续查阅。
+
 ### 给人看
 
 - [模型与算力部署手册](docs/deployment.md) — 实验室 RTX 2080 Ti 多卡 `llama.cpp`、SSH 隧道、AutoDL 云卡与本地视觉模型选型

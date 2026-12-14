@@ -63,6 +63,7 @@ from ..agents import (
     DemoPointExtractor,
     NoveltyPointExtractorAgent,
     DemoSearchPlanner,
+    SearchPlannerExhaustedError,
     DemoTaskResearcher,
     build_paper_digest,
 )
@@ -533,8 +534,8 @@ class NoveltyWorkflow:
         prior_plan = state.get("recovery_search_plans", {}).get(_recovery_key(point.point_id, task.task_id))
         if prior_plan is not None:
             return {"search_plans": [prior_plan]}
-        # Planner owns bounded correction. A terminal failure must propagate to
-        # the graph; it is not a completed research result or an evidence gap.
+        # Only malformed FB4 drafts are local to a task. Do not retry or
+        # manufacture a query, a zero-hit result or a replacement plan.
         planner = self.services.search_planner
         record_handoff(task, "planner")
         async_plan = getattr(planner, "aplan", None)
@@ -548,6 +549,27 @@ class NoveltyWorkflow:
                 plan_value = await asyncio.to_thread(planner.plan, point, task)
             plan = SearchPlan.model_validate(await _resolve(plan_value))
         except Exception as exc:
+            if (
+                isinstance(exc, SearchPlannerExhaustedError)
+                and getattr(planner, "strategy_mode", None) == "fb4"
+                and exc.failure_category == "draft_validation"
+                and exc.code in {FailureCode.MODEL_JSON_INVALID, FailureCode.MODEL_SCHEMA_INVALID}
+                and (exc.novelty_point_id, exc.task_id) == _task_key(task)
+            ):
+                message = f"{point.point_id} / {task.task_id} 检索规划输出无效，本任务未执行检索。"
+                event = make_failure(exc.code, scope=FailureScope(
+                    node="plan_research_task", paper_id=state["subject_paper_id"],
+                    run_id=state.get("run_id"), point_id=point.point_id,
+                    task_id=task.task_id, attempt=task.attempt), message=message)
+                result = TaskResearchResult(
+                    task_id=task.task_id, novelty_point_id=point.point_id,
+                    status=TaskResearchStatus.FAILED, warnings=[message],
+                    execution_failures=[event], steps_used=0)
+                persist_task_research_result(state["subject_paper_id"], result, attempt=task.attempt,
+                    output_root=self.output_root, run_id=state.get("run_id"))
+                return {"failed_planning_tasks": [task], "task_research_results": [result],
+                        "issues": [WorkflowIssue(node="plan_research_task", code=exc.code.value,
+                                                 task_id=task.task_id, message=message)]}
             if not _synthesis_reserve_reached() or not _model_budget_failure(exc):
                 raise
             result = self._budget_stopped_task(state, task, node="plan_research_task")
@@ -563,6 +585,14 @@ class NoveltyWorkflow:
         if not tasks:
             return "validate_evidence"
         stopped = {_task_key(task) for task in state.get("budget_stopped_planning_tasks", [])}
+        failed = [_task_key(task) for task in state.get("failed_planning_tasks", [])]
+        if failed:
+            expected = {_task_key(task) for task in state.get("all_research_tasks", tasks)}
+            if len(set(failed)) != len(failed) or not set(failed) <= expected - stopped:
+                raise WorkflowExecutionError("检索规划失败记录重复、越界或与预算停止记录冲突")
+            if not state.get("search_plans"):
+                raise WorkflowExecutionError("检索规划失败，当前运行没有可执行的检索计划")
+            stopped.update(failed)
         _require_complete_search_plans(
             [task for task in state.get("all_research_tasks", tasks) if _task_key(task) not in stopped],
             state.get("search_plans", []),
@@ -1389,6 +1419,10 @@ class NoveltyWorkflow:
             ))})
         partial_reviews = report.partial_card_reviews
         limitations = list(report.limitations)
+        limitations.extend(
+            issue.message for issue in state.get("issues", [])
+            if issue.node == "plan_research_task"
+        )
         if partial_reviews:
             limitations.append("部分单卡核验已保存，但查新点汇总未完成；局部核验不能替代最终裁定。")
         terminal = [d for d in state.get("recovery_decisions", []) if d.action == RecoveryAction.STOP]

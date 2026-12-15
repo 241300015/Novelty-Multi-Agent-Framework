@@ -1,5 +1,7 @@
 # Nova 架构与工程必要性审计
 
+> [2026-12-16 独立复审与决策摘要](2026-12-16/README.md) 新增预算、任务归属、配置、证据计数、图恢复及框架替代等对照。下文保留 12 月 15 日的原始审计。
+
 2026-12-15 · 审计对象为 Novelty Multi-Agent Framework 后端。本文沿用任务中的 Nova 称呼。全部源码行号以 **3543c4a1d1dd0ea6d34f0a0e466b4b17f4e119df** 为准。下文简写的 Python 路径相对 [backend/src/novelty_agent_framework](../../backend/src/novelty_agent_framework/)，以 backend/、tests/、scripts/ 开头时相对仓库根目录。
 
 ## 1. 决策摘要

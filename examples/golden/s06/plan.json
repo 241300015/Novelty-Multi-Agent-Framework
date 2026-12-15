@@ -1,0 +1,102 @@
+{
+  "cutoff": "2018-01-13",
+  "target": "1801.04381",
+  "controls": [
+    "1704.04861",
+    "1603.05027"
+  ],
+  "routes": [
+    {
+      "point": "NP-1",
+      "level": "direct_precedent",
+      "concepts": [
+        [
+          "residual",
+          "shortcut connections"
+        ],
+        [
+          "depthwise",
+          "depth wise",
+          "bottleneck"
+        ]
+      ],
+      "verify_on_read": "Which widths are joined by the shortcut?"
+    },
+    {
+      "point": "NP-1",
+      "level": "similar_mechanism",
+      "concepts": [
+        [
+          "depthwise",
+          "depth wise"
+        ],
+        [
+          "mobile",
+          "efficient",
+          "lightweight"
+        ]
+      ],
+      "verify_on_read": "Is spatial filtering applied after channel expansion?"
+    },
+    {
+      "point": "NP-1",
+      "level": "similar_effect",
+      "concepts": [
+        [
+          "mobile",
+          "embedded"
+        ],
+        [
+          "convolutional neural networks",
+          "image classification"
+        ]
+      ],
+      "verify_on_read": "What structure reduces operations at a fixed width?"
+    },
+    {
+      "point": "NP-2",
+      "level": "direct_precedent",
+      "concepts": [
+        [
+          "linear bottleneck",
+          "linear bottlenecks"
+        ],
+        [
+          "convolutional",
+          "residual"
+        ]
+      ],
+      "verify_on_read": "Is the narrow output free of nonlinear activation?"
+    },
+    {
+      "point": "NP-2",
+      "level": "similar_mechanism",
+      "concepts": [
+        [
+          "residual networks"
+        ],
+        [
+          "activation",
+          "activations",
+          "identity mappings"
+        ]
+      ],
+      "verify_on_read": "Where are nonlinearities placed relative to projection and addition?"
+    },
+    {
+      "point": "NP-2",
+      "level": "similar_effect",
+      "concepts": [
+        [
+          "nonlinearities",
+          "relu"
+        ],
+        [
+          "information loss",
+          "representational power"
+        ]
+      ],
+      "verify_on_read": "Does the analysis distinguish narrow from expanded features?"
+    }
+  ]
+}

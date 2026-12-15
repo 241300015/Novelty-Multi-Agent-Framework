@@ -1,0 +1,104 @@
+{
+  "cutoff": "2023-04-08",
+  "target": null,
+  "controls": [
+    "1809.02657",
+    "2010.05337"
+  ],
+  "routes": [
+    {
+      "point": "NP-1",
+      "level": "direct_precedent",
+      "concepts": [
+        [
+          "dynamic graph",
+          "dynamic graphs",
+          "dynamic networks"
+        ],
+        [
+          "graph summarization",
+          "autoencoder",
+          "autoencoders"
+        ]
+      ],
+      "verify_on_read": "Is a compressed snapshot decoded against the original graph?"
+    },
+    {
+      "point": "NP-1",
+      "level": "similar_mechanism",
+      "concepts": [
+        [
+          "graph summarization",
+          "graph coarsening"
+        ],
+        [
+          "embedding",
+          "representation learning",
+          "embeddings"
+        ]
+      ],
+      "verify_on_read": "How are original node representations recovered?"
+    },
+    {
+      "point": "NP-1",
+      "level": "similar_effect",
+      "concepts": [
+        [
+          "dynamic graphs",
+          "dynamic graph"
+        ],
+        [
+          "link prediction",
+          "predict unseen links"
+        ]
+      ],
+      "verify_on_read": "How does the model carry node features across snapshots?"
+    },
+    {
+      "point": "NP-2",
+      "level": "direct_precedent",
+      "concepts": [
+        [
+          "distributed",
+          "distributed training"
+        ],
+        [
+          "graph neural networks",
+          "gnns"
+        ]
+      ],
+      "verify_on_read": "Are streaming edges assigned before worker training?"
+    },
+    {
+      "point": "NP-2",
+      "level": "similar_mechanism",
+      "concepts": [
+        [
+          "graph partitioning",
+          "graph partition"
+        ],
+        [
+          "streaming",
+          "graph streams"
+        ]
+      ],
+      "verify_on_read": "How are replicated nodes combined across partitions?"
+    },
+    {
+      "point": "NP-2",
+      "level": "similar_effect",
+      "concepts": [
+        [
+          "gnn training",
+          "graph neural network training"
+        ],
+        [
+          "scalable",
+          "scalability",
+          "large scale"
+        ]
+      ],
+      "verify_on_read": "Which intermediate results reach the coordinating node?"
+    }
+  ]
+}

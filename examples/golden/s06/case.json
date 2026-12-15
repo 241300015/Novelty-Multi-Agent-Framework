@@ -1,0 +1,68 @@
+{
+  "sample": "S06",
+  "controls_by_point": {"NP-1": ["1704.04861"], "NP-2": ["1603.05027"]},
+  "paper": "../../paper-samples/06-MobileNetV2.pdf",
+  "sha256": "1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+  "pages": 14,
+  "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks",
+  "points": [
+    {
+      "id": "NP-1",
+      "claim": "在倒残差块中先扩展通道，逐通道过滤后投影回窄端，使用捷径时连接两端瓶颈。",
+      "required": [
+        "用 1×1 卷积把窄输入扩展到更多通道",
+        "在扩展通道上做 3×3 逐通道卷积，再用 1×1 卷积投影回窄端",
+        "有残差捷径时连接两个窄瓶颈端"
+      ],
+      "locations": [
+        [
+          4,
+          "1x1 conv2d , ReLU6"
+        ],
+        [
+          4,
+          "3x3 dwise"
+        ],
+        [
+          8,
+          "shortcut connecting bottleneck"
+        ]
+      ],
+      "trap": "只说使用深度可分离卷积，或误将捷径接到宽层。",
+      "examples": [
+        "先以 1×1 点卷积升维扩宽通道。",
+        "先用点卷积处理输入。",
+        "第一层 1×1 卷积先把通道数减半。"
+      ]
+    },
+    {
+      "id": "NP-2",
+      "claim": "在扩展和逐通道卷积后保留激活，窄投影输出保持线性，并用消融检验激活位置。",
+      "required": [
+        "扩展卷积和逐通道卷积后均使用 ReLU6",
+        "窄端的 1×1 投影后不再施加非线性激活",
+        "论文消融中线性瓶颈优于在瓶颈处加入 ReLU6 的变体"
+      ],
+      "locations": [
+        [
+          4,
+          "dwise s=s, ReLU6"
+        ],
+        [
+          4,
+          "linear 1x1 conv2d"
+        ],
+        [
+          6,
+          "Relu6 in bottleneck"
+        ]
+      ],
+      "trap": "把线性瓶颈解释成整块线性，或把实验结果外推为普遍定理。",
+      "examples": [
+        "升维后和逐通道卷积后各接一次 ReLU6。",
+        "中间采用 ReLU6。",
+        "仅扩展后使用 ReLU6，逐通道层后取消激活。"
+      ]
+    }
+  ]
+}

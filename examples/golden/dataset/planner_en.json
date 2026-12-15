@@ -1,0 +1,66 @@
+{
+  "S06/NP-1": [
+    "Connect narrow endpoints across an expanded convolutional block for mobile vision.",
+    [
+      "Expand the narrow input with a pointwise convolution.",
+      "Filter the expanded channels with a 3x3 depthwise convolution before projecting down with a 1x1 convolution.",
+      "When a shortcut is present, connect the two narrow bottlenecks."
+    ]
+  ],
+  "S06/NP-2": [
+    "Keep nonlinear transformations in the expanded space and use a linear output projection.",
+    [
+      "Apply ReLU6 after expansion and after depthwise convolution.",
+      "Omit activation after the narrow pointwise projection.",
+      "The reported ablation favors a linear bottleneck over adding ReLU6 at the bottleneck."
+    ]
+  ],
+  "S16/NP-1": [
+    "Learn temporal graph representations from compressed snapshots with original-graph reconstruction.",
+    [
+      "Encode multiple sketches of each snapshot with separate graph autoencoders.",
+      "Decode against the original adjacency matrix at that time step.",
+      "Model the resulting representation sequence with a gated recurrent unit."
+    ]
+  ],
+  "S16/NP-2": [
+    "Distribute streaming graph training with edge partitioning and local aggregation of sketch losses.",
+    [
+      "Assign each incoming edge to a partition using sketched estimates of both endpoint degrees.",
+      "Use loss-based attention within each worker to combine the losses of its graph sketches.",
+      "The leader averages local losses, adds regularization, updates model parameters and synchronizes workers."
+    ]
+  ],
+  "S13/NP-1": [
+    "Evaluate character understanding by producing structured profiles from fiction and building checked reference profiles.",
+    [
+      "Represent characters using attributes, relationships, events and personality.",
+      "Use expert book summaries and character analyses as reference material.",
+      "Reorganize the material with a language model and have two annotators verify it against the source."
+    ]
+  ],
+  "S13/NP-2": [
+    "Evaluate generated character profiles using both factual consistency and downstream motivation recognition.",
+    [
+      "Compare generated and reference profiles for factual consistency.",
+      "Given a profile and a character's decision, choose the motivation from alternative answers.",
+      "Use performance on the motivation task to assess the usefulness of the generated profile."
+    ]
+  ],
+  "S15/NP-1": [
+    "Compare existing approaches to mapping cropland in a hilly county in the Sichuan Basin.",
+    [
+      "Identify cropland in a hilly county using remote sensing.",
+      "Compare existing segmentation networks including UNet++ with random forest and a land cover product.",
+      "UNet++ performs best within the reported comparison."
+    ]
+  ],
+  "S15/NP-2": [
+    "Compare spectral-only and terrain-augmented inputs for cropland identification with the same UNet++ model.",
+    [
+      "Use four multispectral bands from GF-6 as the baseline.",
+      "Resample a digital elevation model, derive slope and combine both with the four bands.",
+      "Compare both inputs with UNet++ and measure changes in intersection over union and overall accuracy."
+    ]
+  ]
+}
